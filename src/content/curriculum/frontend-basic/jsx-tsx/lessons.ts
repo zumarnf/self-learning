@@ -32,7 +32,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'JSX',
           meaning:
-            'Singkatan *JavaScript XML*, dibaca "je-es-eks". Sintaks tambahan yang membuatmu bisa menulis bentuk tampilan **seperti HTML di dalam berkas JavaScript**. Yang penting dipahami sejak awal: browser **tidak mengerti JSX sama sekali** — ia harus diterjemahkan dulu jadi pemanggilan fungsi biasa, dan Sub-bab 6.4 menunjukkan hasil terjemahannya.',
+            'Singkatan *JavaScript XML*, dibaca "je-es-eks". Sintaks tambahan yang membuatmu bisa menulis bentuk tampilan **seperti HTML di dalam file JavaScript**. Yang penting dipahami sejak awal: browser **tidak mengerti JSX sama sekali** — ia harus diterjemahkan dulu jadi pemanggilan fungsi biasa, dan Sub-bab 9.4 menunjukkan hasil terjemahannya.',
         },
         {
           term: 'imperatif',
@@ -230,7 +230,7 @@ export const lessons: LessonDraft[] = [
         'Perhatikan percabangan diskonnya. Di kolom kiri ia berupa blok `if` yang memutus alur pembacaan, dan blok itu harus berada di antara pembuatan judul dan pembuatan tombol supaya urutannya benar. Di kolom kanan percabangannya berada persis di posisi tempat hasilnya akan muncul, sehingga tidak ada urutan tersembunyi yang perlu dijaga.',
       ),
       p(
-        'Yang perlu ditegaskan, JSX **bukan** HTML dan bukan pula template. Ia sintaks JavaScript yang diubah alat pembangun menjadi pemanggilan fungsi biasa, dan itu dibahas tuntas di Sub-bab 6.4. Karena ia JavaScript, seluruh aturan bahasa tetap berlaku di dalamnya, termasuk aturan bahwa sebuah ekspresi harus menghasilkan nilai.',
+        'Yang perlu ditegaskan, JSX **bukan** HTML dan bukan pula template. Ia sintaks JavaScript yang diubah build tool menjadi pemanggilan fungsi biasa, dan itu dibahas tuntas di Sub-bab 9.4. Karena ia JavaScript, seluruh aturan bahasa tetap berlaku di dalamnya, termasuk aturan bahwa sebuah ekspresi harus menghasilkan nilai.',
       ),
       callout(
         'info',
@@ -261,13 +261,14 @@ export const lessons: LessonDraft[] = [
         `
         <div onclick={() => {}} />
 
-        error TS2322: Property 'onclick' does not exist on type '...'.
-          Did you mean 'onClick'?
+        error TS2322: Type '{ onclick: () => void; }' is not assignable to type
+        'DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>'.
+          Property 'onclick' does not exist on type '...'. Did you mean 'onClick'?
         `,
-        { caption: 'Nama penangan peristiwa memakai huruf kapital di tengah.' },
+        { caption: 'Nama event handler memakai huruf kapital di tengah.' },
       ),
       p(
-        'Seluruh penangan peristiwa di JSX ditulis dengan huruf kapital pada kata keduanya, yaitu `onClick`, `onChange`, `onSubmit`, dan seterusnya. Tanpa TypeScript, menulis `onclick` menghasilkan atribut biasa yang diabaikan React, sehingga tombolnya diam tanpa satu pun pesan. Ini salah satu contoh paling langsung kenapa TypeScript layak dipakai untuk kode React.',
+        'Seluruh event handler di JSX ditulis dengan huruf kapital pada kata keduanya, yaitu `onClick`, `onChange`, `onSubmit`, dan seterusnya. Tanpa TypeScript, menulis `onclick` menghasilkan atribut biasa yang diabaikan React, sehingga tombolnya diam tanpa satu pun pesan. Ini salah satu contoh paling langsung kenapa TypeScript layak dipakai untuk kode React.',
       ),
       code(
         'text',
@@ -310,7 +311,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             "`Did you mean 'onClick'?`",
-            'Penangan peristiwa ditulis huruf kecil semua',
+            'Event handler ditulis huruf kecil semua',
             'Pakai huruf kapital di kata kedua',
           ],
           [
@@ -391,7 +392,7 @@ export const lessons: LessonDraft[] = [
           label: 'Writing Markup with JSX',
           href: 'https://react.dev/learn/writing-markup-with-jsx',
           source: 'React',
-          note: 'Pengantar resmi JSX beserta alasan React menggabungkan tampilan dan logika dalam satu berkas.',
+          note: 'Pengantar resmi JSX beserta alasan React menggabungkan tampilan dan logika dalam satu file.',
         },
         {
           label: 'Thinking in React',
@@ -1013,7 +1014,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Versi pertama menumpuk tiga ternary dalam satu baris, dan membacanya menuntut kamu melacak pasangan `?` dengan `:` sambil menahan tiga kondisi di kepala, persis keluhan yang sama seperti kode bertingkat di Bab 1 hanya dalam bentuk yang lebih padat. Versi kedua memindahkan seluruh percabangan ke **atas** JSX sebagai rangkaian early return, dan hasilnya tiap baris menutup satu kemungkinan lalu selesai. Ini menjawab pertanyaan yang wajar muncul, yaitu kalau `if` tidak boleh dipakai di dalam JSX, bagaimana menangani percabangan rumit? Jawabannya bukan memaksakan ternary bertingkat melainkan **keluar dari JSX**, sebab di badan fungsi `if` sepenuhnya sah. Aturan praktisnya, satu ternary di dalam JSX masih terbaca, dan begitu butuh tingkat kedua, pindahkan ke atas.',
+        'Versi pertama menumpuk tiga ternary dalam satu baris, dan membacanya menuntut kamu melacak pasangan `?` dengan `:` sambil menahan tiga kondisi di kepala, persis keluhan yang sama seperti kode bertingkat di Bab 1 hanya dalam bentuk yang lebih padat. Versi kedua memindahkan seluruh percabangan ke **atas** JSX sebagai rangkaian early return, dan hasilnya tiap baris menutup satu kemungkinan lalu selesai. Ini menjawab pertanyaan yang wajar muncul, yaitu kalau `if` tidak boleh dipakai di dalam JSX, bagaimana menangani percabangan rumit? Jawabannya bukan memaksakan ternary bertingkat melainkan **keluar dari JSX**, sebab di isi fungsi `if` sepenuhnya sah. Aturan praktisnya, satu ternary di dalam JSX masih terbaca, dan begitu butuh tingkat kedua, pindahkan ke atas.',
       ),
 
       divider,
@@ -1196,7 +1197,7 @@ export const lessons: LessonDraft[] = [
             'Indeks menyatakan posisi bukan identitas. Menghapus di tengah membuat keadaan berpindah ke baris salah',
           ],
           [
-            'Memanggil fungsi dengan tanda kurung pada penangan peristiwa',
+            'Memanggil fungsi dengan tanda kurung pada event handler',
             'Bentuknya seperti memanggil fungsi biasa',
             '`onClick={hapus(id)}` menjalankan `hapus` saat render, bukan saat diklik. Bungkus menjadi `onClick={() => hapus(id)}`',
           ],
@@ -1218,7 +1219,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris ketiga adalah kesalahan yang paling sering dibuat sekali oleh setiap orang, dan gejalanya khas sehingga mudah dikenali. Kalau sebuah aksi berjalan sendiri saat halaman dimuat, bahkan sebelum ada yang mengklik apa pun, hampir pasti ada tanda kurung yang ikut ditulis pada penangan peristiwa. Ini bentuk yang sama dengan jebakan `addEventListener` di Bab 4, dan penyebabnya pun sama.',
+        'Baris ketiga adalah kesalahan yang paling sering dibuat sekali oleh setiap orang, dan gejalanya khas sehingga mudah dikenali. Kalau sebuah aksi berjalan sendiri saat halaman dimuat, bahkan sebelum ada yang mengklik apa pun, hampir pasti ada tanda kurung yang ikut ditulis pada event handler. Ini bentuk yang sama dengan jebakan `addEventListener` di Bab 4, dan penyebabnya pun sama.',
       ),
       callout(
         'tip',
@@ -1293,7 +1294,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'jsx-runtime',
           meaning:
-            'Modul `react/jsx-runtime` yang menyediakan fungsi `_jsx`. Sejak React 17 ia **diimpor otomatis** oleh transpiler, sehingga kamu tidak perlu lagi menulis `import React from "react"` di setiap berkas — kebiasaan yang masih sering terlihat di kode dan tutorial lama.',
+            'Modul `react/jsx-runtime` yang menyediakan fungsi `_jsx`. Sejak React 17 ia **diimpor otomatis** oleh transpiler, sehingga kamu tidak perlu lagi menulis `import React from "react"` di setiap file — kebiasaan yang masih sering terlihat di kode dan tutorial lama.',
         },
         {
           term: 'createElement',
@@ -1386,7 +1387,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kedua blok berisi komponen yang **identik**, dan yang berbeda hanya ada tidaknya baris `import React`. Kalau kamu pernah bingung kenapa sebagian tutorial mengimpor React padahal namanya tidak pernah dipakai di kode, jawabannya ada di transform lama. JSX dulu dikompilasi menjadi `React.createElement(...)`, sehingga variabel `React` **harus** ada di scope meski kamu tidak menyebutnya. Sejak React 17, runtime otomatis menyisipkan impornya sendiri dari `react/jsx-runtime`, jadi barisnya tidak lagi diperlukan. Perlu ditegaskan ini bukan perubahan yang memutus kode lama, sebab berkas yang masih mengimpor `React` tetap bekerja tanpa masalah dan hanya menyisakan satu impor yang tidak berguna.',
+        'Kedua blok berisi komponen yang **identik**, dan yang berbeda hanya ada tidaknya baris `import React`. Kalau kamu pernah bingung kenapa sebagian tutorial mengimpor React padahal namanya tidak pernah dipakai di kode, jawabannya ada di transform lama. JSX dulu dikompilasi menjadi `React.createElement(...)`, sehingga variabel `React` **harus** ada di scope meski kamu tidak menyebutnya. Sejak React 17, runtime otomatis menyisipkan impornya sendiri dari `react/jsx-runtime`, jadi barisnya tidak lagi diperlukan. Perlu ditegaskan ini bukan perubahan yang memutus kode lama, sebab file yang masih mengimpor `React` tetap bekerja tanpa masalah dan hanya menyisakan satu impor yang tidak berguna.',
       ),
       callout(
         'info',
@@ -1426,7 +1427,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Tim kamu menerima laporan bahwa halaman produk terasa lambat dimuat pertama kali. Setelah diperiksa, berkas JavaScript yang dikirim ke pengguna berukuran tiga kali lebih besar daripada perkiraan. Salah satu penyebabnya ternyata konfigurasi penerjemah yang masih memakai mode lama, sehingga tiap berkas JSX ikut membawa impor React walaupun tidak dipakai langsung. Memahami apa yang sebenarnya terjadi saat build menjawab pertanyaan seperti ini.',
+        'Tim kamu menerima laporan bahwa halaman produk terasa lambat dimuat pertama kali. Setelah diperiksa, file JavaScript yang dikirim ke pengguna berukuran tiga kali lebih besar daripada perkiraan. Salah satu penyebabnya ternyata konfigurasi penerjemah yang masih memakai mode lama, sehingga tiap file JSX ikut membawa impor React walaupun tidak dipakai langsung. Memahami apa yang sebenarnya terjadi saat build menjawab pertanyaan seperti ini.',
       ),
       p('Berikut satu potongan JSX beserta hasil terjemahannya pada dua mode yang berbeda.'),
       compare(
@@ -1475,7 +1476,7 @@ export const lessons: LessonDraft[] = [
           }
           `,
           notes: [
-            'Impor ditambahkan penerjemah sendiri, hanya di berkas yang memakainya',
+            'Impor ditambahkan penerjemah sendiri, hanya di file yang memakainya',
             'Ini bawaan sejak React 17, dan yang dipakai project ini',
           ],
         },
@@ -1484,7 +1485,7 @@ export const lessons: LessonDraft[] = [
         'Perbedaan yang paling terlihat adalah `children` berpindah dari argumen ketiga menjadi bagian dari object properti. Perubahan itu bukan kosmetik, sebab ia memungkinkan penerjemah membedakan satu anak dari banyak anak lewat fungsi yang berbeda, yaitu `jsx` dan `jsxs`. Pembedaan itu menghemat pemeriksaan saat berjalan.',
       ),
       p(
-        'Yang lebih penting untuk dipahami adalah **kapan** penerjemahan ini terjadi, yaitu saat build, bukan saat halaman berjalan. Peramban tidak pernah melihat satu karakter JSX pun. Karena itu pertanyaan apakah JSX lebih lambat tidak punya arti, sebab yang dijalankan peramban sudah berupa pemanggilan fungsi biasa yang sama persis dengan yang akan kamu tulis sendiri.',
+        'Yang lebih penting untuk dipahami adalah **kapan** penerjemahan ini terjadi, yaitu saat build, bukan saat halaman berjalan. Browser tidak pernah melihat satu karakter JSX pun. Karena itu pertanyaan apakah JSX lebih lambat tidak punya arti, sebab yang dijalankan browser sudah berupa pemanggilan fungsi biasa yang sama persis dengan yang akan kamu tulis sendiri.',
       ),
       code(
         'js',
@@ -1508,11 +1509,11 @@ export const lessons: LessonDraft[] = [
         'Kesadaran bahwa hasilnya hanya object menjelaskan banyak hal sekaligus. Elemen React bisa disimpan di variabel, dikirim sebagai prop, dan ditaruh di array, sebab ia nilai biasa. Ia juga tidak melakukan apa pun sampai diserahkan ke penggambar. Ini yang membuat React bisa membandingkan deskripsi lama dengan deskripsi baru lalu mengubah DOM seperlunya, persis pola yang kamu tulis sendiri di praktik Bab 4.',
       ),
       p(
-        'Kembali ke masalah ukuran berkas di awal. Pada mode lama, tiap berkas JSX menyebut `React` sehingga alat pembangun tidak bisa membuang bagian React yang tidak dipakai. Pada mode baru, yang diimpor hanya fungsi `jsx` dari titik masuk terpisah, sehingga pembuangan kode mati bekerja lebih baik. Untuk project dengan ratusan komponen, selisihnya nyata.',
+        'Kembali ke masalah ukuran file di awal. Pada mode lama, tiap file JSX menyebut `React` sehingga build tool tidak bisa membuang bagian React yang tidak dipakai. Pada mode baru, yang diimpor hanya fungsi `jsx` dari titik masuk terpisah, sehingga pembuangan kode mati bekerja lebih baik. Untuk project dengan ratusan komponen, selisihnya nyata.',
       ),
       callout(
         'info',
-        'Alat pembangun mana yang menerjemahkan',
+        'Build tool mana yang menerjemahkan',
         'Yang mengubah JSX menjadi pemanggilan fungsi bisa Babel, SWC, esbuild, atau TypeScript sendiri lewat opsi `jsx`. Project ini memakai Next.js yang di dalamnya memakai SWC. Yang perlu kamu ketahui bukan namanya melainkan bahwa penerjemahan itu ada, dan konfigurasinya menentukan bentuk keluarannya.',
       ),
 
@@ -1526,21 +1527,24 @@ export const lessons: LessonDraft[] = [
         ReferenceError: React is not defined
             at Kartu (Kartu.jsx:4:10)
         `,
-        { caption: 'Mode classic dipakai, dan impor React tidak ada di berkas itu.' },
+        { caption: 'Mode classic dipakai, dan impor React tidak ada di file itu.' },
       ),
       p(
-        "Pesan ini membingungkan karena kodemu tidak menyebut `React` sama sekali. Yang menyebutnya adalah hasil terjemahan. Ada dua perbaikan, yaitu menambahkan `import React from 'react'` di berkas itu, atau lebih baik mengubah konfigurasi ke mode automatic sehingga impornya tidak pernah dibutuhkan lagi. Kalau kamu bertemu ini di project baru, hampir pasti konfigurasinya yang tertinggal.",
+        "Pesan ini membingungkan karena kodemu tidak menyebut `React` sama sekali. Yang menyebutnya adalah hasil terjemahan. Ada dua perbaikan, yaitu menambahkan `import React from 'react'` di file itu, atau lebih baik mengubah konfigurasi ke mode automatic sehingga impornya tidak pernah dibutuhkan lagi. Kalau kamu bertemu ini di project baru, hampir pasti konfigurasinya yang tertinggal.",
       ),
       code(
         'text',
         `
         error TS2875: This JSX tag requires the module path 'react/jsx-runtime'
-        to exist, but none could be found.
+        to exist, but none could be found. Make sure you have types for the
+        appropriate package installed.
+        error TS7026: JSX element implicitly has type 'any' because no interface
+        'JSX.IntrinsicElements' exists.
         `,
         { caption: 'Diuji dengan `tsc` sungguhan. Mode automatic aktif tanpa React terpasang.' },
       ),
       p(
-        'Pesan ini muncul saat opsi `jsx` disetel ke `react-jsx` sedangkan paket React atau tipenya belum terpasang. Perhatikan ia menyebut jalur `react/jsx-runtime` dan bukan `react`, dan itu petunjuk bahwa konfigurasinya sudah memakai mode baru. Perbaikannya memasang `react` beserta `@types/react`, atau menyesuaikan opsi `jsx` kalau project itu memang bukan React.',
+        'Pesan ini muncul saat opsi `jsx` disetel ke `react-jsx` sedangkan paket React atau tipenya belum terpasang. Error kedua, TS7026, adalah akibat dari yang pertama dan hilang bersamanya. Perhatikan ia menyebut jalur `react/jsx-runtime` dan bukan `react`, dan itu petunjuk bahwa konfigurasinya sudah memakai mode baru. Perbaikannya memasang `react` beserta `@types/react`, atau menyesuaikan opsi `jsx` kalau project itu memang bukan React.',
       ),
       code(
         'text',
@@ -1549,10 +1553,10 @@ export const lessons: LessonDraft[] = [
         contains invalid JS syntax. If you are using JSX, make sure to
         name the file with the .jsx or .tsx extension.
         `,
-        { caption: 'Berkas berisi JSX tapi berekstensi `.js`.' },
+        { caption: 'File berisi JSX tapi berekstensi `.js`.' },
       ),
       p(
-        'Sebagian alat pembangun hanya menerjemahkan JSX pada berkas berekstensi `.jsx` dan `.tsx`, dan memperlakukan `.js` sebagai JavaScript biasa. Karena JSX bukan sintaks JavaScript yang sah, penguraiannya gagal. Pesannya cukup jelas dan bahkan menyebut perbaikannya. Ganti nama berkasnya, dan jangan melonggarkan konfigurasi supaya `.js` ikut diterjemahkan sebab itu memperlambat build untuk seluruh berkas.',
+        'Sebagian build tool hanya menerjemahkan JSX pada file berekstensi `.jsx` dan `.tsx`, dan memperlakukan `.js` sebagai JavaScript biasa. Karena JSX bukan sintaks JavaScript yang sah, penguraiannya gagal. Pesannya cukup jelas dan bahkan menyebut perbaikannya. Ganti nama file-nya, dan jangan melonggarkan konfigurasi supaya `.js` ikut diterjemahkan sebab itu memperlambat build untuk seluruh file.',
       ),
       code(
         'text',
@@ -1560,10 +1564,10 @@ export const lessons: LessonDraft[] = [
         Uncaught SyntaxError: Unexpected token '<'
             at index.js:12
         `,
-        { caption: 'JSX sampai ke peramban tanpa pernah diterjemahkan.' },
+        { caption: 'JSX sampai ke browser tanpa pernah diterjemahkan.' },
       ),
       p(
-        'Ini terjadi saat berkas berisi JSX dimuat langsung lewat tag skrip tanpa melewati alat pembangun sama sekali. Peramban membaca tanda kurung sudut sebagai operator perbandingan lalu menyerah. Kalau kamu melihat ini, periksa apakah berkasnya memang termasuk dalam proses build, dan bukan berkas yang tidak sengaja disalin ke folder publik.',
+        'Ini terjadi saat file berisi JSX dimuat langsung lewat tag skrip tanpa melewati build tool sama sekali. Browser membaca tanda kurung sudut sebagai operator perbandingan lalu menyerah. Kalau kamu melihat ini, periksa apakah file-nya memang termasuk dalam proses build, dan bukan file yang tidak sengaja disalin ke folder publik.',
       ),
       table(
         ['Pesan error', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -1580,13 +1584,13 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '`make sure to name the file with the .jsx or .tsx extension`',
-            'Berkas berisi JSX berekstensi `.js`',
-            'Ganti nama berkasnya',
+            'File berisi JSX berekstensi `.js`',
+            'Ganti nama file-nya',
           ],
           [
-            "`Unexpected token '<'` di peramban",
+            "`Unexpected token '<'` di browser",
             'JSX tidak pernah diterjemahkan',
-            'Pastikan berkasnya melewati alat pembangun',
+            'Pastikan file-nya melewati build tool',
           ],
           [
             'Ukuran bundel jauh lebih besar dari perkiraan',
@@ -1606,7 +1610,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mengira JSX diproses saat halaman berjalan',
             'Ada langkah tambahan sebelum jadi',
-            'Penerjemahan terjadi saat build. Peramban tidak pernah melihat JSX sama sekali',
+            'Penerjemahan terjadi saat build. Browser tidak pernah melihat JSX sama sekali',
           ],
           [
             'Mengira elemen JSX adalah elemen DOM',
@@ -1614,12 +1618,12 @@ export const lessons: LessonDraft[] = [
             'Ia object biasa yang mendeskripsikan tampilan. Yang membuat DOM adalah penggambar, dan itu langkah terpisah',
           ],
           [
-            'Menambahkan impor React di semua berkas untuk berjaga-jaga',
+            'Menambahkan impor React di semua file untuk berjaga-jaga',
             'Tidak ada ruginya',
             'Pada mode automatic itu tidak dibutuhkan, dan sebagian konfigurasi lint menandainya sebagai impor yang tidak dipakai',
           ],
           [
-            'Menamai berkas berisi JSX dengan ekstensi `.js`',
+            'Menamai file berisi JSX dengan ekstensi `.js`',
             'Isinya kan JavaScript',
             'Sebagian alat tidak menerjemahkannya. Pakai `.jsx` atau `.tsx`',
           ],
@@ -1685,10 +1689,15 @@ export const lessons: LessonDraft[] = [
     'typescript-sekilas',
     'TypeScript Sekilas',
     22,
-    'Cukup TypeScript untuk memahami TSX — tanpa mempelajari seluruh sistem tipenya.',
+    'Pengingat cepat bagian TypeScript dari bab 6 sampai 8 yang paling sering dipakai di TSX.',
     [
       p(
-        'TypeScript adalah JavaScript ditambah anotasi tipe yang **dihapus saat build**. Tidak ada satu pun tipe yang tersisa di kode yang berjalan; semuanya adalah pemeriksaan saat kamu menulis.',
+        'TypeScript adalah JavaScript ditambah anotasi tipe yang **dihapus saat build**. Tidak ada satu pun tipe yang tersisa di kode yang berjalan. Semuanya adalah pemeriksaan saat kamu menulis.',
+      ),
+      callout(
+        'info',
+        'Sub-bab ini pengingat, bukan pelajaran pertama',
+        'Kalau kamu mengikuti urutan Frontend Basic, semua yang ada di sini sudah kamu pelajari lebih dalam di bab 6 sampai 8. Tipe dasar dan inference ada di sub-bab 6.3, function di 6.4, union dan narrowing di 6.6, `any` dan `unknown` di 6.7, `type` dan `interface` di 7.1, literal type di 7.2, discriminated union di 7.3, dan generic di 7.4. Baca sub-bab ini sebagai pengingat sebelum masuk ke TSX, lalu buka sub-bab yang ditunjuk kalau ada bagian yang terlupa.',
       ),
 
       terms(
@@ -1791,7 +1800,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Untuk objek biasa keduanya setara. Pakai satu secara konsisten; project ini memakai `type` kecuali butuh merging.',
+        'Untuk object biasa keduanya hampir setara. Handbook TypeScript menyarankan `interface` sampai kamu butuh fitur yang hanya dimiliki `type`. Materi ini memakai `type` kecuali butuh merging, karena union seperti `Status` di atas hanya bisa ditulis dengan `type`. Sub-bab 7.1 membahas alasannya lebih lengkap. Yang paling penting adalah konsisten dalam satu project.',
       ),
 
       h2('Union dan literal type'),
@@ -1808,7 +1817,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "`type Ukuran = 'sm' | 'md' | 'lg'` adalah **union tipe literal**, artinya nilainya bukan sembarang string melainkan tepat salah satu dari tiga teks itu. Efeknya terlihat di dua baris pemanggilan, di mana `'md'` diterima sementara `'besar'` ditolak sebelum program pernah dijalankan. Bandingkan dengan menulis parameternya sebagai `string`, karena salah ketik nama ukuran baru ketahuan saat tampilannya aneh di layar, dan tidak ada yang memberitahumu bahwa pilihannya cuma tiga. Komentar terakhir menyebut manfaat yang mungkin justru paling sering kamu rasakan sehari-hari. Karena editor tahu daftar nilainya, ia bisa menampilkan **ketiga pilihan itu saja** saat kamu mengetik, sehingga dokumentasinya muncul di tempat kamu membutuhkannya tanpa perlu membuka berkas lain.",
+        "`type Ukuran = 'sm' | 'md' | 'lg'` adalah **union tipe literal**, artinya nilainya bukan sembarang string melainkan tepat salah satu dari tiga teks itu. Efeknya terlihat di dua baris pemanggilan, di mana `'md'` diterima sementara `'besar'` ditolak sebelum program pernah dijalankan. Bandingkan dengan menulis parameternya sebagai `string`, karena salah ketik nama ukuran baru ketahuan saat tampilannya aneh di layar, dan tidak ada yang memberitahumu bahwa pilihannya cuma tiga. Komentar terakhir menyebut manfaat yang mungkin justru paling sering kamu rasakan sehari-hari. Karena editor tahu daftar nilainya, ia bisa menampilkan **ketiga pilihan itu saja** saat kamu mengetik, sehingga dokumentasinya muncul di tempat kamu membutuhkannya tanpa perlu membuka file lain.",
       ),
 
       h2('Discriminated union — pola paling berguna'),
@@ -1856,7 +1865,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan letak anotasinya, di mana tipe parameter ditulis di dalam kurung dan **tipe return value ditulis setelah kurung tutup**. Menyebut tipe kembalian sebenarnya opsional karena TypeScript bisa menyimpulkannya dari isi fungsi, tapi menuliskannya di fungsi yang dipakai berkas lain punya nilai tersendiri. Ia mengunci kontraknya, sehingga perubahan tak sengaja di dalam badan fungsi ditolak di tempat alih-alih meledak di pemanggil yang jauh. Fungsi ketiga menunjukkan parameter dengan nilai bawaan, dan tipenya tidak perlu ditulis karena sudah tersimpulkan dari `\'Halo\'`. Dan `void` di fungsi terakhir berarti "memang tidak mengembalikan apa-apa", berbeda dari `undefined` yang berarti nilainya ada tapi kosong, sebab `void` menyatakan bahwa return value-nya memang tidak untuk dipakai.',
+        'Perhatikan letak anotasinya, di mana tipe parameter ditulis di dalam kurung dan **tipe return value ditulis setelah kurung tutup**. Menyebut tipe kembalian sebenarnya opsional karena TypeScript bisa menyimpulkannya dari isi fungsi, tapi menuliskannya di fungsi yang dipakai file lain punya nilai tersendiri. Ia mengunci kontraknya, sehingga perubahan tak sengaja di dalam isi fungsi ditolak di tempat alih-alih meledak di pemanggil yang jauh. Fungsi ketiga menunjukkan parameter dengan nilai bawaan, dan tipenya tidak perlu ditulis karena sudah tersimpulkan dari `\'Halo\'`. Dan `void` di fungsi terakhir berarti "memang tidak mengembalikan apa-apa", berbeda dari `undefined` yang berarti nilainya ada tapi kosong, sebab `void` menyatakan bahwa return value-nya memang tidak untuk dipakai.',
       ),
 
       h2('Generic, secukupnya'),
@@ -1960,12 +1969,12 @@ export const lessons: LessonDraft[] = [
         'Kemampuan mengikuti alur ini yang membuat TypeScript terasa membantu alih-alih mengganggu. Kamu tidak perlu menuliskan tipe di mana-mana, sebab ia menyimpulkan sendiri dari pemeriksaan yang sudah kamu tulis. Blok `if (el === null) return` bukan tambahan demi TypeScript, melainkan pemeriksaan yang memang seharusnya ada, dan TypeScript sekadar memanfaatkannya.',
       ),
       p(
-        'Perlu ditegaskan satu hal yang sering disalahpahami, yaitu **seluruh tipe hilang saat build**. Tidak ada satu pun pemeriksaan tipe yang berjalan di peramban. Data yang datang dari server tetap bisa berbentuk apa saja, dan menyatakan tipenya tidak mengubah itu. Untuk data dari luar, kamu tetap butuh validasi saat berjalan seperti dibahas di Bab 5.',
+        'Perlu ditegaskan satu hal yang sering disalahpahami, yaitu **seluruh tipe hilang saat build**. Tidak ada satu pun pemeriksaan tipe yang berjalan di browser. Data yang datang dari server tetap bisa berbentuk apa saja, dan menyatakan tipenya tidak mengubah itu. Untuk data dari luar, kamu tetap butuh validasi saat berjalan seperti dibahas di Bab 5.',
       ),
       callout(
         'info',
         'TypeScript tidak memperlambat apa pun saat berjalan',
-        'Berkas TypeScript diubah menjadi JavaScript biasa dengan seluruh anotasi tipe dihapus, dan itulah yang dijalankan. Yang bertambah hanya waktu build. Karena itu pertanyaan apakah TypeScript membuat aplikasi lebih lambat tidak punya arti, sebab keluarannya identik dengan JavaScript yang akan kamu tulis sendiri.',
+        'File TypeScript diubah menjadi JavaScript biasa dengan seluruh anotasi tipe dihapus, dan itulah yang dijalankan. Yang bertambah hanya waktu build. Karena itu pertanyaan apakah TypeScript membuat aplikasi lebih lambat tidak punya arti, sebab keluarannya identik dengan JavaScript yang akan kamu tulis sendiri.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -2099,14 +2108,14 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Urutan belajar yang jarang membuat frustrasi',
-        'Mulai dari tiga hal saja, yaitu tipe dasar pada parameter dan nilai kembalian fungsi, `type` untuk bentuk object, dan union teks untuk nilai yang pilihannya terbatas. Ketiganya sudah menutup sebagian besar kebutuhan sehari-hari. Generik, tipe kondisional, dan tipe pemetaan bisa menunggu sampai kamu benar-benar bertemu masalah yang membutuhkannya.',
+        'Mulai dari tiga hal saja, yaitu tipe dasar pada parameter dan nilai kembalian fungsi, `type` untuk bentuk object, dan union teks untuk nilai yang pilihannya terbatas. Ketiganya sudah menutup sebagian besar kebutuhan sehari-hari. Generik, tipe kondisional, dan mapped type bisa menunggu sampai kamu benar-benar bertemu masalah yang membutuhkannya.',
       ),
       divider,
       h2('Rangkuman'),
       ul(
         'Tipe dihapus saat build — tidak ada biaya saat berjalan.',
         'Biarkan inferensi bekerja; anotasi di batas fungsi dan data dari luar.',
-        '`type` dan `interface` setara untuk objek; union hanya bisa dengan `type`.',
+        '`type` dan `interface` hampir setara untuk object. Union hanya bisa ditulis dengan `type`.',
         'Discriminated union membuat kombinasi keadaan yang mustahil jadi tidak bisa ditulis.',
         '`unknown` untuk yang belum diketahui; `any` mematikan seluruh pemeriksaan.',
       ),
@@ -2133,7 +2142,7 @@ export const lessons: LessonDraft[] = [
           label: 'Generics',
           href: 'https://www.typescriptlang.org/docs/handbook/2/generics.html',
           source: 'TypeScript',
-          note: 'Cara membuat tipe masukan mengalir ke keluaran, dipakai lagi di Sub-bab 6.9.',
+          note: 'Cara membuat tipe masukan mengalir ke keluaran, dipakai lagi di Sub-bab 9.9.',
         },
         {
           label: 'tsconfig — strict',
@@ -2149,18 +2158,18 @@ export const lessons: LessonDraft[] = [
     'tsx-vs-jsx',
     '`.tsx` vs `.jsx` — apa yang berubah',
     21,
-    'Perbedaan konkret di berkas, tooling, dan pengalaman menulis.',
+    'Perbedaan konkret di file, tooling, dan pengalaman menulis.',
     [
       terms(
         {
           term: '.tsx',
           meaning:
-            'Ekstensi berkas untuk **TypeScript yang berisi JSX**. Ekstensinya wajib `.tsx`, bukan `.ts` — di berkas `.ts` biasa, tanda `<` di awal justru ditafsirkan sebagai sesuatu yang lain dan menghasilkan error sintaks yang membingungkan.',
+            'Ekstensi file untuk **TypeScript yang berisi JSX**. Ekstensinya wajib `.tsx`, bukan `.ts` — di file `.ts` biasa, tanda `<` di awal justru ditafsirkan sebagai sesuatu yang lain dan menghasilkan error sintaks yang membingungkan.',
         },
         {
           term: '.jsx',
           meaning:
-            'Ekstensi untuk **JavaScript yang berisi JSX**. Sebenarnya `.js` pun bekerja di kebanyakan alat build modern, tapi `.jsx` memberi sinyal jelas kepada pembaca dan editor bahwa berkas ini berisi tampilan.',
+            'Ekstensi untuk **JavaScript yang berisi JSX**. Sebenarnya `.js` pun bekerja di kebanyakan alat build modern, tapi `.jsx` memberi sinyal jelas kepada pembaca dan editor bahwa file ini berisi tampilan.',
         },
         {
           term: 'compile-time',
@@ -2170,27 +2179,27 @@ export const lessons: LessonDraft[] = [
         {
           term: 'type error',
           meaning:
-            'Kesalahan yang **ditemukan sebelum kode dijalankan** — salah nama prop, prop wajib yang lupa diisi, atau tipe yang tidak cocok. Di berkas `.jsx` ketiganya baru ketahuan saat halaman dibuka; di `.tsx` ketiganya bergaris merah saat kamu mengetik.',
+            'Kesalahan yang **ditemukan sebelum kode dijalankan** — salah nama prop, prop wajib yang lupa diisi, atau tipe yang tidak cocok. Di file `.jsx` ketiganya baru ketahuan saat halaman dibuka; di `.tsx` ketiganya bergaris merah saat kamu mengetik.',
         },
         {
           term: 'autocomplete',
           meaning:
-            'Saran otomatis dari editor saat kamu mengetik. Ini manfaat TSX yang paling terasa sehari-hari dan paling sering diremehkan: mengetik `<Kartu ` langsung menampilkan daftar prop yang tersedia beserta tipenya, tanpa perlu membuka berkas komponennya.',
+            'Saran otomatis dari editor saat kamu mengetik. Ini manfaat TSX yang paling terasa sehari-hari dan paling sering diremehkan: mengetik `<Kartu ` langsung menampilkan daftar prop yang tersedia beserta tipenya, tanpa perlu membuka file komponennya.',
         },
         {
           term: 'tsconfig.json',
           meaning:
-            'Berkas konfigurasi TypeScript. Untuk TSX, kuncinya adalah opsi `jsx` — nilai `react-jsx` mengaktifkan runtime otomatis sehingga kamu tidak perlu mengimpor `React` di setiap berkas.',
+            'File konfigurasi TypeScript. Untuk TSX, kuncinya adalah opsi `jsx` — nilai `react-jsx` mengaktifkan runtime otomatis sehingga kamu tidak perlu mengimpor `React` di setiap file.',
         },
         {
           term: 'vue-tsc / tsc',
           meaning:
-            '`tsc` adalah pemeriksa tipe resmi TypeScript, dijalankan dengan `tsc --noEmit` untuk memeriksa tanpa menghasilkan berkas. Perlu diketahui: **alat build seperti Vite dan SWC hanya membuang tipe tanpa memeriksanya**, jadi pemeriksaan sungguhan harus dijalankan terpisah — dan itulah kenapa project ini punya skrip `type-check` sendiri.',
+            '`tsc` adalah pemeriksa tipe resmi TypeScript, dijalankan dengan `tsc --noEmit` untuk memeriksa tanpa menghasilkan file. Perlu diketahui: **alat build seperti Vite dan SWC hanya membuang tipe tanpa memeriksanya**, jadi pemeriksaan sungguhan harus dijalankan terpisah — dan itulah kenapa project ini punya skrip `type-check` sendiri.',
         },
         {
           term: 'migrasi bertahap',
           meaning:
-            'TypeScript bisa dipakai **berkas per berkas**. `.jsx` dan `.tsx` boleh hidup berdampingan dalam satu project, sehingga kamu tidak perlu mengubah semuanya sekaligus. Ini yang membuat perpindahan pada project berjalan tetap masuk akal.',
+            'TypeScript bisa dipakai **file per file**. `.jsx` dan `.tsx` boleh hidup berdampingan dalam satu project, sehingga kamu tidak perlu mengubah semuanya sekaligus. Ini yang membuat perpindahan pada project berjalan tetap masuk akal.',
         },
       ),
 
@@ -2233,7 +2242,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Bandingkan keduanya, karena **badan komponennya sama persis** baris demi baris. Yang ditambahkan versi `.tsx` hanya empat baris `type Props` dan satu anotasi `: Props` di parameter, dan dari situ seluruh perbedaan di tabel berikut mengalir. Perhatikan destructuring `{ judul, jumlah }` tidak berubah sama sekali, sebab anotasinya ditempelkan pada **polanya** alih-alih pada tiap variabel. Efeknya bekerja dua arah. Di dalam komponen, TypeScript tahu `jumlah` adalah angka sehingga memanggil `jumlah.toUpperCase()` ditolak. Di luar, pemanggil yang menulis `<Kartu judull="A" />` mendapat error saat mengetik alih-alih komponen yang diam-diam menampilkan `undefined`. Empat baris itu juga menjadi dokumentasi yang tidak bisa basi, sebab siapa pun yang membuka berkas ini langsung tahu prop apa yang diterima tanpa membaca isinya.',
+        'Bandingkan keduanya, karena **isi komponennya sama persis** baris demi baris. Yang ditambahkan versi `.tsx` hanya empat baris `type Props` dan satu anotasi `: Props` di parameter, dan dari situ seluruh perbedaan di tabel berikut mengalir. Perhatikan destructuring `{ judul, jumlah }` tidak berubah sama sekali, sebab anotasinya ditempelkan pada **polanya** alih-alih pada tiap variabel. Efeknya bekerja dua arah. Di dalam komponen, TypeScript tahu `jumlah` adalah angka sehingga memanggil `jumlah.toUpperCase()` ditolak. Di luar, pemanggil yang menulis `<Kartu judull="A" />` mendapat error saat mengetik alih-alih komponen yang diam-diam menampilkan `undefined`. Empat baris itu juga menjadi dokumentasi yang tidak bisa basi, sebab siapa pun yang membuka file ini langsung tahu prop apa yang diterima tanpa membaca isinya.',
       ),
 
       h2('Apa yang benar-benar berubah'),
@@ -2251,7 +2260,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'JSX butuh ekstensi `.tsx`, bukan `.ts`',
-        'Berkas `.ts` tidak mengizinkan sintaks JSX sama sekali. Ini kesalahan pertama yang hampir semua orang temui saat pindah.',
+        'File `.ts` tidak mengizinkan sintaks JSX sama sekali. Ini kesalahan pertama yang hampir semua orang temui saat pindah.',
       ),
 
       h2('Satu perbedaan sintaks yang nyata'),
@@ -2275,7 +2284,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Masalahnya murni soal tanda kurung siku yang punya **dua arti** di berkas `.tsx`, yaitu pembuka generic dan pembuka tag JSX. Di berkas `.ts` tidak ada JSX, jadi `<T>` tidak ambigu. Begitu berkasnya `.tsx`, pengurai melihat `<T>` di posisi awal ekspresi dan menyimpulkan kamu sedang membuka elemen bernama `T`, lalu mengeluh karena tidak ada penutupnya. Koma pada `<T,>` menyelesaikannya dengan cara yang sederhana, sebab tag JSX tidak pernah memuat koma sehingga kehadirannya cukup memberi tahu pengurai bahwa ini generic. Cara kedua sering lebih enak dibaca, karena **function declaration tidak pernah ambigu** sebab `<T>` di sana muncul setelah nama fungsi alih-alih di posisi awal ekspresi. Kalau kamu bertemu error JSX yang aneh pada arrow function generic, penyebabnya hampir selalu ini.',
+        'Masalahnya murni soal tanda kurung siku yang punya **dua arti** di file `.tsx`, yaitu pembuka generic dan pembuka tag JSX. Di file `.ts` tidak ada JSX, jadi `<T>` tidak ambigu. Begitu file-nya `.tsx`, pengurai melihat `<T>` di posisi awal ekspresi dan menyimpulkan kamu sedang membuka elemen bernama `T`, lalu mengeluh karena tidak ada penutupnya. Koma pada `<T,>` menyelesaikannya dengan cara yang sederhana, sebab tag JSX tidak pernah memuat koma sehingga kehadirannya cukup memberi tahu pengurai bahwa ini generic. Cara kedua sering lebih enak dibaca, karena **function declaration tidak pernah ambigu** sebab `<T>` di sana muncul setelah nama fungsi alih-alih di posisi awal ekspresi. Kalau kamu bertemu error JSX yang aneh pada arrow function generic, penyebabnya hampir selalu ini.',
       ),
 
       h2('Konfigurasi minimum'),
@@ -2293,7 +2302,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'tsconfig.json' },
       ),
       p(
-        'Tiga opsi ini sudah cukup untuk memulai, dan masing-masing menentukan hal yang berbeda. `"jsx": "react-jsx"` memilih **automatic runtime** dari sub-bab kompilasi — inilah baris yang membuat `import React` tidak lagi diperlukan di tiap berkas. `"strict": true` sebenarnya bukan satu opsi melainkan sakelar untuk sekelompok pemeriksaan sekaligus, dan yang paling terasa di antaranya adalah `strictNullChecks`, yang memaksa kamu menangani kemungkinan `null` alih-alih menemukannya sebagai `TypeError` di produksi. `"noUncheckedIndexedAccess"` menambahkan satu lapis lagi: membaca `arr[0]` menghasilkan tipe `T | undefined`, karena array kosong memang tidak punya elemen pertama. Opsi terakhir ini kadang terasa cerewet, tapi ia menutup sekelas bug yang selama ini hanya muncul pada data yang kebetulan kosong.',
+        'Tiga opsi ini sudah cukup untuk memulai, dan masing-masing menentukan hal yang berbeda. `"jsx": "react-jsx"` memilih **automatic runtime** dari sub-bab kompilasi — inilah baris yang membuat `import React` tidak lagi diperlukan di tiap file. `"strict": true` sebenarnya bukan satu opsi melainkan sakelar untuk sekelompok pemeriksaan sekaligus, dan yang paling terasa di antaranya adalah `strictNullChecks`, yang memaksa kamu menangani kemungkinan `null` alih-alih menemukannya sebagai `TypeError` di produksi. `"noUncheckedIndexedAccess"` menambahkan satu lapis lagi: membaca `arr[0]` menghasilkan tipe `T | undefined`, karena array kosong memang tidak punya elemen pertama. Opsi terakhir ini kadang terasa cerewet, tapi ia menutup sekelas bug yang selama ini hanya muncul pada data yang kebetulan kosong.',
       ),
       callout(
         'tip',
@@ -2303,16 +2312,16 @@ export const lessons: LessonDraft[] = [
 
       h2('Yang TIDAK berubah'),
       ul(
-        'Semua aturan JSX dari sub-bab 6.2 tetap sama persis.',
+        'Semua aturan JSX dari sub-bab 9.2 tetap sama persis.',
         'Kode yang berjalan identik — tipe dihapus saat build.',
         'Tidak ada biaya performa saat aplikasi berjalan.',
-        'Berkas `.jsx` dan `.tsx` bisa hidup berdampingan dalam satu project.',
+        'File `.jsx` dan `.tsx` bisa hidup berdampingan dalam satu project.',
       ),
 
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Project yang kamu warisi berisi dua ratus berkas `.jsx` tanpa satu pun tipe. Tim memutuskan pindah ke TypeScript, dan usulan pertama yang muncul adalah menulis ulang semuanya dalam satu sprint. Setelah dua minggu, separuh berkas sudah diubah, aplikasinya tidak bisa dijalankan sama sekali karena impor antar-berkas saling tidak cocok, dan tidak ada satu pun fitur baru yang dikerjakan.',
+        'Project yang kamu warisi berisi dua ratus file `.jsx` tanpa satu pun tipe. Tim memutuskan pindah ke TypeScript, dan usulan pertama yang muncul adalah menulis ulang semuanya dalam satu sprint. Setelah dua minggu, separuh file sudah diubah, aplikasinya tidak bisa dijalankan sama sekali karena impor antar-file saling tidak cocok, dan tidak ada satu pun fitur baru yang dikerjakan.',
       ),
       p(
         'Perpindahan yang berhasil hampir selalu bertahap, dan yang memungkinkan itu adalah TypeScript sengaja dirancang bisa hidup berdampingan dengan JavaScript di project yang sama.',
@@ -2323,10 +2332,10 @@ export const lessons: LessonDraft[] = [
         {
           "compilerOptions": {
             "strict": true,
-            "allowJs": true,          // berkas .js tetap ikut dibaca
+            "allowJs": true,          // file .js tetap ikut dibaca
             "checkJs": false,         // tapi belum diperiksa tipenya
-            "jsx": "react-jsx",       // mode automatic, lihat Sub-bab 6.4
-            "noEmit": true,           // alat pembangun yang menghasilkan berkasnya
+            "jsx": "react-jsx",       // mode automatic, lihat Sub-bab 9.4
+            "noEmit": true,           // build tool yang menghasilkan file-nya
             "moduleResolution": "bundler"
           },
           "include": ["src"]
@@ -2335,20 +2344,20 @@ export const lessons: LessonDraft[] = [
         { filename: 'tsconfig.json — susunan untuk perpindahan bertahap' },
       ),
       p(
-        'Kombinasi `allowJs` benar dan `checkJs` salah adalah kuncinya. Berkas `.js` dan `.jsx` yang lama tetap bisa diimpor dari berkas `.ts` dan `.tsx` yang baru, dan keduanya hidup berdampingan tanpa satu pun error dari berkas lama. Kamu bisa mengubah satu berkas per hari, dan aplikasinya tetap berjalan sepanjang prosesnya.',
+        'Kombinasi `allowJs` benar dan `checkJs` salah adalah kuncinya. File `.js` dan `.jsx` yang lama tetap bisa diimpor dari file `.ts` dan `.tsx` yang baru, dan keduanya hidup berdampingan tanpa satu pun error dari file lama. Kamu bisa mengubah satu file per hari, dan aplikasinya tetap berjalan sepanjang prosesnya.',
       ),
       code(
         'text',
         `
         Urutan perpindahan yang jarang menyakitkan:
 
-        1. Berkas yang TIDAK punya ketergantungan, yaitu fungsi bantu murni.
+        1. File yang TIDAK punya ketergantungan, yaitu fungsi bantu murni.
            Contoh: format rupiah, hitung ongkir, validasi email.
 
-        2. Berkas tipe bersama, yaitu bentuk data yang dipakai banyak tempat.
+        2. File tipe bersama, yaitu bentuk data yang dipakai banyak tempat.
            Contoh: type Produk, type Pesanan, type Pengguna.
 
-        3. Komponen daun, yaitu yang tidak merender komponen lain.
+        3. Leaf component, yaitu yang tidak merender komponen lain.
            Contoh: Badge, Lencana, Tombol.
 
         4. Komponen menengah, lalu naik terus sampai halaman.
@@ -2358,30 +2367,30 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dari dalam ke luar, sebab tipe mengalir dari yang dipakai ke pemakainya.' },
       ),
       p(
-        'Urutan dari dalam ke luar itu bukan selera. Kalau kamu mulai dari halaman, seluruh komponen yang ia pakai masih tanpa tipe, sehingga propsnya bertipe `any` dan kamu tidak mendapat jaminan apa pun. Kalau kamu mulai dari daun, tiap berkas yang diubah langsung memberi manfaat kepada seluruh pemakainya, dan pemakainya menjadi lebih mudah diubah berikutnya.',
+        'Urutan dari dalam ke luar itu bukan selera. Kalau kamu mulai dari halaman, seluruh komponen yang ia pakai masih tanpa tipe, sehingga propsnya bertipe `any` dan kamu tidak mendapat jaminan apa pun. Kalau kamu mulai dari daun, tiap file yang diubah langsung memberi manfaat kepada seluruh pemakainya, dan pemakainya menjadi lebih mudah diubah berikutnya.',
       ),
       code(
         'ts',
         `
         // Dua ekstensi, dua aturan yang berbeda.
 
-        // Berkas .ts: tanda kurung sudut berarti penegasan tipe.
+        // File .ts: tanda kurung sudut berarti type assertion.
         const el = document.querySelector('#x') as HTMLInputElement;
         const lama = <HTMLInputElement>document.querySelector('#x');   // bentuk lama, sah di .ts
 
-        // Berkas .tsx: bentuk lama itu TIDAK BISA dipakai,
+        // File .tsx: bentuk lama itu TIDAK BISA dipakai,
         // sebab tanda kurung sudut sudah berarti JSX.
         // Hanya 'as' yang tersedia.
         `,
         { caption: 'Inilah satu-satunya perbedaan sintaks yang benar-benar berarti.' },
       ),
       p(
-        'Aturan memilih ekstensinya sederhana, yaitu pakai `.tsx` kalau berkasnya berisi JSX, dan `.ts` kalau tidak. Menamai berkas tanpa JSX sebagai `.tsx` tidak merusak apa pun, dan hanya membuat bentuk penegasan bergaya kurung sudut tidak tersedia. Karena bentuk itu memang sudah jarang dipakai, sebagian tim memakai `.tsx` untuk semuanya demi keseragaman.',
+        'Aturan memilih ekstensinya sederhana, yaitu pakai `.tsx` kalau file-nya berisi JSX, dan `.ts` kalau tidak. Menamai file tanpa JSX sebagai `.tsx` tidak merusak apa pun, dan hanya membuat bentuk penegasan bergaya kurung sudut tidak tersedia. Karena bentuk itu memang sudah jarang dipakai, sebagian tim memakai `.tsx` untuk semuanya demi keseragaman.',
       ),
       callout(
         'warning',
         'Jangan menyalakan `checkJs` di tengah perpindahan',
-        'Opsi itu membuat seluruh berkas `.js` lama ikut diperiksa, dan pada project dua ratus berkas hasilnya bisa ribuan error sekaligus. Itu membuat keluaran `tsc` tidak berguna sebab error yang benar-benar baru tenggelam di antaranya. Nyalakan di akhir, atau nyalakan per berkas dengan komentar `// @ts-check` di berkas yang sudah siap.',
+        'Opsi itu membuat seluruh file `.js` lama ikut diperiksa, dan pada project dua ratus file hasilnya bisa ribuan error sekaligus. Itu membuat keluaran `tsc` tidak berguna sebab error yang benar-benar baru tenggelam di antaranya. Nyalakan di akhir, atau nyalakan per file dengan komentar `// @ts-check` di file yang sudah siap.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -2394,25 +2403,26 @@ export const lessons: LessonDraft[] = [
         import { formatRupiah } from './format';
 
         error TS7016: Could not find a declaration file for module './format'.
-        '/src/format.js' implicitly has an 'any' type.
+        '/home/kamu/project/src/format.js' implicitly has an 'any' type.
         `,
-        { caption: 'Berkas `.js` diimpor dari berkas bertipe, dan `allowJs` belum aktif.' },
+        { caption: 'File `.js` diimpor dari file bertipe, dan `allowJs` belum aktif.' },
       ),
       p(
-        'Pesannya menyebut `implicitly has an any type`, dan itu justru menjelaskan apa yang hilang. Tanpa `allowJs`, TypeScript tidak tahu apa pun tentang berkas itu. Perbaikannya menyalakan `allowJs`, dan setelah itu TypeScript akan menyimpulkan tipe dari isi berkas `.js`-nya, yang biasanya sudah cukup baik untuk perpindahan bertahap.',
+        'Pesannya menyebut `implicitly has an any type`, dan itu justru menjelaskan apa yang hilang. Tanpa `allowJs`, TypeScript tidak tahu apa pun tentang file itu. Perbaikannya menyalakan `allowJs`, dan setelah itu TypeScript akan menyimpulkan tipe dari isi file `.js`-nya, yang biasanya sudah cukup baik untuk perpindahan bertahap.',
       ),
       code(
         'text',
         `
-        // Di dalam berkas .tsx:
+        // Di dalam file .tsx:
         const el = <HTMLInputElement>document.querySelector('#x');
 
-        error: Unterminated JSX contents.
+        error TS17008: JSX element 'HTMLInputElement' has no corresponding closing tag.
+        error TS1005: '</' expected.
         `,
-        { caption: 'Penegasan bergaya kurung sudut dipakai di berkas `.tsx`.' },
+        { caption: 'Penegasan bergaya kurung sudut dipakai di file `.tsx`.' },
       ),
       p(
-        'Di berkas `.tsx`, tanda kurung sudut selalu diartikan sebagai awal JSX, sehingga penerjemah mencari tag penutup yang tidak pernah ada. Pesannya menyebut JSX walaupun kamu tidak bermaksud menulis JSX sama sekali, dan itu yang membingungkan. Ganti menjadi bentuk `as`, dan itu satu-satunya jalan di berkas `.tsx`.',
+        'Di file `.tsx`, tanda kurung sudut selalu diartikan sebagai awal JSX, sehingga penerjemah mencari tag penutup yang tidak pernah ada. Pesannya menyebut JSX walaupun kamu tidak bermaksud menulis JSX sama sekali, dan itu yang membingungkan. Ganti menjadi bentuk `as`, dan itu satu-satunya jalan di file `.tsx`.',
       ),
       code(
         'text',
@@ -2422,7 +2432,7 @@ export const lessons: LessonDraft[] = [
 
         # Tidak ada error, sebab Kartu.jsx belum bertipe.
         `,
-        { caption: 'Komponen dari berkas tanpa tipe menerima prop apa saja.' },
+        { caption: 'Komponen dari file tanpa tipe menerima prop apa saja.' },
       ),
       p(
         'Ini yang perlu dipahami sebagai batas manfaat perpindahan bertahap. Selama komponennya masih `.jsx`, propsnya bertipe `any` dan tidak ada satu pun pemeriksaan. Kamu tidak salah, dan kamu juga belum mendapat manfaat apa pun untuk bagian itu. Ini alasan urutan dari dalam ke luar penting, sebab ia memaksimalkan bagian yang sudah terlindungi lebih awal.',
@@ -2443,18 +2453,18 @@ export const lessons: LessonDraft[] = [
         [
           [
             '`Could not find a declaration file for module`',
-            'Berkas `.js` diimpor tanpa `allowJs`',
+            'File `.js` diimpor tanpa `allowJs`',
             'Nyalakan `allowJs` di `tsconfig.json`',
           ],
           [
-            '`Unterminated JSX contents` pada penegasan tipe',
-            'Bentuk kurung sudut dipakai di berkas `.tsx`',
+            '`JSX element ... has no corresponding closing tag` pada type assertion',
+            'Bentuk kurung sudut dipakai di file `.tsx`',
             'Ganti menjadi bentuk `as`',
           ],
           [
             'Komponen menerima prop yang salah tanpa error',
-            'Berkas komponennya masih tanpa tipe',
-            'Ubah berkasnya, dan utamakan komponen daun lebih dulu',
+            'File komponennya masih tanpa tipe',
+            'Ubah file-nya, dan utamakan leaf component lebih dulu',
           ],
           [
             '`Cannot find module ... or its corresponding type declarations`',
@@ -2464,7 +2474,7 @@ export const lessons: LessonDraft[] = [
           [
             'Ribuan error muncul sekaligus',
             '`checkJs` dinyalakan di tengah perpindahan',
-            'Matikan, dan nyalakan per berkas dengan `// @ts-check`',
+            'Matikan, dan nyalakan per file dengan `// @ts-check`',
           ],
         ],
       ),
@@ -2477,19 +2487,19 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Mengubah seluruh berkas dalam satu perubahan besar',
+            'Mengubah seluruh file dalam satu perubahan besar',
             'Sekalian selesai',
             'Aplikasinya rusak di tengah jalan, tinjauan kodenya mustahil, dan tidak ada fitur yang jalan selama itu. Ubah bertahap',
           ],
           [
             'Mulai dari halaman atau komponen paling atas',
             'Itu yang paling terlihat',
-            'Seluruh yang ia pakai masih tanpa tipe, jadi manfaatnya kecil. Mulai dari fungsi bantu dan komponen daun',
+            'Seluruh yang ia pakai masih tanpa tipe, jadi manfaatnya kecil. Mulai dari fungsi bantu dan leaf component',
           ],
           [
-            'Menyebar `any` supaya berkasnya cepat lolos',
+            'Menyebar `any` supaya file-nya cepat lolos',
             'Yang penting sudah `.ts`',
-            'Berkas itu terlihat sudah diubah padahal tidak memberi jaminan apa pun, dan tidak ada yang akan kembali memperbaikinya',
+            'File itu terlihat sudah diubah padahal tidak memberi jaminan apa pun, dan tidak ada yang akan kembali memperbaikinya',
           ],
           [
             'Menyalakan seluruh opsi ketat sekaligus di project lama',
@@ -2497,7 +2507,7 @@ export const lessons: LessonDraft[] = [
             'Ribuan error sekaligus membuat keluarannya tidak berguna. Nyalakan bertahap, dan `strictNullChecks` dulu karena dampaknya paling besar',
           ],
           [
-            'Menamai berkas tanpa JSX sebagai `.tsx`',
+            'Menamai file tanpa JSX sebagai `.tsx`',
             'Supaya seragam',
             'Sah dan tidak merusak apa pun, hanya bentuk penegasan kurung sudut tidak tersedia. Ini keputusan gaya, bukan kebenaran',
           ],
@@ -2513,8 +2523,8 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'tip',
-        'Ukuran keberhasilan perpindahan bukan jumlah berkas',
-        'Yang layak diukur adalah berapa persen berkas yang bebas dari `any`, dan apakah `strict` sudah aktif. Project dengan dua ratus berkas `.ts` yang penuh `any` mendapat manfaat lebih sedikit daripada project dengan lima puluh berkas bertipe rapi. Ubah lebih sedikit, dan ubah dengan benar.',
+        'Ukuran keberhasilan perpindahan bukan jumlah file',
+        'Yang layak diukur adalah berapa persen file yang bebas dari `any`, dan apakah `strict` sudah aktif. Project dengan dua ratus file `.ts` yang penuh `any` mendapat manfaat lebih sedikit daripada project dengan lima puluh file bertipe rapi. Ubah lebih sedikit, dan ubah dengan benar.',
       ),
       divider,
       h2('Rangkuman'),
@@ -2536,7 +2546,7 @@ export const lessons: LessonDraft[] = [
           label: 'JSX in TypeScript',
           href: 'https://www.typescriptlang.org/docs/handbook/jsx.html',
           source: 'TypeScript',
-          note: 'Alasan berkas harus berekstensi `.tsx` dan kenapa arrow generic butuh koma tambahan.',
+          note: 'Alasan file harus berekstensi `.tsx` dan kenapa arrow generic butuh koma tambahan.',
         },
         {
           label: 'Using TypeScript',
@@ -2650,7 +2660,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Yang baru di sini adalah `children` sebagai **prop biasa yang perlu ditipekan**, dan itu masuk akal setelah sub-bab kompilasi menunjukkan bahwa isi di antara tag memang berakhir sebagai field bernama `children`. Tipenya `ReactNode` yang sengaja luas, karena isi sebuah komponen bisa apa saja, mulai dari elemen JSX, string, angka, array dari semuanya, bahkan `null` saat pemanggil memilih tidak mengisi apa-apa. Di dalam badan komponen, `{children}` cukup ditaruh di posisi yang kamu inginkan, sebab komponen ini tidak perlu tahu apa isinya. Perhatikan `children` harus ditulis di `Props` seperti prop lain, karena ia **tidak lagi ditambahkan otomatis** sejak tipe React 18, dan itulah alasan utama `React.FC` di kotak peringatan bawah kehilangan daya tariknya.',
+        'Yang baru di sini adalah `children` sebagai **prop biasa yang perlu ditipekan**, dan itu masuk akal setelah sub-bab kompilasi menunjukkan bahwa isi di antara tag memang berakhir sebagai field bernama `children`. Tipenya `ReactNode` yang sengaja luas, karena isi sebuah komponen bisa apa saja, mulai dari elemen JSX, string, angka, array dari semuanya, bahkan `null` saat pemanggil memilih tidak mengisi apa-apa. Di dalam isi komponen, `{children}` cukup ditaruh di posisi yang kamu inginkan, sebab komponen ini tidak perlu tahu apa isinya. Perhatikan `children` harus ditulis di `Props` seperti prop lain, karena ia **tidak lagi ditambahkan otomatis** sejak tipe React 18, dan itulah alasan utama `React.FC` di kotak peringatan bawah kehilangan daya tariknya.',
       ),
       table(
         ['Tipe', 'Menerima'],
@@ -2826,7 +2836,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Pakai `type` untuk props, dan simpan `interface` untuk kasus khusus',
-        'Keduanya hampir selalu bisa dipakai bergantian untuk props. `type` bisa menyatakan union dan gabungan dengan `&`, sedangkan `interface` bisa ditambahi dari berkas lain. Kemampuan ditambahi itu justru sering tidak diinginkan untuk props komponen, sebab ia berarti tipe komponenmu bisa diubah dari luar. Sebagian besar tim memakai `type` sebagai bawaan.',
+        'Keduanya hampir selalu bisa dipakai bergantian untuk props. `type` bisa menyatakan union dan gabungan dengan `&`, sedangkan `interface` bisa ditambahi dari file lain. Kemampuan ditambahi itu justru sering tidak diinginkan untuk props komponen, sebab ia berarti tipe komponenmu bisa diubah dari luar. Sebagian besar tim memakai `type` sebagai bawaan.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -2864,8 +2874,8 @@ export const lessons: LessonDraft[] = [
         <Kartu judul="x" jumlah={1} onKlik={() => {}} warna="merah" />
 
         error TS2322: Type '{ judul: string; jumlah: number; onKlik: () => void;
-        warna: string; }' is not assignable to type 'Props'.
-          Property 'warna' does not exist on type 'Props'.
+        warna: string; }' is not assignable to type 'IntrinsicAttributes & Props'.
+          Property 'warna' does not exist on type 'IntrinsicAttributes & Props'.
         `,
         { caption: 'Prop yang tidak dikenal ditolak.' },
       ),
@@ -2958,7 +2968,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        "Baris terakhir memberi manfaat yang langsung terasa saat mengetik kode. Dengan `status: 'draf' | 'terbit' | 'arsip'`, editor akan menawarkan ketiga pilihannya begitu kamu mengetik `status=`, dan salah ketik ditolak sebelum berkasnya disimpan. Dengan `status: string`, tidak ada bantuan apa pun dan `'terbitt'` diterima tanpa suara. Selisih usahanya nol, dan selisih manfaatnya besar.",
+        "Baris terakhir memberi manfaat yang langsung terasa saat mengetik kode. Dengan `status: 'draf' | 'terbit' | 'arsip'`, editor akan menawarkan ketiga pilihannya begitu kamu mengetik `status=`, dan salah ketik ditolak sebelum file-nya disimpan. Dengan `status: string`, tidak ada bantuan apa pun dan `'terbitt'` diterima tanpa suara. Selisih usahanya nol, dan selisih manfaatnya besar.",
       ),
       callout(
         'info',
@@ -3172,7 +3182,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Ini pemakaian `useRef` yang kedua dan sering tidak disangka, yaitu **wadah untuk nilai yang bertahan antar-render tapi tidak memicu re-render**. Bedanya dengan state penting, sebab mengubah state menggambar ulang komponen sedangkan mengubah `ref.current` tidak. Karena itu ref cocok untuk hal-hal yang tidak perlu terlihat di layar, seperti id timer atau penghitung untuk keperluan internal. Tipe `ReturnType<typeof setTimeout>` dipakai alih-alih `number` karena `setTimeout` mengembalikan jenis nilai yang berbeda di browser dan di Node, dan menuliskannya begitu membuat kodenya benar di keduanya tanpa menebak. Untuk `hitungRef`, tipenya tidak perlu disebut sama sekali, sebab nilai awal `0` sudah cukup untuk disimpulkan sebagai `number`.',
+        'Ini pemakaian `useRef` yang kedua dan sering tidak disangka, yaitu **wadah untuk nilai yang bertahan antar-render tapi tidak memicu re-render**. Bedanya dengan state penting, sebab mengubah state merender ulang komponen sedangkan mengubah `ref.current` tidak. Karena itu ref cocok untuk hal-hal yang tidak perlu terlihat di layar, seperti id timer atau penghitung untuk keperluan internal. Tipe `ReturnType<typeof setTimeout>` dipakai alih-alih `number` karena `setTimeout` mengembalikan jenis nilai yang berbeda di browser dan di Node, dan menuliskannya begitu membuat kodenya benar di keduanya tanpa menebak. Untuk `hitungRef`, tipenya tidak perlu disebut sama sekali, sebab nilai awal `0` sudah cukup untuk disimpulkan sebagai `number`.',
       ),
 
       h2('React 19: `ref` jadi prop biasa'),
@@ -3282,7 +3292,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Bagian dalam kurung sudut adalah elemen tempat penangan dipasang.' },
       ),
       p(
-        'Cara termudah mengingatnya adalah dengan tidak menghafalnya. Tulis penangannya sebagai fungsi panah langsung di dalam JSX lebih dulu, arahkan kursor ke parameternya, dan editor akan menampilkan tipe yang tepat. Salin tipe itu kalau kamu ingin memindahkan fungsinya keluar. Ini cara yang jauh lebih cepat daripada mencari di dokumentasi, dan hasilnya selalu benar untuk versi React yang kamu pakai.',
+        'Cara termudah mengingatnya adalah dengan tidak menghafalnya. Tulis penangannya sebagai arrow function langsung di dalam JSX lebih dulu, arahkan kursor ke parameternya, dan editor akan menampilkan tipe yang tepat. Salin tipe itu kalau kamu ingin memindahkan fungsinya keluar. Ini cara yang jauh lebih cepat daripada mencari di dokumentasi, dan hasilnya selalu benar untuk versi React yang kamu pakai.',
       ),
       callout(
         'warning',
@@ -3304,7 +3314,7 @@ export const lessons: LessonDraft[] = [
         { caption: '`ref` belum terisi saat kode itu bisa berjalan.' },
       ),
       p(
-        'Ini bukan kerewelan TypeScript melainkan cerminan kenyataan. Nilai `ref` diisi React **setelah** komponen digambar, sehingga kode yang berjalan sebelum itu benar-benar akan mendapat `null`. Perbaikannya memakai `?.`, atau memeriksa dengan `if` kalau ada beberapa baris yang memakainya. Yang harus dihindari adalah tanda seru untuk memaksa TypeScript diam, sebab itu mengubah error yang jelas menjadi kegagalan saat berjalan.',
+        'Ini bukan kerewelan TypeScript melainkan cerminan kenyataan. Nilai `ref` diisi React **setelah** komponen dirender, sehingga kode yang berjalan sebelum itu benar-benar akan mendapat `null`. Perbaikannya memakai `?.`, atau memeriksa dengan `if` kalau ada beberapa baris yang memakainya. Yang harus dihindari adalah tanda seru untuk memaksa TypeScript diam, sebab itu mengubah error yang jelas menjadi kegagalan saat berjalan.',
       ),
       code(
         'text',
@@ -3316,7 +3326,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Penangan ditulis sebagai fungsi terpisah tanpa tipe.' },
       ),
       p(
-        'Kalau penangan ditulis langsung di dalam JSX sebagai fungsi panah, TypeScript menyimpulkan tipenya sendiri dari propnya dan kamu tidak perlu menulis apa pun. Begitu fungsinya dipindahkan keluar, hubungan itu putus dan tipenya harus dituliskan. Ini alasan praktis kenapa penangan pendek sering dibiarkan di dalam JSX, dan penangan panjang diberi tipe eksplisit saat dipindahkan.',
+        'Kalau penangan ditulis langsung di dalam JSX sebagai arrow function, TypeScript menyimpulkan tipenya sendiri dari propnya dan kamu tidak perlu menulis apa pun. Begitu fungsinya dipindahkan keluar, hubungan itu putus dan tipenya harus dituliskan. Ini alasan praktis kenapa penangan pendek sering dibiarkan di dalam JSX, dan penangan panjang diberi tipe eksplisit saat dipindahkan.',
       ),
       code(
         'text',
@@ -3325,7 +3335,7 @@ export const lessons: LessonDraft[] = [
           setNilai(e.currentTarget.value);
         }
 
-        error TS2339: Property 'value' does not exist on type 'HTMLElement'.
+        error TS2339: Property 'value' does not exist on type 'EventTarget & HTMLElement'.
         `,
         { caption: 'Tipe elemennya terlalu umum.' },
       ),
@@ -3338,13 +3348,12 @@ export const lessons: LessonDraft[] = [
         const ref = useRef<HTMLInputElement>();
         <input ref={ref} />
 
-        error TS2322: Type 'MutableRefObject<HTMLInputElement | undefined>'
-        is not assignable to type 'Ref<HTMLInputElement>'.
+        error TS2554: Expected 1 arguments, but got 0.
         `,
-        { caption: 'Nilai awal tidak diberikan, sehingga tipenya menyertakan `undefined`.' },
+        { caption: 'Sejak tipe React 19, `useRef` wajib diberi nilai awal.' },
       ),
       p(
-        'Perbedaan antara `useRef<T>(null)` dan `useRef<T>()` menghasilkan dua tipe yang berbeda, dan hanya yang pertama yang cocok untuk dipasang ke atribut `ref`. Aturan praktisnya, kalau `ref` akan dipasang ke elemen, selalu beri nilai awal `null`. Kalau `ref` dipakai untuk menyimpan nilai biasa seperti id timer, barulah nilai awal lain masuk akal.',
+        'Di tipe React 19, `useRef` tidak lagi bisa dipanggil tanpa argumen. Untuk `ref` yang dipasang ke elemen, nilai awalnya `null`, karena elemennya memang belum ada sebelum komponen digambar. Memberi `undefined` juga tidak menolong, sebab atribut `ref` pada elemen hanya menerima `RefObject` yang boleh berisi `null`, sehingga `useRef<HTMLInputElement>(undefined)` ditolak dengan TS2322. Aturan praktisnya, kalau `ref` akan dipasang ke elemen, selalu beri nilai awal `null`. Kalau `ref` dipakai untuk menyimpan nilai biasa seperti id timer, barulah nilai awal lain masuk akal.',
       ),
       table(
         ['Pesan error', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -3360,12 +3369,12 @@ export const lessons: LessonDraft[] = [
             'Tuliskan tipenya, misalnya `ChangeEvent<HTMLInputElement>`',
           ],
           [
-            "`Property 'value' does not exist on type 'HTMLElement'`",
+            "`Property 'value' does not exist on type 'EventTarget & HTMLElement'`",
             'Tipe elemen terlalu umum',
             'Sebut tipe elemen yang sebenarnya',
           ],
           [
-            '`MutableRefObject<... | undefined> is not assignable to Ref<...>`',
+            '`Expected 1 arguments, but got 0` pada `useRef`',
             '`useRef` dipanggil tanpa nilai awal',
             'Beri nilai awal `null` untuk `ref` yang dipasang ke elemen',
           ],
@@ -3585,7 +3594,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Koma pada `<T,>` bukan salah ketik',
-        'Di berkas `.tsx`, `<T>` sendirian dibaca sebagai awal tag JSX. Koma menghilangkan ambiguitas itu. Kalau kamu memakai `function` declaration alih-alih arrow, koma tidak diperlukan.',
+        'Di file `.tsx`, `<T>` sendirian dibaca sebagai awal tag JSX. Koma menghilangkan ambiguitas itu. Kalau kamu memakai `function` declaration alih-alih arrow, koma tidak diperlukan.',
       ),
 
       h2('Membatasi generic'),
@@ -3629,7 +3638,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Empat prop opsional yang berdiri sendiri-sendiri menghasilkan **enam belas kombinasi**, dan hanya empat di antaranya yang masuk akal. Baris terakhir adalah salah satu yang tidak, yaitu sedang memuat, sekaligus gagal, sekaligus punya data. TypeScript tidak protes sama sekali karena semua propnya opsional dan boleh diisi bersamaan, jadi tipe seperti ini **terlihat aman padahal tidak menjaga apa-apa**. Akibatnya beban pindah ke badan komponen, yang harus memeriksa urutan prioritas sendiri dengan rantai `if`, dan pemeriksaan itu mudah tertinggal saat keadaan kelima ditambahkan nanti. Ini bentuk umum dari masalah yang sama, sebab menyimpan satu keadaan sebagai beberapa nilai terpisah selalu membuka kemungkinan kombinasi yang tidak dimaksudkan siapa pun.',
+        'Empat prop opsional yang berdiri sendiri-sendiri menghasilkan **enam belas kombinasi**, dan hanya empat di antaranya yang masuk akal. Baris terakhir adalah salah satu yang tidak, yaitu sedang memuat, sekaligus gagal, sekaligus punya data. TypeScript tidak protes sama sekali karena semua propnya opsional dan boleh diisi bersamaan, jadi tipe seperti ini **terlihat aman padahal tidak menjaga apa-apa**. Akibatnya beban pindah ke isi komponen, yang harus memeriksa urutan prioritas sendiri dengan rantai `if`, dan pemeriksaan itu mudah tertinggal saat keadaan kelima ditambahkan nanti. Ini bentuk umum dari masalah yang sama, sebab menyimpan satu keadaan sebagai beberapa nilai terpisah selalu membuka kemungkinan kombinasi yang tidak dimaksudkan siapa pun.',
       ),
       code(
         'tsx',
@@ -3703,6 +3712,8 @@ export const lessons: LessonDraft[] = [
       code(
         'tsx',
         `
+        import type { ReactNode } from 'react';
+
         type Kolom<T> = {
           kunci: keyof T & string;              // hanya nama field yang benar-benar ada
           judul: string;
@@ -3732,7 +3743,7 @@ export const lessons: LessonDraft[] = [
               <thead>
                 <tr>
                   {kolom.map((k) => (
-                    <th key={k.kunci} style={{ textAlign: k.rata ?? 'kiri' }}>{k.judul}</th>
+                    <th key={k.kunci} style={{ textAlign: k.rata === 'kanan' ? 'right' : 'left' }}>{k.judul}</th>
                   ))}
                 </tr>
               </thead>
@@ -3740,7 +3751,7 @@ export const lessons: LessonDraft[] = [
                 {data.map((baris) => (
                   <tr key={ambilId(baris)} onClick={() => onPilih?.(baris)}>
                     {kolom.map((k) => (
-                      <td key={k.kunci} style={{ textAlign: k.rata ?? 'kiri' }}>
+                      <td key={k.kunci} style={{ textAlign: k.rata === 'kanan' ? 'right' : 'left' }}>
                         {k.gambar ? k.gambar(baris) : String(baris[k.kunci])}
                       </td>
                     ))}
@@ -3783,6 +3794,9 @@ export const lessons: LessonDraft[] = [
         'Bagian `keyof T & string` pada `kunci` adalah yang paling menentukan. Ia membatasi nilai `kunci` hanya pada nama field yang benar-benar ada di `T`, sehingga salah ketik `nomer` alih-alih `nomor` ditolak sebelum dijalankan. Tambahan `& string` diperlukan karena `keyof` juga bisa menghasilkan `number` dan `symbol` untuk sebagian tipe, sedangkan `key` pada JSX butuh teks.',
       ),
       p(
+        'Nilai `rata` sengaja ditulis dalam bahasa Indonesia, jadi saat dipakai ia diterjemahkan ke nilai CSS `left` dan `right`. Menulis `textAlign: k.rata` langsung ditolak TypeScript dengan pesan `Type \'"kiri" | "kanan"\' is not assignable to type \'TextAlign | undefined\'`, karena tipe CSS di React hanya mengenal nilai yang sah. Tanpa TypeScript, browser diam-diam mengabaikan `text-align: kanan`, dan kolom totalnya tetap rata kiri tanpa pesan apa pun.',
+      ),
+      p(
         'Prop `ambilId` menggantikan pendekatan yang biasa dipakai, yaitu mensyaratkan setiap data punya field bernama `id`. Menuntut nama field tertentu membuat komponen ini tidak bisa dipakai untuk data yang penandanya bernama lain, misalnya `kode` atau `nomorInduk`. Menerima fungsi pengambil membuat pemanggilnya yang memutuskan, dan itu lebih fleksibel tanpa kehilangan jaminan apa pun.',
       ),
       callout(
@@ -3800,13 +3814,13 @@ export const lessons: LessonDraft[] = [
         `
         <Tabel data={pesanan} kolom={[{ kunci: 'nomer', judul: 'Nomor' }]} ambilId={(p) => p.id} />
 
-        error TS2322: Type '"nomer"' is not assignable to type
-        '"id" | "nomor" | "status" | "totalSen"'.
+        error TS2820: Type '"nomer"' is not assignable to type
+        '"id" | "nomor" | "status" | "totalSen"'. Did you mean '"nomor"'?
         `,
         { caption: 'Nama field salah ketik, dan pilihannya disebut lengkap.' },
       ),
       p(
-        'Inilah manfaat `keyof T` yang paling langsung terasa. Pesannya bahkan menyebutkan seluruh nama field yang sah, sehingga kamu tidak perlu membuka berkas tipenya untuk mencari ejaan yang benar. Tanpa pembatasan itu, `kunci: string` akan menerima apa saja dan salah ketiknya menghasilkan kolom berisi `undefined` di layar.',
+        'Inilah manfaat `keyof T` yang paling langsung terasa. Pesannya bahkan menyebutkan seluruh nama field yang sah dan menebak ejaan yang kamu maksud, sehingga kamu tidak perlu membuka file tipenya untuk mencari ejaan yang benar. Tanpa pembatasan itu, `kunci: string` akan menerima apa saja dan salah ketiknya menghasilkan kolom berisi `undefined` di layar.',
       ),
       code(
         'text',
@@ -3922,7 +3936,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Materi ini punya lanjutan tersendiri',
-        'Generik pada komponen adalah pintu masuk ke bagian TypeScript yang jauh lebih dalam, yaitu tipe kondisional, tipe pemetaan, dan tipe template literal. Ketiganya sangat berguna untuk pustaka dan jarang dibutuhkan untuk kode aplikasi biasa. Kalau kamu bertemu kebutuhan yang tidak bisa diselesaikan generik sederhana, itulah saat yang tepat mempelajarinya, bukan sebelum itu.',
+        'Generik pada komponen adalah pintu masuk ke bagian TypeScript yang jauh lebih dalam, yaitu tipe kondisional, mapped type, dan tipe template literal. Ketiganya sangat berguna untuk pustaka dan jarang dibutuhkan untuk kode aplikasi biasa. Kalau kamu bertemu kebutuhan yang tidak bisa diselesaikan generik sederhana, itulah saat yang tepat mempelajarinya, bukan sebelum itu.',
       ),
       divider,
       h2('Rangkuman'),
@@ -4061,12 +4075,12 @@ export const lessons: LessonDraft[] = [
         { filename: 'tsconfig.json' },
       ),
       p(
-        'Konfigurasi ini sengaja berbeda dari yang dianjurkan untuk project baru, dan perbedaannya ada pada dua baris. `"allowJs": true` mengizinkan berkas `.js` dan `.jsx` **hidup berdampingan** dengan `.tsx`, sebab tanpa itu migrasi menuntut mengubah seluruh project sekaligus, yang jarang realistis. `"strict": false` sengaja ditulis sebagai keadaan **sementara**, dan komentarnya menegaskan hal itu. Menyalakan `strict` di hari pertama migrasi berarti menghadapi ratusan error dari berkas yang bahkan belum kamu sentuh, dan itu cara paling cepat membuat migrasinya ditinggalkan. Urutan yang disarankan di bawah mengikuti logika yang sama, yaitu mulai dari komponen daun karena ia tidak bergantung pada tipe komponen lain, sehingga tiap langkah selesai tanpa menunggu langkah berikutnya.',
+        'Konfigurasi ini sengaja berbeda dari yang dianjurkan untuk project baru, dan perbedaannya ada pada dua baris. `"allowJs": true` mengizinkan file `.js` dan `.jsx` **hidup berdampingan** dengan `.tsx`, sebab tanpa itu migrasi menuntut mengubah seluruh project sekaligus, yang jarang realistis. `"strict": false` sengaja ditulis sebagai keadaan **sementara**, dan komentarnya menegaskan hal itu. Menyalakan `strict` di hari pertama migrasi berarti menghadapi ratusan error dari file yang bahkan belum kamu sentuh, dan itu cara paling cepat membuat migrasinya ditinggalkan. Urutan yang disarankan di bawah mengikuti logika yang sama, yaitu mulai dari leaf component karena ia tidak bergantung pada tipe komponen lain, sehingga tiap langkah selesai tanpa menunggu langkah berikutnya.',
       ),
       ol(
-        'Ubah satu berkas dari `.jsx` menjadi `.tsx`.',
+        'Ubah satu file dari `.jsx` menjadi `.tsx`.',
         'Perbaiki error yang muncul — biasanya props dan event.',
-        'Ulangi. Mulai dari komponen daun (yang tidak mengimpor komponen lain).',
+        'Ulangi. Mulai dari leaf component (yang tidak mengimpor komponen lain).',
         'Setelah sebagian besar selesai, nyalakan `strict` dan bereskan sisanya.',
       ),
       callout(
@@ -4108,7 +4122,7 @@ export const lessons: LessonDraft[] = [
         `
         Tanda bahwa project SUDAH melewati batas dan layak pindah ke TSX:
 
-        - Ada lebih dari satu orang yang menyentuh berkas yang sama
+        - Ada lebih dari satu orang yang menyentuh file yang sama
         - Ada data dari server yang bentuknya tidak ditulis di kode ini
         - Sudah pernah ada bug karena prop yang salah nama atau salah tipe
         - Ada refactor yang ditunda karena takut merusak sesuatu
@@ -4121,7 +4135,7 @@ export const lessons: LessonDraft[] = [
         'Tanda keempat sering diabaikan padahal ia yang paling mahal. Kode tanpa tipe membuat perubahan struktur terasa berisiko, sehingga orang memilih menambahkan cabang baru alih-alih merapikan yang ada. Setelah setahun, hasilnya bukan kode tanpa tipe melainkan kode tanpa tipe yang juga berantakan, dan keduanya saling memperkuat.',
       ),
       p(
-        'Ada satu jalan tengah yang sering terlupakan, yaitu memakai JavaScript dengan komentar tipe. Berkas `.js` yang diberi komentar bergaya JSDoc bisa diperiksa TypeScript lewat opsi `checkJs`, tanpa satu pun langkah build tambahan. Ini cocok untuk project menengah yang belum ingin menambah alat, dan sebagian besar manfaat pemeriksaan tetap didapat.',
+        'Ada satu jalan tengah yang sering terlupakan, yaitu memakai JavaScript dengan komentar tipe. File `.js` yang diberi komentar bergaya JSDoc bisa diperiksa TypeScript lewat opsi `checkJs`, tanpa satu pun langkah build tambahan. Ini cocok untuk project menengah yang belum ingin menambah alat, dan sebagian besar manfaat pemeriksaan tetap didapat.',
       ),
       code(
         'js',
@@ -4134,17 +4148,17 @@ export const lessons: LessonDraft[] = [
         }
 
         // Dengan checkJs aktif, pemanggilan yang salah tetap ditolak,
-        // dan berkasnya tetap JavaScript biasa tanpa langkah build tambahan.
+        // dan file-nya tetap JavaScript biasa tanpa langkah build tambahan.
         `,
         { filename: 'src/komponen/Kartu.jsx' },
       ),
       p(
-        'Bentuk ini punya batasnya, yaitu sintaksnya jauh lebih panjang untuk tipe yang rumit, dan sebagian fitur TypeScript tidak tersedia. Untuk tipe props sederhana ia sudah cukup, dan yang lebih penting ia bisa ditambahkan berkas per berkas tanpa mengubah apa pun di konfigurasi build. Beberapa pustaka besar memilih jalur ini justru karena keluarannya tetap JavaScript murni.',
+        'Bentuk ini punya batasnya, yaitu sintaksnya jauh lebih panjang untuk tipe yang rumit, dan sebagian fitur TypeScript tidak tersedia. Untuk tipe props sederhana ia sudah cukup, dan yang lebih penting ia bisa ditambahkan file per file tanpa mengubah apa pun di konfigurasi build. Beberapa pustaka besar memilih jalur ini justru karena keluarannya tetap JavaScript murni.',
       ),
       callout(
         'tip',
         'Keputusan ini tidak permanen, dan itu bagian dari pertimbangannya',
-        'Pindah dari JSX ke TSX bisa dilakukan bertahap seperti dibahas di Sub-bab 6.6, jadi memilih JSX di awal bukan pintu yang tertutup. Yang sulit adalah kebalikannya, yaitu melepaskan tipe dari project yang sudah memakainya. Karena itu untuk project yang benar-benar meragukan, memulai tanpa tipe lalu menambahkannya saat terbukti perlu adalah pilihan yang wajar.',
+        'Pindah dari JSX ke TSX bisa dilakukan bertahap seperti dibahas di Sub-bab 9.6, jadi memilih JSX di awal bukan pintu yang tertutup. Yang sulit adalah kebalikannya, yaitu melepaskan tipe dari project yang sudah memakainya. Karena itu untuk project yang benar-benar meragukan, memulai tanpa tipe lalu menambahkannya saat terbukti perlu adalah pilihan yang wajar.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -4202,7 +4216,7 @@ export const lessons: LessonDraft[] = [
           [
             'Nama prop yang sama ditulis berbeda-beda di banyak komponen',
             'JSX dipakai pada project yang sudah melewati batas',
-            'Pindah bertahap ke TSX, mulai dari komponen daun',
+            'Pindah bertahap ke TSX, mulai dari leaf component',
           ],
           [
             'Ratusan `any` di project TypeScript',
@@ -4257,7 +4271,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menunda keputusan sampai project besar',
             'Nanti saja kalau sudah perlu',
-            'Memindahkan dua ratus berkas jauh lebih mahal daripada memulai dengan tipe. Putuskan di awal, dan putuskan sadar',
+            'Memindahkan dua ratus file jauh lebih mahal daripada memulai dengan tipe. Putuskan di awal, dan putuskan sadar',
           ],
           [
             'Menyalin keputusan dari project lain tanpa menimbangnya',
@@ -4279,7 +4293,7 @@ export const lessons: LessonDraft[] = [
       ul(
         'JSX untuk belajar dan prototipe; TSX untuk apa pun yang akan hidup lama.',
         'Pindah setelah dua-tiga komponen pertama, lalu jangan kembali.',
-        'Migrasi bertahap: `allowJs`, mulai dari komponen daun, `strict` terakhir.',
+        'Migrasi bertahap: `allowJs`, mulai dari leaf component, `strict` terakhir.',
         'TypeScript menangkap kesalahan bentuk data, bukan kesalahan logika.',
       ),
       references(
@@ -4299,7 +4313,7 @@ export const lessons: LessonDraft[] = [
           label: 'Migrating from JavaScript',
           href: 'https://www.typescriptlang.org/docs/handbook/migrating-from-javascript.html',
           source: 'TypeScript',
-          note: 'Urutan yang dianjurkan: mulai dari berkas daun, naikkan ketegasan belakangan.',
+          note: 'Urutan yang dianjurkan: mulai dari file daun, naikkan ketegasan belakangan.',
         },
         {
           label: 'Type Checking JavaScript Files',
@@ -4325,12 +4339,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'konversi',
           meaning:
-            'Mengubah berkas `.jsx` menjadi `.tsx`. Yang perlu diluruskan sejak awal: **error yang muncul bukan kerusakan baru**. Semuanya sudah ada sejak tadi — TypeScript hanya membuatnya terlihat sebelum kode dijalankan, alih-alih menunggu pengguna yang menemukannya.',
+            'Mengubah file `.jsx` menjadi `.tsx`. Yang perlu diluruskan sejak awal: **error yang muncul bukan kerusakan baru**. Semuanya sudah ada sejak tadi — TypeScript hanya membuatnya terlihat sebelum kode dijalankan, alih-alih menunggu pengguna yang menemukannya.',
         },
         {
           term: 'komponen daun',
           meaning:
-            'Terjemahan dari *leaf component*: komponen yang **tidak mengimpor komponen lain**. Mulailah migrasi dari sini, karena tipenya tidak bergantung pada berkas yang belum dikonversi — sehingga errornya sedikit dan mudah dipahami.',
+            'Terjemahan dari *leaf component*: komponen yang **tidak mengimpor komponen lain**. Mulailah migrasi dari sini, karena tipenya tidak bergantung pada file yang belum dikonversi — sehingga errornya sedikit dan mudah dipahami.',
         },
         {
           term: 'implicit any',
@@ -4447,7 +4461,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'DaftarTugas.tsx' },
       ),
       p(
-        "Perhatikan komentar `// ... isi sama persis`, sebab **badan komponennya tidak berubah satu baris pun**. Seluruh migrasi ini hanya menambahkan deklarasi tipe di atasnya. `Tugas` dan `Filter` sengaja di-`export` karena keduanya menggambarkan bentuk data yang dipakai bersama, sebab komponen induk yang menyusun daftarnya butuh tipe yang sama, dan mengimpornya jauh lebih baik daripada menulis ulang bentuk yang gampang menyimpang. `Filter` ditulis sebagai union literal alih-alih `string`, dan itulah yang nanti menangkap salah ketik `'aktiv'` di langkah berikutnya. Tanda tangan `(id: string) => void` pada kedua handler menjawab pertanyaan yang tadi hanya ada di kepala penulisnya. Dan `sedangMemuat = false` menunjukkan prop opsional beserta nilai bawaannya, sebab tipe menyatakan boleh kosong sedangkan nilai bawaan menentukan apa yang dipakai saat kosong.",
+        "Perhatikan komentar `// ... isi sama persis`, sebab **isi komponennya tidak berubah satu baris pun**. Seluruh migrasi ini hanya menambahkan deklarasi tipe di atasnya. `Tugas` dan `Filter` sengaja di-`export` karena keduanya menggambarkan bentuk data yang dipakai bersama, sebab komponen induk yang menyusun daftarnya butuh tipe yang sama, dan mengimpornya jauh lebih baik daripada menulis ulang bentuk yang gampang menyimpang. `Filter` ditulis sebagai union literal alih-alih `string`, dan itulah yang nanti menangkap salah ketik `'aktiv'` di langkah berikutnya. Tanda tangan `(id: string) => void` pada kedua handler menjawab pertanyaan yang tadi hanya ada di kepala penulisnya. Dan `sedangMemuat = false` menunjukkan prop opsional beserta nilai bawaannya, sebab tipe menyatakan boleh kosong sedangkan nilai bawaan menentukan apa yang dipakai saat kosong.",
       ),
 
       h2('4. Bug yang langsung tertangkap'),
@@ -4527,10 +4541,10 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Kamu diminta mengubah satu berkas `KartuProduk.jsx` yang sudah dipakai di tiga halaman menjadi TypeScript. Berkasnya seratus baris, tidak punya test, dan tiga pemanggilnya masih `.jsx`. Godaan pertama adalah mengganti ekstensinya lalu memperbaiki error sampai hijau. Cara itu bekerja untuk berkas sederhana, dan pada berkas seperti ini ia biasanya berakhir dengan sepuluh `any` yang menghilangkan seluruh manfaatnya.',
+        'Kamu diminta mengubah satu file `KartuProduk.jsx` yang sudah dipakai di tiga halaman menjadi TypeScript. File-nya seratus baris, tidak punya test, dan tiga pemanggilnya masih `.jsx`. Godaan pertama adalah mengganti ekstensinya lalu memperbaiki error sampai hijau. Cara itu bekerja untuk file sederhana, dan pada file seperti ini ia biasanya berakhir dengan sepuluh `any` yang menghilangkan seluruh manfaatnya.',
       ),
       p(
-        'Urutan di bawah menghasilkan berkas yang benar-benar bertipe, dan tiap langkahnya bisa dihentikan tanpa meninggalkan kode yang rusak.',
+        'Urutan di bawah menghasilkan file yang benar-benar bertipe, dan tiap langkahnya bisa dihentikan tanpa meninggalkan kode yang rusak.',
       ),
       steps(
         {
@@ -4547,7 +4561,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Ketik data dari luar di batasnya',
-          body: 'Respons server, isi `localStorage`, dan parameter alamat semuanya bertipe tidak diketahui. Ketik di satu titik masuk, lalu seluruh kode setelahnya bekerja dengan tipe yang benar. Jangan menyebarkan penegasan tipe ke seluruh berkas.',
+          body: 'Respons server, isi `localStorage`, dan parameter alamat semuanya bertipe tidak diketahui. Ketik di satu titik masuk, lalu seluruh kode setelahnya bekerja dengan tipe yang benar. Jangan menyebarkan type assertion ke seluruh file.',
         },
         {
           title: 'Hapus sisa `any` satu per satu',
@@ -4555,7 +4569,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Ubah pemanggilnya, dan biarkan error memandu',
-          body: 'Setelah berkasnya bertipe, ubah satu pemanggil dan jalankan `tsc` lagi. Error yang muncul di pemanggil adalah bug yang selama ini diam. Inilah bagian yang paling sering menemukan sesuatu.',
+          body: 'Setelah file-nya bertipe, ubah satu pemanggil dan jalankan `tsc` lagi. Error yang muncul di pemanggil adalah bug yang selama ini diam. Inilah bagian yang paling sering menemukan sesuatu.',
         },
       ),
       code(
@@ -4604,7 +4618,7 @@ export const lessons: LessonDraft[] = [
         'Pola ini menutup lubang terbesar TypeScript, yaitu tipe hilang saat build sehingga data dari server tidak pernah benar-benar diperiksa. Skema divalidasi saat berjalan, dan tipenya diturunkan dari skema itu sehingga keduanya tidak mungkin menyimpang. Kalau server suatu hari mengirim `hargaSen` sebagai teks, kegagalannya muncul di satu tempat dengan pesan yang menyebut field-nya, bukan sebagai perhitungan salah di halaman lain.',
       ),
       p(
-        'Perhatikan `z.infer<typeof SkemaProduk>` menghasilkan tipe dari skema, bukan sebaliknya. Urutan itu penting. Kalau kamu menulis tipenya sendiri lalu menulis skema terpisah, keduanya akan menyimpang seiring waktu dan kamu kembali punya dua sumber kebenaran. Satu skema, dan tipenya ikut.',
+        'Perhatikan `z.infer<typeof SkemaProduk>` menghasilkan tipe dari skema, bukan sebaliknya. Urutan itu penting. Kalau kamu menulis tipenya sendiri lalu menulis skema terpisah, keduanya akan menyimpang seiring waktu dan kamu kembali punya dua source of truth. Satu skema, dan tipenya ikut.',
       ),
       callout(
         'danger',
@@ -4644,15 +4658,15 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        const data = await respons.json();
+        const data: unknown = await respons.json();
         hitungTotal(data.item);
 
         error TS18046: 'data' is of type 'unknown'.
         `,
-        { caption: 'Hasil `json()` bertipe tidak diketahui pada TypeScript versi baru.' },
+        { caption: 'Hasil `json()` sengaja diberi tipe `unknown`.' },
       ),
       p(
-        'Ini justru perubahan yang benar, sebab hasil `json()` memang bisa berbentuk apa saja. Godaan terbesarnya adalah menambahkan `as Produk` dan melanjutkan, dan itu berarti kamu berjanji tanpa memeriksa. Perbaikan yang sungguhan adalah memvalidasinya seperti pada studi kasus di atas. Kalau validasi penuh belum memungkinkan, minimal periksa field yang benar-benar dipakai.',
+        'Di lib DOM, `json()` bertipe `Promise<any>`, sehingga tanpa anotasi TypeScript diam dan `data.item` diterima begitu saja. Menuliskan `unknown` adalah kebiasaan yang benar, sebab hasil `json()` memang bisa berbentuk apa saja, dan pesan di atas memaksamu memeriksa sebelum memakai. Godaan terbesarnya adalah menambahkan `as Produk` dan melanjutkan, dan itu berarti kamu berjanji tanpa memeriksa. Perbaikan yang sungguhan adalah memvalidasinya seperti pada studi kasus di atas. Kalau validasi penuh belum memungkinkan, minimal periksa field yang benar-benar dipakai.',
       ),
       code(
         'text',
@@ -4662,10 +4676,10 @@ export const lessons: LessonDraft[] = [
         error TS2307: Cannot find module './format' or its corresponding
         type declarations.
         `,
-        { caption: 'Berkas tujuannya masih `.js` dan `allowJs` belum aktif.' },
+        { caption: 'Tidak ada file di jalur itu, misalnya karena dipindah atau salah ketik.' },
       ),
       p(
-        'Selama konversi bertahap, berkas `.tsx` yang baru akan mengimpor berkas `.js` yang lama, dan itu perlu diizinkan lewat `allowJs` seperti dibahas di Sub-bab 6.6. Kalau opsi itu sudah aktif dan pesannya tetap muncul, periksa jalur impornya, sebab TypeScript juga menolak jalur yang salah dengan pesan yang sama.',
+        'Pesan ini berarti TypeScript tidak menemukan file apa pun di jalur itu. Kalau file-nya ada tetapi masih `.js` dan `allowJs` belum aktif, pesannya lain, yaitu `Could not find a declaration file` dari Sub-bab 9.6. Jadi untuk pesan ini, periksa jalur impornya lebih dulu, karena selama konversi bertahap file sering dipindah atau diganti nama.',
       ),
       table(
         ['Pesan error', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -4682,16 +4696,16 @@ export const lessons: LessonDraft[] = [
           ],
           [
             "`'data' is of type 'unknown'`",
-            'Hasil `json()` memang tidak diketahui bentuknya',
+            'Hasil `json()` diberi tipe `unknown` lalu dipakai tanpa diperiksa',
             'Validasi dengan skema, jangan memakai `as`',
           ],
           [
             "`Cannot find module './x'`",
-            'Berkas tujuannya masih `.js` tanpa `allowJs`',
-            'Nyalakan `allowJs`, dan periksa jalurnya',
+            'Tidak ada file di jalur itu',
+            'Periksa jalur dan nama file-nya',
           ],
           [
-            "`Object is possibly 'null'` pada `ref`",
+            "`'...Ref.current' is possibly 'null'`",
             '`ref` belum terisi sebelum digambar',
             'Pakai `?.`, bukan tanda seru',
           ],
@@ -4700,15 +4714,15 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Konversi yang buruk menghasilkan berkas yang terlihat sudah bertipe padahal tidak memberi jaminan apa pun. Baris di bawah adalah bentuk-bentuknya.',
+        'Konversi yang buruk menghasilkan file yang terlihat sudah bertipe padahal tidak memberi jaminan apa pun. Baris di bawah adalah bentuk-bentuknya.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
             'Memakai `any` untuk menghabiskan daftar error dengan cepat',
-            'Berkasnya jadi hijau',
-            'Berkas itu terlihat sudah dikonversi padahal tidak diperiksa sama sekali, dan tidak ada yang akan kembali memperbaikinya',
+            'File-nya jadi hijau',
+            'File itu terlihat sudah dikonversi padahal tidak diperiksa sama sekali, dan tidak ada yang akan kembali memperbaikinya',
           ],
           [
             'Memakai tanda seru untuk seluruh peringatan null',
@@ -4721,9 +4735,9 @@ export const lessons: LessonDraft[] = [
             'Tipe yang tidak cocok dengan kenyataan lebih berbahaya daripada tanpa tipe, sebab pemeriksaan yang seharusnya ada justru dihapus. Validasi di batas',
           ],
           [
-            'Mengonversi berkas beserta seluruh pemanggilnya sekaligus',
+            'Mengonversi file beserta seluruh pemanggilnya sekaligus',
             'Sekalian selesai',
-            'Diff-nya menjadi terlalu besar untuk ditinjau, dan kalau ada yang rusak sulit tahu bagian mana. Satu berkas per perubahan',
+            'Diff-nya menjadi terlalu besar untuk ditinjau, dan kalau ada yang rusak sulit tahu bagian mana. Satu file per perubahan',
           ],
           [
             'Melewatkan langkah membaca seluruh error lebih dulu',
@@ -4738,12 +4752,12 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir memberi ukuran keberhasilan yang bisa diperiksa. Setelah `tsc` hijau, jalankan `grep -n ": any" berkas.tsx` dan hitung hasilnya. Nol berarti konversinya sungguhan. Angka selain nol berarti masih ada janji yang belum ditepati, dan tiap satunya layak diberi komentar yang menyebut kenapa ia dibiarkan. Berkas yang hijau tanpa `any` adalah berkas yang benar-benar terlindungi.',
+        'Baris terakhir memberi ukuran keberhasilan yang bisa diperiksa. Setelah `tsc` hijau, jalankan `grep -n ": any" berkas.tsx` dan hitung hasilnya. Nol berarti konversinya sungguhan. Angka selain nol berarti masih ada janji yang belum ditepati, dan tiap satunya layak diberi komentar yang menyebut kenapa ia dibiarkan. File yang hijau tanpa `any` adalah file yang benar-benar terlindungi.',
       ),
       callout(
         'info',
         'Ini penutup Frontend Basic, dan pintu masuk ke React',
-        'Enam bab kategori ini membangun fondasi yang seluruhnya akan dipakai lagi. Bahasa dan pantangan mutasi dari Bab 1, object dan prototype dari Bab 2, asinkron dan pembatalan dari Bab 3, pohon DOM dan rekonsiliasi manual dari Bab 4, konsumsi API beserta empat keadaannya dari Bab 5, dan JSX beserta tipe dari Bab 6. Frontend Intermediate tidak memperkenalkan gagasan baru sebanyak yang terlihat, melainkan menyediakan cara yang lebih rapi untuk hal yang sudah kamu tulis sendiri.',
+        'Sembilan bab kategori ini membangun fondasi yang seluruhnya akan dipakai lagi. Bahasa dan pantangan mutasi dari Bab 1, object dan prototype dari Bab 2, asinkron dan pembatalan dari Bab 3, pohon DOM dan rekonsiliasi manual dari Bab 4, konsumsi API beserta empat keadaannya dari Bab 5, tipe dari Bab 6 sampai 8, dan JSX dari bab ini. Frontend Intermediate tidak memperkenalkan gagasan baru sebanyak yang terlihat, melainkan menyediakan cara yang lebih rapi untuk hal yang sudah kamu tulis sendiri.',
       ),
       divider,
       h2('Rangkuman'),
@@ -4770,7 +4784,7 @@ export const lessons: LessonDraft[] = [
           label: 'noImplicitAny',
           href: 'https://www.typescriptlang.org/tsconfig/#noImplicitAny',
           source: 'TypeScript',
-          note: 'Sumber error pertama yang akan kamu temui saat mengubah ekstensi berkas.',
+          note: 'Sumber error pertama yang akan kamu temui saat mengubah ekstensi file.',
         },
         {
           label: 'The satisfies Operator',

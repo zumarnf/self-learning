@@ -824,7 +824,7 @@ export const exercises: Exercise[] = [
         'Kalau tidak cocok, elemen dikembalikan apa adanya tanpa disalin.',
       ],
       explanation:
-        'Yang dibuat baru hanya dua, yaitu array-nya dan satu objek yang berubah. Elemen lain sengaja dikembalikan apa adanya. Menyalin semuanya akan membuat setiap baris tampak berubah, sehingga komponen yang membandingkan reference akan menggambar ulang seluruh tabel hanya karena satu baris disunting.',
+        'Yang dibuat baru hanya dua, yaitu array-nya dan satu objek yang berubah. Elemen lain sengaja dikembalikan apa adanya. Menyalin semuanya akan membuat setiap baris tampak berubah, sehingga komponen yang membandingkan reference akan merender ulang seluruh tabel hanya karena satu baris disunting.',
     },
     alternativeSolutions: [
       `

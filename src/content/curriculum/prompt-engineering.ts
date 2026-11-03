@@ -77,7 +77,7 @@ const fondasi = defineChapter({
         'Model sengaja mengabaikan instruksi yang sudah lama',
       ],
       1,
-      'Model bersifat stateless dan seluruh riwayat dikirim ulang tiap giliran. Aturan yang harus berlaku terus tempatnya di system prompt atau di berkas instruksi project, bukan di pesan pertama percakapan.',
+      'Model bersifat stateless dan seluruh riwayat dikirim ulang tiap giliran. Aturan yang harus berlaku terus tempatnya di system prompt atau di file instruksi project, bukan di pesan pertama percakapan.',
     ),
     q(
       'pe1-q3',
@@ -167,7 +167,7 @@ const teknikLanjutan = defineChapter({
       'Kodemu akan mem-parsing jawaban model menjadi JSON. Mana yang benar-benar menjamin bentuknya?',
       [
         'Kalimat "balas dengan JSON saja, tanpa penjelasan"',
-        'Keluaran terstruktur dengan skema, atau pemanggilan alat dengan parameter bertipe',
+        'Keluaran terstruktur dengan skema, atau tool use dengan parameter bertipe',
         'Menaikkan tingkat penalaran model',
         'Memberi contoh JSON di dalam prompt',
       ],
@@ -206,7 +206,7 @@ const teknikLanjutan = defineChapter({
       'Minta satu jawaban dengan penalarannya dibungkus tag terpisah, lalu ambil hanya bagian hasilnya',
       'Ubah satu prompt besar yang mengerjakan lima hal menjadi rantai draf, tinjau, lalu perbaiki',
       'Susun ulang satu prompt berkonteks panjang menjadi bahan di atas dan pertanyaan di bawah',
-      'Tambahkan permintaan kutipan berkas dan nomor baris pada satu prompt yang klaimnya sering meleset',
+      'Tambahkan permintaan kutipan file dan nomor baris pada satu prompt yang klaimnya sering meleset',
       'Ambil satu prompt panjang milikmu, buang satu bagian, lalu uji apakah hasilnya benar-benar berubah',
     ],
   },
@@ -221,8 +221,8 @@ const claudeCode = defineChapter({
   objectives: [
     'Mengelola context window sebagai sumber daya yang menentukan kualitas sesi',
     'Memisahkan menelusuri dari mengerjakan lewat alur explore, plan, code, commit',
-    'Menulis berkas instruksi project yang dipatuhi, bukan yang membengkak lalu diabaikan',
-    'Memilih di antara berkas instruksi, skill, subagent, dan hook untuk tiap kebutuhan',
+    'Menulis file instruksi project yang dipatuhi, bukan yang membengkak lalu diabaikan',
+    'Memilih di antara file instruksi, skill, subagent, dan hook untuk tiap kebutuhan',
     'Memberi agent cara memverifikasi kerjanya sehingga selesai berarti lulus',
   ],
   prerequisites: [
@@ -266,7 +266,7 @@ const claudeCode = defineChapter({
       [
         'Batas waktu yang ditetapkan sistem, jadi kamu hanya perlu menunggu',
         'Model sendiri, ketika hasilnya terlihat selesai, sehingga tanpa pemeriksaan yang bisa ia jalankan kamu menjadi satu-satunya pemeriksa',
-        'Jumlah berkas yang sudah diubah',
+        'Jumlah file yang sudah diubah',
         'Habisnya context window',
       ],
       1,
@@ -278,7 +278,7 @@ const claudeCode = defineChapter({
       [
         'Koreksi sekali lagi dengan kalimat yang lebih tegas',
         'Mulai sesi bersih dengan prompt yang sudah memuat apa yang kamu pelajari dari dua kegagalan itu',
-        'Tambahkan seluruh berkas terkait supaya konteksnya lebih lengkap',
+        'Tambahkan seluruh file terkait supaya konteksnya lebih lengkap',
         'Naikkan tingkat penalaran modelnya',
       ],
       1,
@@ -286,24 +286,24 @@ const claudeCode = defineChapter({
     ),
     q(
       'pe3-q3',
-      'Sebuah aturan jelas tertulis di berkas instruksi project tetapi terus dilanggar. Apa penyebab yang paling mungkin?',
+      'Sebuah aturan jelas tertulis di file instruksi project tetapi terus dilanggar. Apa penyebab yang paling mungkin?',
       [
-        'Berkasnya tidak terbaca sama sekali',
-        'Berkasnya terlalu panjang, sehingga aturan itu tidak menonjol di antara puluhan aturan lain',
+        'File-nya tidak terbaca sama sekali',
+        'File-nya terlalu panjang, sehingga aturan itu tidak menonjol di antara puluhan aturan lain',
         'Aturannya perlu ditulis dengan huruf kapital',
-        'Berkas instruksi project tidak berpengaruh pada perilaku',
+        'File instruksi project tidak berpengaruh pada perilaku',
       ],
       1,
-      'Berkas yang membengkak membuat instruksi yang benar-benar penting tenggelam. Perbaikannya adalah memangkas, dan untuk aturan yang tidak boleh dilanggar sama sekali, mengubahnya menjadi penegakan lewat hook atau izin.',
+      'File yang membengkak membuat instruksi yang benar-benar penting tenggelam. Perbaikannya adalah memangkas, dan untuk aturan yang tidak boleh dilanggar sama sekali, mengubahnya menjadi penegakan lewat hook atau izin.',
     ),
     q(
       'pe3-q4',
-      'Apa yang membedakan hook dari instruksi di berkas project?',
+      'Apa yang membedakan hook dari instruksi di file project?',
       [
         'Hook ditulis dalam bahasa yang berbeda',
         'Hook dijalankan sistem pada titik tertentu terlepas dari keputusan model, sedangkan instruksi hanya mengarahkan',
         'Hook hanya berjalan di lingkungan cloud',
-        'Hook menggantikan kebutuhan menulis berkas instruksi',
+        'Hook menggantikan kebutuhan menulis file instruksi',
       ],
       1,
       'Instruksi bernilai dan hampir selalu dituruti, tetapi ia bukan jaminan. Untuk hal yang harus terjadi setiap kali tanpa pengecualian, penegakannya harus berada di lapisan yang tidak bergantung pada apa yang diputuskan model.',
@@ -315,8 +315,8 @@ const claudeCode = defineChapter({
     items: [
       'Jalankan satu pekerjaan dengan alur telusur, rencana, kerjakan, lalu commit sebagai empat prompt terpisah',
       'Tambahkan satu instruksi yang meminta keluaran perintah panjang disaring lebih dulu, lalu rasakan bedanya pada sesi panjang',
-      'Buka berkas instruksi project-mu, lalu jalankan pertanyaan penyaring pada tiap barisnya dan buang yang tidak lolos',
-      'Pindahkan satu prosedur bernomor dari berkas instruksi menjadi skill tersendiri',
+      'Buka file instruksi project-mu, lalu jalankan pertanyaan penyaring pada tiap barisnya dan buang yang tidak lolos',
+      'Pindahkan satu prosedur bernomor dari file instruksi menjadi skill tersendiri',
       'Serahkan satu penelusuran ke subagent dengan cakupan dan bentuk laporan yang kamu batasi',
       'Tambahkan cara memverifikasi ke dalam satu prompt yang selama ini kamu tulis tanpa itu',
     ],
@@ -328,10 +328,10 @@ const codex = defineChapter({
   number: 4,
   title: 'Codex dan Praktik Lintas Tool',
   summary:
-    'Agent kedua, berkas instruksi yang dibaca banyak alat, lapisan izin yang benar-benar menegakkan, dan audit penutup.',
+    'Agent kedua, file instruksi yang dibaca banyak alat, lapisan izin yang benar-benar menegakkan, dan audit penutup.',
   objectives: [
     'Menjalankan Codex di permukaan yang tepat untuk bentuk pekerjaanmu',
-    'Menyatukan AGENTS.md dan CLAUDE.md tanpa menciptakan dua sumber kebenaran',
+    'Menyatukan AGENTS.md dan CLAUDE.md tanpa menciptakan dua source of truth',
     'Membedakan sandbox dari kebijakan persetujuan, dan memilih pengaturan yang sepadan risikonya',
     'Menyambungkan alat luar lewat MCP tanpa melanggar aturan keamanan yang sudah berlaku',
     'Menilai dan memilih alat berdasarkan kriteria tertulis, bukan kesan percobaan pertama',
@@ -384,7 +384,7 @@ const codex = defineChapter({
         'Memakai keduanya dengan isi yang sama persis',
       ],
       1,
-      'Menyalin menciptakan salinan kedua yang akan menyimpang dari aslinya, sehingga kamu punya dua sumber kebenaran yang bertentangan. Impor menjaga aturan bersama tetap di satu tempat sekaligus memberi ruang untuk hal yang memang khas satu alat.',
+      'Menyalin menciptakan salinan kedua yang akan menyimpang dari aslinya, sehingga kamu punya dua source of truth yang bertentangan. Impor menjaga aturan bersama tetap di satu tempat sekaligus memberi ruang untuk hal yang memang khas satu alat.',
     ),
     q(
       'pe4-q3',
@@ -403,7 +403,7 @@ const codex = defineChapter({
       'Kamu ingin membandingkan dua agent secara jujur. Kesalahan penilaian mana yang paling sering terjadi?',
       [
         'Memakai tugas yang terlalu sulit untuk keduanya',
-        'Membandingkan alat yang berkas instruksinya sudah kamu siapkan dengan alat yang baru saja dipasang',
+        'Membandingkan alat yang file instruksinya sudah kamu siapkan dengan alat yang baru saja dipasang',
         'Menjalankan tiap tugas lebih dari sekali',
         'Menulis kriteria sukses sebelum mencoba',
       ],
@@ -415,18 +415,19 @@ const codex = defineChapter({
     id: 'prompt-engineering/codex-lintas-tool',
     title: 'Praktik bab ini',
     items: [
-      'Buat berkas instruksi project berformat terbuka, lalu satukan dengan berkas alat lain lewat impor',
+      'Buat file instruksi project berformat terbuka, lalu satukan dengan file alat lain lewat impor',
       'Periksa mode sandbox dan kebijakan persetujuan yang sedang kamu pakai, lalu sesuaikan dengan risiko pekerjaanmu',
       'Buat kredensial terpisah dengan hak seminimal mungkin untuk dipakai sesi agent',
-      'Jalankan satu pekerjaan besar pada dua atau tiga berkas dulu, perbaiki prompt-nya, baru jalankan pada seluruhnya',
+      'Jalankan satu pekerjaan besar pada dua atau tiga file dulu, perbaiki prompt-nya, baru jalankan pada seluruhnya',
       'Jalankan audit prompt dan audit penyiapan di sub-bab terakhir pada project-mu sendiri',
-      'Pindahkan satu hambatan yang berulang menjadi baris di berkas instruksi project, lengkap dengan alasannya',
+      'Pindahkan satu hambatan yang berulang menjadi baris di file instruksi project, lengkap dengan alasannya',
     ],
   },
 });
 
 export const promptEngineering = defineCategory({
   slug: 'prompt-engineering',
+  track: 'fullstack',
   order: 9,
   title: 'Prompt Engineering',
   tagline: 'Dari kalimat yang ditebak sampai kerja yang terbukti',

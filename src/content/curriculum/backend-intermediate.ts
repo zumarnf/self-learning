@@ -16,7 +16,7 @@ const desainApi = defineChapter({
   objectives: [
     'Merancang URL, status code, dan bentuk error yang konsisten',
     'Memilih antara paginasi offset dan cursor dengan alasan',
-    'Menjaga kompatibilitas mundur saat API berubah',
+    'Menjaga backward compatibility saat API berubah',
   ],
   prerequisites: [{ category: 'backend-basic', chapter: 'nodejs-express-basic' }],
   stackVersions: ['RFC 9457', 'OpenAPI 3.1'],
@@ -155,15 +155,15 @@ const expressLanjut = defineChapter({
     ),
     q(
       'bi2-q2',
-      'Kenapa `Content-Type` dari klien tidak boleh dipercaya saat upload berkas?',
+      'Kenapa `Content-Type` dari klien tidak boleh dipercaya saat upload file?',
       [
         'Karena sering kosong',
-        'Karena sepenuhnya dikendalikan pengirim; berkas berbahaya bisa mengaku sebagai gambar',
+        'Karena sepenuhnya dikendalikan pengirim; file berbahaya bisa mengaku sebagai gambar',
         'Karena browser tidak mengirimnya',
         'Karena melanggar standar HTTP',
       ],
       1,
-      'Verifikasi isi berkasnya (magic byte), simpan dengan nama yang dihasilkan server, dan letakkan di lokasi yang tidak mungkin dieksekusi.',
+      'Verifikasi isi file-nya (magic byte), simpan dengan nama yang dihasilkan server, dan letakkan di lokasi yang tidak mungkin dieksekusi.',
     ),
     q(
       'bi2-q3',
@@ -185,7 +185,7 @@ const expressLanjut = defineChapter({
       'Pindahkan satu operasi lambat ke queue dengan retry dan dead letter',
       'Tulis test integrasi untuk satu endpoint, termasuk kasus tanpa izin',
       'Pasang correlation id yang muncul di seluruh log satu permintaan',
-      'Amankan endpoint upload dengan verifikasi isi berkas',
+      'Amankan endpoint upload dengan verifikasi isi file',
     ],
   },
 });
@@ -202,7 +202,13 @@ const laravelLanjut = defineChapter({
     'Menulis test Pest untuk fitur dan unit',
   ],
   prerequisites: [{ category: 'backend-basic', chapter: 'php-laravel-basic' }],
-  stackVersions: ['Laravel 12', 'PHP 8.3+', 'Pest 3'],
+  stackVersions: ['Laravel 13', 'PHP 8.3+', 'Pest 4'],
+  // 2026-10-08: dipindah ke Laravel 13 atas keputusan user (plans/perdalam-materi-backend/, bagian 9).
+  //   Tautan dokumentasi diganti ke 13.x sesudah setiap halaman dan anchor-nya diperiksa ada.
+  //   Contoh cache yang menyimpan model Eloquent diubah ke ->toArray(), sebab Laravel 13.35.0
+  //   terbukti mengembalikan __PHP_Incomplete_Class pada permintaan kedua. Pest dinaikkan ke 4
+  //   mengikuti panduan upgrade resmi, tetapi contoh test di bab ini BELUM dijalankan dengan
+  //   Pest 4 dan dijadwalkan di tahap 3. Karena itu reviewedAt sengaja tidak dinaikkan.
   // 2026-09-14: revisi studi kasus, error, dan kesalahan umum
   // (plans/revisi-studi-kasus-error-kesalahan/) — ketiga bagian berjudul tetap ditambahkan
   // di seluruh 13 sub-bab.
@@ -452,6 +458,7 @@ const keamanan = defineChapter({
 
 export const backendIntermediate = defineCategory({
   slug: 'backend-intermediate',
+  track: 'fullstack',
   order: 4,
   title: 'Backend Intermediate',
   tagline: 'Dari berjalan menjadi layak dipakai',

@@ -218,15 +218,29 @@
     transition: transform 140ms var(--ease-out-ui);
   }
 
-  /* Headings should not leave a single orphaned word on the last line. */
+  /* Headings should not leave a single orphaned word on the last line. A title made of hook names
+     such as "useSyncExternalStore," is one unbreakable word wider than a phone, so it may break
+     inside the word rather than push the page sideways. */
   h1,
   h2,
   h3 {
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
 
   p {
     text-wrap: pretty;
+  }
+
+  /* JetBrains Mono joins `>=`, `!==`, and `=>` into single glyphs. A learner copying code must see
+     the characters they are supposed to type, so every place that shows or edits code turns
+     ligatures and contextual forms off. */
+  code,
+  kbd,
+  samp,
+  pre,
+  .font-mono {
+    font-variant-ligatures: none;
   }
 
   /* Numbers that change in place must not shift the layout around them. */
@@ -405,7 +419,21 @@
     border: 1px solid var(--code-border);
     border-radius: var(--radius-sm);
     padding: 0.1em 0.35em;
-    white-space: nowrap;
+    /* Long commands and error messages must wrap, or they push the whole page sideways on a phone
+       (WCAG 1.4.10 Reflow). `anywhere`, not `break-word`, because only it lowers the min-content
+       width, which the term grid needs. Measured 2026-10-10: 153 of 500 lessons overflowed 375px
+       with `nowrap`, 2 with this rule, both from long h1 titles. */
+    white-space: normal;
+    overflow-wrap: anywhere;
+    box-decoration-break: clone;
+  }
+
+  /* The rule above also matches the `code` inside every highlighted block, and indentation is part
+     of what code means. Measured 2026-10-11: highlighted blocks had lost all indentation, with the
+     old `nowrap` as well. Only each `.line` keeps its whitespace: the newline between two lines is
+     already a block boundary, and preserving it too would double-space the whole block. */
+  .prose-lesson pre code .line {
+    white-space: pre;
   }
 
   .prose-lesson ul,

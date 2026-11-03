@@ -49,12 +49,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'openapi-typescript',
           meaning:
-            'Alat yang membaca spesifikasi OpenAPI lalu menghasilkan berkas tipe TypeScript. Ia menjadikan kontrak yang tadinya dokumen menjadi sesuatu yang **diperiksa compiler**.',
+            'Alat yang membaca spesifikasi OpenAPI lalu menghasilkan file tipe TypeScript. Ia menjadikan kontrak yang tadinya dokumen menjadi sesuatu yang **diperiksa compiler**.',
         },
         {
           term: "components['schemas']",
           meaning:
-            "Jalur di dalam tipe hasil generate tempat setiap skema berada. Mengambilnya lewat alias (`type Artikel = components['schemas']['Artikel']`) membuat kode aplikasi tidak perlu tahu bentuk berkas hasil generate itu.",
+            "Jalur di dalam tipe hasil generate tempat setiap skema berada. Mengambilnya lewat alias (`type Artikel = components['schemas']['Artikel']`) membuat kode aplikasi tidak perlu tahu bentuk file hasil generate itu.",
         },
         {
           term: 'regenerate di CI',
@@ -123,7 +123,7 @@ export const lessons: LessonDraft[] = [
         'Yang membuat kolom kiri berbahaya bukan salah tulis awalnya, melainkan apa yang terjadi **enam bulan kemudian**. Backend mengganti nama `terbitPada` menjadi `diterbitkanPada`, dan tipe frontend tetap menyebut nama lama — TypeScript tidak mengeluh sama sekali, karena ia hanya memeriksa kode frontend terhadap deklarasi frontend. Keduanya konsisten satu sama lain, dan sama-sama salah terhadap kenyataan.',
       ),
       p(
-        'Kolom kanan menghapus kemungkinan itu dengan menghilangkan deklarasi keduanya. Tipe `Artikel` bukan ditulis melainkan **diambil** dari berkas hasil generate, jadi tidak ada tempat bagi keduanya untuk menyimpang. Perhatikan catatan di bawahnya: "backend berubah → frontend gagal type-check". Kegagalan itulah produknya — bukan gangguan, melainkan satu-satunya cara ketidakcocokan kontrak bisa ketahuan sebelum sampai ke pengguna.',
+        'Kolom kanan menghapus kemungkinan itu dengan menghilangkan deklarasi keduanya. Tipe `Artikel` bukan ditulis melainkan **diambil** dari file hasil generate, jadi tidak ada tempat bagi keduanya untuk menyimpang. Perhatikan catatan di bawahnya: "backend berubah → frontend gagal type-check". Kegagalan itulah produknya — bukan gangguan, melainkan satu-satunya cara ketidakcocokan kontrak bisa ketahuan sebelum sampai ke pengguna.',
       ),
 
       h2('Menghasilkan tipe dari OpenAPI'),
@@ -145,10 +145,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perintah pertama menarik spesifikasi OpenAPI dari backend yang **sedang berjalan** lalu menuliskannya sebagai berkas tipe. Perhatikan berkas `src/tipe-api.ts` yang dihasilkan tidak boleh disunting tangan — ia akan ditimpa pada pembangkitan berikutnya, dan suntinganmu hilang tanpa jejak.',
+        'Perintah pertama menarik spesifikasi OpenAPI dari backend yang **sedang berjalan** lalu menuliskannya sebagai file tipe. Perhatikan file `src/tipe-api.ts` yang dihasilkan tidak boleh disunting tangan — ia akan ditimpa pada pembangkitan berikutnya, dan suntinganmu hilang tanpa jejak.',
       ),
       p(
-        'Menjadikannya skrip npm (`tipe:api`) mengubahnya dari perintah yang harus diingat menjadi langkah yang bisa dijalankan CI. Dan di situlah pola yang disebut peringatan di bawah bekerja: jalankan `npm run tipe:api`, lalu periksa apakah `git diff` pada berkas itu kosong. Kalau tidak kosong, artinya kontrak backend sudah berubah tetapi tipe di repo belum ikut — dan menggagalkan CI di titik itu jauh lebih murah daripada menemukannya sebagai `undefined` di produksi.',
+        'Menjadikannya skrip npm (`tipe:api`) mengubahnya dari perintah yang harus diingat menjadi langkah yang bisa dijalankan CI. Dan di situlah pola yang disebut peringatan di bawah bekerja: jalankan `npm run tipe:api`, lalu periksa apakah `git diff` pada file itu kosong. Kalau tidak kosong, artinya kontrak backend sudah berubah tetapi tipe di repo belum ikut — dan menggagalkan CI di titik itu jauh lebih murah daripada menemukannya sebagai `undefined` di produksi.',
       ),
       p(
         'Perhatikan `$API_URL` dipakai alih-alih alamat yang ditulis mati. CI menjalankannya terhadap backend yang baru saja dibangun, sementara di laptop kamu mengarahkannya ke `localhost:3000` — satu skrip, dua lingkungan, tanpa cabang.',
@@ -156,7 +156,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Jalankan penghasil tipe di CI dan gagalkan bila hasilnya berubah',
-        'Kalau `git diff` pada berkas tipe tidak kosong setelah dihasilkan ulang, berarti ada perubahan kontrak yang belum masuk ke repo. Menjadikannya kegagalan CI membuat perubahan API tidak bisa lolos tanpa disadari frontend.',
+        'Kalau `git diff` pada file tipe tidak kosong setelah dihasilkan ulang, berarti ada perubahan kontrak yang belum masuk ke repo. Menjadikannya kegagalan CI membuat perubahan API tidak bisa lolos tanpa disadari frontend.',
       ),
 
       h2('Klien bertipe'),
@@ -210,7 +210,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Backend memakai skema itu untuk memvalidasi keluarannya; frontend memakainya untuk memvalidasi masukannya. Satu berkas, dua arah.',
+        'Backend memakai skema itu untuk memvalidasi keluarannya; frontend memakainya untuk memvalidasi masukannya. Satu file, dua arah.',
       ),
 
       h2('Validasi respons di klien'),
@@ -347,7 +347,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Diukur sungguhan dengan zod 4.4.3, satu badan yang salah di tujuh tempat:
+        Diukur sungguhan dengan zod 4.4.3, satu body yang salah di tujuh tempat:
 
           ["email"]              Invalid email address
           ["alamat","jalan"]     Too small: expected string to have >=1 characters
@@ -736,7 +736,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'CORS adalah bagian integrasi yang paling sering disalahpahami, dan salah pahamnya berbentuk dua arah. Sebagian mengira ia melindungi API, sebagian lagi mengira ia penghalang yang harus dimatikan. Cara tercepat memahaminya adalah melihat apa yang benar-benar dilakukan peramban.',
+        'CORS adalah bagian integrasi yang paling sering disalahpahami, dan salah pahamnya berbentuk dua arah. Sebagian mengira ia melindungi API, sebagian lagi mengira ia penghalang yang harus dimatikan. Cara tercepat memahaminya adalah melihat apa yang benar-benar dilakukan browser.',
       ),
       code(
         'text',
@@ -744,11 +744,11 @@ export const lessons: LessonDraft[] = [
         Halaman di http://127.0.0.1:3961 memanggil API di http://127.0.0.1:3960
         — asal BERBEDA, sebab port berbeda sudah cukup. Lima percobaan:
 
-          asal diizinkan             -> BERHASIL, status 200, badan terbaca
+          asal diizinkan             -> BERHASIL, status 200, body terbaca
           tanpa header CORS          -> DIBLOKIR: TypeError (Failed to fetch)
-          Allow-Origin: *            -> BERHASIL, status 200, badan terbaca
+          Allow-Origin: *            -> BERHASIL, status 200, body terbaca
           * + credentials            -> DIBLOKIR: TypeError (Failed to fetch)
-          POST + Content-Type json   -> BERHASIL, status 200, badan terbaca
+          POST + Content-Type json   -> BERHASIL, status 200, body terbaca
         `,
         {
           caption:
@@ -756,7 +756,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Baris kedua menjelaskan sifat yang paling sering salah ditangkap. Permintaannya **sampai ke server dan dijawab 200**, dan yang memblokirnya adalah peramban, yang menolak menyerahkan badan responsnya ke JavaScript pemanggil. Servernya sudah mengerjakan segalanya.',
+        'Baris kedua menjelaskan sifat yang paling sering salah ditangkap. Permintaannya **sampai ke server dan dijawab 200**, dan yang memblokirnya adalah browser, yang menolak menyerahkan response body-nya ke JavaScript pemanggil. Servernya sudah mengerjakan segalanya.',
       ),
       code(
         'text',
@@ -775,7 +775,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Baris keempat memuat aturan yang ditegakkan peramban dan tidak bisa dilewati, yaitu `Access-Control-Allow-Origin: *` **tidak boleh** dipakai bersama kredensial. Alasannya masuk akal: bintang berarti "siapa pun boleh membaca", dan mengizinkan siapa pun membaca respons yang dibuat memakai cookie pengguna berarti membuka data setiap pengguna kepada situs mana pun.',
+        'Baris keempat memuat aturan yang ditegakkan browser dan tidak bisa dilewati, yaitu `Access-Control-Allow-Origin: *` **tidak boleh** dipakai bersama kredensial. Alasannya masuk akal: bintang berarti "siapa pun boleh membaca", dan mengizinkan siapa pun membaca respons yang dibuat memakai cookie pengguna berarti membuka data setiap pengguna kepada situs mana pun.',
       ),
       p(
         'Baris kelima memicu sesuatu yang sering tidak disadari, yaitu **permintaan pendahuluan**.',
@@ -849,13 +849,13 @@ export const lessons: LessonDraft[] = [
         dan tidak ada beda antara "server mati", "CORS ditolak", dan
         "sertifikat tidak sah".
 
-        Keterangan yang sebenarnya HANYA ada di konsol peramban:
+        Keterangan yang sebenarnya HANYA ada di konsol browser:
           Access to fetch at '...' from origin '...' has been blocked by CORS
           policy: No 'Access-Control-Allow-Origin' header is present.
         `,
       ),
       p(
-        'Karena itu langkah pertama menelusuri kegagalan CORS bukan membaca kode melainkan **membuka konsol peramban**, lalu memanggil endpoint yang sama dengan `curl`. Bila `curl` berhasil sementara peramban gagal, penyebabnya berada di lapisan yang hanya dimiliki peramban.',
+        'Karena itu langkah pertama menelusuri kegagalan CORS bukan membaca kode melainkan **membuka konsol browser**, lalu memanggil endpoint yang sama dengan `curl`. Bila `curl` berhasil sementara browser gagal, penyebabnya berada di lapisan yang hanya dimiliki browser.',
       ),
       p(
         'Kegagalan kedua adalah reaksi paling umum terhadap kegagalan pertama, dan ia membuka lubang yang jauh lebih besar.',
@@ -872,7 +872,7 @@ export const lessons: LessonDraft[] = [
         // cookie korban dan membaca jawabannya.
         //
         // Perhatikan ini LEBIH buruk daripada '*', sebab '*' setidaknya
-        // ditolak peramban ketika dipakai bersama kredensial — diuji sungguhan.
+        // ditolak browser ketika dipakai bersama kredensial — diuji sungguhan.
         `,
       ),
       p(
@@ -886,7 +886,7 @@ export const lessons: LessonDraft[] = [
         Penyebab yang paling sering:
 
           1. Route OPTIONS tidak ditangani, jatuh ke penampung 404
-             -> peramban menganggap pendahuluannya gagal, permintaan
+             -> browser menganggap pendahuluannya gagal, permintaan
                 aslinya TIDAK PERNAH dikirim
 
           2. Access-Control-Allow-Headers tidak menyebut header yang dipakai
@@ -923,7 +923,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `*` bersama kredensial',
             'Supaya semua bisa',
-            'Diuji sungguhan, peramban memblokirnya. Sebut asalnya satu per satu',
+            'Diuji sungguhan, browser memblokirnya. Sebut asalnya satu per satu',
           ],
           [
             'Melupakan `Vary: Origin`',
@@ -943,7 +943,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris kelima pantas ditegaskan karena gejalanya paling menyesatkan. Permintaan `OPTIONS` yang dikirim peramban **tidak membawa cookie maupun header `Authorization`**, jadi middleware autentikasi apa pun akan menolaknya. Yang terlihat di sisi klien bukan "401" melainkan "Failed to fetch", sebab peramban tidak pernah sampai mengirim permintaan aslinya. Memasang penanganan CORS di urutan paling awal menutupnya sepenuhnya.',
+        'Baris kelima pantas ditegaskan karena gejalanya paling menyesatkan. Permintaan `OPTIONS` yang dikirim browser **tidak membawa cookie maupun header `Authorization`**, jadi middleware autentikasi apa pun akan menolaknya. Yang terlihat di sisi klien bukan "401" melainkan "Failed to fetch", sebab browser tidak pernah sampai mengirim permintaan aslinya. Memasang penanganan CORS di urutan paling awal menutupnya sepenuhnya.',
       ),
       references(
         {
@@ -1221,7 +1221,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Dua hasil itu menjelaskan seluruh persoalannya. `SameSite=Lax` membuat cookie **tidak ikut** pada permintaan lintas-asal yang dibuat JavaScript, jadi login-nya berhasil dan permintaan berikutnya tetap tidak terautentikasi. Dan `SameSite=None` tanpa `Secure` **ditolak peramban sepenuhnya**, sebab peramban modern mensyaratkan keduanya berpasangan.',
+        'Dua hasil itu menjelaskan seluruh persoalannya. `SameSite=Lax` membuat cookie **tidak ikut** pada permintaan lintas-asal yang dibuat JavaScript, jadi login-nya berhasil dan permintaan berikutnya tetap tidak terautentikasi. Dan `SameSite=None` tanpa `Secure` **ditolak browser sepenuhnya**, sebab browser modern mensyaratkan keduanya berpasangan.',
       ),
       code(
         'text',
@@ -1229,7 +1229,7 @@ export const lessons: LessonDraft[] = [
         Yang dibutuhkan cookie lintas-asal, dan ketiganya WAJIB:
 
           SameSite=None      supaya ikut pada permintaan lintas-asal
-          Secure             disyaratkan peramban bersama SameSite=None
+          Secure             disyaratkan browser bersama SameSite=None
           HTTPS              disyaratkan oleh Secure
 
         Akibatnya: autentikasi berbasis cookie lintas domain TIDAK BISA
@@ -1241,10 +1241,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Karena rantai syarat itu, ada satu keputusan yang jauh lebih murah dan sering terlewat, yaitu **menghindari lintas asal sama sekali**.',
+        'Karena rantai syarat itu, ada satu keputusan yang jauh lebih murah dan sering terlewat, yaitu **menghindari cross-origin sama sekali**.',
       ),
       table(
-        ['Susunan', 'Cookie lintas asal?', 'Catatan'],
+        ['Susunan', 'Cookie cross-origin?', 'Catatan'],
         [
           [
             'Frontend dan API di domain yang sama, beda jalur',
@@ -1259,7 +1259,7 @@ export const lessons: LessonDraft[] = [
           [
             'Domain berbeda sepenuhnya',
             'Perlu `SameSite=None; Secure`',
-            'Hanya HTTPS, dan sebagian peramban membatasi cookie pihak ketiga',
+            'Hanya HTTPS, dan sebagian browser membatasi cookie pihak ketiga',
           ],
           [
             'Token di header `Authorization`',
@@ -1295,12 +1295,12 @@ export const lessons: LessonDraft[] = [
 
         GEJALA 3 — berhasil di Chrome, gagal di Safari
 
-          Penyebab: pembatasan cookie pihak ketiga berbeda antar-peramban,
+          Penyebab: pembatasan cookie pihak ketiga berbeda antar-browser,
           dan sebagian memblokirnya bahkan dengan SameSite=None; Secure.
         `,
       ),
       p(
-        'Gejala ketiga itu yang paling sulit diperbaiki, sebab ia bukan kesalahan konfigurasi melainkan kebijakan peramban. Untuk aplikasi yang harus bekerja di semua peramban, susunan satu domain atau token di header lebih dapat diandalkan daripada cookie pihak ketiga.',
+        'Gejala ketiga itu yang paling sulit diperbaiki, sebab ia bukan kesalahan konfigurasi melainkan kebijakan browser. Untuk aplikasi yang harus bekerja di semua browser, susunan satu domain atau token di header lebih dapat diandalkan daripada cookie pihak ketiga.',
       ),
       p('Kegagalan berikutnya menyangkut sisi klien, dan bentuknya satu kata yang lupa ditulis.'),
       code(
@@ -1337,7 +1337,7 @@ export const lessons: LessonDraft[] = [
         dan TETAP dikirim ke server. Satu baris XSS tidak bisa membacanya.
 
         Token di header kebal CSRF justru karena ia TIDAK dikirim otomatis —
-        situs lain tidak bisa membuat peramban korban menyertakannya.
+        situs lain tidak bisa membuat browser korban menyertakannya.
         Tapi bila disimpan di localStorage, satu XSS langsung membacanya.
         `,
       ),
@@ -1374,17 +1374,17 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `SameSite=Lax` untuk API di asal berbeda',
             'Itu nilai yang disarankan',
-            'Diukur sungguhan, cookie tidak pernah kembali. Lintas asal butuh `None; Secure`',
+            'Diukur sungguhan, cookie tidak pernah kembali. Cross-origin butuh `None; Secure`',
           ],
           [
             'Memakai `SameSite=None` tanpa `Secure`',
             'Secure kan hanya soal HTTPS',
-            'Diukur sungguhan, peramban menolaknya sepenuhnya. Keduanya harus berpasangan',
+            'Diukur sungguhan, browser menolaknya sepenuhnya. Keduanya harus berpasangan',
           ],
           [
             "Lupa `credentials: 'include'` di sisi klien",
             'Cookie kan dikirim otomatis',
-            'Otomatis hanya berlaku SATU asal. Lintas asal harus dinyatakan eksplisit',
+            'Otomatis hanya berlaku SATU asal. Cross-origin harus dinyatakan eksplisit',
           ],
           [
             'Menguji hanya di `localhost`',
@@ -1404,7 +1404,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris keempat pantas ditegaskan karena ia penyebab hampir semua kejutan di hari deploy. Di komputer sendiri, frontend dan backend sering berjalan di asal yang sama atau dibantu proxy pengembangan, sehingga tidak satu pun syarat lintas asal berlaku. Cara termurah menghindari kejutannya adalah **menguji susunan yang sama dengan produksi sejak awal**, yaitu frontend dan API di asal yang berbeda, bahkan saat masih di komputer sendiri.',
+        'Baris keempat pantas ditegaskan karena ia penyebab hampir semua kejutan di hari deploy. Di komputer sendiri, frontend dan backend sering berjalan di asal yang sama atau dibantu proxy pengembangan, sehingga tidak satu pun syarat cross-origin berlaku. Cara termurah menghindari kejutannya adalah **menguji susunan yang sama dengan produksi sejak awal**, yaitu frontend dan API di asal yang berbeda, bahkan saat masih di komputer sendiri.',
       ),
       references(
         {
@@ -1427,7 +1427,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           label: 'Laravel Sanctum — SPA Authentication',
-          href: 'https://laravel.com/docs/12.x/sanctum#spa-authentication',
+          href: 'https://laravel.com/docs/13.x/sanctum#spa-authentication',
           source: 'Laravel',
           note: 'Contoh nyata mode cookie untuk SPA satu domain, beserta konfigurasinya.',
         },
@@ -1489,7 +1489,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'jangan tampilkan pesan server mentah',
           meaning:
-            'Pesan `5xx` dari server bisa memuat nama tabel, jalur berkas, atau potongan query. Tampilkan pesan generik milik klien, dan sertakan `requestId` — detail lengkapnya tetap di log server.',
+            'Pesan `5xx` dari server bisa memuat nama tabel, jalur file, atau potongan query. Tampilkan pesan generik milik klien, dan sertakan `requestId` — detail lengkapnya tetap di log server.',
         },
       ),
 
@@ -1560,7 +1560,7 @@ export const lessons: LessonDraft[] = [
         'Blok `try/catch` di sekitar `res.json()` menangani hal yang sering dilupakan: **respons error tidak selalu JSON**. Gateway yang timeout, halaman error dari proxy, atau rate limiter di lapisan infrastruktur sering menjawab HTML atau bahkan kosong. Tanpa `try`, pengurai yang gagal akan melempar `SyntaxError` dan **menutupi error aslinya** — pengguna melihat "Unexpected token <" alih-alih "server sedang bermasalah".',
       ),
       p(
-        "Rangkaian `typeof e?.kode === 'string' ? ... : ...` mungkin terlihat berlebihan, tetapi ia menerapkan prinsip yang sama seperti validasi respons di sub-bab 3.1, yaitu badan error pun datang dari jaringan dan bentuknya tidak dijamin. Setiap field diperiksa tipenya, dan nilai cadangan disediakan, misalnya `HTTP_500` sebagai kode kalau servernya tidak mengirim apa-apa. Perhatikan `requestId` diambil dari **header** `X-Request-Id` dan bukan dari body, sebab header tetap ada bahkan ketika body-nya kosong atau rusak, jadi jejak penelusurannya tidak ikut hilang.",
+        "Rangkaian `typeof e?.kode === 'string' ? ... : ...` mungkin terlihat berlebihan, tetapi ia menerapkan prinsip yang sama seperti validasi respons di sub-bab 3.1, yaitu body error pun datang dari jaringan dan bentuknya tidak dijamin. Setiap field diperiksa tipenya, dan nilai cadangan disediakan, misalnya `HTTP_500` sebagai kode kalau servernya tidak mengirim apa-apa. Perhatikan `requestId` diambil dari **header** `X-Request-Id` dan bukan dari body, sebab header tetap ada bahkan ketika body-nya kosong atau rusak, jadi jejak penelusurannya tidak ikut hilang.",
       ),
       callout(
         'warning',
@@ -1649,7 +1649,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Inilah tempat field `field` dari badan error akhirnya terpakai. Karena backend mengirim `{ "judul": "wajib diisi" }` alih-alih satu kalimat umum, antarmuka bisa menempelkan pesannya **tepat di bawah input yang bersangkutan** — pengguna tidak perlu menebak kolom mana yang bermasalah di formulir berisi dua belas isian.',
+        'Inilah tempat field `field` dari body error akhirnya terpakai. Karena backend mengirim `{ "judul": "wajib diisi" }` alih-alih satu kalimat umum, antarmuka bisa menempelkan pesannya **tepat di bawah input yang bersangkutan** — pengguna tidak perlu menebak kolom mana yang bermasalah di formulir berisi dua belas isian.',
       ),
       p(
         'Tiga atribut ARIA di sini menyambungkan pesan itu ke input-nya untuk pembaca layar. `aria-invalid` menandai input-nya bermasalah, dan `aria-describedby` menunjuk `id` elemen yang menjelaskannya — sehingga saat pengguna berpindah ke kolom itu, pesan errornya ikut dibacakan. Perhatikan keduanya bernilai `undefined` saat tidak ada error, bukan `false` atau string kosong: atribut yang bernilai `undefined` di React **tidak dirender sama sekali**, dan itu yang benar.',
@@ -1848,7 +1848,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        POST /catatan dengan badan {"judul":"   ","prioritas":9}
+        POST /catatan dengan body {"judul":"   ","prioritas":9}
 
           422  Content-Type: application/problem+json
           {
@@ -1931,7 +1931,7 @@ export const lessons: LessonDraft[] = [
 
         Yang paling sering hilang: KOSONG dan GAGAL.
         Dan yang paling sering salah: menampilkan pesan error mentah
-        kepada pengguna, termasuk jejak tumpukan.
+        kepada pengguna, termasuk stack trace.
         `,
       ),
 
@@ -2045,17 +2045,17 @@ export const lessons: LessonDraft[] = [
         {
           term: 'rollback',
           meaning:
-            'Mengembalikan cache ke snapshot sebelum perubahan optimistik, saat server menolak. Tanpa snapshot yang disimpan lebih dulu, tidak ada yang bisa dikembalikan.',
+            'Mengembalikan cache ke snapshot sebelum optimistic update, saat server menolak. Tanpa snapshot yang disimpan lebih dulu, tidak ada yang bisa dikembalikan.',
         },
         {
           term: 'onMutate / onError / onSettled',
           meaning:
-            'Tiga titik hidup sebuah mutasi: **sebelum** dikirim (tempat perubahan optimistik), saat **gagal** (tempat rollback), dan **setelah selesai** apa pun hasilnya (tempat invalidate).',
+            'Tiga titik hidup sebuah mutasi: **sebelum** dikirim (tempat optimistic update), saat **gagal** (tempat rollback), dan **setelah selesai** apa pun hasilnya (tempat invalidate).',
         },
         {
           term: 'cancelQueries',
           meaning:
-            'Menghentikan pengambilan data yang sedang berjalan. Wajib dipanggil sebelum perubahan optimistik — kalau tidak, respons lama bisa tiba **setelahnya** dan menimpa perubahan yang baru saja dibuat.',
+            'Menghentikan pengambilan data yang sedang berjalan. Wajib dipanggil sebelum optimistic update — kalau tidak, respons lama bisa tiba **setelahnya** dan menimpa perubahan yang baru saja dibuat.',
         },
         {
           term: 'ETag',
@@ -2132,7 +2132,7 @@ export const lessons: LessonDraft[] = [
 
           async onMutate(id) {
             // 1. Hentikan refetch yang sedang jalan — kalau tidak, ia bisa
-            //    tiba setelah perubahan optimistik dan menimpanya.
+            //    tiba setelah optimistic update dan menimpanya.
             await queryClient.cancelQueries({ queryKey: ['todo'] });
 
             // 2. Snapshot untuk dikembalikan
@@ -2158,7 +2158,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Empat langkah bernomor itu harus lengkap dan berurutan, sebab melewatkan satu pun menghasilkan bug yang sulit dilacak. Langkah 1, `cancelQueries`, paling sering dilupakan. Tanpanya, pengambilan data yang **sedang berjalan** bisa selesai setelah kamu mengubah cache, dan responsnya yang membawa keadaan lama menimpa perubahan optimistikmu. Gejalanya berupa centang yang berkedip menyala lalu padam sendiri.',
+        'Empat langkah bernomor itu harus lengkap dan berurutan, sebab melewatkan satu pun menghasilkan bug yang sulit dilacak. Langkah 1, `cancelQueries`, paling sering dilupakan. Tanpanya, pengambilan data yang **sedang berjalan** bisa selesai setelah kamu mengubah cache, dan responsnya yang membawa keadaan lama menimpa optimistic update-mu. Gejalanya berupa centang yang berkedip menyala lalu padam sendiri.',
       ),
       p(
         'Langkah 2 dan `onError` bekerja berpasangan. `getQueryData` menyimpan salinan keadaan sebelum diubah, dan nilai itu dikembalikan dari `onMutate` — TanStack Query menyalurkannya ke `onError` sebagai `ctx`. Tanpa snapshot itu, tidak ada yang bisa dikembalikan saat server menolak, dan antarmuka tetap menampilkan perubahan yang sebenarnya gagal. Perhatikan `ctx?.sebelumnya` diperiksa dengan optional chaining: `onMutate` bisa saja gagal sebelum sempat mengembalikan apa pun.',
@@ -2265,7 +2265,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Pembaruan optimistis membuat antarmuka terasa seketika dengan cara menampilkan hasil **sebelum** server mengonfirmasinya. Yang dibeli nyata, dan yang dibayar juga nyata, yaitu sekarang ada dua salinan kebenaran yang bisa berbeda.',
+        'Optimistic update membuat antarmuka terasa seketika dengan cara menampilkan hasil **sebelum** server mengonfirmasinya. Yang dibeli nyata, dan yang dibayar juga nyata, yaitu sekarang ada dua salinan kebenaran yang bisa berbeda.',
       ),
       p(
         'Pertanyaan yang menentukan bukan bagaimana menampilkannya melainkan **apa yang terjadi ketika servernya menolak**.',
@@ -2294,7 +2294,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Baris terakhir itu yang menjelaskan kenapa pembaruan optimistis tanpa pemeriksaan versi berbahaya. Antarmuka B menampilkan perubahannya seketika, servernya menerima, dan perubahan A lenyap. Keduanya melihat layar yang tampak benar, dan salah satu tulisannya sudah hilang.',
+        'Baris terakhir itu yang menjelaskan kenapa optimistic update tanpa pemeriksaan versi berbahaya. Antarmuka B menampilkan perubahannya seketika, servernya menerima, dan perubahan A lenyap. Keduanya melihat layar yang tampak benar, dan salah satu tulisannya sudah hilang.',
       ),
       p('Bentuk yang benar punya tiga bagian, dan ketiganya diperlukan.'),
       code(
@@ -2339,14 +2339,14 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Pembaruan optimistis punya kegagalan yang khas, dan yang paling sering adalah **pembalikan yang tidak lengkap**.',
+        'Optimistic update punya kegagalan yang khas, dan yang paling sering adalah **pembalikan yang tidak lengkap**.',
       ),
       code(
         'text',
         `
         KEGAGALAN 1 — hanya sebagian yang dikembalikan
 
-          Perubahan optimistis menyentuh TIGA tempat:
+          Optimistic update menyentuh TIGA tempat:
             - daftar catatan
             - jumlah di lencana
             - detail yang sedang dibuka
@@ -2405,7 +2405,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Kegagalan berikutnya menyangkut apa yang terjadi ketika klien **kehilangan koneksi di tengah**, dan ini yang membedakan pembaruan optimistis dari sinkronisasi sungguhan.',
+        'Kegagalan berikutnya menyangkut apa yang terjadi ketika klien **kehilangan koneksi di tengah**, dan ini yang membedakan optimistic update dari sinkronisasi sungguhan.',
       ),
       code(
         'text',
@@ -2422,8 +2422,8 @@ export const lessons: LessonDraft[] = [
         Untuk POST, tidak.
 
         Diukur di bab Fondasi:
-          POST dua kali dengan badan IDENTIK -> 201, 201 -> DUA catatan lahir
-          PUT  dua kali dengan badan IDENTIK -> 200, 200 -> tidak bertambah
+          POST dua kali dengan body identik -> 201, 201 -> DUA catatan lahir
+          PUT  dua kali dengan body identik -> 200, 200 -> tidak bertambah
         `,
       ),
       p(
@@ -2453,13 +2453,13 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Pembaruan optimistis membuat antarmuka terasa cepat, dan sebagian kecepatan itu didapat dengan menunda kejujuran tentang apa yang benar-benar tersimpan.',
+        'Optimistic update membuat antarmuka terasa cepat, dan sebagian kecepatan itu didapat dengan menunda kejujuran tentang apa yang benar-benar tersimpan.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Menampilkan perubahan optimistis tanpa menyimpan keadaan lama',
+            'Menampilkan optimistic update tanpa menyimpan keadaan lama',
             'Nanti tinggal muat ulang',
             'Tidak ada yang bisa dikembalikan saat gagal, dan memuat ulang membuang seluruh konteks pengguna',
           ],
@@ -2524,20 +2524,20 @@ export const lessons: LessonDraft[] = [
 
   written(
     'upload-frontend',
-    'Upload Berkas dari Frontend',
+    'Upload File dari Frontend',
     17,
-    'Mengirim berkas dengan kemajuan, pembatalan, dan validasi dua sisi.',
+    'Mengirim file dengan kemajuan, pembatalan, dan validasi dua sisi.',
     [
       terms(
         {
           term: 'FormData',
           meaning:
-            'Objek browser yang menyusun pasangan nama–nilai, termasuk berkas, menjadi body `multipart/form-data`. Ia yang membuat pengiriman berkas lewat `fetch` mungkin tanpa merakit body-nya sendiri.',
+            'Objek browser yang menyusun pasangan nama–nilai, termasuk file, menjadi body `multipart/form-data`. Ia yang membuat pengiriman file lewat `fetch` mungkin tanpa merakit body-nya sendiri.',
         },
         {
           term: 'multipart/form-data',
           meaning:
-            'Format body yang membungkus beberapa bagian sekaligus (teks dan berkas biner) dalam satu permintaan, dipisahkan oleh penanda **boundary**.',
+            'Format body yang membungkus beberapa bagian sekaligus (teks dan file biner) dalam satu permintaan, dipisahkan oleh penanda **boundary**.',
         },
         {
           term: 'boundary',
@@ -2547,17 +2547,17 @@ export const lessons: LessonDraft[] = [
         {
           term: 'File',
           meaning:
-            'Objek yang mewakili satu berkas pilihan pengguna, membawa `name`, `size`, dan `type`. Ia turunan `Blob`, jadi bisa langsung dikirim sebagai body permintaan.',
+            'Objek yang mewakili satu file pilihan pengguna, membawa `name`, `size`, dan `type`. Ia turunan `Blob`, jadi bisa langsung dikirim sebagai body permintaan.',
         },
         {
           term: '`berkas.type` (MIME dari klien)',
           meaning:
-            'Tipe berkas menurut sistem operasi pengguna. Ia **atribut yang bisa dipalsukan**, jadi hanya berguna untuk UX — server tetap wajib memverifikasi dari isi berkasnya.',
+            'Tipe file menurut sistem operasi pengguna. Ia **atribut yang bisa dipalsukan**, jadi hanya berguna untuk UX — server tetap wajib memverifikasi dari isi file-nya.',
         },
         {
           term: 'magic byte',
           meaning:
-            'Beberapa byte pertama sebuah berkas yang menandai format aslinya (`\\x89PNG` untuk PNG). Itulah yang diperiksa server, karena ekstensi dan MIME dari klien tidak membuktikan apa pun.',
+            'Beberapa byte pertama sebuah file yang menandai format aslinya (`\\x89PNG` untuk PNG). Itulah yang diperiksa server, karena ekstensi dan MIME dari klien tidak membuktikan apa pun.',
         },
         {
           term: 'XMLHttpRequest (XHR)',
@@ -2572,12 +2572,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'presigned URL (URL bertanda tangan)',
           meaning:
-            'URL berumur pendek yang diterbitkan server dan memberi izin **satu kali** mengunggah langsung ke storage. Byte berkasnya tidak pernah melewati server aplikasi.',
+            'URL berumur pendek yang diterbitkan server dan memberi izin **satu kali** mengunggah langsung ke storage. Byte file-nya tidak pernah melewati server aplikasi.',
         },
         {
           term: 'object URL',
           meaning:
-            'URL `blob:` sementara yang dibuat `URL.createObjectURL` untuk menampilkan pratinjau berkas lokal. Ia **menahan berkas di memori** sampai dicabut dengan `revokeObjectURL`.',
+            'URL `blob:` sementara yang dibuat `URL.createObjectURL` untuk menampilkan pratinjau file lokal. Ia **menahan file di memori** sampai dicabut dengan `revokeObjectURL`.',
         },
         {
           term: 'lengthComputable',
@@ -2608,7 +2608,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "`FormData` adalah wadah yang menghasilkan format `multipart/form-data` — satu-satunya cara mengirim berkas biner lewat HTTP bersama field lain. Perhatikan `form.append('berkas', berkas)`: nama `'berkas'` di sana harus **cocok** dengan yang diharapkan middleware di server (`upload.single('berkas')` pada Multer). Ketidakcocokan nama muncul sebagai \"berkas tidak ditemukan\" walaupun berkasnya jelas terkirim.",
+        "`FormData` adalah wadah yang menghasilkan format `multipart/form-data` — satu-satunya cara mengirim file biner lewat HTTP bersama field lain. Perhatikan `form.append('berkas', berkas)`: nama `'berkas'` di sana harus **cocok** dengan yang diharapkan middleware di server (`upload.single('berkas')` pada Multer). Ketidakcocokan nama muncul sebagai \"file tidak ditemukan\" walaupun file-nya jelas terkirim.",
       ),
       p(
         'Komentar berhuruf besar itu menandai kesalahan yang hampir semua orang lakukan sekali. Format multipart memisahkan bagian-bagiannya dengan sebuah **boundary** — string acak yang dihasilkan browser dan harus disebut di header, seperti `multipart/form-data; boundary=----WebKitFormBoundaryX7c`. Menuliskan `Content-Type: multipart/form-data` sendiri menghapus boundary itu, dan server kehilangan cara memisahkan bagian-bagiannya. Biarkan browser yang menyetelnya.',
@@ -2616,7 +2616,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Menyetel `Content-Type` untuk `FormData` akan merusak unggahan',
-        'Browser perlu menambahkan `boundary=...` yang ia hasilkan sendiri. Menulis `Content-Type: multipart/form-data` menghapus boundary itu, dan server tidak bisa mengurai body-nya — biasanya muncul sebagai "berkas tidak ditemukan" yang membingungkan.',
+        'Browser perlu menambahkan `boundary=...` yang ia hasilkan sendiri. Menulis `Content-Type: multipart/form-data` menghapus boundary itu, dan server tidak bisa mengurai body-nya — biasanya muncul sebagai "file tidak ditemukan" yang membingungkan.',
       ),
 
       h2('Validasi di klien — untuk UX, bukan keamanan'),
@@ -2634,15 +2634,15 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Judul bagian ini sudah menyatakan batasnya, dan itu penting dipegang: pemeriksaan ini **untuk UX, bukan keamanan**. `berkas.size` dan `berkas.type` dibaca dari objek `File` di browser, dan siapa pun bisa melewati seluruh fungsi ini dengan mengirim permintaan langsung memakai `curl`. Server tetap wajib memverifikasi ukuran serta isi berkas lewat magic byte, seperti di sub-bab 2.7.',
+        'Judul bagian ini sudah menyatakan batasnya, dan itu penting dipegang: pemeriksaan ini **untuk UX, bukan keamanan**. `berkas.size` dan `berkas.type` dibaca dari objek `File` di browser, dan siapa pun bisa melewati seluruh fungsi ini dengan mengirim permintaan langsung memakai `curl`. Server tetap wajib memverifikasi ukuran serta isi file lewat magic byte, seperti di sub-bab 2.7.',
       ),
       p(
-        'Lalu apa gunanya? Menghemat waktu pengguna. Tanpa pemeriksaan ini, seseorang yang memilih video 200 MB akan menunggu unggahan berjalan beberapa menit di jaringan lambat — hanya untuk ditolak server di akhir. Perhatikan nilai `MAKS` dan `TIPE` di sini harus **sama persis** dengan yang ditegakkan server; kalau klien lebih longgar, pengguna tetap kena tolakan mengejutkan, dan kalau klien lebih ketat, ada berkas sah yang ditolak tanpa alasan.',
+        'Lalu apa gunanya? Menghemat waktu pengguna. Tanpa pemeriksaan ini, seseorang yang memilih video 200 MB akan menunggu unggahan berjalan beberapa menit di jaringan lambat — hanya untuk ditolak server di akhir. Perhatikan nilai `MAKS` dan `TIPE` di sini harus **sama persis** dengan yang ditegakkan server; kalau klien lebih longgar, pengguna tetap kena tolakan mengejutkan, dan kalau klien lebih ketat, ada file sah yang ditolak tanpa alasan.',
       ),
       callout(
         'warning',
         'Pemeriksaan ini menghemat waktu pengguna, bukan menjaga server',
-        '`berkas.type` berasal dari sistem operasi dan bisa dipalsukan dengan mudah. Server tetap **wajib** memverifikasi dari isi berkas (magic byte), seperti di Bab 2.7. Validasi klien mencegah pengguna menunggu unggahan 50 MB yang akan ditolak — itu saja nilainya.',
+        '`berkas.type` berasal dari sistem operasi dan bisa dipalsukan dengan mudah. Server tetap **wajib** memverifikasi dari isi file (magic byte), seperti di Bab 2.7. Validasi klien mencegah pengguna menunggu unggahan 50 MB yang akan ditolak — itu saja nilainya.',
       ),
 
       h2('Kemajuan dan pembatalan'),
@@ -2685,10 +2685,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Komentar pertama menjelaskan kenapa kode ini terlihat kuno di tengah `fetch`: **`fetch` belum bisa melaporkan kemajuan unggah**. Ia bisa melaporkan kemajuan unduhan lewat stream, tetapi arah sebaliknya belum tersedia di browser mana pun. Selama itu belum berubah, `XMLHttpRequest` adalah satu-satunya pilihan untuk bilah progres unggahan yang jujur.',
+        'Komentar pertama menjelaskan kenapa kode ini terlihat kuno di tengah `fetch`: **`fetch` belum bisa melaporkan kemajuan unggah**. Ia bisa melaporkan kemajuan unduhan lewat stream, tetapi arah sebaliknya belum tersedia di browser mana pun. Selama itu belum berubah, `XMLHttpRequest` adalah satu-satunya pilihan untuk progress bar unggahan yang jujur.',
       ),
       p(
-        'Perhatikan pendengarnya dipasang pada `xhr.upload`, bukan `xhr`. Keduanya berbeda: `xhr.upload` melaporkan byte yang **dikirim**, sedangkan `xhr` sendiri melaporkan byte yang **diterima** sebagai balasan. Memasangnya di objek yang salah menghasilkan bilah progres yang melompat dari 0 ke 100 di akhir. Dan `e.lengthComputable` diperiksa lebih dulu karena total ukurannya tidak selalu diketahui — bila `false`, tampilkan indikator tak tentu, bukan persentase yang mengarang angka.',
+        'Perhatikan pendengarnya dipasang pada `xhr.upload`, bukan `xhr`. Keduanya berbeda: `xhr.upload` melaporkan byte yang **dikirim**, sedangkan `xhr` sendiri melaporkan byte yang **diterima** sebagai balasan. Memasangnya di objek yang salah menghasilkan progress bar yang melompat dari 0 ke 100 di akhir. Dan `e.lengthComputable` diperiksa lebih dulu karena total ukurannya tidak selalu diketahui — bila `false`, tampilkan indikator tak tentu, bukan persentase yang mengarang angka.',
       ),
       p(
         "Baris `signal.addEventListener('abort', () => xhr.abort())` yang menyambungkan tombol \"batal\" ke pengiriman sesungguhnya. Tanpa itu, menutup dialog hanya menyembunyikan progres sementara byte-nya tetap mengalir. Perhatikan pembatalan lalu ditolak sebagai `DOMException` bernama `AbortError` — nama yang sama persis dengan yang dihasilkan `fetch`, sehingga `tanganiKesalahan` dari sub-bab 3.4 mengenalinya sebagai `{ jenis: 'diam' }` dan tidak menampilkannya sebagai kegagalan.",
@@ -2720,17 +2720,17 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Pola tiga langkah ini membalik alur unggahan: **byte-nya tidak pernah melewati server aplikasimu**. Server hanya menerbitkan izin di langkah 1 dan memverifikasi hasil di langkah 3; pengiriman sesungguhnya di langkah 2 berlangsung langsung antara browser dan object storage. Untuk berkas berukuran ratusan megabita, itu bedanya antara server yang menahan koneksi berlama-lama dan server yang hanya melayani dua permintaan ringan.',
+        'Pola tiga langkah ini membalik alur unggahan: **byte-nya tidak pernah melewati server aplikasimu**. Server hanya menerbitkan izin di langkah 1 dan memverifikasi hasil di langkah 3; pengiriman sesungguhnya di langkah 2 berlangsung langsung antara browser dan object storage. Untuk file berukuran ratusan megabita, itu bedanya antara server yang menahan koneksi berlama-lama dan server yang hanya melayani dua permintaan ringan.',
       ),
       p(
-        'Komentar pada langkah 1 menandai tempat validasi yang sesungguhnya: **server memvalidasi tipe dan ukuran di sini**, sebelum menerbitkan URL. Itulah satu-satunya titik kendali yang tersisa, karena setelah URL diterbitkan, kamu tidak lagi berada di jalur pengiriman. Karena itu URL bertanda tangan harus berumur pendek dan mengunci `Content-Type` serta batas ukurannya — kalau tidak, izin yang kamu berikan untuk satu gambar 2 MB bisa dipakai mengunggah berkas apa pun sebesar apa pun.',
+        'Komentar pada langkah 1 menandai tempat validasi yang sesungguhnya: **server memvalidasi tipe dan ukuran di sini**, sebelum menerbitkan URL. Itulah satu-satunya titik kendali yang tersisa, karena setelah URL diterbitkan, kamu tidak lagi berada di jalur pengiriman. Karena itu URL bertanda tangan harus berumur pendek dan mengunci `Content-Type` serta batas ukurannya — kalau tidak, izin yang kamu berikan untuk satu gambar 2 MB bisa dipakai mengunggah file apa pun sebesar apa pun.',
       ),
       p(
-        'Langkah 3 adalah yang paling sering dilupakan, dan komentarnya menjelaskan kenapa ia wajib: **verifikasi terjadi setelah unggahan, bukan sebelumnya**. Server mengambil berkas dari storage, memeriksa magic byte-nya, baru menandainya siap dipakai. Tanpa langkah konfirmasi ini, berkas yang isinya tidak sesuai klaim akan duduk di storage dan tersaji ke pengguna lain — dan storage-mu juga akan penuh oleh unggahan yang tidak pernah selesai serta tidak pernah dibersihkan.',
+        'Langkah 3 adalah yang paling sering dilupakan, dan komentarnya menjelaskan kenapa ia wajib: **verifikasi terjadi setelah unggahan, bukan sebelumnya**. Server mengambil file dari storage, memeriksa magic byte-nya, baru menandainya siap dipakai. Tanpa langkah konfirmasi ini, file yang isinya tidak sesuai klaim akan duduk di storage dan tersaji ke pengguna lain — dan storage-mu juga akan penuh oleh unggahan yang tidak pernah selesai serta tidak pernah dibersihkan.',
       ),
       callout(
         'tip',
-        'Untuk berkas besar, ini menghemat sumber daya server secara signifikan',
+        'Untuk file besar, ini menghemat sumber daya server secara signifikan',
         'Byte-nya tidak pernah melewati aplikasimu — tidak ada memori yang terpakai, tidak ada koneksi yang tertahan berlama-lama. Konsekuensinya: verifikasi harus dilakukan setelah unggahan, bukan sebelumnya.',
       ),
 
@@ -2746,16 +2746,16 @@ export const lessons: LessonDraft[] = [
         }
 
         useEffect(() => {
-          // WAJIB — object URL menahan berkasnya di memori sampai dicabut.
+          // WAJIB — object URL menahan file-nya di memori sampai dicabut.
           return () => { if (pratinjau !== null) URL.revokeObjectURL(pratinjau); };
         }, [pratinjau]);
         `,
       ),
       p(
-        '`URL.createObjectURL` menghasilkan alamat `blob:` yang bisa langsung dipasang di `<img src>` — pratinjau muncul **tanpa** berkasnya perlu diunggah dulu. Itu yang membuat pengguna bisa memastikan ia memilih foto yang benar sebelum menunggu pengiriman.',
+        '`URL.createObjectURL` menghasilkan alamat `blob:` yang bisa langsung dipasang di `<img src>` — pratinjau muncul **tanpa** file-nya perlu diunggah dulu. Itu yang membuat pengguna bisa memastikan ia memilih foto yang benar sebelum menunggu pengiriman.',
       ),
       p(
-        'Komentar berhuruf besar menandai sisi lain dari kemudahan itu, yaitu object URL **menahan berkasnya di memori** sampai dicabut. Browser tidak bisa membuangnya sendiri karena ia tidak tahu kapan kamu berhenti memakainya. Pada halaman tempat pengguna memilih dan mengganti berkas berkali-kali, misalnya memilih foto 8 MB lalu mengganti berulang kali, memori yang tertahan menumpuk sampai tab-nya berat.',
+        'Komentar berhuruf besar menandai sisi lain dari kemudahan itu, yaitu object URL **menahan file-nya di memori** sampai dicabut. Browser tidak bisa membuangnya sendiri karena ia tidak tahu kapan kamu berhenti memakainya. Pada halaman tempat pengguna memilih dan mengganti file berkali-kali, misalnya memilih foto 8 MB lalu mengganti berulang kali, memori yang tertahan menumpuk sampai tab-nya berat.',
       ),
       p(
         'Perhatikan pembersihannya dikembalikan dari `useEffect` dengan `[pratinjau]` sebagai dependensi. Fungsi kembalian itu berjalan **dua kali**: saat `pratinjau` berganti nilai (mencabut URL lama sebelum yang baru dipakai) dan saat komponennya dilepas. Menaruh `revokeObjectURL` langsung di dalam `pilih` justru akan mencabut URL yang baru saja dibuat sebelum sempat dirender.',
@@ -2765,17 +2765,17 @@ export const lessons: LessonDraft[] = [
       table(
         ['Keadaan', 'Yang harus terlihat'],
         [
-          ['Belum memilih', 'Area jatuh yang jelas + tombol pilih berkas'],
+          ['Belum memilih', 'Area jatuh yang jelas + tombol pilih file'],
           ['Ditolak validasi klien', 'Alasannya, sebelum satu byte pun terkirim'],
           ['Sedang mengunggah', 'Persentase + tombol batal'],
-          ['Gagal', 'Alasan + tombol coba lagi, **berkasnya tetap dipilih**'],
+          ['Gagal', 'Alasan + tombol coba lagi, **file-nya tetap dipilih**'],
           ['Berhasil', 'Pratinjau + tombol hapus'],
         ],
       ),
       callout(
         'danger',
-        'Jangan mereset pilihan berkas saat unggahan gagal',
-        'Pengguna harus mencari berkasnya lagi dari awal — untuk kegagalan yang mungkin hanya masalah jaringan sesaat. Ini bentuk lain dari aturan "jangan pernah membuang isian pengguna saat gagal".',
+        'Jangan mereset pilihan file saat unggahan gagal',
+        'Pengguna harus mencari file-nya lagi dari awal — untuk kegagalan yang mungkin hanya masalah jaringan sesaat. Ini bentuk lain dari aturan "jangan pernah membuang isian pengguna saat gagal".',
       ),
 
       h2('Aksesibilitas'),
@@ -2802,12 +2802,12 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Unggahan dari antarmuka menyentuh tiga lapisan sekaligus, yaitu peramban, jaringan, dan server, dan masing-masing punya batasnya sendiri. Kesalahan paling mahal adalah menganggap pemeriksaan di satu lapisan menutup lapisan lain.',
+        'Unggahan dari antarmuka menyentuh tiga lapisan sekaligus, yaitu browser, jaringan, dan server, dan masing-masing punya batasnya sendiri. Kesalahan paling mahal adalah menganggap pemeriksaan di satu lapisan menutup lapisan lain.',
       ),
       code(
         'ts',
         `
-        // Pemeriksaan di peramban: berguna untuk PENGALAMAN PENGGUNA,
+        // Pemeriksaan di browser: berguna untuk PENGALAMAN PENGGUNA,
         // dan bukan kontrol keamanan sama sekali.
         function sebelumUnggah(berkas: File) {
           // Memberi umpan balik SEKETIKA, tanpa menunggu unggahan selesai.
@@ -2826,12 +2826,12 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Nilai `berkas.type` di atas berasal dari sistem operasi dan **ditentukan dari ekstensi nama berkas**, bukan dari isinya. Jadi ia tidak membuktikan apa pun, bahkan di peramban yang jujur.',
+        'Nilai `berkas.type` di atas berasal dari sistem operasi dan **ditentukan dari ekstensi nama file**, bukan dari isinya. Jadi ia tidak membuktikan apa pun, bahkan di browser yang jujur.',
       ),
       code(
         'text',
         `
-        Diuji sungguhan dengan Node 26.5.0, tiga berkas berekstensi .png
+        Diuji sungguhan dengan Node 26.5.0, tiga file berekstensi .png
         yang semuanya diklaim image/png:
 
           asli.png       magic byte = image/png       diterima
@@ -2885,7 +2885,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Untuk berkas besar, pendekatan yang lebih baik adalah **mengunggah langsung ke penyimpanan objek** memakai URL bertanda tangan yang diterbitkan server. Berkasnya tidak pernah melewati aplikasimu, jadi batas ukuran server dan waktu proses tidak lagi menjadi penghalang.',
+        'Untuk file besar, pendekatan yang lebih baik adalah **mengunggah langsung ke object storage** memakai URL bertanda tangan yang diterbitkan server. File-nya tidak pernah melewati aplikasimu, jadi batas ukuran server dan waktu proses tidak lagi menjadi penghalang.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -2897,7 +2897,7 @@ export const lessons: LessonDraft[] = [
         `
         Formulir melaporkan "field wajib diisi" untuk field yang JELAS diisi.
 
-        Penyebabnya: berkasnya melebihi post_max_size, dan PHP mengosongkan
+        Penyebabnya: file-nya melebihi post_max_size, dan PHP mengosongkan
         SELURUH data permintaan. Validasi melihat permintaan kosong,
         lalu melaporkan field yang hilang.
 
@@ -2918,14 +2918,14 @@ export const lessons: LessonDraft[] = [
         `
         Satu unggahan melewati beberapa batas, dan yang PALING KETAT yang berlaku:
 
-          peramban           tidak ada batas keras
+          browser            tidak ada batas keras
           CDN / proxy        sering 100 MB, kadang jauh lebih kecil
           server web         client_max_body_size di nginx — bawaannya 1 MB
           runtime            post_max_size di PHP, atau limit di express.json
           aplikasi           aturan validasimu sendiri
           penyimpanan        batas ukuran objek
 
-        Gejala khas: unggahan gagal dengan 413 yang badannya HTML,
+        Gejala khas: unggahan gagal dengan 413 yang body-nya HTML,
         bukan JSON — sebab yang menolak adalah nginx, bukan aplikasimu.
 
         Diukur di bab Fondasi, bentuk yang dilihat klien:
@@ -2940,23 +2940,23 @@ export const lessons: LessonDraft[] = [
         `
         Alur yang rentan:
 
-          1. berkas ditulis ke penyimpanan       -> BERHASIL
+          1. file ditulis ke penyimpanan         -> BERHASIL
           2. baris metadata ditulis ke basis data -> GAGAL
 
-        Hasilnya: berkas yatim yang tidak ditunjuk baris mana pun,
+        Hasilnya: orphan file yang tidak ditunjuk baris mana pun,
         memakan ruang selamanya dan tidak diketahui siapa pun.
 
         Alur sebaliknya juga rentan:
 
           1. baris metadata ditulis -> BERHASIL
-          2. berkas ditulis         -> GAGAL
+          2. file ditulis           -> GAGAL
 
-        Hasilnya: baris yang menunjuk berkas yang tidak ada, dan
+        Hasilnya: baris yang menunjuk file yang tidak ada, dan
         setiap pembacaannya menghasilkan 404 yang membingungkan.
 
-        Yang menutupnya: tulis berkasnya DULU ke lokasi sementara,
-        catat metadatanya di transaksi, lalu PINDAHKAN berkasnya.
-        Plus satu tugas berkala yang membersihkan berkas sementara
+        Yang menutupnya: tulis file-nya DULU ke lokasi sementara,
+        catat metadatanya di transaksi, lalu PINDAHKAN file-nya.
+        Plus satu tugas berkala yang membersihkan file sementara
         yang tidak pernah dipindahkan.
         `,
       ),
@@ -2993,11 +2993,11 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Memeriksa `berkas.type` dan menganggapnya cukup',
-            'Peramban yang menentukannya',
-            'Nilainya berasal dari EKSTENSI nama berkas. Server harus memeriksa magic byte',
+            'Browser yang menentukannya',
+            'Nilainya berasal dari EKSTENSI nama file. Server harus memeriksa magic byte',
           ],
           [
-            'Mengandalkan pemeriksaan di peramban sebagai keamanan',
+            'Mengandalkan pemeriksaan di browser sebagai keamanan',
             'Penggunanya lewat formulir',
             'Endpoint bisa dipanggil langsung dengan curl. Pemeriksaan klien adalah pengalaman pengguna',
           ],
@@ -3012,9 +3012,9 @@ export const lessons: LessonDraft[] = [
             'Proxy, server web, dan runtime punya batasnya sendiri. Yang paling ketat yang berlaku',
           ],
           [
-            'Menulis berkas dan metadata tanpa urutan yang aman',
+            'Menulis file dan metadata tanpa urutan yang aman',
             'Keduanya kan berhasil',
-            'Bila satu gagal, hasilnya berkas yatim atau baris yang menunjuk berkas tidak ada',
+            'Bila satu gagal, hasilnya orphan file atau baris yang menunjuk file tidak ada',
           ],
           [
             'Mengolah gambar di dalam permintaan',
@@ -3024,20 +3024,20 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        "Baris keempat pantas ditegaskan karena gejalanya paling membingungkan. Ketika yang menolak adalah nginx atau CDN, responsnya berupa halaman HTML, bukan JSON dari aplikasimu, dan kode klien yang memanggil `.json()` gagal dengan `Unexpected token '<'`. Pesan itu sama sekali tidak menyebutkan ukuran berkas, dan penelusurannya sering dimulai dari tempat yang salah sepenuhnya.",
+        "Baris keempat pantas ditegaskan karena gejalanya paling membingungkan. Ketika yang menolak adalah nginx atau CDN, responsnya berupa halaman HTML, bukan JSON dari aplikasimu, dan kode klien yang memanggil `.json()` gagal dengan `Unexpected token '<'`. Pesan itu sama sekali tidak menyebutkan ukuran file, dan penelusurannya sering dimulai dari tempat yang salah sepenuhnya.",
       ),
       references(
         {
           label: 'FormData',
           href: 'https://developer.mozilla.org/en-US/docs/Web/API/FormData',
           source: 'MDN Web Docs',
-          note: 'Cara menyusun body multipart dari berkas pilihan pengguna, termasuk catatan agar `Content-Type` tidak disetel manual.',
+          note: 'Cara menyusun body multipart dari file pilihan pengguna, termasuk catatan agar `Content-Type` tidak disetel manual.',
         },
         {
           label: 'File API',
           href: 'https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications',
           source: 'MDN Web Docs',
-          note: 'Membaca berkas dari `<input type="file">`, membuat pratinjau, dan mencabut object URL.',
+          note: 'Membaca file dari `<input type="file">`, membuat pratinjau, dan mencabut object URL.',
         },
         {
           label: 'XMLHttpRequest — Monitoring progress',
@@ -3581,7 +3581,7 @@ export const lessons: LessonDraft[] = [
         {
           term: '`generateMetadata`',
           meaning:
-            'Fungsi Next.js yang menghasilkan `<title>` dan meta tag dari data yang diambil server. Ia yang membuat pratinjau tautan dan hasil pencarian benar untuk halaman dinamis.',
+            'Fungsi Next.js yang menghasilkan `<title>` dan meta tag dari data yang diambil server. Ia yang membuat pratinjau link dan hasil pencarian benar untuk halaman dinamis.',
         },
         {
           term: '`notFound()`',
@@ -3769,7 +3769,7 @@ export const lessons: LessonDraft[] = [
         'Untuk data publik, Server Component menghapus seluruh keruwetan sekaligus: tidak ada `useEffect`, tidak ada state loading, tidak ada race condition, dan **tidak ada token yang perlu ada di browser**. Pengambilan datanya terjadi di server Next.js, dan yang sampai ke browser hanyalah HTML yang sudah jadi.',
       ),
       p(
-        'Perhatikan `ambilArtikelPublik(slug)` dipanggil **dua kali**, yaitu di `generateMetadata` dan di komponennya. Itu tidak menghasilkan dua permintaan, sebab Next.js menyatukan pemanggilan `fetch` yang identik dalam satu render. Karena itu pola ini aman, dan ia yang membuat judul halaman serta deskripsi meta bisa berasal dari data sungguhan, dan itu penting untuk berbagi tautan serta mesin pencari, sesuatu yang tidak bisa dilakukan pengambilan data di sisi klien.',
+        'Perhatikan `ambilArtikelPublik(slug)` dipanggil **dua kali**, yaitu di `generateMetadata` dan di komponennya. Itu tidak menghasilkan dua permintaan, sebab Next.js menyatukan pemanggilan `fetch` yang identik dalam satu render. Karena itu pola ini aman, dan ia yang membuat judul halaman serta deskripsi meta bisa berasal dari data sungguhan, dan itu penting untuk berbagi link serta mesin pencari, sesuatu yang tidak bisa dilakukan pengambilan data di sisi klien.',
       ),
       p(
         '`export const revalidate = 60` menyatakan halamannya boleh disajikan dari cache selama enam puluh detik, sebagai padanan `Cache-Control: max-age=60` di lapisan Next.js. Dan komentar pada `TombolSuka` menandai pola yang menjaga bundle tetap kecil, yaitu **hanya bagian yang benar-benar interaktif** yang menjadi Client Component alih-alih seluruh halaman. Perhatikan yang dioper ke sana hanya `artikel.id` dan `artikel.jumlahSuka`, yaitu dua field saja alih-alih objek artikel utuh, sesuai peringatan berikutnya.',
@@ -3825,7 +3825,7 @@ export const lessons: LessonDraft[] = [
         'bi4-praktik',
         'Checklist praktik bab ini',
         'Tipe frontend dihasilkan dari kontrak backend, bukan ditulis ulang',
-        'CI gagal kalau berkas tipe hasil generate berbeda dari yang di repo',
+        'CI gagal kalau file tipe hasil generate berbeda dari yang di repo',
         'Semua permintaan lewat satu klien API — tidak ada `fetch` telanjang di komponen',
         'Setiap permintaan punya timeout dan bisa dibatalkan',
         'Pembatalan permintaan tidak ditampilkan sebagai error',
@@ -3845,7 +3845,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Kalimat "kontraknya sama" tidak bisa dibuktikan dengan membaca dua berkas rute. Ia hanya terbukti bila **satu skrip yang sama** dijalankan ke dua backend dan keluarannya identik. Bentuknya sederhana, dan itu justru kekuatannya, sebab ia bisa dijalankan siapa saja kapan saja.',
+        'Kalimat "kontraknya sama" tidak bisa dibuktikan dengan membaca dua file rute. Ia hanya terbukti bila **satu skrip yang sama** dijalankan ke dua backend dan keluarannya identik. Bentuknya sederhana, dan itu justru kekuatannya, sebab ia bisa dijalankan siapa saja kapan saja.',
       ),
       code(
         'bash',
@@ -3976,7 +3976,7 @@ export const lessons: LessonDraft[] = [
           if (!r.ok) {
             const tipe = r.headers.get('content-type') ?? '';
             if (tipe.includes('json')) throw new GagalApi(JSON.parse(teks), r.status);
-            // Badan kosong atau HTML: laporkan apa adanya, jangan uraikan.
+            // Body kosong atau HTML: laporkan apa adanya, jangan uraikan.
             throw new GagalApi(
               { title: 'Server gagal', status: r.status, detail: teks.slice(0, 200) || '(badan kosong)' },
               r.status,
@@ -4012,7 +4012,7 @@ export const lessons: LessonDraft[] = [
           CPU            : 4
           swap           : 0
           memori tersisa : ~1,1 GB
-          worker Next    : 3, ditambah mysqld, peramban, dan editor
+          worker Next    : 3, ditambah mysqld, browser, dan editor
           load average   : 12,84 pada mesin 4 CPU
 
         Satu perubahan, satu variabel:
@@ -4043,7 +4043,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memanggil `.json()` tanpa memeriksa `content-type`',
             'API-nya kan mengirim JSON',
-            'Error fatal server mengirim badan kosong bertipe HTML. Pesannya jadi `Unexpected end of JSON input`',
+            'Error fatal server mengirim body kosong bertipe HTML. Pesannya jadi `Unexpected end of JSON input`',
           ],
           [
             'Menaruh kunci API di variabel ber-awalan `NEXT_PUBLIC_`',

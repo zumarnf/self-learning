@@ -89,7 +89,9 @@ export function GlosariumClient({ categories }: { categories: NavCategory[] }) {
       ) : (
         <dl className="divide-border border-border mt-8 divide-y overflow-hidden rounded-lg border">
           {visible.map((entry) => (
-            <div key={entry.term} className="px-5 py-4">
+            // A term may be taught in two categories, so the term alone is not a unique key, and a
+            // duplicate key made React keep rows from the previous filter.
+            <div key={`${entry.category}/${entry.term}`} className="px-5 py-4">
               <dt className="flex flex-wrap items-baseline gap-2">
                 <span className="text-text font-sans text-base font-medium">{entry.term}</span>
                 {entry.aliases?.map((alias) => (

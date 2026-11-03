@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { AppShell } from '@/components/layout/app-shell';
-import { buildNavigationTree } from '@/lib/curriculum/queries';
+import { buildNavigationTracks, buildNavigationTree } from '@/lib/curriculum/queries';
 import './globals.css';
 
 /**
@@ -47,11 +47,11 @@ const mono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Ruang Belajar Fullstack',
-    template: '%s · Ruang Belajar Fullstack',
+    default: 'Ruang Belajar',
+    template: '%s · Ruang Belajar',
   },
   description:
-    'Kurikulum Fullstack Developer yang terurut dari JavaScript nol sampai deploy ke produksi, dengan progres belajar yang tersimpan di perangkatmu sendiri.',
+    'Kurikulum belajar mandiri berbahasa Indonesia dengan dua jalur, Fullstack Developer dan QA Engineer, dengan progres belajar yang tersimpan di perangkatmu sendiri.',
   robots: { index: false, follow: false },
 };
 
@@ -108,7 +108,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* The navigation tree is built here, in a Server Component, and handed down as a
             prop. If the sidebar imported the curriculum itself, the whole of it — every lesson's
             prose and code — would be shipped to the browser. See queries.ts for the full note. */}
-        <AppShell navigation={buildNavigationTree()}>{children}</AppShell>
+        <AppShell navigation={buildNavigationTree()} tracks={buildNavigationTracks()}>
+          {children}
+        </AppShell>
       </body>
     </html>
   );

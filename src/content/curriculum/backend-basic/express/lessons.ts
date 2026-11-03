@@ -15,7 +15,7 @@ import {
 import { type LessonDraft, written } from '@/lib/curriculum/authoring';
 
 /**
- * Backend Basic — Chapter 3, all fourteen lessons.
+ * Backend Basic — Chapter 4, all fourteen lessons.
  *
  * Express 5 throughout. The version matters more than usual here: async error handling changed,
  * `req.query` became a getter, and several long-standing middleware are now built in. Copying a
@@ -32,19 +32,19 @@ export const lessons: LessonDraft[] = [
     'Menjalankan JavaScript di luar browser, dan model konkurensinya.',
     [
       p(
-        'Node.js adalah runtime yang menjalankan JavaScript di luar browser. Bahasanya sama persis dengan yang kamu pakai di Frontend Basic — yang berbeda adalah **lingkungannya**: tidak ada `window`, tidak ada `document`, tapi ada akses berkas, jaringan, dan proses.',
+        'Node.js adalah runtime yang menjalankan JavaScript di luar browser. Bahasanya sama persis dengan yang kamu pakai di Frontend Basic — yang berbeda adalah **lingkungannya**: tidak ada `window`, tidak ada `document`, tapi ada akses file, jaringan, dan proses.',
       ),
 
       terms(
         {
           term: 'runtime',
           meaning:
-            'Lingkungan tempat kode dijalankan beserta API yang tersedia di sana. Bahasanya **sama persis** dengan yang kamu pakai di Frontend Basic — yang berbeda lingkungannya: tidak ada `window` dan `document`, tapi ada akses berkas, jaringan, dan proses.',
+            'Lingkungan tempat kode dijalankan beserta API yang tersedia di sana. Bahasanya **sama persis** dengan yang kamu pakai di Frontend Basic — yang berbeda lingkungannya: tidak ada `window` dan `document`, tapi ada akses file, jaringan, dan proses.',
         },
         {
           term: 'V8',
           meaning:
-            'Mesin JavaScript buatan Google yang menjalankan kodemu — mesin yang sama dengan yang dipakai Chrome. Node.js pada dasarnya adalah V8 ditambah kemampuan yang tidak dimiliki browser: berkas, jaringan tingkat rendah, dan proses.',
+            'Mesin JavaScript buatan Google yang menjalankan kodemu — mesin yang sama dengan yang dipakai Chrome. Node.js pada dasarnya adalah V8 ditambah kemampuan yang tidak dimiliki browser: file, jaringan tingkat rendah, dan proses.',
         },
         {
           term: 'libuv',
@@ -79,7 +79,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'package-lock.json',
           meaning:
-            'Berkas yang mencatat versi **persis** setiap paket beserta turunannya. `package.json` hanya menyimpan **rentang** (`^5.1.0` berarti 5.x.x mana saja). Tanpa lockfile yang di-commit, dua orang bisa memasang versi berbeda dari perintah yang sama.',
+            'File yang mencatat versi **persis** setiap paket beserta turunannya. `package.json` hanya menyimpan **rentang** (`^5.1.0` berarti 5.x.x mana saja). Tanpa lockfile yang di-commit, dua orang bisa memasang versi berbeda dari perintah yang sama.',
         },
         {
           term: 'npm ci',
@@ -94,7 +94,7 @@ export const lessons: LessonDraft[] = [
         [
           ['`window`, `document`, `localStorage`', '`process`, `fs`, `path`, `os`'],
           ['`fetch` (bawaan)', '`fetch` (bawaan sejak Node 18)'],
-          ['Tidak bisa baca berkas', 'Bisa baca/tulis berkas'],
+          ['Tidak bisa baca file', 'Bisa baca/tulis file'],
           ['Dijalankan pengguna', 'Dijalankan kamu, di server'],
           ['Kode terlihat semua orang', '**Kode dan rahasianya tersembunyi**'],
         ],
@@ -113,7 +113,7 @@ export const lessons: LessonDraft[] = [
                      │ operasi I/O diserahkan
                      ▼
         ┌───────────────────────────┐
-        │  libuv / OS               │  baca berkas, query DB,
+        │  libuv / OS               │  baca file, query DB,
         │  (berjalan di luar utas)  │  panggil API
         └────────────┬──────────────┘
                      │ selesai -> callback masuk antrean
@@ -147,7 +147,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bandingkan apa yang sebenarnya dilakukan utas pada kedua kasus. Pada `hitungBerat`, sepuluh miliar putaran `for` berjalan **di dalam** utasmu; selama itu call stack tidak pernah kosong, jadi event loop tidak bisa menjemput satu pun callback dan seluruh permintaan lain menggantung. Pada baris terakhir, `await` menyerahkan pembacaan berkas ke libuv dan **melepaskan** utasnya — kodemu berhenti di titik itu, tetapi Node bebas melayani permintaan lain sampai berkasnya siap.',
+        'Bandingkan apa yang sebenarnya dilakukan utas pada kedua kasus. Pada `hitungBerat`, sepuluh miliar putaran `for` berjalan **di dalam** utasmu; selama itu call stack tidak pernah kosong, jadi event loop tidak bisa menjemput satu pun callback dan seluruh permintaan lain menggantung. Pada baris terakhir, `await` menyerahkan pembacaan file ke libuv dan **melepaskan** utasnya — kodemu berhenti di titik itu, tetapi Node bebas melayani permintaan lain sampai file-nya siap.',
       ),
       p(
         'Pelajarannya bukan "hindari operasi lambat", melainkan bedakan **menunggu** dari **bekerja**. Menunggu jaringan, disk, atau database sama sekali tidak masalah walau memakan detik, karena utasnya dilepas. Yang berbahaya adalah pekerjaan CPU yang berjalan lama di utas utama — perulangan raksasa, pengolahan gambar, kompresi, hash yang sengaja lambat seperti bcrypt dengan cost tinggi. Untuk itu pindahkan ke worker thread, proses terpisah, atau antrean job, sesuai peringatan di atas.',
@@ -167,7 +167,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Kunci versinya di project',
-        'Tambahkan `"engines": { "node": ">=22" }` di `package.json`, dan berkas `.nvmrc` berisi nomor versinya. Perbedaan versi Node antara laptop dan server adalah sumber bug "jalan di tempatku" yang sangat sering.',
+        'Tambahkan `"engines": { "node": ">=22" }` di `package.json`, dan file `.nvmrc` berisi nomor versinya. Perbedaan versi Node antara laptop dan server adalah sumber bug "jalan di tempatku" yang sangat sering.',
       ),
 
       h2('npm dan `package.json`'),
@@ -193,10 +193,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Berkas ini adalah kartu identitas project-mu, dan empat baris di dalamnya menentukan banyak hal. `"type": "module"` memberi tahu Node bahwa berkas `.js` di sini memakai `import`/`export`, bukan `require` — tanpa baris itu, `import` akan menghasilkan error sintaks. `"engines"` mencatat versi Node minimum yang dibutuhkan, sehingga orang yang memakai versi terlalu lama mendapat peringatan alih-alih error aneh di tengah jalan.',
+        'File ini adalah kartu identitas project-mu, dan empat baris di dalamnya menentukan banyak hal. `"type": "module"` memberi tahu Node bahwa file `.js` di sini memakai `import`/`export`, bukan `require` — tanpa baris itu, `import` akan menghasilkan error sintaks. `"engines"` mencatat versi Node minimum yang dibutuhkan, sehingga orang yang memakai versi terlalu lama mendapat peringatan alih-alih error aneh di tengah jalan.',
       ),
       p(
-        'Bagian `scripts` mengubah perintah panjang menjadi nama pendek yang dijalankan dengan `npm run <nama>`. Perhatikan `dev` memakai `--watch`, sehingga Node akan memuat ulang server setiap kali berkasmu berubah dan kamu tidak perlu menghentikan lalu menjalankannya lagi secara manual. Perhatikan pula `start` **tidak** memakainya, karena memantau perubahan berkas adalah kebutuhan pengembangan alih-alih produksi. Tanda `^` pada `"express": "^5.1.0"` berarti "5.1.0 atau versi 5.x yang lebih baru, tapi bukan 6", dan inilah rentang yang disebut peringatan lockfile di bawah.',
+        'Bagian `scripts` mengubah perintah panjang menjadi nama pendek yang dijalankan dengan `npm run <nama>`. Perhatikan `dev` memakai `--watch`, sehingga Node akan memuat ulang server setiap kali file-mu berubah dan kamu tidak perlu menghentikan lalu menjalankannya lagi secara manual. Perhatikan pula `start` **tidak** memakainya, karena memantau perubahan file adalah kebutuhan pengembangan alih-alih produksi. Tanda `^` pada `"express": "^5.1.0"` berarti "5.1.0 atau versi 5.x yang lebih baru, tapi bukan 6", dan inilah rentang yang disebut peringatan lockfile di bawah.',
       ),
       table(
         ['', 'Untuk'],
@@ -225,7 +225,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Kalimat "Node itu satu utas tapi tidak memblokir" sering diulang tanpa pernah dilihat akibatnya. Berikut ukurannya pada server Node 26.5.0 sungguhan, dengan satu endpoint yang mengerjakan hashing sandi secara **sinkron** dan satu endpoint yang tidak mengerjakan apa-apa.',
+        'Kalimat "Node itu satu utas tapi tidak memblokir" sering diulang tanpa pernah dilihat akibatnya. Berikut ukurannya pada server Node 26.5.0 sungguhan, dengan satu endpoint yang mengerjakan hashing password secara **sinkron** dan satu endpoint yang tidak mengerjakan apa-apa.',
       ),
       code(
         'text',
@@ -284,7 +284,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '`JSON.parse` pada teks sangat besar',
-            'Batasi ukuran badan permintaan',
+            'Batasi ukuran request body',
             'Tidak terlihat dari namanya — yang menentukan ukurannya',
           ],
           [
@@ -300,7 +300,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Tiga baris terakhir layak diperhatikan karena tidak punya penanda `Sync` yang bisa dicari. Sebuah `JSON.parse` atas badan permintaan sepuluh megabyte menahan seluruh server selama penguraiannya, dan itulah alasan batas ukuran badan permintaan bukan sekadar urusan memori melainkan urusan ketersediaan.',
+        'Tiga baris terakhir layak diperhatikan karena tidak punya penanda `Sync` yang bisa dicari. Sebuah `JSON.parse` atas request body sepuluh megabyte menahan seluruh server selama penguraiannya, dan itulah alasan batas ukuran request body bukan sekadar urusan memori melainkan urusan ketersediaan.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -404,9 +404,9 @@ export const lessons: LessonDraft[] = [
             'Diuji sungguhan, kliennya menggantung tanpa respons apa pun. Itu jaring pengaman, bukan penanganan',
           ],
           [
-            'Tidak membatasi ukuran badan permintaan',
+            'Tidak membatasi ukuran request body',
             'Penggunanya tidak akan mengirim sebesar itu',
-            'Satu badan sepuluh megabyte menahan seluruh server selama diurai. Batas ukuran adalah urusan ketersediaan',
+            'Satu body sepuluh megabyte menahan seluruh server selama diurai. Batas ukuran adalah urusan ketersediaan',
           ],
         ],
       ),
@@ -456,7 +456,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'modul',
           meaning:
-            'Satu berkas yang bisa mengekspor sesuatu dan mengimpor dari berkas lain. Node punya **dua sistem modul** yang hidup berdampingan — dan mengenali yang mana penting, karena sintaks serta aturannya berbeda.',
+            'Satu file yang bisa mengekspor sesuatu dan mengimpor dari file lain. Node punya **dua sistem modul** yang hidup berdampingan — dan mengenali yang mana penting, karena sintaks serta aturannya berbeda.',
         },
         {
           term: 'CommonJS (CJS)',
@@ -471,22 +471,22 @@ export const lessons: LessonDraft[] = [
         {
           term: '"type": "module"',
           meaning:
-            'Baris di `package.json` yang membuat Node memperlakukan berkas `.js` sebagai ESM. Tanpa itu, `.js` dianggap CommonJS. Alternatifnya: ekstensi `.mjs` untuk ESM dan `.cjs` untuk CommonJS — berguna saat satu project harus memuat keduanya.',
+            'Baris di `package.json` yang membuat Node memperlakukan file `.js` sebagai ESM. Tanpa itu, `.js` dianggap CommonJS. Alternatifnya: ekstensi `.mjs` untuk ESM dan `.cjs` untuk CommonJS — berguna saat satu project harus memuat keduanya.',
         },
         {
           term: 'ekstensi wajib di ESM',
           meaning:
-            "Jebakan yang paling sering. `import { helper } from './utils'` **gagal** di Node — ekstensinya harus ditulis: `'./utils.js'`. Bundler seperti Vite menebak untukmu, Node tidak. Di TypeScript, tetap tulis `.js` meski berkasnya `.ts`, karena yang berjalan nanti hasil kompilasinya.",
+            "Jebakan yang paling sering. `import { helper } from './utils'` **gagal** di Node — ekstensinya harus ditulis: `'./utils.js'`. Bundler seperti Vite menebak untukmu, Node tidak. Di TypeScript, tetap tulis `.js` meski file-nya `.ts`, karena yang berjalan nanti hasil kompilasinya.",
         },
         {
           term: '__dirname',
           meaning:
-            'Variabel berisi jalur folder berkas yang sedang berjalan. Ia **tersedia otomatis** di CommonJS tapi tidak ada di ESM — di sana kamu membuatnya sendiri dari `import.meta.url`.',
+            'Variabel berisi jalur folder file yang sedang berjalan. Ia **tersedia otomatis** di CommonJS tapi tidak ada di ESM — di sana kamu membuatnya sendiri dari `import.meta.url`.',
         },
         {
           term: 'import.meta.url',
           meaning:
-            'Alamat berkas yang sedang berjalan, dalam bentuk URL (`file:///...`). Ini pengganti `__filename` di ESM; untuk mendapat jalur biasa, ia dilewatkan ke `fileURLToPath`.',
+            'Alamat file yang sedang berjalan, dalam bentuk URL (`file:///...`). Ini pengganti `__filename` di ESM; untuk mendapat jalur biasa, ia dilewatkan ke `fileURLToPath`.',
         },
         {
           term: 'prefiks node:',
@@ -542,10 +542,10 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Kedua kolom melakukan hal yang sama dengan tata bahasa berbeda, tetapi ada satu perbedaan yang bukan sekadar penulisan. Perhatikan baris impor: ESM mewajibkan `./catatan.js` lengkap dengan ekstensi, sementara CommonJS menerima `./catatan` begitu saja. Sebabnya, `require` mencari berkas di disk **saat kode berjalan** sehingga sempat mencoba beberapa kemungkinan ekstensi, sedangkan `import` diselesaikan **sebelum** kode dijalankan dan karenanya harus menunjuk berkas yang pasti. Perbedaan waktu itu pula yang menjelaskan catatan "bisa require di tengah kode": `require` boleh diletakkan di dalam `if`, sementara `import` hanya boleh di tingkat teratas berkas.',
+        'Kedua kolom melakukan hal yang sama dengan tata bahasa berbeda, tetapi ada satu perbedaan yang bukan sekadar penulisan. Perhatikan baris impor: ESM mewajibkan `./catatan.js` lengkap dengan ekstensi, sementara CommonJS menerima `./catatan` begitu saja. Sebabnya, `require` mencari file di disk **saat kode berjalan** sehingga sempat mencoba beberapa kemungkinan ekstensi, sedangkan `import` diselesaikan **sebelum** kode dijalankan dan karenanya harus menunjuk file yang pasti. Perbedaan waktu itu pula yang menjelaskan catatan "bisa require di tengah kode": `require` boleh diletakkan di dalam `if`, sementara `import` hanya boleh di tingkat teratas file.',
       ),
       p(
-        'Bagian `__dirname` di kolom kanan sering menjadi kejutan pertama saat berpindah ke ESM. Di CommonJS ia tersedia begitu saja, sedangkan di ESM ia tidak ada dan penggantinya disusun dari `import.meta.url`, yang berupa sebuah URL alih-alih jalur berkas sehingga perlu `fileURLToPath` untuk mengubahnya. Untuk project baru pilih ESM, karena ia standar bahasa, sama dengan yang kamu pakai di frontend, dan memberi `await` di tingkat teratas berkas. CommonJS tetap perlu kamu kenali karena masih dipakai banyak tutorial dan paket npm lama.',
+        'Bagian `__dirname` di kolom kanan sering menjadi kejutan pertama saat berpindah ke ESM. Di CommonJS ia tersedia begitu saja, sedangkan di ESM ia tidak ada dan penggantinya disusun dari `import.meta.url`, yang berupa sebuah URL alih-alih jalur file sehingga perlu `fileURLToPath` untuk mengubahnya. Untuk project baru pilih ESM, karena ia standar bahasa, sama dengan yang kamu pakai di frontend, dan memberi `await` di tingkat teratas file. CommonJS tetap perlu kamu kenali karena masih dipakai banyak tutorial dan paket npm lama.',
       ),
 
       h2('Mengaktifkan ESM'),
@@ -574,12 +574,12 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kesalahan ini akan kamu temui cepat atau lambat, jadi kenali pesannya sekarang. Node menjawab `ERR_MODULE_NOT_FOUND` dan menyebut jalur `./utils` yang tidak ada. Ia tidak sedang bilang berkasmu hilang, sebab berkas `utils.js` ada di sana, melainkan bahwa ia tidak akan menebak ekstensinya. Perhatikan pula aturan ini berlaku untuk **jalur relatif** saja, karena impor paket npm seperti `express` tetap tanpa ekstensi sebab penyelesaiannya diatur oleh `package.json` milik paket tersebut.',
+        'Kesalahan ini akan kamu temui cepat atau lambat, jadi kenali pesannya sekarang. Node menjawab `ERR_MODULE_NOT_FOUND` dan menyebut jalur `./utils` yang tidak ada. Ia tidak sedang bilang file-mu hilang, sebab file `utils.js` ada di sana, melainkan bahwa ia tidak akan menebak ekstensinya. Perhatikan pula aturan ini berlaku untuk **jalur relatif** saja, karena impor paket npm seperti `express` tetap tanpa ekstensi sebab penyelesaiannya diatur oleh `package.json` milik paket tersebut.',
       ),
       callout(
         'warning',
         'Ini berbeda dari yang kamu biasakan di frontend',
-        "Bundler seperti Vite dan webpack menebak ekstensi untukmu, jadi `from './utils'` bekerja di project React. Node **tidak** menebak — ia mengikuti spesifikasi ESM. Kalau kamu memakai TypeScript, tulis tetap `.js` di jalur impor meski berkasnya `.ts`, karena yang berjalan nanti adalah hasil kompilasinya.",
+        "Bundler seperti Vite dan webpack menebak ekstensi untukmu, jadi `from './utils'` bekerja di project React. Node **tidak** menebak — ia mengikuti spesifikasi ESM. Kalau kamu memakai TypeScript, tulis tetap `.js` di jalur impor meski file-nya `.ts`, karena yang berjalan nanti adalah hasil kompilasinya.",
       ),
 
       h2('Prefiks `node:`'),
@@ -617,21 +617,21 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        1. Memakai require di dalam berkas ESM
+        1. Memakai require di dalam file ESM
 
            ReferenceError: require is not defined in ES module scope,
            you can use import instead
 
-        2. Memakai import di dalam berkas CommonJS
+        2. Memakai import di dalam file CommonJS
 
            SyntaxError: Cannot use import statement outside a module
 
-        3. Impor tanpa menuliskan ekstensi berkasnya
+        3. Impor tanpa menuliskan ekstensi file-nya
 
            Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/.../util'
            imported from /.../tanpa-ekstensi.mjs
 
-        4. await di tingkat atas berkas CommonJS
+        4. await di tingkat atas file CommonJS
 
            SyntaxError: await is only valid in async functions and
            the top level bodies of modules
@@ -643,7 +643,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Kelimanya dijalankan sungguhan dengan Node 26.5.0.' },
       ),
       p(
-        'Pesan nomor satu bahkan menyebutkan perbaikannya, dan Node juga mencetak keterangan tambahan yang sangat berguna ketika berkasnya berekstensi `.js`.',
+        'Pesan nomor satu bahkan menyebutkan perbaikannya, dan Node juga mencetak keterangan tambahan yang sangat berguna ketika file-nya berekstensi `.js`.',
       ),
       code(
         'text',
@@ -657,7 +657,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Aturan yang disebutkannya itu yang perlu dipegang, dan ia hanya punya tiga cabang. Berkas `.mjs` **selalu** ESM. Berkas `.cjs` **selalu** CommonJS. Berkas `.js` mengikuti `"type"` di `package.json` terdekat, yaitu ESM bila bernilai `"module"` dan CommonJS bila tidak ada atau bernilai `"commonjs"`.',
+        'Aturan yang disebutkannya itu yang perlu dipegang, dan ia hanya punya tiga cabang. File `.mjs` **selalu** ESM. File `.cjs` **selalu** CommonJS. File `.js` mengikuti `"type"` di `package.json` terdekat, yaitu ESM bila bernilai `"module"` dan CommonJS bila tidak ada atau bernilai `"commonjs"`.',
       ),
       table(
         ['Yang hilang di ESM', 'Penggantinya', 'Catatan'],
@@ -674,7 +674,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir yang paling membingungkan pada project TypeScript, sebab yang ditulis adalah `./util.js` padahal berkasnya bernama `util.ts`. Itu benar dan disengaja, karena yang diimpor adalah hasil kompilasinya, bukan sumbernya.',
+        'Baris terakhir yang paling membingungkan pada project TypeScript, sebab yang ditulis adalah `./util.js` padahal file-nya bernama `util.ts`. Itu benar dan disengaja, karena yang diimpor adalah hasil kompilasinya, bukan sumbernya.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -686,7 +686,7 @@ export const lessons: LessonDraft[] = [
         `
         Yang HANYA bisa di ESM:
 
-          // konfigurasi.mjs — await di tingkat atas berkas
+          // konfigurasi.mjs — await di tingkat atas file
           const rahasia = await ambilDariVault();
           export const kunci = rahasia.jwt;
 
@@ -725,12 +725,12 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Satu hal lagi yang membedakan keduanya sudah diukur di bab Fondasi dan layak diingat di sini, yaitu perilaku ketergantungan melingkar. Lingkaran yang **gagal** di CommonJS dengan `TypeError: ambilPesanan is not a function` justru **berhasil** di ESM, sebab ESM memakai live binding sehingga deklarasi fungsinya sudah terjangkau lebih awal. Jadi berpindah ke ESM bisa menyembunyikan masalah struktur yang sebenarnya masih ada.',
+        'Satu hal lagi yang membedakan keduanya sudah diukur di bab Fondasi dan layak diingat di sini, yaitu perilaku circular dependency. Lingkaran yang **gagal** di CommonJS dengan `TypeError: ambilPesanan is not a function` justru **berhasil** di ESM, sebab ESM memakai live binding sehingga deklarasi fungsinya sudah terjangkau lebih awal. Jadi berpindah ke ESM bisa menyembunyikan masalah struktur yang sebenarnya masih ada.',
       ),
 
       h2('Kesalahan umum pemula'),
       p(
-        'Kesalahan modul punya sifat yang membuatnya melelahkan, yaitu pesan errornya benar tetapi menunjuk gejala, sedangkan penyebabnya ada di berkas lain, yaitu `package.json`.',
+        'Kesalahan modul punya sifat yang membuatnya melelahkan, yaitu pesan errornya benar tetapi menunjuk gejala, sedangkan penyebabnya ada di file lain, yaitu `package.json`.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
@@ -741,9 +741,9 @@ export const lessons: LessonDraft[] = [
             'Diuji sungguhan, `require` di ESM dan `import` di CJS sama-sama gagal. Periksa `"type"` di `package.json` dulu',
           ],
           [
-            'Mencampur `require` dan `import` dalam satu berkas',
+            'Mencampur `require` dan `import` dalam satu file',
             'Keduanya cara mengimpor',
-            'Satu berkas hanya boleh satu sistem. Kalau perlu campur, pisahkan berkasnya',
+            'Satu file hanya boleh satu sistem. Kalau perlu campur, pisahkan file-nya',
           ],
           [
             'Menulis impor tanpa ekstensi di ESM',
@@ -758,7 +758,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menambahkan `"type": "module"` di tengah project berjalan',
             'Supaya bisa pakai `import`',
-            'Seluruh berkas `.js` yang ada langsung berubah arti, dan yang memakai `require` semuanya rusak sekaligus',
+            'Seluruh file `.js` yang ada langsung berubah arti, dan yang memakai `require` semuanya rusak sekaligus',
           ],
           [
             'Mengimpor tanpa prefiks `node:` untuk modul bawaan',
@@ -775,7 +775,7 @@ export const lessons: LessonDraft[] = [
           label: 'Modules: ECMAScript modules',
           href: 'https://nodejs.org/api/esm.html',
           source: 'Node.js',
-          note: 'Aturan ESM di Node, termasuk kewajiban menulis ekstensi berkas.',
+          note: 'Aturan ESM di Node, termasuk kewajiban menulis ekstensi file.',
         },
         {
           label: 'Modules: CommonJS modules',
@@ -968,7 +968,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Menulis server tanpa framework sekali saja mengubah cara membaca kode Express selamanya, sebab setiap baris Express menjadi jawaban atas pekerjaan yang barusan kamu kerjakan sendiri. Bagian yang paling banyak mengajarkan bukan routing melainkan **membaca badan permintaan**, sebab di situlah seluruh keadaan tak nyaman berkumpul.',
+        'Menulis server tanpa framework sekali saja mengubah cara membaca kode Express selamanya, sebab setiap baris Express menjadi jawaban atas pekerjaan yang barusan kamu kerjakan sendiri. Bagian yang paling banyak mengajarkan bukan routing melainkan **membaca request body**, sebab di situlah seluruh keadaan tak nyaman berkumpul.',
       ),
       code(
         'ts',
@@ -982,7 +982,7 @@ export const lessons: LessonDraft[] = [
           let ukuran = 0;
           let ditolak = false;
 
-          // Badan permintaan tiba POTONGAN DEMI POTONGAN, bukan sekaligus.
+          // Request body tiba POTONGAN DEMI POTONGAN, bukan sekaligus.
           req.on('data', (c) => {
             if (ditolak) return;
             ukuran += c.length;
@@ -1025,7 +1025,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        "Perhatikan `req.on('data', ...)` yang menerima potongan satu per satu. Badan permintaan adalah **aliran**, bukan nilai tunggal, dan itu sengaja. Sebuah unggahan dua gigabyte tidak akan pernah muat di memori sekaligus, jadi Node menyerahkannya sedikit demi sedikit dan kamu yang memutuskan apa yang dilakukan terhadap tiap potongan.",
+        "Perhatikan `req.on('data', ...)` yang menerima potongan satu per satu. Request body adalah **aliran**, bukan nilai tunggal, dan itu sengaja. Sebuah unggahan dua gigabyte tidak akan pernah muat di memori sekaligus, jadi Node menyerahkannya sedikit demi sedikit dan kamu yang memutuskan apa yang dilakukan terhadap tiap potongan.",
       ),
       p(
         'Konsekuensi paling penting dari bentuk aliran itu ada pada pemeriksaan batas ukuran. Memeriksanya setelah `end` sudah terlambat, sebab pada saat itu seluruh datanya sudah ditampung. Memeriksanya di dalam `data` berarti sambungannya diputus sebelum penyerang sempat menghabiskan memori server.',
@@ -1042,14 +1042,14 @@ export const lessons: LessonDraft[] = [
                                          "diterima":"text/plain"}
           Content-Type salah       415  {"error":"Content-Type harus application/json",
                                          "diterima":"text/plain"}
-          badan kosong             400  {"error":"Badan bukan JSON yang sah",
+          body kosong              400  {"error":"Badan bukan JSON yang sah",
                                          "pesan":"Unexpected end of JSON input"}
-          badan 2 KB (batas 1 KB)  413  {"error":"Badan permintaan terlalu besar","batasByte":1024}
+          body 2 KB (batas 1 KB)   413  {"error":"Badan permintaan terlalu besar","batasByte":1024}
         `,
         { caption: 'Dijalankan sungguhan dengan Node 26.5.0 dan fetch bawaannya.' },
       ),
       p(
-        'Baris ketiga memuat temuan kecil yang berguna. Permintaan "tanpa Content-Type" ternyata tetap punya `Content-Type`, yaitu `text/plain`, sebab `fetch` mengisinya sendiri ketika badannya berupa string. Jadi "tidak mengirim header" tidak selalu berarti header itu benar-benar tidak ada, dan menguji dengan alat yang berbeda bisa memberi hasil berbeda.',
+        'Baris ketiga memuat temuan kecil yang berguna. Permintaan "tanpa Content-Type" ternyata tetap punya `Content-Type`, yaitu `text/plain`, sebab `fetch` mengisinya sendiri ketika body-nya berupa string. Jadi "tidak mengirim header" tidak selalu berarti header itu benar-benar tidak ada, dan menguji dengan alat yang berbeda bisa memberi hasil berbeda.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -1120,7 +1120,7 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Menampung seluruh badan lalu memeriksa ukurannya',
+            'Menampung seluruh body lalu memeriksa ukurannya',
             'Pemeriksaannya kan tetap ada',
             'Memorinya sudah terlanjur terpakai. Periksa di dalam peristiwa `data`, saat masih mengalir',
           ],
@@ -1145,14 +1145,14 @@ export const lessons: LessonDraft[] = [
             'Header itu dikirim klien dan bisa berisi apa saja. Ia penyaring, bukan jaminan isi',
           ],
           [
-            'Memakai `req.url` langsung sebagai jalur berkas',
+            'Memakai `req.url` langsung sebagai jalur file',
             'Itu kan alamat yang diminta',
-            'Jalan langsung menuju path traversal. Alamat dari pengguna tidak pernah boleh jadi jalur berkas',
+            'Jalan langsung menuju path traversal. Alamat dari pengguna tidak pernah boleh jadi jalur file',
           ],
         ],
       ),
       p(
-        "Baris terakhir menghubungkan kembali ke pengukuran di bab Fondasi, yaitu `new URL('https://a.id/berkas/../../etc/passwd').pathname` menghasilkan `/etc/passwd` setelah dinormalisasi. Normalisasi itu merapikan bentuknya dan tidak menghalangi apa pun, jadi menggabungkan hasilnya ke jalur folder tetap membuka isi berkas yang seharusnya tidak terjangkau. Layani berkas statis lewat pustaka yang memang dirancang untuk itu, atau lewat daftar nama yang diizinkan.",
+        "Baris terakhir menghubungkan kembali ke pengukuran di bab Fondasi, yaitu `new URL('https://a.id/berkas/../../etc/passwd').pathname` menghasilkan `/etc/passwd` setelah dinormalisasi. Normalisasi itu merapikan bentuknya dan tidak menghalangi apa pun, jadi menggabungkan hasilnya ke jalur folder tetap membuka isi file yang seharusnya tidak terjangkau. Layani file statis lewat pustaka yang memang dirancang untuk itu, atau lewat daftar nama yang diizinkan.",
       ),
       references(
         {
@@ -1253,7 +1253,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Empat perintah, empat tujuan. `npm init -y` membuat `package.json` dengan jawaban bawaan tanpa bertanya satu per satu — cukup untuk memulai, dan isinya bisa dirapikan kemudian. `npm install express` mengunduh Express ke `node_modules`, mencatatnya di `dependencies`, dan membuat `package-lock.json`. Baris terakhir menambahkan `"type": "module"` lewat perintah alih-alih menyunting berkasnya manual; tanpa itu, `import express from \'express\'` di berkas berikutnya akan langsung gagal dengan error sintaks.',
+        'Empat perintah, empat tujuan. `npm init -y` membuat `package.json` dengan jawaban bawaan tanpa bertanya satu per satu — cukup untuk memulai, dan isinya bisa dirapikan kemudian. `npm install express` mengunduh Express ke `node_modules`, mencatatnya di `dependencies`, dan membuat `package-lock.json`. Baris terakhir menambahkan `"type": "module"` lewat perintah alih-alih menyunting file-nya manual; tanpa itu, `import express from \'express\'` di file berikutnya akan langsung gagal dengan error sintaks.',
       ),
 
       h2('Aplikasi minimal'),
@@ -1286,7 +1286,7 @@ export const lessons: LessonDraft[] = [
         "Dua baris `app.use()` di atas rute adalah **middleware**, dan letaknya menentukan, sebab keduanya dipasang sebelum rute mana pun sehingga berjalan untuk setiap permintaan yang masuk. `express.json()` membaca body dan mengurainya menjadi `req.body`, dan tanpa baris itu `req.body` bernilai `undefined`, salah satu kebingungan paling umum bagi pemula Express. `express.urlencoded()` menangani format yang dikirim `<form>` HTML biasa, yang berbeda dari JSON. Opsi `limit: '100kb'` menutup keduanya dari body raksasa, dan ditulis eksplisit agar keputusannya terlihat alih-alih tersembunyi sebagai nilai bawaan.",
       ),
       p(
-        "Baris `process.env.PORT ?? 3000` juga bukan sekadar kerapian: banyak penyedia hosting menentukan sendiri port yang harus dipakai aplikasimu lewat variabel lingkungan, jadi angka yang ditulis mati akan membuat aplikasimu tidak bisa dihubungi di sana. `Number(...)` mengelilinginya karena isi `process.env` **selalu** string — nilai `'3000'` tanpa konversi bisa diterima `listen`, tetapi kebiasaan mengonversi sejak awal menghindarkanmu dari perbandingan yang aneh nanti.",
+        "Baris `process.env.PORT ?? 3000` juga bukan sekadar kerapian: banyak penyedia hosting menentukan sendiri port yang harus dipakai aplikasimu lewat environment variable, jadi angka yang ditulis mati akan membuat aplikasimu tidak bisa dihubungi di sana. `Number(...)` mengelilinginya karena isi `process.env` **selalu** string — nilai `'3000'` tanpa konversi bisa diterima `listen`, tetapi kebiasaan mengonversi sejak awal menghindarkanmu dari perbandingan yang aneh nanti.",
       ),
       callout(
         'danger',
@@ -1342,14 +1342,14 @@ export const lessons: LessonDraft[] = [
 
           // Tes cukup mengimpor app.
           `,
-          notes: ['Bisa diuji tanpa membuka port', 'Satu berkas untuk satu tanggung jawab'],
+          notes: ['Bisa diuji tanpa membuka port', 'Satu file untuk satu tanggung jawab'],
         },
       ),
       p(
-        'Perubahannya kecil, yaitu `app.listen` dipindahkan ke berkas lain dan `app` diekspor, tetapi akibatnya besar untuk pengujian. Pada kolom kiri, mengimpor berkas itu di dalam tes **ikut menjalankan** `app.listen(3000)`, karena kode di tingkat teratas modul berjalan saat modul dimuat. Artinya setiap berkas tes membuka port sungguhan, dan dua berkas tes yang berjalan bersamaan akan bertabrakan dengan `EADDRINUSE`.',
+        'Perubahannya kecil, yaitu `app.listen` dipindahkan ke file lain dan `app` diekspor, tetapi akibatnya besar untuk pengujian. Pada kolom kiri, mengimpor file itu di dalam tes **ikut menjalankan** `app.listen(3000)`, karena kode di tingkat teratas modul berjalan saat modul dimuat. Artinya setiap file tes membuka port sungguhan, dan dua file tes yang berjalan bersamaan akan bertabrakan dengan `EADDRINUSE`.',
       ),
       p(
-        'Pada kolom kanan, `app.js` hanya **mendefinisikan** aplikasinya tanpa membuka apa pun. Tes cukup mengimpor `app` lalu mengirim permintaan langsung ke sana lewat alat seperti Supertest — tanpa port, tanpa jaringan, dan karenanya jauh lebih cepat serta bisa dijalankan paralel. Pembagiannya juga jujur secara tanggung jawab: `app.js` menjawab "apa yang dilakukan aplikasi ini", `server.js` menjawab "bagaimana ia dijalankan". Keduanya berubah karena alasan yang berbeda, jadi wajar berada di berkas yang berbeda.',
+        'Pada kolom kanan, `app.js` hanya **mendefinisikan** aplikasinya tanpa membuka apa pun. Tes cukup mengimpor `app` lalu mengirim permintaan langsung ke sana lewat alat seperti Supertest — tanpa port, tanpa jaringan, dan karenanya jauh lebih cepat serta bisa dijalankan paralel. Pembagiannya juga jujur secara tanggung jawab: `app.js` menjawab "apa yang dilakukan aplikasi ini", `server.js` menjawab "bagaimana ia dijalankan". Keduanya berubah karena alasan yang berbeda, jadi wajar berada di file yang berbeda.',
       ),
 
       h2('Mematikan server dengan benar'),
@@ -1380,7 +1380,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Keputusan setup yang paling menentukan bukan versi Express melainkan **memisahkan `app` dari `listen`**, dan alasannya baru terasa ketika test pertama ditulis. Selama keduanya masih satu berkas, setiap test harus menyalakan server sungguhan di sebuah port, dan port itu bisa bentrok dengan test lain yang berjalan bersamaan.',
+        'Keputusan setup yang paling menentukan bukan versi Express melainkan **memisahkan `app` dari `listen`**, dan alasannya baru terasa ketika test pertama ditulis. Selama keduanya masih satu file, setiap test harus menyalakan server sungguhan di sebuah port, dan port itu bisa bentrok dengan test lain yang berjalan bersamaan.',
       ),
       code(
         'ts',
@@ -1396,7 +1396,7 @@ export const lessons: LessonDraft[] = [
           return app;
         }
 
-        // server.ts — satu-satunya berkas yang menyalakan server.
+        // server.ts — satu-satunya file yang menyalakan server.
         import { buatApp } from './app.js';
         import { env } from './config/env.js';
 
@@ -1519,8 +1519,8 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Memanggil `listen` di berkas yang sama dengan `app`',
-            'Lebih sedikit berkas',
+            'Memanggil `listen` di file yang sama dengan `app`',
+            'Lebih sedikit file',
             'Setiap test harus menyalakan server sungguhan dan berebut port. Pisahkan sejak awal',
           ],
           [
@@ -1612,7 +1612,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Router',
           meaning:
-            "Objek routing mini yang bisa berdiri sendiri di berkasnya, lalu dipasang ke aplikasi dengan `app.use('/api/catatan', router)`. Prefiksnya ditentukan **sekali di tempat pemasangan**, bukan diulang di setiap rute.",
+            "Objek routing mini yang bisa berdiri sendiri di file-nya, lalu dipasang ke aplikasi dengan `app.use('/api/catatan', router)`. Prefiksnya ditentukan **sekali di tempat pemasangan**, bukan diulang di setiap rute.",
         },
         {
           term: 'mergeParams',
@@ -1622,7 +1622,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'router bersarang',
           meaning:
-            'Router yang dipasang di dalam router lain untuk menyatakan kepemilikan — `/api/catatan/:catatanId/komentar`. Ia yang mewujudkan resource bersarang dari Bab 1, tapi butuh `mergeParams` supaya id induknya sampai ke bawah.',
+            'Router yang dipasang di dalam router lain untuk menyatakan kepemilikan — `/api/catatan/:catatanId/komentar`. Ia yang mewujudkan resource bersarang dari Bab 2, tapi butuh `mergeParams` supaya id induknya sampai ke bawah.',
         },
         {
           term: 'rute penampung 404',
@@ -1648,7 +1648,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan lima baris ini hanya memakai **dua** alamat, yaitu `/catatan` dan `/catatan/:id`. Yang membedakan kelima operasi bukan alamatnya melainkan **method**-nya, dan itulah inti gaya REST dari sub-bab 1.4. Alamat menyebut *benda* sedangkan method menyebut *tindakan*, dan karena itu tidak ada `/buatCatatan` maupun `/hapusCatatan` di sini. Perhatikan juga pola jamak-tunggalnya. `/catatan` tanpa id berurusan dengan **kumpulan**, yaitu mendaftar dan menambah anggota baru, sedangkan `/catatan/:id` berurusan dengan **satu anggota** tertentu.',
+        'Perhatikan lima baris ini hanya memakai **dua** alamat, yaitu `/catatan` dan `/catatan/:id`. Yang membedakan kelima operasi bukan alamatnya melainkan **method**-nya, dan itulah inti gaya REST dari sub-bab 2.4. Alamat menyebut *benda* sedangkan method menyebut *tindakan*, dan karena itu tidak ada `/buatCatatan` maupun `/hapusCatatan` di sini. Perhatikan juga pola jamak-tunggalnya. `/catatan` tanpa id berurusan dengan **kumpulan**, yaitu mendaftar dan menambah anggota baru, sedangkan `/catatan/:id` berurusan dengan **satu anggota** tertentu.',
       ),
       p(
         'Bagian `:id` adalah *route parameter* — tanda titik dua memberi tahu Express bahwa potongan itu berisi nilai yang berubah-ubah, bukan teks harfiah. Nilainya nanti tersedia sebagai `req.params.id`. `patch` dipakai untuk mengubah **sebagian** kolom, berbeda dari `put` yang secara semantik mengganti seluruh isi sumber daya; untuk formulir edit yang hanya mengirim kolom tertentu, `patch` yang lebih jujur.',
@@ -1724,7 +1724,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/routes/catatan.js' },
       ),
       p(
-        "Perhatikan jalur di dalam berkas ini semuanya **pendek**, yaitu `'/'` dan `'/:id'` tanpa `/api/catatan` di depannya. Sebuah `Router` adalah aplikasi mini yang tidak tahu di alamat mana ia nanti dipasang, dan justru itu kekuatannya. Prefiksnya ditentukan sekali di berkas berikutnya, sehingga mengubah `/api/catatan` menjadi `/api/v2/catatan` cukup menyentuh satu baris alih-alih setiap rute. Perhatikan pula handler-nya ditulis sebagai nama fungsi seperti `daftarCatatan` dan `buatCatatan`, alih-alih fungsi panjang di tempat, sehingga berkas rute bisa dibaca sekilas sebagai daftar isi sementara logikanya tinggal di berkas lain.",
+        "Perhatikan jalur di dalam file ini semuanya **pendek**, yaitu `'/'` dan `'/:id'` tanpa `/api/catatan` di depannya. Sebuah `Router` adalah aplikasi mini yang tidak tahu di alamat mana ia nanti dipasang, dan justru itu kekuatannya. Prefiksnya ditentukan sekali di file berikutnya, sehingga mengubah `/api/catatan` menjadi `/api/v2/catatan` cukup menyentuh satu baris alih-alih setiap rute. Perhatikan pula handler-nya ditulis sebagai nama fungsi seperti `daftarCatatan` dan `buatCatatan`, alih-alih fungsi panjang di tempat, sehingga file rute bisa dibaca sekilas sebagai daftar isi sementara logikanya tinggal di file lain.",
       ),
       code(
         'js',
@@ -1738,7 +1738,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "`app.use('/api/catatan', catatanRouter)` inilah yang menyambungkan keduanya: setiap permintaan yang alamatnya diawali `/api/catatan` diserahkan ke router itu, dengan bagian prefiksnya **dipotong** lebih dulu. Jadi `GET /api/catatan/7` sampai di router sebagai `/7`, dan cocok dengan `router.get('/:id', ...)` yang kamu tulis tadi. Berkas ini pada akhirnya berfungsi sebagai peta: satu pandangan cukup untuk tahu sumber daya apa saja yang dilayani API-mu dan di alamat mana masing-masing tinggal.",
+        "`app.use('/api/catatan', catatanRouter)` inilah yang menyambungkan keduanya: setiap permintaan yang alamatnya diawali `/api/catatan` diserahkan ke router itu, dengan bagian prefiksnya **dipotong** lebih dulu. Jadi `GET /api/catatan/7` sampai di router sebagai `/7`, dan cocok dengan `router.get('/:id', ...)` yang kamu tulis tadi. File ini pada akhirnya berfungsi sebagai peta: satu pandangan cukup untuk tahu sumber daya apa saja yang dilayani API-mu dan di alamat mana masing-masing tinggal.",
       ),
 
       h2('Router bersarang'),
@@ -1835,7 +1835,7 @@ export const lessons: LessonDraft[] = [
         app.use('/v1/pesanan', rutePesanan);
 
         // Memindahkan seluruh sumber daya ke /v2 berarti mengubah SATU baris,
-        // bukan dua puluh baris di dalam berkas rutenya.
+        // bukan dua puluh baris di dalam file rutenya.
         `,
         {
           caption:
@@ -1857,7 +1857,7 @@ export const lessons: LessonDraft[] = [
           });
         });
 
-        // Menyertakan method dan path di badan respons menghemat banyak waktu
+        // Menyertakan method dan path di response body menghemat banyak waktu
         // penelusuran, sebab 404 dari salah alamat dan 404 dari data yang
         // memang tidak ada terlihat sama persis di sisi klien.
         `,
@@ -1939,7 +1939,7 @@ export const lessons: LessonDraft[] = [
             'Itu IDOR. Siapa pun bisa membaca data orang lain dengan mengganti angka di alamat',
           ],
           [
-            'Menulis awalan alamat di dalam berkas rutenya',
+            'Menulis awalan alamat di dalam file rutenya',
             'Lebih jelas terbaca',
             'Memindahkan sumber daya jadi mengubah puluhan baris. Awalan diputuskan di tempat `app.use`',
           ],
@@ -2071,7 +2071,7 @@ export const lessons: LessonDraft[] = [
         'Sebuah middleware hanyalah fungsi dengan tiga argumen, yaitu `req`, `res`, dan `next`. Argumen ketiga itulah yang membedakannya dari handler biasa, sebab ia bukan data melainkan **tombol lanjut**. Selama `next()` belum dipanggil, permintaan berhenti di fungsi ini, dan begitu dipanggil, Express meneruskannya ke middleware atau rute berikutnya dalam antrean. Karena itu aturannya mutlak, yaitu setiap jalur keluar harus mengirim respons **atau** memanggil `next()`, tepat satu di antaranya.',
       ),
       p(
-        "Perhatikan pencatatan waktunya tidak ditulis sebelum `next()`, melainkan didaftarkan pada `res.on('finish')`. Alasannya sama seperti pada server mentah di Bab 1: `next()` tidak menunggu handler selesai, sehingga baris yang ditulis langsung setelahnya akan berjalan sebelum respons benar-benar terkirim — `res.statusCode` masih 200 bawaan, dan selisih waktunya nyaris nol. Peristiwa `finish` menyala saat respons sudah tuntas dikirim, dan hanya di situlah kedua angka itu bermakna.",
+        "Perhatikan pencatatan waktunya tidak ditulis sebelum `next()`, melainkan didaftarkan pada `res.on('finish')`. Alasannya sama seperti pada server mentah di Bab 2: `next()` tidak menunggu handler selesai, sehingga baris yang ditulis langsung setelahnya akan berjalan sebelum respons benar-benar terkirim — `res.statusCode` masih 200 bawaan, dan selisih waktunya nyaris nol. Peristiwa `finish` menyala saat respons sudah tuntas dikirim, dan hanya di situlah kedua angka itu bermakna.",
       ),
       callout(
         'danger',
@@ -2139,7 +2139,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Argumen di antara jalur dan handler terakhir dijalankan **berurutan dari kiri ke kanan**, masing-masing harus memanggil `next()` untuk meneruskan. Bacalah baris pertama sebagai kalimat: "untuk membuat catatan, pastikan dulu siapa yang meminta, lalu periksa isinya sah, baru kerjakan." Susunan ini membuat izin dan validasi terlihat langsung di daftar rute, bukan tersembunyi di dalam badan handler.',
+        'Argumen di antara jalur dan handler terakhir dijalankan **berurutan dari kiri ke kanan**, masing-masing harus memanggil `next()` untuk meneruskan. Bacalah baris pertama sebagai kalimat: "untuk membuat catatan, pastikan dulu siapa yang meminta, lalu periksa isinya sah, baru kerjakan." Susunan ini membuat izin dan validasi terlihat langsung di daftar rute, bukan tersembunyi di dalam body handler.',
       ),
       p(
         'Baris kedua menunjukkan hal penting tentang perbedaan `autentikasi` dan `wajibPemilik`, karena yang pertama menjawab "siapa kamu" sedangkan yang kedua menjawab "boleh tidak kamu menyentuh benda ini". Keduanya terpisah karena pengguna yang sah tetap tidak berhak menghapus catatan orang lain, dan inilah pemeriksaan IDOR di tempat yang benar. Bentuk array dan bentuk argumen berurutan bekerja sama persis, dan array hanya lebih rapi ketika rangkaian yang sama dipakai di banyak rute dan ingin disimpan dalam satu variabel.',
@@ -2204,7 +2204,7 @@ export const lessons: LessonDraft[] = [
         'Fungsi ini terlihat seperti middleware biasa, hanya saja argumennya empat dengan `err` di posisi pertama. Express membedakan keduanya semata-mata dari **jumlah argumen**, dan itulah kenapa `next` tetap harus ditulis walau tidak pernah dipakai — menghapusnya menjadikan fungsi ini middleware biasa yang tidak akan pernah menerima error.',
       ),
       p(
-        'Perhatikan pembagian tugas di dalamnya, karena inilah aturan `security.md` dalam bentuk kode. `console.error` menyimpan objek error **lengkap** di sisi server, disertai `reqId` supaya bisa dicocokkan dengan baris log permintaannya. Yang dikirim ke klien jauh lebih sedikit. `err.expose === true` menandai error yang memang sengaja dibuat untuk dibaca pengguna, misalnya "judul wajib diisi", sementara semua sisanya diringkas menjadi "Terjadi kesalahan". Tanpa penyaringan itu, pesan bawaan sebuah error database bisa membocorkan nama tabel, potongan query, bahkan jalur berkas di servermu. `err.status ?? 500` mengikuti logika yang sama, sebab error yang kamu lempar sendiri membawa status yang tepat sedangkan apa pun yang tidak terduga jatuh ke `500`.',
+        'Perhatikan pembagian tugas di dalamnya, karena inilah aturan `security.md` dalam bentuk kode. `console.error` menyimpan objek error **lengkap** di sisi server, disertai `reqId` supaya bisa dicocokkan dengan baris log permintaannya. Yang dikirim ke klien jauh lebih sedikit. `err.expose === true` menandai error yang memang sengaja dibuat untuk dibaca pengguna, misalnya "judul wajib diisi", sementara semua sisanya diringkas menjadi "Terjadi kesalahan". Tanpa penyaringan itu, pesan bawaan sebuah error database bisa membocorkan nama tabel, potongan query, bahkan jalur file di servermu. `err.status ?? 500` mengikuti logika yang sama, sebab error yang kamu lempar sendiri membawa status yang tepat sedangkan apa pun yang tidak terduga jatuh ke `500`.',
       ),
       callout(
         'info',
@@ -2218,7 +2218,7 @@ export const lessons: LessonDraft[] = [
         [
           ['`express.json()`', 'Mengurai body JSON'],
           ['`express.urlencoded()`', 'Mengurai body form'],
-          ['`express.static()`', 'Menyajikan berkas statis'],
+          ['`express.static()`', 'Menyajikan file statis'],
           ['`helmet`', 'Memasang header keamanan'],
           ['`cors`', 'Mengatur origin yang diizinkan'],
           ['`express-rate-limit`', 'Membatasi jumlah permintaan'],
@@ -2354,7 +2354,7 @@ export const lessons: LessonDraft[] = [
       code(
         'ts',
         `
-        // SALAH: rute dipasang sebelum pengurai badan permintaan.
+        // SALAH: rute dipasang sebelum pengurai request body.
         app.use('/v1/pesanan', rutePesanan);   // <- di sini req.body masih undefined
         app.use(express.json());
 
@@ -2468,7 +2468,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'query parameter ganda',
           meaning:
-            'Klien mana pun bisa mengirim `?id=1&id=2`, dan `req.query.id` **berubah dari string menjadi array**. Kode yang menulis `req.query.id.trim()` akan meledak. Ini bukan kasus tepi teoretis — ia dipakai menyerang aplikasi yang mengasumsikan tipe.',
+            'Klien mana pun bisa mengirim `?id=1&id=2`, dan `req.query.id` **berubah dari string menjadi array**. Kode yang menulis `req.query.id.trim()` akan meledak. Ini bukan edge case teoretis — ia dipakai menyerang aplikasi yang mengasumsikan tipe.',
         },
         {
           term: 'normalisasi nilai',
@@ -2503,7 +2503,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'membaca ≠ memvalidasi',
           meaning:
-            'Seluruh sub-bab ini hanya membaca dan mengubah tipe. Ia **belum** memastikan isinya masuk akal — `{"jumlah": -5}` lolos semuanya. Validasi sungguhan dengan skema dibahas di sub-bab 3.13, dan itulah penjaga yang sebenarnya.',
+            'Seluruh sub-bab ini hanya membaca dan mengubah tipe. Ia **belum** memastikan isinya masuk akal — `{"jumlah": -5}` lolos semuanya. Validasi sungguhan dengan skema dibahas di sub-bab 4.13, dan itulah penjaga yang sebenarnya.',
         },
       ),
 
@@ -2522,7 +2522,7 @@ export const lessons: LessonDraft[] = [
         'Ketiganya sama-sama datang dari klien, tetapi masing-masing punya peran yang berbeda dan tidak saling menggantikan. `req.params` berasal dari **alamatnya** dan menunjuk benda mana yang dimaksud — nilainya wajib ada, karena kalau tidak cocok, rutenya tidak akan terpanggil sama sekali. `req.query` berisi keterangan tambahan yang sifatnya **opsional**: urutan, halaman, penyaring. `req.body` membawa **isi** yang dikirim, dan hanya ada pada method yang memang berbadan seperti `POST` dan `PATCH`.',
       ),
       p(
-        'Perhatikan komentar "perlu middleware" pada baris ketiga, karena hanya `req.body` yang bergantung pada `express.json()` sedangkan dua yang lain selalu tersedia. Dan yang lebih penting untuk diingat sepanjang sub-bab ini, ketiganya adalah **untrusted input**, sekalipun `req.params` terlihat aman karena "berasal dari URL yang saya buat sendiri". Tidak ada yang mengharuskan klien mengikuti tautan yang kamu sediakan, sebab siapa pun bisa mengetik alamat apa saja.',
+        'Perhatikan komentar "perlu middleware" pada baris ketiga, karena hanya `req.body` yang bergantung pada `express.json()` sedangkan dua yang lain selalu tersedia. Dan yang lebih penting untuk diingat sepanjang sub-bab ini, ketiganya adalah **untrusted input**, sekalipun `req.params` terlihat aman karena "berasal dari URL yang saya buat sendiri". Tidak ada yang mengharuskan klien mengikuti link yang kamu sediakan, sebab siapa pun bisa mengetik alamat apa saja.',
       ),
 
       h2('Body butuh middleware'),
@@ -2560,12 +2560,12 @@ export const lessons: LessonDraft[] = [
         "Baris kedua adalah jebakan yang paling sering memakan korban: `req.query.arsip` bernilai string `'true'`, dan dalam JavaScript **setiap string tidak kosong bernilai benar** saat diuji sebagai kondisi. Artinya `if (req.query.arsip)` juga bernilai benar ketika klien mengirim `?arsip=false` — kebalikan dari yang dimaksud, tanpa satu pun error. Itulah sebabnya boolean dari query harus dibandingkan eksplisit dengan `=== 'true'`.",
       ),
       p(
-        'Baris ketiga menunjukkan sesuatu yang lebih tak terduga: **tipe `req.query.tag` berubah** tergantung apa yang dikirim klien. Satu `?tag=a` memberi string, dua `?tag=a&tag=b` memberi array. Kode yang menulis `req.query.tag.trim()` bekerja mulus di semua pengujianmu lalu meledak begitu ada yang mengirim parameter itu dua kali — dan mengirimnya dua kali tidak butuh alat apa pun, cukup mengetik di bilah alamat.',
+        'Baris ketiga menunjukkan sesuatu yang lebih tak terduga: **tipe `req.query.tag` berubah** tergantung apa yang dikirim klien. Satu `?tag=a` memberi string, dua `?tag=a&tag=b` memberi array. Kode yang menulis `req.query.tag.trim()` bekerja mulus di semua pengujianmu lalu meledak begitu ada yang mengirim parameter itu dua kali — dan mengirimnya dua kali tidak butuh alat apa pun, cukup mengetik di address bar.',
       ),
       callout(
         'danger',
         'Satu parameter bisa tiba-tiba menjadi array',
-        'Klien mana pun bisa mengirim `?id=1&id=2`, dan `req.query.id` berubah dari string menjadi array. Kode yang menulis `req.query.id.trim()` akan meledak, dan kode yang mengopernya ke query database bisa berperilaku tak terduga. Ini bukan kasus tepi teoretis — ia dipakai untuk menyerang aplikasi yang mengasumsikan tipe.',
+        'Klien mana pun bisa mengirim `?id=1&id=2`, dan `req.query.id` berubah dari string menjadi array. Kode yang menulis `req.query.id.trim()` akan meledak, dan kode yang mengopernya ke query database bisa berperilaku tak terduga. Ini bukan edge case teoretis — ia dipakai untuk menyerang aplikasi yang mengasumsikan tipe.',
       ),
       code(
         'js',
@@ -2629,7 +2629,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Pengingat'),
       p(
-        'Semua di sub-bab ini hanya **membaca dan mengubah tipe**. Ia belum memvalidasi bahwa isinya masuk akal. Validasi sungguhan dengan skema dibahas di sub-bab 3.13 — dan itulah yang menjadi penjaga sebenarnya.',
+        'Semua di sub-bab ini hanya **membaca dan mengubah tipe**. Ia belum memvalidasi bahwa isinya masuk akal. Validasi sungguhan dengan skema dibahas di sub-bab 4.13 — dan itulah yang menjadi penjaga sebenarnya.',
       ),
       h2('Studi kasus di project nyata'),
       p(
@@ -2706,7 +2706,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Endpoint yang menerima badan permintaan punya lima keadaan gagal yang seluruhnya harus dijawab, dan berikut hasilnya diukur sungguhan pada server `node:http` yang menangani kelimanya.',
+        'Endpoint yang menerima request body punya lima keadaan gagal yang seluruhnya harus dijawab, dan berikut hasilnya diukur sungguhan pada server `node:http` yang menangani kelimanya.',
       ),
       code(
         'text',
@@ -2718,14 +2718,14 @@ export const lessons: LessonDraft[] = [
                                          "diterima":"text/plain"}
           Content-Type salah       415  {"error":"Content-Type harus application/json",
                                          "diterima":"text/plain"}
-          badan kosong             400  {"error":"Badan bukan JSON yang sah",
+          body kosong              400  {"error":"Badan bukan JSON yang sah",
                                          "pesan":"Unexpected end of JSON input"}
-          badan 2 KB (batas 1 KB)  413  {"error":"Badan permintaan terlalu besar","batasByte":1024}
+          body 2 KB (batas 1 KB)   413  {"error":"Badan permintaan terlalu besar","batasByte":1024}
         `,
         { caption: 'Dijalankan sungguhan dengan Node 26.5.0 dan fetch bawaannya.' },
       ),
       p(
-        'Baris "tanpa Content-Type" memuat temuan yang berguna, yaitu ternyata headernya tetap ada dan berisi `text/plain`, sebab `fetch` mengisinya sendiri ketika badannya string. Jadi pengujian "tanpa header" dengan alat yang berbeda bisa memberi hasil yang berbeda, dan itu alasan menguji juga dengan `curl` yang mengirim persis apa yang ditulis.',
+        'Baris "tanpa Content-Type" memuat temuan yang berguna, yaitu ternyata headernya tetap ada dan berisi `text/plain`, sebab `fetch` mengisinya sendiri ketika body-nya string. Jadi pengujian "tanpa header" dengan alat yang berbeda bisa memberi hasil yang berbeda, dan itu alasan menguji juga dengan `curl` yang mengirim persis apa yang ditulis.',
       ),
       p(
         'Di Express, empat dari lima keadaan itu ditangani `express.json()`, dan kegagalannya muncul sebagai error yang dilempar ke rantai. Karena itu ia harus ditangkap di penangan error terpusat, bukan dibiarkan.',
@@ -2832,7 +2832,7 @@ export const lessons: LessonDraft[] = [
     'struktur-folder',
     'Struktur Folder: router → controller → service → repository',
     18,
-    'Menyusun project supaya tidak berubah jadi satu berkas raksasa.',
+    'Menyusun project supaya tidak berubah jadi satu file raksasa.',
     [
       p(
         'Express tidak memaksakan struktur apa pun. Kebebasan itu enak di hari pertama dan mahal di bulan keenam — karena itu strukturnya kamu tetapkan sendiri, sejak awal.',
@@ -2842,7 +2842,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'struktur folder',
           meaning:
-            'Express **tidak memaksakan** struktur apa pun. Kebebasan itu enak di hari pertama dan mahal di bulan keenam — karena itu strukturnya kamu tetapkan sendiri, sejak awal, bukan setelah berkasnya terlanjur raksasa.',
+            'Express **tidak memaksakan** struktur apa pun. Kebebasan itu enak di hari pertama dan mahal di bulan keenam — karena itu strukturnya kamu tetapkan sendiri, sejak awal, bukan setelah file-nya terlanjur raksasa.',
         },
         {
           term: 'routes/',
@@ -2887,7 +2887,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'kapan struktur ini berlebihan',
           meaning:
-            'Untuk API tiga endpoint yang tidak akan tumbuh, empat lapisan hanya menambah berkas. Mulai dari `routes/` + `controllers/`; tarik keluar `services/` saat ada logika dipakai lebih dari satu controller, dan `repositories/` saat query mulai berulang. **Tambahkan lapisan sebagai jawaban atas masalah nyata**, bukan sebagai persiapan.',
+            'Untuk API tiga endpoint yang tidak akan tumbuh, empat lapisan hanya menambah file. Mulai dari `routes/` + `controllers/`; tarik keluar `services/` saat ada logika dipakai lebih dari satu controller, dan `repositories/` saat query mulai berulang. **Tambahkan lapisan sebagai jawaban atas masalah nyata**, bukan sebagai persiapan.',
         },
       ),
 
@@ -2920,7 +2920,7 @@ export const lessons: LessonDraft[] = [
         'Perhatikan folder-folder ini dinamai menurut **peran**, bukan menurut fitur, dan keterangan di sebelah kanan masing-masing menyebutkan apa yang lapisan itu **tidak** boleh tahu. Itulah bagian yang menentukan: `services/` tidak tahu HTTP, `repositories/` satu-satunya yang tahu SQL. Batas seperti ini yang membuat aturan bisnismu bisa dipanggil dari perintah CLI atau job terjadwal tanpa berpura-pura menjadi permintaan HTTP.',
       ),
       p(
-        'Dua berkas di puncaknya mengulang pemisahan `app` dan `server` dari sub-bab 3.4, dengan `server.js` yang hanya membuka port dan `app.js` yang merakit aplikasinya, dan itulah yang membuat seluruh struktur ini bisa diuji tanpa jaringan. `config/env.js` berdiri sendiri karena konfigurasi dibaca dan divalidasi **sekali saat boot**, bukan lewat `process.env` yang berserakan di banyak berkas. `lib/` menampung hal yang dipakai lintas lapisan, yaitu koneksi database dan kelas-kelas error yang menjadi bahasa bersama antara service dan controller.',
+        'Dua file di puncaknya mengulang pemisahan `app` dan `server` dari sub-bab 4.4, dengan `server.js` yang hanya membuka port dan `app.js` yang merakit aplikasinya, dan itulah yang membuat seluruh struktur ini bisa diuji tanpa jaringan. `config/env.js` berdiri sendiri karena konfigurasi dibaca dan divalidasi **sekali saat boot**, bukan lewat `process.env` yang berserakan di banyak file. `lib/` menampung hal yang dipakai lintas lapisan, yaitu koneksi database dan kelas-kelas error yang menjadi bahasa bersama antara service dan controller.',
       ),
 
       h2('Aliran satu permintaan'),
@@ -2957,10 +2957,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Dua berkas pertama menunjukkan pembagian kerja yang sebenarnya sangat sederhana. Berkas rute tidak berisi logika apa pun — ia hanya memetakan alamat ke fungsi, dan menyisipkan `autentikasi` sebagai penjaga di depan masing-masing. Controller mengerjakan hal-hal yang khas HTTP: membaca `req.query`, mengubah tipenya, memanggil service, lalu menyusun bentuk respons. Perhatikan ia tidak memuat satu baris SQL pun, dan tidak memutuskan aturan apa pun.',
+        'Dua file pertama menunjukkan pembagian kerja yang sebenarnya sangat sederhana. File rute tidak berisi logika apa pun — ia hanya memetakan alamat ke fungsi, dan menyisipkan `autentikasi` sebagai penjaga di depan masing-masing. Controller mengerjakan hal-hal yang khas HTTP: membaca `req.query`, mengubah tipenya, memanggil service, lalu menyusun bentuk respons. Perhatikan ia tidak memuat satu baris SQL pun, dan tidak memutuskan aturan apa pun.',
       ),
       p(
-        'Baris `penggunaId: req.pengguna.id` layak diperhatikan berikut komentarnya, "dari middleware auth, bukan dari klien". Inilah titik paling rawan di seluruh berkas: kalau nilai itu diambil dari `req.query.penggunaId`, siapa pun bisa mengganti angkanya dan membaca catatan orang lain. Identitas hanya boleh berasal dari sesuatu yang **sudah diverifikasi server**, dan di sinilah `req.pengguna` yang dititipkan middleware auth tadi terpakai.',
+        'Baris `penggunaId: req.pengguna.id` layak diperhatikan berikut komentarnya, "dari middleware auth, bukan dari klien". Inilah titik paling rawan di seluruh file: kalau nilai itu diambil dari `req.query.penggunaId`, siapa pun bisa mengganti angkanya dan membaca catatan orang lain. Identitas hanya boleh berasal dari sesuatu yang **sudah diverifikasi server**, dan di sinilah `req.pengguna` yang dititipkan middleware auth tadi terpakai.',
       ),
       code(
         'js',
@@ -3024,7 +3024,7 @@ export const lessons: LessonDraft[] = [
         'Perhatikan `hapusCatatan` di service melempar `KesalahanTidakBerhak` alih-alih memanggil `res.status(403)`. Itulah wujud nyata janji "tidak tahu req/res", sebab service menyatakan **apa yang salah** sedangkan controller, atau penangan error terpusat, yang menerjemahkannya menjadi status HTTP. Karena itu fungsi yang sama bisa dipanggil dari skrip perawatan atau job terjadwal tanpa objek `res` sama sekali. Perhatikan pula ia mengembalikan `false` untuk catatan yang tidak ada dan **melempar** untuk yang bukan miliknya, dua keadaan berbeda yang layak dijawab berbeda.',
       ),
       p(
-        'Di repository, komentar "pertahanan kedua terhadap IDOR" menjelaskan sesuatu yang mudah dikira berlebihan: pemilik sudah diperiksa di service, mengapa `penulis_id` diperiksa lagi di `WHERE`? Karena pemeriksaan di lapisan data adalah yang **tidak bisa dilewati**. Satu pemanggilan baru yang lupa melewati service akan tetap aman, dan `rowCount > 0` menjadi bukti apakah barisnya benar-benar terhapus. Perhatikan juga seluruh nilai dikirim sebagai parameter `$1`, `$2`, `$3` — tidak ada satu pun yang disisipkan ke dalam teks query, sesuai aturan di sub-bab 2.10. Query-nya juga menutup `ORDER BY` dengan `id DESC` sebagai pemecah seri, dan menyaring `dihapus_pada IS NULL` karena skemanya memakai soft delete.',
+        'Di repository, komentar "pertahanan kedua terhadap IDOR" menjelaskan sesuatu yang mudah dikira berlebihan: pemilik sudah diperiksa di service, mengapa `penulis_id` diperiksa lagi di `WHERE`? Karena pemeriksaan di lapisan data adalah yang **tidak bisa dilewati**. Satu pemanggilan baru yang lupa melewati service akan tetap aman, dan `rowCount > 0` menjadi bukti apakah barisnya benar-benar terhapus. Perhatikan juga seluruh nilai dikirim sebagai parameter `$1`, `$2`, `$3` — tidak ada satu pun yang disisipkan ke dalam teks query, sesuai aturan di sub-bab 3.10. Query-nya juga menutup `ORDER BY` dengan `id DESC` sebagai pemecah seri, dan menyaring `dihapus_pada IS NULL` karena skemanya memakai soft delete.',
       ),
 
       h2('Batas yang tidak boleh dilanggar'),
@@ -3044,7 +3044,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kapan struktur ini berlebihan'),
       p(
-        'Untuk API dengan tiga endpoint yang tidak akan tumbuh, empat lapisan hanya menambah berkas. Mulailah dari `routes/` + `controllers/`, lalu tarik keluar `services/` saat ada logika yang dipakai lebih dari satu controller, dan `repositories/` saat query mulai berulang. **Tambahkan lapisan sebagai jawaban atas masalah nyata**, bukan sebagai persiapan.',
+        'Untuk API dengan tiga endpoint yang tidak akan tumbuh, empat lapisan hanya menambah file. Mulailah dari `routes/` + `controllers/`, lalu tarik keluar `services/` saat ada logika yang dipakai lebih dari satu controller, dan `repositories/` saat query mulai berulang. **Tambahkan lapisan sebagai jawaban atas masalah nyata**, bukan sebagai persiapan.',
       ),
       h2('Studi kasus di project nyata'),
       p(
@@ -3184,7 +3184,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Jadi pada project modern yang memakai ESM, tidak ada satu pun sinyal dari Node yang akan memberitahumu bahwa arah ketergantungan sudah rusak. Yang menahannya hanya keputusan arsitektur dan, kalau mau lebih pasti, alat pemeriksa lingkaran yang dijalankan di CI.',
+        'Jadi pada project modern yang memakai ESM, tidak ada satu pun sinyal dari Node yang akan memberitahumu bahwa arah ketergantungan sudah rusak. Yang menahannya hanya keputusan arsitektur dan, kalau mau lebih pasti, alat pemeriksa circular dependency yang dijalankan di CI.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -3234,7 +3234,7 @@ export const lessons: LessonDraft[] = [
           label: 'express.Router()',
           href: 'https://expressjs.com/en/5x/api.html#router',
           source: 'Express',
-          note: 'Unit yang memungkinkan lapisan `routes/` berdiri di berkasnya sendiri.',
+          note: 'Unit yang memungkinkan lapisan `routes/` berdiri di file-nya sendiri.',
         },
         {
           label: 'Modules: ECMAScript modules',
@@ -3298,7 +3298,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'kode error stabil',
           meaning:
-            'String seperti `VALIDASI_GAGAL` di badan error. Ia lebih berguna bagi klien daripada pesannya: **pesan boleh berubah dan diterjemahkan, kode tidak**. Klien mencocokkan kode, bukan teks.',
+            'String seperti `VALIDASI_GAGAL` di body error. Ia lebih berguna bagi klien daripada pesannya: **pesan boleh berubah dan diterjemahkan, kode tidak**. Klien mencocokkan kode, bukan teks.',
         },
         {
           term: 'bentuk respons seragam',
@@ -3404,7 +3404,7 @@ export const lessons: LessonDraft[] = [
         `
         // BOCOR
         res.status(500).json({
-          pesan: err.message,             // bisa memuat nama tabel, jalur berkas
+          pesan: err.message,             // bisa memuat nama tabel, jalur file
           stack: err.stack,               // struktur internal aplikasi
         });
 
@@ -3423,10 +3423,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Blok "BOCOR" berisi dua kebocoran yang sifatnya berbeda. Yang pertama disengaja tetapi salah paham, karena `err.message` dan `err.stack` dikirim "supaya mudah di-debug", padahal pesan error database kerap memuat nama tabel dan potongan query, sementara `stack` memuat jalur berkas di servermu, sebuah peta gratis bagi siapa pun yang ingin menyerangnya. Versi amannya mengganti keduanya dengan `req.id`, sehingga pengguna melaporkan id itu, kamu mencarinya di log server, dan detail lengkapnya tetap ada tanpa pernah meninggalkan servermu.',
+        'Blok "BOCOR" berisi dua kebocoran yang sifatnya berbeda. Yang pertama disengaja tetapi salah paham, karena `err.message` dan `err.stack` dikirim "supaya mudah di-debug", padahal pesan error database kerap memuat nama tabel dan potongan query, sementara `stack` memuat jalur file di servermu, sebuah peta gratis bagi siapa pun yang ingin menyerangnya. Versi amannya mengganti keduanya dengan `req.id`, sehingga pengguna melaporkan id itu, kamu mencarinya di log server, dan detail lengkapnya tetap ada tanpa pernah meninggalkan servermu.',
       ),
       p(
-        'Kebocoran kedua lebih berbahaya karena **tidak terlihat saat ditulis**. `SELECT *` hari ini mungkin hanya mengembalikan `id`, `nama`, dan `email` — dan endpoint-nya lolos review. Masalahnya muncul berbulan-bulan kemudian saat seseorang menambah kolom `password_hash` atau `token_reset` ke tabel yang sama: kolom itu **otomatis ikut terkirim** ke setiap klien, tanpa ada satu baris pun di berkas ini yang berubah. Versi amannya menyebut kolom secara eksplisit, sehingga daftar yang dikirim ke luar ditentukan oleh keputusanmu, bukan oleh bentuk tabel yang bisa berubah kapan saja.',
+        'Kebocoran kedua lebih berbahaya karena **tidak terlihat saat ditulis**. `SELECT *` hari ini mungkin hanya mengembalikan `id`, `nama`, dan `email` — dan endpoint-nya lolos review. Masalahnya muncul berbulan-bulan kemudian saat seseorang menambah kolom `password_hash` atau `token_reset` ke tabel yang sama: kolom itu **otomatis ikut terkirim** ke setiap klien, tanpa ada satu baris pun di file ini yang berubah. Versi amannya menyebut kolom secara eksplisit, sehingga daftar yang dikirim ke luar ditentukan oleh keputusanmu, bukan oleh bentuk tabel yang bisa berubah kapan saja.',
       ),
       callout(
         'danger',
@@ -3450,7 +3450,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Bentuk respons adalah kontrak yang paling sulit diubah setelah ada klien yang memakainya, dan status code adalah bagian dari kontrak itu yang dibaca oleh hal-hal yang tidak pernah membaca badan respons. Berikut lima keadaan yang diuji sungguhan pada satu endpoint pembuatan catatan.',
+        'Bentuk respons adalah kontrak yang paling sulit diubah setelah ada klien yang memakainya, dan status code adalah bagian dari kontrak itu yang dibaca oleh hal-hal yang tidak pernah membaca response body. Berikut lima keadaan yang diuji sungguhan pada satu endpoint pembuatan catatan.',
       ),
       code(
         'text',
@@ -3458,13 +3458,13 @@ export const lessons: LessonDraft[] = [
           JSON sah                 200  {"diterima":{"judul":"Belanja"},"byte":19}
           JSON rusak               400  {"error":"Badan bukan JSON yang sah", ...}
           Content-Type salah       415  {"error":"Content-Type harus application/json", ...}
-          badan kosong             400  {"error":"Badan bukan JSON yang sah", ...}
-          badan melebihi batas     413  {"error":"Badan permintaan terlalu besar","batasByte":1024}
+          body kosong              400  {"error":"Badan bukan JSON yang sah", ...}
+          body melebihi batas      413  {"error":"Badan permintaan terlalu besar","batasByte":1024}
         `,
         { caption: 'Dijalankan sungguhan dengan Node 26.5.0.' },
       ),
       p(
-        'Perhatikan bahwa kelimanya memakai status yang berbeda-beda, dan tiap angka menyampaikan sesuatu yang tidak bisa disampaikan badan respons. `415` memberitahu klien bahwa formatnya yang salah, bukan isinya, sehingga mengirim ulang data yang sama dengan header yang benar akan berhasil. `413` memberitahu bahwa datanya terlalu besar, sehingga memecahnya jadi beberapa permintaan adalah jalan keluar. Keduanya mustahil disimpulkan dari `400` saja.',
+        'Perhatikan bahwa kelimanya memakai status yang berbeda-beda, dan tiap angka menyampaikan sesuatu yang tidak bisa disampaikan response body. `415` memberitahu klien bahwa formatnya yang salah, bukan isinya, sehingga mengirim ulang data yang sama dengan header yang benar akan berhasil. `413` memberitahu bahwa datanya terlalu besar, sehingga memecahnya jadi beberapa permintaan adalah jalan keluar. Keduanya mustahil disimpulkan dari `400` saja.',
       ),
       p(
         'Perbedaan yang paling sering diabaikan adalah antara `400` dan `422`, dan keduanya benar-benar berbeda.',
@@ -3472,11 +3472,11 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        400 Bad Request         badannya TIDAK BISA DIURAI sama sekali
+        400 Bad Request         body-nya TIDAK BISA DIURAI sama sekali
                                 -> server belum tahu apa pun tentang isinya
                                 -> klien hanya bisa menampilkan pesan umum
 
-        422 Unprocessable       badannya JSON yang sah, isinya melanggar aturan
+        422 Unprocessable       body-nya JSON yang sah, isinya melanggar aturan
                                 -> server tahu persis field mana yang salah
                                 -> klien bisa menempelkan pesan di sebelah kolomnya
 
@@ -3532,7 +3532,7 @@ export const lessons: LessonDraft[] = [
         res.status(200).json({ sukses: false, pesan: 'Stok tidak cukup' });
 
         // Yang membacanya dan menyimpulkan SEHAT:
-        //   - cache peramban dan CDN, yang menyimpan jawaban ini sebagai hasil sah
+        //   - cache browser dan CDN, yang menyimpan jawaban ini sebagai hasil sah
         //   - load balancer dan health check
         //   - pustaka percobaan ulang, yang tidak akan mencoba lagi
         //   - sistem pemantauan, yang melaporkan tingkat error nol
@@ -3581,7 +3581,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Dua baris terakhir memerlukan penjelasan karena terasa kurang ramah. Pesan "Sandi salah" memberitahu penyerang bahwa email itu terdaftar, sehingga ia bisa menyusun daftar akun yang ada sebelum mulai menebak sandi. Pesan "Bukan pesanan Anda" memberitahu bahwa pesanan bernomor itu memang ada. Untuk sumber daya yang keberadaannya sendiri bersifat rahasia, `404` menutup kebocoran itu tanpa mengurangi apa pun bagi pemilik yang sah.',
+        'Dua baris terakhir memerlukan penjelasan karena terasa kurang ramah. Pesan "Sandi salah" memberitahu penyerang bahwa email itu terdaftar, sehingga ia bisa menyusun daftar akun yang ada sebelum mulai menebak password. Pesan "Bukan pesanan Anda" memberitahu bahwa pesanan bernomor itu memang ada. Untuk sumber daya yang keberadaannya sendiri bersifat rahasia, `404` menutup kebocoran itu tanpa mengurangi apa pun bagi pemilik yang sah.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -3593,13 +3593,13 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Menjawab `200` dengan `{ sukses: false }`',
-            'Kliennya kan membaca badan respons',
+            'Kliennya kan membaca response body',
             'Cache, CDN, pemantauan, dan `r.ok` semuanya menyimpulkan sehat. Kegagalannya jadi tak terlihat',
           ],
           [
             'Memakai `400` untuk semua masukan bermasalah',
             'Semuanya kan salah masukan',
-            'Kehilangan beda antara badan yang tidak bisa diurai dan isi yang melanggar aturan. Yang kedua `422`',
+            'Kehilangan beda antara body yang tidak bisa diurai dan isi yang melanggar aturan. Yang kedua `422`',
           ],
           [
             'Menjawab `500` untuk JSON rusak dari klien',
@@ -3614,10 +3614,10 @@ export const lessons: LessonDraft[] = [
           [
             'Menyertakan pesan error asli di respons `500`',
             'Supaya mudah ditelusuri',
-            'Membocorkan nama tabel, jalur berkas, dan potongan query. Kirim `requestId`, simpan detailnya di log',
+            'Membocorkan nama tabel, jalur file, dan potongan query. Kirim `requestId`, simpan detailnya di log',
           ],
           [
-            'Memakai pesan berbeda untuk email salah dan sandi salah',
+            'Memakai pesan berbeda untuk email salah dan password salah',
             'Lebih membantu pengguna',
             'Memberitahu penyerang email mana yang terdaftar. Pakai satu pesan untuk keduanya',
           ],
@@ -3643,7 +3643,7 @@ export const lessons: LessonDraft[] = [
           label: 'RFC 9457 — Problem Details for HTTP APIs',
           href: 'https://www.rfc-editor.org/rfc/rfc9457.html',
           source: 'IETF',
-          note: 'Bentuk baku badan error, alternatif dari format buatan sendiri.',
+          note: 'Bentuk baku body error, alternatif dari format buatan sendiri.',
         },
         {
           label: 'Cache-Control',
@@ -3679,7 +3679,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'bendera tampilkan',
           meaning:
-            'Penanda apakah pesan error boleh dikirim ke klien apa adanya. Ia memisahkan kegagalan yang **memang bagian dari kontrak** (validasi, tidak ditemukan) dari **bug**, yang pesannya bisa memuat nama tabel atau jalur berkas.',
+            'Penanda apakah pesan error boleh dikirim ke klien apa adanya. Ia memisahkan kegagalan yang **memang bagian dari kontrak** (validasi, tidak ditemukan) dari **bug**, yang pesannya bisa memuat nama tabel atau jalur file.',
         },
         {
           term: '404 alih-alih 403',
@@ -3699,7 +3699,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'id permintaan di respons error',
           meaning:
-            'Menyertakan `id: req.id` di badan error. Saat pengguna melapor "tadi error", satu id membuatmu menemukan **persis** permintaan itu di log — tanpa menebak dari perkiraan waktu. Murah dipasang, sangat menolong saat dibutuhkan.',
+            'Menyertakan `id: req.id` di body error. Saat pengguna melapor "tadi error", satu id membuatmu menemukan **persis** permintaan itu di log — tanpa menebak dari perkiraan waktu. Murah dipasang, sangat menolong saat dibutuhkan.',
         },
         {
           term: 'uncaughtException',
@@ -4077,7 +4077,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menyertakan `err.stack` di respons',
             'Supaya mudah ditelusuri',
-            'Membocorkan jalur berkas dan struktur internal. Catat di server, kirim `requestId` ke klien',
+            'Membocorkan jalur file dan struktur internal. Catat di server, kirim `requestId` ke klien',
           ],
           [
             'Menelan error dengan `catch {}` kosong',
@@ -4130,19 +4130,19 @@ export const lessons: LessonDraft[] = [
     'Membaca konfigurasi sekali, memvalidasinya, dan fail loudly kalau salah.',
     [
       p(
-        'Sub-bab 1.7 menjelaskan **kenapa** konfigurasi harus terpisah dari kode. Yang ini tentang **bagaimana** mewujudkannya di Node dengan benar.',
+        'Sub-bab 2.7 menjelaskan **kenapa** konfigurasi harus terpisah dari kode. Yang ini tentang **bagaimana** mewujudkannya di Node dengan benar.',
       ),
 
       terms(
         {
           term: '--env-file',
           meaning:
-            'Flag bawaan Node sejak versi 20.6 yang memuat berkas `.env` **tanpa paket tambahan**. Paket `dotenv` yang masih sering kamu temui di tutorial lama sudah tidak diperlukan untuk kasus dasar ini.',
+            'Flag bawaan Node sejak versi 20.6 yang memuat file `.env` **tanpa paket tambahan**. Paket `dotenv` yang masih sering kamu temui di tutorial lama sudah tidak diperlukan untuk kasus dasar ini.',
         },
         {
           term: 'produksi tanpa .env',
           meaning:
-            'Di produksi, variabel **disuntikkan platform** — systemd, Docker, atau penyedia hosting. Karena itu skrip `start` sengaja tidak memakai `--env-file`. Berkas `.env` adalah kemudahan untuk pengembangan lokal, bukan mekanisme deploy.',
+            'Di produksi, variabel **disuntikkan platform** — systemd, Docker, atau penyedia hosting. Karena itu skrip `start` sengaja tidak memakai `--env-file`. File `.env` adalah kemudahan untuk pengembangan lokal, bukan mekanisme deploy.',
         },
         {
           term: 'safeParse',
@@ -4206,12 +4206,12 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bandingkan kedua skrip di `package.json`, karena `dev` memakai `--env-file=.env` sedangkan `start` **tidak**. Perbedaan itu disengaja dan mencerminkan cara kerja yang berbeda. Di laptopmu, variabel lingkungan paling praktis disimpan sebagai berkas, sedangkan di produksi variabel disuntikkan oleh platform sebelum prosesnya dijalankan, jadi tidak ada berkas `.env` yang perlu ikut ke server, dan memang tidak boleh. Perhatikan pula sejak Node 20.6 dukungan ini bawaan, sehingga paket `dotenv` yang mungkin kamu temui di tutorial lama tidak lagi diperlukan untuk keperluan sesederhana ini.',
+        'Bandingkan kedua skrip di `package.json`, karena `dev` memakai `--env-file=.env` sedangkan `start` **tidak**. Perbedaan itu disengaja dan mencerminkan cara kerja yang berbeda. Di laptopmu, environment variable paling praktis disimpan sebagai file, sedangkan di produksi variabel disuntikkan oleh platform sebelum prosesnya dijalankan, jadi tidak ada file `.env` yang perlu ikut ke server, dan memang tidak boleh. Perhatikan pula sejak Node 20.6 dukungan ini bawaan, sehingga paket `dotenv` yang mungkin kamu temui di tutorial lama tidak lagi diperlukan untuk keperluan sesederhana ini.',
       ),
       callout(
         'info',
-        'Produksi tidak memakai berkas `.env`',
-        'Di produksi, variabel disuntikkan oleh platform (systemd, Docker, penyedia hosting). Karena itu skrip `start` di atas sengaja tidak memakai `--env-file`. Berkas `.env` adalah kemudahan untuk pengembangan lokal, bukan mekanisme deploy.',
+        'Produksi tidak memakai file `.env`',
+        'Di produksi, variabel disuntikkan oleh platform (systemd, Docker, penyedia hosting). Karena itu skrip `start` di atas sengaja tidak memakai `--env-file`. File `.env` adalah kemudahan untuk pengembangan lokal, bukan mekanisme deploy.',
       ),
 
       h2('Validasi terpusat'),
@@ -4258,10 +4258,10 @@ export const lessons: LessonDraft[] = [
         "Skema di atas melakukan lebih dari sekadar memeriksa keberadaan variabel. `z.coerce.number()` pada `PORT` menangani kenyataan bahwa isi `process.env` selalu string — ia mengubah `'3000'` menjadi `3000`, lalu `.int().positive()` menolak `'abc'` maupun `'-1'`. `z.string().url()` memastikan `DATABASE_URL` benar-benar berbentuk URL, bukan sekadar teks apa pun yang kebetulan terisi. Dan `.min(32)` pada `JWT_SECRET` menegakkan aturan yang biasanya hanya hidup sebagai niat baik: rahasia sepanjang delapan karakter bisa ditebak, dan tidak ada yang akan menyadarinya sampai token dipalsukan.",
       ),
       p(
-        'Perhatikan `safeParse` dipakai alih-alih `parse`. Bedanya, `parse` melempar error yang pesannya panjang dan berorientasi program, sedangkan `safeParse` mengembalikan hasil yang bisa kamu olah sendiri, dan itulah yang dipakai perulangan di bawahnya untuk mencetak **setiap** masalah dengan nama variabelnya. Seseorang yang menyiapkan lingkungan baru langsung melihat daftar lengkap apa yang kurang, alih-alih satu error yang harus diperbaiki lalu dijalankan lagi untuk menemukan error berikutnya. `process.exit(1)` menutupnya dengan kode keluar bukan-nol yang membuat sistem deploy tahu bahwa proses ini gagal dan harus dibatalkan.',
+        'Perhatikan `safeParse` dipakai alih-alih `parse`. Bedanya, `parse` melempar error yang pesannya panjang dan berorientasi program, sedangkan `safeParse` mengembalikan hasil yang bisa kamu olah sendiri, dan itulah yang dipakai perulangan di bawahnya untuk mencetak **setiap** masalah dengan nama variabelnya. Seseorang yang menyiapkan lingkungan baru langsung melihat daftar lengkap apa yang kurang, alih-alih satu error yang harus diperbaiki lalu dijalankan lagi untuk menemukan error berikutnya. `process.exit(1)` menutupnya dengan exit code bukan-nol yang membuat sistem deploy tahu bahwa proses ini gagal dan harus dibatalkan.',
       ),
       p(
-        'Objek yang diekspor dibungkus `Object.freeze` supaya tidak ada bagian aplikasi yang diam-diam mengubah konfigurasi saat berjalan. Dua properti tambahan di dalamnya menunjukkan gunanya konfigurasi terpusat: `corsOrigins` mengubah string `"a.com,b.com"` menjadi array **sekali di sini**, bukan diulang di setiap tempat yang membutuhkannya, dan `isProduksi` memberi nama yang terbaca untuk perbandingan yang kalau ditulis manual di banyak berkas cepat atau lambat akan ada yang salah ketik.',
+        'Objek yang diekspor dibungkus `Object.freeze` supaya tidak ada bagian aplikasi yang diam-diam mengubah konfigurasi saat berjalan. Dua properti tambahan di dalamnya menunjukkan gunanya konfigurasi terpusat: `corsOrigins` mengubah string `"a.com,b.com"` menjadi array **sekali di sini**, bukan diulang di setiap tempat yang membutuhkannya, dan `isProduksi` memberi nama yang terbaca untuk perbandingan yang kalau ditulis manual di banyak file cepat atau lambat akan ada yang salah ketik.',
       ),
 
       h2('Memakainya'),
@@ -4278,7 +4278,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Sejak berkas `config/env.js` ada, `process.env` seharusnya tidak lagi muncul di mana pun kecuali di sana. Perbedaannya terasa saat ada yang salah ketik. `process.env.PROT` menghasilkan `undefined` tanpa satu pun keluhan, sedangkan `env.PROT` adalah properti yang tidak ada pada objek yang bentuknya sudah pasti, sehingga tertangkap oleh TypeScript, lint, bahkan pelengkapan otomatis editor sebelum kodenya sempat dijalankan. Nilai di `env` juga sudah bertipe benar, sebab `env.PORT` berupa angka dan bukan string karena konversinya sudah dikerjakan skema.',
+        'Sejak file `config/env.js` ada, `process.env` seharusnya tidak lagi muncul di mana pun kecuali di sana. Perbedaannya terasa saat ada yang salah ketik. `process.env.PROT` menghasilkan `undefined` tanpa satu pun keluhan, sedangkan `env.PROT` adalah properti yang tidak ada pada objek yang bentuknya sudah pasti, sehingga tertangkap oleh TypeScript, lint, bahkan autocomplete editor sebelum kodenya sempat dijalankan. Nilai di `env` juga sudah bertipe benar, sebab `env.PORT` berupa angka dan bukan string karena konversinya sudah dikerjakan skema.',
       ),
 
       h2('Kenapa gagal saat boot itu penting'),
@@ -4314,7 +4314,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Perhatikan stempel waktunya. Pada kolom kiri, penyebab dan gejala terpisah **empat belas menit**, dan yang terlihat di layar hanyalah gejalanya berupa pengguna gagal login. Orang yang menanganinya akan mulai dari kode autentikasi, tempat yang sama sekali tidak bersalah, sementara penyebab sebenarnya adalah satu variabel yang tidak terpasang jauh sebelumnya. Yang membuatnya lebih buruk, server tampak sehat, dengan health check hijau, tidak ada error di log, dan token tetap diterbitkan, hanya saja ditandatangani dengan kata `undefined`.',
+        'Perhatikan timestamp-nya. Pada kolom kiri, penyebab dan gejala terpisah **empat belas menit**, dan yang terlihat di layar hanyalah gejalanya berupa pengguna gagal login. Orang yang menanganinya akan mulai dari kode autentikasi, tempat yang sama sekali tidak bersalah, sementara penyebab sebenarnya adalah satu variabel yang tidak terpasang jauh sebelumnya. Yang membuatnya lebih buruk, server tampak sehat, dengan health check hijau, tidak ada error di log, dan token tetap diterbitkan, hanya saja ditandatangani dengan kata `undefined`.',
       ),
       p(
         'Pada kolom kanan, semuanya terjadi pada menit yang sama dan pesan errornya **menyebut nama variabelnya**. Tidak ada penelusuran, tidak ada tebakan. Yang paling penting ada di baris terakhir: deploy dibatalkan, sehingga tidak ada satu pun pengguna yang sempat terkena. Inilah alasan validasi konfigurasi diletakkan saat boot dan bukan saat pemakaian pertama — biaya gagal cepat jauh lebih murah daripada gagal diam-diam.',
@@ -4473,7 +4473,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Rahasia yang pernah masuk git dianggap sudah bocor',
-        'Menghapus berkas `.env` dari commit terakhir tidak menghapusnya dari riwayat, dan riwayat itu ada di setiap salinan repo yang pernah diambil siapa pun. Satu-satunya perbaikan yang sungguhan adalah **mengganti rahasianya**, bukan membersihkan riwayatnya. Karena itu `.env` masuk `.gitignore` sejak commit pertama, dan yang ikut ke repo hanya `.env.example` berisi nama variabel dengan nilai kosong.',
+        'Menghapus file `.env` dari commit terakhir tidak menghapusnya dari riwayat, dan riwayat itu ada di setiap salinan repo yang pernah diambil siapa pun. Satu-satunya perbaikan yang sungguhan adalah **mengganti rahasianya**, bukan membersihkan riwayatnya. Karena itu `.env` masuk `.gitignore` sejak commit pertama, dan yang ikut ke repo hanya `.env.example` berisi nama variabel dengan nilai kosong.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -4494,7 +4494,7 @@ export const lessons: LessonDraft[] = [
             'Diuji sungguhan, `Number("")` bernilai 0 dan lolos pemeriksaan sederhana. Ubah sekali di titik boot',
           ],
           [
-            'Membaca `process.env` tersebar di banyak berkas',
+            'Membaca `process.env` tersebar di banyak file',
             'Praktis, tinggal panggil',
             'Tidak ada satu tempat pun yang tahu variabel apa saja yang dibutuhkan aplikasi ini',
           ],
@@ -4516,7 +4516,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris keempat punya batas yang layak diperjelas. Nilai bawaan sangat berguna untuk hal yang tidak berbahaya bila salah, misalnya `PORT` dan tingkat log. Ia berbahaya untuk hal yang menentukan keamanan, misalnya kunci penandatanganan token, kata sandi database, dan daftar asal yang diizinkan. Aturannya, kalau sebuah nilai bawaan bisa membuat sistem tetap berjalan **dengan tingkat keamanan lebih rendah**, jangan beri bawaan. Biarkan ia menolak menyala.',
+        'Baris keempat punya batas yang layak diperjelas. Nilai bawaan sangat berguna untuk hal yang tidak berbahaya bila salah, misalnya `PORT` dan tingkat log. Ia berbahaya untuk hal yang menentukan keamanan, misalnya signing key untuk token, password database, dan daftar asal yang diizinkan. Aturannya, kalau sebuah nilai bawaan bisa membuat sistem tetap berjalan **dengan tingkat keamanan lebih rendah**, jangan beri bawaan. Biarkan ia menolak menyala.',
       ),
       references(
         {
@@ -4606,7 +4606,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'log ke stdout',
           meaning:
-            'Menulis ke keluaran standar, bukan mengelola berkas log sendiri. Rotasi, pengumpulan, dan pengiriman adalah urusan lingkungan — aplikasi yang mengurusnya sendiri akan bentrok dengan alat yang sudah ada di sana.',
+            'Menulis ke keluaran standar, bukan mengelola file log sendiri. Rotasi, pengumpulan, dan pengiriman adalah urusan lingkungan — aplikasi yang mengurusnya sendiri akan bentrok dengan alat yang sudah ada di sana.',
         },
       ),
 
@@ -4760,13 +4760,13 @@ export const lessons: LessonDraft[] = [
       code(
         'bash',
         `
-        # Jangan mengelola berkas log dan rotasinya sendiri.
+        # Jangan mengelola file log dan rotasinya sendiri.
         node src/server.js | pino-pretty          # pengembangan
         node src/server.js                        # produksi: platform yang mengumpulkan
         `,
       ),
       p(
-        'Ini prinsip 12-Factor dari sub-bab 1.7. Aplikasi menulis ke stdout; lingkungan yang mengumpulkan, merotasi, dan mengirimnya ke tempat penyimpanan terpusat. Log yang hanya ada di disk satu instance akan hilang bersama instance itu.',
+        'Ini prinsip 12-Factor dari sub-bab 2.7. Aplikasi menulis ke stdout; lingkungan yang mengumpulkan, merotasi, dan mengirimnya ke tempat penyimpanan terpusat. Log yang hanya ada di disk satu instance akan hilang bersama instance itu.',
       ),
       callout(
         'warning',
@@ -4873,22 +4873,22 @@ export const lessons: LessonDraft[] = [
           dan sistem pengumpul log memperlakukannya sebagai beberapa peristiwa
           yang tidak berhubungan.
 
-        BENTUK 3 — mencatat seluruh badan permintaan
+        BENTUK 3 — mencatat seluruh request body
           console.log(JSON.stringify(req.body));
 
-          Kata sandi, token, nomor kartu, dan data pribadi ikut tersimpan
+          Password, token, nomor kartu, dan data pribadi ikut tersimpan
           di sistem log yang biasanya bisa dibaca lebih banyak orang
           daripada yang bisa membaca database.
 
-        BENTUK 4 — menulis log ke berkas di dalam container
+        BENTUK 4 — menulis log ke file di dalam container
           fs.appendFileSync('/app/log/app.log', baris);
 
-          Berkasnya hilang saat container diganti, memblokir utas karena Sync,
+          File-nya hilang saat container diganti, memblokir utas karena Sync,
           dan tidak terbaca oleh sistem pengumpul log. Tulis ke stdout.
         `,
       ),
       p(
-        'Bentuk ketiga yang paling sulit diperbaiki setelah terjadi. Log biasanya dikirim ke sistem terpusat, disimpan berbulan-bulan, dan diakses lebih banyak orang daripada database. Satu kata sandi yang tercatat di sana berarti satu kata sandi yang tersebar ke seluruh riwayat log, dan menghapusnya jauh lebih sulit daripada menghapus satu baris di database.',
+        'Bentuk ketiga yang paling sulit diperbaiki setelah terjadi. Log biasanya dikirim ke sistem terpusat, disimpan berbulan-bulan, dan diakses lebih banyak orang daripada database. Satu password yang tercatat di sana berarti satu password yang tersebar ke seluruh riwayat log, dan menghapusnya jauh lebih sulit daripada menghapus satu baris di database.',
       ),
       code(
         'ts',
@@ -4920,7 +4920,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Perlu disebut jujur bahwa penyensoran berbasis daftar nama tidak pernah sempurna, sebab selalu ada field baru yang belum masuk daftar. Karena itu ia lapisan kedua. Lapisan pertamanya adalah **tidak mencatat badan permintaan sama sekali** kecuali memang dibutuhkan, dan mencatat hanya field yang sudah kamu putuskan aman.',
+        'Perlu disebut jujur bahwa penyensoran berbasis daftar nama tidak pernah sempurna, sebab selalu ada field baru yang belum masuk daftar. Karena itu ia lapisan kedua. Lapisan pertamanya adalah **tidak mencatat request body sama sekali** kecuali memang dibutuhkan, dan mencatat hanya field yang sudah kamu putuskan aman.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -4936,9 +4936,9 @@ export const lessons: LessonDraft[] = [
             'Tidak bisa disaring, tidak bisa dicari, dan tidak punya waktu maupun id. Cetak satu baris JSON',
           ],
           [
-            'Mencatat seluruh badan permintaan',
+            'Mencatat seluruh request body',
             'Supaya jelas apa yang dikirim',
-            'Kata sandi dan data pribadi ikut tersimpan berbulan-bulan di sistem yang lebih terbuka daripada database',
+            'Password dan data pribadi ikut tersimpan berbulan-bulan di sistem yang lebih terbuka daripada database',
           ],
           [
             'Tidak mengembalikan id permintaan ke klien',
@@ -4946,9 +4946,9 @@ export const lessons: LessonDraft[] = [
             'Pengguna yang melaporkan bug tidak punya apa pun untuk disebutkan. Kirim lewat header respons',
           ],
           [
-            'Menulis log ke berkas di dalam container',
+            'Menulis log ke file di dalam container',
             'Lebih rapi daripada stdout',
-            'Berkasnya hilang saat container diganti, dan pengumpul log tidak membacanya. Tulis ke stdout',
+            'File-nya hilang saat container diganti, dan pengumpul log tidak membacanya. Tulis ke stdout',
           ],
           [
             'Memakai level `error` untuk kesalahan pengguna',
@@ -5043,7 +5043,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'issues',
           meaning:
-            "Daftar masalah pada `hasil.error`. Tiap masalah membawa `path` (field mana) dan `message` (apa yang salah) — dua hal yang dipakai menyusun `{ field: { judul: 'wajib diisi' } }` di badan respons.",
+            "Daftar masalah pada `hasil.error`. Tiap masalah membawa `path` (field mana) dan `message` (apa yang salah) — dua hal yang dipakai menyusun `{ field: { judul: 'wajib diisi' } }` di response body.",
         },
         {
           term: 'mengganti req.body dengan hasil',
@@ -5135,7 +5135,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Perhatikan `validasiBody` bukan middleware, melainkan **fungsi yang mengembalikan middleware**. Bentuk itu yang membuatnya bisa dipakai dengan skema berbeda di setiap rute: `validasiBody(SkemaBuatCatatan)` dipanggil sekali saat rute didaftarkan, dan fungsi di dalamnyalah yang berjalan pada setiap permintaan. Perulangan `masalah.path.join('.')` mengubah daftar masalah Zod menjadi objek `{ judul: 'wajib diisi' }` — bentuk yang cocok dengan field `field` pada badan error di sub-bab 3.10, sehingga frontend bisa menempelkan pesannya di samping input yang tepat, bukan sebagai satu pesan umum di atas formulir.",
+        "Perhatikan `validasiBody` bukan middleware, melainkan **fungsi yang mengembalikan middleware**. Bentuk itu yang membuatnya bisa dipakai dengan skema berbeda di setiap rute: `validasiBody(SkemaBuatCatatan)` dipanggil sekali saat rute didaftarkan, dan fungsi di dalamnyalah yang berjalan pada setiap permintaan. Perulangan `masalah.path.join('.')` mengubah daftar masalah Zod menjadi objek `{ judul: 'wajib diisi' }` — bentuk yang cocok dengan field `field` pada body error di sub-bab 4.10, sehingga frontend bisa menempelkan pesannya di samping input yang tepat, bukan sebagai satu pesan umum di atas formulir.",
       ),
       p(
         'Baris `req.body = hasil.data` mudah dikira sepele padahal ia inti keamanannya. Yang dipakai sesudahnya adalah **hasil validasi**, bukan body mentah — jadi field asing sudah hilang, tipe sudah dikonversi, dan nilai bawaan sudah terisi. Kalau baris itu dihapus, validasinya tetap berjalan dan tetap menolak yang salah, tetapi handler-mu kembali membaca data mentah, dan seluruh manfaat konversi tipenya hilang. Perhatikan pula kegagalan diteruskan lewat `next(new KesalahanValidasi(field))`, bukan `res.status(422)` langsung: penanganan error tetap terkumpul di satu tempat.',
@@ -5162,10 +5162,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Skema query ini menyelesaikan semua keruwetan sub-bab 3.7 dalam beberapa baris. `z.coerce.number()` menangani kenyataan bahwa query selalu string, `.int().min(1)` menolak nol, pecahan, dan nilai negatif, dan `.default(1)` mengisi nilai saat parameternya tidak dikirim sama sekali. Perhatikan komentar pada `perHalaman`: batas atas `.max(100)` diletakkan **di skema**, bukan sebagai `Math.min` yang tersebar di dalam handler. Bedanya, batas di skema berlaku otomatis untuk setiap rute yang memakainya dan tidak bisa terlupa saat ada endpoint baru.',
+        'Skema query ini menyelesaikan semua keruwetan sub-bab 4.7 dalam beberapa baris. `z.coerce.number()` menangani kenyataan bahwa query selalu string, `.int().min(1)` menolak nol, pecahan, dan nilai negatif, dan `.default(1)` mengisi nilai saat parameternya tidak dikirim sama sekali. Perhatikan komentar pada `perHalaman`: batas atas `.max(100)` diletakkan **di skema**, bukan sebagai `Math.min` yang tersebar di dalam handler. Bedanya, batas di skema berlaku otomatis untuk setiap rute yang memakainya dan tidak bisa terlupa saat ada endpoint baru.',
       ),
       p(
-        "`z.enum(['baru', 'lama', 'judul'])` adalah allow-list yang sama seperti pada pengurutan SQL di sub-bab 2.10, sebab nilai di luar ketiganya ditolak sehingga tidak ada teks dari klien yang bisa sampai ke `ORDER BY`. Dua baris terakhir menunjukkan hasil akhirnya, berupa rantai middleware yang terbaca sebagai kalimat, \"pastikan siapa peminta, pastikan masukannya sah, baru kerjakan\". Perhatikan validasi diletakkan **setelah** autentikasi, sebab permintaan tanpa token seharusnya ditolak sebelum servermu repot memvalidasi isinya.",
+        "`z.enum(['baru', 'lama', 'judul'])` adalah allow-list yang sama seperti pada pengurutan SQL di sub-bab 3.10, sebab nilai di luar ketiganya ditolak sehingga tidak ada teks dari klien yang bisa sampai ke `ORDER BY`. Dua baris terakhir menunjukkan hasil akhirnya, berupa rantai middleware yang terbaca sebagai kalimat, \"pastikan siapa peminta, pastikan masukannya sah, baru kerjakan\". Perhatikan validasi diletakkan **setelah** autentikasi, sebab permintaan tanpa token seharusnya ditolak sebelum servermu repot memvalidasi isinya.",
       ),
 
       h2('Validasi yang saling bergantung'),
@@ -5225,12 +5225,12 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'tip',
-        'Kaitannya dengan sub-bab 2.11',
+        'Kaitannya dengan sub-bab 3.11',
         'Validasi **bukan** pengganti prepared statement. Keduanya lapisan berbeda: validasi menolak bentuk yang salah, parameterisasi memastikan nilai tidak pernah bisa menjadi perintah. API yang memvalidasi tapi merangkai SQL dengan string tetap rentan sepenuhnya.',
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Endpoint pembuatan pesanan adalah tempat validasi paling banyak dibutuhkan, sebab badannya bersarang, memuat array, dan punya aturan yang melibatkan lebih dari satu field. Berikut skema nyata untuk kasus itu, dijalankan sungguhan dengan `zod 4.4.3` yang terpasang di project ini.',
+        'Endpoint pembuatan pesanan adalah tempat validasi paling banyak dibutuhkan, sebab body-nya bersarang, memuat array, dan punya aturan yang melibatkan lebih dari satu field. Berikut skema nyata untuk kasus itu, dijalankan sungguhan dengan `zod 4.4.3` yang terpasang di project ini.',
       ),
       code(
         'ts',
@@ -5267,7 +5267,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Skema ini benar-benar dijalankan; hasil untuk masukan buruk ada di bawah.' },
       ),
       p(
-        'Yang membuat skema seperti ini berharga bukan penolakannya melainkan **ketepatan letak kesalahannya**. Berikut hasil untuk satu badan permintaan yang salah di tujuh tempat sekaligus.',
+        'Yang membuat skema seperti ini berharga bukan penolakannya melainkan **ketepatan letak kesalahannya**. Berikut hasil untuk satu request body yang salah di tujuh tempat sekaligus.',
       ),
       code(
         'text',
@@ -5453,7 +5453,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menjawab `400` untuk isi yang melanggar aturan',
             'Sama-sama masukan salah',
-            '`400` berarti badannya tidak bisa diurai. Isi yang sah tapi melanggar aturan adalah `422`',
+            '`400` berarti body-nya tidak bisa diurai. Isi yang sah tapi melanggar aturan adalah `422`',
           ],
         ],
       ),
@@ -5562,7 +5562,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bacalah kontrak ini sebagai daftar hal yang harus **dibuktikan** oleh kodenya nanti, bukan sekadar rencana. Lima baris pertama menerapkan aturan status dari sub-bab 3.10, yaitu `201` beserta `Location` untuk pembuatan dan `204` tanpa body untuk penghapusan. Perhatikan baris `GET /:id` menuliskan `404 kalau bukan miliknya` alih-alih `403`, mengikuti alasan yang dibahas di sub-bab 3.11, sebab status yang berbeda akan membocorkan bahwa catatan dengan id itu memang ada.',
+        'Bacalah kontrak ini sebagai daftar hal yang harus **dibuktikan** oleh kodenya nanti, bukan sekadar rencana. Lima baris pertama menerapkan aturan status dari sub-bab 4.10, yaitu `201` beserta `Location` untuk pembuatan dan `204` tanpa body untuk penghapusan. Perhatikan baris `GET /:id` menuliskan `404 kalau bukan miliknya` alih-alih `403`, mengikuti alasan yang dibahas di sub-bab 4.11, sebab status yang berbeda akan membocorkan bahwa catatan dengan id itu memang ada.',
       ),
       p(
         'Dua kalimat terakhir yang sebenarnya paling menentukan, karena keduanya mudah ditulis dan mudah pula bocor. "Semua endpoint butuh autentikasi" harus terlihat sebagai middleware yang dipasang **sebelum** router, dan "hanya catatannya sendiri" harus terlihat sebagai `penulis_id` di setiap query — bukan sebagai keyakinan bahwa frontend tidak akan mengirim id milik orang lain.',
@@ -5586,7 +5586,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Susunan ini persis yang dibahas di sub-bab 3.9, dengan satu tambahan berupa `schemas/`. Skema Zod diberi foldernya sendiri karena ia dipakai dari dua arah. Middleware validasi memakainya untuk menolak masukan, dan kalau nanti proyeknya memakai TypeScript, tipe-tipe di seluruh aplikasi bisa diturunkan darinya sehingga definisi bentuk data hanya ada di satu tempat. Perhatikan setiap folder di sini berisi satu berkas `catatan.js`, sehingga satu sumber daya menembus semua lapisan, dan itu membuat penelusuran mudah karena kamu tinggal mulai dari `routes/catatan.js` lalu ikuti ke bawah sampai `repositories/catatan.js`.',
+        'Susunan ini persis yang dibahas di sub-bab 4.9, dengan satu tambahan berupa `schemas/`. Skema Zod diberi foldernya sendiri karena ia dipakai dari dua arah. Middleware validasi memakainya untuk menolak masukan, dan kalau nanti proyeknya memakai TypeScript, tipe-tipe di seluruh aplikasi bisa diturunkan darinya sehingga definisi bentuk data hanya ada di satu tempat. Perhatikan setiap folder di sini berisi satu file `catatan.js`, sehingga satu sumber daya menembus semua lapisan, dan itu membuat penelusuran mudah karena kamu tinggal mulai dari `routes/catatan.js` lalu ikuti ke bawah sampai `repositories/catatan.js`.',
       ),
 
       h2('Merakit aplikasinya'),
@@ -5634,13 +5634,13 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/app.js' },
       ),
       p(
-        'Berkas ini adalah tempat semua yang dipelajari bab ini dirakit, dan **urutannya adalah isinya**. `helmet()` di atas memasang sekumpulan header keamanan sekaligus, termasuk `X-Content-Type-Options` dan `Referrer-Policy`, sehingga ia harus berjalan sebelum ada respons apa pun terkirim. `express.json({ limit })` menyusul agar `req.body` tersedia, lalu `pencatatPermintaan` supaya setiap permintaan mendapat `req.id` **sebelum** ada yang bisa gagal, termasuk permintaan yang nanti ditolak rate limiter.',
+        'File ini adalah tempat semua yang dipelajari bab ini dirakit, dan **urutannya adalah isinya**. `helmet()` di atas memasang sekumpulan header keamanan sekaligus, termasuk `X-Content-Type-Options` dan `Referrer-Policy`, sehingga ia harus berjalan sebelum ada respons apa pun terkirim. `express.json({ limit })` menyusul agar `req.body` tersedia, lalu `pencatatPermintaan` supaya setiap permintaan mendapat `req.id` **sebelum** ada yang bisa gagal, termasuk permintaan yang nanti ditolak rate limiter.',
       ),
       p(
         "Rate limiter dipasang dengan prefiks `/api`, dan letaknya di **atas** `/health` bukan kebetulan: health check dipanggil terus-menerus oleh sistem pemantauan, dan kalau ia ikut dibatasi, pemantauanmu akan mengira aplikasinya mati padahal ia sehat. `windowMs: 60_000` dengan `limit: 100` berarti seratus permintaan per menit per IP. Opsi `standardHeaders: 'draft-7'` mengirim sisa kuota lewat header baku `RateLimit-*` sehingga klien bisa mengatur diri, sementara `legacyHeaders: false` mematikan header lama `X-RateLimit-*` yang sudah usang.",
       ),
       p(
-        'Dua baris terakhir menutup rangkaiannya dengan urutan yang tidak boleh terbalik: penampung `404` harus berada setelah **semua** rute agar hanya menerima yang benar-benar tidak cocok, dan `penanganError` paling akhir karena ia menampung error dari segalanya di atasnya. Perhatikan juga berkas ini mengekspor `app` tanpa memanggil `listen` — pemisahan dari sub-bab 3.4 yang membuat seluruh aplikasi ini bisa diuji tanpa membuka satu port pun.',
+        'Dua baris terakhir menutup rangkaiannya dengan urutan yang tidak boleh terbalik: penampung `404` harus berada setelah **semua** rute agar hanya menerima yang benar-benar tidak cocok, dan `penanganError` paling akhir karena ia menampung error dari segalanya di atasnya. Perhatikan juga file ini mengekspor `app` tanpa memanggil `listen` — pemisahan dari sub-bab 4.4 yang membuat seluruh aplikasi ini bisa diuji tanpa membuka satu port pun.',
       ),
       callout(
         'warning',
@@ -5708,10 +5708,10 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/repositories/catatan.js' },
       ),
       p(
-        'Konstanta `KOLOM` di atas menyelesaikan masalah `SELECT *` dari sub-bab 3.10 sekaligus menghindari pengulangan, sebab daftar kolom yang boleh keluar ditulis **satu kali** dan setiap query memakainya. Kolom sensitif yang ditambahkan ke tabel nanti tidak akan otomatis ikut terkirim, karena yang menentukan adalah daftar ini alih-alih bentuk tabelnya. Perhatikan pula nama fungsinya adalah `cariSatuMilikPengguna` dan bukan `cariSatu`, karena nama itu memaksa pemanggilnya menyediakan `penggunaId` sehingga versi tanpa pemeriksaan kepemilikan tidak pernah ada untuk dipakai keliru.',
+        'Konstanta `KOLOM` di atas menyelesaikan masalah `SELECT *` dari sub-bab 4.10 sekaligus menghindari pengulangan, sebab daftar kolom yang boleh keluar ditulis **satu kali** dan setiap query memakainya. Kolom sensitif yang ditambahkan ke tabel nanti tidak akan otomatis ikut terkirim, karena yang menentukan adalah daftar ini alih-alih bentuk tabelnya. Perhatikan pula nama fungsinya adalah `cariSatuMilikPengguna` dan bukan `cariSatu`, karena nama itu memaksa pemanggilnya menyediakan `penggunaId` sehingga versi tanpa pemeriksaan kepemilikan tidak pernah ada untuk dipakai keliru.',
       ),
       p(
-        'Fungsi `perbarui` adalah bagian tersulitnya, karena `PATCH` hanya mengubah **sebagian** kolom sehingga jumlah kolom yang di-`SET` berbeda-beda setiap permintaan. Perhatikan bagaimana query-nya dibangun: `KOLOM_BOLEH` adalah allow-list milikmu, dan kunci dari klien hanya dipakai untuk mencari di dalamnya — kunci yang tidak dikenal langsung dilewati `continue`. Ini persis pola dari sub-bab 2.10, dan ia wajib di sini karena **nama kolom tidak bisa diparameterkan**. Yang masuk ke `bagian` selalu nama kolom dari daftarmu, sementara nilainya tetap dikirim sebagai `$1`, `$2`, dan seterusnya.',
+        'Fungsi `perbarui` adalah bagian tersulitnya, karena `PATCH` hanya mengubah **sebagian** kolom sehingga jumlah kolom yang di-`SET` berbeda-beda setiap permintaan. Perhatikan bagaimana query-nya dibangun: `KOLOM_BOLEH` adalah allow-list milikmu, dan kunci dari klien hanya dipakai untuk mencari di dalamnya — kunci yang tidak dikenal langsung dilewati `continue`. Ini persis pola dari sub-bab 3.10, dan ia wajib di sini karena **nama kolom tidak bisa diparameterkan**. Yang masuk ke `bagian` selalu nama kolom dari daftarmu, sementara nilainya tetap dikirim sebagai `$1`, `$2`, dan seterusnya.',
       ),
       p(
         'Penomoran parameternya juga layak diperhatikan. `nilai.length` bertambah seiring kolom ditambahkan, lalu `id` dan `penggunaId` didorong paling akhir sehingga menempati dua nomor terakhir, dan itulah arti `$${nilai.length - 1}` serta `$${nilai.length}` di klausa `WHERE`. Baris `if (bagian.length === 0)` menangani permintaan `PATCH` yang tidak berisi satu pun kolom sah, sebab alih-alih menjalankan `UPDATE` cacat, ia sekadar mengembalikan keadaan sekarang. Dan `RETURNING` menutupnya dengan mengembalikan baris hasil perubahan dalam satu perjalanan, tanpa `SELECT` susulan.',
@@ -5942,13 +5942,13 @@ export const lessons: LessonDraft[] = [
           JSON rusak               400  {"error":"Badan bukan JSON yang sah", ...}
           tanpa Content-Type       415  {"error":"Content-Type harus application/json", ...}
           Content-Type salah       415  {"error":"Content-Type harus application/json", ...}
-          badan kosong             400  {"error":"Badan bukan JSON yang sah", ...}
-          badan melebihi batas     413  {"error":"Badan permintaan terlalu besar","batasByte":1024}
+          body kosong              400  {"error":"Badan bukan JSON yang sah", ...}
+          body melebihi batas      413  {"error":"Badan permintaan terlalu besar","batasByte":1024}
         `,
         { caption: 'Dijalankan sungguhan dengan Node 26.5.0.' },
       ),
       p(
-        'Keenamnya bisa diuji dalam satu berkas perintah, dan berkas itu lebih berharga daripada koleksi Postman mana pun karena bisa dijalankan siapa pun tanpa memasang apa-apa.',
+        'Keenamnya bisa diuji dalam satu file perintah, dan file itu lebih berharga daripada koleksi Postman mana pun karena bisa dijalankan siapa pun tanpa memasang apa-apa.',
       ),
       code(
         'text',
@@ -6024,7 +6024,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris pertama pantas menjadi penutup bab ini. Sebuah endpoint dinyatakan selesai bukan ketika ia mengembalikan data yang benar, melainkan ketika setiap jalur kegagalannya sudah dijalankan sekali dan menghasilkan status serta pesan yang memang dirancang. Berkas `uji-crud.sh` di atas menutup seluruhnya dalam beberapa detik, dan ia tetap berguna berbulan-bulan kemudian ketika seseorang mengubah sesuatu dan ingin tahu apakah ada yang rusak.',
+        'Baris pertama pantas menjadi penutup bab ini. Sebuah endpoint dinyatakan selesai bukan ketika ia mengembalikan data yang benar, melainkan ketika setiap jalur kegagalannya sudah dijalankan sekali dan menghasilkan status serta pesan yang memang dirancang. File `uji-crud.sh` di atas menutup seluruhnya dalam beberapa detik, dan ia tetap berguna berbulan-bulan kemudian ketika seseorang mengubah sesuatu dan ingin tahu apakah ada yang rusak.',
       ),
       references(
         {

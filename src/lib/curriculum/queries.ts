@@ -1,5 +1,14 @@
-import { curriculum } from '@/content/curriculum';
-import type { Category, CategorySlug, Chapter, Lesson, LessonKey, LessonLocation } from './types';
+import { curriculum, tracks } from '@/content/curriculum';
+import type {
+  Category,
+  CategorySlug,
+  Chapter,
+  Lesson,
+  LessonKey,
+  LessonLocation,
+  Track,
+  TrackSlug,
+} from './types';
 import { lessonKey } from './types';
 
 /**
@@ -87,7 +96,11 @@ function getIndexByKey(): Map<LessonKey, number> {
   return map;
 }
 
-/** Previous and next lesson in learning order — crossing chapter and category boundaries. */
+/**
+ * Previous and next lesson in learning order — crossing chapter and category boundaries, but never
+ * a track boundary. The last Prompt Engineering lesson leading straight into QA Basic would present
+ * an unrelated career path as the natural next step.
+ */
 export function getNeighbours(key: LessonKey): {
   previous: LessonLocation | undefined;
   next: LessonLocation | undefined;
@@ -96,10 +109,30 @@ export function getNeighbours(key: LessonKey): {
   const position = getIndexByKey().get(key);
   if (position === undefined) return { previous: undefined, next: undefined };
 
+  const track = all[position]?.category.track;
+  const sameTrack = (location: LessonLocation | undefined) =>
+    location !== undefined && location.category.track === track ? location : undefined;
+
   return {
-    previous: position > 0 ? all[position - 1] : undefined,
-    next: position < all.length - 1 ? all[position + 1] : undefined,
+    previous: sameTrack(all[position - 1]),
+    next: sameTrack(all[position + 1]),
   };
+}
+
+/**
+ * Tracks that actually contain categories, in display order. A declared track with nothing in it
+ * yet would otherwise render as an empty heading on every page that groups by track.
+ */
+export function getTracks(): Track[] {
+  return tracks.filter((track) => curriculum.some((category) => category.track === track.slug));
+}
+
+export function findTrack(slug: TrackSlug): Track | undefined {
+  return tracks.find((track) => track.slug === slug);
+}
+
+export function categoriesOfTrack(slug: TrackSlug): Category[] {
+  return curriculum.filter((category) => category.track === slug);
 }
 
 export function chapterMinutes(chapter: Chapter): number {
@@ -194,14 +227,23 @@ export type NavChapter = {
 };
 export type NavCategory = {
   slug: CategorySlug;
+  track: TrackSlug;
   order: number;
   title: string;
   chapters: NavChapter[];
 };
 
+/** Just enough of a track to label a group of categories. */
+export type NavTrack = Pick<Track, 'slug' | 'title'>;
+
+export function buildNavigationTracks(): NavTrack[] {
+  return getTracks().map((track) => ({ slug: track.slug, title: track.title }));
+}
+
 export function buildNavigationTree(): NavCategory[] {
   return curriculum.map((category) => ({
     slug: category.slug,
+    track: category.track,
     order: category.order,
     title: category.title,
     chapters: category.chapters.map((chapter) => ({
@@ -223,6 +265,7 @@ export type NavLessonRef = {
   number: string;
   title: string;
   minutes: number;
+  track: TrackSlug;
   categorySlug: CategorySlug;
   categoryTitle: string;
   chapterSlug: string;
@@ -236,6 +279,7 @@ export function buildLessonIndex(): NavLessonRef[] {
     number: location.number,
     title: location.lesson.title,
     minutes: location.lesson.minutes,
+    track: location.category.track,
     categorySlug: location.category.slug,
     categoryTitle: location.category.title,
     chapterSlug: location.chapter.slug,

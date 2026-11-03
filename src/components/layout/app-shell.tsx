@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { SidebarNav } from '@/components/layout/sidebar-nav';
 import { ThemeToggle } from '@/components/layout/theme-toggle';
 import { CloseIcon, MenuIcon } from '@/components/ui/icons';
-import type { NavCategory } from '@/lib/curriculum/queries';
+import type { NavCategory, NavTrack } from '@/lib/curriculum/queries';
 import { useLearningStore } from '@/lib/learning/store';
 import { cn } from '@/lib/utils/cn';
 
@@ -37,9 +37,11 @@ const NAV = [
 
 export function AppShell({
   navigation,
+  tracks,
   children,
 }: {
   navigation: NavCategory[];
+  tracks: NavTrack[];
   children: ReactNode;
 }) {
   const pathname = usePathname();
@@ -105,7 +107,7 @@ export function AppShell({
               aria-hidden="true"
               className="bg-primary-fill inline-block h-3.5 w-3.5 rotate-45 rounded-[3px]"
             />
-            <span className="text-sm">Ruang Belajar Fullstack</span>
+            <span className="text-sm">Ruang Belajar</span>
           </Link>
 
           <nav aria-label="Menu utama" className="ml-4 hidden flex-1 items-center gap-1 md:flex">
@@ -167,7 +169,7 @@ export function AppShell({
       <div className="mx-auto flex max-w-[1600px]">
         {isLessonArea ? (
           <aside className="border-border sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-[280px] shrink-0 overflow-y-auto border-r px-2 py-4 lg:block">
-            <SidebarNav navigation={navigation} />
+            <SidebarNav navigation={navigation} tracks={tracks} />
           </aside>
         ) : null}
 
@@ -205,7 +207,11 @@ export function AppShell({
                 <span className="sr-only">Tutup</span>
               </button>
             </div>
-            <SidebarNav navigation={navigation} onNavigate={() => setDrawerOpen(false)} />
+            <SidebarNav
+              navigation={navigation}
+              tracks={tracks}
+              onNavigate={() => setDrawerOpen(false)}
+            />
           </div>
         </div>
       ) : null}

@@ -49,12 +49,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'NODE_ENV=production',
           meaning:
-            'Nilai variabel lingkungan yang membuat Express dan banyak pustaka lain mematikan perilaku khusus pengembangan, misalnya menyajikan halaman error lengkap dan menonaktifkan cache view. Melewatkannya adalah salah satu penyebab paling umum aplikasi produksi berjalan jauh lebih lambat daripada seharusnya.',
+            'Nilai environment variable yang membuat Express dan banyak pustaka lain mematikan perilaku khusus pengembangan, misalnya menyajikan halaman error lengkap dan menonaktifkan cache view. Melewatkannya adalah salah satu penyebab paling umum aplikasi produksi berjalan jauh lebih lambat daripada seharusnya.',
         },
         {
           term: 'reverse proxy',
           meaning:
-            'Server di depan aplikasi yang menghentikan TLS, menyajikan berkas statis, dan membagi beban. Menyerahkan tugas itu kepadanya membuat proses Node fokus menjalankan logika aplikasi.',
+            'Server di depan aplikasi yang menghentikan TLS, menyajikan file statis, dan membagi beban. Menyerahkan tugas itu kepadanya membuat proses Node fokus menjalankan logika aplikasi.',
         },
         {
           term: 'connection pool',
@@ -117,7 +117,7 @@ export const lessons: LessonDraft[] = [
         '`"engines": { "node": ">=22 <23" }` mengunci versi Node yang dipakai platform. Tanpa itu, penyedia memilih versi bawaannya — yang bisa berubah kapan saja dan membuat aplikasi yang tadinya berjalan tiba-tiba gagal build setelah deploy rutin. Rentang tertutup seperti ini lebih aman daripada `>=22` terbuka, karena mayor berikutnya bisa membawa perubahan yang memutus.',
       ),
       p(
-        'Empat perintah `fly` di potongan kedua mewakili urutan yang sama di hampir semua PaaS. `fly launch` mendeteksi jenis project dan membuat konfigurasinya, `fly secrets set` menyimpan kredensial **di sisi platform** dan bukan di berkas yang ikut ter-commit, `fly deploy` membangun dan merilis, sedangkan `fly logs` yang kamu buka begitu ada yang salah. Perhatikan rahasia disetel sebagai langkah terpisah sebelum deploy pertama, sebab aplikasi yang menyala tanpa `DATABASE_URL` akan gagal saat permintaan pertama alih-alih saat deploy.',
+        'Empat perintah `fly` di potongan kedua mewakili urutan yang sama di hampir semua PaaS. `fly launch` mendeteksi jenis project dan membuat konfigurasinya, `fly secrets set` menyimpan kredensial **di sisi platform** dan bukan di file yang ikut ter-commit, `fly deploy` membangun dan merilis, sedangkan `fly logs` yang kamu buka begitu ada yang salah. Perhatikan rahasia disetel sebagai langkah terpisah sebelum deploy pertama, sebab aplikasi yang menyala tanpa `DATABASE_URL` akan gagal saat permintaan pertama alih-alih saat deploy.',
       ),
 
       h2('VPS: manajer proses'),
@@ -155,13 +155,13 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "`-i max` di perintah pertama dan `instances: 'max'` di berkas konfigurasi adalah hal yang sama: jalankan satu proses per inti CPU. Node menjalankan JavaScript di satu utas, jadi tanpa ini server delapan inti hanya memakai seperdelapan kapasitasnya. `exec_mode: 'cluster'` yang membuat semua proses itu berbagi satu porta — pm2 membagikan koneksi masuk ke antara mereka.",
+        "`-i max` di perintah pertama dan `instances: 'max'` di file konfigurasi adalah hal yang sama: jalankan satu proses per inti CPU. Node menjalankan JavaScript di satu utas, jadi tanpa ini server delapan inti hanya memakai seperdelapan kapasitasnya. `exec_mode: 'cluster'` yang membuat semua proses itu berbagi satu porta — pm2 membagikan koneksi masuk ke antara mereka.",
       ),
       p(
         "`max_memory_restart: '500M'` adalah pengaman terhadap kebocoran memori, sebab proses yang melewati batas itu dimulai ulang sendiri, satu per satu, sehingga layanannya tetap hidup. Ia **bukan** perbaikan karena kebocorannya tetap harus dicari, tetapi ia mencegah satu proses yang bocor menghabiskan RAM server dan menjatuhkan semua yang lain.",
       ),
       p(
-        'Dua baris terakhir mengarahkan log ke `/dev/stdout` dan `/dev/stderr` alih-alih ke berkas. Ini disengaja: aplikasi mencetak, dan **lingkungan** yang memutuskan ke mana tulisan itu pergi — systemd, Docker, atau agen pengumpul log. Menulis ke berkas sendiri berarti kamu juga harus mengurus rotasinya, dan berkas log yang tidak dirotasi adalah cara paling umum sebuah disk penuh.',
+        'Dua baris terakhir mengarahkan log ke `/dev/stdout` dan `/dev/stderr` alih-alih ke file. Ini disengaja: aplikasi mencetak, dan **lingkungan** yang memutuskan ke mana tulisan itu pergi — systemd, Docker, atau agen pengumpul log. Menulis ke file sendiri berarti kamu juga harus mengurus rotasinya, dan file log yang tidak dirotasi adalah cara paling umum sebuah disk penuh.',
       ),
       callout(
         'warning',
@@ -274,7 +274,7 @@ export const lessons: LessonDraft[] = [
         'Blok `upstream` mendefinisikan tujuan proxy sebagai satu nama, dan `keepalive 32` menyuruh Nginx menyimpan hingga 32 koneksi terbuka ke aplikasi untuk dipakai ulang. Tanpa itu, setiap permintaan membuka koneksi TCP baru ke `127.0.0.1:3000` — biaya kecil per permintaan yang menjadi besar pada trafik tinggi. `proxy_http_version 1.1` di bawah wajib menyertainya; keepalive tidak bekerja pada HTTP/1.0.',
       ),
       p(
-        'Dua batas di tingkat `server` menutup dua jenis penyalahgunaan. `client_max_body_size 10m` menolak unggahan yang lebih besar dari 10 MB **di Nginx**, sebelum satu byte pun sampai ke aplikasi — jauh lebih murah daripada membiarkan Node membaca berkas 2 GB lalu menolaknya. `proxy_read_timeout 30s` melepas koneksi yang aplikasinya tidak kunjung menjawab, sehingga permintaan yang menggantung tidak menumpuk sampai Nginx kehabisan slot.',
+        'Dua batas di tingkat `server` menutup dua jenis penyalahgunaan. `client_max_body_size 10m` menolak unggahan yang lebih besar dari 10 MB **di Nginx**, sebelum satu byte pun sampai ke aplikasi — jauh lebih murah daripada membiarkan Node membaca file 2 GB lalu menolaknya. `proxy_read_timeout 30s` melepas koneksi yang aplikasinya tidak kunjung menjawab, sehingga permintaan yang menggantung tidak menumpuk sampai Nginx kehabisan slot.',
       ),
       p(
         'Empat `proxy_set_header` memulihkan informasi yang hilang saat permintaan melewati proxy. `Host $host` menjaga nama domain asli, sebab tanpa ini aplikasi melihat `api` dari blok upstream. `X-Real-IP` dan `X-Forwarded-For` membawa IP pengunjung, sedangkan `X-Forwarded-Proto` memberi tahu bahwa aslinya HTTPS. Peringatan berikut menjelaskan kenapa aplikasi harus dikonfigurasi untuk mempercayai header ini secara **terbatas**, sebab mempercayainya tanpa batas sama saja membiarkan siapa pun mengaku beralamat IP apa pun.',
@@ -379,7 +379,7 @@ export const lessons: LessonDraft[] = [
         for (const sinyal of ['SIGTERM', 'SIGINT']) {
           process.on(sinyal, async () => {
             siap = false;                        // /readyz mulai 503
-            // Beri penyeimbang beban waktu MELIHAT perubahan itu
+            // Beri load balancer waktu MELIHAT perubahan itu
             // sebelum berhenti menerima koneksi.
             await new Promise((r) => setTimeout(r, 5000));
             server.close(async () => {
@@ -467,7 +467,7 @@ export const lessons: LessonDraft[] = [
           "Job berkala berjalan dua kali"
             -> setiap instance menjalankan penjadwalnya sendiri
 
-          "Berkas unggahan kadang tidak ditemukan"
+          "File unggahan kadang tidak ditemukan"
             -> disimpan di disk lokal satu instance
 
         Ketiganya muncul BERSAMAAN pada hari instance ditambah dari
@@ -493,9 +493,9 @@ export const lessons: LessonDraft[] = [
             'Diukur, header itu bisa dikirim siapa saja. Batasi jumlah hop, dan tutup akses langsung',
           ],
           [
-            'Menyimpan sesi dan berkas di memori atau disk lokal',
+            'Menyimpan sesi dan file di memori atau disk lokal',
             'Cepat dan sederhana',
-            'Begitu instance-nya dua, sesi hilang acak dan berkas kadang tidak ditemukan',
+            'Begitu instance-nya dua, sesi hilang acak dan file kadang tidak ditemukan',
           ],
           [
             'Tidak menangani `SIGTERM`',
@@ -515,7 +515,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Perlu dinyatakan apa yang diukur dan apa yang tidak. Yang **dijalankan sungguhan** adalah perilaku header teruskan di belakang reverse proxy dengan `node:http`, dan perilaku sinyal serta kode keluar container pada Docker 29.8.0. Yang **tidak dijalankan** adalah penyebaran ke VPS maupun PaaS mana pun, sebab keduanya memerlukan akun penyedia. Express sendiri juga tidak terpasang di project ini; potongan kodenya mengikuti dokumentasi resminya dan ditandai sebagai tidak dieksekusi.',
+        'Perlu dinyatakan apa yang diukur dan apa yang tidak. Yang **dijalankan sungguhan** adalah perilaku header teruskan di belakang reverse proxy dengan `node:http`, dan perilaku sinyal serta exit code container pada Docker 29.8.0. Yang **tidak dijalankan** adalah penyebaran ke VPS maupun PaaS mana pun, sebab keduanya memerlukan akun penyedia. Express sendiri juga tidak terpasang di project ini; potongan kodenya mengikuti dokumentasi resminya dan ditandai sebagai tidak dieksekusi.',
       ),
       references(
         {
@@ -556,12 +556,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'config cache',
           meaning:
-            'Penggabungan seluruh berkas konfigurasi Laravel menjadi satu berkas yang dimuat sekali, lewat `php artisan config:cache`. Mempercepat tiap permintaan, dengan jebakan penting, yaitu sesudah di-cache pemanggilan `env()` di luar berkas konfigurasi akan mengembalikan `null`.',
+            'Penggabungan seluruh file konfigurasi Laravel menjadi satu file yang dimuat sekali, lewat `php artisan config:cache`. Mempercepat tiap permintaan, dengan jebakan penting, yaitu sesudah di-cache pemanggilan `env()` di luar file konfigurasi akan mengembalikan `null`.',
         },
         {
           term: 'route cache',
           meaning:
-            'Penggabungan seluruh definisi rute menjadi satu berkas siap muat. Mempercepat aplikasi dengan banyak rute, dan tidak bisa dipakai bila ada rute yang memakai closure sebagai penangannya.',
+            'Penggabungan seluruh definisi rute menjadi satu file siap muat. Mempercepat aplikasi dengan banyak rute, dan tidak bisa dipakai bila ada rute yang memakai closure sebagai penangannya.',
         },
         {
           term: 'artisan',
@@ -576,12 +576,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'storage link',
           meaning:
-            'Tautan simbolik dari folder publik ke folder penyimpanan, dibuat lewat `php artisan storage:link`, supaya berkas unggahan bisa diakses lewat web. Sering terlewat saat deploy pertama dan muncul sebagai gambar yang tidak tampil.',
+            'Link simbolik dari folder publik ke folder penyimpanan, dibuat lewat `php artisan storage:link`, supaya file unggahan bisa diakses lewat web. Sering terlewat saat deploy pertama dan muncul sebagai gambar yang tidak tampil.',
         },
         {
           term: 'queue worker',
           meaning:
-            'Proses terpisah yang mengerjakan antrean pekerjaan latar. Karena ia memuat kode ke memori saat menyala, worker harus dimulai ulang setiap kali kode berubah, atau ia akan terus menjalankan versi lama.',
+            'Proses terpisah yang mengerjakan antrean background job. Karena ia memuat kode ke memori saat menyala, worker harus dimulai ulang setiap kali kode berubah, atau ia akan terus menjalankan versi lama.',
         },
         {
           term: 'maintenance mode',
@@ -640,7 +640,7 @@ export const lessons: LessonDraft[] = [
                 include fastcgi_params;
             }
 
-            # Jangan sajikan berkas tersembunyi
+            # Jangan sajikan file tersembunyi
             location ~ /\\. { deny all; }
         }
         `,
@@ -649,10 +649,10 @@ export const lessons: LessonDraft[] = [
         'Baris `root /var/www/app/public;` adalah baris terpenting di seluruh konfigurasi ini, dan komentarnya sudah menegaskan alasannya. Laravel sengaja menaruh **hanya** `index.php` dan aset publik di dalam `public/`; seluruh kode, konfigurasi, dan `.env` berada satu tingkat di atasnya, di luar jangkauan web server. Menunjuk `root` ke akar project membatalkan seluruh rancangan itu sekaligus.',
       ),
       p(
-        '`try_files $uri $uri/ /index.php?$query_string;` adalah mesin routing-nya. Nginx mencoba menyajikan berkas yang benar-benar ada lebih dulu (gambar, CSS); kalau tidak ada, permintaan diteruskan ke `index.php` beserta query string aslinya — dan dari situ router Laravel yang mengambil alih. Tanpa `?$query_string`, parameter seperti `?halaman=2` hilang di perjalanan.',
+        '`try_files $uri $uri/ /index.php?$query_string;` adalah mesin routing-nya. Nginx mencoba menyajikan file yang benar-benar ada lebih dulu (gambar, CSS); kalau tidak ada, permintaan diteruskan ke `index.php` beserta query string aslinya — dan dari situ router Laravel yang mengambil alih. Tanpa `?$query_string`, parameter seperti `?halaman=2` hilang di perjalanan.',
       ),
       p(
-        'Blok `location ~ \\.php$` meneruskan berkas PHP ke PHP-FPM lewat soket Unix alih-alih porta TCP, sehingga lebih cepat dan tidak terjangkau dari jaringan. `$realpath_root` pada `SCRIPT_FILENAME` memakai jalur yang sudah diselesaikan symlink-nya, yang penting untuk deploy bergaya rilis-bertanggal. Dan `location ~ /\\. { deny all; }` menolak semua berkas berawalan titik, sebagai lapis kedua yang menutup `.env` dan `.git` seandainya `root` sempat salah.',
+        'Blok `location ~ \\.php$` meneruskan file PHP ke PHP-FPM lewat soket Unix alih-alih porta TCP, sehingga lebih cepat dan tidak terjangkau dari jaringan. `$realpath_root` pada `SCRIPT_FILENAME` memakai jalur yang sudah diselesaikan symlink-nya, yang penting untuk deploy bergaya rilis-bertanggal. Dan `location ~ /\\. { deny all; }` menolak semua file berawalan titik, sebagai lapis kedua yang menutup `.env` dan `.git` seandainya `root` sempat salah.',
       ),
       callout(
         'danger',
@@ -705,10 +705,10 @@ export const lessons: LessonDraft[] = [
         'Delapan langkah ini **berurutan karena harus**, bukan karena kebetulan. Langkah 1 menyalakan mode pemeliharaan; `|| true` di ujungnya mencegah skrip berhenti kalau aplikasi memang sudah dalam mode itu — satu-satunya tempat di skrip ini yang kegagalannya sengaja diabaikan. `--retry=60` memberi tahu klien (dan mesin pencari) lewat header `Retry-After` untuk mencoba lagi satu menit kemudian.',
       ),
       p(
-        'Langkah 3 memakai `--no-dev` agar paket pengembangan tidak ikut ke produksi, dan `--optimize-autoloader` yang memindai seluruh kelas lalu membuat peta statis — tanpa itu, PHP mencari berkas kelas satu per satu di setiap permintaan. `--no-interaction` wajib karena tidak ada manusia yang menjawab prompt di server, sama seperti `--force` pada `migrate` di langkah 4.',
+        'Langkah 3 memakai `--no-dev` agar paket pengembangan tidak ikut ke produksi, dan `--optimize-autoloader` yang memindai seluruh kelas lalu membuat peta statis — tanpa itu, PHP mencari file kelas satu per satu di setiap permintaan. `--no-interaction` wajib karena tidak ada manusia yang menjawab prompt di server, sama seperti `--force` pada `migrate` di langkah 4.',
       ),
       p(
-        'Urutan langkah 4 dan 5 yang paling menentukan. Perintah `config:cache`, `route:cache`, `view:cache`, dan `event:cache` menulis versi terkompilasi dari konfigurasi dan rute ke disk — dan itu **harus** terjadi setelah kode baru ada, karena yang di-cache adalah isi kode saat itu. Menjalankannya sebelum `git checkout` berarti aplikasi berjalan dengan konfigurasi versi lama, dan gejalanya membingungkan: berkas sudah benar, tetapi perilakunya tidak berubah.',
+        'Urutan langkah 4 dan 5 yang paling menentukan. Perintah `config:cache`, `route:cache`, `view:cache`, dan `event:cache` menulis versi terkompilasi dari konfigurasi dan rute ke disk — dan itu **harus** terjadi setelah kode baru ada, karena yang di-cache adalah isi kode saat itu. Menjalankannya sebelum `git checkout` berarti aplikasi berjalan dengan konfigurasi versi lama, dan gejalanya membingungkan: file sudah benar, tetapi perilakunya tidak berubah.',
       ),
       p(
         'Langkah 6 punya alasan yang sama dengan `pm2 reload antrean` di sub-bab sebelumnya. `queue:restart` tidak mematikan pekerja seketika — ia menaruh sinyal yang dibaca pekerja **setelah** job yang sedang diproses selesai, sehingga tidak ada pekerjaan yang terputus di tengah. Langkah 7 dan 8 menutupnya: `up` mengembalikan lalu lintas, lalu `curl -fsS` membuktikan aplikasinya benar-benar menjawab sebelum skrip dinyatakan sukses.',
@@ -732,7 +732,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Mekanismenya begini: `config:cache` menjalankan seluruh berkas di `config/` **satu kali**, lalu menyimpan hasilnya sebagai array PHP biasa. Sejak saat itu Laravel tidak pernah lagi memuat `.env` — sehingga `env()` yang dipanggil di luar `config/` tidak punya sumber untuk dibaca, dan mengembalikan `null`.',
+        'Mekanismenya begini: `config:cache` menjalankan seluruh file di `config/` **satu kali**, lalu menyimpan hasilnya sebagai array PHP biasa. Sejak saat itu Laravel tidak pernah lagi memuat `.env` — sehingga `env()` yang dipanggil di luar `config/` tidak punya sumber untuk dibaca, dan mengembalikan `null`.',
       ),
       p(
         'Karena itu aturannya bukan "jangan pakai `env()`", melainkan "pakai `env()` **hanya** di dalam `config/`". Baris pertama contoh di atas sah: ia berjalan saat cache dibuat, dan nilainya ikut tersimpan. Di tempat lain, ambil nilainya lewat `config(\'layanan.pembayaran.kunci\')` — yang membaca array terkompilasi itu dan tetap benar dengan atau tanpa cache.',
@@ -742,7 +742,7 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'danger',
-        'Setelah `config:cache`, `env()` mengembalikan `null` di luar berkas config',
+        'Setelah `config:cache`, `env()` mengembalikan `null` di luar file config',
         'Ini jebakan Laravel yang paling sering menjatuhkan deploy. Kodenya bekerja sempurna di lokal karena di sana konfigurasi tidak di-cache, lalu gagal misterius di produksi. Cari `env(` di luar `config/` sebelum deploy pertama.',
       ),
       code(
@@ -792,7 +792,7 @@ export const lessons: LessonDraft[] = [
         'Keuntungannya, perubahan jadwal ikut ter-commit, ter-review, dan ikut berpindah saat aplikasi dipindahkan server. `>> /dev/null 2>&1` membuang keluarannya agar cron tidak mengirim email tiap menit, tetapi karena itu juga membuang pesan error, pastikan tugasmu sendiri menulis ke log aplikasi. Bagian `cd /var/www/app &&` wajib ada, sebab cron berjalan dari direktori home, dan `artisan` hanya bisa dijalankan dari akar project.',
       ),
 
-      h2('Izin berkas'),
+      h2('Izin file'),
       code(
         'bash',
         `
@@ -804,10 +804,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Dua direktori pertama adalah **satu-satunya** yang perlu bisa ditulis Laravel saat berjalan: `storage/` untuk log, sesi, cache, dan berkas unggahan; `bootstrap/cache/` untuk konfigurasi dan rute terkompilasi. Sisanya cukup bisa dibaca. `775` memberi tulis kepada pemilik dan grup, sementara pengguna lain hanya bisa membaca dan masuk direktori.',
+        'Dua direktori pertama adalah **satu-satunya** yang perlu bisa ditulis Laravel saat berjalan: `storage/` untuk log, sesi, cache, dan file unggahan; `bootstrap/cache/` untuk konfigurasi dan rute terkompilasi. Sisanya cukup bisa dibaca. `775` memberi tulis kepada pemilik dan grup, sementara pengguna lain hanya bisa membaca dan masuk direktori.',
       ),
       p(
-        '`chmod 600 .env` jauh lebih ketat, dan memang harus begitu, karena hanya pemiliknya yang boleh membaca, tidak ada satu pun hak untuk grup maupun pengguna lain. Berkas itu memuat `APP_KEY`, kredensial database, dan token pihak ketiga. Di server bersama, `644` yang terlihat wajar berarti setiap akun lain di mesin itu bisa membacanya. **Jangan** menerapkan `chmod -R 777` sebagai jalan pintas saat ada masalah izin, sebab itu memberi hak tulis kepada semua orang, dan berkas PHP yang bisa ditulis berarti kode yang bisa diganti.',
+        '`chmod 600 .env` jauh lebih ketat, dan memang harus begitu, karena hanya pemiliknya yang boleh membaca, tidak ada satu pun hak untuk grup maupun pengguna lain. File itu memuat `APP_KEY`, kredensial database, dan token pihak ketiga. Di server bersama, `644` yang terlihat wajar berarti setiap akun lain di mesin itu bisa membacanya. **Jangan** menerapkan `chmod -R 777` sebagai jalan pintas saat ada masalah izin, sebab itu memberi hak tulis kepada semua orang, dan file PHP yang bisa ditulis berarti kode yang bisa diganti.',
       ),
 
       h2('Verifikasi setelah deploy'),
@@ -827,14 +827,14 @@ export const lessons: LessonDraft[] = [
         'Perintah pertama menguji kesalahan yang paling fatal di sub-bab ini. `-o /dev/null` membuang isinya (kamu tidak ingin `.env` tercetak di terminal), `-w "%{http_code}"` mencetak **hanya** kode statusnya. `404` berarti document root sudah benar; `200` berarti seluruh kredensialmu sudah bisa diunduh siapa pun, dan tindakan pertamanya bukan memperbaiki Nginx melainkan **merotasi semua rahasia** — harus dianggap sudah bocor.',
       ),
       p(
-        'Perintah kedua memeriksa `APP_DEBUG`. Halaman error Laravel dalam mode debug menampilkan stack trace lengkap beserta potongan kode, jalur berkas, dan sering kali nilai variabel environment — peta rinci sistemmu untuk siapa pun yang mengetik URL yang salah. Karena itu ia sengaja meminta rute yang tidak ada, lalu mencari teks "stack trace" di responsnya.',
+        'Perintah kedua memeriksa `APP_DEBUG`. Halaman error Laravel dalam mode debug menampilkan stack trace lengkap beserta potongan kode, jalur file, dan sering kali nilai variabel environment — peta rinci sistemmu untuk siapa pun yang mengetik URL yang salah. Karena itu ia sengaja meminta rute yang tidak ada, lalu mencari teks "stack trace" di responsnya.',
       ),
       p(
-        '`php artisan about` menampilkan ringkasan konfigurasi yang sedang **benar-benar berlaku**, bukan yang tertulis di berkas. Tiga hal yang disaring `grep` di sana adalah yang paling menentukan: `environment` harus `production`, `debug` harus mati, dan `cached` harus menunjukkan konfigurasi serta rute sudah terkompilasi. Ketiganya memverifikasi bahwa langkah 5 di skrip deploy memang berjalan.',
+        '`php artisan about` menampilkan ringkasan konfigurasi yang sedang **benar-benar berlaku**, bukan yang tertulis di file. Tiga hal yang disaring `grep` di sana adalah yang paling menentukan: `environment` harus `production`, `debug` harus mati, dan `cached` harus menunjukkan konfigurasi serta rute sudah terkompilasi. Ketiganya memverifikasi bahwa langkah 5 di skrip deploy memang berjalan.',
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Laravel punya satu sifat yang membedakan penyebarannya dari aplikasi Node, yaitu sebagian besar konfigurasinya dibaca dari berkas pada setiap permintaan kecuali ia di-cache lebih dulu. Itulah yang membuat langkah pasca-deploy pada Laravel bukan pilihan melainkan keharusan.',
+        'Laravel punya satu sifat yang membedakan penyebarannya dari aplikasi Node, yaitu sebagian besar konfigurasinya dibaca dari file pada setiap permintaan kecuali ia di-cache lebih dulu. Itulah yang membuat langkah pasca-deploy pada Laravel bukan pilihan melainkan keharusan.',
       ),
       code(
         'text',
@@ -845,8 +845,8 @@ export const lessons: LessonDraft[] = [
             -> tanpa dependency pengembangan, peta autoload dipadatkan
 
           php artisan config:cache
-            -> seluruh config digabung jadi satu berkas
-            -> SETELAH ini, env() di luar berkas config TIDAK BEKERJA
+            -> seluruh config digabung jadi satu file
+            -> SETELAH ini, env() di luar file config TIDAK BEKERJA
 
           php artisan route:cache
             -> seluruh rute dikompilasi
@@ -859,7 +859,7 @@ export const lessons: LessonDraft[] = [
             -> --force karena produksi menolak migrasi interaktif
 
           php artisan storage:link
-            -> tautan simbolik ke direktori publik
+            -> link simbolik ke direktori publik
         `,
         {
           caption:
@@ -867,12 +867,12 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Sebabnya perlu dipahami sekali supaya tidak berulang. Setelah `config:cache`, berkas konfigurasinya sudah dibaca dan dibekukan, sehingga pemanggilan `env()` di luar berkas `config` tidak lagi menemukan apa pun.',
+        'Sebabnya perlu dipahami sekali supaya tidak berulang. Setelah `config:cache`, file konfigurasinya sudah dibaca dan dibekukan, sehingga pemanggilan `env()` di luar file `config` tidak lagi menemukan apa pun.',
       ),
       code(
         'php',
         `
-        // SALAH: env() dipanggil di luar berkas config.
+        // SALAH: env() dipanggil di luar file config.
         // Setelah config:cache, ini mengembalikan null di produksi.
         class LayananBayar
         {
@@ -882,7 +882,7 @@ export const lessons: LessonDraft[] = [
             }
         }
 
-        // BENAR: nilainya dibaca SEKALI di berkas config,
+        // BENAR: nilainya dibaca SEKALI di file config,
         // dan seluruh aplikasi memakai config().
         // config/layanan.php
         return [
@@ -933,7 +933,7 @@ export const lessons: LessonDraft[] = [
            masalahnya ada SEBELUM Laravel sempat menyala:
              - izin direktori storage dan bootstrap/cache
              - ekstensi PHP yang kurang
-             - kesalahan sintaks di berkas konfigurasi
+             - kesalahan sintaks di file konfigurasi
 
            file_put_contents(/var/www/storage/logs/laravel.log):
            Failed to open stream: Permission denied
@@ -1013,7 +1013,7 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Memanggil `env()` di luar berkas `config`',
+            'Memanggil `env()` di luar file `config`',
             'Nilainya kan terbaca saat pengembangan',
             'Setelah `config:cache`, ia mengembalikan `null` di produksi. Pakai `config()`',
           ],
@@ -1050,13 +1050,13 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Deployment',
-          href: 'https://laravel.com/docs/12.x/deployment',
+          href: 'https://laravel.com/docs/13.x/deployment',
           source: 'Laravel Docs',
           note: 'Daftar resmi langkah optimasi yang dijalankan saat rilis',
         },
         {
           label: 'Configuration',
-          href: 'https://laravel.com/docs/12.x/configuration',
+          href: 'https://laravel.com/docs/13.x/configuration',
           source: 'Laravel Docs',
           note: 'Hubungan `env()` dengan config cache, termasuk jebakannya',
         },
@@ -1089,7 +1089,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'connection string',
           meaning:
-            'Satu teks yang memuat alamat, port, nama basis data, pengguna, dan kata sandi, misalnya berawalan `postgres://`. Karena memuat kata sandi, ia adalah rahasia penuh dan tidak boleh masuk kode sumber maupun log.',
+            'Satu teks yang memuat alamat, port, nama basis data, pengguna, dan password, misalnya berawalan `postgres://`. Karena memuat password, ia adalah rahasia penuh dan tidak boleh masuk kode sumber maupun log.',
         },
         {
           term: 'connection pooling',
@@ -1130,7 +1130,7 @@ export const lessons: LessonDraft[] = [
           ['Cadangan otomatis', 'Ya', 'Kamu'],
           ['Point-in-time recovery', 'Biasanya ya', 'Rumit'],
           ['Pembaruan keamanan', 'Ya', 'Kamu'],
-          ['Replika baca', 'Beberapa klik', 'Rumit'],
+          ['Read replica', 'Beberapa klik', 'Rumit'],
           ['Failover', 'Otomatis', 'Kamu'],
           ['Pemantauan', 'Bawaan', 'Kamu'],
           ['Biaya', 'Lebih tinggi', 'Lebih rendah + waktumu'],
@@ -1199,7 +1199,7 @@ export const lessons: LessonDraft[] = [
         'Dua timeout di bawahnya menutup dua kegagalan berbeda. `connectionTimeoutMillis: 5_000` membatasi berapa lama permintaan **menunggu giliran** koneksi dari pool; tanpanya, saat pool penuh permintaan menumpuk tanpa batas sampai seluruh proses membeku — jauh lebih buruk daripada gagal cepat dengan error yang jelas. `idleTimeoutMillis: 30_000` menutup koneksi yang menganggur setengah menit, mengembalikan slotnya ke database alih-alih menahannya selamanya.',
       ),
 
-      h2('Replika baca'),
+      h2('Read replica'),
       code(
         'php',
         `
@@ -1215,12 +1215,12 @@ export const lessons: LessonDraft[] = [
         'Laravel membaca konfigurasi ini sendiri: begitu ada kunci `read` dan `write` terpisah, ia mengarahkan `SELECT` ke host baca dan `INSERT`/`UPDATE`/`DELETE` ke host tulis — tanpa satu baris pun perubahan di kode query-mu. Nilainya berupa **array** host karena beberapa replika bisa didaftarkan sekaligus, dan Laravel memilihnya secara acak untuk membagi beban.',
       ),
       p(
-        'Manfaatnya nyata untuk beban yang didominasi pembacaan: laporan, dasbor, dan pencarian bisa dipindahkan dari database utama sehingga penulisan tidak ikut melambat. Peringatan berikut menyebut harganya — replikasi punya jeda, sehingga otomatisasi ini justru berbahaya persis pada alur baca-setelah-tulis, dan di situ kamu harus memaksa koneksi tulis.',
+        'Manfaatnya nyata untuk beban yang didominasi pembacaan: laporan, dasbor, dan pencarian bisa dipindahkan dari database utama sehingga penulisan tidak ikut melambat. Peringatan berikut menyebut harganya — replikasi punya jeda, sehingga otomatisasi ini justru berbahaya persis pada alur read-after-write, dan di situ kamu harus memaksa koneksi tulis.',
       ),
       callout(
         'warning',
         'Replika punya jeda replikasi',
-        'Menulis lalu langsung membaca dari replika bisa mengembalikan data **lama** — pengguna menyimpan sesuatu lalu tidak melihatnya di halaman berikutnya. Untuk pembacaan setelah penulisan, paksa memakai koneksi tulis. Replika cocok untuk laporan dan analitik, bukan untuk alur baca-setelah-tulis.',
+        'Menulis lalu langsung membaca dari replika bisa mengembalikan data **lama** — pengguna menyimpan sesuatu lalu tidak melihatnya di halaman berikutnya. Untuk pembacaan setelah penulisan, paksa memakai koneksi tulis. Replika cocok untuk laporan dan analitik, bukan untuk alur read-after-write.',
       ),
 
       h2('Keamanan'),
@@ -1269,7 +1269,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Baris pertama hanya menyelesaikan setengah pekerjaan. `pg_dump` menghasilkan berkas, `gzip` memampatkannya, dan `$(date +%F)` menyisipkan tanggal ke namanya sehingga cadangan lama tidak tertimpa. Sampai di sini yang kamu punya adalah **berkas**, bukan cadangan yang terbukti.',
+        'Baris pertama hanya menyelesaikan setengah pekerjaan. `pg_dump` menghasilkan file, `gzip` memampatkannya, dan `$(date +%F)` menyisipkan tanggal ke namanya sehingga cadangan lama tidak tertimpa. Sampai di sini yang kamu punya adalah **file**, bukan cadangan yang terbukti.',
       ),
       p(
         'Tiga baris berikutnya yang mengubahnya menjadi cadangan sungguhan. `createdb uji_pulih` membuat database kosong terpisah, `gunzip -c … | psql` memulihkan isinya ke sana, lalu `SELECT count(*)` membuktikan datanya benar-benar ada. Perhatikan pemulihannya dilakukan ke database **baru**, bukan menimpa yang asli — menguji cadangan tidak boleh berisiko merusak data yang sedang dipakai.',
@@ -1365,7 +1365,7 @@ export const lessons: LessonDraft[] = [
           pelanggan=5000  pesanan=50000
 
         Cadangan yang tidak pernah dipulihkan bukan cadangan,
-        melainkan berkas.
+        melainkan file.
         `,
       ),
 
@@ -1469,7 +1469,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Menyimpan cadangan tanpa pernah memulihkannya',
-            'Berkasnya ada dan ukurannya wajar',
+            'File-nya ada dan ukurannya wajar',
             'Diuji, pemulihan ke basis data baru selesai 123 ms. Cadangan yang belum pernah dicoba bukan cadangan',
           ],
           [
@@ -1524,7 +1524,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'migrasi (migration)',
           meaning:
-            'Berkas yang mendeskripsikan satu perubahan bentuk basis data, dijalankan berurutan dan dicatat supaya tidak terjalankan dua kali. Berbeda dari mengubah tabel langsung, migrasi membuat perubahannya ikut masuk version control dan bisa diulang di lingkungan lain.',
+            'File yang mendeskripsikan satu perubahan bentuk basis data, dijalankan berurutan dan dicatat supaya tidak terjalankan dua kali. Berbeda dari mengubah tabel langsung, migrasi membuat perubahannya ikut masuk version control dan bisa diulang di lingkungan lain.',
         },
         {
           term: 'expand-migrate-contract',
@@ -1559,7 +1559,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'seed',
           meaning:
-            'Pengisian data awal yang dibutuhkan aplikasi untuk berjalan, misalnya daftar peran. Berbeda dari migrasi yang mengubah bentuk, seed mengisi isi, dan keduanya sebaiknya tidak dicampur dalam satu berkas.',
+            'Pengisian data awal yang dibutuhkan aplikasi untuk berjalan, misalnya daftar peran. Berbeda dari migrasi yang mengubah bentuk, seed mengisi isi, dan keduanya sebaiknya tidak dicampur dalam satu file.',
         },
       ),
 
@@ -1714,10 +1714,10 @@ export const lessons: LessonDraft[] = [
         'Perbandingan di atas menunjukkan pemisahannya, dan potongan ini menunjukkan **bagaimana** job backfill-nya ditulis. `chunkById(500, ...)` yang paling menentukan: ia mengambil 500 baris sekaligus dan melanjutkan berdasarkan `id` terakhir, bukan berdasarkan `OFFSET`. Perbedaan itu penting justru karena job ini **mengubah** baris yang ia proses — dengan `chunk()` biasa, baris yang sudah diperbarui menggeser posisi offset dan sebagian data terlewat tanpa jejak.',
       ),
       p(
-        "Filter `whereNull('slug')` membuat job ini **idempoten**: baris yang sudah diisi tidak ikut lagi, sehingga job yang gagal di tengah bisa dijalankan ulang dari awal tanpa merusak apa pun dan tanpa mengulang pekerjaan. Ini sifat yang wajib untuk pekerjaan latar, karena antrean memberi jaminan at-least-once — satu job bisa berjalan lebih dari sekali.",
+        "Filter `whereNull('slug')` membuat job ini **idempoten**: baris yang sudah diisi tidak ikut lagi, sehingga job yang gagal di tengah bisa dijalankan ulang dari awal tanpa merusak apa pun dan tanpa mengulang pekerjaan. Ini sifat yang wajib untuk background job, karena antrean memberi jaminan at-least-once — satu job bisa berjalan lebih dari sekali.",
       ),
       p(
-        '`usleep(100_000)` menjeda 0,1 detik di antara batch, dan komentarnya menyebut alasannya. Backfill lima juta baris yang berjalan secepat mungkin akan menghabiskan I/O database dan memperlambat permintaan pengguna sungguhan. Jeda kecil ini memperpanjang durasi totalnya, tetapi membuat pekerjaan latar tidak terasa oleh siapa pun yang sedang memakai aplikasi.',
+        '`usleep(100_000)` menjeda 0,1 detik di antara batch, dan komentarnya menyebut alasannya. Backfill lima juta baris yang berjalan secepat mungkin akan menghabiskan I/O database dan memperlambat permintaan pengguna sungguhan. Jeda kecil ini memperpanjang durasi totalnya, tetapi membuat background job tidak terasa oleh siapa pun yang sedang memakai aplikasi.',
       ),
 
       h2('Kapan migrasi dijalankan'),
@@ -1970,9 +1970,9 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Database: Migrations',
-          href: 'https://laravel.com/docs/12.x/migrations',
+          href: 'https://laravel.com/docs/13.x/migrations',
           source: 'Laravel Docs',
-          note: 'Bentuk berkas migrasi beserta cara membatalkannya',
+          note: 'Bentuk file migrasi beserta cara membatalkannya',
         },
         {
           label: 'Development and production workflows',
@@ -1992,45 +1992,45 @@ export const lessons: LessonDraft[] = [
 
   written(
     'storage-cdn',
-    'Penyimpanan Berkas & CDN',
+    'Penyimpanan File & CDN',
     18,
-    'Menyimpan berkas di luar server, dan menyajikannya dengan cepat.',
+    'Menyimpan file di luar server, dan menyajikannya dengan cepat.',
     [
       terms(
         {
           term: 'object storage',
           meaning:
-            'Penyimpanan berkas lewat antarmuka HTTP, tempat tiap berkas punya kunci dan metadata sendiri, bukan folder seperti sistem berkas biasa. Dipakai untuk unggahan pengguna karena kapasitasnya praktis tak terbatas dan tidak terikat pada satu mesin.',
+            'Penyimpanan file lewat antarmuka HTTP, tempat tiap file punya kunci dan metadata sendiri, bukan folder seperti file system biasa. Dipakai untuk unggahan pengguna karena kapasitasnya praktis tak terbatas dan tidak terikat pada satu mesin.',
         },
         {
           term: 'ephemeral filesystem',
           meaning:
-            'Sistem berkas container atau instance yang isinya hilang saat ia dibuat ulang. Inilah sebabnya menyimpan unggahan pengguna di folder lokal aplikasi berakhir dengan berkas yang lenyap setelah deploy berikutnya.',
+            'File system container atau instance yang isinya hilang saat ia dibuat ulang. Inilah sebabnya menyimpan unggahan pengguna di folder lokal aplikasi berakhir dengan file yang lenyap setelah deploy berikutnya.',
         },
         {
           term: 'presigned URL',
           meaning:
-            'Alamat berbatas waktu yang memberi izin sementara mengunggah atau mengunduh satu berkas tertentu, tanpa memberikan kredensial penyimpanannya. Memungkinkan peramban mengunggah langsung ke penyimpanan tanpa melewati servermu.',
+            'Alamat berbatas waktu yang memberi izin sementara mengunggah atau mengunduh satu file tertentu, tanpa memberikan kredensial penyimpanannya. Memungkinkan browser mengunggah langsung ke penyimpanan tanpa melewati servermu.',
         },
         {
           term: 'Content-Disposition',
           meaning:
-            'Header yang memberi tahu peramban apakah sebuah berkas ditampilkan atau diunduh, beserta nama berkasnya. Menyetelnya `attachment` untuk berkas unggahan pengguna mencegah peramban menjalankan isinya sebagai halaman.',
+            'Header yang memberi tahu browser apakah sebuah file ditampilkan atau diunduh, beserta nama file-nya. Menyetelnya `attachment` untuk file unggahan pengguna mencegah browser menjalankan isinya sebagai halaman.',
         },
         {
           term: 'nama berkas acak',
           meaning:
-            'Penggantian nama berkas dari pengguna dengan nama yang dibuat server. Menutup dua hal sekaligus, yaitu penelusuran path lewat nama seperti `../../` dan penimpaan berkas milik orang lain.',
+            'Penggantian nama file dari pengguna dengan nama yang dibuat server. Menutup dua hal sekaligus, yaitu penelusuran path lewat nama seperti `../../` dan penimpaan file milik orang lain.',
         },
         {
           term: 'magic byte',
           meaning:
-            'Beberapa byte pertama sebuah berkas yang menunjukkan jenisnya sebenarnya. Diperiksa karena ekstensi nama dan header `Content-Type` dari klien sama-sama bisa dipalsukan.',
+            'Beberapa byte pertama sebuah file yang menunjukkan jenisnya sebenarnya. Diperiksa karena ekstensi nama dan header `Content-Type` dari klien sama-sama bisa dipalsukan.',
         },
         {
           term: 'CDN origin',
           meaning:
-            'Sumber asli yang dihubungi CDN saat ia belum punya salinan sebuah berkas. Untuk berkas media, origin-nya adalah object storage, sehingga servermu tidak ikut menanggung lalu lintas unduhan.',
+            'Sumber asli yang dihubungi CDN saat ia belum punya salinan sebuah file. Untuk file media, origin-nya adalah object storage, sehingga servermu tidak ikut menanggung lalu lintas unduhan.',
         },
         {
           term: 'cache key',
@@ -2044,7 +2044,7 @@ export const lessons: LessonDraft[] = [
         ['Masalah disk lokal', 'Akibat'],
         [
           ['Hilang saat instance diganti', 'Unggahan pengguna lenyap'],
-          ['Tidak dibagi antar instance', 'Berkas hanya ada di satu server'],
+          ['Tidak dibagi antar instance', 'File hanya ada di satu server'],
           ['Tidak ikut cadangan otomatis', 'Tidak bisa dipulihkan'],
           ['Kapasitas terbatas', 'Disk penuh menjatuhkan aplikasi'],
           ['Tidak ada CDN', 'Lambat bagi pengguna yang jauh'],
@@ -2053,7 +2053,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Menyimpan unggahan di disk server hampir selalu keputusan yang disesali',
-        'Ia bekerja sempurna sampai instance pertama diganti — saat autoscaling, saat deploy dengan container, atau saat server dipindah. Lalu berkasnya hilang, dan tidak ada cadangan karena yang dicadangkan hanya database.',
+        'Ia bekerja sempurna sampai instance pertama diganti — saat autoscaling, saat deploy dengan container, atau saat server dipindah. Lalu file-nya hilang, dan tidak ada cadangan karena yang dicadangkan hanya database.',
       ),
 
       h2('Object storage'),
@@ -2082,18 +2082,18 @@ export const lessons: LessonDraft[] = [
         'Komentar di baris ketiga menyebut hal yang membuat pola ini portabel: S3, Cloudflare R2, DigitalOcean Spaces, dan MinIO semuanya berbicara dengan protokol yang sama, sehingga berpindah penyedia cukup dengan mengganti `endpoint` dan kredensialnya. Kodenya tidak berubah — dan itu alasan bagus memakai SDK S3 bahkan kalau kamu tidak memakai AWS.',
       ),
       p(
-        'Baris `Key` adalah yang paling menentukan keamanannya. Nama berkas dibentuk dari `crypto.randomUUID()`, **bukan** dari nama berkas yang dikirim pengguna. Nama dari klien adalah untrusted input: ia bisa berisi `../` untuk keluar dari direktori, bisa menimpa berkas milik orang lain, dan bisa membawa ekstensi yang berbahaya. Awalan `unggahan/${penggunaId}/` menambah pemisahan per pengguna sehingga aturan akses lebih mudah ditegakkan.',
+        'Baris `Key` adalah yang paling menentukan keamanannya. Nama file dibentuk dari `crypto.randomUUID()`, **bukan** dari nama file yang dikirim pengguna. Nama dari klien adalah untrusted input: ia bisa berisi `../` untuk keluar dari direktori, bisa menimpa file milik orang lain, dan bisa membawa ekstensi yang berbahaya. Awalan `unggahan/${penggunaId}/` menambah pemisahan per pengguna sehingga aturan akses lebih mudah ditegakkan.',
       ),
       p(
-        "`ContentType: 'image/jpeg'` disetel di sisi server, bukan disalin dari `Content-Type` yang dikirim browser — nilai itu ditentukan klien dan bisa berbohong. Menyimpannya salah berarti object storage kelak menyajikan berkas itu dengan tipe yang keliru, dan berkas HTML yang disajikan sebagai HTML dari domain bucket-mu adalah XSS yang menunggu terjadi.",
+        "`ContentType: 'image/jpeg'` disetel di sisi server, bukan disalin dari `Content-Type` yang dikirim browser — nilai itu ditentukan klien dan bisa berbohong. Menyimpannya salah berarti object storage kelak menyajikan file itu dengan tipe yang keliru, dan file HTML yang disajikan sebagai HTML dari domain bucket-mu adalah XSS yang menunggu terjadi.",
       ),
       callout(
         'danger',
         'Bucket publik adalah penyebab kebocoran data yang berulang terjadi',
-        'Dokumen, foto identitas, dan berkas internal yang bisa diakses siapa pun yang menebak URL-nya. Setel privat sebagai default, dan periksa kebijakan bucket-nya di konsol penyedia — bukan hanya di konfigurasi aplikasi.',
+        'Dokumen, foto identitas, dan file internal yang bisa diakses siapa pun yang menebak URL-nya. Setel privat sebagai default, dan periksa kebijakan bucket-nya di konsol penyedia — bukan hanya di konfigurasi aplikasi.',
       ),
 
-      h2('Menyajikan berkas privat'),
+      h2('Menyajikan file privat'),
       code(
         'js',
         `
@@ -2110,7 +2110,7 @@ export const lessons: LessonDraft[] = [
         `
         // Atau lewat aplikasi, dengan pemeriksaan otorisasi
         export async function unduh(req, res) {
-          // ID berkas BUKAN bukti kewenangan
+          // ID file BUKAN bukti kewenangan
           const berkas = await repo.cariBerkas(req.params.id, req.pengguna.id);
           if (berkas === null) return kirim404(res);
 
@@ -2126,13 +2126,13 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Dua pendekatan ini punya trade-off yang berlawanan. **URL bertanda tangan** paling murah: berkasnya diambil langsung dari object storage tanpa melewati servermu sama sekali, sehingga bandwidth dan CPU aplikasi tidak terpakai. `expiresIn: 300` membatasi masa berlakunya lima menit — cukup untuk mengunduh, terlalu pendek untuk berguna kalau URL-nya bocor.',
+        'Dua pendekatan ini punya trade-off yang berlawanan. **URL bertanda tangan** paling murah: file-nya diambil langsung dari object storage tanpa melewati servermu sama sekali, sehingga bandwidth dan CPU aplikasi tidak terpakai. `expiresIn: 300` membatasi masa berlakunya lima menit — cukup untuk mengunduh, terlalu pendek untuk berguna kalau URL-nya bocor.',
       ),
       p(
-        'Menyajikan **lewat aplikasi** lebih mahal tetapi memberi sesuatu yang tidak bisa diberikan URL bertanda tangan: pemeriksaan otorisasi per permintaan, dan audit trail siapa mengunduh apa. Baris `repo.cariBerkas(req.params.id, req.pengguna.id)` adalah intinya — ID pengguna ikut masuk ke **query**, bukan diperiksa sesudah datanya diambil. Itulah bentuk yang benar untuk mencegah IDOR, dan `kirim404` (bukan `403`) menjaga agar keberadaan berkas milik orang lain pun tidak terungkap.',
+        'Menyajikan **lewat aplikasi** lebih mahal tetapi memberi sesuatu yang tidak bisa diberikan URL bertanda tangan: pemeriksaan otorisasi per permintaan, dan audit trail siapa mengunduh apa. Baris `repo.cariBerkas(req.params.id, req.pengguna.id)` adalah intinya — ID pengguna ikut masuk ke **query**, bukan diperiksa sesudah datanya diambil. Itulah bentuk yang benar untuk mencegah IDOR, dan `kirim404` (bukan `403`) menjaga agar keberadaan file milik orang lain pun tidak terungkap.',
       ),
       p(
-        'Empat header di `res.set` masing-masing menutup satu risiko. `Content-Disposition: attachment` memaksa berkas diunduh alih-alih ditampilkan, sehingga HTML atau SVG jahat tidak dieksekusi di domainmu; `encodeURIComponent` mencegah nama berkas menyuntikkan header tambahan. `X-Content-Type-Options: nosniff` melarang browser menebak tipe berkas dari isinya. `Cache-Control: private, no-store` menjaga agar berkas privat tidak tersimpan di proxy bersama.',
+        'Empat header di `res.set` masing-masing menutup satu risiko. `Content-Disposition: attachment` memaksa file diunduh alih-alih ditampilkan, sehingga HTML atau SVG jahat tidak dieksekusi di domainmu; `encodeURIComponent` mencegah nama file menyuntikkan header tambahan. `X-Content-Type-Options: nosniff` melarang browser menebak tipe file dari isinya. `Cache-Control: private, no-store` menjaga agar file privat tidak tersimpan di proxy bersama.',
       ),
       callout(
         'warning',
@@ -2160,27 +2160,27 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Diagram di atas menjelaskan kenapa nilai `CacheControl` penting: setelah permintaan pertama, CDN yang menjawab — dan asalnya tidak lagi tersentuh selama entri cache masih berlaku. Nilai yang kamu setel di sini menentukan berapa lama "selama" itu, dan berapa lama pula versi lama masih beredar setelah kamu memperbarui berkasnya.',
+        'Diagram di atas menjelaskan kenapa nilai `CacheControl` penting: setelah permintaan pertama, CDN yang menjawab — dan asalnya tidak lagi tersentuh selama entri cache masih berlaku. Nilai yang kamu setel di sini menentukan berapa lama "selama" itu, dan berapa lama pula versi lama masih beredar setelah kamu memperbarui file-nya.',
       ),
       p(
-        'Baris pertama (`max-age=31536000, immutable`) hanya aman untuk berkas yang **namanya mengandung hash isinya**. Isinya berubah berarti namanya berubah, jadi tidak pernah ada versi lama yang perlu dibuang — dan `immutable` memberitahu browser untuk tidak repot memeriksa ulang bahkan saat pengguna menekan refresh.',
+        'Baris pertama (`max-age=31536000, immutable`) hanya aman untuk file yang **namanya mengandung hash isinya**. Isinya berubah berarti namanya berubah, jadi tidak pernah ada versi lama yang perlu dibuang — dan `immutable` memberitahu browser untuk tidak repot memeriksa ulang bahkan saat pengguna menekan refresh.',
       ),
       p(
-        'Baris kedua untuk berkas yang namanya tetap, misalnya `logo.png`. `max-age=300` membuatnya segar lima menit; `stale-while-revalidate=3600` mengizinkan CDN **tetap menyajikan versi lama** hingga satu jam sesudahnya sambil mengambil yang baru di latar belakang. Pengunjung tidak pernah menunggu, dengan konsekuensi sebagian dari mereka melihat versi lama selama beberapa menit — trade-off yang layak untuk aset, tetapi tidak untuk data.',
+        'Baris kedua untuk file yang namanya tetap, misalnya `logo.png`. `max-age=300` membuatnya segar lima menit; `stale-while-revalidate=3600` mengizinkan CDN **tetap menyajikan versi lama** hingga satu jam sesudahnya sambil mengambil yang baru di latar belakang. Pengunjung tidak pernah menunggu, dengan konsekuensi sebagian dari mereka melihat versi lama selama beberapa menit — trade-off yang layak untuk aset, tetapi tidak untuk data.',
       ),
       callout(
         'tip',
-        'Hash di nama berkas menghapus kebutuhan invalidasi',
-        'Menghapus entri cache yang tersebar di banyak lokasi CDN sulit dijamin dan sering lambat. Mengubah nama berkas selalu bekerja seketika — itulah alasan bundler menaruh hash di nama keluarannya.',
+        'Hash di nama file menghapus kebutuhan invalidasi',
+        'Menghapus entri cache yang tersebar di banyak lokasi CDN sulit dijamin dan sering lambat. Mengubah nama file selalu bekerja seketika — itulah alasan bundler menaruh hash di nama keluarannya.',
       ),
 
       h2('Yang harus ada'),
       ol(
         'Bucket **privat** sebagai default.',
-        'Nama berkas **dibuat server**, bukan dari klien.',
+        'Nama file **dibuat server**, bukan dari klien.',
         'Kuota per pengguna, supaya satu akun tidak menghabiskan penyimpanan.',
-        'Kebijakan siklus hidup: hapus berkas sementara dan ekspor lama otomatis.',
-        'Berkas dihapus saat rekamannya dihapus — berkas yatim menumpuk tanpa batas.',
+        'Kebijakan siklus hidup: hapus file sementara dan ekspor lama otomatis.',
+        'File dihapus saat rekamannya dihapus — orphan file menumpuk tanpa batas.',
         'CORS di bucket dibatasi ke origin yang benar-benar perlu.',
       ),
       code(
@@ -2197,26 +2197,26 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kebijakan ini dipasang **di bucket** dan bukan di aplikasi, karena browser berbicara langsung ke object storage saat unggahan memakai URL bertanda tangan. `"AllowedOrigins": ["https://app.contoh.com"]` menyebut satu origin persis, bukan wildcard maupun awalan, sehingga situs lain tidak bisa membaca berkas atas nama pengguna yang sedang login.',
+        'Kebijakan ini dipasang **di bucket** dan bukan di aplikasi, karena browser berbicara langsung ke object storage saat unggahan memakai URL bertanda tangan. `"AllowedOrigins": ["https://app.contoh.com"]` menyebut satu origin persis, bukan wildcard maupun awalan, sehingga situs lain tidak bisa membaca file atas nama pengguna yang sedang login.',
       ),
       p(
         '`"AllowedMethods": ["GET", "PUT"]` hanya mencakup yang benar-benar dipakai: `GET` untuk membaca, `PUT` untuk mengunggah lewat URL bertanda tangan. `DELETE` sengaja tidak ada — penghapusan seharusnya lewat aplikasimu, yang memeriksa kewenangan lebih dulu. `MaxAgeSeconds: 3000` menyuruh browser menyimpan hasil preflight `OPTIONS` selama itu, sehingga tidak setiap unggahan didahului permintaan tambahan.',
       ),
       callout(
         'warning',
-        'CORS bucket dengan `*` membuat berkasmu bisa dibaca situs mana pun',
+        'CORS bucket dengan `*` membuat file-mu bisa dibaca situs mana pun',
         'Untuk aset publik itu mungkin memang yang diinginkan. Untuk bucket yang menyimpan unggahan pengguna, meski privat, batasi ke origin aplikasimu sendiri.',
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Menyimpan berkas unggahan di disk server terasa paling sederhana, dan ia menjadi penghalang pada hari instance aplikasimu bertambah dari satu menjadi dua.',
+        'Menyimpan file unggahan di disk server terasa paling sederhana, dan ia menjadi penghalang pada hari instance aplikasimu bertambah dari satu menjadi dua.',
       ),
       code(
         'text',
         `
         Gejala yang muncul BERSAMAAN pada hari itu:
 
-          "Berkas yang baru diunggah kadang tidak ditemukan"
+          "File yang baru diunggah kadang tidak ditemukan"
             -> tersimpan di disk instance A, diminta lewat instance B
 
           "Sesi pengguna hilang secara acak"
@@ -2234,7 +2234,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Bentuk yang paling berpengaruh bukan sekadar memindahkan penyimpanannya, melainkan memindahkan **jalur unggahannya** sehingga berkasnya tidak pernah melewati aplikasimu.',
+        'Bentuk yang paling berpengaruh bukan sekadar memindahkan penyimpanannya, melainkan memindahkan **jalur unggahannya** sehingga file-nya tidak pernah melewati aplikasimu.',
       ),
       code(
         'ts',
@@ -2261,7 +2261,7 @@ export const lessons: LessonDraft[] = [
         // 2. Klien mengunggah LANGSUNG ke penyimpanan.
         // 3. Penyimpanan memberi tahu server lewat webhook, ATAU
         //    klien memanggil endpoint konfirmasi; server lalu
-        //    MEMERIKSA ISI berkasnya, bukan mempercayai klaimnya.
+        //    MEMERIKSA ISI file-nya, bukan mempercayai klaimnya.
         `,
       ),
       p(
@@ -2270,7 +2270,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Diuji sungguhan pada bab Keamanan, tiga berkas berekstensi
+        Diuji sungguhan pada bab Keamanan, tiga file berekstensi
         .png yang semuanya diklaim image/png:
 
           asli.png       magic byte = image/png       diterima
@@ -2287,24 +2287,24 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Cara menyajikannya kembali sama menentukannya, dan selisihnya sudah diukur di peramban sungguhan.',
+        'Cara menyajikannya kembali sama menentukannya, dan selisihnya sudah diukur di browser sungguhan.',
       ),
       code(
         'text',
         `
-        Diukur di Chrome 149. Berkas HTML yang diunggah, disajikan
+        Diukur di Chrome 149. File HTML yang diunggah, disajikan
         dengan tipe yang ditebak dari ekstensi namanya:
 
           PESAN DITERIMA: XSS-BERJALAN  <- skrip unggahan BERJALAN
 
-        Berkas yang SAMA, disajikan dengan header yang benar:
+        File yang SAMA, disajikan dengan header yang benar:
 
           content-type: application/octet-stream
           content-disposition: attachment; filename="berkas"
           x-content-type-options: nosniff
           content-security-policy: default-src 'none'; sandbox
 
-          -> peramban mengunduhnya, tidak merendernya, dan tidak
+          -> browser mengunduhnya, tidak merendernya, dan tidak
              menjalankan apa pun.
         `,
         { caption: 'Isinya identik. Yang menentukan sepenuhnya adalah header yang menyertainya.' },
@@ -2317,7 +2317,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        1. Unggahan langsung ditolak peramban
+        1. Unggahan langsung ditolak browser
 
            Access to fetch at 'https://penyimpanan.../unggahan/...'
            from origin 'https://app.contoh.id' has been blocked by
@@ -2329,8 +2329,8 @@ export const lessons: LessonDraft[] = [
 
         2. URL bertanda tangan kedaluwarsa di tengah unggahan
 
-           Berkas besar di jaringan lambat bisa melebihi masa berlaku
-           URL-nya. Untuk berkas besar, pakai unggahan berbagian
+           File besar di jaringan lambat bisa melebihi masa berlaku
+           URL-nya. Untuk file besar, pakai unggahan berbagian
            dengan URL per bagian.
 
         3. 413 dengan badan HTML, bukan JSON
@@ -2339,14 +2339,14 @@ export const lessons: LessonDraft[] = [
            bab Fondasi, yang dilihat klien:
              SyntaxError: Unexpected token '<', "<!doctype "...
 
-        4. Berkas yatim
+        4. Orphan file
 
-           berkas ditulis -> BERHASIL
+           file ditulis -> BERHASIL
            baris metadata -> GAGAL
-           => berkas yang tidak ditunjuk siapa pun, memakan ruang
+           => file yang tidak ditunjuk siapa pun, memakan ruang
               selamanya
 
-           Urutan sebaliknya menghasilkan baris yang menunjuk berkas
+           Urutan sebaliknya menghasilkan baris yang menunjuk file
            tidak ada, dan setiap pembacaannya 404.
 
            Menutupnya: catat metadata berstatus "menunggu" LEBIH DULU,
@@ -2355,19 +2355,19 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Pada sisi CDN, kegagalan yang paling berbahaya bukan berkas yang tidak tampil melainkan berkas pribadi yang tampil kepada orang yang salah.',
+        'Pada sisi CDN, kegagalan yang paling berbahaya bukan file yang tidak tampil melainkan file pribadi yang tampil kepada orang yang salah.',
       ),
       code(
         'text',
         `
         Bucket yang dibuat publik "supaya gampang":
 
-          - seluruh berkas bisa dibaca siapa saja yang tahu URL-nya
-          - URL berisi nama berkas yang bisa ditebak memperparahnya
+          - seluruh file bisa dibaca siapa saja yang tahu URL-nya
+          - URL berisi nama file yang bisa ditebak memperparahnya
           - dan bila di-cache CDN, mencabut aksesnya TIDAK serta-merta
             menghapus salinan yang sudah tersebar
 
-        Bentuk yang benar untuk berkas pribadi:
+        Bentuk yang benar untuk file pribadi:
           bucket TETAP privat
           akses diberikan lewat URL bertanda tangan berumur pendek
           Cache-Control: private, max-age=60
@@ -2388,14 +2388,14 @@ export const lessons: LessonDraft[] = [
           "a.png[NUL].php"          basename="a.png"       <- byte nol memotong
 
         basename() menutup satu hal dan tidak menutup sisanya.
-        Nama berkas DIBUAT SERVER; nama asli disimpan sebagai
+        Nama file DIBUAT SERVER; nama asli disimpan sebagai
         metadata untuk ditampilkan saja.
         `,
       ),
 
       h2('Kesalahan umum pemula'),
       p(
-        'Penyimpanan berkas menggabungkan masalah ketersediaan dan masalah keamanan dalam satu fitur, dan kesalahannya sering berasal dari menyelesaikan salah satunya saja.',
+        'Penyimpanan file menggabungkan masalah ketersediaan dan masalah keamanan dalam satu fitur, dan kesalahannya sering berasal dari menyelesaikan salah satunya saja.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
@@ -2403,56 +2403,56 @@ export const lessons: LessonDraft[] = [
           [
             'Menyimpan unggahan di disk server',
             'Paling sederhana',
-            'Begitu instance-nya dua, berkas yang baru diunggah kadang tidak ditemukan',
+            'Begitu instance-nya dua, file yang baru diunggah kadang tidak ditemukan',
           ],
           [
             'Membuat bucket publik supaya mudah diakses',
             'Biar tidak repot mengurus izin',
-            'Semua berkas bisa dibaca siapa saja yang tahu URL-nya, dan salinan CDN tetap tersebar setelah dicabut',
+            'Semua file bisa dibaca siapa saja yang tahu URL-nya, dan salinan CDN tetap tersebar setelah dicabut',
           ],
           [
-            'Menyimpan nama berkas dari pengguna',
+            'Menyimpan nama file dari pengguna',
             '`basename()` kan sudah menutup `../`',
             'Diuji, `CON.png`, `a.php.png`, dan byte nol semuanya lolos. Buat namanya sendiri di server',
           ],
           [
             'Memercayai `Content-Type` dari klien',
-            'Peramban yang mengisinya',
-            'Nilainya dari ekstensi nama berkas. Periksa magic byte, lalu encode ulang gambarnya',
+            'Browser yang mengisinya',
+            'Nilainya dari ekstensi nama file. Periksa magic byte, lalu encode ulang gambarnya',
           ],
           [
             'Menyajikan unggahan dengan tipe dari ekstensinya',
             'Ekstensinya kan sesuai isinya',
-            'Diukur, berkas HTML yang diunggah BERJALAN di origin aplikasi dan bisa membaca sesi pengguna',
+            'Diukur, file HTML yang diunggah BERJALAN di origin aplikasi dan bisa membaca sesi pengguna',
           ],
           [
-            'Menulis berkas dan metadata tanpa urutan yang aman',
+            'Menulis file dan metadata tanpa urutan yang aman',
             'Keduanya kan berhasil',
-            'Bila satu gagal, hasilnya berkas yatim atau baris yang menunjuk berkas tidak ada',
+            'Bila satu gagal, hasilnya orphan file atau baris yang menunjuk file tidak ada',
           ],
         ],
       ),
       p(
-        'Perlu dinyatakan apa yang diukur dan apa yang tidak. Yang **dijalankan sungguhan** adalah pemeriksaan magic byte beserta polyglot yang lolos, perilaku `basename()` terhadap tujuh bentuk nama berkas, dan eksekusi berkas HTML unggahan di Chrome 149 beserta header yang menghentikannya. Yang **tidak dijalankan** adalah object storage dan CDN mana pun, sebab keduanya memerlukan akun penyedia. Bentuk URL bertanda tangan dan aturan bucket ditulis mengikuti dokumentasi resmi dan ditandai sebagai tidak dieksekusi.',
+        'Perlu dinyatakan apa yang diukur dan apa yang tidak. Yang **dijalankan sungguhan** adalah pemeriksaan magic byte beserta polyglot yang lolos, perilaku `basename()` terhadap tujuh bentuk nama file, dan eksekusi file HTML unggahan di Chrome 149 beserta header yang menghentikannya. Yang **tidak dijalankan** adalah object storage dan CDN mana pun, sebab keduanya memerlukan akun penyedia. Bentuk URL bertanda tangan dan aturan bucket ditulis mengikuti dokumentasi resmi dan ditandai sebagai tidak dieksekusi.',
       ),
       references(
         {
           label: 'Volumes',
           href: 'https://docs.docker.com/engine/storage/volumes/',
           source: 'Docker Docs',
-          note: 'Kenapa sistem berkas container tidak cocok untuk data yang harus bertahan',
+          note: 'Kenapa file system container tidak cocok untuk data yang harus bertahan',
         },
         {
           label: 'Backing services',
           href: 'https://12factor.net/backing-services',
           source: 'Twelve-Factor App',
-          note: 'Penyimpanan berkas sebagai sumber daya terpasang, bukan bagian dari aplikasi',
+          note: 'Penyimpanan file sebagai sumber daya terpasang, bukan bagian dari aplikasi',
         },
         {
           label: 'Cache-Control',
           href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control',
           source: 'MDN',
-          note: 'Aturan masa simpan untuk berkas media yang disajikan lewat CDN',
+          note: 'Aturan masa simpan untuk file media yang disajikan lewat CDN',
         },
       ),
     ],

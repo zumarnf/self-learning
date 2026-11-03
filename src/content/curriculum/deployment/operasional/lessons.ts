@@ -302,7 +302,7 @@ export const lessons: LessonDraft[] = [
 
         2. Alarm dikirim lewat jalur yang ikut mati
 
-           Notifikasi lewat surel yang server surelnya ada di
+           Notifikasi lewat email yang server email-nya ada di
            infrastruktur yang sama. Pakai jalur yang terpisah.
 
         3. Pemantau memakai cache
@@ -440,7 +440,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'window error event',
           meaning:
-            'Peristiwa di peramban yang menyala saat ada error JavaScript yang tidak tertangkap, dipakai untuk melaporkan error sisi klien. Pasangannya untuk promise adalah peristiwa `unhandledrejection`.',
+            'Peristiwa di browser yang menyala saat ada error JavaScript yang tidak tertangkap, dipakai untuk melaporkan error sisi klien. Pasangannya untuk promise adalah peristiwa `unhandledrejection`.',
         },
         {
           term: 'breadcrumb',
@@ -568,10 +568,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Dua baris itu adalah error yang **sama persis**, ditampilkan sebelum dan sesudah source map diterapkan. Yang pertama menunjuk `main-a1b2c3.js:1:48291` — satu baris raksasa hasil minifikasi, dengan nama fungsi yang sudah dipendekkan menjadi `t`. Informasi itu praktis tidak bisa dipakai: kamu tahu ada yang gagal, tetapi tidak tahu di berkas mana.',
+        'Dua baris itu adalah error yang **sama persis**, ditampilkan sebelum dan sesudah source map diterapkan. Yang pertama menunjuk `main-a1b2c3.js:1:48291` — satu baris raksasa hasil minifikasi, dengan nama fungsi yang sudah dipendekkan menjadi `t`. Informasi itu praktis tidak bisa dipakai: kamu tahu ada yang gagal, tetapi tidak tahu di file mana.',
       ),
       p(
-        'Source map adalah berkas pemetaan yang menerjemahkan posisi di kode terminifikasi kembali ke posisi di kode sumber — sehingga `at t (main-a1b2c3.js:1:48291)` menjadi `at prosesEkspor (src/services/ekspor.ts:42:12)`. Peringatan berikut menyebut syaratnya: unggah berkas itu ke error tracker saat build, lalu **hapus dari artefak yang di-deploy**, karena menyajikannya dari server publik sama saja membagikan seluruh kode sumbermu.',
+        'Source map adalah file pemetaan yang menerjemahkan posisi di kode terminifikasi kembali ke posisi di kode sumber — sehingga `at t (main-a1b2c3.js:1:48291)` menjadi `at prosesEkspor (src/services/ekspor.ts:42:12)`. Peringatan berikut menyebut syaratnya: unggah file itu ke error tracker saat build, lalu **hapus dari artefak yang di-deploy**, karena menyajikannya dari server publik sama saja membagikan seluruh kode sumbermu.',
       ),
       callout(
         'danger',
@@ -628,7 +628,7 @@ export const lessons: LessonDraft[] = [
             pertama terlihat : 3 jam lalu, rilis 2.4.1
             kejadian         : 4.021
             pengguna terkena : 312
-            peramban         : Chrome 149 (87%), Safari 18 (13%)
+            browser          : Chrome 149 (87%), Safari 18 (13%)
             jalur            : /profil/[id]  (100%)
             rilis            : 2.4.1 (100%), 2.4.0 (0%)
 
@@ -725,7 +725,7 @@ export const lessons: LessonDraft[] = [
            Baris itu membuat kegagalan hilang tanpa jejak. Yang benar:
            catat, laporkan, lalu keluar dengan rapi.
 
-        2. Error di dalam penangan peristiwa
+        2. Error di dalam event handler
 
            emitter.on('data', () => { throw new Error('x'); });
 
@@ -798,9 +798,9 @@ export const lessons: LessonDraft[] = [
             'Setiap kejadian menjadi kelompok berbeda. Pesan tetap, nilainya masuk ke konteks',
           ],
           [
-            'Mengirim seluruh badan permintaan sebagai konteks',
+            'Mengirim seluruh request body sebagai konteks',
             'Biar lengkap saat mendiagnosis',
-            'Diukur, sandi, token, cookie, dan nomor kartu ikut keluar ke layanan pihak ketiga',
+            'Diukur, password, token, cookie, dan nomor kartu ikut keluar ke layanan pihak ketiga',
           ],
           [
             'Menganggap redaksi berbasis kunci sudah menjamin',
@@ -832,7 +832,7 @@ export const lessons: LessonDraft[] = [
           label: 'Window: error event',
           href: 'https://developer.mozilla.org/en-US/docs/Web/API/Window/error_event',
           source: 'MDN',
-          note: 'Peristiwa yang dipakai menangkap error tak tertangkap di peramban',
+          note: 'Peristiwa yang dipakai menangkap error tak tertangkap di browser',
         },
         {
           label: 'Window: unhandledrejection event',
@@ -881,7 +881,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'stdout sebagai aliran',
           meaning:
-            'Prinsip Twelve-Factor bahwa aplikasi cukup menulis log ke keluaran standar tanpa mengurus berkas, rotasi, atau pengiriman. Lingkungan yang menjalankannya yang menangkap dan meneruskan, sehingga aplikasi yang sama bekerja di laptop maupun di container.',
+            'Prinsip Twelve-Factor bahwa aplikasi cukup menulis log ke keluaran standar tanpa mengurus file, rotasi, atau pengiriman. Lingkungan yang menjalankannya yang menangkap dan meneruskan, sehingga aplikasi yang sama bekerja di laptop maupun di container.',
         },
         {
           term: 'log aggregation',
@@ -896,7 +896,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'redaction',
           meaning:
-            'Penyensoran nilai sensitif sebelum log ditulis, misalnya token, kata sandi, dan data pribadi. Dipasang di lapisan penulis log supaya berlaku otomatis, sebab mengandalkan setiap pemanggil untuk ingat menyensor pasti bocor cepat atau lambat.',
+            'Penyensoran nilai sensitif sebelum log ditulis, misalnya token, password, dan data pribadi. Dipasang di lapisan penulis log supaya berlaku otomatis, sebab mengandalkan setiap pemanggil untuk ingat menyensor pasti bocor cepat atau lambat.',
         },
         {
           term: 'sampling',
@@ -926,7 +926,7 @@ export const lessons: LessonDraft[] = [
       code(
         'js',
         `
-        // Jangan mengelola berkas log dan rotasinya sendiri.
+        // Jangan mengelola file log dan rotasinya sendiri.
         // Tulis ke stdout; biarkan lingkungan yang mengumpulkan.
         log.info({ reqId, method, url, status, durasiMs }, 'permintaan selesai');
         `,
@@ -1096,7 +1096,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Tanpa penanda korelasi:
+        Tanpa correlation ID:
 
           [gateway] 08:31:02.114  POST /v1/pesanan  201  340ms
           [api]     08:31:02.118  membuat pesanan
@@ -1109,7 +1109,7 @@ export const lessons: LessonDraft[] = [
         baris itu tersebar di antara ribuan baris lain, dan tidak ada
         cara memastikan bahwa keenamnya milik permintaan yang sama.
 
-        Dengan penanda korelasi, satu penyaringan menyelesaikannya:
+        Dengan correlation ID, satu penyaringan menyelesaikannya:
 
           jejak=req_ezj2c4in
         `,
@@ -1202,8 +1202,8 @@ export const lessons: LessonDraft[] = [
 
         2. Log hilang saat container mati
 
-           Log ditulis ke berkas di dalam container. Container dibuat
-           ulang, berkasnya ikut hilang.
+           Log ditulis ke file di dalam container. Container dibuat
+           ulang, file-nya ikut hilang.
            Menutupnya: tulis ke stdout, biarkan platform mengumpulkan.
 
         3. Log memenuhi disk
@@ -1230,10 +1230,10 @@ export const lessons: LessonDraft[] = [
         `
         Yang tidak boleh masuk log terpusat:
 
-          sandi, token, cookie sesi, kunci API
+          password, token, cookie sesi, kunci API
           nomor kartu, nomor identitas, data kesehatan
           isi pesan pribadi
-          seluruh badan permintaan tanpa penyaringan
+          seluruh request body tanpa penyaringan
 
         Log terpusat biasanya:
           - disimpan berbulan-bulan
@@ -1283,19 +1283,19 @@ export const lessons: LessonDraft[] = [
             'Tidak bisa menjawab siapa, terhadap apa, dan berapa kali. Baris itu tidak bisa dipakai menyelidiki',
           ],
           [
-            'Tidak memakai penanda korelasi',
+            'Tidak memakai correlation ID',
             'Waktunya kan berdekatan',
             'Pada 50 permintaan per detik, kedekatan waktu tidak membuktikan apa pun',
           ],
           [
-            'Menulis log ke berkas di dalam container',
+            'Menulis log ke file di dalam container',
             'Biar rapi',
             'Log ikut hilang saat container dibuat ulang. Tulis ke stdout',
           ],
           [
-            'Mencatat seluruh badan permintaan',
+            'Mencatat seluruh request body',
             'Biar lengkap kalau perlu debug',
-            'Diukur, sandi, token, dan nomor kartu ikut ke berkas yang dibaca banyak orang dan disimpan berbulan-bulan',
+            'Diukur, password, token, dan nomor kartu ikut ke file yang dibaca banyak orang dan disimpan berbulan-bulan',
           ],
           [
             'Membiarkan level `debug` aktif di produksi',
@@ -1312,7 +1312,7 @@ export const lessons: LessonDraft[] = [
           label: 'Logs — Treat logs as event streams',
           href: 'https://12factor.net/logs',
           source: 'Twelve-Factor App',
-          note: 'Kenapa aplikasi sebaiknya tidak mengurus berkas log sendiri',
+          note: 'Kenapa aplikasi sebaiknya tidak mengurus file log sendiri',
         },
         {
           label: 'Logs',
@@ -1381,7 +1381,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'analytics tanpa cookie',
           meaning:
-            'Pengukuran kunjungan yang tidak menyimpan penanda tetap di peramban pengunjung, sehingga tidak membutuhkan persetujuan cookie di banyak yurisdiksi. Menukar kemampuan menelusuri satu orang lintas kunjungan dengan kesederhanaan dan privasi.',
+            'Pengukuran kunjungan yang tidak menyimpan penanda tetap di browser pengunjung, sehingga tidak membutuhkan persetujuan cookie di banyak yurisdiksi. Menukar kemampuan menelusuri satu orang lintas kunjungan dengan kesederhanaan dan privasi.',
         },
       ),
 
@@ -1597,7 +1597,7 @@ export const lessons: LessonDraft[] = [
           img TANPA width/height    CLS = 0,0302   LCP = 76 ms
           img DENGAN width/height   CLS = 0        LCP = 76 ms
 
-        Yang berbeda hanya apakah peramban tahu berapa ruang yang
+        Yang berbeda hanya apakah browser tahu berapa ruang yang
         harus disediakan sebelum gambarnya tiba.
         `,
         { caption: 'Satu atribut, dan seluruh pergeseran tata letaknya hilang.' },
@@ -1646,7 +1646,7 @@ export const lessons: LessonDraft[] = [
         // MERUSAK LCP: data diambil setelah halaman dirender.
         'use client';
         useEffect(() => { ambilArtikel().then(setArtikel); }, []);
-        // Peramban baru bisa menampilkan isinya setelah: unduh HTML,
+        // Browser baru bisa menampilkan isinya setelah: unduh HTML,
         // unduh JS, jalankan JS, panggil API, tunggu jawaban, render.
         // Diukur pada project ini: 506 halaman dirender SAAT BUILD,
         // sehingga isinya sudah ada di HTML sejak byte pertama.
@@ -1727,7 +1727,7 @@ export const lessons: LessonDraft[] = [
           [
             'Tidak memberi `width` dan `height` pada gambar',
             'Kan sudah diatur CSS',
-            'Diukur, CLS 0,0302 melawan 0. Peramban tidak tahu ruangnya sebelum gambarnya tiba',
+            'Diukur, CLS 0,0302 melawan 0. Browser tidak tahu ruangnya sebelum gambarnya tiba',
           ],
           [
             'Memuat font tanpa `font-display`',
@@ -1813,7 +1813,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'full, incremental, differential',
           meaning:
-            'Tiga jenis cadangan. *Full* menyalin semuanya. *Incremental* hanya menyalin perubahan sejak cadangan apa pun yang terakhir, hemat tetapi pemulihannya membutuhkan seluruh rantai. *Differential* menyalin perubahan sejak full terakhir, lebih besar tetapi pemulihannya cukup dua berkas.',
+            'Tiga jenis cadangan. *Full* menyalin semuanya. *Incremental* hanya menyalin perubahan sejak cadangan apa pun yang terakhir, hemat tetapi pemulihannya membutuhkan seluruh rantai. *Differential* menyalin perubahan sejak full terakhir, lebih besar tetapi pemulihannya cukup dua file.',
         },
         {
           term: 'point-in-time recovery (PITR)',
@@ -1828,7 +1828,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'uji pemulihan',
           meaning:
-            'Latihan mengembalikan cadangan ke lingkungan terpisah lalu memeriksa datanya benar. Dijadwalkan berkala, sebab cadangan bisa diam-diam berhenti berjalan atau menghasilkan berkas rusak tanpa ada yang menyadarinya sampai dibutuhkan.',
+            'Latihan mengembalikan cadangan ke lingkungan terpisah lalu memeriksa datanya benar. Dijadwalkan berkala, sebab cadangan bisa diam-diam berhenti berjalan atau menghasilkan file rusak tanpa ada yang menyadarinya sampai dibutuhkan.',
         },
       ),
 
@@ -1842,10 +1842,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Tiga angka itu masing-masing menutup jenis kegagalan yang berbeda, dan itulah kenapa ketiganya diperlukan sekaligus. **3 salinan** melindungi dari kerusakan berkas — satu dump yang ternyata korup tidak membuatmu kehilangan segalanya. **2 media berbeda** melindungi dari kegagalan sistemik: disk yang sama, dibeli bersamaan, cenderung rusak dalam rentang waktu yang berdekatan.',
+        'Tiga angka itu masing-masing menutup jenis kegagalan yang berbeda, dan itulah kenapa ketiganya diperlukan sekaligus. **3 salinan** melindungi dari kerusakan file — satu dump yang ternyata korup tidak membuatmu kehilangan segalanya. **2 media berbeda** melindungi dari kegagalan sistemik: disk yang sama, dibeli bersamaan, cenderung rusak dalam rentang waktu yang berdekatan.',
       ),
       p(
-        '**1 salinan di lokasi terpisah** yang paling sering diabaikan, dan yang paling menentukan pada skenario terburuk. Ia menjawab kejadian yang mengenai seluruh lokasi sekaligus: server terhapus, akun cloud dibekukan, atau ransomware yang mengenkripsi setiap berkas yang bisa dijangkau mesin itu. Perhatikan bahwa data asli ikut dihitung sebagai salah satu dari tiga salinan — jadi aturan ini menuntut dua cadangan, bukan tiga.',
+        '**1 salinan di lokasi terpisah** yang paling sering diabaikan, dan yang paling menentukan pada skenario terburuk. Ia menjawab kejadian yang mengenai seluruh lokasi sekaligus: server terhapus, akun cloud dibekukan, atau ransomware yang mengenkripsi setiap file yang bisa dijangkau mesin itu. Perhatikan bahwa data asli ikut dihitung sebagai salah satu dari tiga salinan — jadi aturan ini menuntut dua cadangan, bukan tiga.',
       ),
       callout(
         'danger',
@@ -1858,7 +1858,7 @@ export const lessons: LessonDraft[] = [
         ['Jenis', 'Isinya', 'Pemulihan'],
         [
           ['Logical (`pg_dump`)', 'Perintah SQL', 'Lambat, portabel antar versi'],
-          ['Physical (snapshot)', 'Berkas data', 'Cepat, terikat versi'],
+          ['Physical (snapshot)', 'File data', 'Cepat, terikat versi'],
           ['**PITR**', 'Base + WAL', 'Ke titik waktu mana pun'],
         ],
       ),
@@ -1900,13 +1900,13 @@ export const lessons: LessonDraft[] = [
         { filename: 'cadangan.sh' },
       ),
       p(
-        'Flag `--no-owner --no-acl` pada `pg_dump` menghilangkan kepemilikan dan hak akses dari berkas dump. Itu penting saat memulihkan: tanpanya, pemulihan ke server lain gagal karena nama pengguna database di sana berbeda — dan kegagalan itu baru kamu temukan tepat ketika sedang membutuhkannya.',
+        'Flag `--no-owner --no-acl` pada `pg_dump` menghilangkan kepemilikan dan hak akses dari file dump. Itu penting saat memulihkan: tanpanya, pemulihan ke server lain gagal karena nama pengguna database di sana berbeda — dan kegagalan itu baru kamu temukan tepat ketika sedang membutuhkannya.',
       ),
       p(
-        'Blok pemeriksaan `UKURAN` adalah pengaman terhadap kegagalan paling berbahaya: cadangan yang "berhasil" tetapi kosong. `pg_dump` yang gagal karena kredensial salah tetap menghasilkan berkas — berisi pesan error beberapa ratus byte. Ambang 1024 byte menangkapnya, dan `exit 1` menghentikan skrip sebelum berkas kosong itu menimpa cadangan yang baik di penyimpanan.',
+        'Blok pemeriksaan `UKURAN` adalah pengaman terhadap kegagalan paling berbahaya: cadangan yang "berhasil" tetapi kosong. `pg_dump` yang gagal karena kredensial salah tetap menghasilkan file — berisi pesan error beberapa ratus byte. Ambang 1024 byte menangkapnya, dan `exit 1` menghentikan skrip sebelum file kosong itu menimpa cadangan yang baik di penyimpanan.',
       ),
       p(
-        'Urutan tiga langkah berikutnya juga disengaja: `gpg --encrypt` dijalankan **sebelum** `aws s3 cp`, sehingga yang meninggalkan server sudah dalam keadaan terenkripsi. Kalau bucket-nya kelak salah konfigurasi, yang terekspos adalah berkas yang tidak bisa dibaca. `rm -f` di bawahnya membersihkan kedua berkas sementara dari `/tmp` — salinan lengkap database yang tertinggal di disk server adalah kebocoran yang menunggu terjadi.',
+        'Urutan tiga langkah berikutnya juga disengaja: `gpg --encrypt` dijalankan **sebelum** `aws s3 cp`, sehingga yang meninggalkan server sudah dalam keadaan terenkripsi. Kalau bucket-nya kelak salah konfigurasi, yang terekspos adalah file yang tidak bisa dibaca. `rm -f` di bawahnya membersihkan kedua file sementara dari `/tmp` — salinan lengkap database yang tertinggal di disk server adalah kebocoran yang menunggu terjadi.',
       ),
       p(
         'Baris terakhir memakai pola yang berbeda dari semua pemantauan lain di sub-bab ini: yang dipantau adalah **ketiadaan** sinyal. Skrip yang selesai dengan sukses mengirim ping; kalau ping berhenti datang, layanan pemantau yang memberi tahu. Karena `set -euo pipefail` di baris kedua menghentikan skrip pada kegagalan mana pun, baris ini hanya tercapai kalau seluruh proses benar-benar berhasil.',
@@ -1914,7 +1914,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Cadangan berisi seluruh data penggunamu — enkripsi sebelum ia keluar dari server',
-        'Berkas dump yang tersimpan di bucket adalah salinan lengkap database, dalam bentuk yang bisa dibaca langsung. Kalau bucket-nya salah konfigurasi, seluruh data pengguna terekspos sekaligus — tanpa perlu menembus aplikasimu sama sekali.',
+        'File dump yang tersimpan di bucket adalah salinan lengkap database, dalam bentuk yang bisa dibaca langsung. Kalau bucket-nya salah konfigurasi, seluruh data pengguna terekspos sekaligus — tanpa perlu menembus aplikasimu sama sekali.',
       ),
 
       h2('Uji pemulihannya'),
@@ -1935,7 +1935,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Rantai pipa di baris kedua membalik persis urutan skrip cadangan tadi: `aws s3 cp … -` mengalirkan berkas ke keluaran standar (tanda `-` di ujung), lalu `gpg --decrypt | gunzip | psql` mendekripsi, membuka kompresi, dan memulihkannya. Karena semuanya lewat pipa, tidak ada salinan dump yang tertinggal di disk mesin tempat kamu mengujinya.',
+        'Rantai pipa di baris kedua membalik persis urutan skrip cadangan tadi: `aws s3 cp … -` mengalirkan file ke keluaran standar (tanda `-` di ujung), lalu `gpg --decrypt | gunzip | psql` mendekripsi, membuka kompresi, dan memulihkannya. Karena semuanya lewat pipa, tidak ada salinan dump yang tertinggal di disk mesin tempat kamu mengujinya.',
       ),
       p(
         'Dua kueri verifikasi menanyakan hal yang berbeda dan keduanya perlu. `count(*) FROM pengguna` menjawab "apakah datanya lengkap" — bandingkan dengan jumlah di produksi. `max(dibuat_pada) FROM artikel` menjawab "apakah datanya **baru**": nilai yang tertinggal tiga minggu berarti cadangan otomatismu sebenarnya sudah lama berhenti berjalan, kegagalan yang tidak terlihat dari jumlah baris saja.',
@@ -1945,7 +1945,7 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'danger',
-        'Cadangan yang tidak pernah dipulihkan hanyalah berkas',
+        'Cadangan yang tidak pernah dipulihkan hanyalah file',
         'Ia bisa kosong, terpotong, memakai versi yang tidak kompatibel, atau tidak memuat tabel yang ditambahkan bulan lalu — dan semuanya baru ketahuan pada hari kamu benar-benar membutuhkannya. Jadwalkan uji pemulihan **bulanan**, dan catat berapa lama prosesnya.',
       ),
 
@@ -1970,7 +1970,7 @@ export const lessons: LessonDraft[] = [
       h2('Yang juga perlu dicadangkan'),
       ol(
         'Database — yang paling jelas.',
-        '**Berkas unggahan pengguna** — sering terlupa karena ada di storage terpisah.',
+        '**File unggahan pengguna** — sering terlupa karena ada di storage terpisah.',
         'Rahasia dan kunci enkripsi — `APP_KEY` yang hilang berarti data terenkripsi tidak bisa dibaca lagi.',
         'Konfigurasi infrastruktur — idealnya sudah ada sebagai kode di repositori.',
       ),
@@ -2003,7 +2003,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Cadangan adalah satu-satunya pekerjaan operasional yang nilainya nol sampai satu hari nilainya menjadi segalanya. Dan yang menentukan bukan keberadaan berkasnya melainkan apakah ia pernah dipulihkan.',
+        'Cadangan adalah satu-satunya pekerjaan operasional yang nilainya nol sampai satu hari nilainya menjadi segalanya. Dan yang menentukan bukan keberadaan file-nya melainkan apakah ia pernah dipulihkan.',
       ),
       code(
         'text',
@@ -2142,15 +2142,15 @@ export const lessons: LessonDraft[] = [
 
           - skrip cron gagal berminggu-minggu; tidak ada yang memantau
             APAKAH ia berhasil, hanya memantau bahwa ia dijadwalkan
-          - disk cadangan penuh; berkas terakhir terpotong di tengah
+          - disk cadangan penuh; file terakhir terpotong di tengah
           - kredensial cadangan dirotasi; skripnya tidak diperbarui
           - cadangan disimpan di server yang SAMA dengan basis datanya
           - ukurannya mengecil drastis, dan tidak ada yang memeriksanya
 
         Yang menutup semuanya satu hal: pantau HASIL, bukan proses.
-          - ukuran berkas cadangan terakhir, dan bandingkan dengan
+          - ukuran file cadangan terakhir, dan bandingkan dengan
             yang sebelumnya
-          - umur berkas cadangan terakhir
+          - umur file cadangan terakhir
           - dan yang paling menentukan: pemulihan otomatis berkala
             ke basis data uji, lalu hitung jumlah barisnya
         `,
@@ -2165,7 +2165,7 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Menyimpan cadangan tanpa pernah memulihkannya',
-            'Berkasnya ada dan ukurannya wajar',
+            'File-nya ada dan ukurannya wajar',
             'Diuji, pemulihan penuh selesai 123 ms. Cadangan yang belum pernah dicoba bukan cadangan',
           ],
           [
@@ -2186,7 +2186,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memantau bahwa job cadangan terjadwal',
             'Jadwalnya kan sudah dipasang',
-            'Job yang berjalan dan gagal tetap terlihat terjadwal. Pantau ukuran dan umur berkas hasilnya',
+            'Job yang berjalan dan gagal tetap terlihat terjadwal. Pantau ukuran dan umur file hasilnya',
           ],
           [
             'Tidak memeriksa constraint sesudah pemulihan',
@@ -2298,7 +2298,7 @@ export const lessons: LessonDraft[] = [
         'Urutan lima perintah pertama bukan selera — ia disusun dari yang **paling cepat gagal**. `lint` selesai dalam hitungan detik, `build` bisa memakan menit. Menjalankan yang cepat lebih dulu berarti kesalahan ketik tidak perlu menunggu build selesai untuk memberitahumu.',
       ),
       p(
-        'Perhatikan `format:check` (bukan `format`) yang dipakai di sini. Bedanya: `format` **mengubah** berkas, `format:check` hanya melaporkan yang tidak sesuai lalu gagal. Di gerbang pra-deploy kamu ingin yang kedua — perintah yang diam-diam memperbaiki sesuatu berarti ada perubahan yang belum ter-commit saat kamu mengira semuanya sudah bersih.',
+        'Perhatikan `format:check` (bukan `format`) yang dipakai di sini. Bedanya: `format` **mengubah** file, `format:check` hanya melaporkan yang tidak sesuai lalu gagal. Di gerbang pra-deploy kamu ingin yang kedua — perintah yang diam-diam memperbaiki sesuatu berarti ada perubahan yang belum ter-commit saat kamu mengira semuanya sudah bersih.',
       ),
       p(
         'Baris terakhir berdiri terpisah karena ia menguji hal yang berbeda dari lima di atasnya. Kelimanya memeriksa **kode**; `npm run start` menjalankan artefak produksi yang baru dibangun dan membiarkanmu membukanya di browser. Di situlah hydration mismatch, variabel environment yang hilang, dan impor yang salah huruf besar-kecil muncul — tidak satu pun tertangkap oleh lint, type-check, maupun tes.',
@@ -2321,7 +2321,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Empat pemeriksaan ini menutup empat jalur kebocoran yang berbeda. `npm audit --production --audit-level=high` memeriksa dependency yang benar-benar ikut ke produksi, dengan ambang tinggi supaya tidak merah setiap minggu karena hal yang tidak bisa ditindaklanjuti. `gitleaks detect --no-git` memindai berkas di direktori kerja — termasuk `.env` lokal yang mungkin belum diabaikan.',
+        'Empat pemeriksaan ini menutup empat jalur kebocoran yang berbeda. `npm audit --production --audit-level=high` memeriksa dependency yang benar-benar ikut ke produksi, dengan ambang tinggi supaya tidak merah setiap minggu karena hal yang tidak bisa ditindaklanjuti. `gitleaks detect --no-git` memindai file di direktori kerja — termasuk `.env` lokal yang mungkin belum diabaikan.',
       ),
       p(
         'Pemeriksaan ketiga menyisir **artefak build**, bukan kode sumber. Bedanya penting: rahasia bisa masuk ke bundle lewat variabel berawalan publik atau impor yang tidak sengaja, tanpa pernah tertulis di kode. `2>/dev/null` membuang pesan error untuk direktori yang tidak ada (project Next.js tidak punya `dist/`, dan sebaliknya), sehingga hasilnya tetap terbaca.',
@@ -2456,7 +2456,7 @@ export const lessons: LessonDraft[] = [
           test             7.184 ms   exit=0
           build           64.834 ms   exit=0
 
-        Perhatikan baris pertama. Satu berkas test yang TIDAK disentuh
+        Perhatikan baris pertama. Satu file test yang TIDAK disentuh
         dalam pekerjaan ini ternyata belum sesuai format. Artinya
         pemeriksaan itu memang belum pernah dijalankan otomatis di
         project ini, dan penyimpangannya baru terlihat ketika
@@ -2575,7 +2575,7 @@ export const lessons: LessonDraft[] = [
           grep -r "process.env" src/     konfigurasi yang dibaca tersebar
           grep -rl "..." .next/static    data yang bocor ke bundel klien
 
-        Diperiksa dengan peramban sungguhan:
+        Diperiksa dengan browser sungguhan:
           apakah CSP benar-benar memblokir skrip inline
           apakah halaman bisa dibingkai situs lain
           apakah cookie sesi benar-benar terpasang di staging
@@ -2599,7 +2599,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menandai butir tanpa menjalankan perintahnya',
             'Sudah diperiksa waktu menulis kodenya',
-            'Klaim tanpa keluaran perintah bukan verifikasi. Diukur, `format:check` gagal pada berkas lama',
+            'Klaim tanpa keluaran perintah bukan verifikasi. Diukur, `format:check` gagal pada file lama',
           ],
           [
             'Hanya menulis pemeriksaan yang harus DITOLAK',

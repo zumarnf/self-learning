@@ -35,7 +35,7 @@ export const lessons: LessonDraft[] = [
         'Bayangkan dua permintaan datang ke mejamu pada hari yang sama. Permintaan pertama, ganti warna tombol beli dari biru menjadi hijau. Permintaan kedua, mulai sekarang satu pesanan boleh berisi barang dari beberapa penjual sekaligus.',
       ),
       p(
-        'Permintaan pertama selesai dalam sepuluh menit. Kamu buka satu berkas, ganti satu nilai warna, selesai. Kalau ternyata hijaunya jelek, kamu kembalikan lagi dalam sepuluh menit berikutnya.',
+        'Permintaan pertama selesai dalam sepuluh menit. Kamu buka satu file, ganti satu nilai warna, selesai. Kalau ternyata hijaunya jelek, kamu kembalikan lagi dalam sepuluh menit berikutnya.',
       ),
       p(
         'Permintaan kedua terlihat mirip kecilnya kalau hanya dibaca kalimatnya. Kenyataannya ia menyentuh tabel pesanan, tabel pengiriman, cara ongkos kirim dihitung, halaman keranjang, halaman riwayat, laporan penjualan, dan cara dana dibagi ke tiap penjual. Kalau ternyata keputusannya keliru, kamu tidak bisa mengembalikannya dalam sepuluh menit, karena sudah ada ribuan baris data tersimpan dalam bentuk yang baru.',
@@ -44,7 +44,7 @@ export const lessons: LessonDraft[] = [
         'Perbedaan antara kedua permintaan itu **bukan soal seberapa sulit kodenya**. Yang membedakan adalah seberapa banyak hal lain yang ikut bergerak, dan seberapa mahal kalau kamu ingin kembali. Perbedaan itulah yang menjadi topik kategori ini.',
       ),
       p(
-        'Dari situ lahir definisi kerja yang bisa langsung kamu pakai besok. **Arsitektur adalah kumpulan keputusan yang mahal untuk dibatalkan.** Keputusan warna tombol bukan arsitektur, ia detail implementasi. Keputusan tentang bentuk sebuah pesanan adalah arsitektur, karena mencabutnya berarti menyentuh puluhan berkas sekaligus memindahkan data yang sudah terlanjur tersimpan.',
+        'Dari situ lahir definisi kerja yang bisa langsung kamu pakai besok. **Arsitektur adalah kumpulan keputusan yang mahal untuk dibatalkan.** Keputusan warna tombol bukan arsitektur, ia detail implementasi. Keputusan tentang bentuk sebuah pesanan adalah arsitektur, karena mencabutnya berarti menyentuh puluhan file sekaligus memindahkan data yang sudah terlanjur tersimpan.',
       ),
       p(
         'Kata arsitektur memang sering dipakai untuk hal lain, dan itu yang membuatnya terdengar mengambang. Ada yang memakainya untuk susunan folder, ada yang untuk gambar kotak dan panah di papan tulis, ada yang untuk daftar teknologi yang dipakai. Ketiganya menyentuh sesuatu yang nyata, tetapi tidak satu pun menjelaskan kenapa topik ini butuh kategori sendiri. Definisi di atas menjelaskannya.',
@@ -67,7 +67,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'boundary (batas)',
           meaning:
-            'Garis pemisah yang menentukan apa yang boleh melewatinya dan dalam bentuk apa. Dibaca "baundari". Wujud paling konkretnya di kode adalah berkas `index.ts` sebuah folder, yaitu apa pun yang diekspor dari sana boleh dipakai folder lain, sedangkan berkas di sebelahnya yang tidak diekspor adalah urusan dalam. Batas adalah gagasan paling penting di seluruh kategori ini, karena hampir semua keputusan arsitektur sebenarnya adalah keputusan tentang di mana garis itu ditarik dan seberapa keras ia dijaga.',
+            'Garis pemisah yang menentukan apa yang boleh melewatinya dan dalam bentuk apa. Dibaca "baundari". Wujud paling konkretnya di kode adalah file `index.ts` sebuah folder, yaitu apa pun yang diekspor dari sana boleh dipakai folder lain, sedangkan file di sebelahnya yang tidak diekspor adalah urusan dalam. Batas adalah gagasan paling penting di seluruh kategori ini, karena hampir semua keputusan arsitektur sebenarnya adalah keputusan tentang di mana garis itu ditarik dan seberapa keras ia dijaga.',
         },
         {
           term: 'architectural style (gaya arsitektur)',
@@ -82,7 +82,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'implementation detail (detail implementasi)',
           meaning:
-            'Keputusan yang bisa diubah tanpa memaksa bagian lain ikut berubah, misalnya nama variabel, isi sebuah fungsi, atau library kecil yang dipakai di satu tempat saja. Perbedaan antara detail implementasi dan arsitektur bukan soal penting atau tidak penting, melainkan soal seberapa jauh akibatnya menyebar. Mengganti cara sebuah fungsi mengurutkan daftar adalah detail implementasi, sekalipun fungsi itu sangat penting, karena tidak ada berkas lain yang perlu tahu cara pengurutannya berubah.',
+            'Keputusan yang bisa diubah tanpa memaksa bagian lain ikut berubah, misalnya nama variabel, isi sebuah fungsi, atau library kecil yang dipakai di satu tempat saja. Perbedaan antara detail implementasi dan arsitektur bukan soal penting atau tidak penting, melainkan soal seberapa jauh akibatnya menyebar. Mengganti cara sebuah fungsi mengurutkan daftar adalah detail implementasi, sekalipun fungsi itu sangat penting, karena tidak ada file lain yang perlu tahu cara pengurutannya berubah.',
         },
         {
           term: 'cross-cutting concern',
@@ -128,7 +128,7 @@ export const lessons: LessonDraft[] = [
         'Ketiganya berguna, tetapi tidak satu pun menjadi arsitektur hanya karena wujudnya rapi.',
       ),
       p(
-        'Uji cepat yang bisa kamu pakai kapan saja begini. Tanyakan **apa yang harus ikut berubah kalau keputusan ini dicabut**. Kalau jawabannya "hanya berkas ini", itu detail. Kalau jawabannya menyebut banyak berkas, data yang sudah tersimpan, atau kesepakatan dengan tim lain, kamu sedang memegang keputusan arsitektur dan pantas melambat sebentar.',
+        'Uji cepat yang bisa kamu pakai kapan saja begini. Tanyakan **apa yang harus ikut berubah kalau keputusan ini dicabut**. Kalau jawabannya "hanya file ini", itu detail. Kalau jawabannya menyebut banyak file, data yang sudah tersimpan, atau kesepakatan dengan tim lain, kamu sedang memegang keputusan arsitektur dan pantas melambat sebentar.',
       ),
 
       h2('Arsitektur ada bahkan ketika tidak diputuskan'),
@@ -136,7 +136,7 @@ export const lessons: LessonDraft[] = [
         'Setiap aplikasi punya arsitektur, termasuk yang tidak pernah membicarakannya. Bedanya hanya satu, yaitu arsitektur itu **dipilih** atau **terjadi**. Arsitektur yang terjadi terbentuk dari akumulasi keputusan kecil yang masing-masing masuk akal saat dibuat.',
       ),
       p(
-        'Bentuknya kira-kira begini. Ada satu fungsi yang butuh data pengguna, jadi ia memanggil query langsung. Ada satu controller yang butuh mengirim email, jadi ia memanggil pengirim email langsung. Ada satu job antrean yang butuh logika yang sama dengan controller, jadi logikanya disalin. Tidak ada satu pun langkah itu yang salah kalau dilihat sendirian. Setahun kemudian, mengganti penyedia email berarti menyentuh tiga puluh berkas, dan tidak ada yang tahu kenapa.',
+        'Bentuknya kira-kira begini. Ada satu fungsi yang butuh data pengguna, jadi ia memanggil query langsung. Ada satu controller yang butuh mengirim email, jadi ia memanggil pengirim email langsung. Ada satu job antrean yang butuh logika yang sama dengan controller, jadi logikanya disalin. Tidak ada satu pun langkah itu yang salah kalau dilihat sendirian. Setahun kemudian, mengganti penyedia email berarti menyentuh tiga puluh file, dan tidak ada yang tahu kenapa.',
       ),
       compare(
         {
@@ -176,7 +176,7 @@ export const lessons: LessonDraft[] = [
           `,
           notes: [
             'Pemanggil hanya tahu satu permukaan',
-            'Mengganti penyedia email menyentuh satu berkas adapter',
+            'Mengganti penyedia email menyentuh satu file adapter',
             'Logika pesanan hidup di satu tempat dan dipakai dua pintu masuk',
           ],
         },
@@ -304,11 +304,11 @@ export const lessons: LessonDraft[] = [
         Diukur sungguhan pada project ini, dengan menelusuri seluruh
         pernyataan impor di src/:
 
-          berkas TypeScript             : 116
+          file TypeScript               : 116
           sisi ketergantungan           : 337
-          berkas tanpa ketergantungan lokal : 8
+          file tanpa ketergantungan lokal : 8
 
-        Dan berkas yang paling banyak diimpor:
+        Dan file yang paling banyak diimpor:
           58  src/lib/curriculum/authoring.ts
           49  src/lib/content/builders.ts
           19  src/lib/curriculum/queries.ts
@@ -317,7 +317,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Angka 58 itu belum menunjukkan seluruhnya. Yang menentukan adalah berapa banyak berkas yang terpengaruh bila bentuk API berkas itu berubah, dan itu dihitung secara transitif.',
+        'Angka 58 itu belum menunjukkan seluruhnya. Yang menentukan adalah berapa banyak file yang terpengaruh bila bentuk API file itu berubah, dan itu dihitung secara transitif.',
       ),
       code(
         'text',
@@ -325,10 +325,10 @@ export const lessons: LessonDraft[] = [
         Diukur sungguhan:
 
           src/lib/curriculum/authoring.ts
-            58 berkas bergantung LANGSUNG
-            82 dari 116 berkas bergantung secara TRANSITIF (71%)
+            58 file bergantung LANGSUNG
+            82 dari 116 file bergantung secara TRANSITIF (71%)
 
-        Artinya mengubah bentuk fungsi \`written()\` di berkas itu
+        Artinya mengubah bentuk fungsi \`written()\` di file itu
         menyentuh 71% dari seluruh codebase.
 
         Itulah arti "mahal diubah kemudian", dinyatakan sebagai angka
@@ -343,13 +343,13 @@ export const lessons: LessonDraft[] = [
         'Sebaliknya, ada banyak keputusan yang terlihat besar dan sebenarnya murah dibatalkan, dan membedakan keduanya adalah inti pekerjaan arsitektur.',
       ),
       table(
-        ['Keputusan', 'Berapa berkas terpengaruh', 'Mahal dibatalkan?'],
+        ['Keputusan', 'Berapa file terpengaruh', 'Mahal dibatalkan?'],
         [
           ['Bentuk `written()` dan `Block`', '82 dari 116 (71%)', 'Ya, sangat'],
-          ['Struktur direktori `content/`', 'Seluruh berkas kurikulum', 'Ya'],
-          ['Pustaka ikon yang dipakai', '16 berkas', 'Sedang'],
-          ['Warna dan token desain', 'Berkas gaya saja', 'Tidak'],
-          ['Isi satu sub-bab', '1 berkas', 'Tidak'],
+          ['Struktur direktori `content/`', 'Seluruh file kurikulum', 'Ya'],
+          ['Pustaka ikon yang dipakai', '16 file', 'Sedang'],
+          ['Warna dan token desain', 'File gaya saja', 'Tidak'],
+          ['Isi satu sub-bab', '1 file', 'Tidak'],
         ],
       ),
       p(
@@ -365,7 +365,7 @@ export const lessons: LessonDraft[] = [
         `
         Gejala bahwa sebuah batas berada di tempat yang salah:
 
-          "Menambah satu field menyentuh tujuh berkas"
+          "Menambah satu field menyentuh tujuh file"
           "Setiap perubahan kecil memerlukan perubahan di tiga lapisan"
           "Tidak ada yang berani menyentuh modul itu"
           "Kami harus merilis semuanya bersamaan"
@@ -373,14 +373,14 @@ export const lessons: LessonDraft[] = [
 
         Kelimanya terukur, bukan soal perasaan. Yang pertama bisa
         dihitung dengan menelusuri satu perubahan nyata dan
-        menghitung berkas yang tersentuh.
+        menghitung file yang tersentuh.
         `,
       ),
       p('Pada project ini, riwayat git memberi sinyal serupa tanpa perlu menebak.'),
       code(
         'text',
         `
-        Diukur sungguhan dari riwayat git project ini, berkas yang
+        Diukur sungguhan dari riwayat git project ini, file yang
         sering berubah BERSAMAAN:
 
           3x bersama (50% dari perubahan yang lebih jarang)
@@ -391,7 +391,7 @@ export const lessons: LessonDraft[] = [
               src/content/glossary.ts
               src/test/curriculum-integrity.test.ts
 
-        Dua berkas yang selalu berubah bersamaan punya coupling,
+        Dua file yang selalu berubah bersamaan punya coupling,
         terlepas dari apakah ada import di antara keduanya.
 
         Angka itu disebut perubahan bersama, dan ia sering
@@ -412,15 +412,15 @@ export const lessons: LessonDraft[] = [
         Biaya memperlakukan keputusan murah sebagai keputusan mahal:
 
           - rapat untuk memutuskan nama variabel
-          - dokumen untuk memilih pustaka yang dipakai satu berkas
+          - dokumen untuk memilih pustaka yang dipakai satu file
           - abstraksi untuk sesuatu yang punya satu pemakai
 
-        Uji yang cukup andal: hitung berapa berkas yang harus berubah
+        Uji yang cukup andal: hitung berapa file yang harus berubah
         bila keputusan ini dibatalkan minggu depan.
 
-          1 berkas       -> putuskan sendiri, lanjutkan
-          5-10 berkas    -> sebutkan di pull request
-          > 50 berkas    -> ini keputusan arsitektur. Tulis alasannya
+          1 file         -> putuskan sendiri, lanjutkan
+          5-10 file      -> sebutkan di pull request
+          > 50 file      -> ini keputusan arsitektur. Tulis alasannya
         `,
       ),
 
@@ -434,7 +434,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menilai pentingnya keputusan dari perasaan',
             'Ini kan bagian inti',
-            'Diukur, satu fungsi kecil ternyata menyentuh 71% codebase. Hitung berkas yang terpengaruh',
+            'Diukur, satu fungsi kecil ternyata menyentuh 71% codebase. Hitung file yang terpengaruh',
           ],
           [
             'Memakai nama pola sebagai jawaban',
@@ -454,12 +454,12 @@ export const lessons: LessonDraft[] = [
           [
             'Menilai arsitektur dari diagramnya',
             'Itu yang terlihat',
-            'Diagram menunjukkan niat. Graf impor yang sesungguhnya sering berbeda, dan itu bisa diukur',
+            'Diagram menunjukkan niat. Import graph yang sesungguhnya sering berbeda, dan itu bisa diukur',
           ],
           [
             'Mengabaikan riwayat perubahan sebagai sumber',
             'Itu kan cuma git log',
-            'Diukur, berkas yang sering berubah bersamaan menunjukkan coupling yang tidak terlihat dari import',
+            'Diukur, file yang sering berubah bersamaan menunjukkan coupling yang tidak terlihat dari import',
           ],
         ],
       ),
@@ -535,7 +535,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'lock-in',
           meaning:
-            'Keadaan ketika berpindah dari sebuah pilihan menjadi sangat mahal karena terlalu banyak hal yang sudah menempel padanya. Dibaca "lok in". Lock-in bukan selalu buruk. Memakai fitur khas sebuah database sering sepadan, misalnya memakai JSONB milik PostgreSQL karena ia benar-benar menyelesaikan masalahmu. Yang berbahaya adalah lock-in yang terjadi tanpa disadari, misalnya ketika `prisma.pengguna.findMany()` dipanggil langsung di dua ratus berkas, sehingga berpindah ORM berarti menyentuh dua ratus tempat padahal tidak ada satu pun yang pernah memutuskan untuk terikat sekuat itu.',
+            'Keadaan ketika berpindah dari sebuah pilihan menjadi sangat mahal karena terlalu banyak hal yang sudah menempel padanya. Dibaca "lok in". Lock-in bukan selalu buruk. Memakai fitur khas sebuah database sering sepadan, misalnya memakai JSONB milik PostgreSQL karena ia benar-benar menyelesaikan masalahmu. Yang berbahaya adalah lock-in yang terjadi tanpa disadari, misalnya ketika `prisma.pengguna.findMany()` dipanggil langsung di dua ratus file, sehingga berpindah ORM berarti menyentuh dua ratus tempat padahal tidak ada satu pun yang pernah memutuskan untuk terikat sekuat itu.',
         },
         {
           term: 'migration (migrasi)',
@@ -569,7 +569,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memilih library validasi',
             'Dua arah',
-            'Satu berkas adapter kalau pemakaiannya dibungkus, beberapa jam kalau tersebar',
+            'Satu file adapter kalau pemakaiannya dibungkus, beberapa jam kalau tersebar',
           ],
           [
             'Memilih nama kolom di tabel baru',
@@ -600,7 +600,7 @@ export const lessons: LessonDraft[] = [
         'Baris terakhir adalah alasan kenapa kategori ini menyarankan menegakkan batas lebih dulu, dan menunda pemisahan.',
       ),
       p(
-        'Baris terakhir itu layak diperhatikan lebih lama. Batas modul di dalam satu aplikasi adalah keputusan yang **sengaja dibuat murah dibatalkan**. Kalau ternyata garisnya salah, kamu memindahkan berkas dan mengubah impor, lalu compiler dan test memberi tahu apa saja yang ikut rusak. Batas yang sama, tetapi diwujudkan sebagai dua layanan terpisah dengan dua database, memindahkannya berarti migrasi data dan koordinasi rilis.',
+        'Baris terakhir itu layak diperhatikan lebih lama. Batas modul di dalam satu aplikasi adalah keputusan yang **sengaja dibuat murah dibatalkan**. Kalau ternyata garisnya salah, kamu memindahkan file dan mengubah impor, lalu compiler dan test memberi tahu apa saja yang ikut rusak. Batas yang sama, tetapi diwujudkan sebagai dua layanan terpisah dengan dua database, memindahkannya berarti migrasi data dan koordinasi rilis.',
       ),
 
       h2('Kenapa biaya perubahan naik seiring waktu'),
@@ -662,7 +662,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Perhatikan apa yang sebenarnya sedang terjadi. Kamu tidak sedang membangun kemampuan untuk kebutuhan yang belum ada, yang justru dilarang prinsip YAGNI. Kamu sedang mengubah satu keputusan satu arah menjadi keputusan dua arah, dengan biaya satu berkas berisi satu interface. Itulah bentuk paling murah dari menjaga pilihan tetap terbuka.',
+        'Perhatikan apa yang sebenarnya sedang terjadi. Kamu tidak sedang membangun kemampuan untuk kebutuhan yang belum ada, yang justru dilarang prinsip YAGNI. Kamu sedang mengubah satu keputusan satu arah menjadi keputusan dua arah, dengan biaya satu file berisi satu interface. Itulah bentuk paling murah dari menjaga pilihan tetap terbuka.',
       ),
       callout(
         'warning',
@@ -748,17 +748,17 @@ export const lessons: LessonDraft[] = [
         Diukur sungguhan pada project ini:
 
           src/lib/curriculum/authoring.ts
-            fan-in langsung   : 58 berkas
-            fan-in transitif  : 82 dari 116 berkas (71%)
+            fan-in langsung   : 58 file
+            fan-in transitif  : 82 dari 116 file (71%)
 
           src/lib/content/builders.ts
-            fan-in langsung   : 49 berkas
+            fan-in langsung   : 49 file
 
         Mengubah bentuk fungsi \`written()\` atau bentuk \`Block\` di
-        kedua berkas itu berarti menyentuh mayoritas codebase.
+        kedua file itu berarti menyentuh mayoritas codebase.
 
-        Sebagai pembanding, satu berkas pelajaran:
-          fan-in : 1 berkas (berkas indeks kategorinya)
+        Sebagai pembanding, satu file pelajaran:
+          fan-in : 1 file (berkas indeks kategorinya)
         `,
         {
           caption:
@@ -807,8 +807,8 @@ export const lessons: LessonDraft[] = [
             'Setiap klien, termasuk yang tidak kamu kendalikan',
             'Sangat mahal',
           ],
-          ['Batas modul dan arah ketergantungan', 'Setiap berkas yang menyeberanginya', 'Mahal'],
-          ['Bentuk fungsi dengan fan-in tinggi', 'Diukur, 82 dari 116 berkas', 'Mahal'],
+          ['Batas modul dan arah ketergantungan', 'Setiap file yang menyeberanginya', 'Mahal'],
+          ['Bentuk fungsi dengan fan-in tinggi', 'Diukur, 82 dari 116 file', 'Mahal'],
           ['Pustaka pihak ketiga di satu lapisan', 'Lapisan itu saja', 'Sedang'],
           ['Isi satu fungsi', 'Fungsi itu', 'Murah'],
         ],
@@ -844,7 +844,7 @@ export const lessons: LessonDraft[] = [
         'text',
         `
         Diukur sungguhan pada project ini, fitness function yang
-        dijalankan terhadap graf impornya:
+        dijalankan terhadap import graph-nya:
 
           GAGAL  lib tidak boleh bergantung pada content (1 pelanggaran)
                  src/lib/curriculum/queries.ts -> src/content/curriculum/index.ts
@@ -873,7 +873,7 @@ export const lessons: LessonDraft[] = [
         Keputusan yang MURAH dibatalkan, dan sering ditunda berhari-hari:
 
           nama fungsi
-          struktur satu berkas
+          struktur satu file
           pustaka yang dipakai di satu tempat
           bentuk satu komponen
 
@@ -919,7 +919,7 @@ export const lessons: LessonDraft[] = [
           [
             'Tidak pernah mengukur ketergantungan yang sebenarnya',
             'Sudah terlihat dari strukturnya',
-            'Diukur, satu berkas menyentuh 71% codebase secara transitif. Itu tidak terlihat dari direktori',
+            'Diukur, satu file menyentuh 71% codebase secara transitif. Itu tidak terlihat dari direktori',
           ],
         ],
       ),
@@ -977,7 +977,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'maintainability (kemudahan dirawat)',
           meaning:
-            'Seberapa mudah orang berikutnya memahami dan mengubah sistem ini tanpa merusak bagian lain. Dibaca "meinteinabiliti". Cara mengukurnya yang paling jujur adalah pertanyaan ini, berapa lama orang yang baru bergabung minggu lalu butuh waktu untuk menambah satu field ke halaman profil. Kalau jawabannya dua jam, maintainability-nya baik. Kalau jawabannya dua hari karena ia harus membaca tujuh berkas dulu untuk tahu di mana harus mengubah, itu sinyal. Atribut ini paling sering diabaikan karena tidak terlihat pengguna, dan sekaligus paling sering menjadi penyebab sebuah project melambat drastis setelah tahun pertama.',
+            'Seberapa mudah orang berikutnya memahami dan mengubah sistem ini tanpa merusak bagian lain. Dibaca "meinteinabiliti". Cara mengukurnya yang paling jujur adalah pertanyaan ini, berapa lama orang yang baru bergabung minggu lalu butuh waktu untuk menambah satu field ke halaman profil. Kalau jawabannya dua jam, maintainability-nya baik. Kalau jawabannya dua hari karena ia harus membaca tujuh file dulu untuk tahu di mana harus mengubah, itu sinyal. Atribut ini paling sering diabaikan karena tidak terlihat pengguna, dan sekaligus paling sering menjadi penyebab sebuah project melambat drastis setelah tahun pertama.',
         },
         {
           term: 'testability (kemudahan diuji)',
@@ -1166,7 +1166,7 @@ export const lessons: LessonDraft[] = [
             'Bab 3 sub-bab 1 dan 3',
           ],
           [
-            'Konsistensi kuat pada data tertentu',
+            'Strong consistency pada data tertentu',
             'Data itu tetap dipegang satu pemilik, dan tidak ikut dipecah',
             'Bab 3 sub-bab 4 dan 5',
           ],
@@ -1214,7 +1214,7 @@ export const lessons: LessonDraft[] = [
           biaya tulisnya 0,0090 ms -> 0,2825 ms   (31x lebih lambat)
 
         KESEGARAN melawan KAPASITAS BACA
-          replika baca menambah kapasitas
+          read replica menambah kapasitas
           dan saat beban tulis besar, 8 dari 8 pembacaan sesudah
           penulisan GAGAL menemukan datanya
 
@@ -1233,12 +1233,9 @@ export const lessons: LessonDraft[] = [
       table(
         ['Ditulis sebagai kata sifat', 'Ditulis sebagai atribut yang bisa diuji'],
         [
-          ['Harus cepat', 'p95 pencarian di bawah 300 ms, diukur dari peramban pengguna'],
-          ['Harus andal', 'SLI 99,9% per 30 hari, diukur di penyeimbang beban'],
-          [
-            'Harus mudah dirawat',
-            'Menambah satu jenis blok konten menyentuh paling banyak 3 berkas',
-          ],
+          ['Harus cepat', 'p95 pencarian di bawah 300 ms, diukur dari browser pengguna'],
+          ['Harus andal', 'SLI 99,9% per 30 hari, diukur di load balancer'],
+          ['Harus mudah dirawat', 'Menambah satu jenis blok konten menyentuh paling banyak 3 file'],
           [
             'Harus aman',
             'Tidak ada endpoint yang mengembalikan data milik pengguna lain, diuji otomatis',
@@ -1257,10 +1254,10 @@ export const lessons: LessonDraft[] = [
         Diukur sungguhan pada project ini:
 
           src/lib/content/builders.ts
-            49 berkas mengimpornya langsung
+            49 file mengimpornya langsung
 
         Artinya menambah satu jenis blok konten baru menyentuh
-        berkas itu, dan setiap berkas kurikulum yang memakainya
+        file itu, dan setiap file kurikulum yang memakainya
         tidak perlu berubah sama sekali — mereka hanya memanggil
         fungsi baru bila memerlukannya.
 
@@ -1269,7 +1266,7 @@ export const lessons: LessonDraft[] = [
 
         Yang TIDAK aditif, dan karena itu mahal:
           mengubah BENTUK fungsi yang sudah ada
-          diukur, authoring.ts menyentuh 82 dari 116 berkas (71%)
+          diukur, authoring.ts menyentuh 82 dari 116 file (71%)
         `,
       ),
 
@@ -1313,7 +1310,7 @@ export const lessons: LessonDraft[] = [
           10 komponen @ 99,9% -> 99,0045%   ( 87,2 jam/tahun)
           30 komponen @ 99,9% -> 97,0431%   (259,0 jam/tahun)
 
-        Menambah cache, antrean, penyeimbang beban, dan gerbang API
+        Menambah cache, antrean, load balancer, dan gerbang API
         "untuk ketangguhan" menambah empat komponen BERANTAI.
 
         Bila keempatnya tidak dirancang agar kegagalannya tidak
@@ -1350,7 +1347,7 @@ export const lessons: LessonDraft[] = [
         ia hanya menjadi pembenaran.
 
         Contoh urutan yang benar:
-          "p95 pencarian di bawah 300 ms, dari peramban pengguna
+          "p95 pencarian di bawah 300 ms, dari browser pengguna
            di Indonesia"
             -> panggilan API ke server di benua lain sudah memakan
                p50 70,04 ms dan p99 362,72 ms (diukur)
@@ -1455,17 +1452,17 @@ export const lessons: LessonDraft[] = [
         {
           term: 'cohesion (kepaduan)',
           meaning:
-            'Seberapa erat isi sebuah bagian saling berhubungan dan bersama-sama melayani satu tujuan. Dibaca "kohisyen", artinya kepaduan atau kelekatan. Modul dengan cohesion tinggi berisi hal-hal yang memang berubah bersamaan, misalnya folder `pembayaran` yang isinya menghitung total, membuat tagihan, dan mencatat pelunasan. Modul dengan cohesion rendah berisi kumpulan hal yang kebetulan ditaruh bersama, misalnya berkas `utils.ts` yang isinya memformat tanggal, menghitung pajak, dan membungkus `fetch`. Ketiganya tidak punya hubungan apa pun selain sama-sama tidak punya tempat lain.',
+            'Seberapa erat isi sebuah bagian saling berhubungan dan bersama-sama melayani satu tujuan. Dibaca "kohisyen", artinya kepaduan atau kelekatan. Modul dengan cohesion tinggi berisi hal-hal yang memang berubah bersamaan, misalnya folder `pembayaran` yang isinya menghitung total, membuat tagihan, dan mencatat pelunasan. Modul dengan cohesion rendah berisi kumpulan hal yang kebetulan ditaruh bersama, misalnya file `utils.ts` yang isinya memformat tanggal, menghitung pajak, dan membungkus `fetch`. Ketiganya tidak punya hubungan apa pun selain sama-sama tidak punya tempat lain.',
         },
         {
           term: 'afferent coupling',
           meaning:
-            'Jumlah bagian lain yang bergantung **kepada** modul ini, yaitu jumlah panah yang masuk. Dibaca "aferent kapling". Angka tinggi berarti modul ini banyak dipakai, sehingga mengubah permukaannya mahal. Contohnya berkas berisi tipe `Pengguna` yang diimpor tiga puluh berkas lain. Modul seperti ini pantas punya permukaan yang kecil dan sangat jarang berubah, karena setiap perubahannya menagih tiga puluh tempat sekaligus.',
+            'Jumlah bagian lain yang bergantung **kepada** modul ini, yaitu jumlah panah yang masuk. Dibaca "aferent kapling". Angka tinggi berarti modul ini banyak dipakai, sehingga mengubah permukaannya mahal. Contohnya file berisi tipe `Pengguna` yang diimpor tiga puluh file lain. Modul seperti ini pantas punya permukaan yang kecil dan sangat jarang berubah, karena setiap perubahannya menagih tiga puluh tempat sekaligus.',
         },
         {
           term: 'efferent coupling',
           meaning:
-            'Jumlah bagian lain yang modul ini bergantung **kepadanya**, yaitu jumlah panah yang keluar. Dibaca "eferent kapling". Angka tinggi berarti modul ini rapuh, karena ia bisa rusak gara-gara perubahan di banyak tempat yang tidak ia kendalikan. Contohnya satu berkas rute yang mengimpor dua belas modul berbeda, sehingga perubahan di salah satu dari dua belas itu berpotensi merusaknya. Cara mengingat bedanya, huruf **a** pada afferent seperti **a**suk yaitu panah masuk, huruf **e** pada efferent seperti **e**xit yaitu panah keluar.',
+            'Jumlah bagian lain yang modul ini bergantung **kepadanya**, yaitu jumlah panah yang keluar. Dibaca "eferent kapling". Angka tinggi berarti modul ini rapuh, karena ia bisa rusak gara-gara perubahan di banyak tempat yang tidak ia kendalikan. Contohnya satu file rute yang mengimpor dua belas modul berbeda, sehingga perubahan di salah satu dari dua belas itu berpotensi merusaknya. Cara mengingat bedanya, huruf **a** pada afferent seperti **a**suk yaitu panah masuk, huruf **e** pada efferent seperti **e**xit yaitu panah keluar.',
         },
         {
           term: 'temporal coupling',
@@ -1480,12 +1477,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'connascence',
           meaning:
-            'Istilah untuk hubungan yang membuat dua potong kode harus ikut berubah bersama supaya sistem tetap benar. Dibaca "konesens", dari kata Latin yang berarti lahir bersama. Kegunaannya adalah memberi tingkatan pada coupling, dari yang ringan sampai yang berat. Contoh yang ringan, dua berkas sama-sama memakai nama fungsi `hitungTotal`, sehingga mengganti namanya cukup dilakukan alat rename di editor. Contoh yang berat, dua berkas sama-sama mengandalkan bahwa satu dipanggil sebelum yang lain, dan tidak ada alat mana pun yang bisa menemukannya.',
+            'Istilah untuk hubungan yang membuat dua potong kode harus ikut berubah bersama supaya sistem tetap benar. Dibaca "konesens", dari kata Latin yang berarti lahir bersama. Kegunaannya adalah memberi tingkatan pada coupling, dari yang ringan sampai yang berat. Contoh yang ringan, dua file sama-sama memakai nama fungsi `hitungTotal`, sehingga mengganti namanya cukup dilakukan alat rename di editor. Contoh yang berat, dua file sama-sama mengandalkan bahwa satu dipanggil sebelum yang lain, dan tidak ada alat mana pun yang bisa menemukannya.',
         },
         {
           term: 'god object',
           meaning:
-            'Satu berkas atau satu kelas yang tahu dan mengerjakan terlalu banyak hal sekaligus, biasanya bernama `AppService`, `Manager`, atau `Helper`. Dibaca "god objek", artinya objek dewa, karena ia seolah tahu segalanya dan mengurus segalanya. Ciri khasnya paling mudah dikenali dari riwayat git, yaitu berkas itu muncul di hampir setiap pull request. Akibatnya ia menjadi titik tabrakan setiap kali dua orang bekerja bersamaan, dan tidak ada seorang pun yang berani mengubahnya karena tidak ada yang tahu apa saja yang bergantung padanya.',
+            'Satu file atau satu kelas yang tahu dan mengerjakan terlalu banyak hal sekaligus, biasanya bernama `AppService`, `Manager`, atau `Helper`. Dibaca "god objek", artinya objek dewa, karena ia seolah tahu segalanya dan mengurus segalanya. Ciri khasnya paling mudah dikenali dari riwayat git, yaitu file itu muncul di hampir setiap pull request. Akibatnya ia menjadi titik tabrakan setiap kali dua orang bekerja bersamaan, dan tidak ada seorang pun yang berani mengubahnya karena tidak ada yang tahu apa saja yang bergantung padanya.',
         },
       ),
 
@@ -1556,7 +1553,7 @@ export const lessons: LessonDraft[] = [
           [
             'Cohesion berdasarkan alur',
             'Isinya berurutan dalam satu proses',
-            'Modul `impor-csv` berisi baca berkas, validasi baris, simpan hasil',
+            'Modul `impor-csv` berisi baca file, validasi baris, simpan hasil',
             'Sehat',
           ],
           [
@@ -1568,14 +1565,14 @@ export const lessons: LessonDraft[] = [
           [
             'Cohesion kebetulan',
             'Isinya tidak berhubungan sama sekali',
-            'Berkas `utils.ts` berisi format tanggal, hitung pajak, dan pembungkus fetch',
+            'File `utils.ts` berisi format tanggal, hitung pajak, dan pembungkus fetch',
             'Paling tidak sehat',
           ],
         ],
         'Baris paling bawah selalu terjadi bukan karena kemalasan, melainkan karena tidak ada tempat lain yang terasa cocok.',
       ),
       p(
-        'Baris terakhir itu punya gejala yang khas dan mudah dikenali. Berkas `utils.ts` hampir selalu menjadi berkas yang paling sering muncul di konflik merge, karena setiap orang menambahkan sesuatu ke sana. Ia juga berkas yang paling banyak diimpor di seluruh project, sehingga afferent coupling-nya paling tinggi sekaligus isinya paling tidak padu. Kombinasi itu yang membuatnya sulit diubah.',
+        'Baris terakhir itu punya gejala yang khas dan mudah dikenali. File `utils.ts` hampir selalu menjadi file yang paling sering muncul di konflik merge, karena setiap orang menambahkan sesuatu ke sana. Ia juga file yang paling banyak diimpor di seluruh project, sehingga afferent coupling-nya paling tinggi sekaligus isinya paling tidak padu. Kombinasi itu yang membuatnya sulit diubah.',
       ),
       p(
         'Perbaikannya bukan melarang `utils`. Perbaikannya adalah memindahkan setiap isinya ke tempat yang memang memilikinya. Fungsi format tanggal pindah ke modul yang menampilkan tanggal. Fungsi hitung pajak pindah ke modul pembayaran. Pembungkus fetch pindah ke lapisan yang bicara ke luar. Yang tersisa di `utils` biasanya tinggal sedikit sekali dan memang benar-benar umum.',
@@ -1682,7 +1679,7 @@ export const lessons: LessonDraft[] = [
         'Coupling diukur dari seberapa dalam sebuah bagian tahu tentang bagian lain, bukan dari jumlah pemanggilan.',
         'Cohesion diukur dari apakah isi sebuah bagian cenderung berubah bersamaan karena alasan yang sama.',
         'Coupling paling berbahaya sering tidak terlihat di kode, yaitu lewat tabel database bersama dan lewat urutan waktu.',
-        'Berkas `utils` membengkak karena ia menampung yang tidak punya pemilik, dan itu membuatnya sulit diubah.',
+        'File `utils` membengkak karena ia menampung yang tidak punya pemilik, dan itu membuatnya sulit diubah.',
         'Aturan tunggalnya adalah rapatkan yang berubah bersama, jauhkan yang tidak.',
         'Satu modul punya satu pintu masuk resmi, dan satu tabel dimiliki tepat satu modul.',
       ),
@@ -1697,9 +1694,9 @@ export const lessons: LessonDraft[] = [
         Diukur sungguhan pada project ini, dari seluruh pernyataan
         impornya:
 
-          berkas TypeScript    : 116
+          file TypeScript      : 116
           sisi ketergantungan  : 337
-          rata-rata per berkas : 2,9 ketergantungan
+          rata-rata per file : 2,9 ketergantungan
 
         FAN-OUT tertinggi (mengimpor paling banyak):
           10  src/content/curriculum/index.ts
@@ -1713,11 +1710,11 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Fan-in tinggi pada berkas kecil yang stabil adalah tanda sehat. Fan-in tinggi pada berkas yang sering berubah adalah masalah.',
+            'Fan-in tinggi pada file kecil yang stabil adalah tanda sehat. Fan-in tinggi pada file yang sering berubah adalah masalah.',
         },
       ),
       p(
-        'Kalimat pada keterangan itu bisa diperiksa, sebab riwayat git memberi tahu seberapa sering sebuah berkas berubah.',
+        'Kalimat pada keterangan itu bisa diperiksa, sebab riwayat git memberi tahu seberapa sering sebuah file berubah.',
       ),
       code(
         'text',
@@ -1736,13 +1733,13 @@ export const lessons: LessonDraft[] = [
           authoring.ts : fan-in 58, berubah 4 kali
           types.ts     : fan-in tinggi, berubah 6 kali
 
-        Berkas dengan fan-in tinggi YANG SERING BERUBAH adalah
+        File dengan fan-in tinggi YANG SERING BERUBAH adalah
         tempat biaya perubahan berlipat: satu perubahan di sana
-        berpotensi menyentuh puluhan berkas.
+        berpotensi menyentuh puluhan file.
         `,
       ),
       p(
-        'Ada satu ukuran coupling lain yang tidak terlihat dari impor sama sekali, yaitu berkas yang selalu berubah bersamaan.',
+        'Ada satu ukuran coupling lain yang tidak terlihat dari impor sama sekali, yaitu file yang selalu berubah bersamaan.',
       ),
       code(
         'text',
@@ -1757,7 +1754,7 @@ export const lessons: LessonDraft[] = [
               src/content/glossary.ts
               src/test/curriculum-integrity.test.ts
 
-        Dua berkas yang selalu berubah bersamaan punya coupling,
+        Dua file yang selalu berubah bersamaan punya coupling,
         terlepas dari apakah ada import di antara keduanya.
 
         Dalam kasus ini coupling-nya WAJAR: test integritas memang
@@ -1766,7 +1763,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Perubahan bersama sering menunjukkan batas yang salah tempat lebih jelas daripada graf impor.',
+            'Perubahan bersama sering menunjukkan batas yang salah tempat lebih jelas daripada import graph.',
         },
       ),
       p(
@@ -1797,19 +1794,19 @@ export const lessons: LessonDraft[] = [
         `
         Gejala coupling yang terlalu tinggi:
 
-          "Menambah satu field menyentuh tujuh berkas"
+          "Menambah satu field menyentuh tujuh file"
           "Test modul A merah karena perubahan di modul B"
           "Tidak bisa menguji ini tanpa menyalakan basis data"
           "Setiap perubahan kecil menuntut perubahan di tiga lapisan"
 
         Yang pertama bisa dihitung: ambil satu perubahan nyata dari
-        riwayat git, lalu hitung berkas yang tersentuh.
+        riwayat git, lalu hitung file yang tersentuh.
 
-        Diukur pada project ini, tertutup transitif berkas dengan
+        Diukur pada project ini, tertutup transitif file dengan
         fan-in tertinggi:
-          82 dari 116 berkas (71%)
+          82 dari 116 file (71%)
 
-        Artinya perubahan pada BENTUK fungsi di berkas itu berpotensi
+        Artinya perubahan pada BENTUK fungsi di file itu berpotensi
         menyentuh 71% codebase — meski perubahan yang bersifat
         MENAMBAH tidak menyentuh satu pun.
         `,
@@ -1874,17 +1871,17 @@ export const lessons: LessonDraft[] = [
           [
             'Menilai coupling dari struktur direktori',
             'Kelihatan dari susunannya',
-            'Diukur, graf impor yang sesungguhnya sering berbeda dari yang terlihat di direktori',
+            'Diukur, import graph yang sesungguhnya sering berbeda dari yang terlihat di direktori',
           ],
           [
             'Menganggap fan-in tinggi selalu buruk',
             'Banyak yang bergantung padanya',
-            'Fan-in tinggi pada berkas kecil yang STABIL adalah tanda sehat. Yang berbahaya adalah yang sering berubah',
+            'Fan-in tinggi pada file kecil yang STABIL adalah tanda sehat. Yang berbahaya adalah yang sering berubah',
           ],
           [
             'Mengabaikan coupling yang tidak lewat import',
             'Tidak ada import berarti tidak terkait',
-            'Diukur dari git, dua berkas berubah bersamaan 60% dari waktunya tanpa satu pun import',
+            'Diukur dari git, dua file berubah bersamaan 60% dari waktunya tanpa satu pun import',
           ],
           [
             'Membiarkan siklus karena "toh jalan"',
@@ -1904,7 +1901,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Ukuran yang paling berguna dari semuanya juga yang paling sederhana, dan ia tidak memerlukan alat sama sekali. Ambil satu perubahan yang baru saja kamu lakukan, hitung berapa berkas yang tersentuh, lalu tanyakan apakah jumlahnya masuk akal untuk perubahan sebesar itu. Bila menambah satu field menyentuh tujuh berkas, batasnya berada di tempat yang salah, dan itu berlaku terlepas dari sekelihatan rapi apa pun strukturnya.',
+        'Ukuran yang paling berguna dari semuanya juga yang paling sederhana, dan ia tidak memerlukan alat sama sekali. Ambil satu perubahan yang baru saja kamu lakukan, hitung berapa file yang tersentuh, lalu tanyakan apakah jumlahnya masuk akal untuk perubahan sebesar itu. Bila menambah satu field menyentuh tujuh file, batasnya berada di tempat yang salah, dan itu berlaku terlepas dari sekelihatan rapi apa pun strukturnya.',
       ),
       references(
         {
@@ -1962,12 +1959,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'dependency (ketergantungan)',
           meaning:
-            'Hubungan ketika sebuah bagian membutuhkan bagian lain untuk bekerja, biasanya terlihat sebagai baris impor di bagian atas berkas. Dibaca "dipendensi". Arah ketergantungan adalah arah panah dari yang membutuhkan menuju yang dibutuhkan. Cara membacanya sederhana, kalau berkas A menulis `import { x } from "./b"`, maka A bergantung pada B, dan panahnya menunjuk dari A ke B. Arah inilah yang menentukan siapa bisa rusak gara-gara siapa, yaitu mengubah B berpotensi merusak A, tetapi mengubah A tidak pernah merusak B.',
+            'Hubungan ketika sebuah bagian membutuhkan bagian lain untuk bekerja, biasanya terlihat sebagai baris impor di bagian atas file. Dibaca "dipendensi". Arah ketergantungan adalah arah panah dari yang membutuhkan menuju yang dibutuhkan. Cara membacanya sederhana, kalau file A menulis `import { x } from "./b"`, maka A bergantung pada B, dan panahnya menunjuk dari A ke B. Arah inilah yang menentukan siapa bisa rusak gara-gara siapa, yaitu mengubah B berpotensi merusak A, tetapi mengubah A tidak pernah merusak B.',
         },
         {
           term: 'dependency rule (aturan ketergantungan)',
           meaning:
-            'Aturan yang menetapkan bahwa ketergantungan hanya boleh mengalir ke satu arah, biasanya dari luar ke dalam atau dari atas ke bawah. Lapisan yang lebih dalam tidak boleh tahu apa pun tentang lapisan yang lebih luar. Wujud konkretnya, berkas `layanan.ts` boleh menulis `import` dari `penyimpanan.ts`, tetapi `penyimpanan.ts` tidak boleh sekali pun menulis `import` dari `layanan.ts`. Aturan sesederhana ini yang membuat lapisan benar-benar berguna, bukan sekadar nama folder yang kelihatan rapi.',
+            'Aturan yang menetapkan bahwa ketergantungan hanya boleh mengalir ke satu arah, biasanya dari luar ke dalam atau dari atas ke bawah. Lapisan yang lebih dalam tidak boleh tahu apa pun tentang lapisan yang lebih luar. Wujud konkretnya, file `layanan.ts` boleh menulis `import` dari `penyimpanan.ts`, tetapi `penyimpanan.ts` tidak boleh sekali pun menulis `import` dari `layanan.ts`. Aturan sesederhana ini yang membuat lapisan benar-benar berguna, bukan sekadar nama folder yang kelihatan rapi.',
         },
         {
           term: 'domain (domain)',
@@ -1977,7 +1974,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'infrastructure (infrastruktur)',
           meaning:
-            'Bagian kode yang bicara dengan dunia luar, yaitu database, jaringan, berkas, antrean, layanan pihak ketiga. Dibaca "infrastraktur". Ciri khasnya adalah ia berisi detail teknologi yang bisa diganti tanpa mengubah arti bisnisnya, misalnya berganti dari PostgreSQL ke MySQL. Cara mengenalinya cepat, kalau sebuah berkas mengimpor sesuatu yang namanya merek teknologi, misalnya `@prisma/client`, `ioredis`, atau `nodemailer`, berkas itu berada di lapisan infrastruktur.',
+            'Bagian kode yang bicara dengan dunia luar, yaitu database, jaringan, file, antrean, layanan pihak ketiga. Dibaca "infrastraktur". Ciri khasnya adalah ia berisi detail teknologi yang bisa diganti tanpa mengubah arti bisnisnya, misalnya berganti dari PostgreSQL ke MySQL. Cara mengenalinya cepat, kalau sebuah file mengimpor sesuatu yang namanya merek teknologi, misalnya `@prisma/client`, `ioredis`, atau `nodemailer`, file itu berada di lapisan infrastruktur.',
         },
         {
           term: 'leaky abstraction',
@@ -2060,7 +2057,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Modul Pesanan',
-            'Berkas dalam modul Pembayaran',
+            'File dalam modul Pembayaran',
             'Tidak boleh',
             'Melewati pintu resmi berarti mengikat diri pada isi yang seharusnya bebas berubah',
           ],
@@ -2170,7 +2167,7 @@ export const lessons: LessonDraft[] = [
         {
           filename: 'src/pengguna/penyimpanan.ts',
           caption:
-            'Pengetahuan tentang kode error Prisma berhenti di satu berkas, bukan menyebar ke seluruh aplikasi.',
+            'Pengetahuan tentang kode error Prisma berhenti di satu file, bukan menyebar ke seluruh aplikasi.',
         },
       ),
       callout(
@@ -2199,13 +2196,13 @@ export const lessons: LessonDraft[] = [
           [
             'Empat atau lebih dengan pemetaan di tiap batas',
             'Aturan bisnis yang rumit dan berumur panjang',
-            'Banyak berkas yang isinya menyalin data dari satu bentuk ke bentuk hampir sama',
+            'Banyak file yang isinya menyalin data dari satu bentuk ke bentuk hampir sama',
           ],
         ],
         'Lapisan yang tidak punya alasan berbeda untuk berubah hanya menambah perjalanan tanpa menambah kebebasan.',
       ),
       p(
-        'Uji sederhananya begini. Untuk setiap lapisan tanyakan **apa yang bisa berubah di sini tanpa memaksa lapisan lain ikut berubah**. Kalau jawabannya kosong, lapisan itu tidak memberi kebebasan apa pun dan hanya menambah satu berkas yang harus dibuka.',
+        'Uji sederhananya begini. Untuk setiap lapisan tanyakan **apa yang bisa berubah di sini tanpa memaksa lapisan lain ikut berubah**. Kalau jawabannya kosong, lapisan itu tidak memberi kebebasan apa pun dan hanya menambah satu file yang harus dibuka.',
       ),
 
       h2('Menegakkan arah, bukan sekadar menyepakatinya'),
@@ -2286,7 +2283,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dua belas baris pertama mengikuti arah yang diharapkan. Satu baris tidak.' },
       ),
       p(
-        'Satu sisi yang melawan arah itu bisa ditemukan tepat berkasnya, dan itulah nilai mengukur alih-alih menebak.',
+        'Satu sisi yang melawan arah itu bisa ditemukan tepat file-nya, dan itulah nilai mengukur alih-alih menebak.',
       ),
       code(
         'text',
@@ -2326,7 +2323,7 @@ export const lessons: LessonDraft[] = [
         paling banyak dipakai, dan karena itu paling mahal diubah.
 
         Diukur pada project ini:
-          src/lib/curriculum/authoring.ts -> 82 dari 116 berkas (71%)
+          src/lib/curriculum/authoring.ts -> 82 dari 116 file (71%)
           bergantung padanya secara transitif
         `,
       ),
@@ -2412,13 +2409,13 @@ export const lessons: LessonDraft[] = [
         penyimpangannya baru terlihat secara kebetulan.
 
         Diukur pada project ini, fitness function yang dijalankan
-        terhadap graf impornya:
+        terhadap import graph-nya:
 
           GAGAL  lib tidak boleh bergantung pada content (1)
           LULUS  components tidak boleh bergantung pada app
           LULUS  content tidak boleh bergantung pada components
           GAGAL  tidak ada siklus ketergantungan (3)
-          LULUS  tidak ada berkas di atas 400 KB
+          LULUS  tidak ada file di atas 400 KB
 
         Lima aturan, tiga puluh baris kode, dan hasilnya langsung
         bisa ditindaklanjuti.
@@ -2526,7 +2523,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'adapter',
           meaning:
-            'Kode yang memenuhi sebuah port dengan teknologi tertentu, misalnya adapter PostgreSQL untuk port penyimpanan pesanan. Dibaca "adapter". Ini stekernya, yaitu benda yang bentuknya menyesuaikan lubang lalu menyambungkannya ke sumber yang sesungguhnya. Adapter adalah tempat sah satu-satunya bagi detail teknologi, sehingga hanya berkas adapter yang boleh mengimpor `@prisma/client`. Mengganti teknologi berarti menulis adapter baru tanpa menyentuh satu baris pun di domain.',
+            'Kode yang memenuhi sebuah port dengan teknologi tertentu, misalnya adapter PostgreSQL untuk port penyimpanan pesanan. Dibaca "adapter". Ini stekernya, yaitu benda yang bentuknya menyesuaikan lubang lalu menyambungkannya ke sumber yang sesungguhnya. Adapter adalah tempat sah satu-satunya bagi detail teknologi, sehingga hanya file adapter yang boleh mengimpor `@prisma/client`. Mengganti teknologi berarti menulis adapter baru tanpa menyentuh satu baris pun di domain.',
         },
         {
           term: 'dependency injection (penyuntikan ketergantungan)',
@@ -2536,17 +2533,17 @@ export const lessons: LessonDraft[] = [
         {
           term: 'composition root',
           meaning:
-            'Satu tempat di ujung aplikasi tempat semua bagian nyata dirakit menjadi satu, biasanya berkas yang menyalakan server seperti `server.ts` atau `main.ts`. Dibaca "komposisyen rut", artinya akar perakitan. Inilah satu-satunya tempat yang boleh tahu semua teknologi sekaligus, dan karena itu ia juga satu-satunya tempat yang harus diubah saat sebuah teknologi diganti. Dalam analogi colokan, ini momen ketika seseorang benar-benar mencolokkan steker ke lubangnya.',
+            'Satu tempat di ujung aplikasi tempat semua bagian nyata dirakit menjadi satu, biasanya file yang menyalakan server seperti `server.ts` atau `main.ts`. Dibaca "komposisyen rut", artinya akar perakitan. Inilah satu-satunya tempat yang boleh tahu semua teknologi sekaligus, dan karena itu ia juga satu-satunya tempat yang harus diubah saat sebuah teknologi diganti. Dalam analogi colokan, ini momen ketika seseorang benar-benar mencolokkan steker ke lubangnya.',
         },
         {
           term: 'test double',
           meaning:
-            'Pengganti sebuah ketergantungan saat pengujian, misalnya penyimpanan tiruan yang menyimpan data di memori alih-alih di PostgreSQL. Dibaca "test dabel", istilahnya diambil dari kata stunt double yaitu pemeran pengganti di film. Kemudahan membuat test double adalah penanda paling jujur bahwa pembalikan ketergantungan sudah berhasil, karena ia hanya mudah kalau ketergantungannya memang datang dari luar lewat parameter.',
+            'Pengganti sebuah ketergantungan saat pengujian, misalnya penyimpanan tiruan yang menyimpan data di memori alih-alih di PostgreSQL. Dibaca "test dabel", istilahnya diambil dari kata stunt double yaitu pemeran pengganti di film. Kemudahan membuat test double adalah penanda paling jujur bahwa dependency inversion sudah berhasil, karena ia hanya mudah kalau ketergantungannya memang datang dari luar lewat parameter.',
         },
         {
           term: 'anti-corruption layer',
           meaning:
-            'Lapisan penerjemah di batas dengan sistem luar yang bentuk datanya tidak kamu kendalikan, misalnya API pihak ketiga atau sistem lama. Diterjemahkan bebas menjadi lapisan penangkal pencemaran. Fungsinya menjaga istilah dan bentuk data asing tidak merembes masuk ke dalam domain. Contohnya, API ekspedisi mengembalikan field bernama `cust_nm` dan `dest_zip`. Tanpa lapisan ini, nama aneh itu ikut menyebar ke seluruh aplikasimu. Dengan lapisan ini, ia berhenti di satu berkas dan diterjemahkan menjadi `namaPenerima` dan `kodePos`. Sering disingkat ACL, dan berbeda dari ACL yang berarti daftar hak akses.',
+            'Lapisan penerjemah di batas dengan sistem luar yang bentuk datanya tidak kamu kendalikan, misalnya API pihak ketiga atau sistem lama. Diterjemahkan bebas menjadi lapisan penangkal pencemaran. Fungsinya menjaga istilah dan bentuk data asing tidak merembes masuk ke dalam domain. Contohnya, API ekspedisi mengembalikan field bernama `cust_nm` dan `dest_zip`. Tanpa lapisan ini, nama aneh itu ikut menyebar ke seluruh aplikasimu. Dengan lapisan ini, ia berhenti di satu file dan diterjemahkan menjadi `namaPenerima` dan `kodePos`. Sering disingkat ACL, dan berbeda dari ACL yang berarti daftar hak akses.',
         },
       ),
 
@@ -2585,7 +2582,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Wujud konkretnya di TypeScript'),
       p(
-        'Prakteknya jauh lebih sederhana daripada namanya. Yang dibutuhkan hanya tiga berkas, dan tidak satu pun memerlukan library tambahan.',
+        'Prakteknya jauh lebih sederhana daripada namanya. Yang dibutuhkan hanya tiga file, dan tidak satu pun memerlukan library tambahan.',
       ),
       code(
         'ts',
@@ -2607,7 +2604,7 @@ export const lessons: LessonDraft[] = [
         {
           filename: 'src/pesanan/domain.ts',
           caption:
-            'Berkas ini tidak mengimpor apa pun. Itulah tandanya ia benar-benar berada di lapisan paling dalam.',
+            'File ini tidak mengimpor apa pun. Itulah tandanya ia benar-benar berada di lapisan paling dalam.',
         },
       ),
       code(
@@ -2669,7 +2666,7 @@ export const lessons: LessonDraft[] = [
         {
           filename: 'src/pesanan/penyimpanan-prisma.ts',
           caption:
-            'Satu-satunya berkas di modul ini yang tahu Prisma ada, dan satu-satunya yang tahu nama kolom.',
+            'Satu-satunya file di modul ini yang tahu Prisma ada, dan satu-satunya yang tahu nama kolom.',
         },
       ),
       p(
@@ -2678,7 +2675,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Merakitnya di satu tempat'),
       p(
-        'Setelah semua bagian berdiri sendiri, ada satu tempat yang merakitnya. Tempat itu adalah composition root, dan ia biasanya berkas yang menyalakan aplikasi.',
+        'Setelah semua bagian berdiri sendiri, ada satu tempat yang merakitnya. Tempat itu adalah composition root, dan ia biasanya file yang menyalakan aplikasi.',
       ),
       code(
         'ts',
@@ -2708,7 +2705,7 @@ export const lessons: LessonDraft[] = [
         {
           filename: 'src/server.ts',
           caption:
-            'Mengganti PostgreSQL dengan penyimpanan lain berarti mengubah satu baris di berkas ini.',
+            'Mengganti PostgreSQL dengan penyimpanan lain berarti mengubah satu baris di file ini.',
         },
       ),
 
@@ -2768,7 +2765,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kapan teknik ini justru berlebihan'),
       p(
-        'Membalik ketergantungan punya harga, yaitu satu berkas interface tambahan, satu fungsi penerjemah, dan satu lapisan lagi yang harus dibuka saat menelusuri alur. Untuk sebagian kode, harga itu lebih besar daripada manfaatnya.',
+        'Membalik ketergantungan punya harga, yaitu satu file interface tambahan, satu fungsi penerjemah, dan satu lapisan lagi yang harus dibuka saat menelusuri alur. Untuk sebagian kode, harga itu lebih besar daripada manfaatnya.',
       ),
       table(
         ['Situasi', 'Balik ketergantungannya?', 'Alasan'],
@@ -2781,7 +2778,7 @@ export const lessons: LessonDraft[] = [
           [
             'Endpoint yang hanya mengambil daftar lalu menampilkannya',
             'Tidak',
-            'Tidak ada aturan yang perlu dilindungi. Interface hanya menambah berkas',
+            'Tidak ada aturan yang perlu dilindungi. Interface hanya menambah file',
           ],
           [
             'Panggilan ke layanan luar yang bisa gagal atau berbayar',
@@ -2810,7 +2807,7 @@ export const lessons: LessonDraft[] = [
       h2('Rangkuman'),
       ul(
         'Membalik ketergantungan berarti domain memiliki kesepakatan bentuknya, dan teknologi yang menyesuaikan diri.',
-        'Wujudnya tiga berkas, yaitu bentuk data domain beserta port-nya, layanan yang menerimanya, dan adapter yang memenuhinya.',
+        'Wujudnya tiga file, yaitu bentuk data domain beserta port-nya, layanan yang menerimanya, dan adapter yang memenuhinya.',
         'Adapter menerjemahkan bentuk tabel menjadi bentuk domain, sehingga kolom baru tidak otomatis bocor ke mana-mana.',
         'Composition root adalah satu-satunya tempat yang boleh tahu semua teknologi sekaligus.',
         'Manfaat yang paling terasa bukan mengganti database, melainkan test cepat dan pintu masuk baru tanpa menyalin logika.',
@@ -2881,7 +2878,7 @@ export const lessons: LessonDraft[] = [
           id: PesananId,
         ): Promise<HasilPembatalan> {
           // seluruh aturan bisnis di sini, tanpa satu pun
-          // pengetahuan tentang SQL, HTTP, atau berkas
+          // pengetahuan tentang SQL, HTTP, atau file
         }
 
         // Lapisan luar yang MEMENUHI kontrak itu:
@@ -2925,7 +2922,7 @@ export const lessons: LessonDraft[] = [
              Membaca kode menjadi: lihat antarmuka, cari siapa yang
              memenuhinya, baru baca implementasinya.
 
-          2. Lebih banyak berkas
+          2. Lebih banyak file
              Satu kemampuan kini menjadi antarmuka, implementasi,
              dan tempat keduanya disambungkan.
 
@@ -2957,7 +2954,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Uji sederhananya: bisakah antarmuka ini dipenuhi oleh berkas JSON? Bila tidak, ia belum dibalik.',
+            'Uji sederhananya: bisakah antarmuka ini dipenuhi oleh file JSON? Bila tidak, ia belum dibalik.',
         },
       ),
       p('Kesalahan kedua bersifat cakupan, yaitu membalik segalanya termasuk yang tidak perlu.'),
@@ -2967,7 +2964,7 @@ export const lessons: LessonDraft[] = [
         Yang PANTAS dibalik:
           - hal yang berbeda antara produksi dan test
           - hal yang mungkin diganti: penyedia pembayaran, penyimpanan
-            berkas, pengirim surel
+            file, pengirim email
           - hal yang membuat logika tidak bisa diuji sendiri
 
         Yang TIDAK pantas dibalik:
@@ -3032,12 +3029,12 @@ export const lessons: LessonDraft[] = [
           [
             'Menganggap pembalikan menjamin bisa ganti implementasi',
             'Antarmukanya kan ada',
-            'Hanya bila antarmukanya ditulis dengan kata domain. Uji: bisakah dipenuhi oleh berkas JSON?',
+            'Hanya bila antarmukanya ditulis dengan kata domain. Uji: bisakah dipenuhi oleh file JSON?',
           ],
         ],
       ),
       p(
-        'Bentuk pembalikan yang paling sering benar juga yang paling sederhana, yaitu mengubah impor menjadi parameter. Ia tidak memerlukan antarmuka, tidak memerlukan kerangka kerja, dan langsung membuat fungsinya bisa diuji dengan data apa pun. Baru ketika parameter itu ternyata berupa kemampuan dan bukan data, antarmuka menjadi bentuk yang tepat.',
+        'Bentuk pembalikan yang paling sering benar juga yang paling sederhana, yaitu mengubah impor menjadi parameter. Ia tidak memerlukan antarmuka, tidak memerlukan framework, dan langsung membuat fungsinya bisa diuji dengan data apa pun. Baru ketika parameter itu ternyata berupa kemampuan dan bukan data, antarmuka menjadi bentuk yang tepat.',
       ),
       references(
         {
@@ -3135,7 +3132,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Layanan terpisah tetapi rilisnya harus barengan',
-            'Pemisahannya di tingkat berkas saja, sedangkan ketergantungannya tidak ikut terpisah',
+            'Pemisahannya di tingkat file saja, sedangkan ketergantungannya tidak ikut terpisah',
           ],
           [
             'Satu orang menjadi satu-satunya yang paham sebuah bagian',
@@ -3315,7 +3312,7 @@ export const lessons: LessonDraft[] = [
         terpisah dari cara ia ditampilkan, dan keduanya memakai
         satu lapisan alat bersama.
 
-        Dan berkas yang paling banyak diimpor:
+        Dan file yang paling banyak diimpor:
           58  src/lib/curriculum/authoring.ts
           49  src/lib/content/builders.ts
 
@@ -3389,7 +3386,7 @@ export const lessons: LessonDraft[] = [
           2 tim   -> masih wajar untuk sebagian fitur
           3+ tim  -> batasnya memotong tempat yang salah
 
-        Dan sinyal yang sama pada tingkat berkas, diukur dari
+        Dan sinyal yang sama pada tingkat file, diukur dari
         riwayat git project ini:
 
           3x bersama (50% dari perubahan yang lebih jarang)
@@ -3400,7 +3397,7 @@ export const lessons: LessonDraft[] = [
               src/content/glossary.ts
               src/test/curriculum-integrity.test.ts
 
-        Berkas yang selalu berubah bersamaan menunjukkan batas
+        File yang selalu berubah bersamaan menunjukkan batas
         yang mungkin salah tempat. Pada tingkat tim, angkanya
         adalah berapa tim yang harus setuju untuk satu perubahan.
         `,
@@ -3533,7 +3530,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'accidental complexity (kerumitan yang tidak perlu)',
           meaning:
-            'Kerumitan yang berasal dari cara kita menyelesaikan masalah, bukan dari masalahnya sendiri. Dibaca "aksidental komplesiti". Lawannya adalah essential complexity, yaitu kerumitan yang memang melekat pada masalahnya dan tidak bisa dihilangkan siapa pun. Contoh pembedanya, menghitung pajak progresif memang rumit secara alami dan itu essential. Butuh membuka tujuh berkas hanya untuk menemukan di mana pajak itu dihitung adalah kerumitan yang kita tambahkan sendiri, dan itu accidental. Yang pertama harus diterima, yang kedua harus dikurangi.',
+            'Kerumitan yang berasal dari cara kita menyelesaikan masalah, bukan dari masalahnya sendiri. Dibaca "aksidental komplesiti". Lawannya adalah essential complexity, yaitu kerumitan yang memang melekat pada masalahnya dan tidak bisa dihilangkan siapa pun. Contoh pembedanya, menghitung pajak progresif memang rumit secara alami dan itu essential. Butuh membuka tujuh file hanya untuk menemukan di mana pajak itu dihitung adalah kerumitan yang kita tambahkan sendiri, dan itu accidental. Yang pertama harus diterima, yang kedua harus dikurangi.',
         },
         {
           term: 'golden hammer',
@@ -3581,7 +3578,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '**God object**',
-            'Ada satu berkas yang muncul di hampir setiap pull request dan sering konflik',
+            'Ada satu file yang muncul di hampir setiap pull request dan sering konflik',
             'Pecah menurut alasan berubahnya, bukan menurut panjangnya. Sub-bab 1.4',
           ],
           [
@@ -3619,7 +3616,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Terlalu banyak batas, yaitu lapisan yang tidak berbuat apa-apa',
-          body: 'Berawal dari niat baik juga, yaitu meniru susunan yang dilihat di materi arsitektur. Hasilnya lima lapisan yang isinya memanggil lapisan berikutnya dengan data yang sama. Gejalanya khas yaitu menelusuri satu permintaan berarti membuka tujuh berkas dan tidak satu pun berisi keputusan. Penawarnya adalah menghapus lapisan yang tidak punya alasan berbeda untuk berubah.',
+          body: 'Berawal dari niat baik juga, yaitu meniru susunan yang dilihat di materi arsitektur. Hasilnya lima lapisan yang isinya memanggil lapisan berikutnya dengan data yang sama. Gejalanya khas yaitu menelusuri satu permintaan berarti membuka tujuh file dan tidak satu pun berisi keputusan. Penawarnya adalah menghapus lapisan yang tidak punya alasan berbeda untuk berubah.',
         },
       ),
       compare(
@@ -3643,8 +3640,8 @@ export const lessons: LessonDraft[] = [
             export const ambil = (id) => db.pesanan.findUnique({ where: { id } });
           `,
           notes: [
-            'Empat berkas tanpa satu pun keputusan di dalamnya',
-            'Menambah satu field berarti menyentuh lima berkas',
+            'Empat file tanpa satu pun keputusan di dalamnya',
+            'Menambah satu field berarti menyentuh lima file',
             'Tidak ada satu pun yang bisa berubah tanpa yang lain ikut berubah',
           ],
         },
@@ -3676,7 +3673,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Perhatikan bahwa kolom kanan justru **lebih sedikit** berkasnya daripada kolom kiri, sekaligus lebih banyak isinya. Jumlah lapisan bukan ukuran kualitas. Yang menjadi ukuran adalah apakah setiap lapisan memegang keputusan yang benar-benar miliknya.',
+        'Perhatikan bahwa kolom kanan justru **lebih sedikit** file-nya daripada kolom kiri, sekaligus lebih banyak isinya. Jumlah lapisan bukan ukuran kualitas. Yang menjadi ukuran adalah apakah setiap lapisan memegang keputusan yang benar-benar miliknya.',
       ),
       callout(
         'warning',
@@ -3689,8 +3686,8 @@ export const lessons: LessonDraft[] = [
         'Lima pertanyaan berikut bisa dijawab dengan membaca kode selama sepuluh menit, dan sudah cukup untuk menemukan sebagian besar anti-pola di atas sebelum ia mengeras.',
       ),
       ol(
-        'Kalau aku menghapus satu modul, berapa banyak berkas di luar modul itu yang ikut rusak. Angka besar berarti pintu masuknya terlalu lebar.',
-        'Berkas mana yang paling sering muncul di riwayat perubahan. Berkas itu kandidat god object atau kandidat batas yang salah.',
+        'Kalau aku menghapus satu modul, berapa banyak file di luar modul itu yang ikut rusak. Angka besar berarti pintu masuknya terlalu lebar.',
+        'File mana yang paling sering muncul di riwayat perubahan. File itu kandidat god object atau kandidat batas yang salah.',
         'Ada tabel yang ditulis lebih dari satu modul? Kalau ya, tabel itu sudah menjadi kontrak publik tanpa pernah diputuskan.',
         'Ada lapisan yang seluruh isinya hanya meneruskan? Kalau ya, ia tidak membeli kebebasan apa pun.',
         'Ada komponen yang dipasang tanpa pernah diukur manfaatnya? Kalau ya, ia menambah bagian yang bisa rusak tanpa imbalan.',
@@ -3699,7 +3696,7 @@ export const lessons: LessonDraft[] = [
         'bash',
         `
         # Pertanyaan kedua bisa dijawab langsung dari riwayat git.
-        # Berkas yang paling sering berubah adalah kandidat terkuat untuk diperiksa.
+        # File yang paling sering berubah adalah kandidat terkuat untuk diperiksa.
 
         git log --since="6 months ago" --name-only --pretty=format: \\
           | grep -E '^src/' \\
@@ -3710,11 +3707,11 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Bukan vonis, melainkan daftar tempat yang pantas dibaca ulang. Berkas rute memang wajar sering berubah.',
+            'Bukan vonis, melainkan daftar tempat yang pantas dibaca ulang. File rute memang wajar sering berubah.',
         },
       ),
       p(
-        'Hasil perintah itu perlu dibaca dengan hati-hati. Berkas yang sering berubah tidak otomatis bermasalah, karena sebagian bagian memang wajar sering disentuh. Yang menjadi sinyal adalah ketika berkas yang **seharusnya stabil** justru berada di urutan atas, misalnya berkas konfigurasi bersama atau berkas berisi tipe yang dipakai semua modul.',
+        'Hasil perintah itu perlu dibaca dengan hati-hati. File yang sering berubah tidak otomatis bermasalah, karena sebagian bagian memang wajar sering disentuh. Yang menjadi sinyal adalah ketika file yang **seharusnya stabil** justru berada di urutan atas, misalnya file konfigurasi bersama atau file berisi tipe yang dipakai semua modul.',
       ),
 
       h2('Rangkuman'),
@@ -3738,12 +3735,12 @@ export const lessons: LessonDraft[] = [
         Tidak ada batas yang jelas; segalanya mengimpor segalanya.
 
         Tandanya bisa dihitung:
-          - rata-rata fan-out per berkas tinggi
+          - rata-rata fan-out per file tinggi
           - banyak siklus ketergantungan
           - tidak ada sisi yang bisa dikelompokkan per lapisan
 
         Diukur sungguhan pada project ini sebagai pembanding:
-          116 berkas, 337 sisi -> rata-rata 2,9 per berkas
+          116 file, 337 sisi -> rata-rata 2,9 per file
           siklus ditemukan     : 3, seluruhnya pasangan
                                  halaman-server dan komponen-klien
           sisi per lapisan     : 12 dari 13 kelompok mengikuti arah
@@ -3755,7 +3752,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Anti-pola kedua adalah objek dewa, yaitu satu berkas yang tahu terlalu banyak dan karena itu disentuh setiap perubahan.',
+        'Anti-pola kedua adalah god object, yaitu satu file yang tahu terlalu banyak dan karena itu disentuh setiap perubahan.',
       ),
       code(
         'text',
@@ -3770,13 +3767,13 @@ export const lessons: LessonDraft[] = [
             4x  authoring.ts
             6x  src/lib/content/types.ts
 
-        Fan-in tinggi SAJA bukan objek dewa. Yang membuatnya objek
+        Fan-in tinggi SAJA bukan god object. Yang membuatnya objek
         dewa adalah fan-in tinggi DITAMBAH sering berubah DITAMBAH
         berubah karena alasan yang berbeda-beda.
 
         Di sini, authoring.ts punya fan-in 58 dan hanya berubah 4
         kali, dan perubahannya bersifat MENAMBAH kemampuan. Itu
-        bentuk yang sehat: ia kernel bersama, bukan objek dewa.
+        bentuk yang sehat: ia kernel bersama, bukan god object.
         `,
       ),
       p(
@@ -3795,7 +3792,7 @@ export const lessons: LessonDraft[] = [
 
         // Uji penghapusan: bila kelas ini dihapus dan pemanggilnya
         // memakai repo langsung, apa yang hilang?
-        //   -> tidak ada. Ia hanya menambah satu berkas untuk dibaca.
+        //   -> tidak ada. Ia hanya menambah satu file untuk dibaca.
 
         // Lapisan berbayar bila ia MENAMBAH sesuatu:
         export async function batalkanPesanan(repo: RepoPesanan, id: string) {
@@ -3870,14 +3867,14 @@ export const lessons: LessonDraft[] = [
         'text',
         `
         Diukur sungguhan pada project ini, fitness function yang
-        dijalankan terhadap graf impornya:
+        dijalankan terhadap import graph-nya:
 
           GAGAL  lib tidak boleh bergantung pada content (1)
                  src/lib/curriculum/queries.ts -> src/content/curriculum/index.ts
           LULUS  components tidak boleh bergantung pada app
           LULUS  content tidak boleh bergantung pada components
           GAGAL  tidak ada siklus ketergantungan (3)
-          LULUS  tidak ada berkas di atas 400 KB
+          LULUS  tidak ada file di atas 400 KB
 
         Tiga aturan gagal. Tidak satu pun dari ketiganya sengaja
         dilanggar; ketiganya menyelinap masuk karena tidak ada yang
@@ -3894,7 +3891,7 @@ export const lessons: LessonDraft[] = [
 
         Aturan "tidak ada import paket luar di src/content" ditulis
         dengan mencocokkan teks "import ... from" di MANA SAJA dalam
-        berkas. Hasilnya, diukur:
+        file. Hasilnya, diukur:
 
           aturan NAIF  : 259 "pelanggaran"
           aturan BENAR : 0 pelanggaran
@@ -3921,7 +3918,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menambah lapisan yang hanya meneruskan',
             'Biar terpisah rapi',
-            'Uji penghapusan: bila dihapus, tidak ada kerumitan yang hilang. Ia hanya berkas tambahan untuk dibaca',
+            'Uji penghapusan: bila dihapus, tidak ada kerumitan yang hilang. Ia hanya file tambahan untuk dibaca',
           ],
           [
             'Memecah menjadi layanan dengan basis data bersama',
@@ -3934,9 +3931,9 @@ export const lessons: LessonDraft[] = [
             'Biayanya dibayar tiap hari oleh setiap pembaca. Hitung implementasinya sebelum membuat antarmuka',
           ],
           [
-            'Menganggap fan-in tinggi selalu objek dewa',
+            'Menganggap fan-in tinggi selalu god object',
             'Banyak yang bergantung padanya',
-            'Diukur, `authoring.ts` fan-in 58 dan hanya berubah 4 kali secara aditif. Itu kernel, bukan objek dewa',
+            'Diukur, `authoring.ts` fan-in 58 dan hanya berubah 4 kali secara aditif. Itu kernel, bukan god object',
           ],
           [
             'Menulis aturan arsitektur hanya di dokumen',

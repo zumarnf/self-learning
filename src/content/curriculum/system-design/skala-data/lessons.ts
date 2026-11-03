@@ -130,7 +130,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Laju tulis sangat tinggi dan datanya deret waktu?',
-            'Kolom lebar',
+            'Wide-column',
             'Dirancang untuk penulisan berurutan yang sangat banyak',
           ],
           [
@@ -213,7 +213,7 @@ export const lessons: LessonDraft[] = [
       p(
         'Baris terakhir pada catatan kanan itu adalah pertukarannya. Menyalin nama kategori ke dalam tiap produk membuat pembacaan menjadi satu operasi, dan sekaligus berarti mengganti nama sebuah kategori harus memperbarui semua produk yang memuatnya. Ini denormalisasi, dan itu dibahas tuntas di sub-bab [denormalisasi dan summary table](/kelas/system-design/skala-data/denormalisasi).',
       ),
-      h2('Kolom lebar'),
+      h2('Wide-column'),
       p(
         'Dirancang untuk laju penulisan yang sangat tinggi pada data yang datang berurutan menurut waktu. Datanya ditata berdasarkan kunci partisi lalu diurutkan di dalam partisi itu, sehingga membaca sebuah rentang di dalam satu partisi menjadi sangat cepat.',
       ),
@@ -255,9 +255,9 @@ export const lessons: LessonDraft[] = [
             'Butuh transaksi dan batasan yang ditegakkan',
           ],
           ['Sesi dan cache', 'Redis', 'Akses berdasarkan kunci, dan boleh hilang'],
-          ['Berkas dan gambar', 'Object storage', 'Besar, dan tidak perlu ditanyai'],
+          ['File dan gambar', 'Object storage', 'Besar, dan tidak perlu ditanyai'],
           ['Indeks pencarian', 'Mesin pencari', 'Peringkat dan pencocokan teks'],
-          ['Riwayat pesan', 'Kolom lebar', 'Tulis sangat banyak, baca per percakapan'],
+          ['Riwayat pesan', 'Wide-column', 'Tulis sangat banyak, baca per percakapan'],
           ['Peristiwa untuk analitik', 'Penyimpanan kolom', 'Agregasi atas data yang sangat besar'],
         ],
       ),
@@ -562,7 +562,7 @@ export const lessons: LessonDraft[] = [
 
   written(
     'naik-kelas-atau-menambah-mesin',
-    'Naik Kelas atau Menambah Mesin',
+    'Vertical Scaling atau Horizontal Scaling',
     19,
     'Kenapa memperbesar satu mesin hampir selalu dicoba lebih dulu, dan di mana batasnya.',
     [
@@ -587,7 +587,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'connection pool',
           meaning:
-            'Sekumpulan sambungan basis data yang dibuka sekali lalu dipakai bergantian oleh banyak permintaan. Dibaca "koneksyen pul". Tanpa kolam, tiap permintaan membuka sambungan baru, dan pembukaan sambungan jauh lebih mahal daripada query yang dijalankannya.',
+            'Sekumpulan sambungan basis data yang dibuka sekali lalu dipakai bergantian oleh banyak permintaan. Dibaca "koneksyen pul". Tanpa pool, tiap permintaan membuka sambungan baru, dan pembukaan sambungan jauh lebih mahal daripada query yang dijalankannya.',
         },
         {
           term: 'IOPS',
@@ -613,7 +613,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kenapa vertikal dicoba lebih dulu'),
       table(
-        ['', 'Naik kelas mesin', 'Menambah mesin'],
+        ['', 'Memperbesar mesin', 'Menambah mesin'],
         [
           ['Perubahan kode', 'Tidak ada', 'Perlu, dan bisa besar'],
           ['Transaksi lintas data', 'Tetap seperti biasa', 'Menjadi sulit atau mustahil'],
@@ -626,7 +626,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Empat baris pertama adalah alasan sesungguhnya. Naik kelas mesin tidak mengambil apa pun darimu, sedangkan menambah mesin mengambil transaksi, join, dan batasan basis data sekaligus. Ketiganya adalah hal yang selama ini kamu andalkan tanpa memikirkannya, dan kehilangan mereka berarti memindahkan tanggung jawabnya ke kode aplikasi.',
+        'Empat baris pertama adalah alasan sesungguhnya. Memperbesar mesin tidak mengambil apa pun darimu, sedangkan menambah mesin mengambil transaksi, join, dan batasan basis data sekaligus. Ketiganya adalah hal yang selama ini kamu andalkan tanpa memikirkannya, dan kehilangan mereka berarti memindahkan tanggung jawabnya ke kode aplikasi.',
       ),
 
       h2('Mengetahui batasan mana yang sedang tercapai'),
@@ -736,7 +736,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Angka pada contoh itu bukan keajaiban. Ia bekerja karena sebagian besar sambungan dari aplikasi sebenarnya menganggur, yaitu sedang menunggu pekerjaan lain di dalam permintaan yang sama. Mode transaksi mengembalikan sambungan ke kolam segera setelah transaksinya selesai, sehingga satu sambungan nyata bisa melayani banyak sambungan aplikasi bergantian.',
+        'Angka pada contoh itu bukan keajaiban. Ia bekerja karena sebagian besar sambungan dari aplikasi sebenarnya menganggur, yaitu sedang menunggu pekerjaan lain di dalam permintaan yang sama. Mode transaksi mengembalikan sambungan ke pool segera setelah transaksinya selesai, sehingga satu sambungan nyata bisa melayani banyak sambungan aplikasi bergantian.',
       ),
       callout(
         'warning',
@@ -753,7 +753,7 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Ukuran mesin terbesar',
-            'Penyedia awan punya kelas terbesar',
+            'Cloud provider punya kelas terbesar',
             'Sangat jarang tercapai aplikasi biasa',
           ],
           [
@@ -762,7 +762,7 @@ export const lessons: LessonDraft[] = [
             'Jauh lebih dulu daripada batas teknis',
           ],
           [
-            'Waktu mati saat naik kelas',
+            'Waktu mati saat memperbesar mesin',
             'Biasanya butuh restart',
             'Menjadi masalah pada SLO yang ketat',
           ],
@@ -792,11 +792,11 @@ export const lessons: LessonDraft[] = [
           body: 'Keduanya mengurangi beban tanpa menyentuh bentuk data.',
         },
         {
-          title: 'Naikkan kelas mesinnya',
+          title: 'Perbesar mesinnya',
           body: 'Nol perubahan kode. Lakukan sampai harganya tidak lagi masuk akal.',
         },
         {
-          title: 'Tambahkan replika baca',
+          title: 'Tambahkan read replica',
           body: 'Untuk kapasitas baca dan untuk cadangan sekaligus. Dibahas di sub-bab berikutnya.',
         },
         {
@@ -810,19 +810,19 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Naik kelas berarti memberi satu mesin lebih banyak sumber daya, dan menambah mesin berarti membagi pekerjaan ke beberapa mesin. Yang pertama hampir selalu lebih murah daripada yang dikira, dan yang kedua hampir selalu lebih mahal.',
+        'Memperbesar mesin berarti memberi satu mesin lebih banyak sumber daya, dan menambah mesin berarti membagi pekerjaan ke beberapa mesin. Yang pertama hampir selalu lebih murah daripada yang dikira, dan yang kedua hampir selalu lebih mahal.',
       ),
       code(
         'text',
         `
-        Yang berubah saat naik kelas:
+        Yang berubah saat memperbesar mesin:
           satu angka di konfigurasi, satu restart
 
         Yang berubah saat menambah mesin, diukur di bab lain pada
         project yang sama:
 
           sesi di memori proses    -> pengguna keluar secara acak
-          berkas di disk lokal     -> kadang tidak ditemukan
+          file di disk lokal       -> kadang tidak ditemukan
           job berkala              -> berjalan beberapa kali
           pembatasan laju          -> batasnya berlipat
           cache di memori          -> tidak pernah kena
@@ -856,7 +856,7 @@ export const lessons: LessonDraft[] = [
 
         Keduanya tanpa satu pun mesin tambahan.
 
-        LANGKAH 1 — naik kelas
+        LANGKAH 1 — perbesar mesin
           Lebih banyak RAM sering yang paling berpengaruh, sebab ia
           membuat lebih banyak data muat di cache basis data.
 
@@ -867,14 +867,16 @@ export const lessons: LessonDraft[] = [
         LANGKAH 3 — tambah mesin untuk lapisan aplikasi
           Di sinilah enam perubahan di atas harus sudah selesai.
 
-        LANGKAH 4 — replika baca, lalu sharding
+        LANGKAH 4 — read replica, lalu sharding
         `,
       ),
-      p('Batas naik kelas memang ada, dan mengenali bentuknya mencegah menunggu terlalu lama.'),
+      p(
+        'Batas memperbesar mesin memang ada, dan mengenali bentuknya mencegah menunggu terlalu lama.',
+      ),
       code(
         'text',
         `
-        Tanda bahwa naik kelas sudah tidak menolong:
+        Tanda bahwa memperbesar mesin sudah tidak menolong:
 
           - menggandakan CPU hanya memperbaiki 10%
             -> penghambatnya bukan CPU
@@ -912,7 +914,7 @@ export const lessons: LessonDraft[] = [
           satu halaman yang gagal tidak punya blok kode sama sekali
 
           CPU 4, swap 0, memori tersisa ~1,1 GB
-          Next menjalankan 3 worker, ditambah basis data, peramban,
+          Next menjalankan 3 worker, ditambah basis data, browser,
           dan editor yang sudah berjalan
           load average saat gagal: 12,84 pada mesin 4 CPU
 
@@ -980,7 +982,7 @@ export const lessons: LessonDraft[] = [
             'Diukur, satu perubahan query mengubah 468,9 ms menjadi 0,068 ms tanpa mesin tambahan',
           ],
           [
-            'Menganggap naik kelas selalu punya batas dekat',
+            'Menganggap memperbesar mesin cepat mencapai batas',
             'Katanya tidak bisa menskala',
             'Mesin modern sangat besar. Sebagian besar aplikasi tidak pernah mendekati batasnya',
           ],
@@ -997,7 +999,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menambah mesin tanpa menyiapkan aplikasinya',
             'Tinggal dijalankan lebih banyak',
-            'Enam kelas bug muncul bersamaan: sesi, berkas, job, pembatasan laju, cache, dan header teruskan',
+            'Enam kelas bug muncul bersamaan: sesi, file, job, pembatasan laju, cache, dan header teruskan',
           ],
           [
             'Tidak menghitung akibatnya pada ketersediaan',
@@ -1007,7 +1009,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Satu pertanyaan memisahkan dua jalur itu dengan cukup tepat, dan ia bukan pertanyaan tentang beban. Apakah yang kamu butuhkan lebih banyak kapasitas, atau lebih sedikit titik kegagalan tunggal? Bila jawabannya kapasitas, naik kelas hampir selalu lebih murah sampai batasnya benar-benar tercapai. Bila jawabannya ketersediaan, tidak ada mesin sebesar apa pun yang bisa menggantikan dua mesin, dan pekerjaan menyiapkan aplikasinya harus dimulai sekarang.',
+        'Satu pertanyaan memisahkan dua jalur itu dengan cukup tepat, dan ia bukan pertanyaan tentang beban. Apakah yang kamu butuhkan lebih banyak kapasitas, atau lebih sedikit titik kegagalan tunggal? Bila jawabannya kapasitas, memperbesar mesin hampir selalu lebih murah sampai batasnya benar-benar tercapai. Bila jawabannya ketersediaan, tidak ada mesin sebesar apa pun yang bisa menggantikan dua mesin, dan pekerjaan menyiapkan aplikasinya harus dimulai sekarang.',
       ),
       references(
         {
@@ -1039,7 +1041,7 @@ export const lessons: LessonDraft[] = [
   ),
   written(
     'replikasi',
-    'Replikasi dan Replika Baca',
+    'Replikasi dan Read Replica',
     20,
     'Menambah kapasitas baca dan cadangan sekaligus, dengan harga bernama keterlambatan.',
     [
@@ -1059,7 +1061,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'WAL (write-ahead log)',
           meaning:
-            'Catatan berurutan berisi setiap perubahan sebelum perubahan itu diterapkan ke berkas data. Dibaca "wal" atau dieja. Selain menjadi dasar pemulihan setelah mati mendadak, WAL adalah aliran yang dikirim ke follower, sehingga replikasi pada dasarnya adalah pengiriman WAL.',
+            'Catatan berurutan berisi setiap perubahan sebelum perubahan itu diterapkan ke file data. Dibaca "wal" atau dieja. Selain menjadi dasar pemulihan setelah mati mendadak, WAL adalah aliran yang dikirim ke follower, sehingga replikasi pada dasarnya adalah pengiriman WAL.',
         },
         {
           term: 'replication lag',
@@ -1135,7 +1137,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bagi pengguna, yang terjadi adalah komentarnya hilang. Ia akan mengirim ulang, dan sekarang ada dua komentar. Kelas kesalahan ini adalah yang paling sering muncul ketika sebuah aplikasi baru dipasangi replika baca.',
+        'Bagi pengguna, yang terjadi adalah komentarnya hilang. Ia akan mengirim ulang, dan sekarang ada dua komentar. Kelas kesalahan ini adalah yang paling sering muncul ketika sebuah aplikasi baru dipasangi read replica.',
       ),
       p('Ada empat cara menanganinya, dengan tingkat ketepatan dan biaya yang berbeda.'),
       table(
@@ -1208,7 +1210,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Jangan mengarahkan seluruh lalu lintas pengguna yang login ke leader',
-        'Jalan pintas yang menggoda adalah menyatakan bahwa semua pengguna yang login membaca dari leader. Pada aplikasi yang sebagian besar penggunanya login, itu berarti replikanya tidak melayani apa-apa dan kamu membayar mesin yang menganggur. Batasi jendela lengket pada beberapa detik sesudah penulisan, dan hanya untuk pengguna yang benar-benar baru menulis.',
+        'Jalan pintas yang menggoda adalah menyatakan bahwa semua pengguna yang login membaca dari leader. Pada aplikasi yang sebagian besar penggunanya login, itu berarti replikanya tidak melayani apa-apa dan kamu membayar mesin yang menganggur. Arahkan pembacaan ke leader hanya selama beberapa detik sesudah penulisan, dan hanya untuk pengguna yang benar-benar baru menulis.',
       ),
 
       h2('Asinkron atau sinkron'),
@@ -1349,7 +1351,7 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Tulisan terakhir menang',
-            'Bandingkan stempel waktu, yang lebih baru menang',
+            'Bandingkan timestamp, yang lebih baru menang',
             'Perubahan yang kalah hilang tanpa jejak',
           ],
           [
@@ -1375,7 +1377,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Replika baca terlihat seperti keuntungan tanpa biaya, yaitu kapasitas baca bertambah tanpa mengubah kode. Biayanya nyata, dan bentuknya adalah satu jaminan yang tadinya gratis.',
+        'Read replica terlihat seperti keuntungan tanpa biaya, yaitu kapasitas baca bertambah tanpa mengubah kode. Biayanya nyata, dan bentuknya adalah satu jaminan yang tadinya gratis.',
       ),
       code(
         'text',
@@ -1555,7 +1557,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Replika baca adalah perubahan infrastruktur yang menuntut perubahan cara berpikir di aplikasi, dan bagian kedua sering dilewatkan.',
+        'Read replica adalah perubahan infrastruktur yang menuntut perubahan cara berpikir di aplikasi, dan bagian kedua sering dilewatkan.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
@@ -1646,7 +1648,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'eventual consistency',
           meaning:
-            'Semua salinan akan sama **pada akhirnya** bila tidak ada penulisan baru, tetapi untuk sementara pembaca bisa melihat versi lama. Kata "akhirnya" tidak menjanjikan berapa lama, sehingga sistem yang serius selalu memantau dan membatasi jendelanya.',
+            'Semua salinan akan sama **pada akhirnya** bila tidak ada penulisan baru, tetapi untuk sementara pembaca bisa melihat versi lama. Kata eventual berarti pada akhirnya, dan kata itu tidak menjanjikan berapa lama. Karena itu sistem yang serius selalu memantau dan membatasi selisih waktunya.',
         },
         {
           term: 'teorema CAP',
@@ -1735,7 +1737,7 @@ export const lessons: LessonDraft[] = [
             'Profil pengguna',
             'Beberapa detik',
             'Tidak ada keputusan yang bergantung padanya',
-            'Dari replika, dengan jendela lengket bagi pemiliknya',
+            'Dari replika, kecuali pemiliknya sesaat sesudah menulis',
           ],
           [
             'Daftar tulisan',
@@ -1892,12 +1894,12 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Kolom kanan pada baris pertama dan kedua adalah pembaruan optimistik yang dibahas di sub-bab [optimistic update](/kelas/frontend-intermediate/state-management/optimistic-update). Menariknya, teknik yang di sana dipakai demi kecepatan yang dirasakan ternyata juga menutup sebagian besar gejala konsistensi akhir, karena pengguna melihat hasil tindakannya sendiri tanpa perlu menunggu data berkeliling.',
+        'Kolom kanan pada baris pertama dan kedua adalah optimistic update yang dibahas di sub-bab [optimistic update](/kelas/frontend-intermediate/state-management/optimistic-update). Menariknya, teknik yang di sana dipakai demi kecepatan yang dirasakan ternyata juga menutup sebagian besar gejala eventual consistency, karena pengguna melihat hasil tindakannya sendiri tanpa perlu menunggu data berkeliling.',
       ),
 
       h2('Ringkasan'),
       ul(
-        '**Konsistensi kuat itu gratis pada satu basis data**, dan menjadi mahal begitu datanya tersebar',
+        '**Strong consistency itu gratis pada satu basis data**, dan menjadi mahal begitu datanya tersebar',
         '**Keputusannya per data, bukan per sistem.** Satu aplikasi wajar punya keduanya sekaligus',
         '**Uang, stok, dan izin selalu kuat.** Sisanya hampir selalu boleh akhir',
         '**Data yang mundur lebih membingungkan daripada data yang basi.** Jaga satu pengguna pada satu replika',
@@ -1906,7 +1908,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Konsistensi kuat berarti setiap pembacaan melihat penulisan terakhir. Konsistensi akhir berarti ia akan melihatnya, suatu saat. Selisih di antara keduanya bukan teori, dan bisa diukur.',
+        'Strong consistency berarti setiap pembacaan melihat penulisan terakhir. Eventual consistency berarti ia akan melihatnya, suatu saat. Selisih di antara keduanya bukan teori, dan bisa diukur.',
       ),
       code(
         'text',
@@ -1926,14 +1928,14 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Itulah "akhirnya" dalam konsistensi akhir: ia datang, dan waktunya tidak dijanjikan.',
+            'Itulah arti kata eventual. Datanya pasti sampai, tetapi waktunya tidak dijanjikan.',
         },
       ),
       p(
         'Pertanyaan yang benar bukan "mana yang lebih baik" melainkan "bagian mana dari sistem ini yang menuntut yang mana", sebab satu aplikasi biasanya memerlukan keduanya di tempat yang berbeda.',
       ),
       table(
-        ['Data', 'Perlu konsistensi kuat?', 'Alasannya'],
+        ['Data', 'Perlu strong consistency?', 'Alasannya'],
         [
           ['Saldo dan pembayaran', 'Ya', 'Dua pembacaan yang berbeda berarti uang yang berbeda'],
           ['Stok saat checkout', 'Ya', 'Menjual barang yang sudah habis tidak bisa dibatalkan'],
@@ -1992,14 +1994,14 @@ export const lessons: LessonDraft[] = [
             -> penting untuk percakapan: jawaban tidak boleh muncul
                sebelum pertanyaannya
 
-        Ketiganya jauh lebih murah daripada konsistensi kuat, dan
+        Ketiganya jauh lebih murah daripada strong consistency, dan
         untuk sebagian besar fitur, salah satunya sudah cukup.
         `,
       ),
 
       h2('Saat error-nya muncul'),
       p(
-        'Konsistensi akhir tidak menghasilkan error. Ia menghasilkan keluhan pengguna yang bentuknya sangat khas.',
+        'Eventual consistency tidak menghasilkan error. Ia menghasilkan keluhan pengguna yang bentuknya sangat khas.',
       ),
       code(
         'text',
@@ -2015,7 +2017,7 @@ export const lessons: LessonDraft[] = [
            -> consistent prefix tidak terjamin
 
         4. "Stoknya bilang ada 1, tapi checkout gagal"
-           -> keputusan yang menuntut konsistensi kuat dibaca dari
+           -> keputusan yang menuntut strong consistency dibaca dari
               sumber yang konsisten akhir
 
         Keempatnya terlihat seperti bug aplikasi, dan tidak satu pun
@@ -2023,7 +2025,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kelas kesalahan kedua adalah menuntut konsistensi kuat di tempat yang tidak memerlukannya, dan biayanya dibayar dalam latensi.',
+        'Kelas kesalahan kedua adalah menuntut strong consistency di tempat yang tidak memerlukannya, dan biayanya dibayar dalam latensi.',
       ),
       code(
         'text',
@@ -2112,7 +2114,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Cara paling ringkas memutuskan di mana setiap jenis konsistensi dipakai adalah bertanya apa yang terjadi bila data yang terbaca terlambat lima detik. Untuk jumlah suka, jawabannya tidak ada yang terjadi. Untuk saldo, jawabannya seseorang bisa membelanjakan uang yang sudah tidak ada. Pertanyaan itu memisahkan dua kelompok dengan cukup tajam, dan hampir selalu menghasilkan daftar yang jauh lebih pendek daripada yang diduga untuk kelompok yang menuntut konsistensi kuat.',
+        'Cara paling ringkas memutuskan di mana setiap jenis konsistensi dipakai adalah bertanya apa yang terjadi bila data yang terbaca terlambat lima detik. Untuk jumlah suka, jawabannya tidak ada yang terjadi. Untuk saldo, jawabannya seseorang bisa membelanjakan uang yang sudah tidak ada. Pertanyaan itu memisahkan dua kelompok dengan cukup tajam, dan hampir selalu menghasilkan daftar yang jauh lebih pendek daripada yang diduga untuk kelompok yang menuntut strong consistency.',
       ),
       references(
         {
@@ -2213,7 +2215,7 @@ export const lessons: LessonDraft[] = [
           [
             '"Bacanya terlalu banyak"',
             'Sharding tidak dirancang untuk itu',
-            'Cache lalu replika baca',
+            'Cache lalu read replica',
           ],
           [
             '"Tabel kami besar sekali"',
@@ -2512,7 +2514,7 @@ export const lessons: LessonDraft[] = [
       ol(
         '**Sertakan calon shard key di setiap tabel.** Kolom `pengguna_id` di tabel komentar tidak memberatkan apa pun sekarang, dan ia adalah syarat mutlak nanti.',
         '**Pakai id yang unik secara global sejak awal.** UUID versi 7 sebagai kunci utama menghilangkan seluruh urusan penerbitan id di kemudian hari.',
-        '**Hindari `JOIN` yang melintasi calon batas shard di jalur panas.** Kalau sebuah pertanyaan sudah sekarang menyeberang, ia akan menjadi masalah nanti.',
+        '**Hindari `JOIN` yang melintasi calon batas shard di hot path.** Kalau sebuah pertanyaan sudah sekarang menyeberang, ia akan menjadi masalah nanti.',
         '**Kumpulkan akses data di satu lapisan.** Ketika seluruh query melewati satu tempat, memasukkan pemilihan shard berarti mengubah satu lapisan, bukan seluruh kode.',
       ),
       p(
@@ -2566,7 +2568,7 @@ export const lessons: LessonDraft[] = [
 
         Modulo memberi sebaran yang hampir sempurna dan redistribusi
         yang menghancurkan. Consistent hashing memberi kebalikannya,
-        dan simpul virtual membeli kembali sebagian kerataannya.
+        dan virtual node membeli kembali sebagian kerataannya.
         `,
       ),
       p(
@@ -2620,7 +2622,7 @@ export const lessons: LessonDraft[] = [
              dan p99-nya ditentukan shard yang PALING LAMBAT,
              bukan rata-ratanya
 
-           Bila p99 tiap shard 1%, peluang setidaknya satu kena ekor:
+           Bila p99 tiap shard 1%, peluang setidaknya satu terkena tail latency:
              1 - 0,99^16 = 14,9%
 
         2. JOIN lintas shard
@@ -2640,7 +2642,7 @@ export const lessons: LessonDraft[] = [
         4. UNIQUE lintas shard
 
            UNIQUE(surel) hanya berlaku PER SHARD. Dua pengguna dengan
-           surel yang sama bisa lahir di shard berbeda, dan tidak ada
+           email yang sama bisa lahir di shard berbeda, dan tidak ada
            yang mencegahnya.
         `,
       ),
@@ -2714,7 +2716,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mengandalkan `UNIQUE` setelah sharding',
             'Constraint-nya kan ada',
-            '`UNIQUE` hanya berlaku per shard. Dua surel yang sama bisa lahir di shard berbeda',
+            '`UNIQUE` hanya berlaku per shard. Dua email yang sama bisa lahir di shard berbeda',
           ],
           [
             'Melakukan sharding untuk query yang lambat',
@@ -2724,12 +2726,12 @@ export const lessons: LessonDraft[] = [
           [
             'Melakukan sharding sebelum benar-benar perlu',
             'Nanti pasti dibutuhkan',
-            'JOIN, transaksi, dan UNIQUE lintas shard hilang. Naik kelas dan replika baca dulu',
+            'JOIN, transaksi, dan UNIQUE lintas shard hilang. Perbesar mesin dan pasang read replica dulu',
           ],
         ],
       ),
       p(
-        'Ada satu tanda yang cukup andal bahwa sharding memang sudah saatnya, dan ia bukan tentang jumlah pengguna. Tandanya adalah satu tabel yang sudah tidak muat di mesin terbesar yang tersedia, atau laju penulisan yang melampaui kemampuan satu primary meski query-nya sudah diperbaiki. Sebelum salah satu dari keduanya benar-benar terjadi, hampir setiap masalah yang terlihat menuntut sharding sebenarnya menuntut indeks, denormalisasi, atau replika baca.',
+        'Ada satu tanda yang cukup andal bahwa sharding memang sudah saatnya, dan ia bukan tentang jumlah pengguna. Tandanya adalah satu tabel yang sudah tidak muat di mesin terbesar yang tersedia, atau laju penulisan yang melampaui kemampuan satu primary meski query-nya sudah diperbaiki. Sebelum salah satu dari keduanya benar-benar terjadi, hampir setiap masalah yang terlihat menuntut sharding sebenarnya menuntut indeks, denormalisasi, atau read replica.',
       ),
       references(
         {
@@ -3172,9 +3174,9 @@ export const lessons: LessonDraft[] = [
            shard PALING LAMBAT, bukan rata-ratanya.
 
            Dihitung: bila p99 tiap shard 1%, peluang setidaknya satu
-           kena ekor adalah 1 - 0,99^16 = 14,9%.
+           terkena tail latency adalah 1 - 0,99^16 = 14,9%.
 
-           Artinya hampir 1 dari 7 permintaan merasakan latensi ekor,
+           Artinya hampir 1 dari 7 permintaan merasakan tail latency,
            meski tiap shard hanya 1%.
 
         2. Paginasi lintas shard
@@ -3272,7 +3274,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menjalankan query tanpa shard key',
             'Query-nya kan valid',
-            'Ia menyentuh semua shard, dan p99-nya ditentukan yang paling lambat. Dihitung, 14,9% kena ekor pada 16 shard',
+            'Ia menyentuh semua shard, dan p99-nya ditentukan yang paling lambat. Dihitung, 14,9% terkena tail latency pada 16 shard',
           ],
           [
             'Menggabungkan rata-rata dari tiap shard',
@@ -3378,7 +3380,7 @@ export const lessons: LessonDraft[] = [
             'Jumlah komentar di daftar tulisan',
             'Counter cache',
           ],
-          ['Join lebih dari empat tabel di jalur panas', 'Dasbor', 'Summary table'],
+          ['Join lebih dari empat tabel di hot path', 'Dasbor', 'Summary table'],
           [
             'Data sudah di-shard',
             'Nama penulis pada baris komentar',

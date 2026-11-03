@@ -21,7 +21,8 @@ import { type LessonDraft, written } from '@/lib/curriculum/authoring';
  * The Laravel mirror of chapter 2. Deliberately parallel: the same problems in the same order, so
  * the reader can see which decisions belong to the framework and which belong to the problem.
  *
- * Laravel 12 / PHP 8.3 / Pest 3 throughout.
+ * Laravel 13 / PHP 8.3 / Pest 4 throughout. The Pest 4 examples are re-run in stage 3 of
+ * plans/perdalam-materi-backend; until then they are written for Pest 4 but not yet executed.
  */
 export const lessons: LessonDraft[] = [
   written(
@@ -48,7 +49,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'kapan service belum perlu',
           meaning:
-            'Kalau ia hanya **meneruskan** satu pemanggilan tanpa menambah aturan apa pun. `$layanan->buat()` yang isinya cuma `Artikel::create()` menambah satu berkas dan nol perlindungan.',
+            'Kalau ia hanya **meneruskan** satu pemanggilan tanpa menambah aturan apa pun. `$layanan->buat()` yang isinya cuma `Artikel::create()` menambah satu file dan nol perlindungan.',
         },
         {
           term: 'repository di Laravel',
@@ -121,7 +122,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Kolom kiri sengaja dipasang lebih dulu, dan itu penting untuk sub-bab yang membahas lapisan. Untuk operasi satu langkah seperti ini, service hanya akan **meneruskan** — `LayananArtikel::buat()` yang isinya persis satu baris `create()`. Itu lapisan yang tidak menyerap apa pun, hanya menambah satu berkas yang harus dibuka orang berikutnya untuk sampai ke kode yang sesungguhnya.',
+        'Kolom kiri sengaja dipasang lebih dulu, dan itu penting untuk sub-bab yang membahas lapisan. Untuk operasi satu langkah seperti ini, service hanya akan **meneruskan** — `LayananArtikel::buat()` yang isinya persis satu baris `create()`. Itu lapisan yang tidak menyerap apa pun, hanya menambah satu file yang harus dibuka orang berikutnya untuk sampai ke kode yang sesungguhnya.',
       ),
       p(
         'Kolom kanan menjadi layak begitu catatannya berlaku: slug yang harus unik, tag yang mungkin belum ada, notifikasi, pemeriksaan kuota. **Beberapa langkah yang harus terjadi bersama** — dan begitu ada beberapa langkah, ada aturan tentang urutannya dan apa yang terjadi bila salah satunya gagal. Itulah kerumitan yang layak diserap satu lapisan.',
@@ -198,7 +199,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Repository — sering tidak diperlukan'),
       p(
-        'Eloquent **sudah** lapisan akses data. Membungkusnya dengan repository sering menambah berkas tanpa menambah kemampuan.',
+        'Eloquent **sudah** lapisan akses data. Membungkusnya dengan repository sering menambah file tanpa menambah kemampuan.',
       ),
       table(
         ['Repository berbayar kalau', 'Tidak berbayar kalau'],
@@ -236,7 +237,7 @@ export const lessons: LessonDraft[] = [
         "`scopeMilik` khususnya berharga sebagai kontrol keamanan, bukan sekadar kerapian. Ia mengubah pembatasan kepemilikan dari sesuatu yang harus **diingat** di setiap query menjadi sesuatu yang punya nama dan mudah dilihat ada-tidaknya saat review. Bandingkan `Artikel::milik($user)->terbit()` dengan `Artikel::where('penulis_id', $user->id)->where('status', 'terbit')` yang ditulis ulang di sepuluh tempat — satu yang lupa `penulis_id` adalah kebocoran.",
       ),
       p(
-        'Inilah alasan repository sering tidak berbayar di Laravel. Kebutuhan yang biasanya mendorongnya, yaitu memberi nama pada query berulang, sudah dijawab scope **tanpa** menambah berkas dan lapisan. Repository baru masuk akal untuk tiga situasi di tabel di atas, terutama saat sumber datanya bisa berganti dari database ke API luar.',
+        'Inilah alasan repository sering tidak berbayar di Laravel. Kebutuhan yang biasanya mendorongnya, yaitu memberi nama pada query berulang, sudah dijawab scope **tanpa** menambah file dan lapisan. Repository baru masuk akal untuk tiga situasi di tabel di atas, terutama saat sumber datanya bisa berganti dari database ke API luar.',
       ),
       callout(
         'tip',
@@ -355,7 +356,7 @@ export const lessons: LessonDraft[] = [
       code(
         'php',
         `
-        // Service yang hanya meneruskan. Ia menambah satu berkas untuk dibuka
+        // Service yang hanya meneruskan. Ia menambah satu file untuk dibuka
         // dan tidak menutup satu pun kerumitan.
         final class LayananArtikel
         {
@@ -457,35 +458,35 @@ export const lessons: LessonDraft[] = [
           [
             'Membuat interface untuk setiap kelas',
             'Supaya bisa ditukar',
-            'Interface dengan satu implementasi selamanya hanya menambah berkas. Buat saat ada pemakai kedua',
+            'Interface dengan satu implementasi selamanya hanya menambah file. Buat saat ada pemakai kedua',
           ],
         ],
       ),
       p(
-        'Baris terakhir punya batas yang layak diperjelas, sebab interface memang kadang benar meski implementasinya cuma satu. Ia berguna ketika kamu butuh **versi palsu untuk test**, misalnya pengirim surel atau pemanggil API pembayaran. Di luar itu, interface yang tidak pernah punya implementasi kedua hanya memaksa pembaca membuka dua berkas untuk memahami satu hal.',
+        'Baris terakhir punya batas yang layak diperjelas, sebab interface memang kadang benar meski implementasinya cuma satu. Ia berguna ketika kamu butuh **versi palsu untuk test**, misalnya pengirim email atau pemanggil API pembayaran. Di luar itu, interface yang tidak pernah punya implementasi kedua hanya memaksa pembaca membuka dua file untuk memahami satu hal.',
       ),
       references(
         {
           label: 'Laravel — Service Container',
-          href: 'https://laravel.com/docs/12.x/container',
+          href: 'https://laravel.com/docs/13.x/container',
           source: 'Laravel',
           note: 'Injeksi lewat konstruktor maupun parameter metode controller.',
         },
         {
           label: 'Laravel — Controllers',
-          href: 'https://laravel.com/docs/12.x/controllers',
+          href: 'https://laravel.com/docs/13.x/controllers',
           source: 'Laravel',
           note: 'Termasuk single action controller lewat `__invoke`.',
         },
         {
           label: 'Eloquent — Query Scopes',
-          href: 'https://laravel.com/docs/12.x/eloquent#query-scopes',
+          href: 'https://laravel.com/docs/13.x/eloquent#query-scopes',
           source: 'Laravel',
           note: 'Alternatif ringan repository: memberi nama pada query berulang tanpa lapisan baru.',
         },
         {
           label: 'Laravel — Artisan Console',
-          href: 'https://laravel.com/docs/12.x/artisan',
+          href: 'https://laravel.com/docs/13.x/artisan',
           source: 'Laravel',
           note: 'Pemanggil kedua yang membuat service benar-benar berbayar.',
         },
@@ -951,25 +952,25 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Eloquent — Mutators & Casting',
-          href: 'https://laravel.com/docs/12.x/eloquent-mutators',
+          href: 'https://laravel.com/docs/13.x/eloquent-mutators',
           source: 'Laravel',
           note: 'Seluruh tipe cast, termasuk `hashed`, `encrypted`, dan cast ke enum.',
         },
         {
           label: 'Eloquent — Query Scopes',
-          href: 'https://laravel.com/docs/12.x/eloquent#query-scopes',
+          href: 'https://laravel.com/docs/13.x/eloquent#query-scopes',
           source: 'Laravel',
           note: 'Scope lokal dan global, beserta cara global scope bisa dilewati.',
         },
         {
           label: 'Query Builder — Logical Grouping',
-          href: 'https://laravel.com/docs/12.x/queries#logical-grouping',
+          href: 'https://laravel.com/docs/13.x/queries#logical-grouping',
           source: 'Laravel',
           note: 'Kenapa `orWhere` tanpa closure membatalkan syarat sebelumnya.',
         },
         {
           label: 'Eloquent — Serialization & $hidden',
-          href: 'https://laravel.com/docs/12.x/eloquent-serialization',
+          href: 'https://laravel.com/docs/13.x/eloquent-serialization',
           source: 'Laravel',
           note: 'Batas `$hidden` sebagai blocklist, dan alasan API Resource lebih tepat.',
         },
@@ -1423,25 +1424,25 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Eloquent — Eager Loading',
-          href: 'https://laravel.com/docs/12.x/eloquent-relationships#eager-loading',
+          href: 'https://laravel.com/docs/13.x/eloquent-relationships#eager-loading',
           source: 'Laravel',
           note: 'Bentuk bersarang, bersyarat, dan lazy eager loading.',
         },
         {
           label: 'Preventing Lazy Loading',
-          href: 'https://laravel.com/docs/12.x/eloquent-relationships#preventing-lazy-loading',
+          href: 'https://laravel.com/docs/13.x/eloquent-relationships#preventing-lazy-loading',
           source: 'Laravel',
           note: 'Tiga setelan yang mengubah bug diam menjadi error saat pengembangan.',
         },
         {
           label: 'Eloquent — Chunking results',
-          href: 'https://laravel.com/docs/12.x/eloquent#chunking-results',
+          href: 'https://laravel.com/docs/13.x/eloquent#chunking-results',
           source: 'Laravel',
           note: 'Beda `chunk` dan `chunkById`, dan kenapa yang kedua aman terhadap perubahan data.',
         },
         {
           label: 'API Resources — Conditional Relationships',
-          href: 'https://laravel.com/docs/12.x/eloquent-resources#conditional-relationships',
+          href: 'https://laravel.com/docs/13.x/eloquent-resources#conditional-relationships',
           source: 'Laravel',
           note: '`whenLoaded` dan `whenCounted` yang mencegah N+1 lahir di lapisan respons.',
         },
@@ -1562,7 +1563,7 @@ export const lessons: LessonDraft[] = [
         'Kunci mode SPA ada di daftar `stateful`. Sanctum memeriksa header `Origin`/`Referer` permintaan; kalau domainnya ada di daftar itu, ia **memakai sesi cookie biasa** alih-alih mencari token bearer. Perhatikan nilainya diambil dari environment — domain pengembangan (`localhost:3000`) tidak boleh ikut ke konfigurasi produksi, sama seperti aturan allow-list CORS di sub-bab 4.2.',
       ),
       p(
-        'Perhatikan rutenya tetap memakai `auth:sanctum` yang sama persis dengan mode token. Itu memang rancangannya, yaitu satu middleware yang **memilih sendiri** mekanisme mana yang berlaku berdasarkan asal permintaannya. Sisi baiknya, kode rute tidak berubah. Sisi yang perlu diwaspadai, mana yang sedang berlaku tidak terlihat dari berkas rute, dan itulah alasan daftar istilah memperingatkan agar tidak mencampur dua mode di kelompok endpoint yang sama.',
+        'Perhatikan rutenya tetap memakai `auth:sanctum` yang sama persis dengan mode token. Itu memang rancangannya, yaitu satu middleware yang **memilih sendiri** mekanisme mana yang berlaku berdasarkan asal permintaannya. Sisi baiknya, kode rute tidak berubah. Sisi yang perlu diwaspadai, mana yang sedang berlaku tidak terlihat dari file rute, dan itulah alasan daftar istilah memperingatkan agar tidak mencampur dua mode di kelompok endpoint yang sama.',
       ),
       p(
         'Panggilan ke `/sanctum/csrf-cookie` dilakukan **sekali** di awal, bukan sebelum setiap permintaan. Ia menyetel cookie `XSRF-TOKEN`, dan library HTTP seperti Axios membacanya lalu mengirimkannya kembali sebagai header `X-XSRF-TOKEN` secara otomatis. Itu pola double-submit dari sub-bab 5.3: perlindungannya bekerja karena situs lain **tidak bisa membaca** cookie-mu, sehingga ia tidak bisa menyusun header yang cocok.',
@@ -1715,7 +1716,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Token API berbeda dari sesi peramban pada satu hal yang menentukan seluruh rancangannya, yaitu ia **dipegang oleh program**, bukan oleh peramban. Tidak ada cookie yang dikirim otomatis, tidak ada `HttpOnly` yang menyembunyikannya, dan tidak ada yang menghapusnya saat tab ditutup.',
+        'Token API berbeda dari sesi browser pada satu hal yang menentukan seluruh rancangannya, yaitu ia **dipegang oleh program**, bukan oleh browser. Tidak ada cookie yang dikirim otomatis, tidak ada `HttpOnly` yang menyembunyikannya, dan tidak ada yang menghapusnya saat tab ditutup.',
       ),
       p('Bentuk yang dipakai Sanctum punya dua bagian, dan alasan pemisahannya layak dipahami.'),
       code(
@@ -1741,7 +1742,7 @@ export const lessons: LessonDraft[] = [
             [$id, $rahasia] = explode('|', $token, 2);
             $rec = $db[(int) $id] ?? null;
             if ($rec === null) return null;
-            // Perbandingan waktu-konstan — alasannya sama dengan hash sandi.
+            // Perbandingan waktu-konstan — alasannya sama dengan hash password.
             if (!hash_equals($rec['hash'], hash('sha256', $rahasia))) return null;
             if ($rec['kedaluwarsa'] < time()) return null;
             return $rec;
@@ -1772,7 +1773,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan dengan PHP 8.3.6.' },
       ),
       p(
-        'Bagian yang menentukan ada di baris `hash`. Rahasianya **tidak ada** di basis data, jadi bocornya tabel token tidak memberi siapa pun akses. Ini persis alasan yang sama dengan menyimpan hash sandi alih-alih sandinya, dan sudah diukur di Backend Basic bahwa selisih kecepatan itu yang membuat penebakan tidak praktis.',
+        'Bagian yang menentukan ada di baris `hash`. Rahasianya **tidak ada** di basis data, jadi bocornya tabel token tidak memberi siapa pun akses. Ini persis alasan yang sama dengan menyimpan hash password alih-alih password-nya, dan sudah diukur di Backend Basic bahwa selisih kecepatan itu yang membuat penebakan tidak praktis.',
       ),
       p(
         'Bagian `kemampuan` menjawab pertanyaan yang berbeda, dan sering disalahpahami sebagai peran.',
@@ -1816,9 +1817,9 @@ export const lessons: LessonDraft[] = [
           Token yang tidak pernah kedaluwarsa adalah token yang masih sah
           bertahun-tahun setelah laptop pemiliknya hilang.
 
-        KEGAGALAN 3 — token tidak dicabut saat sandi diganti
+        KEGAGALAN 3 — token tidak dicabut saat password diganti
 
-          Diukur di bab auth: orang mengganti sandi TEPAT KARENA curiga
+          Diukur di bab auth: orang mengganti password TEPAT KARENA curiga
           dibobol. Tanpa pencabutan token, penyerang tetap memegang aksesnya.
 
         KEGAGALAN 4 — kemampuan tidak pernah diperiksa
@@ -1844,12 +1845,12 @@ export const lessons: LessonDraft[] = [
         dan TETAP dikirim ke server. Satu baris XSS tidak bisa membacanya.
 
         Untuk API yang dipanggil aplikasi ponsel atau server lain,
-        pertanyaannya berbeda: di sana tidak ada peramban, tidak ada XSS,
+        pertanyaannya berbeda: di sana tidak ada browser, tidak ada XSS,
         dan token disimpan di penyimpanan aman milik sistem operasinya.
         `,
       ),
       p(
-        'Kegagalan terakhir khas Sanctum dan sering membingungkan, yaitu **dua mode autentikasi yang tercampur**. Sanctum bisa memakai cookie sesi untuk aplikasi satu domain, dan token untuk klien lain. Memakai keduanya tanpa memutuskan mana yang berlaku di endpoint mana menghasilkan permintaan yang kadang terautentikasi dan kadang tidak, tergantung apakah peramban kebetulan mengirim cookie.',
+        'Kegagalan terakhir khas Sanctum dan sering membingungkan, yaitu **dua mode autentikasi yang tercampur**. Sanctum bisa memakai cookie sesi untuk aplikasi satu domain, dan token untuk klien lain. Memakai keduanya tanpa memutuskan mana yang berlaku di endpoint mana menghasilkan permintaan yang kadang terautentikasi dan kadang tidak, tergantung apakah browser kebetulan mengirim cookie.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -1861,7 +1862,7 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Menyimpan token apa adanya di basis data',
-            'Bukan sandi, kan',
+            'Bukan password, kan',
             'Bocornya satu tabel memberi akses ke seluruh akun. Simpan hash-nya',
           ],
           [
@@ -1870,8 +1871,8 @@ export const lessons: LessonDraft[] = [
             'Token yang tidak pernah kedaluwarsa masih sah bertahun-tahun setelah perangkatnya hilang',
           ],
           [
-            'Tidak mencabut token saat sandi diganti',
-            'Sandinya sudah diganti',
+            'Tidak mencabut token saat password diganti',
+            'Password-nya sudah diganti',
             'Diukur di bab auth, penyerang tetap memegang aksesnya dan korban merasa aman',
           ],
           [
@@ -1897,13 +1898,13 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Laravel Sanctum',
-          href: 'https://laravel.com/docs/12.x/sanctum',
+          href: 'https://laravel.com/docs/13.x/sanctum',
           source: 'Laravel',
           note: 'Dua mode, konfigurasi stateful domains, dan alur `csrf-cookie` untuk SPA.',
         },
         {
           label: 'Sanctum — Token Abilities',
-          href: 'https://laravel.com/docs/12.x/sanctum#token-abilities',
+          href: 'https://laravel.com/docs/13.x/sanctum#token-abilities',
           source: 'Laravel',
           note: 'Termasuk penegasan bahwa `tokenCan` selalu `true` pada mode SPA cookie.',
         },
@@ -2071,7 +2072,7 @@ export const lessons: LessonDraft[] = [
         'Empat tempat pemanggilan, dan perbedaannya bukan selera. `$this->authorize(...)` **melempar** saat ditolak, sehingga baris di bawahnya tidak pernah tercapai — bentuk yang tepat untuk aksi yang memang harus dihentikan. `$user->can(...)` mengembalikan `bool` tanpa melempar, dan itu yang kamu pakai untuk keputusan bersyarat, misalnya menyembunyikan tombol di respons.',
       ),
       p(
-        "Bentuk `->can('update', 'artikel')` di rute punya kelebihan yang tidak dimiliki tiga lainnya: penjagaannya **terlihat di `route:list`**. Karena kolom middleware menampilkannya, audit rute dari sub-bab 5.1 bisa menemukan endpoint yang otorisasinya kurang — sesuatu yang mustahil kalau `authorize` hanya ada di dalam badan controller. Perhatikan argumen keduanya `'artikel'` sebagai **string**, yaitu nama parameter rutenya, bukan objeknya.",
+        "Bentuk `->can('update', 'artikel')` di rute punya kelebihan yang tidak dimiliki tiga lainnya: penjagaannya **terlihat di `route:list`**. Karena kolom middleware menampilkannya, audit rute dari sub-bab 5.1 bisa menemukan endpoint yang otorisasinya kurang — sesuatu yang mustahil kalau `authorize` hanya ada di dalam isi controller. Perhatikan argumen keduanya `'artikel'` sebagai **string**, yaitu nama parameter rutenya, bukan objeknya.",
       ),
       p(
         'Menaruhnya di `authorize()` milik Form Request menggeser pemeriksaan lebih awal lagi — ia berjalan **sebelum** validasi, sehingga permintaan dari orang yang tidak berhak ditolak tanpa servermu repot memvalidasi isinya. Pilih satu pola dan pakai konsisten; yang berbahaya bukan pilihannya, melainkan endpoint yang tidak memakai satu pun.',
@@ -2358,7 +2359,7 @@ export const lessons: LessonDraft[] = [
           2. buat satu sumber daya, catat id-nya
           3. login sebagai pengguna B
           4. buka, ubah, dan hapus sumber daya milik A dengan id itu
-          5. ketiganya HARUS 404 (atau 403), dan badan responsnya
+          5. ketiganya HARUS 404 (atau 403), dan response body-nya
              HARUS kosong dari data A
 
         Langkah 5 yang paling sering dilewatkan: status 404 saja belum cukup,
@@ -2411,13 +2412,13 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Laravel — Authorization',
-          href: 'https://laravel.com/docs/12.x/authorization',
+          href: 'https://laravel.com/docs/13.x/authorization',
           source: 'Laravel',
           note: 'Gate, Policy, `before()`, dan `Response::deny` beserta perilakunya.',
         },
         {
           label: 'Authorizing Actions Using Policies',
-          href: 'https://laravel.com/docs/12.x/authorization#authorizing-actions-using-policies',
+          href: 'https://laravel.com/docs/13.x/authorization#authorizing-actions-using-policies',
           source: 'Laravel',
           note: '`authorize`, `authorizeResource`, dan middleware `can` pada rute.',
         },
@@ -2441,13 +2442,13 @@ export const lessons: LessonDraft[] = [
     'queue-horizon',
     'Queue & Job, Horizon',
     17,
-    'Pekerjaan latar di Laravel, beserta pemantauannya.',
+    'Background job di Laravel, beserta pemantauannya.',
     [
       terms(
         {
           term: 'job',
           meaning:
-            'Kelas yang membungkus satu pekerjaan latar. Ia diserialisasi ke antrean lalu dijalankan proses **worker** terpisah — jadi apa pun yang ia bawa harus bisa diserialisasi, dan itu punya konsekuensi.',
+            'Kelas yang membungkus satu background job. Ia diserialisasi ke antrean lalu dijalankan proses **worker** terpisah — jadi apa pun yang ia bawa harus bisa diserialisasi, dan itu punya konsekuensi.',
         },
         {
           term: 'SerializesModels',
@@ -2715,7 +2716,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Horizon dipasang lewat paket dan langsung punya rutenya sendiri — tanpa kamu menulis satu baris pun di berkas rute. Itulah yang membuatnya sering luput dari audit: ia muncul di `route:list`, tetapi tidak ada berkas di project-mu yang menyebutnya, sehingga ia tidak ketemu saat kamu menelusuri kode.',
+        'Horizon dipasang lewat paket dan langsung punya rutenya sendiri — tanpa kamu menulis satu baris pun di file rute. Itulah yang membuatnya sering luput dari audit: ia muncul di `route:list`, tetapi tidak ada file di project-mu yang menyebutnya, sehingga ia tidak ketemu saat kamu menelusuri kode.',
       ),
       p(
         'Komentar berhuruf besar menyebut alasan gate-nya wajib. Horizon menampilkan **payload job** — dan menurut aturan di atas, payload seharusnya hanya berisi id. Tetapi satu job saja yang membawa data lengkap sudah cukup untuk memampangkannya di sana. Lebih dari itu, Horizon juga mengizinkan **mencoba ulang dan menghapus** job; dibiarkan terbuka, ia bukan hanya membocorkan tetapi memberi kendali.',
@@ -2788,7 +2789,7 @@ export const lessons: LessonDraft[] = [
                      ->decrement('jumlah', $this->jumlah);
             });
 
-            // Surel dikirim SETELAH transaksinya selesai, bukan di dalamnya.
+            // Email dikirim SETELAH transaksinya selesai, bukan di dalamnya.
             Mail::to($this->email)->send(new PembayaranDiterima());
         }
         `,
@@ -2798,7 +2799,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Dua keputusan di dalamnya layak diperhatikan. Kuncinya adalah **identitas niat**, yaitu id pembayaran, bukan id job, sebab job yang dijadwalkan ulang punya id berbeda untuk niat yang sama. Dan pengiriman surelnya di luar transaksi, sebab memanggil layanan luar di dalam transaksi menahan kunci selama menunggu jaringan.',
+        'Dua keputusan di dalamnya layak diperhatikan. Kuncinya adalah **identitas niat**, yaitu id pembayaran, bukan id job, sebab job yang dijadwalkan ulang punya id berbeda untuk niat yang sama. Dan pengiriman email-nya di luar transaksi, sebab memanggil layanan luar di dalam transaksi menahan kunci selama menunggu jaringan.',
       ),
       p(
         'Konfigurasi job punya beberapa nilai yang harus diputuskan sadar, dan bawaannya jarang tepat.',
@@ -2862,7 +2863,7 @@ export const lessons: LessonDraft[] = [
           detik 120  worker A baru menyerah karena timeout
 
         Selama 30 detik, dua worker mengerjakan job yang sama.
-        Pembayaran diproses dua kali, surel terkirim dua kali.
+        Pembayaran diproses dua kali, email terkirim dua kali.
 
         Aturannya: timeout HARUS lebih kecil daripada retry_after.
         `,
@@ -2881,7 +2882,7 @@ export const lessons: LessonDraft[] = [
         //      dengan properti $deleteWhenMissingModels = true.
         //
         //   2. Nilai yang dibaca job adalah nilai TERBARU, bukan nilai saat
-        //      job dijadwalkan. Untuk job yang mengirim surel berisi jumlah,
+        //      job dijadwalkan. Untuk job yang mengirim email berisi jumlah,
         //      itu bisa berarti mengirim jumlah yang sudah berubah.
         //
         // Bila yang dibutuhkan adalah nilai SAAT ITU, kirim nilainya,
@@ -2947,7 +2948,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menulis job dengan asumsi ia berjalan sekali',
             'Sistem antreannya kan menjamin',
-            'Jaminannya at-least-once. Job harus idempoten, atau surel terkirim dua kali',
+            'Jaminannya at-least-once. Job harus idempoten, atau email terkirim dua kali',
           ],
           [
             'Menyetel `timeout` lebih besar daripada `retry_after`',
@@ -2982,25 +2983,25 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Laravel — Queues',
-          href: 'https://laravel.com/docs/12.x/queues',
+          href: 'https://laravel.com/docs/13.x/queues',
           source: 'Laravel',
           note: 'Job, connection, `tries`, `backoff`, dan `failed()` beserta perilakunya.',
         },
         {
           label: 'Queues — Job Middleware',
-          href: 'https://laravel.com/docs/12.x/queues#job-middleware',
+          href: 'https://laravel.com/docs/13.x/queues#job-middleware',
           source: 'Laravel',
           note: '`WithoutOverlapping` dan middleware job lain yang mencegah balapan.',
         },
         {
           label: 'Queues — Job Batching & Chaining',
-          href: 'https://laravel.com/docs/12.x/queues#job-batching',
+          href: 'https://laravel.com/docs/13.x/queues#job-batching',
           source: 'Laravel',
           note: 'Beda `Bus::chain` yang berurutan dari `Bus::batch` yang paralel.',
         },
         {
           label: 'Laravel Horizon',
-          href: 'https://laravel.com/docs/12.x/horizon',
+          href: 'https://laravel.com/docs/13.x/horizon',
           source: 'Laravel',
           note: 'Pemantauan antrean, termasuk gate yang melindungi dasbornya.',
         },
@@ -3110,7 +3111,7 @@ export const lessons: LessonDraft[] = [
         '`implements ShouldQueue` pada listener adalah satu baris yang memindahkannya **keluar dari jalur permintaan**. Tanpa itu, listener berjalan sinkron — dan mengirim notifikasi ke ribuan pengikut akan membuat permintaan "terbitkan artikel" menggantung sampai selesai. Perhatikan `chunkById(500, ...)` di dalamnya: jumlah pengikut tidak terbatas, jadi memuat semuanya sekaligus bisa menghabiskan memori worker.',
       ),
       p(
-        'Sejak Laravel 11, listener **ditemukan otomatis** dari tipe parameter `handle()` — tidak perlu pendaftaran manual di service provider. Nyaman, tetapi ada konsekuensinya: hubungan antara event dan listener-nya tidak lagi terlihat di satu berkas mana pun. Untuk menelusurinya, cari kelas event-nya, atau jalankan `php artisan event:list`.',
+        'Sejak Laravel 11, listener **ditemukan otomatis** dari tipe parameter `handle()` — tidak perlu pendaftaran manual di service provider. Nyaman, tetapi ada konsekuensinya: hubungan antara event dan listener-nya tidak lagi terlihat di satu file mana pun. Untuk menelusurinya, cari kelas event-nya, atau jalankan `php artisan event:list`.',
       ),
       p(
         'Perhatikan `event(...)` dipanggil setelah artikelnya benar-benar diterbitkan. Dan di sinilah jebakan yang disebut daftar istilah berlaku: kalau pemanggilan ini berada **di dalam** `DB::transaction`, listener antrean bisa berjalan sebelum transaksinya di-commit — sehingga ia mengambil artikel dari database dan tidak menemukannya. Untuk kasus itu, listener perlu ditandai `afterCommit`.',
@@ -3259,7 +3260,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Event, listener, dan observer memisahkan "sesuatu terjadi" dari "apa yang dilakukan sesudahnya", dan pemisahan itu membeli sesuatu yang nyata. Pembuatan pesanan tidak perlu tahu bahwa ada surel, indeks pencarian, dan catatan audit yang harus ikut diperbarui.',
+        'Event, listener, dan observer memisahkan "sesuatu terjadi" dari "apa yang dilakukan sesudahnya", dan pemisahan itu membeli sesuatu yang nyata. Pembuatan pesanan tidak perlu tahu bahwa ada email, indeks pencarian, dan catatan audit yang harus ikut diperbarui.',
       ),
       p(
         'Yang dibayar untuk itu adalah **alurnya jadi tidak terlihat dari satu tempat**, dan sebagian besar kesalahannya berasal dari situ.',
@@ -3334,8 +3335,8 @@ export const lessons: LessonDraft[] = [
         //   ANTREAN  bila hasilnya boleh terlambat, dan kegagalannya
         //            tidak boleh menggagalkan permintaan pengguna
         //
-        // Pengiriman surel hampir selalu yang kedua: pendaftaran tidak boleh
-        // gagal hanya karena server surel sedang tidak terjangkau.
+        // Pengiriman email hampir selalu yang kedua: pendaftaran tidak boleh
+        // gagal hanya karena server email sedang tidak terjangkau.
         `,
       ),
 
@@ -3350,10 +3351,10 @@ export const lessons: LessonDraft[] = [
 
           TANPA isolasi:
             berhenti di Layanan pencarian tidak terjangkau
-            yang sempat berjalan: surel
+            yang sempat berjalan: email
 
           DENGAN isolasi (tiap listener ditangani sendiri):
-            yang berjalan: surel, audit
+            yang berjalan: email, audit
             yang gagal   : perbaruiIndeks
         `,
         { caption: 'Dijalankan sungguhan dengan PHP 8.3.6.' },
@@ -3377,7 +3378,7 @@ export const lessons: LessonDraft[] = [
 
         // Listener berantrean bisa mengambilnya SEBELUM commit, lalu
         // mencari pesanan yang belum ada. Dan bila transaksinya rollback,
-        // surel tetap terkirim untuk pesanan yang tidak pernah lahir.
+        // email tetap terkirim untuk pesanan yang tidak pernah lahir.
 
         // Perbaikannya sama: tunda sampai commit.
         //   - untuk listener berantrean: $afterCommit = true
@@ -3423,9 +3424,9 @@ export const lessons: LessonDraft[] = [
         Dua listener untuk event yang sama:
 
           PerbaruiStokListener      mengurangi stok
-          KirimKonfirmasiListener   mengirim surel berisi sisa stok
+          KirimKonfirmasiListener   mengirim email berisi sisa stok
 
-        Bila yang kedua berjalan lebih dulu, surelnya memuat stok yang belum
+        Bila yang kedua berjalan lebih dulu, email-nya memuat stok yang belum
         berkurang. Tidak ada error, dan angkanya terlihat masuk akal.
 
         Urutan listener BUKAN bagian kontrak yang aman diandalkan.
@@ -3447,9 +3448,9 @@ export const lessons: LessonDraft[] = [
             'Diuji sungguhan, rekursi mencapai kedalaman 51 sebelum dihentikan. Pakai `saving` atau `saveQuietly`',
           ],
           [
-            'Menjalankan pengiriman surel secara sinkron',
+            'Menjalankan pengiriman email secara sinkron',
             'Supaya pasti terkirim',
-            'Pendaftaran gagal hanya karena server surel tidak terjangkau. Pakai antrean',
+            'Pendaftaran gagal hanya karena server email tidak terjangkau. Pakai antrean',
           ],
           [
             'Membiarkan listener sinkron tanpa isolasi',
@@ -3479,25 +3480,25 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Laravel — Events',
-          href: 'https://laravel.com/docs/12.x/events',
+          href: 'https://laravel.com/docs/13.x/events',
           source: 'Laravel',
           note: 'Event, listener, penemuan otomatis, dan `ShouldQueue`.',
         },
         {
           label: 'Eloquent — Observers',
-          href: 'https://laravel.com/docs/12.x/eloquent#observers',
+          href: 'https://laravel.com/docs/13.x/eloquent#observers',
           source: 'Laravel',
           note: 'Termasuk penegasan bahwa observer dilewati pada operasi massal.',
         },
         {
           label: 'Events — Queued Event Listeners after commit',
-          href: 'https://laravel.com/docs/12.x/events#queued-event-listeners-and-database-transactions',
+          href: 'https://laravel.com/docs/13.x/events#queued-event-listeners-and-database-transactions',
           source: 'Laravel',
           note: 'Kenapa listener bisa berjalan sebelum transaksi di-commit, dan cara mencegahnya.',
         },
         {
-          label: 'Laravel — Event Fakes',
-          href: 'https://laravel.com/docs/12.x/mocking#event-fake',
+          label: 'Laravel — Events: Testing',
+          href: 'https://laravel.com/docs/13.x/events#testing',
           source: 'Laravel',
           note: '`Event::fake` dan `assertDispatched` yang dipakai contoh tes di atas.',
         },
@@ -3662,7 +3663,7 @@ export const lessons: LessonDraft[] = [
         [
           ['Hapus token kedaluwarsa', 'Harian', 'Tabel tumbuh tanpa batas'],
           ['Hapus job gagal yang lama', 'Mingguan', 'Sama'],
-          ['Bersihkan berkas sementara', 'Setiap jam', 'Disk penuh'],
+          ['Bersihkan file sementara', 'Setiap jam', 'Disk penuh'],
           ['Hapus data soft-delete lewat retensi', 'Harian', 'Kewajiban privasi'],
           ['Segarkan cache mahal', 'Sesuai kebutuhan', 'Cegah cold cache saat trafik tinggi'],
           ['Kirim ringkasan/laporan', 'Sesuai kebutuhan', 'Kebutuhan bisnis'],
@@ -3691,7 +3692,7 @@ export const lessons: LessonDraft[] = [
         '`pingOnSuccess` menangani kegagalan yang jauh lebih sulit, yaitu tugas yang **tidak pernah berjalan sama sekali**. Cron mati, `schedule:run` tidak ikut terpasang di server baru, atau kunci `withoutOverlapping` tersangkut, dan tidak ada error yang bisa ditangkap karena tidak ada apa pun yang terjadi. `onFailure` tidak menolong di sini, sebab ia hanya menyala kalau tugasnya sempat berjalan.',
       ),
       p(
-        'Komentar terakhir menjelaskan pembalikan yang menyelesaikannya: **yang dipantau adalah ketiadaan sinyal**. Setiap kali tugas berhasil, ia mengirim ping ke layanan pemantau. Kalau ping berhenti datang lebih lama dari yang diharapkan, layanan itu yang memberi tahu kamu. Perhatikan `config(...)` dipakai alih-alih `env(...)` — sesuai aturan di sub-bab 5.10, memanggil `env()` di luar berkas config akan mengembalikan `null` begitu konfigurasinya di-cache di produksi, dan pemantauanmu diam-diam berhenti bekerja.',
+        'Komentar terakhir menjelaskan pembalikan yang menyelesaikannya: **yang dipantau adalah ketiadaan sinyal**. Setiap kali tugas berhasil, ia mengirim ping ke layanan pemantau. Kalau ping berhenti datang lebih lama dari yang diharapkan, layanan itu yang memberi tahu kamu. Perhatikan `config(...)` dipakai alih-alih `env(...)` — sesuai aturan di sub-bab 5.10, memanggil `env()` di luar file config akan mengembalikan `null` begitu konfigurasinya di-cache di produksi, dan pemantauanmu diam-diam berhenti bekerja.',
       ),
       callout(
         'warning',
@@ -3722,7 +3723,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan dengan PHP 8.3.6.' },
       ),
       p(
-        'Angka lima di kolom tengah itu bukan puncak sementara melainkan **keadaan tetap**. Selama tugasnya lebih lama daripada jedanya, akan selalu ada lima salinan berjalan bersamaan, masing-masing membaca dan menulis data yang sama. Bila tugasnya mengirim surel pengingat, setiap pengguna menerima lima surel. Bila ia memproses pembayaran, setiap pembayaran diproses lima kali.',
+        'Angka lima di kolom tengah itu bukan puncak sementara melainkan **keadaan tetap**. Selama tugasnya lebih lama daripada jedanya, akan selalu ada lima salinan berjalan bersamaan, masing-masing membaca dan menulis data yang sama. Bila tugasnya mengirim email pengingat, setiap pengguna menerima lima email. Bila ia memproses pembayaran, setiap pembayaran diproses lima kali.',
       ),
       code(
         'php',
@@ -3754,7 +3755,7 @@ export const lessons: LessonDraft[] = [
           server B  menit 03:00  -> menjalankan laporan:harian
           server C  menit 03:00  -> menjalankan laporan:harian
 
-        Laporan yang sama dibuat TIGA kali, dan surelnya terkirim tiga kali.
+        Laporan yang sama dibuat TIGA kali, dan email-nya terkirim tiga kali.
 
         Yang menutupnya:
           ->onOneServer()
@@ -3915,25 +3916,25 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Laravel — Task Scheduling',
-          href: 'https://laravel.com/docs/12.x/scheduling',
+          href: 'https://laravel.com/docs/13.x/scheduling',
           source: 'Laravel',
           note: 'Seluruh frekuensi, `withoutOverlapping`, `onOneServer`, dan `runInBackground`.',
         },
         {
           label: 'Scheduling — Running the Scheduler',
-          href: 'https://laravel.com/docs/12.x/scheduling#running-the-scheduler',
+          href: 'https://laravel.com/docs/13.x/scheduling#running-the-scheduler',
           source: 'Laravel',
           note: 'Satu entri cron yang menjalankan seluruh jadwal, beserta `schedule:work` untuk lokal.',
         },
         {
           label: 'Scheduling — Task Hooks & pings',
-          href: 'https://laravel.com/docs/12.x/scheduling#task-hooks',
+          href: 'https://laravel.com/docs/13.x/scheduling#task-hooks',
           source: 'Laravel',
           note: '`onFailure` dan `pingOnSuccess` untuk pemantauan berbasis heartbeat.',
         },
         {
           label: 'Laravel — Cache',
-          href: 'https://laravel.com/docs/12.x/cache',
+          href: 'https://laravel.com/docs/13.x/cache',
           source: 'Laravel',
           note: 'Cache bersama yang dibutuhkan `onOneServer` agar benar-benar bekerja.',
         },
@@ -3986,7 +3987,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'config:cache & route:cache',
           meaning:
-            'Optimasi produksi yang menggabungkan konfigurasi dan rute jadi berkas tunggal. Jebakannya: setelah `config:cache`, `env()` di luar folder `config/` mengembalikan **`null`** — dan itu bekerja sempurna di lokal.',
+            'Optimasi produksi yang menggabungkan konfigurasi dan rute jadi file tunggal. Jebakannya: setelah `config:cache`, `env()` di luar folder `config/` mengembalikan **`null`** — dan itu bekerja sempurna di lokal.',
         },
         {
           term: 'cache bukan penutup query lambat',
@@ -4047,10 +4048,11 @@ export const lessons: LessonDraft[] = [
         // Kunci berversi — naikkan v1 saat bentuk datanya berubah.
         // Jauh lebih andal daripada berusaha menghapus kunci satu per satu.
         $kategori = Cache::remember('kategori:v1:aktif', 3600, function () {
-            return Kategori::where('aktif', true)->orderBy('nama')->get();
+            return Kategori::where('aktif', true)->orderBy('nama')->get()->toArray();
         });
 
         // Data privat WAJIB menyertakan identitas di kuncinya.
+        // hitungRingkasan() mengembalikan array, bukan objek.
         $ringkasan = Cache::remember(
             "dasbor:v1:pengguna:{$user->id}",
             300,
@@ -4063,6 +4065,28 @@ export const lessons: LessonDraft[] = [
       ),
       p(
         'Bagian `v1` di tengah kunci adalah trik yang menghemat banyak kesulitan. Saat bentuk data yang kamu simpan berubah, misalnya `Kategori` mendapat kolom baru, kamu **tidak perlu menghapus apa pun**. Naikkan menjadi `v2`, dan seluruh entri lama otomatis tidak pernah dicari lagi lalu kedaluwarsa sendiri lewat TTL-nya. Bandingkan dengan berusaha menemukan dan menghapus ribuan kunci lama, yang selalu menyisakan sebagian.',
+      ),
+      p(
+        'Perhatikan `->toArray()` di ujung query kategori. Mulai Laravel 13, konfigurasi cache bawaan memuat `serializable_classes` bernilai `false`, artinya cache menolak membuka kembali objek PHP apa pun, termasuk model dan koleksi Eloquent. Contoh di bawah adalah kunci jawaban soal `Cache::remember` yang menyimpan hasil `->get()` apa adanya, dijalankan di Laravel 13.35.0 dengan dua permintaan berturut-turut.',
+      ),
+      code(
+        'bash',
+        `
+        $ curl -s -w "\\nstatus=%{http_code}\\n" http://127.0.0.1:8000/rekap
+        [{"status":"draf","jumlah":2},{"status":"terbit","jumlah":1}]
+        status=200
+        $ curl -s -o /dev/null -w "status=%{http_code}\\n" http://127.0.0.1:8000/rekap
+        status=500
+        $ tail -1 storage/logs/laravel.log
+        [2026-10-08 15:16:52] local.ERROR: Symfony\\Component\\HttpFoundation\\Response::setContent(): Argument #1 ($content) must be of type ?string, __PHP_Incomplete_Class given, ...
+        `,
+        {
+          caption:
+            'Baris log dipotong sesudah pesan utamanya. Dengan `->get()->toArray()`, dua permintaan yang sama sama-sama menjawab `200`.',
+        },
+      ),
+      p(
+        'Permintaan pertama berhasil karena closure-nya berjalan dan hasilnya langsung dikembalikan. Permintaan kedua membaca dari cache, dan yang keluar bukan lagi koleksi melainkan `__PHP_Incomplete_Class`, objek kosong yang kelasnya tidak boleh dibuka. Bug ini hanya muncul pada permintaan kedua, sehingga test yang memanggil endpoint sekali saja tetap hijau. Panduan upgrade resmi menjelaskan alasannya, yaitu mencegah serangan lewat unserialize seandainya `APP_KEY` aplikasi bocor. Bila kamu memang perlu menyimpan objek, daftarkan kelasnya satu per satu di `serializable_classes`. Untuk sebagian besar kasus, menyimpan array jauh lebih sederhana.',
       ),
       p(
         'Kunci kedua menyertakan `{$user->id}`, dan komentarnya menyebutnya **wajib**. Kunci seperti `dasbor:ringkasan` yang dipakai bersama akan menyajikan dasbor Ana kepada Budi, tergantung siapa yang kebetulan mengisi cache lebih dulu. Yang membuatnya sulit ditemukan, ini IDOR yang **tidak terlihat di kode otorisasi mana pun**, karena Policy dan scope query-mu semuanya benar sementara yang bocor adalah lapisan cache di atasnya.',
@@ -4143,18 +4167,18 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Keempat perintah ini memampatkan hal yang **jarang berubah** menjadi berkas siap pakai, sehingga Laravel tidak perlu membaca dan mengurai puluhan berkas di **setiap** permintaan. Bedanya nyata di produksi, dan itulah kenapa keempatnya masuk ke langkah deploy — `php artisan optimize` menjalankan semuanya sekaligus.',
+        'Keempat perintah ini memampatkan hal yang **jarang berubah** menjadi file siap pakai, sehingga Laravel tidak perlu membaca dan mengurai puluhan file di **setiap** permintaan. Bedanya nyata di produksi, dan itulah kenapa keempatnya masuk ke langkah deploy — `php artisan optimize` menjalankan semuanya sekaligus.',
       ),
       p(
         'Sebaliknya, **jangan** menjalankannya saat mengembangkan. Hasil cache tidak ikut berubah ketika kamu menyunting konfigurasi, rute, atau view — dan kamu akan menghabiskan waktu bingung mengapa perubahanmu tidak berpengaruh. Kalau terlanjur, `php artisan optimize:clear` membersihkan semuanya.',
       ),
       p(
-        "Peringatan berikutnya adalah konsekuensi terpenting dari `config:cache`, dan ia menjatuhkan banyak deploy. Setelah cache aktif, berkas `.env` **tidak dibaca lagi** — jadi `env()` yang dipanggil di luar folder `config/` mengembalikan `null`. Yang membuatnya menyakitkan: kodenya bekerja sempurna di lokal karena cache tidak menyala di sana, dan gejalanya baru muncul di produksi sebagai koneksi gagal atau kunci API kosong. Di luar folder config, selalu `config('nama.kunci')`.",
+        "Peringatan berikutnya adalah konsekuensi terpenting dari `config:cache`, dan ia menjatuhkan banyak deploy. Setelah cache aktif, file `.env` **tidak dibaca lagi** — jadi `env()` yang dipanggil di luar folder `config/` mengembalikan `null`. Yang membuatnya menyakitkan: kodenya bekerja sempurna di lokal karena cache tidak menyala di sana, dan gejalanya baru muncul di produksi sebagai koneksi gagal atau kunci API kosong. Di luar folder config, selalu `config('nama.kunci')`.",
       ),
       callout(
         'danger',
         'Setelah `config:cache`, `env()` mengembalikan `null`',
-        "Ini jebakan Laravel yang paling sering menjatuhkan deploy. Fungsi `env()` **hanya** boleh dipanggil dari berkas `config/*.php`. Memanggilnya di controller, model, atau service akan mengembalikan `null` di produksi — padahal bekerja sempurna di lokal. Di luar folder config, selalu `config('nama.kunci')`.",
+        "Ini jebakan Laravel yang paling sering menjatuhkan deploy. Fungsi `env()` **hanya** boleh dipanggil dari file `config/*.php`. Memanggilnya di controller, model, atau service akan mengembalikan `null` di produksi — padahal bekerja sempurna di lokal. Di luar folder config, selalu `config('nama.kunci')`.",
       ),
 
       h2('Optimasi database'),
@@ -4187,18 +4211,18 @@ export const lessons: LessonDraft[] = [
         `
         50 permintaan bersamaan, cache KOSONG:
 
-          tanpa penggabungan    hitung ulang:  50   waktu dinding: 122 ms
-          dengan penggabungan   hitung ulang:   1   waktu dinding: 121 ms
+          tanpa penggabungan    hitung ulang:  50   wall-clock time: 122 ms
+          dengan penggabungan   hitung ulang:   1   wall-clock time: 121 ms
 
         50 permintaan bersamaan, cache SUDAH terisi:
 
-          tanpa penggabungan    hitung ulang:   0   waktu dinding:   0 ms
-          dengan penggabungan   hitung ulang:   0   waktu dinding:   0 ms
+          tanpa penggabungan    hitung ulang:   0   wall-clock time:   0 ms
+          dengan penggabungan   hitung ulang:   0   wall-clock time:   0 ms
         `,
         { caption: 'Dijalankan sungguhan dengan Node 26.5.0; mekanismenya identik di Laravel.' },
       ),
       p(
-        'Waktu dindingnya nyaris sama, yaitu 122 melawan 121 milidetik, dan itu bagian yang harus dibaca dengan benar. Yang dihemat **bukan latensi** melainkan **beban**. Lima puluh perhitungan menjadi satu, dan pada perhitungan yang berupa query laporan berat, selisih itu adalah selisih antara basis data yang santai dan basis data yang tumbang.',
+        'Wall-clock time-nya nyaris sama, yaitu 122 melawan 121 milidetik, dan itu bagian yang harus dibaca dengan benar. Yang dihemat **bukan latensi** melainkan **beban**. Lima puluh perhitungan menjadi satu, dan pada perhitungan yang berupa query laporan berat, selisih itu adalah selisih antara basis data yang santai dan basis data yang tumbang.',
       ),
       p('Di Laravel, bentuk yang menutupnya memakai kunci atom yang dilihat seluruh proses.'),
       code(
@@ -4238,7 +4262,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Perlu satu catatan jujur. Kunci atom seperti itu **butuh penyimpanan yang mendukungnya**, biasanya Redis atau basis data. Pada driver cache berbasis berkas atau array, jaminannya tidak ada, dan pola di atas berubah menjadi hiasan tanpa efek.',
+        'Perlu satu catatan jujur. Kunci atom seperti itu **butuh penyimpanan yang mendukungnya**, biasanya Redis atau basis data. Pada driver cache berbasis file atau array, jaminannya tidak ada, dan pola di atas berubah menjadi hiasan tanpa efek.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -4249,7 +4273,7 @@ export const lessons: LessonDraft[] = [
         'php',
         `
         // Kunci yang TIDAK memuat identitas pemiliknya.
-        Cache::remember("pesanan:{$id}", 300, fn () => Pesanan::findOrFail($id));
+        Cache::remember("pesanan:{$id}", 300, fn () => Pesanan::findOrFail($id)->toArray());
 
         // Pengguna A membuka /pesanan/4211  -> disimpan sebagai "pesanan:4211"
         // Pengguna B membuka /pesanan/4211  -> dilayani dari cache,
@@ -4299,7 +4323,7 @@ export const lessons: LessonDraft[] = [
 
           1. TTL pendek      biarkan basi sebentar, dan terima itu secara sadar
           2. Cache tag       Cache::tags(['pesanan:42'])->flush() —
-                             TIDAK didukung driver berkas maupun basis data
+                             TIDAK didukung driver file maupun basis data
           3. Versi entitas   sertakan versi di kunci; menaikkan satu angka
                              membuat SELURUH kunci lama tidak pernah kena lagi
         `,
@@ -4338,13 +4362,13 @@ export const lessons: LessonDraft[] = [
         `
         php artisan config:cache
 
-        Setelah perintah ini, Laravel BERHENTI membaca berkas .env sama sekali
+        Setelah perintah ini, Laravel BERHENTI membaca file .env sama sekali
         dan hanya memakai nilai yang tersimpan di cache.
 
-        Akibatnya: memanggil env() DI LUAR berkas config/ mengembalikan null
+        Akibatnya: memanggil env() DI LUAR file config/ mengembalikan null
         di produksi, meski variabelnya jelas ada.
 
-        Aturannya: env() HANYA boleh dipanggil di dalam berkas config/,
+        Aturannya: env() HANYA boleh dipanggil di dalam file config/,
         dan seluruh kode lain membaca lewat config().
 
         Perintah lain yang perlu dikenali gejalanya:
@@ -4377,9 +4401,9 @@ export const lessons: LessonDraft[] = [
             'Data yang sama tersimpan di beberapa kunci. Pakai versi per entitas',
           ],
           [
-            'Memakai cache tag pada driver berkas',
+            'Memakai cache tag pada driver file',
             'Sintaksnya tersedia',
-            'Tag tidak didukung driver berkas maupun basis data. Ia diam-diam tidak berfungsi',
+            'Tag tidak didukung driver file maupun basis data. Ia diam-diam tidak berfungsi',
           ],
           [
             'Membiarkan kegagalan cache menjadi kegagalan aplikasi',
@@ -4387,7 +4411,7 @@ export const lessons: LessonDraft[] = [
             'Cache adalah optimasi. Tangkap, catat, lalu lanjut tanpa cache',
           ],
           [
-            'Memanggil `env()` di luar berkas `config/`',
+            'Memanggil `env()` di luar file `config/`',
             'Nilainya kan dari `.env`',
             'Setelah `config:cache`, hasilnya `null` di produksi. Pakai `config()`',
           ],
@@ -4399,19 +4423,19 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Laravel — Cache',
-          href: 'https://laravel.com/docs/12.x/cache',
+          href: 'https://laravel.com/docs/13.x/cache',
           source: 'Laravel',
           note: '`remember`, tag, dan driver mana yang mendukung apa.',
         },
         {
           label: 'Laravel — Database: Query Builder performance',
-          href: 'https://laravel.com/docs/12.x/queries',
+          href: 'https://laravel.com/docs/13.x/queries',
           source: 'Laravel',
           note: '`count()` di database versus memuat koleksi lalu menghitungnya.',
         },
         {
           label: 'Configuration Caching',
-          href: 'https://laravel.com/docs/12.x/configuration#configuration-caching',
+          href: 'https://laravel.com/docs/13.x/configuration#configuration-caching',
           source: 'Laravel',
           note: 'Peringatan resmi bahwa `env()` mengembalikan `null` setelah config di-cache.',
         },
@@ -4420,6 +4444,12 @@ export const lessons: LessonDraft[] = [
           href: 'https://www.postgresql.org/docs/17/using-explain.html',
           source: 'PostgreSQL',
           note: 'Langkah pertama sebelum menambah cache: cari tahu kenapa query-nya lambat.',
+        },
+        {
+          label: 'Upgrade Guide: Cache serializable_classes Configuration',
+          href: 'https://laravel.com/docs/13.x/upgrade#cache-serializable_classes-configuration',
+          source: 'Laravel Docs',
+          note: 'Kenapa Laravel 13 menolak membuka objek dari cache, dan cara mendaftarkan kelas yang diizinkan',
         },
       ),
     ],
@@ -4475,7 +4505,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'jangan catat isi email',
           meaning:
-            'Isi notifikasi sering memuat data pribadi — nama, alamat, nomor pesanan, tautan reset. Mencatatnya penuh "supaya gampang debug" memindahkan data itu ke sistem log yang diakses lebih banyak orang.',
+            'Isi notifikasi sering memuat data pribadi — nama, alamat, nomor pesanan, link reset. Mencatatnya penuh "supaya gampang debug" memindahkan data itu ke sistem log yang diakses lebih banyak orang.',
         },
       ),
 
@@ -4615,7 +4645,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Dua pilihan untuk kebutuhan yang berbeda. `MAIL_MAILER=log` menulis email ke berkas log alih-alih mengirimnya, dan itu paling sederhana serta cukup saat kamu hanya ingin memastikan emailnya benar-benar dipicu. Mailpit menangkapnya di kotak surat lokal dengan antarmuka web, jadi kamu bisa **melihat hasil render HTML-nya**, dan untuk email tampilan itu justru bagian yang paling sering salah.',
+        'Dua pilihan untuk kebutuhan yang berbeda. `MAIL_MAILER=log` menulis email ke file log alih-alih mengirimnya, dan itu paling sederhana serta cukup saat kamu hanya ingin memastikan emailnya benar-benar dipicu. Mailpit menangkapnya di kotak surat lokal dengan antarmuka web, jadi kamu bisa **melihat hasil render HTML-nya**, dan untuk email tampilan itu justru bagian yang paling sering salah.',
       ),
       p(
         'Peringatan berikutnya menyebut kecelakaan yang tidak bisa dibatalkan. Satu seeder yang menjalankan notifikasi, atau satu tes yang lupa `Notification::fake()`, bisa mengirim ribuan email ke alamat pengguna sungguhan — dan email yang sudah terkirim tidak bisa ditarik kembali. Karena itu `.env` pengembangan tidak boleh pernah memuat kredensial SMTP produksi, dan `MAIL_MAILER=log` adalah nilai bawaan yang aman untuk `.env.example`.',
@@ -4631,12 +4661,12 @@ export const lessons: LessonDraft[] = [
         'Password — tidak dalam bentuk apa pun, bahkan yang baru dibuat.',
         'Token akses berumur panjang.',
         'Data pribadi lebih dari yang benar-benar perlu.',
-        'Tautan yang tidak kedaluwarsa.',
+        'Link yang tidak kedaluwarsa.',
       ),
       code(
         'php',
         `
-        // Tautan bertanda tangan yang kedaluwarsa
+        // Link bertanda tangan yang kedaluwarsa
         $url = URL::temporarySignedRoute(
             'verifikasi', now()->addHours(24), ['id' => $user->id],
         );
@@ -4664,7 +4694,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Notifikasi terlihat sebagai fitur sederhana sampai satu pertanyaan diajukan, yaitu **apa yang terjadi ketika pengirimannya gagal**. Jawabannya menentukan apakah pendaftaran pengguna ikut gagal hanya karena server surel sedang tidak terjangkau.',
+        'Notifikasi terlihat sebagai fitur sederhana sampai satu pertanyaan diajukan, yaitu **apa yang terjadi ketika pengirimannya gagal**. Jawabannya menentukan apakah pendaftaran pengguna ikut gagal hanya karena server email sedang tidak terjangkau.',
       ),
       code(
         'php',
@@ -4672,13 +4702,13 @@ export const lessons: LessonDraft[] = [
         // SINKRON (bawaan): pengiriman terjadi DI DALAM permintaan HTTP.
         Mail::to($pengguna)->send(new SelamatDatang($pengguna));
 
-        // Yang dialami pengguna bila server surel lambat 8 detik:
+        // Yang dialami pengguna bila server email lambat 8 detik:
         //   halaman pendaftaran berputar 8 detik, lalu berhasil
         //
-        // Yang dialami bila server surel TIDAK TERJANGKAU:
+        // Yang dialami bila server email TIDAK TERJANGKAU:
         //   pendaftaran GAGAL, padahal akunnya sudah terbuat
         //   -> pengguna mencoba lagi -> "email sudah terdaftar"
-        //   -> dan ia tidak pernah menerima surel verifikasinya
+        //   -> dan ia tidak pernah menerima email verifikasinya
 
         // ANTREAN: pengiriman dikerjakan di latar.
         final class SelamatDatang extends Mailable implements ShouldQueue { ... }
@@ -4697,9 +4727,9 @@ export const lessons: LessonDraft[] = [
         `
         Jaminan hampir semua sistem antrean adalah AT LEAST ONCE.
 
-        Untuk surel, akibat berjalan dua kali:
-          - pengguna menerima dua surel yang sama
-          - untuk surel berisi tautan sekali pakai, tautan pertama
+        Untuk email, akibat berjalan dua kali:
+          - pengguna menerima dua email yang sama
+          - untuk email berisi link sekali pakai, link pertama
             bisa sudah tidak berlaku saat ia membuka yang kedua
 
         Yang menutupnya sama dengan job lain: penanda idempotensi
@@ -4736,7 +4766,7 @@ export const lessons: LessonDraft[] = [
         //      diserialisasi APA ADANYA.
         //
         //   2. Nilai yang dibaca job adalah nilai TERBARU, bukan nilai saat
-        //      job dijadwalkan. Surel berisi "saldo Anda Rp X" bisa
+        //      job dijadwalkan. Email berisi "saldo Anda Rp X" bisa
         //      memuat angka yang sudah berubah.
 
         // Bila yang dibutuhkan nilai SAAT ITU, kirim nilainya:
@@ -4746,7 +4776,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Pengiriman surel punya satu kelas kegagalan yang tidak muncul di log aplikasi sama sekali, yaitu **surel yang terkirim dan tidak pernah sampai**.',
+        'Pengiriman email punya satu kelas kegagalan yang tidak muncul di log aplikasi sama sekali, yaitu **email yang terkirim dan tidak pernah sampai**.',
       ),
       code(
         'text',
@@ -4760,7 +4790,7 @@ export const lessons: LessonDraft[] = [
             SPF, DKIM, dan DMARC yang benar
           - alamatnya salah ketik, dan pantulannya masuk ke kotak
             yang tidak pernah dibuka siapa pun
-          - penyedia surelmu membatasi laju, dan sisanya dibuang diam-diam
+          - penyedia email-mu membatasi laju, dan sisanya dibuang diam-diam
 
         Yang mengubahnya jadi terlihat:
           - webhook dari penyedia untuk peristiwa terkirim, dibuka, dan DIPANTULKAN
@@ -4775,29 +4805,29 @@ export const lessons: LessonDraft[] = [
         'text',
         `
         Basis data staging disalin dari produksi, lengkap dengan alamat
-        surel pelanggan sungguhan. Lalu sebuah pengujian menjalankan
+        email pelanggan sungguhan. Lalu sebuah pengujian menjalankan
         pengiriman massal.
 
-        Ribuan pelanggan sungguhan menerima surel uji coba.
+        Ribuan pelanggan sungguhan menerima email uji coba.
 
         Yang menutupnya, dan dipasang SEBELUM basis data disalin:
 
-          - di staging dan lokal, arahkan SELURUH surel ke satu kotak uji
-          - atau pakai driver 'log' yang menulis ke berkas alih-alih mengirim
-          - dan acak alamat surel saat menyalin basis data produksi
+          - di staging dan lokal, arahkan SELURUH email ke satu kotak uji
+          - atau pakai driver 'log' yang menulis ke file alih-alih mengirim
+          - dan acak alamat email saat menyalin basis data produksi
 
         Ketiganya murah. Yang mahal adalah tidak memasangnya.
         `,
       ),
       p(
-        'Kegagalan ketiga menyangkut isi surel yang memuat data, dan bentuknya sama dengan kebocoran pada respons API.',
+        'Kegagalan ketiga menyangkut isi email yang memuat data, dan bentuknya sama dengan kebocoran pada respons API.',
       ),
       code(
         'php',
         `
-        // Template surel menerima MODEL, lalu memanggil relasinya.
+        // Template email menerima MODEL, lalu memanggil relasinya.
         // Dua masalah sekaligus:
-        //   1. N+1 di dalam render surel — dan pada pengiriman massal,
+        //   1. N+1 di dalam render email — dan pada pengiriman massal,
         //      itu berarti N+1 dikalikan jumlah penerima
         //   2. seluruh kolom terjangkau template, termasuk yang
         //      ditambahkan orang lain bulan depan
@@ -4811,25 +4841,25 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Ini bentuk surel dari aturan yang sama dengan API Resource: daftar izin, bukan daftar larangan.',
+            'Ini bentuk email dari aturan yang sama dengan API Resource: daftar izin, bukan daftar larangan.',
         },
       ),
       p(
-        'Kegagalan terakhir menyangkut tautan di dalam surel, dan ini yang paling sering menjadi lubang keamanan.',
+        'Kegagalan terakhir menyangkut link di dalam email, dan ini yang paling sering menjadi lubang keamanan.',
       ),
       code(
         'text',
         `
-        Tautan reset sandi yang dikirim lewat surel:
+        Link reset password yang dikirim lewat email:
 
           HARUS: acak dan panjang, sekali pakai, berumur pendek
-          HARUS: menghapus seluruh sesi lain saat sandinya benar-benar diganti
+          HARUS: menghapus seluruh sesi lain saat password-nya benar-benar diganti
           JANGAN: memuat id pengguna yang bisa ditebak
           JANGAN: berlaku berhari-hari
 
         Dan pesannya harus SAMA baik alamatnya terdaftar maupun tidak:
 
-          "Bila alamat itu terdaftar, tautan pemulihan sudah kami kirim"
+          "Bila alamat itu terdaftar, link pemulihan sudah kami kirim"
 
         Diukur di bab auth: pesan yang membedakan keduanya adalah alat
         enumerasi yang identik dengan pesan login yang membedakan
@@ -4839,30 +4869,30 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Notifikasi adalah fitur yang paling sering dinyatakan selesai setelah surel pertamanya sampai ke kotak masuk sendiri.',
+        'Notifikasi adalah fitur yang paling sering dinyatakan selesai setelah email pertamanya sampai ke kotak masuk sendiri.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Mengirim surel secara sinkron di jalur permintaan',
+            'Mengirim email secara sinkron di jalur permintaan',
             'Supaya pasti terkirim',
-            'Pendaftaran gagal hanya karena server surel tidak terjangkau. Pakai antrean',
+            'Pendaftaran gagal hanya karena server email tidak terjangkau. Pakai antrean',
           ],
           [
-            'Tidak memasang penanda idempotensi pada job surel',
+            'Tidak memasang penanda idempotensi pada job email',
             'Antreannya kan menjamin',
-            'Jaminannya at-least-once. Pengguna menerima surel yang sama dua kali',
+            'Jaminannya at-least-once. Pengguna menerima email yang sama dua kali',
           ],
           [
-            'Mengirim model ke template surel',
+            'Mengirim model ke template email',
             'Datanya memang di situ',
             'N+1 di dalam render, dikalikan jumlah penerima. Kirim bentuk yang sudah diputuskan',
           ],
           [
             'Menyalin basis data produksi ke staging apa adanya',
             'Supaya datanya realistis',
-            'Satu pengujian mengirim surel ke ribuan pelanggan sungguhan. Acak alamatnya saat menyalin',
+            'Satu pengujian mengirim email ke ribuan pelanggan sungguhan. Acak alamatnya saat menyalin',
           ],
           [
             'Menganggap "berhasil dikirim" berarti "sampai"',
@@ -4870,33 +4900,33 @@ export const lessons: LessonDraft[] = [
             'Spam, pantulan, dan penolakan penyedia tidak terlihat dari aplikasimu. Pasang webhook pantulan',
           ],
           [
-            'Membedakan pesan reset sandi untuk alamat tak terdaftar',
+            'Membedakan pesan reset password untuk alamat tak terdaftar',
             'Supaya pengguna tahu salah ketik',
             'Alat enumerasi yang identik dengan pesan login. Jawab sama untuk keduanya',
           ],
         ],
       ),
       p(
-        'Baris keempat pantas ditegaskan karena kerusakannya tidak bisa ditarik kembali. Surel yang sudah terkirim tidak bisa dibatalkan, dan penerimanya adalah pelanggan sungguhan yang tidak tahu apa-apa tentang lingkungan staging. Perlindungannya harus dipasang **sebelum** basis data pertama kali disalin, bukan sesudah kejadian pertama, sebab kejadian pertama itulah yang paling mahal.',
+        'Baris keempat pantas ditegaskan karena kerusakannya tidak bisa ditarik kembali. Email yang sudah terkirim tidak bisa dibatalkan, dan penerimanya adalah pelanggan sungguhan yang tidak tahu apa-apa tentang lingkungan staging. Perlindungannya harus dipasang **sebelum** basis data pertama kali disalin, bukan sesudah kejadian pertama, sebab kejadian pertama itulah yang paling mahal.',
       ),
       references(
         {
           label: 'Laravel — Notifications',
-          href: 'https://laravel.com/docs/12.x/notifications',
+          href: 'https://laravel.com/docs/13.x/notifications',
           source: 'Laravel',
           note: 'Saluran, `via()`, dan pengiriman lewat antrean.',
         },
         {
           label: 'Laravel — Mail',
-          href: 'https://laravel.com/docs/12.x/mail',
+          href: 'https://laravel.com/docs/13.x/mail',
           source: 'Laravel',
           note: 'Mailable, template Markdown, dan driver `log` untuk pengembangan.',
         },
         {
           label: 'URL Generation — Signed URLs',
-          href: 'https://laravel.com/docs/12.x/urls#signed-urls',
+          href: 'https://laravel.com/docs/13.x/urls#signed-urls',
           source: 'Laravel',
-          note: 'Tautan bertanda tangan berbatas waktu untuk verifikasi dan reset.',
+          note: 'Link bertanda tangan berbatas waktu untuk verifikasi dan reset.',
         },
         {
           label: 'Forgot Password Cheat Sheet',
@@ -4948,7 +4978,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'fake',
           meaning:
-            'Pengganti sistem luar saat tes — `Notification::fake()`, `Event::fake()`, `Queue::fake()`, `Storage::fake()`. Ia mencegah tes benar-benar mengirim email atau menulis berkas, sambil tetap bisa **memeriksa** bahwa pemanggilannya terjadi.',
+            'Pengganti sistem luar saat tes — `Notification::fake()`, `Event::fake()`, `Queue::fake()`, `Storage::fake()`. Ia mencegah tes benar-benar mengirim email atau menulis file, sambil tetap bisa **memeriksa** bahwa pemanggilannya terjadi.',
         },
         {
           term: 'dataset',
@@ -5203,7 +5233,7 @@ export const lessons: LessonDraft[] = [
         'php',
         `
         // CARA 1 — lewat HTTP sungguhan. Butuh basis data terisi,
-        // surel dicegah terkirim, dan antrean dijalankan sinkron.
+        // email dicegah terkirim, dan antrean dijalankan sinkron.
         $r = $this->postJson('/api/pesanan', ['produk_id' => 1, 'jumlah' => 6]);
         $r->assertOk()->assertJsonPath('diskon', 0.05);
 
@@ -5321,7 +5351,7 @@ export const lessons: LessonDraft[] = [
            -> urutkan di query dengan kolom unik, atau bandingkan sebagai himpunan
 
         4. Berjalan bersamaan tanpa isolasi
-           Dua berkas test memakai basis data yang sama.
+           Dua file test memakai basis data yang sama.
            -> satu basis data per proses, atau jalankan berurutan
         `,
       ),
@@ -5361,7 +5391,7 @@ export const lessons: LessonDraft[] = [
         Untuk setiap endpoint, jalur yang wajib punya test:
 
           200/201  jalur sukses                     <- hampir selalu ada
-          400      badan tidak bisa diurai          <- sering tidak ada
+          400      isi tidak bisa diurai            <- sering tidak ada
           401      tanpa token                      <- sering tidak ada
           403/404  milik pengguna LAIN              <- hampir tidak pernah ada
           409      konflik keadaan                  <- sering tidak ada
@@ -5427,13 +5457,13 @@ export const lessons: LessonDraft[] = [
         },
         {
           label: 'Laravel — HTTP Tests',
-          href: 'https://laravel.com/docs/12.x/http-tests',
+          href: 'https://laravel.com/docs/13.x/http-tests',
           source: 'Laravel',
           note: '`actingAs`, `getJson`, dan seluruh assertion respons.',
         },
         {
           label: 'Laravel — Mocking & Fakes',
-          href: 'https://laravel.com/docs/12.x/mocking',
+          href: 'https://laravel.com/docs/13.x/mocking',
           source: 'Laravel',
           note: '`Mail::fake`, `Queue::fake`, `Http::fake`, dan `travelTo` untuk menguji waktu.',
         },
@@ -5445,7 +5475,7 @@ export const lessons: LessonDraft[] = [
     'file-storage',
     'File Storage & S3-compatible',
     15,
-    'Menyimpan berkas di luar server aplikasi.',
+    'Menyimpan file di luar server aplikasi.',
     [
       terms(
         {
@@ -5461,7 +5491,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'visibility: private',
           meaning:
-            'Default yang **wajib** untuk unggahan pengguna. Bucket publik adalah salah satu penyebab kebocoran data paling umum — dokumen, foto identitas, dan berkas internal yang bisa diakses siapa pun yang menebak URL-nya.',
+            'Default yang **wajib** untuk unggahan pengguna. Bucket publik adalah salah satu penyebab kebocoran data paling umum — dokumen, foto identitas, dan file internal yang bisa diakses siapa pun yang menebak URL-nya.',
         },
         {
           term: 'periksa di konsol penyedia',
@@ -5471,7 +5501,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'temporaryUrl',
           meaning:
-            'URL bertanda tangan yang **kedaluwarsa**. Ia cara yang benar menyajikan berkas privat: klien mengunduh langsung dari storage tanpa melewati servermu, tapi hanya selama jendela waktu yang kamu tentukan.',
+            'URL bertanda tangan yang **kedaluwarsa**. Ia cara yang benar menyajikan file privat: klien mengunduh langsung dari storage tanpa melewati servermu, tapi hanya selama jendela waktu yang kamu tentukan.',
         },
         {
           term: 'jangan pakai URL permanen',
@@ -5481,7 +5511,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'storage:link',
           meaning:
-            'Perintah yang membuat symlink dari `public/storage` ke `storage/app/public`. Ia **hanya** untuk berkas yang memang publik — logo, aset. Unggahan pengguna tidak boleh berada di sana.',
+            'Perintah yang membuat symlink dari `public/storage` ke `storage/app/public`. Ia **hanya** untuk file yang memang publik — logo, aset. Unggahan pengguna tidak boleh berada di sana.',
         },
         {
           term: 'presigned upload',
@@ -5491,7 +5521,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Storage::fake',
           meaning:
-            'Disk tiruan untuk tes. Ia membuat pengujian unggahan bisa memeriksa "berkasnya tersimpan dengan nama yang benar" tanpa menyentuh S3 sungguhan maupun meninggalkan berkas di disk.',
+            'Disk tiruan untuk tes. Ia membuat pengujian unggahan bisa memeriksa "file-nya tersimpan dengan nama yang benar" tanpa menyentuh S3 sungguhan maupun meninggalkan file di disk.',
         },
       ),
 
@@ -5526,15 +5556,15 @@ export const lessons: LessonDraft[] = [
         "Baris `'endpoint' => env('AWS_ENDPOINT')` yang membuat konfigurasi S3 ini bisa dipakai untuk penyedia lain. Cloudflare R2, MinIO, dan DigitalOcean Spaces semuanya memakai protokol yang sama dengan S3 — jadi berpindah penyedia cukup mengganti satu variabel environment, tanpa menyentuh kode aplikasi.",
       ),
       p(
-        'Peringatan berikutnya menyebut hal yang tidak bisa diselesaikan berkas konfigurasi ini: **kebijakan bucket ada di sisi penyedia, bukan di aplikasimu**. `visibility: private` mengatur bagaimana Laravel mengunggah berkas, tetapi bucket yang kebijakannya terbuka tetap bisa dibaca siapa pun yang menebak URL-nya — dan itu salah satu penyebab kebocoran data paling umum di dunia. Periksa di konsol penyedia, bukan hanya di sini.',
+        'Peringatan berikutnya menyebut hal yang tidak bisa diselesaikan file konfigurasi ini: **kebijakan bucket ada di sisi penyedia, bukan di aplikasimu**. `visibility: private` mengatur bagaimana Laravel mengunggah file, tetapi bucket yang kebijakannya terbuka tetap bisa dibaca siapa pun yang menebak URL-nya — dan itu salah satu penyebab kebocoran data paling umum di dunia. Periksa di konsol penyedia, bukan hanya di sini.',
       ),
       callout(
         'danger',
         'Bucket default harus privat',
-        'Bucket publik adalah salah satu penyebab kebocoran data paling umum di dunia — dokumen, foto identitas, dan berkas internal yang bisa diakses siapa pun yang menebak URL-nya. Setel `visibility: private` dan periksa kebijakan bucket-nya di konsol penyedia, bukan hanya di konfigurasi aplikasi.',
+        'Bucket publik adalah salah satu penyebab kebocoran data paling umum di dunia — dokumen, foto identitas, dan file internal yang bisa diakses siapa pun yang menebak URL-nya. Setel `visibility: private` dan periksa kebijakan bucket-nya di konsol penyedia, bukan hanya di konfigurasi aplikasi.',
       ),
 
-      h2('Menyimpan berkas'),
+      h2('Menyimpan file'),
       code(
         'php',
         `
@@ -5561,13 +5591,13 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Komentar pada `storeAs` menandai keputusan paling penting di seluruh method ini: **nama dibuat server**. `Str::uuid()` menghasilkan nama yang tidak bisa ditebak sekaligus mustahil bertabrakan, menutup path traversal lewat `../` dan penimpaan berkas orang lain sekaligus. Perhatikan `$berkas->extension()` dipakai alih-alih ekstensi dari nama kiriman — Laravel menyimpulkannya dari **isi berkasnya**, bukan dari apa yang diklaim klien.',
+        'Komentar pada `storeAs` menandai keputusan paling penting di seluruh method ini: **nama dibuat server**. `Str::uuid()` menghasilkan nama yang tidak bisa ditebak sekaligus mustahil bertabrakan, menutup path traversal lewat `../` dan penimpaan file orang lain sekaligus. Perhatikan `$berkas->extension()` dipakai alih-alih ekstensi dari nama kiriman — Laravel menyimpulkannya dari **isi file-nya**, bukan dari apa yang diklaim klien.',
       ),
       p(
         'Folder tujuannya menyertakan `{$request->user()->id}`, dan itu bukan sekadar kerapian. Memisahkan unggahan per pengguna membuat pembersihan saat akun dihapus menjadi satu operasi, dan membuat kebocoran akibat kesalahan jalur terbatas pada satu pengguna alih-alih semuanya.',
       ),
       p(
-        'Perhatikan komentar `metadata saja` pada `nama_asli`. Nama dari klien tetap **disimpan sebagai data** — untuk ditampilkan kembali ke pengguna dan dipakai di header `Content-Disposition` saat mengunduh. Yang tidak boleh adalah memakainya sebagai nama di sistem berkas. Baris rekaman database inilah yang menjadi source of truth tentang siapa pemilik berkas itu, dan yang nanti dipakai memeriksa kewenangan saat mengunduh.',
+        'Perhatikan komentar `metadata saja` pada `nama_asli`. Nama dari klien tetap **disimpan sebagai data** — untuk ditampilkan kembali ke pengguna dan dipakai di header `Content-Disposition` saat mengunduh. Yang tidak boleh adalah memakainya sebagai nama di file system. Baris rekaman database inilah yang menjadi source of truth tentang siapa pemilik file itu, dan yang nanti dipakai memeriksa kewenangan saat mengunduh.',
       ),
       code(
         'php',
@@ -5580,7 +5610,7 @@ export const lessons: LessonDraft[] = [
                     'required',
                     'file',
                     'max:5120',                       // KB
-                    // 'mimes' memeriksa ISI berkas, bukan hanya nama atau
+                    // 'mimes' memeriksa ISI file, bukan hanya nama atau
                     // header Content-Type yang dikirim klien.
                     'mimes:jpg,jpeg,png,webp,pdf',
                 ],
@@ -5589,7 +5619,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Komentar di dalamnya menandai bagian yang membedakan validasi ini dari pemeriksaan di sisi klien: **`mimes` memeriksa isi berkas**, bukan nama maupun header `Content-Type` yang dikirim klien. Laravel membaca magic byte-nya, jadi berkas `.php` yang dinamai `foto.jpg` dan dikirim dengan `Content-Type: image/jpeg` tetap ditolak.',
+        'Komentar di dalamnya menandai bagian yang membedakan validasi ini dari pemeriksaan di sisi klien: **`mimes` memeriksa isi file**, bukan nama maupun header `Content-Type` yang dikirim klien. Laravel membaca magic byte-nya, jadi file `.php` yang dinamai `foto.jpg` dan dikirim dengan `Content-Type: image/jpeg` tetap ditolak.',
       ),
       p(
         'Perhatikan `max:5120` bersatuan **kilobyte** dan bukan byte, jadi angkanya berarti 5 MB. Ini sumber salah tulis yang umum, sebab menuliskan `max:5242880` dengan maksud 5 MB sebenarnya mengizinkan 5 GB. Perhatikan pula aturan ini berlapis dengan batas di `php.ini` (`upload_max_filesize`, `post_max_size`), sehingga batas PHP yang lebih kecil akan memotong lebih dulu dengan error yang jauh kurang ramah, dan karena itu keduanya harus diselaraskan.',
@@ -5597,7 +5627,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Aturan `file` dan `mimes` menutup dua hal yang berbeda',
-        '`file` memastikan yang dikirim benar-benar unggahan yang berhasil, bukan string atau unggahan yang gagal di tengah jalan. `mimes` memastikan isinya sesuai jenis yang diizinkan. Melewatkan `file` membuat `mimes` bekerja pada sesuatu yang mungkin bukan berkas sama sekali.',
+        '`file` memastikan yang dikirim benar-benar unggahan yang berhasil, bukan string atau unggahan yang gagal di tengah jalan. `mimes` memastikan isinya sesuai jenis yang diizinkan. Melewatkan `file` membuat `mimes` bekerja pada sesuatu yang mungkin bukan file sama sekali.',
       ),
 
       h2('Menyajikan kembali dengan aman'),
@@ -5606,7 +5636,7 @@ export const lessons: LessonDraft[] = [
         `
         public function unduh(Berkas $berkas): StreamedResponse
         {
-            // Berkas bukan milikmu -> 404. ID berkas bukan bukti kewenangan.
+            // File bukan milikmu -> 404. ID file bukan bukti kewenangan.
             $this->authorize('view', $berkas);
 
             return Storage::disk('s3')->download(
@@ -5622,26 +5652,26 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Komentar di baris pertama menyatakan aturannya: **id berkas bukan bukti kewenangan**. Route model binding sudah mengambil `$berkas` dari database, tetapi ia sama sekali tidak memeriksa siapa pemiliknya — dan tanpa `authorize`, siapa pun yang menaikkan angka di URL bisa mengunduh berkas orang lain. Ini IDOR yang sama seperti di sub-bab 6.4, hanya hadiahnya berupa berkas utuh.',
+        'Komentar di baris pertama menyatakan aturannya: **id file bukan bukti kewenangan**. Route model binding sudah mengambil `$berkas` dari database, tetapi ia sama sekali tidak memeriksa siapa pemiliknya — dan tanpa `authorize`, siapa pun yang menaikkan angka di URL bisa mengunduh file orang lain. Ini IDOR yang sama seperti di sub-bab 6.4, hanya hadiahnya berupa file utuh.',
       ),
       p(
-        'Tiga header di bawahnya menutup bahaya yang muncul saat **menyajikan** berkas, bukan saat menyimpannya. `Content-Type` diambil dari nilai tersimpan yang sudah diverifikasi, bukan dari apa pun yang dikirim saat mengunduh. `X-Content-Type-Options: nosniff` mencegah browser menebak sendiri tipe berkasnya dan mengeksekusinya — tanpa itu, berkas HTML atau SVG yang lolos bisa berjalan **di origin situsmu**, dan itu XSS dengan akses penuh ke sesi penggunamu. Dan `Cache-Control: private, no-store` menjaga berkas privat tidak tersimpan di CDN atau proxy bersama.',
+        'Tiga header di bawahnya menutup bahaya yang muncul saat **menyajikan** file, bukan saat menyimpannya. `Content-Type` diambil dari nilai tersimpan yang sudah diverifikasi, bukan dari apa pun yang dikirim saat mengunduh. `X-Content-Type-Options: nosniff` mencegah browser menebak sendiri tipe file-nya dan mengeksekusinya — tanpa itu, file HTML atau SVG yang lolos bisa berjalan **di origin situsmu**, dan itu XSS dengan akses penuh ke sesi penggunamu. Dan `Cache-Control: private, no-store` menjaga file privat tidak tersimpan di CDN atau proxy bersama.',
       ),
       p(
-        'Perhatikan `download()` mengembalikan `StreamedResponse` — berkasnya **dialirkan**, bukan dimuat seluruhnya ke memori. Untuk berkas 500 MB, memuatnya sekaligus akan menjatuhkan proses PHP. Argumen kedua `$berkas->nama_asli` menjadi nama yang dilihat pengguna saat menyimpan, dan itulah gunanya menyimpan nama kiriman sebagai metadata tadi.',
+        'Perhatikan `download()` mengembalikan `StreamedResponse` — file-nya **dialirkan**, bukan dimuat seluruhnya ke memori. Untuk file 500 MB, memuatnya sekaligus akan menjatuhkan proses PHP. Argumen kedua `$berkas->nama_asli` menjadi nama yang dilihat pengguna saat menyimpan, dan itulah gunanya menyimpan nama kiriman sebagai metadata tadi.',
       ),
       code(
         'php',
         `
-        // URL sementara — untuk berkas besar, supaya tidak lewat server aplikasi
+        // URL sementara — untuk file besar, supaya tidak lewat server aplikasi
         $url = Storage::disk('s3')->temporaryUrl($berkas->jalur, now()->addMinutes(5));
         `,
       ),
       p(
-        'Bentuk ini menyerahkan pengunduhan **langsung ke storage**, sehingga byte-nya tidak melewati server aplikasimu sama sekali. Untuk berkas besar itu bedanya antara server yang menahan koneksi berlama-lama dan server yang hanya menerbitkan satu tautan lalu selesai.',
+        'Bentuk ini menyerahkan pengunduhan **langsung ke storage**, sehingga byte-nya tidak melewati server aplikasimu sama sekali. Untuk file besar itu bedanya antara server yang menahan koneksi berlama-lama dan server yang hanya menerbitkan satu link lalu selesai.',
       ),
       p(
-        'Harganya disebut di peringatan berikut: **selama masa berlakunya, siapa pun yang memegang URL itu bisa mengunduhnya**. Tidak ada lagi pemeriksaan otorisasi karena permintaannya tidak sampai ke aplikasimu. Karena itu masa berlakunya dibuat hitungan **menit**, bukan jam — cukup untuk pengunduhan selesai, terlalu singkat untuk berguna kalau tautannya diteruskan atau tercatat di log akses.',
+        'Harganya disebut di peringatan berikut: **selama masa berlakunya, siapa pun yang memegang URL itu bisa mengunduhnya**. Tidak ada lagi pemeriksaan otorisasi karena permintaannya tidak sampai ke aplikasimu. Karena itu masa berlakunya dibuat hitungan **menit**, bukan jam — cukup untuk pengunduhan selesai, terlalu singkat untuk berguna kalau link-nya diteruskan atau tercatat di log akses.',
       ),
       callout(
         'warning',
@@ -5670,7 +5700,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Karena byte-nya tidak lewat server, verifikasi harus dilakukan **setelah** unggahan selesai — sebelum berkasnya ditandai siap dipakai.',
+        'Karena byte-nya tidak lewat server, verifikasi harus dilakukan **setelah** unggahan selesai — sebelum file-nya ditandai siap dipakai.',
       ),
 
       h2('Menguji tanpa menyentuh S3'),
@@ -5688,37 +5718,37 @@ export const lessons: LessonDraft[] = [
             $jalur = Berkas::first()->jalur;
 
             Storage::disk('s3')->assertExists($jalur);
-            // Nama asli TIDAK boleh dipakai sebagai nama berkas
+            // Nama asli TIDAK boleh dipakai sebagai nama file
             expect($jalur)->not->toContain('foto.jpg');
         });
         `,
       ),
       p(
-        "`Storage::fake('s3')` mengganti disk sungguhan dengan disk tiruan di memori. Tanpa itu, menjalankan tes berarti benar-benar menulis ke bucket S3 — lambat, berbiaya, dan meninggalkan berkas sampah yang menumpuk setiap kali tes dijalankan. `UploadedFile::fake()->image(...)` melengkapinya dengan berkas gambar tiruan yang **valid secara isi**, sehingga aturan `mimes` di Form Request benar-benar teruji.",
+        "`Storage::fake('s3')` mengganti disk sungguhan dengan disk tiruan di memori. Tanpa itu, menjalankan tes berarti benar-benar menulis ke bucket S3 — lambat, berbiaya, dan meninggalkan file sampah yang menumpuk setiap kali tes dijalankan. `UploadedFile::fake()->image(...)` melengkapinya dengan file gambar tiruan yang **valid secara isi**, sehingga aturan `mimes` di Form Request benar-benar teruji.",
       ),
       p(
-        "Dua assertion di akhir menguji hal yang berbeda, dan yang kedua paling berharga. `assertExists` membuktikan berkasnya tersimpan. `expect($jalur)->not->toContain('foto.jpg')` membuktikan **nama dari klien tidak dipakai** — dan itu satu-satunya cara memastikan penjagaan path traversal masih ada. Kalau seseorang nanti mengganti `storeAs` menjadi `store` dengan nama asli, tes ini langsung merah.",
+        "Dua assertion di akhir menguji hal yang berbeda, dan yang kedua paling berharga. `assertExists` membuktikan file-nya tersimpan. `expect($jalur)->not->toContain('foto.jpg')` membuktikan **nama dari klien tidak dipakai** — dan itu satu-satunya cara memastikan penjagaan path traversal masih ada. Kalau seseorang nanti mengganti `storeAs` menjadi `store` dengan nama asli, tes ini langsung merah.",
       ),
       p(
-        'Perhatikan bentuk assertion-nya menguji sesuatu yang **tidak** terjadi, sama seperti tes otorisasi negatif di sub-bab 6.4. Tes yang hanya memeriksa `assertCreated()` akan tetap hijau walaupun nama berkas dari klien dipakai apa adanya — dan celah yang paling berbahaya justru yang lolos dari tes jalur sukses.',
+        'Perhatikan bentuk assertion-nya menguji sesuatu yang **tidak** terjadi, sama seperti tes otorisasi negatif di sub-bab 6.4. Tes yang hanya memeriksa `assertCreated()` akan tetap hijau walaupun nama file dari klien dipakai apa adanya — dan celah yang paling berbahaya justru yang lolos dari tes jalur sukses.',
       ),
 
       h2('Kuota dan pembersihan'),
       ul(
         'Batasi total penyimpanan per pengguna — satu akun tidak boleh menghabiskan bucket.',
-        'Hapus berkas saat rekamannya dihapus; berkas yatim menumpuk tanpa batas.',
+        'Hapus file saat rekamannya dihapus; orphan file menumpuk tanpa batas.',
         'Bersihkan unggahan yang tidak pernah diselesaikan lewat job terjadwal.',
-        'Terapkan kebijakan retensi untuk berkas ekspor yang memuat data pribadi.',
+        'Terapkan kebijakan retensi untuk file ekspor yang memuat data pribadi.',
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Unggahan berkas adalah endpoint yang paling sering menjadi jalan masuk penyerang, dan alasannya bukan kerumitan melainkan bahwa semua yang dikirim klien terasa seperti keterangan yang bisa dipercaya. Nama berkas, ekstensi, dan `Content-Type` ketiganya **dikendalikan pengirim**.',
+        'Unggahan file adalah endpoint yang paling sering menjadi jalan masuk penyerang, dan alasannya bukan kerumitan melainkan bahwa semua yang dikirim klien terasa seperti keterangan yang bisa dipercaya. Nama file, ekstensi, dan `Content-Type` ketiganya **dikendalikan pengirim**.',
       ),
-      p('Satu-satunya yang bisa diperiksa server adalah **isi berkasnya**, dan berikut hasilnya.'),
+      p('Satu-satunya yang bisa diperiksa server adalah **isi file-nya**, dan berikut hasilnya.'),
       code(
         'text',
         `
-        Tiga berkas diuji, SEMUANYA berekstensi .png dan diklaim image/png:
+        Tiga file diuji, SEMUANYA berekstensi .png dan diklaim image/png:
 
           asli.png       magic byte = image/png       diterima
           jahat.png      magic byte = TIDAK DIKENAL   DITOLAK   <- isinya <?php ... ?>
@@ -5738,7 +5768,7 @@ export const lessons: LessonDraft[] = [
           8 byte pertama : 89 50 4e 47 0d 0a 1a 0a      <- tanda PNG yang sah
           isinya juga    : "<?php system($_GET[\\"c\\"]); ?>"
 
-        Magic byte-nya LOLOS, dan berkasnya tetap memuat kode.
+        Magic byte-nya LOLOS, dan file-nya tetap memuat kode.
         `,
         { caption: 'Dijalankan sungguhan. Pemeriksaan magic byte SAJA tidak cukup.' },
       ),
@@ -5751,7 +5781,7 @@ export const lessons: LessonDraft[] = [
         $data = $request->validate([
             // 1. Batas ukuran, dalam kilobyte. Ini lapis pertama.
             //    Batas PHP (upload_max_filesize, post_max_size) juga harus disetel —
-            //    validasi Laravel berjalan SETELAH berkasnya diterima PHP.
+            //    validasi Laravel berjalan SETELAH file-nya diterima PHP.
             'gambar' => ['required', 'file', 'max:2048', 'mimetypes:image/png,image/jpeg'],
         ]);
 
@@ -5764,7 +5794,7 @@ export const lessons: LessonDraft[] = [
         //                                        ^^^^^^^^^ nama acak dibuat Laravel
 
         // 4. Nama asli boleh DISIMPAN sebagai metadata untuk ditampilkan,
-        //    dan tidak pernah dipakai sebagai nama berkas di disk.
+        //    dan tidak pernah dipakai sebagai nama file di disk.
         Berkas::create([
             'jalur' => $jalur,
             'nama_asli' => $request->file('gambar')->getClientOriginalName(),
@@ -5778,7 +5808,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Nama berkas dari klien adalah sumber kegagalan tersendiri, dan menyaringnya dengan pola tidak pernah cukup.',
+        'Nama file dari klien adalah sumber kegagalan tersendiri, dan menyaringnya dengan pola tidak pernah cukup.',
       ),
       code(
         'text',
@@ -5797,21 +5827,21 @@ export const lessons: LessonDraft[] = [
         'Baris `CON.png` lolos pola dan tetap bermasalah, sebab `CON` adalah nama perangkat yang dipesan di Windows, bersama `PRN`, `AUX`, `NUL`, dan `COM1` sampai `LPT9`. Daftar seperti ini tidak akan pernah lengkap, dan itulah kenapa pola bukan jawabannya. Jawabannya adalah **tidak memakai nama dari klien sama sekali**.',
       ),
       p(
-        'Kegagalan kedua adalah yang paling berbahaya di ekosistem PHP, yaitu berkas yang disimpan di tempat yang bisa dieksekusi server.',
+        'Kegagalan kedua adalah yang paling berbahaya di ekosistem PHP, yaitu file yang disimpan di tempat yang bisa dieksekusi server.',
       ),
       code(
         'text',
         `
         Disk 'public' di Laravel memetakan storage/app/public ke public/storage.
-        Berkas di sana DILAYANI server web.
+        File di sana DILAYANI server web.
 
         Bila server-nya dikonfigurasi menjalankan .php di folder mana pun,
-        berkas polyglot yang berhasil diunggah menjadi jalan masuk langsung.
+        file polyglot yang berhasil diunggah menjadi jalan masuk langsung.
 
         Yang menutupnya, berlapis:
           - simpan di disk 'private' (storage/app), DI LUAR webroot
           - layani lewat controller yang memeriksa kewenangan,
-            bukan lewat tautan langsung
+            bukan lewat link langsung
           - kirim dengan Content-Disposition: attachment
             dan X-Content-Type-Options: nosniff
           - pastikan konfigurasi server web TIDAK menjalankan skrip
@@ -5819,7 +5849,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Baris ketiga menghubungkan kembali ke header keamanan yang dibahas di bab Express. Tanpa `nosniff`, peramban bisa menebak sendiri tipe isi sebuah berkas dan memperlakukan unggahan sebagai HTML, meski servermu menyebutnya gambar.',
+        'Baris ketiga menghubungkan kembali ke header keamanan yang dibahas di bab Express. Tanpa `nosniff`, browser bisa menebak sendiri tipe isi sebuah file dan memperlakukan unggahan sebagai HTML, meski servermu menyebutnya gambar.',
       ),
       p(
         'Kegagalan ketiga menyangkut **kapan** ukurannya diperiksa, dan di PHP ini punya bentuk khusus.',
@@ -5827,9 +5857,9 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Validasi Laravel berjalan SETELAH PHP menerima seluruh berkasnya.
+        Validasi Laravel berjalan SETELAH PHP menerima seluruh file-nya.
 
-        Jadi 'max:2048' TIDAK mencegah seseorang mengirim berkas 2 GB;
+        Jadi 'max:2048' TIDAK mencegah seseorang mengirim file 2 GB;
         ia hanya menolaknya setelah 2 GB itu selesai diterima dan ditulis
         ke direktori sementara.
 
@@ -5846,7 +5876,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Jebakan terakhir itu sering menghabiskan waktu berjam-jam, sebab pesannya menyesatkan sepenuhnya. Gejalanya adalah formulir yang melaporkan field kosong padahal pengguna jelas mengisinya, dan penyebabnya adalah berkas yang terlalu besar.',
+        'Jebakan terakhir itu sering menghabiskan waktu berjam-jam, sebab pesannya menyesatkan sepenuhnya. Gejalanya adalah formulir yang melaporkan field kosong padahal pengguna jelas mengisinya, dan penyebabnya adalah file yang terlalu besar.',
       ),
       p(
         'Kegagalan terakhir tidak berhubungan dengan keamanan melainkan ketersediaan, dan sudah diukur di bab Express.',
@@ -5870,7 +5900,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Unggahan berkas mengumpulkan hampir semua jenis kesalahan sekaligus, mulai dari keamanan sampai ketersediaan.',
+        'Unggahan file mengumpulkan hampir semua jenis kesalahan sekaligus, mulai dari keamanan sampai ketersediaan.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
@@ -5886,19 +5916,19 @@ export const lessons: LessonDraft[] = [
             'Diuji sungguhan, polyglot dengan header PNG sah tetap memuat kode. Encode ulang gambarnya',
           ],
           [
-            'Memakai nama berkas dari klien setelah "dibersihkan"',
+            'Memakai nama file dari klien setelah "dibersihkan"',
             'Polanya sudah ketat',
             'Diuji, `CON.png` lolos pola dan tetap bermasalah. Biarkan Laravel membuat namanya',
           ],
           [
             'Menyimpan unggahan di disk `public`',
             'Supaya mudah diakses',
-            'Berkasnya dilayani server web. Simpan di disk private, layani lewat controller berwenang',
+            'File-nya dilayani server web. Simpan di disk private, layani lewat controller berwenang',
           ],
           [
             'Mengandalkan `max:2048` sebagai batas sebenarnya',
             'Batasnya sudah ada',
-            'Validasi berjalan setelah PHP menerima seluruh berkas. Batas nyatanya di `php.ini`',
+            'Validasi berjalan setelah PHP menerima seluruh file. Batas nyatanya di `php.ini`',
           ],
           [
             'Mengolah gambar di dalam permintaan',
@@ -5913,15 +5943,15 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Laravel — File Storage',
-          href: 'https://laravel.com/docs/12.x/filesystem',
+          href: 'https://laravel.com/docs/13.x/filesystem',
           source: 'Laravel',
           note: 'Disk, driver S3-compatible, `temporaryUrl`, dan `Storage::fake`.',
         },
         {
           label: 'Validation — file & mimes rules',
-          href: 'https://laravel.com/docs/12.x/validation#rule-mimes',
+          href: 'https://laravel.com/docs/13.x/validation#rule-mimes',
           source: 'Laravel',
-          note: 'Aturan `mimes` yang memeriksa isi berkas, bukan hanya nama atau header klien.',
+          note: 'Aturan `mimes` yang memeriksa isi file, bukan hanya nama atau header klien.',
         },
         {
           label: 'File Upload Cheat Sheet',
@@ -5933,7 +5963,7 @@ export const lessons: LessonDraft[] = [
           label: 'X-Content-Type-Options',
           href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options',
           source: 'MDN Web Docs',
-          note: 'Header yang mencegah browser menebak tipe berkas yang disajikan kembali.',
+          note: 'Header yang mencegah browser menebak tipe file yang disajikan kembali.',
         },
       ),
     ],
@@ -6100,7 +6130,7 @@ export const lessons: LessonDraft[] = [
         'Perhatikan pula setiap judul menyebut **perilaku yang bisa diamati**, bukan nama kelas yang diuji. "Memberi pesan yang sama untuk email tidak ada dan password salah" tetap bermakna walau seluruh isi controller-nya ditulis ulang; "menguji MasukController" akan berhenti bermakna begitu kelasnya diganti nama.',
       ),
       p(
-        'Empat kelompok terakhir sering luput karena tidak terasa seperti "fitur". Kebocoran data dan batas menguji **jalur yang tidak pernah dilalui** saat mencoba manual. Tes penghitung query mengubah N+1 dari masalah yang muncul berbulan-bulan kemudian menjadi kegagalan yang terlihat saat ditambahkan. Dan dua tes job menutup dua hal yang paling mudah bocor di pekerjaan latar: idempotensi handler, dan otorisasi yang mudah terlupa karena "job kan datang dari antrean sendiri".',
+        'Empat kelompok terakhir sering luput karena tidak terasa seperti "fitur". Kebocoran data dan batas menguji **jalur yang tidak pernah dilalui** saat mencoba manual. Tes penghitung query mengubah N+1 dari masalah yang muncul berbulan-bulan kemudian menjadi kegagalan yang terlihat saat ditambahkan. Dan dua tes job menutup dua hal yang paling mudah bocor di background job: idempotensi handler, dan otorisasi yang mudah terlupa karena "job kan datang dari antrean sendiri".',
       ),
 
       h2('Membandingkan dengan versi Express'),
@@ -6144,7 +6174,7 @@ export const lessons: LessonDraft[] = [
         'Tiga perintah terakhir memeriksa hal yang tidak bisa dijawab dari kode. `route:list` memperlihatkan **kolom middleware setiap rute**, dan itu cara tercepat menemukan endpoint yang lupa masuk grup `auth` — kelalaian yang tidak menghasilkan error apa pun. `optimize` memastikan cache config, rute, dan view benar-benar bisa dibangun; kegagalannya di sini jauh lebih murah daripada saat deploy.',
       ),
       p(
-        'Dan `curl -sI` memeriksa **header pada server yang benar-benar berjalan**. Konfigurasi yang benar di berkas tetapi tidak diterapkan adalah kegagalan yang paling mudah terlewat sekaligus paling mudah dideteksi. Yang kamu cari: header keamanan ada, `X-Powered-By` **tidak** ada, dan `Cache-Control` sesuai sifat endpoint-nya.',
+        'Dan `curl -sI` memeriksa **header pada server yang benar-benar berjalan**. Konfigurasi yang benar di file tetapi tidak diterapkan adalah kegagalan yang paling mudah terlewat sekaligus paling mudah dideteksi. Yang kamu cari: header keamanan ada, `X-Powered-By` **tidak** ada, dan `Cache-Control` sesuai sifat endpoint-nya.',
       ),
 
       divider,
@@ -6152,7 +6182,7 @@ export const lessons: LessonDraft[] = [
       checklist(
         'bi3-praktik',
         'Checklist praktik bab ini',
-        'Setiap berkas PHP diawali `declare(strict_types=1)`',
+        'Setiap file PHP diawali `declare(strict_types=1)`',
         '`preventLazyLoading` dan dua penjagaan lainnya aktif di luar produksi',
         'Setiap method controller yang menerima model memanggil `authorize()`',
         'Endpoint daftar di-scope di query — bukan hanya mengandalkan Policy',
@@ -6168,7 +6198,7 @@ export const lessons: LessonDraft[] = [
         '`config()` dipakai di luar folder `config/`, bukan `env()`',
         'Kunci cache berversi dan menyertakan identitas untuk data privat',
         'Dashboard Horizon dan endpoint metrik dilindungi gate',
-        'Disk penyimpanan privat; nama berkas dibuat server',
+        'Disk penyimpanan privat; nama file dibuat server',
         'Tes membuktikan pengguna lain ditolak dan datanya tidak berubah',
         'Tes menghitung query untuk mencegah N+1 kembali',
       ),
@@ -6213,7 +6243,7 @@ export const lessons: LessonDraft[] = [
             public function store(BuatArtikelRequest $request)
             {
                 // 7. Hasil VALIDASI, bukan $request->all() — menutup mass assignment.
-                // 8. penulis_id dari SESI, tidak pernah dari badan permintaan.
+                // 8. penulis_id dari SESI, tidak pernah dari request body.
                 $artikel = $this->layanan->buat(
                     $request->user()->id,
                     $request->validated(),
@@ -6279,7 +6309,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Yang memisahkan siap pakai dari siap demo adalah jalur yang tidak nyaman, dan seluruhnya bisa diuji dalam satu berkas perintah. Setiap angka harapan di bawah berasal dari respons yang benar-benar dijalankan di kategori ini.',
+        'Yang memisahkan siap pakai dari siap demo adalah jalur yang tidak nyaman, dan seluruhnya bisa diuji dalam satu file perintah. Setiap angka harapan di bawah berasal dari respons yang benar-benar dijalankan di kategori ini.',
       ),
       code(
         'text',
@@ -6366,7 +6396,7 @@ export const lessons: LessonDraft[] = [
             'Jalur 400, 401, 404, 409, 413, dan 422 justru yang paling sering rusak di produksi',
           ],
           [
-            'Mengambil `penulis_id` dari badan permintaan',
+            'Mengambil `penulis_id` dari request body',
             'Kliennya tahu siapa penulisnya',
             'Klien bisa mengirim id siapa pun. Identitas hanya boleh dari sesi atau token',
           ],
@@ -6393,18 +6423,18 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris pertama pantas menjadi penutup kategori ini. Sebuah endpoint dinyatakan selesai bukan ketika ia mengembalikan data yang benar, melainkan ketika setiap jalur kegagalannya sudah dijalankan sekali dan menghasilkan status serta pesan yang memang dirancang. Berkas perintah di atas menutup seluruhnya dalam beberapa detik, dan ia tetap berguna berbulan-bulan kemudian ketika seseorang mengubah sesuatu dan ingin tahu apakah ada yang kembali rusak.',
+        'Baris pertama pantas menjadi penutup kategori ini. Sebuah endpoint dinyatakan selesai bukan ketika ia mengembalikan data yang benar, melainkan ketika setiap jalur kegagalannya sudah dijalankan sekali dan menghasilkan status serta pesan yang memang dirancang. File perintah di atas menutup seluruhnya dalam beberapa detik, dan ia tetap berguna berbulan-bulan kemudian ketika seseorang mengubah sesuatu dan ingin tahu apakah ada yang kembali rusak.',
       ),
       references(
         {
           label: 'Laravel — Deployment',
-          href: 'https://laravel.com/docs/12.x/deployment',
+          href: 'https://laravel.com/docs/13.x/deployment',
           source: 'Laravel',
           note: 'Langkah yang harus benar sebelum aplikasi Laravel dijalankan di produksi.',
         },
         {
           label: 'Laravel Sanctum',
-          href: 'https://laravel.com/docs/12.x/sanctum',
+          href: 'https://laravel.com/docs/13.x/sanctum',
           source: 'Laravel',
           note: 'Autentikasi API pada latihan ini, termasuk `expiresAt` dan pencabutan.',
         },

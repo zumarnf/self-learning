@@ -155,14 +155,14 @@ export const glossary: GlossaryEntry[] = [
     term: 'Tree-shaking',
     category: 'frontend-basic',
     definition:
-      'Pembuangan kode yang tidak pernah diimpor siapa pun oleh bundler, sehingga berkas yang dikirim ke browser lebih kecil. Hanya mungkin pada modul ESM.',
+      'Pembuangan kode yang tidak pernah diimpor siapa pun oleh bundler, sehingga file yang dikirim ke browser lebih kecil. Hanya mungkin pada modul ESM.',
     lesson: 'frontend-basic/javascript-dari-nol/modul-es',
   },
   {
     term: 'Code Splitting',
     category: 'frontend-basic',
     definition:
-      'Memecah aplikasi menjadi beberapa berkas yang baru diunduh saat benar-benar dipakai, lewat `import()` dinamis. Dipakai website ini untuk memuat editor playground.',
+      'Memecah aplikasi menjadi beberapa file yang baru diunduh saat benar-benar dipakai, lewat `import()` dinamis. Dipakai website ini untuk memuat editor playground.',
     lesson: 'frontend-basic/javascript-dari-nol/modul-es',
   },
   {
@@ -481,6 +481,183 @@ export const glossary: GlossaryEntry[] = [
     lesson: 'frontend-basic/ajax-web-api/praktik-konsumsi-api',
   },
   {
+    term: 'TypeScript',
+    category: 'frontend-basic',
+    definition:
+      'JavaScript ditambah tulisan tipe yang diperiksa sebelum kode dijalankan. Tipe dibuang saat program berjalan, jadi ia tidak mengubah perilaku program dan tidak memeriksa data yang datang saat berjalan.',
+    lesson: 'frontend-basic/fondasi-typescript/kenapa-typescript',
+  },
+  {
+    term: 'tsc',
+    category: 'frontend-basic',
+    aliases: ['TypeScript Compiler'],
+    definition:
+      'Program pemeriksa dan compiler TypeScript, dijalankan dengan `npx tsc`. Ia melaporkan type error, dan bila diminta, menulis file `.js` hasil build.',
+    lesson: 'frontend-basic/fondasi-typescript/kenapa-typescript',
+  },
+  {
+    term: 'Type Stripping',
+    category: 'frontend-basic',
+    definition:
+      'Cara Node menjalankan file `.ts` langsung dengan mengganti tulisan tipe menjadi spasi, tanpa memeriksanya. Sintaks yang punya efek saat berjalan, seperti `enum`, ditolak.',
+    lesson: 'frontend-basic/fondasi-typescript/memasang-dan-menjalankan',
+  },
+  {
+    term: 'Type Annotation',
+    category: 'frontend-basic',
+    aliases: ['Anotasi Tipe'],
+    definition:
+      'Tulisan tipe setelah sebuah nama, seperti `judul: string`. Paling berguna di batas, yaitu parameter function dan data dari luar, karena sisanya bisa disimpulkan sendiri oleh TypeScript.',
+    lesson: 'frontend-basic/fondasi-typescript/tipe-dasar-dan-inference',
+  },
+  {
+    term: 'Inferensi Tipe',
+    category: 'frontend-basic',
+    aliases: ['Type Inference'],
+    definition:
+      'Kemampuan TypeScript menyimpulkan tipe dari nilainya sendiri, sehingga sebagian besar anotasi tidak perlu ditulis. Ini yang membuat TypeScript jauh tidak seberat kelihatannya.',
+    lesson: 'frontend-basic/fondasi-typescript/tipe-dasar-dan-inference',
+  },
+  {
+    term: 'Literal Type',
+    category: 'frontend-basic',
+    definition:
+      "Tipe yang hanya menerima satu nilai tertentu, seperti `'aktif'`. Digabung dengan union, ia membatasi pilihan menjadi daftar nilai yang sah, seperti `'semua' | 'aktif' | 'selesai'`.",
+    lesson: 'frontend-basic/fondasi-typescript/tipe-dasar-dan-inference',
+  },
+  {
+    term: 'Union Type',
+    category: 'frontend-basic',
+    definition:
+      'Tipe yang boleh berisi salah satu dari beberapa tipe, ditulis dengan `|`, seperti `string | null`. Sebelum dipakai, nilainya dipersempit lebih dulu dengan narrowing.',
+    lesson: 'frontend-basic/fondasi-typescript/union-dan-narrowing',
+  },
+  {
+    term: 'Narrowing',
+    category: 'frontend-basic',
+    definition:
+      'Cara TypeScript mempersempit tipe sebuah nilai berdasarkan pemeriksaan di kode, seperti `typeof`, perbandingan, atau `instanceof`. Di dalam cabang `if` itu, tipenya menjadi lebih pasti.',
+    lesson: 'frontend-basic/fondasi-typescript/union-dan-narrowing',
+  },
+  {
+    term: 'Type Assertion',
+    category: 'frontend-basic',
+    aliases: ['as'],
+    definition:
+      '`nilai as Tipe` berarti "percaya saja", bukan konversi dan bukan pemeriksaan. TypeScript berhenti memeriksa nilai itu, jadi data dari luar tetap wajib divalidasi saat berjalan.',
+    lesson: 'frontend-basic/fondasi-typescript/union-dan-narrowing',
+  },
+  {
+    term: 'any',
+    category: 'frontend-basic',
+    definition:
+      'Tipe yang mematikan pemeriksaan. Nilai `any` boleh dipakai dengan cara apa pun, dan kesalahannya baru terlihat saat program berjalan.',
+    lesson: 'frontend-basic/fondasi-typescript/any-unknown-never-dan-membaca-error',
+  },
+  {
+    term: 'unknown',
+    category: 'frontend-basic',
+    definition:
+      'Tipe untuk nilai yang belum diketahui bentuknya. Berbeda dari `any`, nilai `unknown` tidak bisa dipakai sebelum dipersempit, sehingga cocok untuk data dari luar.',
+    lesson: 'frontend-basic/fondasi-typescript/any-unknown-never-dan-membaca-error',
+  },
+  {
+    term: 'never',
+    category: 'frontend-basic',
+    aliases: ['Exhaustiveness Check'],
+    definition:
+      'Tipe tanpa satu pun nilai. Dipakai sebagai pengaman di cabang `default` sebuah `switch`, supaya TypeScript menunjuk tempat yang lupa diperbarui saat sebuah union bertambah anggota.',
+    lesson: 'frontend-basic/fondasi-typescript/any-unknown-never-dan-membaca-error',
+  },
+  {
+    term: 'Interface',
+    category: 'frontend-basic',
+    definition:
+      'Cara menulis bentuk object yang bisa diperluas dengan `extends` dan digabung bila dideklarasikan dua kali dengan nama yang sama. Untuk object biasa hampir setara dengan `type`, dan yang terpenting konsisten dalam satu project.',
+    lesson: 'frontend-basic/memodelkan-data-typescript/type-dan-interface',
+  },
+  {
+    term: 'as const',
+    category: 'frontend-basic',
+    definition:
+      'Penanda yang membuat nilai literal tetap sempit dan `readonly`, sehingga sebuah object berisi daftar status bisa dipakai sebagai pengganti `enum`.',
+    lesson: 'frontend-basic/memodelkan-data-typescript/opsional-readonly-dan-as-const',
+  },
+  {
+    term: 'Discriminated Union',
+    category: 'frontend-basic',
+    definition:
+      'Union yang tiap anggotanya punya property penanda bernilai tetap. Membuat kombinasi props yang mustahil menjadi tidak bisa ditulis, sekaligus menghapus ledakan boolean prop.',
+    lesson: 'frontend-basic/memodelkan-data-typescript/discriminated-union',
+  },
+  {
+    term: 'Generic',
+    category: 'frontend-basic',
+    aliases: ['Type Parameter'],
+    definition:
+      'Tipe yang menerima tipe lain sebagai parameter, seperti `Array<T>` atau `Promise<T>`. Membuat satu function atau komponen bekerja untuk banyak tipe tanpa kehilangan pemeriksaan.',
+    lesson: 'frontend-basic/memodelkan-data-typescript/generic',
+  },
+  {
+    term: 'Utility Type',
+    category: 'frontend-basic',
+    definition:
+      'Tipe bawaan yang membuat tipe baru dari tipe lain, seperti `Partial`, `Pick`, `Omit`, dan `Record`. Ia hanya mengubah pemeriksaan, tidak menyaring data saat program berjalan.',
+    lesson: 'frontend-basic/memodelkan-data-typescript/utility-types',
+  },
+  {
+    term: 'keyof',
+    category: 'frontend-basic',
+    definition:
+      'Operator tipe yang menghasilkan union nama field sebuah tipe. Dipakai supaya sebuah nilai, misalnya nama kolom tabel, hanya boleh berisi nama field yang benar-benar ada.',
+    lesson: 'frontend-basic/memodelkan-data-typescript/keyof-typeof-indexed-access',
+  },
+  {
+    term: 'tsconfig.json',
+    category: 'frontend-basic',
+    definition:
+      'File konfigurasi TypeScript di akar project. Isinya menentukan file mana yang diperiksa dan aturan apa yang menyala, termasuk `strict` yang menyalakan sekumpulan pemeriksaan sekaligus.',
+    lesson: 'frontend-basic/typescript-dalam-project/tsconfig-dan-strict',
+  },
+  {
+    term: 'import type',
+    category: 'frontend-basic',
+    definition:
+      'Bentuk `import` yang hanya mengambil tipe dan dibuang seluruhnya saat program berjalan. Diwajibkan `verbatimModuleSyntax`, karena `import` biasa untuk tipe akan gagal di Node.',
+    lesson: 'frontend-basic/typescript-dalam-project/modul-dan-import-type',
+  },
+  {
+    term: 'Declaration File',
+    category: 'frontend-basic',
+    aliases: ['.d.ts', '@types'],
+    definition:
+      'File berakhiran `.d.ts` yang hanya berisi tipe, tanpa kode yang dijalankan. Dipakai untuk memberi tipe pada kode JavaScript atau fitur Node, misalnya lewat paket `@types/node`.',
+    lesson: 'frontend-basic/typescript-dalam-project/types-dan-declaration-file',
+  },
+  {
+    term: 'Type Guard',
+    category: 'frontend-basic',
+    aliases: ['Type Predicate'],
+    definition:
+      'Pemeriksaan yang membuat TypeScript yakin akan tipe sebuah nilai. Bisa berupa `typeof` biasa, atau function yang mengembalikan `x is Tipe` sehingga pemeriksaannya bisa dipakai ulang untuk data dari luar.',
+    lesson: 'frontend-basic/typescript-dalam-project/data-dari-luar-dan-type-guard',
+  },
+  {
+    term: 'Source Map',
+    category: 'frontend-basic',
+    definition:
+      'File `.map` yang memetakan baris di file `.js` hasil build ke baris di file `.ts` aslinya, sehingga DevTools dan Node bisa menunjuk lokasi error di kode yang kamu tulis.',
+    lesson: 'frontend-basic/typescript-dalam-project/dari-typescript-ke-browser',
+  },
+  {
+    term: '@ts-check',
+    category: 'frontend-basic',
+    aliases: ['checkJs', 'allowJs'],
+    definition:
+      'Komentar di baris pertama file `.js` yang meminta TypeScript memeriksa file itu, dengan tipe yang ditulis lewat JSDoc. Dipakai untuk memindahkan project JavaScript ke TypeScript satu file demi satu file.',
+    lesson: 'frontend-basic/typescript-dalam-project/migrasi-bertahap-dan-typescript-7',
+  },
+  {
     term: 'JSX',
     category: 'frontend-basic',
     definition:
@@ -517,34 +694,11 @@ export const glossary: GlossaryEntry[] = [
     lesson: 'frontend-basic/jsx-dan-tsx/kompilasi-jsx',
   },
   {
-    term: 'Inferensi Tipe',
-    category: 'frontend-basic',
-    aliases: ['Type Inference'],
-    definition:
-      'Kemampuan TypeScript menyimpulkan tipe dari nilainya sendiri, sehingga sebagian besar anotasi tidak perlu ditulis. Ini yang membuat TypeScript jauh tidak seberat kelihatannya.',
-    lesson: 'frontend-basic/jsx-dan-tsx/typescript-sekilas',
-  },
-  {
-    term: 'Discriminated Union',
-    category: 'frontend-basic',
-    definition:
-      'Union yang tiap anggotanya punya property penanda bernilai tetap. Membuat kombinasi props yang mustahil menjadi tidak bisa ditulis, sekaligus menghapus ledakan boolean prop.',
-    lesson: 'frontend-basic/jsx-dan-tsx/generic-component',
-  },
-  {
     term: 'ReactNode',
     category: 'frontend-basic',
     definition:
       'Tipe untuk apa pun yang bisa dirender React — teks, angka, elemen, array, `null`. Tipe yang hampir selalu benar untuk `children`.',
     lesson: 'frontend-basic/jsx-dan-tsx/tipe-props-children',
-  },
-  {
-    term: 'Type Assertion',
-    category: 'frontend-basic',
-    aliases: ['as'],
-    definition:
-      '`nilai as Tipe` berarti "percaya saja" — bukan konversi dan bukan pemeriksaan. Data dari jaringan tetap wajib divalidasi saat berjalan, karena tipe sudah dihapus di titik itu.',
-    lesson: 'frontend-basic/jsx-dan-tsx/kapan-tsx',
   },
   {
     term: 'Utility-First',
@@ -557,7 +711,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Design Token',
     category: 'frontend-intermediate',
     definition:
-      'Nilai desain (warna, spacing, radius) yang disimpan sebagai variabel bernama dan menjadi satu-satunya sumber kebenaran untuk seluruh antarmuka.',
+      'Nilai desain (warna, spacing, radius) yang disimpan sebagai variabel bernama dan menjadi satu-satunya source of truth untuk seluruh antarmuka.',
     lesson: 'frontend-intermediate/tailwind-css/design-token-theme',
   },
   {
@@ -698,7 +852,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Server State',
     category: 'frontend-intermediate',
     definition:
-      'Data yang sumber kebenarannya ada di server. Ia punya kebasian, revalidasi, dan mode gagal sendiri — beda dari state klien biasa.',
+      'Data yang source of truth-nya ada di server. Ia punya kebasian, revalidasi, dan mode gagal sendiri — beda dari state klien biasa.',
     lesson: 'frontend-intermediate/state-management/tanstack-query',
   },
   {
@@ -761,7 +915,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Slice',
     category: 'frontend-intermediate',
     definition:
-      'Satu potongan state Redux beserta reducer, action, dan tipenya dalam satu berkas. `createSlice` menghasilkan ketiganya sekaligus.',
+      'Satu potongan state Redux beserta reducer, action, dan tipenya dalam satu file. `createSlice` menghasilkan ketiganya sekaligus.',
     lesson: 'frontend-intermediate/state-management/redux-toolkit',
   },
   {
@@ -933,7 +1087,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'App Router',
     category: 'frontend-intermediate',
     definition:
-      'Sistem routing Next.js berbasis folder `app/`: struktur folder adalah routing. Nama folder menjadi URL, nama berkas menentukan perannya.',
+      'Sistem routing Next.js berbasis folder `app/`: struktur folder adalah routing. Nama folder menjadi URL, nama file menentukan perannya.',
     lesson: 'frontend-intermediate/nextjs/struktur-app-router',
   },
   {
@@ -947,7 +1101,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'generateStaticParams',
     category: 'frontend-intermediate',
     definition:
-      'Memberi tahu Next.js semua kombinasi `params` yang harus dibuat saat build. Inilah yang mengubah satu berkas rute menjadi ratusan halaman statis.',
+      'Memberi tahu Next.js semua kombinasi `params` yang harus dibuat saat build. Inilah yang mengubah satu file rute menjadi ratusan halaman statis.',
     lesson: 'frontend-intermediate/nextjs/routing-lanjutan',
   },
   {
@@ -996,7 +1150,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Route Handler',
     category: 'frontend-intermediate',
     definition:
-      'Berkas `route.ts` yang mengekspor fungsi bernama metode HTTP-nya. Dipakai untuk API publik dan webhook — URL-nya bagian dari kontrak yang kamu janjikan.',
+      'File `route.ts` yang mengekspor fungsi bernama metode HTTP-nya. Dipakai untuk API publik dan webhook — URL-nya bagian dari kontrak yang kamu janjikan.',
     lesson: 'frontend-intermediate/nextjs/route-handler',
   },
   {
@@ -1010,7 +1164,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Open Graph',
     category: 'frontend-intermediate',
     definition:
-      'Standar tag yang dipakai WhatsApp, Slack, dan LinkedIn untuk membuat pratinjau tautan. Perayapnya membaca HTML, bukan hasil render JavaScript.',
+      'Standar tag yang dipakai WhatsApp, Slack, dan LinkedIn untuk membuat pratinjau link. Perayapnya membaca HTML, bukan hasil render JavaScript.',
     lesson: 'frontend-intermediate/nextjs/metadata-seo',
   },
   {
@@ -1157,7 +1311,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'ESM vs CommonJS',
     category: 'backend-basic',
     definition:
-      'Dua sistem modul Node. ESM (`import`) untuk kode baru; CommonJS (`require`) di kode lama. Di ESM, ekstensi berkas wajib ditulis — Node tidak menebaknya seperti bundler.',
+      'Dua sistem modul Node. ESM (`import`) untuk kode baru; CommonJS (`require`) di kode lama. Di ESM, ekstensi file wajib ditulis — Node tidak menebaknya seperti bundler.',
     lesson: 'backend-basic/nodejs-express-basic/modul-node',
   },
   {
@@ -1421,7 +1575,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Lockfile',
     category: 'backend-intermediate',
     definition:
-      'Berkas yang mengunci versi persis setiap paket. `npm ci` mematuhinya dan gagal bila tidak cocok; `npm install` boleh menulisnya ulang.',
+      'File yang mengunci versi persis setiap paket. `npm ci` mematuhinya dan gagal bila tidak cocok; `npm install` boleh menulisnya ulang.',
     lesson: 'backend-intermediate/keamanan-backend/vulnerable-components',
   },
   {
@@ -1465,7 +1619,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Presigned URL',
     category: 'backend-intermediate',
     definition:
-      'URL berumur pendek yang memberi izin sekali pakai mengunggah langsung ke storage, sehingga byte berkas tidak melewati server aplikasi.',
+      'URL berumur pendek yang memberi izin sekali pakai mengunggah langsung ke storage, sehingga byte file tidak melewati server aplikasi.',
     lesson: 'backend-intermediate/menyambung-frontend-backend/upload-frontend',
   },
   {
@@ -1500,7 +1654,7 @@ export const glossary: GlossaryEntry[] = [
     term: 'Reverse Proxy',
     category: 'deployment',
     definition:
-      'Server di depan aplikasi yang menerima permintaan dari internet, lalu meneruskannya ke aplikasi. Menangani TLS, kompresi, dan berkas statis.',
+      'Server di depan aplikasi yang menerima permintaan dari internet, lalu meneruskannya ke aplikasi. Menangani TLS, kompresi, dan file statis.',
     lesson: 'deployment/fondasi-deployment/reverse-proxy',
   },
   {
@@ -1523,5 +1677,533 @@ export const glossary: GlossaryEntry[] = [
     definition:
       'Tiga metrik pengalaman pengguna: LCP (kapan konten utama muncul), INP (seberapa cepat respons interaksi), CLS (seberapa banyak layout bergeser).',
     lesson: 'deployment/setelah-rilis/analytics-web-vitals',
+  },
+  {
+    term: 'devDependency',
+    category: 'qa-automation',
+    definition:
+      'Paket yang hanya dibutuhkan selama mengembangkan dan menguji, bukan saat aplikasi dipakai pengguna. Alat test seperti Playwright, Cypress, dan TypeScript dipasang dengan `--save-dev --save-exact` supaya versinya sama persis di semua komputer.',
+    lesson: 'qa-automation/bekal-kode/node-dan-npm',
+  },
+  {
+    term: 'npx',
+    category: 'qa-automation',
+    definition:
+      'Perintah untuk menjalankan program yang dibawa sebuah paket dari `node_modules` folder itu, misalnya `npx playwright test`. Kalau paketnya tidak terpasang, npx mengunduh paket bernama sama dari internet, jadi salah ketik nama bisa menjalankan paket asing.',
+    lesson: 'qa-automation/bekal-kode/node-dan-npm',
+  },
+  {
+    term: 'Test Automation',
+    category: 'qa-automation',
+    aliases: ['Test Otomatis'],
+    definition:
+      'Menjalankan test dengan program yang melaksanakan langkahnya dan membandingkan hasilnya dengan harapan. Yang diotomasi adalah pelaksanaan dan pemeriksaan, sedangkan memilih apa yang diuji tetap pekerjaan tester.',
+    lesson: 'qa-automation/playwright-pertama/kapan-otomatisasi-layak',
+  },
+  {
+    term: 'Test Pyramid',
+    category: 'qa-automation',
+    definition:
+      'Gambaran pembagian test berbentuk piramida. Banyak test kecil yang cepat di bawah, test API di tengah, dan sedikit test end-to-end di puncak, karena makin ke atas test makin lambat dan makin mahal dirawat.',
+    lesson: 'qa-automation/playwright-pertama/kapan-otomatisasi-layak',
+  },
+  {
+    term: 'Test Oracle',
+    category: 'qa-automation',
+    aliases: ['Oracle'],
+    definition:
+      'Sumber yang menentukan hasil yang benar untuk sebuah test. Untuk Kedai Buku, oracle-nya requirement versi 1.3. Aplikasi yang sedang diuji tidak boleh menjadi oracle bagi dirinya sendiri.',
+    lesson: 'qa-automation/playwright-pertama/kapan-otomatisasi-layak',
+  },
+  {
+    term: 'End-to-End Test',
+    category: 'qa-automation',
+    aliases: ['E2E'],
+    definition:
+      'Test yang menjalankan aplikasi utuh seperti pengguna, dari halaman di browser sampai server dan database. Paling mirip pengalaman pengguna, tetapi paling lambat dan paling banyak bagian yang bisa bermasalah.',
+    lesson: 'qa-automation/playwright-pertama/kapan-otomatisasi-layak',
+  },
+  {
+    term: 'Chrome for Testing',
+    category: 'qa-automation',
+    definition:
+      'Varian Chrome yang dibuat khusus untuk pengujian otomatis dan tidak memperbarui dirinya sendiri, sehingga versinya tetap selama alat test-nya sama. Playwright 1.64.0 memakai Chrome for Testing 156, dan dokumentasi Cypress menganjurkannya untuk CI.',
+    lesson: 'qa-automation/playwright-pertama/memasang-playwright',
+  },
+  {
+    term: 'Headless',
+    category: 'qa-automation',
+    definition:
+      'Browser yang berjalan tanpa jendela yang terlihat. Halaman tetap dimuat dan di-render seperti biasa, hanya tidak ditampilkan. Ini cara bawaan Playwright dan `cypress run`, dan satu-satunya cara di server tanpa layar.',
+    lesson: 'qa-automation/playwright-pertama/memasang-playwright',
+  },
+  {
+    term: 'Locator',
+    category: 'qa-automation',
+    definition:
+      'Cara Playwright menunjuk elemen di halaman, misalnya `getByRole` atau `getByLabel`. Locator baru mencari elemen saat dipakai, sehingga selalu membaca halaman dalam keadaan terbaru.',
+    lesson: 'qa-automation/playwright-pertama/locator-berbasis-peran',
+  },
+  {
+    term: 'Accessible Name',
+    category: 'qa-automation',
+    definition:
+      'Nama yang dibacakan pembaca layar untuk sebuah elemen, yaitu teks tombol atau teks `label` yang terhubung dengan sebuah kolom. `getByRole` mencari elemen lewat peran dan nama ini.',
+    lesson: 'qa-automation/playwright-pertama/locator-berbasis-peran',
+  },
+  {
+    term: 'Strict Mode Violation',
+    category: 'qa-automation',
+    definition:
+      'Error Playwright saat locator yang dipakai untuk aksi menunjuk lebih dari satu elemen. Playwright menolak menebak elemen mana yang dimaksud, dan locator-nya perlu dipersempit, misalnya ke satu bagian halaman.',
+    lesson: 'qa-automation/playwright-pertama/locator-berbasis-peran',
+  },
+  {
+    term: 'Auto-wait',
+    category: 'qa-automation',
+    aliases: ['Actionability Check'],
+    definition:
+      'Kebiasaan Playwright menunggu elemen siap sebelum aksi. Sebelum `click`, elemennya dipastikan ada, terlihat, diam, menerima klik, dan aktif.',
+    lesson: 'qa-automation/playwright-pertama/assertion-dan-auto-wait',
+  },
+  {
+    term: 'Web-first Assertion',
+    category: 'qa-automation',
+    definition:
+      'Assertion Playwright yang menerima locator dan mengulang pemeriksaannya sampai cocok atau waktunya habis, misalnya `await expect(locator).toHaveText(...)`. Ia menggantikan jeda tetap seperti `waitForTimeout`.',
+    lesson: 'qa-automation/playwright-pertama/assertion-dan-auto-wait',
+  },
+  {
+    term: 'Trace Viewer',
+    category: 'qa-automation',
+    aliases: ['Trace'],
+    definition:
+      'Aplikasi Playwright untuk membuka rekaman sebuah test, lengkap dengan langkah, snapshot DOM, permintaan jaringan, dan konsol. Dibuka dengan `npx playwright show-trace` atau dari laporan HTML.',
+    lesson: 'qa-automation/playwright-pertama/trace-viewer',
+  },
+  {
+    term: 'Confirmation Test',
+    category: 'qa-automation',
+    definition:
+      'Test yang membuktikan sebuah bug sudah diperbaiki. Ia gagal di versi yang masih membawa bug, lulus setelah diperbaiki, lalu menjadi bagian regression suite.',
+    lesson: 'qa-automation/playwright-pertama/praktik-playwright-pertama',
+  },
+  {
+    term: 'Expected Failure',
+    category: 'qa-automation',
+    aliases: ['test.fail'],
+    definition:
+      'Kegagalan yang sudah diketahui dan sengaja dicatat, biasanya untuk bug yang perbaikannya ditunda. Di Playwright ditandai `test.fail`, yang dilaporkan gagal begitu bug-nya ternyata sudah diperbaiki. Cypress tidak punya padanannya.',
+    lesson: 'qa-automation/uji-ui-kedai-buku/menguji-masuk',
+  },
+  {
+    term: 'storageState',
+    category: 'qa-automation',
+    definition:
+      'Keadaan penyimpanan browser yang disimpan ke file lalu dipakai lagi oleh test lain, berisi cookie, local storage, dan IndexedDB. Session storage tidak termasuk, sehingga token Kedai Buku disuntikkan dengan `addInitScript`.',
+    lesson: 'qa-automation/uji-ui-kedai-buku/masuk-sekali',
+  },
+  {
+    term: 'Setup Project',
+    category: 'qa-automation',
+    definition:
+      'Project di konfigurasi Playwright yang menyiapkan sesuatu sebelum test lain berjalan, misalnya login sekali lalu menyimpan token. Project lain bergantung padanya lewat `dependencies`.',
+    lesson: 'qa-automation/uji-ui-kedai-buku/masuk-sekali',
+  },
+  {
+    term: 'Fixture',
+    category: 'qa-automation',
+    definition:
+      'Sesuatu yang disiapkan Playwright untuk test sebelum test dimulai, seperti `page` dan `request`. Fixture buatan sendiri dibuat dengan `test.extend`, dan kode sesudah `await use(...)` menjadi teardown-nya.',
+    lesson: 'qa-automation/uji-ui-kedai-buku/fixture-dan-page-object',
+  },
+  {
+    term: 'Page Object Model',
+    category: 'qa-automation',
+    aliases: ['POM', 'Page Object'],
+    definition:
+      'Pola menulis class yang mewakili sebuah halaman, berisi locator dan method untuk aksi pengguna seperti `tambah` dan `pesan`. Test menjadi lebih pendek, dan perubahan halaman cukup diperbaiki di satu tempat.',
+    lesson: 'qa-automation/uji-ui-kedai-buku/fixture-dan-page-object',
+  },
+  {
+    term: 'Isolasi Test',
+    category: 'qa-automation',
+    aliases: ['Test Isolation'],
+    definition:
+      'Sifat test yang tidak bergantung pada test lain atau sisa putaran sebelumnya, sehingga bisa dijalankan sendirian, diulang, dan diacak urutannya tanpa mengubah hasil. `--repeat-each` adalah cara cepat membuktikannya.',
+    lesson: 'qa-automation/uji-ui-kedai-buku/data-test-dan-isolasi',
+  },
+  {
+    term: 'Teardown',
+    category: 'qa-automation',
+    definition:
+      'Langkah pembersihan setelah test selesai, misalnya membatalkan pesanan yang dibuat test. Ia tetap berjalan walau test-nya gagal, sehingga data bersama seperti stok tidak terkuras.',
+    lesson: 'qa-automation/uji-ui-kedai-buku/data-test-dan-isolasi',
+  },
+  {
+    term: 'Matriks Bug',
+    category: 'qa-automation',
+    definition:
+      'Tabel yang menyandingkan setiap bug dengan test yang memeriksanya dan hasilnya di setiap versi. Dipakai untuk menjawab bug mana yang sudah diperbaiki, mana yang masih ada, dan mana yang belum punya test.',
+    lesson: 'qa-automation/uji-ui-kedai-buku/praktik-menangkap-bug-ui',
+  },
+  {
+    term: 'Otorisasi Negatif',
+    category: 'qa-automation',
+    definition:
+      'Test yang memastikan pengguna yang tidak berhak benar-benar ditolak server, misalnya Ayu yang meminta pesanan milik Budi. Tombol yang disembunyikan di halaman tidak membuktikan apa pun.',
+    lesson: 'qa-automation/uji-api/pesanan-dan-otorisasi',
+  },
+  {
+    term: 'Kontrak Respons',
+    category: 'qa-automation',
+    definition:
+      'Kesepakatan tentang bentuk jawaban API, yaitu property apa saja yang ada dan apa jenisnya. Diperiksa dengan `toEqual`, `toMatchObject`, dan `expect.any`, karena status 200 saja tidak membuktikan isinya benar.',
+    lesson: 'qa-automation/uji-api/memeriksa-bentuk-respons',
+  },
+  {
+    term: 'Test Gabungan',
+    category: 'qa-automation',
+    definition:
+      'Test yang menyiapkan prasyarat lewat API lalu melakukan langkah dan pemeriksaannya lewat browser. Lebih cepat dan lebih fokus daripada melewati seluruh alur lewat halaman.',
+    lesson: 'qa-automation/uji-api/menyiapkan-data-lewat-api',
+  },
+  {
+    term: 'Mock Jaringan',
+    category: 'qa-automation',
+    aliases: ['page.route', 'cy.intercept'],
+    definition:
+      'Jawaban palsu yang menggantikan jawaban server selama test, untuk menguji keadaan yang sulit dibuat di server, seperti katalog kosong atau error 500. Playwright memakai `page.route`, Cypress memakai `cy.intercept`.',
+    lesson: 'qa-automation/uji-api/mock-jaringan',
+  },
+  {
+    term: 'Data-driven Test',
+    category: 'qa-automation',
+    aliases: ['Test Berbasis Data'],
+    definition:
+      'Satu bentuk test yang dijalankan untuk banyak baris data, masing-masing berisi masukan dan harapan. Dipakai untuk regression suite Kedai Buku yang dijalankan di tiga versi.',
+    lesson: 'qa-automation/uji-api/regresi-antar-versi',
+  },
+  {
+    term: 'Flaky Test',
+    category: 'qa-automation',
+    definition:
+      'Test yang kadang lulus kadang gagal tanpa perubahan kode, biasanya karena data bersama, waktu, atau urutan. Dibuktikan dengan `--repeat-each`, dan diperbaiki di penyebabnya, bukan dengan menambah retry.',
+    lesson: 'qa-automation/andal-dan-ci/flaky-test',
+  },
+  {
+    term: 'Retry',
+    category: 'qa-automation',
+    aliases: ['retries'],
+    definition:
+      'Menjalankan ulang test yang gagal. Test yang lulus setelah diulang berstatus flaky, bukan lulus, dan `failOnFlakyTests` membuat status itu menggagalkan putaran CI.',
+    lesson: 'qa-automation/andal-dan-ci/retry-dan-trace',
+  },
+  {
+    term: 'webServer',
+    category: 'qa-automation',
+    definition:
+      'Bagian konfigurasi Playwright yang menyalakan aplikasi sebelum test dan mematikannya sesudahnya, setelah menunggu alamat di `url` menjawab. `cwd` menentukan folder tempat aplikasi dijalankan.',
+    lesson: 'qa-automation/andal-dan-ci/paralel-dan-isolasi',
+  },
+  {
+    term: 'Worker',
+    category: 'qa-automation',
+    definition:
+      'Proses yang menjalankan test bersamaan dengan proses lain. Secara bawaan Playwright memakai setengah jumlah inti prosesor, dan `workers: 1` di CI mencegah test yang memakai data bersama saling bentrok.',
+    lesson: 'qa-automation/andal-dan-ci/paralel-dan-isolasi',
+  },
+  {
+    term: 'Visual Comparison',
+    category: 'qa-automation',
+    aliases: ['Visual Regression', 'Baseline'],
+    definition:
+      'Membandingkan screenshot hasil test dengan screenshot acuan yang sudah disetujui. Acuan hanya berlaku di lingkungan tempat ia dibuat, karena font dan rendering berbeda antar sistem operasi.',
+    lesson: 'qa-automation/andal-dan-ci/visual-comparison',
+  },
+  {
+    term: 'Container Job',
+    category: 'qa-automation',
+    definition:
+      'Job GitHub Actions yang semua step-nya berjalan di dalam Docker image tertentu. Dengan image resmi Playwright, Node, browser, dan font di CI sama dengan di komputer yang menjalankan image yang sama.',
+    lesson: 'qa-automation/andal-dan-ci/github-actions',
+  },
+  {
+    term: 'Annotation',
+    category: 'qa-automation',
+    definition:
+      'Pesan GitHub Actions yang dikaitkan ke file dan baris tertentu. Reporter `github` milik Playwright membuatnya dari setiap kegagalan, sehingga developer melihat baris yang gagal tanpa membuka log.',
+    lesson: 'qa-automation/andal-dan-ci/laporan-untuk-tim',
+  },
+  {
+    term: 'JUnit XML',
+    category: 'qa-automation',
+    definition:
+      'Format file XML untuk hasil test yang dibaca banyak layanan CI dan alat pelaporan, apa pun bahasa test-nya. Playwright menulisnya lewat reporter `junit`.',
+    lesson: 'qa-automation/andal-dan-ci/laporan-untuk-tim',
+  },
+  {
+    term: 'Command Queue',
+    category: 'qa-automation',
+    definition:
+      'Antrean command Cypress. Setiap `cy.` hanya dimasukkan ke antrean saat fungsi test dibaca, lalu dijalankan berurutan sesudahnya, sehingga test Cypress tidak memakai `await` dan nilai dari halaman dipakai di dalam `.then`.',
+    lesson: 'qa-automation/cypress/arsitektur-yang-berbeda',
+  },
+  {
+    term: 'Retry-ability',
+    category: 'qa-automation',
+    definition:
+      'Cara Cypress mengulang query dan assertion sampai lulus atau 4 detik habis. Hanya query yang diulang, dan callback `.then` dijalankan sekali, jadi assertion yang membaca halaman ditaruh di `.should`.',
+    lesson: 'qa-automation/cypress/retry-ability-dan-command',
+  },
+  {
+    term: 'cy.session',
+    category: 'qa-automation',
+    definition:
+      'Command Cypress yang menjalankan langkah login sekali, menyimpan cookie, localStorage, dan sessionStorage, lalu memulihkannya di test berikutnya. Halaman dikosongkan saat sesi dipulihkan, jadi `cy.visit` dipanggil sesudahnya.',
+    lesson: 'qa-automation/cypress/test-kedai-buku-cypress',
+  },
+  {
+    term: 'allowScripts',
+    category: 'qa-automation',
+    aliases: ['Install Script'],
+    definition:
+      'Daftar di `package.json` berisi paket yang boleh menjalankan install script. npm 11.16 memperingatkan paket yang belum disetujui, dan npm 12 memblokirnya, sehingga binary Cypress tidak pernah terunduh.',
+    lesson: 'qa-automation/cypress/memasang-cypress',
+  },
+  {
+    term: 'Workbook',
+    category: 'spreadsheet-dasar',
+    aliases: ['Spreadsheet document'],
+    definition:
+      'Nama yang dipakai Excel untuk satu file spreadsheet, dibaca "werk-buk". Satu workbook berisi satu atau banyak sheet, seperti buku yang berisi banyak halaman. LibreOffice menyebutnya spreadsheet document dan Google menyebutnya spreadsheet, tetapi ketiganya menunjuk hal yang sama, yaitu satu file.',
+    lesson: 'spreadsheet-dasar/fondasi-spreadsheet/mengenal-spreadsheet',
+  },
+  {
+    term: 'Range',
+    category: 'spreadsheet-dasar',
+    definition:
+      'Sekelompok sel berbentuk persegi panjang, ditulis dengan alamat sel kiri atas dan kanan bawah, misalnya `A1:C5` yang dibaca "A1 sampai C5". Range `A1:C5` berisi tiga kolom kali lima baris, yaitu 15 sel, dan dipakai hampir di setiap fungsi seperti `=SUM(F2:F11)`.',
+    lesson: 'spreadsheet-dasar/fondasi-spreadsheet/mengenal-spreadsheet',
+  },
+  {
+    term: 'Locale',
+    category: 'spreadsheet-dasar',
+    aliases: ['Pengaturan regional', 'Regional settings'],
+    definition:
+      'Aturan penulisan angka, tanggal, dan mata uang yang mengikuti sebuah negara, dibaca "lo-kal" dan ditulis seperti `id-ID` atau `en-US`. Locale Indonesia menulis satu juta dua ratus ribu koma lima sebagai `1.200.000,5`, sedangkan locale Amerika menulis `1,200,000.5`. Locale juga menentukan pemisah argumen di dalam rumus.',
+    lesson: 'spreadsheet-dasar/fondasi-spreadsheet/pengaturan-regional',
+  },
+  {
+    term: 'Pemisah Argumen',
+    category: 'spreadsheet-dasar',
+    aliases: ['List separator'],
+    definition:
+      'Tanda yang memisahkan argumen di dalam fungsi, seperti antara `B2` dan `2` di `=ROUND(B2;2)`. Microsoft menyebut koma sebagai bawaan locale Inggris Amerika, dan locale yang memakai koma sebagai pemisah desimal memaksa titik koma. Seluruh materi Spreadsheet ditulis dengan titik koma.',
+    lesson: 'spreadsheet-dasar/fondasi-spreadsheet/pengaturan-regional',
+  },
+  {
+    term: 'Format Angka',
+    category: 'spreadsheet-dasar',
+    aliases: ['Number format'],
+    definition:
+      'Aturan tampilan isi sel yang tidak mengubah nilai yang tersimpan. Angka 54000 dengan kode format `#.##0` tampil 54.000, dan dengan `"Rp "#.##0` tampil Rp 54.000, tetapi rumus tetap menghitung 54000. Kode format mengikuti locale, sehingga locale Amerika menulis `#,##0`.',
+    lesson: 'spreadsheet-dasar/fondasi-spreadsheet/format-angka',
+  },
+  {
+    term: 'Fill Handle',
+    category: 'spreadsheet-dasar',
+    aliases: ['AutoFill'],
+    definition:
+      'Kotak kecil di pojok kanan bawah sel atau range yang dipilih. Menyeretnya menyalin isi sel atau meneruskan polanya, misalnya 1 dan 2 menjadi 3, 4, 5, dan nama hari Senin menjadi Selasa. Di LibreOffice, satu sel berisi angka diteruskan sebagai deret, dan menahan `Ctrl` saat menyeret membuatnya disalin.',
+    lesson: 'spreadsheet-dasar/fondasi-spreadsheet/navigasi-dan-isi-cepat',
+  },
+  {
+    term: 'CSV',
+    category: 'spreadsheet-dasar',
+    aliases: ['Comma-separated values'],
+    definition:
+      'Singkatan dari comma-separated values, file teks polos yang menyimpan satu baris data per baris teks dengan pemisah di antara kolomnya. CSV hanya menyimpan isi sel, tanpa rumus, format, dan sheet kedua. Saat dibuka, angka seperti 001 bisa berubah menjadi 1 kecuali kolomnya diimpor sebagai teks.',
+    lesson: 'spreadsheet-dasar/fondasi-spreadsheet/file-dan-format',
+  },
+  {
+    term: 'Referensi Relatif',
+    category: 'spreadsheet-dasar',
+    aliases: ['Relative reference'],
+    definition:
+      'Alamat sel tanpa tanda dolar, seperti `A1`, yang ikut bergeser saat rumus disalin. Rumus `=B2*E2` yang disalin satu baris ke bawah menjadi `=B3*E3`. Itu yang membuat satu rumus bisa dipakai untuk ribuan baris, sekaligus sumber salah hitung bila sel pengaturan ikut bergeser.',
+    lesson: 'spreadsheet-dasar/rumus-dan-referensi/referensi-relatif-absolut',
+  },
+  {
+    term: 'Referensi Absolut',
+    category: 'spreadsheet-dasar',
+    aliases: ['Absolute reference', 'Referensi campuran'],
+    definition:
+      'Alamat sel yang dikunci dengan tanda dolar sehingga tidak bergeser saat disalin, seperti `$E$2`. Tanda dolar di sini tidak ada hubungannya dengan mata uang. Bentuk campuran `$A1` mengunci kolom saja dan `A$1` mengunci baris saja. Tombol `F4` mengganti bentuknya saat mengedit rumus.',
+    lesson: 'spreadsheet-dasar/rumus-dan-referensi/referensi-relatif-absolut',
+  },
+  {
+    term: 'Named Range',
+    category: 'spreadsheet-dasar',
+    aliases: ['Range bernama'],
+    definition:
+      'Range yang diberi nama sehingga rumus bisa ditulis `=SUM(TotalPenjualan)`, bukan `=SUM(D2:D5)`. Nama membuat rumus lebih mudah dibaca, tetapi dalam percobaan LibreOffice, baris yang diketik di bawah range bernama tidak ikut terhitung. Baris harus disisipkan di dalam range.',
+    lesson: 'spreadsheet-dasar/rumus-dan-referensi/named-range-dan-tabel',
+  },
+  {
+    term: 'Tabel Spreadsheet',
+    category: 'spreadsheet-dasar',
+    aliases: ['Excel table', 'Database range', 'Structured reference'],
+    definition:
+      'Range data berjudul yang diperlakukan sebagai satu kesatuan, sehingga kolomnya bisa dirujuk dengan bentuk `NamaTabel[NamaKolom]`. Excel membuatnya dengan `Ctrl+T`, Google Sheets lewat Convert to table, dan LibreOffice punya database range. Dokumentasi Microsoft menyarankan tabel sebagai sumber pivot karena baris barunya ikut terbaca.',
+    lesson: 'spreadsheet-dasar/rumus-dan-referensi/named-range-dan-tabel',
+  },
+  {
+    term: 'Nilai Error',
+    category: 'spreadsheet-dasar',
+    aliases: ['Error value'],
+    definition:
+      'Hasil khusus yang menandakan rumus tidak bisa dihitung, seperti `#DIV/0!` untuk pembagian dengan nol, `#N/A` untuk nilai yang tidak ditemukan, dan `#NAME?` untuk nama fungsi yang tidak dikenal. LibreOffice menambahkan kode seperti `Err:502`. Error menular ke setiap rumus yang memakai sel itu, jadi telusuri sampai ke sumbernya.',
+    lesson: 'spreadsheet-dasar/rumus-dan-referensi/membaca-nilai-error',
+  },
+  {
+    term: 'Referensi Sirkular',
+    category: 'spreadsheet-dasar',
+    aliases: ['Circular reference'],
+    definition:
+      'Rumus yang merujuk dirinya sendiri, langsung atau lewat sel lain, seperti `=A1+B1` yang ditulis di B1. Spreadsheet tidak pernah selesai menghitungnya. LibreOffice menampilkan `Err:522`, dan halaman Microsoft menyebut status bar Excel menampilkan Circular References.',
+    lesson: 'spreadsheet-dasar/rumus-dan-referensi/membaca-nilai-error',
+  },
+  {
+    term: 'Kriteria',
+    category: 'spreadsheet-dasar',
+    aliases: ['Criteria'],
+    definition:
+      'Syarat untuk fungsi seperti `COUNTIF` dan `SUMIFS`, ditulis sebagai teks seperti `"Bogor"` atau `">=50000"`. Operator perbandingan ikut ditulis di dalam tanda kutip, dan untuk memakai nilai dari sel, operatornya disambung memakai `&`, seperti `">="&M4`.',
+    lesson: 'spreadsheet-dasar/logika-dan-rekap/countif-countifs',
+  },
+  {
+    term: 'Wildcard',
+    category: 'spreadsheet-dasar',
+    definition:
+      'Karakter pengganti di kriteria teks. Tanda `*` mewakili berapa pun karakter, `?` mewakili tepat satu karakter, dan `~` membuat keduanya dibaca apa adanya. `=COUNTIF(C2:C11;"Kopi*")` menghitung Kopi susu, dan pada data Kopi Pagi hasilnya 2.',
+    lesson: 'spreadsheet-dasar/logika-dan-rekap/countif-countifs',
+  },
+  {
+    term: 'Non-breaking Space',
+    category: 'spreadsheet-dasar',
+    aliases: ['Spasi tak terputus', 'CHAR 160'],
+    definition:
+      'Karakter spasi khusus berkode 160 yang sering ikut tersalin dari halaman web. Tampak sama dengan spasi biasa berkode 32, tetapi `TRIM` tidak menghapusnya, sehingga nama yang tampak sama tidak cocok saat dicari. Ganti dulu dengan spasi biasa, seperti `=TRIM(SUBSTITUTE(A5;UNICHAR(160);" "))`.',
+    lesson: 'spreadsheet-dasar/teks-dan-tanggal/membersihkan-teks',
+  },
+  {
+    term: 'Nomor Seri Tanggal',
+    category: 'spreadsheet-dasar',
+    aliases: ['Serial number', 'Date serial'],
+    definition:
+      'Angka yang sebenarnya disimpan untuk sebuah tanggal, yaitu jumlah hari sejak titik nol tertentu. 17 Agustus 2026 disimpan sebagai 46251, dan format tanggal hanya mengubah tampilannya. Karena itu dua tanggal bisa dikurangkan untuk mendapat selisih hari, dan jam disimpan sebagai pecahan dari satu hari.',
+    lesson: 'spreadsheet-dasar/teks-dan-tanggal/tanggal-sebagai-angka',
+  },
+  {
+    term: 'Exact Match dan Approximate Match',
+    category: 'spreadsheet-mahir',
+    aliases: ['Kecocokan persis', 'Kecocokan perkiraan'],
+    definition:
+      'Dua cara lookup mencari. Exact match hanya menerima nilai yang persis sama dan memberi `#N/A` bila tidak ada. Approximate match mengambil nilai terbesar yang tidak melebihi nilai yang dicari, dan kolom pertamanya harus urut naik. `VLOOKUP` tanpa argumen keempat memakai approximate match, sehingga untuk kode produk tulis `FALSE()`.',
+    lesson: 'spreadsheet-mahir/lookup/approximate-match-hlookup',
+  },
+  {
+    term: 'INDEX dan MATCH',
+    category: 'spreadsheet-mahir',
+    definition:
+      'Pasangan fungsi lookup yang berjalan di semua versi ketiga aplikasi. `MATCH` mencari posisi sebuah nilai, lalu `INDEX` mengambil isi pada posisi itu dari kolom lain. Karena kolom kunci dan kolom hasil dipilih terpisah, pasangan ini bisa mencari ke kiri dan tidak rusak saat kolom disisipkan.',
+    lesson: 'spreadsheet-mahir/lookup/index-dan-match',
+  },
+  {
+    term: 'XLOOKUP',
+    category: 'spreadsheet-mahir',
+    aliases: ['XMATCH'],
+    definition:
+      'Fungsi lookup modern dengan kecocokan persis sebagai bawaan dan argumen untuk hasil yang tidak ditemukan, seperti `=XLOOKUP("Latte";B2:B4;C2:C4;"tidak ada")`. Ada di Excel 2021 ke atas, Google Sheets, dan LibreOffice 24.8 ke atas. Di Excel 2019 dan LibreOffice 24.2 hasilnya `#NAME?`.',
+    lesson: 'spreadsheet-mahir/lookup/xlookup-dan-xmatch',
+  },
+  {
+    term: 'Data Validation',
+    category: 'spreadsheet-mahir',
+    aliases: ['Validity', 'Validasi data'],
+    definition:
+      'Aturan yang membatasi isi sel, misalnya hanya nama cabang dari daftar dropdown. Validasi hanya memeriksa isi yang diketik langsung, bukan data yang ditempel atau diisi dengan fill, sehingga isi lama perlu ditandai dengan Circle Invalid Data di Excel atau Mark Invalid Data di LibreOffice.',
+    lesson: 'spreadsheet-mahir/mengelola-data/data-validation',
+  },
+  {
+    term: 'Conditional Formatting',
+    category: 'spreadsheet-mahir',
+    definition:
+      'Format yang hanya berlaku bila syaratnya terpenuhi, misalnya mewarnai baris dengan total minimal 50000. Dengan aturan rumus, referensi ditulis seperti di sel kiri atas range, sehingga `$F2` mengunci kolom dan membiarkan barisnya bergeser. Teks yang tampak angka bisa ikut terwarnai, jadi tambahkan `ISNUMBER` bila perlu.',
+    lesson: 'spreadsheet-mahir/mengelola-data/conditional-formatting',
+  },
+  {
+    term: 'Freeze Panes',
+    category: 'spreadsheet-mahir',
+    aliases: ['Freeze Rows and Columns'],
+    definition:
+      'Pengaturan yang menahan baris atau kolom tetap terlihat saat menggulir, biasanya baris judul. Freeze hanya mengatur tampilan di layar. Di LibreOffice, freeze tidak ikut tercetak, sedangkan Google Sheets memakainya untuk mengulang baris judul saat mencetak lewat Repeat frozen rows.',
+    lesson: 'spreadsheet-mahir/mengelola-data/freeze-group-protect',
+  },
+  {
+    term: 'Spill',
+    category: 'spreadsheet-mahir',
+    aliases: ['Dynamic array', '#SPILL!'],
+    definition:
+      'Cara Excel modern menumpahkan hasil rumus yang berisi banyak nilai ke sel di bawah dan di kanannya. Google Sheets melebarkannya dengan cara serupa. Bila sel tujuannya tidak kosong, Excel menampilkan `#SPILL!`. LibreOffice tidak menumpahkan hasil, tetapi memintanya dimasukkan sebagai array formula.',
+    lesson: 'spreadsheet-mahir/dynamic-array/spill-dan-array',
+  },
+  {
+    term: 'Array Formula',
+    category: 'spreadsheet-mahir',
+    aliases: ['ARRAYFORMULA'],
+    definition:
+      'Rumus yang dimasukkan ke sebuah range sekaligus. Di LibreOffice, pilih range hasil, ketik rumus, lalu tekan `Ctrl+Shift+Enter`, dan rumusnya tampil di antara kurung kurawal. Tanpa itu, rumus seperti `=SORT(C2:C11)` hanya menampilkan nilai pertama. Google Sheets punya fungsi `ARRAYFORMULA` untuk keperluan serupa.',
+    lesson: 'spreadsheet-mahir/dynamic-array/spill-dan-array',
+  },
+  {
+    term: 'LET',
+    category: 'spreadsheet-mahir',
+    definition:
+      'Fungsi untuk memberi nama pada nilai di dalam satu rumus, lalu memakai nama itu di bagian akhir. `=LET(total;SUMIFS(F2:F11;B2:B11;"Bandung");jumlah;COUNTIFS(B2:B11;"Bandung");total/jumlah)` menghasilkan 38250. Nilai yang diberi nama dihitung sekali. LibreOffice baru mengenalnya sejak 24.8.',
+    lesson: 'spreadsheet-mahir/dynamic-array/let',
+  },
+  {
+    term: 'LAMBDA',
+    category: 'spreadsheet-mahir',
+    aliases: ['Named function'],
+    definition:
+      'Fungsi untuk membuat fungsi sendiri dari rumus, lalu menyimpannya dengan nama di Name Manager Excel atau sebagai named function di Google Sheets. LibreOffice belum mendukungnya, dan dalam percobaan `LAMBDA` menghasilkan `Err:509`. Untuk file yang dipakai bersama LibreOffice, pakai sel bernama dan rumus biasa.',
+    lesson: 'spreadsheet-mahir/dynamic-array/lambda',
+  },
+  {
+    term: 'PivotTable',
+    category: 'spreadsheet-mahir',
+    aliases: ['Pivot table'],
+    definition:
+      'Tabel rekap yang dibuat dari tabel data dengan menaruh kolom di empat area, yaitu Rows, Columns, Values, dan Filters. Cabang di Rows dan jumlah Total di Values menghasilkan omzet per cabang tanpa satu rumus pun. Data aslinya tidak berubah, dan pivot hanya seakurat datanya, termasuk spasi di nama cabang.',
+    lesson: 'spreadsheet-mahir/pivot-grafik-laporan/konsep-pivottable',
+  },
+  {
+    term: 'Refresh Pivot',
+    category: 'spreadsheet-mahir',
+    aliases: ['Auto Refresh'],
+    definition:
+      'Menghitung ulang pivot dari data sumbernya. Di LibreOffice dan Excel versi lama, pivot tidak berubah saat data berubah sampai di-refresh, lewat Data, Pivot Table, Refresh atau `Alt+F5` di Excel. Google Sheets memperbaruinya sendiri, dan Excel punya Auto Refresh yang saat ini baru untuk peserta Microsoft 365 Insider.',
+    lesson: 'spreadsheet-mahir/pivot-grafik-laporan/membuat-pivottable',
+  },
+  {
+    term: 'Print Area dan Print Titles',
+    category: 'spreadsheet-mahir',
+    aliases: ['Print range', 'Rows to repeat'],
+    definition:
+      'Dua pengaturan cetak. Print area membatasi range yang dicetak, sehingga kolom bantu tidak ikut. Print titles mengulang baris judul di setiap halaman. Dalam percobaan, laporan 120 baris tercetak tiga halaman dengan judul kolom hanya di halaman pertama, dan baru muncul di ketiga halaman setelah baris 1 diatur sebagai baris yang diulang.',
+    lesson: 'spreadsheet-mahir/pivot-grafik-laporan/laporan-siap-cetak',
   },
 ];

@@ -55,12 +55,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'separation of concerns',
           meaning:
-            'Terjemahannya **pemisahan urusan** — keberatan paling sering terhadap Tailwind. Jawaban jujurnya: yang dipisahkan CSS bernama sebenarnya **berkas**, bukan urusan. Style sebuah tombol dan markup tombol itu berubah bersamaan, jadi menaruhnya di dua berkas berbeda justru memaksamu membuka keduanya setiap kali.',
+            'Terjemahannya **pemisahan urusan** — keberatan paling sering terhadap Tailwind. Jawaban jujurnya: yang dipisahkan CSS bernama sebenarnya **file**, bukan urusan. Style sebuah tombol dan markup tombol itu berubah bersamaan, jadi menaruhnya di dua file berbeda justru memaksamu membuka keduanya setiap kali.',
         },
         {
           term: 'purge',
           meaning:
-            'Terjemahannya **membuang**. Proses Tailwind memindai kodemu lalu **hanya menghasilkan CSS untuk class yang benar-benar dipakai**. Akibatnya berkas CSS akhir biasanya kecil dan **berhenti tumbuh** seiring aplikasi membesar — kebalikan dari CSS bernama yang selalu bertambah.',
+            'Terjemahannya **membuang**. Proses Tailwind memindai kodemu lalu **hanya menghasilkan CSS untuk class yang benar-benar dipakai**. Akibatnya file CSS akhir biasanya kecil dan **berhenti tumbuh** seiring aplikasi membesar — kebalikan dari CSS bernama yang selalu bertambah.',
         },
         {
           term: 'skala',
@@ -168,7 +168,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Argumen utility-first paling mudah dinilai bukan lewat perdebatan, melainkan lewat angka sebuah project yang sudah jalan. Website yang sedang kamu baca ini punya 440 halaman materi yang dibangun dari 38 berkas komponen. Pertanyaan yang menarik adalah berapa banyak CSS yang harus ditulis dan dirawat manusia untuk semua itu.',
+        'Argumen utility-first paling mudah dinilai bukan lewat perdebatan, melainkan lewat angka sebuah project yang sudah jalan. Saat diukur pada September 2026, website yang sedang kamu baca ini punya 440 halaman materi yang dibangun dari 38 file komponen. Pertanyaan yang menarik adalah berapa banyak CSS yang harus ditulis dan dirawat manusia untuk semua itu.',
       ),
       code(
         'text',
@@ -176,8 +176,8 @@ export const lessons: LessonDraft[] = [
         Diukur pada project ini, September 2026:
 
         Halaman yang dihasilkan          : 440
-        Berkas komponen .tsx             : 38
-        Berkas CSS tulis tangan          : 1  (globals.css, 489 baris)
+        File komponen .tsx               : 38
+        File CSS tulis tangan            : 1  (globals.css, 489 baris)
         Isi globals.css                  : hampir seluruhnya definisi token
 
         CSS akhir yang dikirim ke pengguna:
@@ -190,10 +190,10 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Angka yang paling layak diperhatikan bukan 11,1 KB melainkan **satu berkas CSS untuk 440 halaman**, dan isinya pun bukan style melainkan daftar token. Tidak ada `.kartu`, tidak ada `.navbar-item-active`, tidak ada `.hero-section-wrapper`. Akibat langsungnya, tidak pernah ada momen seseorang membuka berkas CSS dan bertanya "aturan ini masih dipakai atau tidak", sebab tidak ada aturan yang bisa ditanyakan.',
+        'Angka yang paling layak diperhatikan bukan 11,1 KB melainkan **satu file CSS untuk 440 halaman**, dan isinya pun bukan style melainkan daftar token. Tidak ada `.kartu`, tidak ada `.navbar-item-active`, tidak ada `.hero-section-wrapper`. Akibat langsungnya, tidak pernah ada momen seseorang membuka file CSS dan bertanya "aturan ini masih dipakai atau tidak", sebab tidak ada aturan yang bisa ditanyakan.',
       ),
       p(
-        'Bandingkan dengan cara CSS bernama pada project sebesar ini. Setiap halaman baru menambah beberapa class, class itu menumpuk, dan setelah beberapa bulan tidak ada yang berani menghapusnya. Berkas CSS-nya tumbuh **seiring jumlah halaman**. Dengan utility, 689 aturan itu adalah seluruh kosakata yang dipakai 440 halaman, dan halaman ke-441 hampir pasti tidak menambah satu pun aturan baru karena ia memakai kosakata yang sudah ada.',
+        'Bandingkan dengan cara CSS bernama pada project sebesar ini. Setiap halaman baru menambah beberapa class, class itu menumpuk, dan setelah beberapa bulan tidak ada yang berani menghapusnya. File CSS-nya tumbuh **seiring jumlah halaman**. Dengan utility, 689 aturan itu adalah seluruh kosakata yang dipakai 440 halaman, dan halaman ke-441 hampir pasti tidak menambah satu pun aturan baru karena ia memakai kosakata yang sudah ada.',
       ),
       table(
         ['Pertanyaan yang muncul di project nyata', 'CSS bernama', 'Utility-first'],
@@ -252,7 +252,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Perbedaan keduanya sama sekali bukan specificity, sebab `.kartu` dan `.p-6` sama-sama satu class. Yang menentukan adalah **cascade layer**. Tailwind versi 4 menaruh seluruh utility-nya di dalam `@layer utilities`, dan aturan CSS lama yang tidak berada di layer mana pun secara aturan CSS resmi **selalu mengalahkan aturan yang berlayer**, berapa pun specificity-nya. Jadi satu berkas CSS warisan bisa membuat semua utility-mu tampak tidak berfungsi.',
+        'Perbedaan keduanya sama sekali bukan specificity, sebab `.kartu` dan `.p-6` sama-sama satu class. Yang menentukan adalah **cascade layer**. Tailwind versi 4 menaruh seluruh utility-nya di dalam `@layer utilities`, dan aturan CSS lama yang tidak berada di layer mana pun secara aturan CSS resmi **selalu mengalahkan aturan yang berlayer**, berapa pun specificity-nya. Jadi satu file CSS warisan bisa membuat semua utility-mu tampak tidak berfungsi.',
       ),
       p(
         'Ini juga alasan kenapa naluri pertama banyak orang, yaitu menambahkan `!important`, justru menyesatkan. Masalahnya bukan kekuatan aturan melainkan urutan layer, dan `!important` di sisi utility hanya menutupi gejalanya sampai suatu hari ada `!important` kedua di sisi lawan.',
@@ -338,7 +338,7 @@ export const lessons: LessonDraft[] = [
           label: 'Optimizing for production',
           href: 'https://tailwindcss.com/docs/optimizing-for-production',
           source: 'Tailwind CSS',
-          note: 'Alasan berkas CSS akhir tetap kecil dan berhenti tumbuh seiring aplikasi membesar.',
+          note: 'Alasan file CSS akhir tetap kecil dan berhenti tumbuh seiring aplikasi membesar.',
         },
         {
           label: 'CSS cascade',
@@ -366,12 +366,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'CSS-first',
           meaning:
-            'Perubahan terbesar Tailwind v4: konfigurasi ditulis **di dalam berkas CSS** memakai `@theme`, bukan lagi di `tailwind.config.js`. Alasannya masuk akal — design token pada dasarnya memang CSS variable, jadi menaruhnya di CSS menghapus satu lapisan penerjemahan yang sebelumnya harus ada.',
+            'Perubahan terbesar Tailwind v4: konfigurasi ditulis **di dalam file CSS** memakai `@theme`, bukan lagi di `tailwind.config.js`. Alasannya masuk akal — design token pada dasarnya memang CSS variable, jadi menaruhnya di CSS menghapus satu lapisan penerjemahan yang sebelumnya harus ada.',
         },
         {
           term: 'PostCSS',
           meaning:
-            'Alat yang memproses CSS lewat rangkaian plugin sebelum berkas akhirnya dihasilkan. Tailwind berjalan sebagai salah satu plugin di dalamnya. Kamu jarang menyentuhnya langsung — tapi berguna tahu bahwa `@import "tailwindcss"` sebenarnya diproses oleh alat ini.',
+            'Alat yang memproses CSS lewat rangkaian plugin sebelum file akhirnya dihasilkan. Tailwind berjalan sebagai salah satu plugin di dalamnya. Kamu jarang menyentuhnya langsung — tapi berguna tahu bahwa `@import "tailwindcss"` sebenarnya diproses oleh alat ini.',
         },
         {
           term: '@import',
@@ -381,7 +381,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'zero-config',
           meaning:
-            'Terjemahannya **tanpa konfigurasi**. Tailwind v4 bisa langsung bekerja tanpa berkas konfigurasi sama sekali — pemindaian berkas dilakukan otomatis. Kamu hanya perlu menulis konfigurasi ketika benar-benar ingin mengubah sesuatu.',
+            'Terjemahannya **tanpa konfigurasi**. Tailwind v4 bisa langsung bekerja tanpa file konfigurasi sama sekali — pemindaian file dilakukan otomatis. Kamu hanya perlu menulis konfigurasi ketika benar-benar ingin mengubah sesuatu.',
         },
         {
           term: 'content detection',
@@ -391,7 +391,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Lightning CSS',
           meaning:
-            'Mesin pemroses CSS berbasis Rust yang dipakai Tailwind v4 di balik layar. Ia yang menangani prefix vendor, penggabungan berkas, dan pemadatan — pekerjaan yang di v3 membutuhkan beberapa plugin terpisah.',
+            'Mesin pemroses CSS berbasis Rust yang dipakai Tailwind v4 di balik layar. Ia yang menangani prefix vendor, penggabungan file, dan pemadatan — pekerjaan yang di v3 membutuhkan beberapa plugin terpisah.',
         },
         {
           term: 'breaking change',
@@ -433,7 +433,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/app/globals.css', caption: 'Satu baris. Itu saja.' },
       ),
       p(
-        'Tiga berkas, dan hanya itu yang dibutuhkan Tailwind v4. Perintah pertama memasang **dua** paket, yaitu `tailwindcss` sendiri dan `@tailwindcss/postcss` yang menghubungkannya ke pipeline build. Di v3 keduanya masih satu paket, dan pemisahan inilah yang sering membuat orang mengikuti tutorial lama lalu bingung kenapa tidak jalan. `postcss.config.mjs` mendaftarkan plugin itu, dan perhatikan tidak ada `autoprefixer` di sana karena v4 sudah menyertakannya. Berkas ketiga adalah yang paling mengejutkan, sebab **satu baris `@import`** menggantikan tiga direktif `@tailwind` di v3. Yang tidak ada di mana pun juga penting, karena tidak ada `tailwind.config.js` lagi. Sebabnya v4 mendeteksi berkas sumbermu otomatis dan memindahkan konfigurasi ke blok `@theme` di CSS.',
+        'Tiga file, dan hanya itu yang dibutuhkan Tailwind v4. Perintah pertama memasang **dua** paket, yaitu `tailwindcss` sendiri dan `@tailwindcss/postcss` yang menghubungkannya ke pipeline build. Di v3 keduanya masih satu paket, dan pemisahan inilah yang sering membuat orang mengikuti tutorial lama lalu bingung kenapa tidak jalan. `postcss.config.mjs` mendaftarkan plugin itu, dan perhatikan tidak ada `autoprefixer` di sana karena v4 sudah menyertakannya. File ketiga adalah yang paling mengejutkan, sebab **satu baris `@import`** menggantikan tiga direktif `@tailwind` di v3. Yang tidak ada di mana pun juga penting, karena tidak ada `tailwind.config.js` lagi. Sebabnya v4 mendeteksi file sumbermu otomatis dan memindahkan konfigurasi ke blok `@theme` di CSS.',
       ),
 
       h2('Yang berubah dari v3'),
@@ -464,7 +464,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Untuk migrasi bertahap dari project v3.' },
       ),
       p(
-        'Direktif `@config` adalah jembatan migrasi, karena ia menyuruh v4 membaca berkas konfigurasi gaya v3 yang sudah kamu punya sehingga seluruh token dan plugin di sana tetap berlaku. Perhatikan urutannya, dengan `@import` lebih dulu dan `@config` sesudahnya. Gunanya bukan supaya kamu tetap memakai v3 selamanya, melainkan supaya **upgrade tidak harus dilakukan sekaligus**. Kamu bisa naik ke v4 hari ini, menikmati build yang lebih cepat, lalu memindahkan token ke blok `@theme` sedikit demi sedikit. Untuk project baru, baris ini tidak diperlukan sama sekali.',
+        'Direktif `@config` adalah jembatan migrasi, karena ia menyuruh v4 membaca file konfigurasi gaya v3 yang sudah kamu punya sehingga seluruh token dan plugin di sana tetap berlaku. Perhatikan urutannya, dengan `@import` lebih dulu dan `@config` sesudahnya. Gunanya bukan supaya kamu tetap memakai v3 selamanya, melainkan supaya **upgrade tidak harus dilakukan sekaligus**. Kamu bisa naik ke v4 hari ini, menikmati build yang lebih cepat, lalu memindahkan token ke blok `@theme` sedikit demi sedikit. Untuk project baru, baris ini tidak diperlukan sama sekali.',
       ),
 
       h2('Memeriksa pemasangan'),
@@ -489,7 +489,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Penyebabnya disebut di kotak peringatan dan layak diulang karena tidak terduga, yaitu **Tailwind memindai teks berkas sumbermu, ia tidak menjalankan kodemu.** Jadi ia mencari kemunculan `bg-red-500` sebagai rangkaian karakter utuh. Pada versi SALAH, yang ada di berkas hanyalah `bg-` dan `-500` yang dipisah interpolasi, sehingga string `bg-red-500` tidak pernah muncul. Akibatnya class itu tidak pernah dihasilkan dan elemennya tampil tanpa warna sama sekali. Versi BENAR membalik arahnya dengan menulis **seluruh nama class secara lengkap** di objek `KELAS`, sehingga pemindai menemukannya dan yang dinamis tinggal pemilihan kuncinya saat program berjalan. Pola yang sama berlaku untuk semua utility dan bukan hanya warna, sebab `text-${ukuran}` dan `grid-cols-${n}` gagal karena alasan yang persis sama.',
+        'Penyebabnya disebut di kotak peringatan dan layak diulang karena tidak terduga, yaitu **Tailwind memindai teks file sumbermu, ia tidak menjalankan kodemu.** Jadi ia mencari kemunculan `bg-red-500` sebagai rangkaian karakter utuh. Pada versi SALAH, yang ada di file hanyalah `bg-` dan `-500` yang dipisah interpolasi, sehingga string `bg-red-500` tidak pernah muncul. Akibatnya class itu tidak pernah dihasilkan dan elemennya tampil tanpa warna sama sekali. Versi BENAR membalik arahnya dengan menulis **seluruh nama class secara lengkap** di objek `KELAS`, sehingga pemindai menemukannya dan yang dinamis tinggal pemilihan kuncinya saat program berjalan. Pola yang sama berlaku untuk semua utility dan bukan hanya warna, sebab `text-${ukuran}` dan `grid-cols-${n}` gagal karena alasan yang persis sama.',
       ),
 
       h2('Studi kasus di project nyata'),
@@ -502,7 +502,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Berkas CSS-nya masih memakai sintaks versi 3:
+        File CSS-nya masih memakai sintaks versi 3:
 
           @tailwind base;
           @tailwind components;
@@ -522,7 +522,7 @@ export const lessons: LessonDraft[] = [
           .rounded-lg                : TIDAK ADA
           --spacing                  : TIDAK ADA
 
-        Berkas yang sama, diganti satu baris menjadi @import 'tailwindcss':
+        File yang sama, diganti satu baris menjadi @import 'tailwindcss':
 
           keluaran CSS               : 51.240 byte
           semua yang di atas         : ADA
@@ -586,7 +586,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan dengan Tailwind 4.3.3.' },
       ),
       p(
-        'Perilaku ini masuk akal dari sisi alatnya, sebab sebuah folder yang belum ada hari ini bisa saja ada besok. Tapi bagi orang yang memasangnya, akibatnya adalah gejala "class saya tidak jalan" tanpa satu pun petunjuk. Cara memastikannya bukan dengan membaca ulang konfigurasi melainkan dengan **memeriksa keluarannya**, misalnya mencari satu nama class yang kamu yakin dipakai di dalam berkas CSS hasil build.',
+        'Perilaku ini masuk akal dari sisi alatnya, sebab sebuah folder yang belum ada hari ini bisa saja ada besok. Tapi bagi orang yang memasangnya, akibatnya adalah gejala "class saya tidak jalan" tanpa satu pun petunjuk. Cara memastikannya bukan dengan membaca ulang konfigurasi melainkan dengan **memeriksa keluarannya**, misalnya mencari satu nama class yang kamu yakin dipakai di dalam file CSS hasil build.',
       ),
       code(
         'text',
@@ -602,11 +602,11 @@ export const lessons: LessonDraft[] = [
           2 | @config "./tailwind.config.js";
         `,
         {
-          caption: 'Dijalankan sungguhan. @config yang menunjuk berkas tidak ada memang berteriak.',
+          caption: 'Dijalankan sungguhan. @config yang menunjuk file tidak ada memang berteriak.',
         },
       ),
       p(
-        'Bandingkan keduanya. `@source` yang salah diam, `@config` yang salah berteriak. Bedanya karena `@config` adalah janji eksplisit bahwa sebuah berkas konfigurasi ada dan harus dibaca, sedangkan `@source` hanya menambah tempat yang layak dipindai. Kalau kamu memang masih memakai `tailwind.config.js` warisan versi 3, `@config` justru sahabatmu, sebab kesalahan jalur akan langsung terlihat.',
+        'Bandingkan keduanya. `@source` yang salah diam, `@config` yang salah berteriak. Bedanya karena `@config` adalah janji eksplisit bahwa sebuah file konfigurasi ada dan harus dibaca, sedangkan `@source` hanya menambah tempat yang layak dipindai. Kalau kamu memang masih memakai `tailwind.config.js` warisan versi 3, `@config` justru sahabatmu, sebab kesalahan jalur akan langsung terlihat.',
       ),
       callout(
         'tip',
@@ -627,9 +627,9 @@ export const lessons: LessonDraft[] = [
             'Diuji sungguhan, buildnya sukses tapi preflight dan seluruh utility bertema hilang. Pakai `@import` satu baris',
           ],
           [
-            'Menjalankan `npx tailwindcss init` lalu bingung berkasnya tidak terpakai',
+            'Menjalankan `npx tailwindcss init` lalu bingung file-nya tidak terpakai',
             'Itu langkah wajib di versi 3',
-            'Versi 4 tidak butuh berkas konfigurasi. Kalau memang ada yang mau dipakai, tunjuk dengan `@config`',
+            'Versi 4 tidak butuh file konfigurasi. Kalau memang ada yang mau dipakai, tunjuk dengan `@config`',
           ],
           [
             'Memasang `autoprefixer` sekalian',
@@ -654,7 +654,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir adalah jebakan yang akan kembali muncul di beberapa sub-bab berikutnya, dan pantas diingat sekarang. Pemindaian Tailwind bekerja pada **teks berkas sumbermu**, bukan pada hasil jalannya program. Apa pun yang nama classnya baru terbentuk saat kode berjalan tidak akan pernah terlihat olehnya, dan itu bukan kerusakan pemasangan.',
+        'Baris terakhir adalah jebakan yang akan kembali muncul di beberapa sub-bab berikutnya, dan pantas diingat sekarang. Pemindaian Tailwind bekerja pada **teks file sumbermu**, bukan pada hasil jalannya program. Apa pun yang nama classnya baru terbentuk saat kode berjalan tidak akan pernah terlihat olehnya, dan itu bukan kerusakan pemasangan.',
       ),
       divider,
       h2('Rangkuman'),
@@ -905,7 +905,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Bagian nilai sembarang punya sifat yang perlu diketahui sebelum dipakai, yaitu **Tailwind tidak memvalidasi isinya sama sekali**. Apa pun yang kamu tulis di dalam kurung siku diteruskan apa adanya ke CSS, dan penilaian benar-salahnya diserahkan sepenuhnya ke peramban.',
+        'Bagian nilai sembarang punya sifat yang perlu diketahui sebelum dipakai, yaitu **Tailwind tidak memvalidasi isinya sama sekali**. Apa pun yang kamu tulis di dalam kurung siku diteruskan apa adanya ke CSS, dan penilaian benar-salahnya diserahkan sepenuhnya ke browser.',
       ),
       code(
         'text',
@@ -926,7 +926,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan: dikompilasi Tailwind 4.3.3, lalu diukur di Chrome 151.' },
       ),
       p(
-        'Jadi ada dua lapis yang sama-sama diam. Tailwind diam karena ia memang tidak menilai isi kurung siku, dan peramban diam karena membuang deklarasi yang tidak bisa diurai adalah perilaku CSS yang benar sejak dulu. Hasilnya, satu huruf salah ketik menghasilkan elemen transparan tanpa satu pun petunjuk di terminal.',
+        'Jadi ada dua lapis yang sama-sama diam. Tailwind diam karena ia memang tidak menilai isi kurung siku, dan browser diam karena membuang deklarasi yang tidak bisa diurai adalah perilaku CSS yang benar sejak dulu. Hasilnya, satu huruf salah ketik menghasilkan elemen transparan tanpa satu pun petunjuk di terminal.',
       ),
       p('Ada satu jebakan lagi di nilai sembarang yang lebih halus, yaitu spasi.'),
       code(
@@ -970,7 +970,7 @@ export const lessons: LessonDraft[] = [
             'Tangga tipografi jadi punya anak tangga tak resmi yang tidak ikut berubah saat tema diubah. Daftarkan sebagai token',
           ],
           [
-            'Menulis nilai sembarang lalu tidak memeriksanya di peramban',
+            'Menulis nilai sembarang lalu tidak memeriksanya di browser',
             'Buildnya sukses',
             'Diuji sungguhan, isi kurung siku tidak divalidasi siapa pun. `bg-[#gggggg]` menghasilkan elemen transparan tanpa error',
           ],
@@ -1092,7 +1092,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'gap',
           meaning:
-            'Jarak antar-anak pada Flexbox maupun Grid. Menggantikan kebiasaan lama memberi margin pada tiap anak lalu menghapusnya pada yang terakhir — sebuah trik yang selalu berakhir dengan satu kasus tepi yang terlupakan.',
+            'Jarak antar-anak pada Flexbox maupun Grid. Menggantikan kebiasaan lama memberi margin pada tiap anak lalu menghapusnya pada yang terakhir — sebuah trik yang selalu berakhir dengan satu edge case yang terlupakan.',
         },
       ),
 
@@ -1227,7 +1227,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Ambil satu susunan yang muncul di hampir semua aplikasi, yaitu baris daftar berkas. Sebelah kiri ada ikon, tengahnya nama berkas beserta keterangan kecil, dan kanannya tombol aksi. Bentuknya sepele, dan justru baris seperti inilah yang paling sering rusak di produksi, sebab nama berkas yang dipakai saat mengembangkan selalu pendek sedangkan nama berkas milik pengguna tidak.',
+        'Ambil satu susunan yang muncul di hampir semua aplikasi, yaitu baris daftar file. Sebelah kiri ada ikon, tengahnya nama file beserta keterangan kecil, dan kanannya tombol aksi. Bentuknya sepele, dan justru baris seperti inilah yang paling sering rusak di produksi, sebab nama file yang dipakai saat mengembangkan selalu pendek sedangkan nama file milik pengguna tidak.',
       ),
       code(
         'tsx',
@@ -1249,12 +1249,12 @@ export const lessons: LessonDraft[] = [
         { caption: 'Tiga bagian, dua di antaranya shrink-0, tengahnya flex-1. Terlihat lengkap.' },
       ),
       p(
-        'Susunan itu sudah memakai `truncate` pada kedua teksnya, dan `shrink-0` pada ikon serta tombolnya. Semua yang biasanya disebut di tutorial sudah ada. Berikut hasil pengukurannya ketika nama berkasnya panjang.',
+        'Susunan itu sudah memakai `truncate` pada kedua teksnya, dan `shrink-0` pada ikon serta tombolnya. Semua yang biasanya disebut di tutorial sudah ada. Berikut hasil pengukurannya ketika nama file-nya panjang.',
       ),
       code(
         'text',
         `
-        Nama berkas yang diuji:
+        Nama file yang diuji:
           laporan-keuangan-kuartal-ketiga-2026-final-revisi.pdf
 
         Diukur di Chrome 151, wadah w-64 = 256px:
@@ -1276,7 +1276,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Penyebabnya satu aturan CSS yang jarang disebut. Sebuah flex item punya `min-width: auto` secara bawaan, dan `auto` di situ berarti **tidak boleh lebih kecil daripada isi terkecilnya**. Isi terkecil dari kolom tengah itu adalah kata terpanjang di dalamnya, dan nama berkas tanpa spasi seluruhnya adalah satu kata. Jadi kolom itu menolak menyempit, `flex-1` tidak bisa menahannya, dan tombolnya terdorong keluar.',
+        'Penyebabnya satu aturan CSS yang jarang disebut. Sebuah flex item punya `min-width: auto` secara bawaan, dan `auto` di situ berarti **tidak boleh lebih kecil daripada isi terkecilnya**. Isi terkecil dari kolom tengah itu adalah kata terpanjang di dalamnya, dan nama file tanpa spasi seluruhnya adalah satu kata. Jadi kolom itu menolak menyempit, `flex-1` tidak bisa menahannya, dan tombolnya terdorong keluar.',
       ),
       p(
         '`truncate` tidak menyelamatkannya karena `truncate` menempel pada `<p>`, sedangkan yang menolak menyempit adalah `<div>` pembungkusnya. Aturan `min-width: auto` menjadi nol hanya pada elemen yang **dirinya sendiri** punya `overflow` selain `visible`, dan pembungkus itu tidak punya. Karena itu `min-w-0` harus dipasang pada flex item, bukan pada teksnya.',
@@ -1723,14 +1723,14 @@ export const lessons: LessonDraft[] = [
             'Isinya tetap dikirim dan tetap ada di DOM. Untuk konten berat, ia tetap diunduh meski tak terlihat',
           ],
           [
-            'Menguji responsif hanya dengan mengecilkan jendela peramban',
+            'Menguji responsif hanya dengan mengecilkan jendela browser',
             'Terlihat sama saja',
-            'Jendela sempit di desktop tetap melaporkan `hover: hover` dan tidak punya papan ketik virtual maupun safe area',
+            'Jendela sempit di desktop tetap melaporkan `hover: hover` dan tidak punya keyboard virtual maupun safe area',
           ],
         ],
       ),
       p(
-        'Baris terakhir yang paling sering menyisakan bug sampai produksi. Mengecilkan jendela menguji **lebar**, dan lebar hanyalah satu dari beberapa hal yang berbeda di ponsel. Ukuran target sentuh, papan ketik yang menutupi setengah layar, tinggi viewport yang berubah saat bilah alamat menyembunyikan diri, serta ketiadaan hover semuanya tidak ikut teruji. Untuk empat hal itu, tidak ada gantinya selain membuka halamannya di ponsel sungguhan.',
+        'Baris terakhir yang paling sering menyisakan bug sampai produksi. Mengecilkan jendela menguji **lebar**, dan lebar hanyalah satu dari beberapa hal yang berbeda di ponsel. Ukuran target sentuh, keyboard yang menutupi setengah layar, tinggi viewport yang berubah saat address bar menyembunyikan diri, serta ketiadaan hover semuanya tidak ikut teruji. Untuk empat hal itu, tidak ada gantinya selain membuka halamannya di ponsel sungguhan.',
       ),
       divider,
       h2('Rangkuman'),
@@ -1871,7 +1871,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Class `group` pada elemen induk adalah **penanda** dan bukan gaya, sebab ia tidak mengubah tampilan apa pun. Gunanya memberi anak-anaknya sesuatu untuk dirujuk lewat `group-hover:`. Itu menyelesaikan hal yang mustahil dengan `hover:` biasa, karena `hover:` hanya bereaksi saat elemen **itu sendiri** yang di-hover, sedangkan di sini panah dan label "Baru" harus berubah saat **seluruh tautannya** disentuh dan bukan hanya bagian kecil itu. Perhatikan `opacity-0` yang berpasangan dengan `group-hover:opacity-100`, yaitu pola menyembunyikan lalu memunculkan. Memakai opacity alih-alih `hidden` itu penting supaya elemennya sudah menempati ruang sejak awal dan tata letak tidak melompat saat muncul.',
+        'Class `group` pada elemen induk adalah **penanda** dan bukan gaya, sebab ia tidak mengubah tampilan apa pun. Gunanya memberi anak-anaknya sesuatu untuk dirujuk lewat `group-hover:`. Itu menyelesaikan hal yang mustahil dengan `hover:` biasa, karena `hover:` hanya bereaksi saat elemen **itu sendiri** yang di-hover, sedangkan di sini panah dan label "Baru" harus berubah saat **seluruh link-nya** disentuh dan bukan hanya bagian kecil itu. Perhatikan `opacity-0` yang berpasangan dengan `group-hover:opacity-100`, yaitu pola menyembunyikan lalu memunculkan. Memakai opacity alih-alih `hidden` itu penting supaya elemennya sudah menempati ruang sejak awal dan tata letak tidak melompat saat muncul.',
       ),
       callout(
         'tip',
@@ -1966,10 +1966,10 @@ export const lessons: LessonDraft[] = [
           );
         }
         `,
-        { caption: 'group-focus-within menjaga tombolnya tetap terjangkau papan ketik.' },
+        { caption: 'group-focus-within menjaga tombolnya tetap terjangkau keyboard.' },
       ),
       p(
-        'Bagian `group-focus-within:opacity-100` adalah yang membedakan pola ini dari versi yang tidak bisa dipakai. Tanpanya, tombol Ubah dan Hapus tetap ada di urutan Tab tapi tetap tidak terlihat, sehingga pengguna papan ketik memfokuskan sesuatu yang tak tampak. Dengan `group-focus-within`, kartunya menyala begitu salah satu tombol di dalamnya difokuskan.',
+        'Bagian `group-focus-within:opacity-100` adalah yang membedakan pola ini dari versi yang tidak bisa dipakai. Tanpanya, tombol Ubah dan Hapus tetap ada di urutan Tab tapi tetap tidak terlihat, sehingga pengguna keyboard memfokuskan sesuatu yang tak tampak. Dengan `group-focus-within`, kartunya menyala begitu salah satu tombol di dalamnya difokuskan.',
       ),
       code(
         'tsx',
@@ -2039,7 +2039,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Dua baris terakhir itu yang menutup kemungkinan salah tafsir. Keadaan `:hover` benar-benar aktif, dibuktikan oleh aturan CSS tulis tangan yang berhasil berlaku. Yang membuat versi Tailwind tidak aktif adalah `@media (hover: hover)`, dan pembungkus itu memang disengaja, sebab peramban di perangkat sentuh dulu mempertahankan keadaan hover setelah disentuh sehingga menu melekat terbuka.',
+        'Dua baris terakhir itu yang menutup kemungkinan salah tafsir. Keadaan `:hover` benar-benar aktif, dibuktikan oleh aturan CSS tulis tangan yang berhasil berlaku. Yang membuat versi Tailwind tidak aktif adalah `@media (hover: hover)`, dan pembungkus itu memang disengaja, sebab browser di perangkat sentuh dulu mempertahankan keadaan hover setelah disentuh sehingga menu melekat terbuka.',
       ),
       p(
         'Akibat praktisnya keras dan sering diabaikan. **Apa pun yang hanya bisa dicapai lewat `hover:` tidak akan pernah bisa dicapai di ponsel dan tablet.** Tombol Hapus yang hanya muncul saat kursor mendekat berarti tombol Hapus yang tidak ada di separuh perangkat penggunamu.',
@@ -2088,7 +2088,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `focus:ring` untuk cincin fokus',
             'Namanya paling langsung',
-            'Diukur, cincinnya juga muncul saat diklik mouse dan itu terlihat seperti cacat. `focus-visible:ring` hanya muncul saat papan ketik',
+            'Diukur, cincinnya juga muncul saat diklik mouse dan itu terlihat seperti cacat. `focus-visible:ring` hanya muncul saat keyboard',
           ],
           [
             'Menulis `peer` di elemen yang bereaksi',
@@ -2188,7 +2188,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'color-scheme',
           meaning:
-            'Property CSS yang memberi tahu browser tema mana yang sedang berlaku, sehingga **elemen bawaan ikut menyesuaikan** — batang gulir, kotak centang, tanggal, dan menu pilihan. Tanpa itu, halamanmu gelap tapi batang gulirnya tetap putih menyilaukan.',
+            'Property CSS yang memberi tahu browser tema mana yang sedang berlaku, sehingga **elemen bawaan ikut menyesuaikan** — scrollbar, kotak centang, tanggal, dan menu pilihan. Tanpa itu, halamanmu gelap tapi scrollbar-nya tetap putih menyilaukan.',
         },
         {
           term: 'kontras',
@@ -2351,7 +2351,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan dan diukur di Chrome 151.' },
       ),
       p(
-        'Penjelasannya, teks yang diketik pengguna di dalam `<input>` diwarnai oleh peramban, bukan oleh stylesheet-mu, selama kamu tidak menyetel warnanya secara eksplisit. Cara memberi tahu peramban bahwa halamannya sedang gelap bukan lewat class melainkan lewat `color-scheme`. Properti itu juga yang menentukan warna batang penggulung, tampilan pemilih tanggal, kotak centang, dan menu `<select>` bawaan.',
+        'Penjelasannya, teks yang diketik pengguna di dalam `<input>` diwarnai oleh browser, bukan oleh stylesheet-mu, selama kamu tidak menyetel warnanya secara eksplisit. Cara memberi tahu browser bahwa halamannya sedang gelap bukan lewat class melainkan lewat `color-scheme`. Properti itu juga yang menentukan warna scrollbar, tampilan pemilih tanggal, kotak centang, dan menu `<select>` bawaan.',
       ),
       code(
         'css',
@@ -2384,7 +2384,7 @@ export const lessons: LessonDraft[] = [
             '`color-scheme: dark` pada `.dark`',
           ],
           [
-            'Batang penggulung',
+            'Scrollbar',
             'Terang menyilaukan di sisi halaman gelap',
             'Sama, `color-scheme` yang menanganinya',
           ],
@@ -2493,7 +2493,7 @@ export const lessons: LessonDraft[] = [
           [
             'Lupa `color-scheme`',
             'Semua elemen sudah punya `dark:`',
-            'Diukur, teks di dalam `<input>` tetap `rgb(0, 0, 0)` dan batang penggulung tetap terang',
+            'Diukur, teks di dalam `<input>` tetap `rgb(0, 0, 0)` dan scrollbar tetap terang',
           ],
           [
             'Membalik warna secara harfiah, putih jadi hitam',
@@ -2546,7 +2546,7 @@ export const lessons: LessonDraft[] = [
           label: 'color-scheme',
           href: 'https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme',
           source: 'MDN',
-          note: 'Yang membuat batang gulir, kotak centang, dan `<select>` ikut menyesuaikan tema.',
+          note: 'Yang membuat scrollbar, kotak centang, dan `<select>` ikut menyesuaikan tema.',
         },
         {
           label: 'Contrast (Minimum) — WCAG 1.4.3',
@@ -2734,7 +2734,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Uji paling jujur untuk sebuah sistem token adalah permintaan yang pasti datang cepat atau lambat, yaitu klien mengganti warna mereknya. Pertanyaannya sederhana dan jawabannya menyingkap segalanya, **berapa berkas yang harus disunting**. Pada project yang menulis warna langsung di komponen, jawabannya puluhan sampai ratusan. Pada project yang mengunci token, jawabannya satu baris.',
+        'Uji paling jujur untuk sebuah sistem token adalah permintaan yang pasti datang cepat atau lambat, yaitu klien mengganti warna mereknya. Pertanyaannya sederhana dan jawabannya menyingkap segalanya, **berapa file yang harus disunting**. Pada project yang menulis warna langsung di komponen, jawabannya puluhan sampai ratusan. Pada project yang mengunci token, jawabannya satu baris.',
       ),
       p(
         'Website ini menempuh jalur kedua, dan tulisan di `globals.css`-nya menyebutkan alasannya dengan tegas, bahwa tidak ada satu pun nilai warna atau spacing yang boleh ditulis langsung di komponen. Yang membuat aturan itu bisa ditegakkan adalah `@theme inline`, dan perbedaan antara memakainya dan tidak memakainya jauh lebih besar daripada yang terlihat.',
@@ -2957,7 +2957,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'tailwind-merge',
           meaning:
-            'Library yang menyelesaikan **class yang saling bertabrakan**. Menulis `p-4 p-8` menghasilkan hasil yang bergantung pada urutan di berkas CSS, bukan urutan di atributmu — dan itu sering mengejutkan. `twMerge` memastikan yang terakhir yang menang, sehingga prop `className` dari luar bisa benar-benar menimpa bawaan komponen.',
+            'Library yang menyelesaikan **class yang saling bertabrakan**. Menulis `p-4 p-8` menghasilkan hasil yang bergantung pada urutan di file CSS, bukan urutan di atributmu — dan itu sering mengejutkan. `twMerge` memastikan yang terakhir yang menang, sehingga prop `className` dari luar bisa benar-benar menimpa bawaan komponen.',
         },
         {
           term: 'cn',
@@ -2972,7 +2972,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'urutan class tidak berpengaruh',
           meaning:
-            'Kesalahpahaman yang sangat umum. Urutan class di dalam atribut `class` **tidak menentukan apa pun** — yang menentukan adalah urutan aturan di berkas CSS hasil build. Inilah alasan `p-4 p-8` tidak bisa diandalkan, dan alasan `tailwind-merge` perlu ada.',
+            'Kesalahpahaman yang sangat umum. Urutan class di dalam atribut `class` **tidak menentukan apa pun** — yang menentukan adalah urutan aturan di file CSS hasil build. Inilah alasan `p-4 p-8` tidak bisa diandalkan, dan alasan `tailwind-merge` perlu ada.',
         },
         {
           term: 'prop className',
@@ -3026,7 +3026,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Persis alasan website ini memakainya untuk kelas `prose-lesson`.' },
       ),
       p(
-        'Inilah kasus di mana `@apply` memang jawabannya, dan komentarnya menyebut syaratnya, yaitu **HTML yang bukan milikmu.** Materi di halaman ini dirender dari data menjadi `<h2>` dan `<code>` biasa, sehingga tidak ada tempat untuk menempelkan `className` karena kamu tidak menulis tag-nya satu per satu. Selektor turunan seperti `.prose-lesson h2` menyelesaikan itu dengan satu class di pembungkus, lalu seluruh elemen di dalamnya ikut tergaya. Pola yang sama berlaku untuk keluaran Markdown, konten dari CMS, dan HTML dari editor teks kaya. Perhatikan pembedanya bukan "apakah stylenya berulang", melainkan **apakah kamu punya akses ke elemennya**. Kalau punya, komponen selalu lebih tepat.',
+        'Inilah kasus di mana `@apply` memang jawabannya, dan komentarnya menyebut syaratnya, yaitu **HTML yang bukan milikmu.** Materi di halaman ini dirender dari data menjadi `<h2>` dan `<code>` biasa, sehingga tidak ada tempat untuk menempelkan `className` karena kamu tidak menulis tag-nya satu per satu. Selektor turunan seperti `.prose-lesson h2` menyelesaikan itu dengan satu class di pembungkus, lalu seluruh elemen di dalamnya ikut tergaya. Pola yang sama berlaku untuk keluaran Markdown, konten dari CMS, dan HTML dari editor rich text. Perhatikan pembedanya bukan "apakah stylenya berulang", melainkan **apakah kamu punya akses ke elemennya**. Kalau punya, komponen selalu lebih tepat.',
       ),
 
       h2('`cva` untuk varian'),
@@ -3088,7 +3088,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Komentar pertama menyebut sesuatu yang mengejutkan. Pada `className="p-4 p-8"`, yang menang **bukan** yang ditulis belakangan. CSS tidak melihat urutan di atribut `class`, melainkan urutan aturan di berkas CSS-nya, dan urutan itu ditentukan Tailwind saat build. Jadi hasilnya bisa `p-4` maupun `p-8` tergantung bagaimana keduanya kebetulan tersusun, dan itulah arti "tidak bisa diprediksi". `twMerge` menyelesaikannya dengan **memahami arti tiap utility**, sebab ia tahu `p-4` dan `p-8` mengatur properti yang sama lalu membuang yang lebih awal. Baris ketiga menunjukkan ia juga mengenali hubungan yang lebih halus, karena `p-4` mencakup `px-2` sehingga yang lama dibuang meski namanya berbeda. Baris terakhir menandai ia aman menerima `undefined`.',
+        'Komentar pertama menyebut sesuatu yang mengejutkan. Pada `className="p-4 p-8"`, yang menang **bukan** yang ditulis belakangan. CSS tidak melihat urutan di atribut `class`, melainkan urutan aturan di file CSS-nya, dan urutan itu ditentukan Tailwind saat build. Jadi hasilnya bisa `p-4` maupun `p-8` tergantung bagaimana keduanya kebetulan tersusun, dan itulah arti "tidak bisa diprediksi". `twMerge` menyelesaikannya dengan **memahami arti tiap utility**, sebab ia tahu `p-4` dan `p-8` mengatur properti yang sama lalu membuang yang lebih awal. Baris ketiga menunjukkan ia juga mengenali hubungan yang lebih halus, karena `p-4` mencakup `px-2` sehingga yang lama dibuang meski namanya berbeda. Baris terakhir menandai ia aman menerima `undefined`.',
       ),
       code(
         'tsx',
@@ -3165,7 +3165,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dibaca langsung dari keluaran @tailwindcss/postcss 4.3.3.' },
       ),
       p(
-        'Jadi urutan di atribut `class` sama sekali tidak berpengaruh. Yang menentukan adalah urutan aturan di dalam berkas CSS, dan urutan itu ditetapkan Tailwind sendiri secara tetap. Pada contoh di atas urutannya kebetulan menurut abjad, sehingga `bg-red-500` jatuh di bawah `bg-blue-500` dan memenangi pertarungan tanpa peduli siapa yang ditulis belakangan di markup.',
+        'Jadi urutan di atribut `class` sama sekali tidak berpengaruh. Yang menentukan adalah urutan aturan di dalam file CSS, dan urutan itu ditetapkan Tailwind sendiri secara tetap. Pada contoh di atas urutannya kebetulan menurut abjad, sehingga `bg-red-500` jatuh di bawah `bg-blue-500` dan memenangi pertarungan tanpa peduli siapa yang ditulis belakangan di markup.',
       ),
       p(
         'Inilah yang diselesaikan `tailwind-merge`. Ia tidak mengandalkan urutan CSS melainkan **membuang class yang bertabrakan** sebelum sampai ke atribut, sehingga hanya satu yang tersisa dan hasilnya bisa diprediksi.',
@@ -3232,7 +3232,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Penyebabnya, setiap berkas CSS Module dikompilasi **sendiri-sendiri**, terpisah dari berkas utamamu. Berkas itu karena itu tidak tahu apa pun tentang tema dan utility yang ada, sehingga `px-4` benar-benar tidak dikenalnya. Perbaikannya adalah `@reference "../app/globals.css";` di puncak berkas, yang membuat Tailwind membaca tema dari sana tanpa ikut menyalin isinya.',
+        'Penyebabnya, setiap file CSS Module dikompilasi **sendiri-sendiri**, terpisah dari file utamamu. File itu karena itu tidak tahu apa pun tentang tema dan utility yang ada, sehingga `px-4` benar-benar tidak dikenalnya. Perbaikannya adalah `@reference "../app/globals.css";` di puncak file, yang membuat Tailwind membaca tema dari sana tanpa ikut menyalin isinya.',
       ),
       code(
         'text',
@@ -3297,7 +3297,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menjadikan `@apply` cara utama merapikan markup',
             'Markup jadi bersih seperti dulu',
-            'Kembali membangun berkas CSS bernama yang tidak bisa dihapus dengan yakin, hanya dengan sintaks berbeda',
+            'Kembali membangun file CSS bernama yang tidak bisa dihapus dengan yakin, hanya dengan sintaks berbeda',
           ],
           [
             'Menyambung class tambahan dengan template literal',
@@ -3423,7 +3423,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'motion-reduce',
           meaning:
-            'Varian Tailwind yang aktif ketika pengguna meminta pengurangan gerak. Yang perlu dipahami: **mematikan animasi sepenuhnya tidak selalu jawaban terbaik** — mengganti gerakan besar dengan pudar singkat sering lebih baik, karena feedback-nya tetap ada tanpa perpindahan yang memicu keluhan.',
+            'Varian Tailwind yang aktif ketika pengguna meminta reduced motion. Yang perlu dipahami: **mematikan animasi sepenuhnya tidak selalu jawaban terbaik** — mengganti gerakan besar dengan pudar singkat sering lebih baik, karena feedback-nya tetap ada tanpa perpindahan yang memicu keluhan.',
         },
         {
           term: 'interruptible',
@@ -3633,7 +3633,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Sumber selisihnya bukan kerumitan `transform` melainkan **apa yang harus dihitung ulang peramban setiap frame**. Mengubah lebar sebuah wadah berarti setiap teks di dalamnya harus dipatahkan ulang jadi baris baru, dan itu pekerjaan yang berulang enam puluh kali per detik. Mengubah `transform` tidak mengubah ukuran apa pun, sehingga hasil perhitungan tata letak yang sudah ada tetap berlaku dan yang berubah hanya posisi gambarnya.',
+        'Sumber selisihnya bukan kerumitan `transform` melainkan **apa yang harus dihitung ulang browser setiap frame**. Mengubah lebar sebuah wadah berarti setiap teks di dalamnya harus dipatahkan ulang jadi baris baru, dan itu pekerjaan yang berulang enam puluh kali per detik. Mengubah `transform` tidak mengubah ukuran apa pun, sehingga hasil perhitungan tata letak yang sudah ada tetap berlaku dan yang berubah hanya posisi gambarnya.',
       ),
       p(
         'Karena itu ukuran keputusannya bukan "mana yang lebih cepat" melainkan **"apakah properti ini mengubah tata letak"**. Yang mengubah tata letak antara lain `width`, `height`, `padding`, `margin`, `top`, `left`, dan `font-size`. Yang tidak mengubahnya hanya dua, yaitu `transform` dan `opacity`.',
@@ -3725,7 +3725,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `transition-all`',
             'Satu class untuk semuanya',
-            'Peramban mengawasi setiap properti yang berubah, termasuk yang mengubah tata letak. Sebut propertinya dengan tepat',
+            'Browser mengawasi setiap properti yang berubah, termasuk yang mengubah tata letak. Sebut propertinya dengan tepat',
           ],
           [
             'Menganimasikan `width` atau `height`',
@@ -3790,7 +3790,7 @@ export const lessons: LessonDraft[] = [
           label: 'Animation from Interactions (WCAG 2.3.3)',
           href: 'https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html',
           source: 'W3C WCAG',
-          note: 'Standar resmi yang mendasari kewajiban menghormati pengurangan gerak.',
+          note: 'Standar resmi yang mendasari kewajiban menghormati reduced motion.',
         },
         {
           label: 'CSS easing functions',
@@ -3826,12 +3826,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'not-sr-only',
           meaning:
-            'Kebalikannya — memunculkan kembali elemen yang tadinya `sr-only`. Pemakaian paling umum: tautan "lewati ke konten utama" yang tersembunyi sampai difokuskan dengan Tab, lalu muncul untuk pengguna keyboard.',
+            'Kebalikannya — memunculkan kembali elemen yang tadinya `sr-only`. Pemakaian paling umum: link "lewati ke konten utama" yang tersembunyi sampai difokuskan dengan Tab, lalu muncul untuk pengguna keyboard.',
         },
         {
           term: 'skip link',
           meaning:
-            'Terjemahannya **tautan lewati**. Tautan pertama di halaman yang membiarkan pengguna keyboard melompat langsung ke konten utama tanpa menelusuri seluruh menu navigasi. Tanpa itu, setiap perpindahan halaman berarti puluhan tekanan Tab.',
+            'Terjemahannya **tautan lewati**. Link pertama di halaman yang membiarkan pengguna keyboard melompat langsung ke konten utama tanpa menelusuri seluruh menu navigasi. Tanpa itu, setiap perpindahan halaman berarti puluhan tekanan Tab.',
         },
         {
           term: 'rasio kontras',
@@ -3912,7 +3912,7 @@ export const lessons: LessonDraft[] = [
         '`hidden` menghapus elemen dari **semua** pengguna, termasuk screen reader. `sr-only` menyembunyikannya secara visual tapi tetap membacakannya. Memakai `hidden` untuk label adalah menghapus labelnya.',
       ),
       p(
-        'Perhatikan rangkaian empat class pada tautan "Lompat ke konten": `sr-only` menyembunyikannya secara visual di keadaan normal, lalu `focus:not-sr-only` **membatalkan** penyembunyian itu tepat saat elemennya difokuskan (biasanya dengan menekan Tab pertama kali di halaman), dan `focus:absolute focus:top-4 focus:left-4` memposisikannya di pojok kiri atas layar begitu ia muncul — supaya tidak mendorong tata letak lain saat tiba-tiba terlihat. Hasilnya: pengguna mouse tidak pernah melihat tautan ini sama sekali, tapi pengguna keyboard yang menekan Tab pertama kali langsung melihatnya muncul, dan bisa menekan Enter untuk melompati seluruh menu navigasi.',
+        'Perhatikan rangkaian empat class pada link "Lompat ke konten": `sr-only` menyembunyikannya secara visual di keadaan normal, lalu `focus:not-sr-only` **membatalkan** penyembunyian itu tepat saat elemennya difokuskan (biasanya dengan menekan Tab pertama kali di halaman), dan `focus:absolute focus:top-4 focus:left-4` memposisikannya di pojok kiri atas layar begitu ia muncul — supaya tidak mendorong tata letak lain saat tiba-tiba terlihat. Hasilnya: pengguna mouse tidak pernah melihat link ini sama sekali, tapi pengguna keyboard yang menekan Tab pertama kali langsung melihatnya muncul, dan bisa menekan Enter untuk melompati seluruh menu navigasi.',
       ),
 
       h2('Kontras'),
@@ -4003,7 +4003,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Temuan ketiga bisa diukur, dan angkanya menutup perdebatan selera. Berikut kontras beberapa warna teks bawaan Tailwind di atas latar putih, dihitung dari nilai sRGB yang sebenarnya dipakai peramban.',
+        'Temuan ketiga bisa diukur, dan angkanya menutup perdebatan selera. Berikut kontras beberapa warna teks bawaan Tailwind di atas latar putih, dihitung dari nilai sRGB yang sebenarnya dipakai browser.',
       ),
       code(
         'text',
@@ -4100,7 +4100,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Tabel itu menjelaskan seluruh persoalan dalam empat baris. `focus:` dan `focus-visible:` berperilaku **sama** ketika pengguna menekan Tab, dan berbeda **hanya** ketika pengguna mengeklik dengan mouse. Jadi memilih `focus-visible:` tidak mengurangi apa pun bagi pengguna papan ketik, dan menghilangkan cincin yang tampak seperti cacat bagi pengguna mouse. Tidak ada pertukaran di sini, hanya satu pilihan yang lebih baik.',
+        'Tabel itu menjelaskan seluruh persoalan dalam empat baris. `focus:` dan `focus-visible:` berperilaku **sama** ketika pengguna menekan Tab, dan berbeda **hanya** ketika pengguna mengeklik dengan mouse. Jadi memilih `focus-visible:` tidak mengurangi apa pun bagi pengguna keyboard, dan menghilangkan cincin yang tampak seperti cacat bagi pengguna mouse. Tidak ada pertukaran di sini, hanya satu pilihan yang lebih baik.',
       ),
       p(
         'Pengukuran kedua menyangkut perbedaan yang sering dianggap sama, yaitu antara menyembunyikan sesuatu secara visual dan menghilangkannya sama sekali.',
@@ -4129,7 +4129,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan dan diukur di Chrome 151.' },
       ),
       p(
-        'Rangkaian properti `sr-only` itu bukan kumpulan trik sembarangan. `position: absolute` mengeluarkannya dari alur sehingga tidak menyisakan ruang, ukuran 1x1 piksel dengan `clip-path: inset(50%)` membuatnya tidak tergambar, dan `white-space: nowrap` mencegah teks panjang di dalamnya mengubah tata letak sekitarnya. Yang penting, elemennya **tetap ada**, dan itu satu-satunya alasan pembaca layar masih membacakannya. `display: none` menghapusnya dari pohon aksesibilitas, sehingga memakainya untuk memberi nama tombol berarti tombolnya tetap tanpa nama.',
+        'Rangkaian properti `sr-only` itu bukan kumpulan trik sembarangan. `position: absolute` mengeluarkannya dari alur sehingga tidak menyisakan ruang, ukuran 1x1 piksel dengan `clip-path: inset(50%)` membuatnya tidak tergambar, dan `white-space: nowrap` mencegah teks panjang di dalamnya mengubah tata letak sekitarnya. Yang penting, elemennya **tetap ada**, dan itu satu-satunya alasan pembaca layar masih membacakannya. `display: none` menghapusnya dari accessibility tree, sehingga memakainya untuk memberi nama tombol berarti tombolnya tetap tanpa nama.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -4147,12 +4147,12 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `focus:ring` untuk cincin fokus',
             'Namanya paling langsung',
-            'Diukur, cincinnya juga muncul saat diklik mouse. `focus-visible:` memberi hasil identik bagi pengguna papan ketik',
+            'Diukur, cincinnya juga muncul saat diklik mouse. `focus-visible:` memberi hasil identik bagi pengguna keyboard',
           ],
           [
             'Memakai `hidden` untuk menyembunyikan label tombol',
             'Sama-sama tidak terlihat',
-            'Diukur, `hidden` bernilai `display: none` dan hilang dari pohon aksesibilitas. Tombolnya jadi tanpa nama. Pakai `sr-only`',
+            'Diukur, `hidden` bernilai `display: none` dan hilang dari accessibility tree. Tombolnya jadi tanpa nama. Pakai `sr-only`',
           ],
           [
             'Membedakan status hanya dengan warna',
@@ -4277,7 +4277,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'baseline',
           meaning:
-            'Terjemahannya **batas minimum**. Kumpulan syarat yang tidak bisa ditawar apa pun keputusan desainnya: kontras cukup, fokus terlihat, bisa dipakai keyboard, menghormati pengurangan gerak. Aturan project ini menyatakannya tegas — **aksesibilitas mengalahkan estetika**.',
+            'Terjemahannya **batas minimum**. Kumpulan syarat yang tidak bisa ditawar apa pun keputusan desainnya: kontras cukup, fokus terlihat, bisa dipakai keyboard, menghormati reduced motion. Aturan project ini menyatakannya tegas — **aksesibilitas mengalahkan estetika**.',
         },
       ),
 
@@ -4455,7 +4455,7 @@ export const lessons: LessonDraft[] = [
         '`min-w-0` pada judul — tanpa ini `line-clamp` tidak bekerja di dalam flex.',
         '`shrink-0` pada tag — supaya tidak ikut menyusut.',
         '`line-clamp-2` / `line-clamp-3` — judul dan ringkasan panjang tidak merusak tinggi kartu.',
-        '`focus-visible:ring` diberikan ke `<a>`, bukan ke `<article>` — yang bisa difokus adalah tautannya.',
+        '`focus-visible:ring` diberikan ke `<a>`, bukan ke `<article>` — yang bisa difokus adalah link-nya.',
       ),
 
       h2('5. Grid kartu'),
@@ -4491,7 +4491,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Navbar dan card yang baru saja dibangun akan bertemu satu hal yang tidak ada di halaman latihan, yaitu **data sungguhan**. Data latihan selalu rapi, judulnya pendek, dan jumlahnya tepat tiga. Data sungguhan punya judul sepanjang dua baris, nama berkas tanpa spasi, kategori kosong, dan kadang berjumlah satu.',
+        'Navbar dan card yang baru saja dibangun akan bertemu satu hal yang tidak ada di halaman latihan, yaitu **data sungguhan**. Data latihan selalu rapi, judulnya pendek, dan jumlahnya tepat tiga. Data sungguhan punya judul sepanjang dua baris, nama file tanpa spasi, kategori kosong, dan kadang berjumlah satu.',
       ),
       p(
         'Empat kegagalan berikut adalah yang paling sering muncul ketika komponen seperti ini dipasang ke halaman nyata, dan semuanya sudah punya jawabannya di sub-bab sebelumnya.',
@@ -4603,7 +4603,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan lewat Input.dispatchKeyEvent di Chrome 151.' },
       ),
       p(
-        'Bagi pengguna papan ketik, tiga tekanan Tab itu adalah tiga kali fokus menghilang entah ke mana. Tidak ada yang menyorot, tidak ada yang bergulir, dan halamannya tampak berhenti merespons. `pointer-events-none` tidak menolong sama sekali, sebab ia hanya mengurusi mouse.',
+        'Bagi pengguna keyboard, tiga tekanan Tab itu adalah tiga kali fokus menghilang entah ke mana. Tidak ada yang menyorot, tidak ada yang bergulir, dan halamannya tampak berhenti merespons. `pointer-events-none` tidak menolong sama sekali, sebab ia hanya mengurusi mouse.',
       ),
       p(
         'Ada dua perbaikan yang sama-sama terukur, dan pilihannya bergantung pada apakah kamu butuh animasi masuk-keluar.',
@@ -4616,7 +4616,7 @@ export const lessons: LessonDraft[] = [
           {terbuka && <IsiDrawer />}
 
           atau dengan class hidden, yang bernilai display: none.
-          Diukur pada halaman yang sama, tautan di dalamnya
+          Diukur pada halaman yang sama, link di dalamnya
           TIDAK PERNAH muncul di urutan Tab sama sekali.
 
           Kekurangannya, tidak ada elemen yang bisa dianimasikan keluar.
@@ -4635,7 +4635,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Kedua perbaikan dijalankan sungguhan dan diukur di Chrome 151.' },
       ),
       p(
-        'Atribut `inert` mengeluarkan sebuah cabang dari urutan Tab sekaligus dari pohon aksesibilitas, jadi pembaca layar juga berhenti membacakannya. Ia satu atribut tanpa nilai, didukung seluruh peramban arus utama, dan menyelesaikan persoalan yang sebelumnya butuh menambah `tabindex="-1"` ke setiap elemen di dalamnya satu per satu.',
+        'Atribut `inert` mengeluarkan sebuah cabang dari urutan Tab sekaligus dari accessibility tree, jadi pembaca layar juga berhenti membacakannya. Ia satu atribut tanpa nilai, didukung seluruh browser arus utama, dan menyelesaikan persoalan yang sebelumnya butuh menambah `tabindex="-1"` ke setiap elemen di dalamnya satu per satu.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -4663,7 +4663,7 @@ export const lessons: LessonDraft[] = [
           [
             'Lupa mengembalikan fokus setelah drawer ditutup',
             'Drawer-nya sudah hilang',
-            'Tab berikutnya melompat ke awal halaman. Pengguna papan ketik kehilangan tempatnya',
+            'Tab berikutnya melompat ke awal halaman. Pengguna keyboard kehilangan tempatnya',
           ],
           [
             'Menulis warna langsung, bukan token',
@@ -4678,7 +4678,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir pantas jadi penutup bab ini. Sebuah komponen dinyatakan selesai bukan ketika ia terlihat sesuai rancangan, melainkan ketika ia sudah diuji pada keadaan yang tidak nyaman, yaitu data terburuk, hanya papan ketik, layar sempit, dan tema gelap. Empat pengujian itu tidak butuh alat apa pun dan memakan waktu beberapa menit.',
+        'Baris terakhir pantas jadi penutup bab ini. Sebuah komponen dinyatakan selesai bukan ketika ia terlihat sesuai rancangan, melainkan ketika ia sudah diuji pada keadaan yang tidak nyaman, yaitu data terburuk, hanya keyboard, layar sempit, dan tema gelap. Empat pengujian itu tidak butuh alat apa pun dan memakan waktu beberapa menit.',
       ),
       callout(
         'tip',
@@ -4723,7 +4723,7 @@ export const lessons: LessonDraft[] = [
           label: 'Keyboard-navigable JavaScript widgets',
           href: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Keyboard-navigable_JavaScript_widgets',
           source: 'MDN',
-          note: 'Kewajiban `Esc`, kunci fokus, dan pengembalian fokus pada overlay.',
+          note: 'Kewajiban `Esc`, focus trap, dan pengembalian fokus pada overlay.',
         },
       ),
     ],

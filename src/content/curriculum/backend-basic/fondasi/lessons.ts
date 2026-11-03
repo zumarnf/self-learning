@@ -16,11 +16,11 @@ import {
 import { type LessonDraft, written } from '@/lib/curriculum/authoring';
 
 /**
- * Backend Basic — Chapter 1, all nine lessons.
+ * Backend Basic — Chapter 2, all nine lessons.
  *
  * The reader arrives here from a fully frontend track, so the chapter's job is to replace
  * "the backend is where the API lives" with an accurate model of what actually crosses the wire.
- * Everything is framework-agnostic on purpose: Express arrives in chapter 3, Laravel in chapter 4,
+ * Everything is framework-agnostic on purpose: Express arrives in chapter 4, Laravel in chapter 5,
  * and neither should be mistaken for how the web itself works.
  */
 export const lessons: LessonDraft[] = [
@@ -58,12 +58,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'TCP',
           meaning:
-            'Singkatan *Transmission Control Protocol* — lapisan yang memastikan data sampai lengkap dan berurutan. Membuka koneksi TCP butuh "jabat tangan" bolak-balik, yang memakan waktu. Itu sebabnya koneksi yang dibuka ulang terus-menerus terasa lambat.',
+            'Singkatan *Transmission Control Protocol* — lapisan yang memastikan data sampai lengkap dan berurutan. Membuka koneksi TCP butuh "handshake" bolak-balik, yang memakan waktu. Itu sebabnya koneksi yang dibuka ulang terus-menerus terasa lambat.',
         },
         {
           term: 'TLS',
           meaning:
-            'Singkatan *Transport Layer Security* — lapisan yang mengenkripsi lalu lintas, dan yang membuat alamat berawalan `https`. Ia juga butuh jabat tangan sendiri. Tanpanya, siapa pun di jaringan yang sama bisa membaca isi permintaanmu.',
+            'Singkatan *Transport Layer Security* — lapisan yang mengenkripsi lalu lintas, dan yang membuat alamat berawalan `https`. Ia juga butuh handshake sendiri. Tanpanya, siapa pun di jaringan yang sama bisa membaca isi permintaanmu.',
         },
         {
           term: 'stateless',
@@ -91,7 +91,7 @@ export const lessons: LessonDraft[] = [
         1. Ketik alamat
         2. DNS: nama -> alamat IP    ──────────>
         3. Buka koneksi TCP          <────────── (jabat tangan)
-        4. Jabat tangan TLS          <──────────> (kunci enkripsi)
+        4. Handshake TLS             <──────────> (kunci enkripsi)
         5. Kirim HTTP request        ──────────>
                                                   6. Server memproses
                                                      (routing, query DB,
@@ -154,7 +154,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Cara paling cepat memahami hubungan klien dan server bukan lewat gambar melainkan lewat mencatat apa yang benar-benar tiba di server. Berikut sebuah server Node yang tidak melakukan apa-apa selain menuliskan setiap permintaan yang masuk, lalu dihampiri dua kali oleh peramban sungguhan dan sekali oleh `curl`.',
+        'Cara paling cepat memahami hubungan klien dan server bukan lewat gambar melainkan lewat mencatat apa yang benar-benar tiba di server. Berikut sebuah server Node yang tidak melakukan apa-apa selain menuliskan setiap permintaan yang masuk, lalu dihampiri dua kali oleh browser sungguhan dan sekali oleh `curl`.',
       ),
       code(
         'text',
@@ -196,7 +196,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Tiga hal langsung terlihat. Pertama, satu tindakan pengguna menghasilkan **dua permintaan**, sebab peramban meminta ikon tab sendiri tanpa diperintah. Ini penyebab paling umum baris `404 /favicon.ico` memenuhi log server yang baru dibuat, dan ia bukan bug. Kedua, peramban mengirim empat belas header sedangkan `curl` hanya tiga, jadi menguji dengan `curl` berarti menguji **keadaan yang lebih sederhana** daripada yang sebenarnya terjadi. Ketiga, sebagian besar header itu bukan permintaan melainkan **keterangan tentang pengirimnya**, misalnya format apa yang bisa diterimanya dan kompresi apa yang dimengertinya.',
+        'Tiga hal langsung terlihat. Pertama, satu tindakan pengguna menghasilkan **dua permintaan**, sebab browser meminta ikon tab sendiri tanpa diperintah. Ini penyebab paling umum baris `404 /favicon.ico` memenuhi log server yang baru dibuat, dan ia bukan bug. Kedua, browser mengirim empat belas header sedangkan `curl` hanya tiga, jadi menguji dengan `curl` berarti menguji **keadaan yang lebih sederhana** daripada yang sebenarnya terjadi. Ketiga, sebagian besar header itu bukan permintaan melainkan **keterangan tentang pengirimnya**, misalnya format apa yang bisa diterimanya dan kompresi apa yang dimengertinya.',
       ),
       p(
         'Yang paling penting justru ada di baris terakhir setiap catatan. Permintaan ke-3 adalah pembukaan halaman yang sama persis dengan permintaan ke-1, dan header yang tiba identik sampai ke urutannya. Server tidak punya satu pun cara mengetahui bahwa ia pernah melayani permintaan itu sebelumnya, sebab tidak ada apa pun di dalam permintaan kedua yang menyebutkannya.',
@@ -215,9 +215,9 @@ export const lessons: LessonDraft[] = [
             'Log penuh baris yang tidak kamu tulis, dan itu wajar',
           ],
           [
-            'Klien hanya peramban',
+            'Klien hanya browser',
             'curl, aplikasi ponsel, server lain, dan bot semuanya klien',
-            'API tidak boleh mengandalkan perilaku khas peramban',
+            'API tidak boleh mengandalkan perilaku khas browser',
           ],
           [
             'Server yang memulai percakapan',
@@ -229,7 +229,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Kegagalan pada tingkat klien-server punya satu ciri yang membedakannya dari bug biasa, yaitu **permintaannya tidak pernah sampai**. Tidak ada status code, tidak ada badan respons, dan tidak ada satu pun baris di log server, sebab servernya memang tidak pernah tahu ada yang memanggil.',
+        'Kegagalan pada tingkat klien-server punya satu ciri yang membedakannya dari bug biasa, yaitu **permintaannya tidak pernah sampai**. Tidak ada status code, tidak ada response body, dan tidak ada satu pun baris di log server, sebab servernya memang tidak pernah tahu ada yang memanggil.',
       ),
       code(
         'text',
@@ -320,12 +320,12 @@ export const lessons: LessonDraft[] = [
           [
             'Panik melihat `404 /favicon.ico` di log',
             'Ada 404 berarti ada yang salah',
-            'Peramban memintanya sendiri tanpa diperintah. Sediakan ikonnya, atau abaikan',
+            'Browser memintanya sendiri tanpa diperintah. Sediakan ikonnya, atau abaikan',
           ],
           [
-            'Menguji API hanya lewat peramban',
-            'Penggunanya kan pakai peramban',
-            'Peramban menambah belasan header dan menyembunyikan detail. Uji juga dengan `curl` yang polos',
+            'Menguji API hanya lewat browser',
+            'Penggunanya kan pakai browser',
+            'Browser menambah belasan header dan menyembunyikan detail. Uji juga dengan `curl` yang polos',
           ],
           [
             'Mengharapkan server bisa mengirim data lebih dulu',
@@ -354,7 +354,7 @@ export const lessons: LessonDraft[] = [
           label: 'Transport Layer Security (TLS)',
           href: 'https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security',
           source: 'MDN Web Docs',
-          note: 'Lapisan enkripsi yang menjadikan alamat berawalan `https`, beserta jabat tangannya.',
+          note: 'Lapisan enkripsi yang menjadikan alamat berawalan `https`, beserta handshake-nya.',
         },
         {
           label: 'RFC 9110 — HTTP Semantics',
@@ -562,7 +562,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Angka `24` dan `0` yang mengapit badan respons itu bukan bagian datanya. Ia muncul karena server tidak menyetel `Content-Length`, sehingga Node beralih ke `Transfer-Encoding: chunked` yang mengirim data dalam potongan berukuran diumumkan lebih dulu dalam heksadesimal. Angka `24` heksadesimal sama dengan 36 desimal, dan itu memang panjang JSON di bawahnya. Potongan `0` menandai bahwa tidak ada potongan lagi. Ini bagian HTTP yang biasanya tidak pernah terlihat karena pustaka menyembunyikannya, dan berguna dikenali ketika suatu hari kamu membaca respons mentah dan bingung dari mana angka-angka itu datang.',
+        'Angka `24` dan `0` yang mengapit response body itu bukan bagian datanya. Ia muncul karena server tidak menyetel `Content-Length`, sehingga Node beralih ke `Transfer-Encoding: chunked` yang mengirim data dalam potongan berukuran diumumkan lebih dulu dalam heksadesimal. Angka `24` heksadesimal sama dengan 36 desimal, dan itu memang panjang JSON di bawahnya. Potongan `0` menandai bahwa tidak ada potongan lagi. Ini bagian HTTP yang biasanya tidak pernah terlihat karena pustaka menyembunyikannya, dan berguna dikenali ketika suatu hari kamu membaca respons mentah dan bingung dari mana angka-angka itu datang.',
       ),
       p(
         'Perbandingan berikut menunjukkan bahwa method dan status code bukan sekadar label, melainkan **janji tentang perilaku** yang diikuti perantara di jalur, mulai dari cache sampai proxy.',
@@ -570,7 +570,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        POST /catatan  dengan badan {"judul":"Belanja"}
+        POST /catatan  dengan body {"judul":"Belanja"}
 
           HTTP/1.1 201 Created
           Content-Type: application/json
@@ -596,17 +596,17 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Tiga jawaban itu memuat tiga aturan yang sering dilewatkan. Respons `201 Created` **wajib** menyertakan header `Location` yang menunjuk sumber daya yang baru lahir, sebab tanpanya klien tidak tahu ke mana harus melihat. Respons `405` **wajib** menyertakan `Allow` yang menyebutkan method apa saja yang sebenarnya didukung, dan itulah yang membedakannya dari sekadar 404. Respons `301` mengubah perilaku klien secara permanen, jadi peramban akan mengingat pengalihannya dan berhenti menanyakan alamat lama, kadang sampai cache-nya dibersihkan manual.',
+        'Tiga jawaban itu memuat tiga aturan yang sering dilewatkan. Respons `201 Created` **wajib** menyertakan header `Location` yang menunjuk sumber daya yang baru lahir, sebab tanpanya klien tidak tahu ke mana harus melihat. Respons `405` **wajib** menyertakan `Allow` yang menyebutkan method apa saja yang sebenarnya didukung, dan itulah yang membedakannya dari sekadar 404. Respons `301` mengubah perilaku klien secara permanen, jadi browser akan mengingat pengalihannya dan berhenti menanyakan alamat lama, kadang sampai cache-nya dibersihkan manual.',
       ),
       callout(
         'warning',
         '301 sulit ditarik kembali, 302 tidak',
-        'Pengalihan 301 disimpan peramban dan bisa bertahan lama sekali. Kalau kamu memasangnya karena salah, pengguna yang sudah menerimanya akan tetap dialihkan meski servernya sudah diperbaiki. Selama pengalihannya belum pasti permanen, pakai 302 atau 307 yang tidak disimpan seagresif itu.',
+        'Pengalihan 301 disimpan browser dan bisa bertahan lama sekali. Kalau kamu memasangnya karena salah, pengguna yang sudah menerimanya akan tetap dialihkan meski servernya sudah diperbaiki. Selama pengalihannya belum pasti permanen, pakai 302 atau 307 yang tidak disimpan seagresif itu.',
       ),
 
       h2('Saat error-nya muncul'),
       p(
-        'Satu kegagalan HTTP yang paling sering luput dari pengujian adalah method `HEAD`. Aturannya sederhana, `HEAD` harus menjawab persis seperti `GET` tetapi tanpa badan, sebab ia dipakai untuk memeriksa keberadaan atau ukuran sumber daya tanpa mengunduhnya. Server yang menangani method dengan rangkaian `if` biasanya melupakannya.',
+        'Satu kegagalan HTTP yang paling sering luput dari pengujian adalah method `HEAD`. Aturannya sederhana, `HEAD` harus menjawab persis seperti `GET` tetapi tanpa body, sebab ia dipakai untuk memeriksa keberadaan atau ukuran sumber daya tanpa mengunduhnya. Server yang menangani method dengan rangkaian `if` biasanya melupakannya.',
       ),
       code(
         'text',
@@ -624,7 +624,7 @@ export const lessons: LessonDraft[] = [
           Content-Type: application/json
           Connection: close
 
-          (badan kosong — Node membuang badan respons HEAD secara otomatis)
+          (body kosong — Node membuang response body HEAD secara otomatis)
 
         Yang benar seharusnya 200 dengan header yang sama seperti GET.
         `,
@@ -634,7 +634,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Dua hal terlihat di sini sekaligus. Yang pertama bug, yaitu `HEAD` jatuh ke cabang 405 karena tidak pernah disebut. Yang kedua justru fitur, yaitu Node membuang badan respons untuk `HEAD` dengan sendirinya meski kodenya memanggil `res.end(...)` dengan isi. Jadi kamu tidak perlu menangani pembuangan badannya, hanya perlu memastikan `HEAD` masuk ke cabang yang benar.',
+        'Dua hal terlihat di sini sekaligus. Yang pertama bug, yaitu `HEAD` jatuh ke cabang 405 karena tidak pernah disebut. Yang kedua justru fitur, yaitu Node membuang response body untuk `HEAD` dengan sendirinya meski kodenya memanggil `res.end(...)` dengan isi. Jadi kamu tidak perlu menangani pembuangan body-nya, hanya perlu memastikan `HEAD` masuk ke cabang yang benar.',
       ),
       p(
         'Kelompok kegagalan kedua muncul dari status code yang dipilih asal, dan akibatnya menyebar ke klien yang tidak bisa kamu kendalikan.',
@@ -649,7 +649,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '`400` untuk setiap masukan bermasalah',
-            'Badan permintaannya tidak bisa diurai sama sekali',
+            'Request body-nya tidak bisa diurai sama sekali',
             'Kehilangan beda antara "JSON-nya rusak" dan "JSON-nya sah tapi isinya tidak valid", yang seharusnya `422`',
           ],
           [
@@ -682,12 +682,12 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Memakai `POST` untuk semua endpoint',
-            'Ia bisa membawa badan, jadi paling fleksibel',
+            'Ia bisa membawa body, jadi paling fleksibel',
             'Cache, tombol kembali, dan percobaan ulang otomatis jadi tidak bisa dipakai. `GET` yang bisa di-cache adalah keuntungan gratis',
           ],
           [
             'Menjawab `200` dengan `{"success": false}`',
-            'Kliennya kan membaca badan respons',
+            'Kliennya kan membaca response body',
             'Setiap perantara di jalur menganggapnya berhasil. Status code adalah bagian yang dibaca mesin',
           ],
           [
@@ -697,13 +697,13 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Menjawab `201` tanpa header `Location`',
-            'Datanya sudah ada di badan respons',
+            'Datanya sudah ada di response body',
             'Klien harus menebak alamat sumber daya baru. `Location` adalah bagian dari kontrak `201`',
           ],
           [
             'Memakai `301` untuk pengalihan yang belum pasti',
             'Namanya kan "moved"',
-            'Peramban menyimpannya lama dan sulit ditarik kembali. Pakai `302` atau `307` selama belum permanen',
+            'Browser menyimpannya lama dan sulit ditarik kembali. Pakai `302` atau `307` selama belum permanen',
           ],
           [
             'Mengarang header sendiri tanpa awalan',
@@ -713,7 +713,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris kedua adalah yang paling merugikan dalam jangka panjang, dan alasannya bukan soal kerapian. Status code dibaca oleh hal-hal yang tidak pernah membaca badan respons, yaitu cache peramban, CDN, load balancer, pustaka percobaan ulang, dan sistem pemantauan. Ketika sebuah kegagalan dibungkus `200`, seluruh lapisan itu melaporkan aplikasimu sehat sepenuhnya, dan grafik kesalahan tetap datar meski penggunanya tidak bisa melakukan apa pun.',
+        'Baris kedua adalah yang paling merugikan dalam jangka panjang, dan alasannya bukan soal kerapian. Status code dibaca oleh hal-hal yang tidak pernah membaca response body, yaitu cache browser, CDN, load balancer, pustaka percobaan ulang, dan sistem pemantauan. Ketika sebuah kegagalan dibungkus `200`, seluruh lapisan itu melaporkan aplikasimu sehat sepenuhnya, dan grafik kesalahan tetap datar meski penggunanya tidak bisa melakukan apa pun.',
       ),
       references(
         {
@@ -778,7 +778,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Referer',
           meaning:
-            'Header berisi alamat halaman asal saat pengguna mengeklik tautan keluar — ejaannya memang salah sejak spesifikasi pertama dan tidak pernah diperbaiki. Ia salah satu alasan query string bocor: alamat halamanmu ikut terkirim ke situs lain.',
+            'Header berisi alamat halaman asal saat pengguna mengeklik link keluar — ejaannya memang salah sejak spesifikasi pertama dan tidak pernah diperbaiki. Ia salah satu alasan query string bocor: alamat halamanmu ikut terkirim ke situs lain.',
         },
         {
           term: 'log akses',
@@ -853,7 +853,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'URL tercatat di banyak tempat sekaligus',
-        'Query string masuk ke riwayat browser, log akses server, log proxy dan CDN, serta header `Referer` saat pengguna mengeklik tautan keluar. Artinya: **jangan pernah** menaruh password, token, id sesi, nomor kartu, atau data pribadi di sana. Semuanya harus lewat body atau header.',
+        'Query string masuk ke riwayat browser, log akses server, log proxy dan CDN, serta header `Referer` saat pengguna mengeklik link keluar. Artinya: **jangan pernah** menaruh password, token, id sesi, nomor kartu, atau data pribadi di sana. Semuanya harus lewat body atau header.',
       ),
       compare(
         {
@@ -879,7 +879,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Kedua permintaan itu sama-sama mengirim password ke server yang sama lewat koneksi terenkripsi yang sama, sebab TLS melindungi keduanya selama di perjalanan. Yang membedakan adalah **apa yang terjadi setelah paketnya tiba**. Format log akses bawaan server web (dan proxy, dan CDN) mencatat baris permintaan secara utuh, yaitu method, path, **beserta query string**. Jadi versi "Berbahaya" menuliskan `password=rahasia123` dalam teks polos ke berkas log, ke sistem agregasi log, dan ke riwayat browser pengguna, yang semuanya tempat jauh lebih longgar penjagaannya daripada database password. Versi "Benar" menaruh nilai yang sama di body, dan body tidak pernah masuk ke log akses standar. Perbedaannya bukan enkripsi, melainkan **jejak yang tertinggal**.',
+        'Kedua permintaan itu sama-sama mengirim password ke server yang sama lewat koneksi terenkripsi yang sama, sebab TLS melindungi keduanya selama di perjalanan. Yang membedakan adalah **apa yang terjadi setelah paketnya tiba**. Format log akses bawaan server web (dan proxy, dan CDN) mencatat baris permintaan secara utuh, yaitu method, path, **beserta query string**. Jadi versi "Berbahaya" menuliskan `password=rahasia123` dalam teks polos ke file log, ke sistem agregasi log, dan ke riwayat browser pengguna, yang semuanya tempat jauh lebih longgar penjagaannya daripada database password. Versi "Benar" menaruh nilai yang sama di body, dan body tidak pernah masuk ke log akses standar. Perbedaannya bukan enkripsi, melainkan **jejak yang tertinggal**.',
       ),
 
       h2('Encoding'),
@@ -927,7 +927,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan dengan Node 26.5.0.' },
       ),
       p(
-        'Angka `42` di dalam `pathname` adalah path param, dan letaknya menyatakan sesuatu, yaitu ulasan ini **milik** produk 42. Bagian `?halaman=2&urut=terbaru` adalah query string, dan isinya menyatakan cara menampilkan, bukan identitas. Bagian `#bagian-2` tidak pernah dikirim ke server sama sekali, sebab fragment hanya urusan peramban. Membedakan ketiganya sejak awal menghindarkan API yang bentuknya harus diubah belakangan.',
+        'Angka `42` di dalam `pathname` adalah path param, dan letaknya menyatakan sesuatu, yaitu ulasan ini **milik** produk 42. Bagian `?halaman=2&urut=terbaru` adalah query string, dan isinya menyatakan cara menampilkan, bukan identitas. Bagian `#bagian-2` tidak pernah dikirim ke server sama sekali, sebab fragment hanya urusan browser. Membedakan ketiganya sejak awal menghindarkan API yang bentuknya harus diubah belakangan.',
       ),
       p(
         'Setelah URL-nya dibongkar, ada satu sifat query string yang wajib diketahui dan hampir selalu terlambat disadari.',
@@ -1014,7 +1014,7 @@ export const lessons: LessonDraft[] = [
           /kaos+polos        -> "/kaos+polos"    (+ di PATH tetap tanda tambah)
 
         Jadi tanda + berarti dua hal berbeda tergantung letaknya. Ini penyebab
-        nama berkas atau kata sandi yang mengandung + rusak saat dilewatkan URL.
+        nama file atau password yang mengandung + rusak saat dilewatkan URL.
         `,
         { caption: 'Dijalankan sungguhan.' },
       ),
@@ -1035,12 +1035,12 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan dengan new URL() di Node 26.5.0.' },
       ),
       p(
-        'Normalisasi itu bukan perlindungan, melainkan sekadar perapian. Ia menghilangkan `..` dari bentuk URL-nya, dan yang tersisa di tanganmu adalah jalur yang sudah bersih tapi tetap menunjuk ke luar folder yang kamu maksud. Kalau nilai itu kemudian digabungkan ke jalur berkas di server, kebocorannya tetap terjadi. Aturan yang mengikat tetap sama, yaitu jangan pernah menyusun jalur berkas dari masukan pengguna, dan bandingkan terhadap daftar yang diizinkan.',
+        'Normalisasi itu bukan perlindungan, melainkan sekadar perapian. Ia menghilangkan `..` dari bentuk URL-nya, dan yang tersisa di tanganmu adalah jalur yang sudah bersih tapi tetap menunjuk ke luar folder yang kamu maksud. Kalau nilai itu kemudian digabungkan ke jalur file di server, kebocorannya tetap terjadi. Aturan yang mengikat tetap sama, yaitu jangan pernah menyusun jalur file dari masukan pengguna, dan bandingkan terhadap daftar yang diizinkan.',
       ),
       callout(
         'danger',
         'Yang tidak boleh masuk URL, dan alasannya bukan estetika',
-        'URL tercatat di log server, log proxy, riwayat peramban, dan header `Referer` yang ikut terkirim ke situs pihak ketiga. Apa pun yang masuk URL harus dianggap sudah tersimpan di banyak tempat yang tidak kamu kendalikan. Karena itu kata sandi, token, nomor kartu, dan data pribadi tidak pernah boleh berada di query string, meski koneksinya HTTPS. HTTPS menyembunyikannya dari jaringan, bukan dari log.',
+        'URL tercatat di log server, log proxy, riwayat browser, dan header `Referer` yang ikut terkirim ke situs pihak ketiga. Apa pun yang masuk URL harus dianggap sudah tersimpan di banyak tempat yang tidak kamu kendalikan. Karena itu password, token, nomor kartu, dan data pribadi tidak pernah boleh berada di query string, meski koneksinya HTTPS. HTTPS menyembunyikannya dari jaringan, bukan dari log.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -1071,19 +1071,19 @@ export const lessons: LessonDraft[] = [
             'Diuji sungguhan, ia tidak meng-encode `&`. Untuk satu nilai, `encodeURIComponent`',
           ],
           [
-            'Meletakkan token atau kata sandi di query string',
+            'Meletakkan token atau password di query string',
             'Praktis dan tetap lewat HTTPS',
             'URL tercatat di log server, proxy, riwayat, dan header `Referer`. HTTPS tidak menghapusnya dari sana',
           ],
           [
             'Mengirim data yang panjang lewat query string',
             'GET terasa lebih sederhana',
-            'Ada batas panjang URL di proxy dan server, dan batasnya berbeda-beda. Data panjang milik badan permintaan',
+            'Ada batas panjang URL di proxy dan server, dan batasnya berbeda-beda. Data panjang milik request body',
           ],
         ],
       ),
       p(
-        'Baris terakhir sering baru terasa saat sudah di produksi, sebab batas panjang URL tidak diatur satu standar. Peramban, server, dan proxy masing-masing punya batas sendiri, dan yang paling ketat di antara merekalah yang berlaku. Sebuah penyaringan dengan dua ratus id yang dikirim lewat query string bisa berjalan mulus di komputer sendiri lalu terpotong di proxy produksi tanpa satu pun error yang jelas.',
+        'Baris terakhir sering baru terasa saat sudah di produksi, sebab batas panjang URL tidak diatur satu standar. Browser, server, dan proxy masing-masing punya batas sendiri, dan yang paling ketat di antara merekalah yang berlaku. Sebuah penyaringan dengan dua ratus id yang dikirim lewat query string bisa berjalan mulus di komputer sendiri lalu terpotong di proxy produksi tanpa satu pun error yang jelas.',
       ),
       references(
         {
@@ -1295,14 +1295,14 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        POST /catatan  dua kali dengan badan IDENTIK {"judul":"Belanja"}
+        POST /catatan  dua kali dengan body identik {"judul":"Belanja"}
 
           ke-1 -> 201  {"id":2,"judul":"Belanja","selesai":false,"tag":[]}
           ke-2 -> 201  {"id":3,"judul":"Belanja","selesai":false,"tag":[]}
 
           jumlah baris di penyimpanan = 3     <- DUA catatan lahir
 
-        PUT /catatan/1  dua kali dengan badan IDENTIK
+        PUT /catatan/1  dua kali dengan body identik
 
           ke-1 -> 200  {"id":1,"judul":"Diganti","selesai":true,"tag":["rumah"]}
           ke-2 -> 200  {"id":1,"judul":"Diganti","selesai":true,"tag":["rumah"]}
@@ -1372,7 +1372,7 @@ export const lessons: LessonDraft[] = [
         Keadaan sebelum:
           {"id":1,"judul":"Diganti","selesai":true,"tag":["rumah"]}
 
-        PUT /catatan/1  dengan badan {"judul":"Hanya judul"}
+        PUT /catatan/1  dengan body {"judul":"Hanya judul"}
           -> 200  {"id":1,"judul":"Hanya judul","selesai":false,"tag":[]}
                                                 ^^^^^^^^^^^^^^  ^^^^^^^^
                                                 selesai dan tag HILANG
@@ -1380,7 +1380,7 @@ export const lessons: LessonDraft[] = [
         Keadaan dikembalikan, lalu percobaan yang sama dengan PATCH:
           {"id":1,"judul":"Kembali","selesai":true,"tag":["rumah"]}
 
-        PATCH /catatan/1  dengan badan {"judul":"Hanya judul"}
+        PATCH /catatan/1  dengan body {"judul":"Hanya judul"}
           -> 200  {"id":1,"judul":"Hanya judul","selesai":true,"tag":["rumah"]}
                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                                 sisanya utuh
@@ -1391,7 +1391,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Ini bukan bug pada servernya, melainkan tepat perilaku yang dijanjikan `PUT`. `PUT` berarti "jadikan sumber daya di alamat ini sama dengan badan yang saya kirim", jadi field yang tidak disebutkan memang harus kembali ke nilai bawaannya. Bug-nya ada pada memilih `PUT` untuk sesuatu yang sebenarnya perubahan sebagian.',
+        'Ini bukan bug pada servernya, melainkan tepat perilaku yang dijanjikan `PUT`. `PUT` berarti "jadikan sumber daya di alamat ini sama dengan body yang saya kirim", jadi field yang tidak disebutkan memang harus kembali ke nilai bawaannya. Bug-nya ada pada memilih `PUT` untuk sesuatu yang sebenarnya perubahan sebagian.',
       ),
       p(
         'Kegagalan senyap ini sangat khas pada formulir edit. Formulirnya hanya memuat tiga field, sedangkan sumber dayanya punya delapan, dan pengiriman dengan `PUT` mengosongkan lima sisanya. Yang membuatnya sulit dilacak, kerusakannya baru terlihat berhari-hari kemudian ketika seseorang membuka data itu dari halaman lain.',
@@ -1415,7 +1415,7 @@ export const lessons: LessonDraft[] = [
             'Hanya satu field yang berubah',
           ],
           [
-            'Mengunggah ulang satu berkas ke alamat tetap',
+            'Mengunggah ulang satu file ke alamat tetap',
             '`PUT`',
             'Isinya memang diganti seluruhnya',
           ],
@@ -1447,7 +1447,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menjawab `204` untuk `POST` yang berhasil',
             'Tidak ada yang perlu dikembalikan',
-            'Klien butuh id sumber daya baru. Jawab `201` beserta badan dan header `Location`',
+            'Klien butuh id sumber daya baru. Jawab `201` beserta body dan header `Location`',
           ],
           [
             'Memakai `DELETE` lalu menjawab `404` pada percobaan kedua',
@@ -1487,7 +1487,7 @@ export const lessons: LessonDraft[] = [
           label: 'RFC 9457 — Problem Details for HTTP APIs',
           href: 'https://www.rfc-editor.org/rfc/rfc9457.html',
           source: 'IETF',
-          note: 'Format baku badan error API, supaya klien tidak perlu menebak bentuknya.',
+          note: 'Format baku body error API, supaya klien tidak perlu menebak bentuknya.',
         },
       ),
     ],
@@ -1527,7 +1527,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'base64',
           meaning:
-            'Cara mengubah data biner (gambar, berkas) menjadi teks supaya muat di JSON. Harganya: ukurannya membengkak sekitar 33%. Untuk berkas besar, unggah terpisah hampir selalu lebih baik.',
+            'Cara mengubah data biner (gambar, file) menjadi teks supaya muat di JSON. Harganya: ukurannya membengkak sekitar 33%. Untuk file besar, unggah terpisah hampir selalu lebih baik.',
         },
         {
           term: 'JSON.parse',
@@ -1547,7 +1547,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'bentuk error yang konsisten',
           meaning:
-            'Satu bentuk badan error untuk **semua** kegagalan, misalnya `{ "error": { "kode", "pesan", "field" } }`. Nilainya bagi klien: ia bisa menulis satu penangan error, bukan satu per endpoint.',
+            'Satu bentuk body error untuk **semua** kegagalan, misalnya `{ "error": { "kode", "pesan", "field" } }`. Nilainya bagi klien: ia bisa menulis satu penangan error, bukan satu per endpoint.',
         },
       ),
 
@@ -1574,7 +1574,7 @@ export const lessons: LessonDraft[] = [
           ['Angka besar (> 2^53)', 'Kirim sebagai **string**'],
           ['Desimal uang', 'Integer dalam satuan terkecil, atau string'],
           ['Data biner', 'Base64, atau unggah terpisah'],
-          ['Komentar', 'Tidak ada — jangan dipakai untuk berkas konfigurasi manusia'],
+          ['Komentar', 'Tidak ada — jangan dipakai untuk file konfigurasi manusia'],
           ['`undefined`', 'Hilangkan field-nya, atau pakai `null`'],
         ],
       ),
@@ -1630,7 +1630,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Parse berhasil bukan berarti datanya benar',
-        '`JSON.parse` hanya memastikan **bentuknya** sah. `{"jumlah": "banyak sekali"}` lolos parse dengan mulus, dan `{"peran": "admin"}` juga. Setelah parse, isinya tetap harus divalidasi dengan skema — dibahas tuntas di Bab 3.13.',
+        '`JSON.parse` hanya memastikan **bentuknya** sah. `{"jumlah": "banyak sekali"}` lolos parse dengan mulus, dan `{"peran": "admin"}` juga. Setelah parse, isinya tetap harus divalidasi dengan skema — dibahas tuntas di Bab 4.13.',
       ),
 
       h2('Bentuk respons yang konsisten'),
@@ -1747,7 +1747,7 @@ export const lessons: LessonDraft[] = [
         1. Server menjawab halaman HTML, bukan JSON
              SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON
 
-        2. Badan responsnya kosong (misalnya 204 No Content)
+        2. Response body-nya kosong (misalnya 204 No Content)
              SyntaxError: Unexpected end of JSON input
 
         3. Nilainya undefined (respons belum diambil, atau salah nama field)
@@ -1817,9 +1817,9 @@ export const lessons: LessonDraft[] = [
             "Diuji sungguhan, halaman error HTML menghasilkan `Unexpected token '<'` yang menyesatkan penelusuran",
           ],
           [
-            'Menguraikan badan respons `204`',
-            'Semua respons kan punya badan',
-            'Diuji sungguhan, hasilnya `Unexpected end of JSON input`. `204` memang tanpa badan',
+            'Menguraikan response body `204`',
+            'Semua respons kan punya body',
+            'Diuji sungguhan, hasilnya `Unexpected end of JSON input`. `204` memang tanpa body',
           ],
           [
             'Memakai `undefined` untuk menyatakan kosong',
@@ -1869,7 +1869,7 @@ export const lessons: LessonDraft[] = [
           label: 'RFC 9457 — Problem Details for HTTP APIs',
           href: 'https://www.rfc-editor.org/rfc/rfc9457.html',
           source: 'IETF',
-          note: 'Bentuk baku badan error, alternatif dari membuat formatmu sendiri.',
+          note: 'Bentuk baku body error, alternatif dari membuat formatmu sendiri.',
         },
       ),
     ],
@@ -1882,7 +1882,7 @@ export const lessons: LessonDraft[] = [
     'Cara menyusun kode server supaya masih bisa dibaca enam bulan lagi.',
     [
       p(
-        'Aplikasi backend yang baru lahir muat di satu berkas. Yang berumur satu tahun tidak. Sub-bab ini tentang batas-batas yang membuat pertumbuhan itu tetap terkendali — dan tentang tidak memasang batas yang belum dibutuhkan.',
+        'Aplikasi backend yang baru lahir muat di satu file. Yang berumur satu tahun tidak. Sub-bab ini tentang batas-batas yang membuat pertumbuhan itu tetap terkendali — dan tentang tidak memasang batas yang belum dibutuhkan.',
       ),
 
       terms(
@@ -1894,7 +1894,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'microservice',
           meaning:
-            'Memecah aplikasi menjadi banyak layanan kecil yang di-deploy sendiri-sendiri. Ia menukar kompleksitas **kode** dengan kompleksitas **operasional**: penemuan layanan, pemantauan terdistribusi, kegagalan sebagian, transaksi lintas layanan. Semua itu biaya sejak hari pertama, sementara manfaatnya baru terasa pada skala yang mungkin tidak pernah kamu capai.',
+            'Memecah aplikasi menjadi banyak layanan kecil yang di-deploy sendiri-sendiri. Ia menukar kompleksitas **kode** dengan kompleksitas **operasional**: service discovery, pemantauan terdistribusi, kegagalan sebagian, transaksi lintas layanan. Semua itu biaya sejak hari pertama, sementara manfaatnya baru terasa pada skala yang mungkin tidak pernah kamu capai.',
         },
         {
           term: 'layered architecture',
@@ -1952,7 +1952,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Jangan mulai dari microservice',
-        'Microservice menukar kompleksitas kode dengan kompleksitas **operasional**: penemuan layanan, pemantauan terdistribusi, kegagalan sebagian, transaksi lintas layanan, dan versi API antar tim. Semua itu biaya nyata sejak hari pertama, sementara manfaatnya baru terasa pada skala yang mungkin tidak pernah kamu capai. Mulailah dari monolith yang batas modulnya rapi.',
+        'Microservice menukar kompleksitas kode dengan kompleksitas **operasional**: service discovery, pemantauan terdistribusi, kegagalan sebagian, transaksi lintas layanan, dan versi API antar tim. Semua itu biaya nyata sejak hari pertama, sementara manfaatnya baru terasa pada skala yang mungkin tidak pernah kamu capai. Mulailah dari monolith yang batas modulnya rapi.',
       ),
 
       h2('Layered: memisahkan berdasarkan tanggung jawab'),
@@ -1976,7 +1976,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bacalah diagram itu sebagai **satu arah panah**, sebab setiap lapisan hanya memanggil lapisan di bawahnya, tidak pernah ke atas dan tidak pernah melompat. Controller tidak boleh langsung menyentuh Database walau secara teknis bisa, sebab begitu lompatan itu dibuat, aturan bisnis yang seharusnya dijaga Service jadi mudah terlewat. Perhatikan juga keterangan di baris Service: *bagian yang benar-benar milikmu*. Route, Controller, dan Repository sebagian besar berisi pola yang mirip di semua project, sedangkan Service-lah yang berisi keputusan khas produkmu seperti siapa boleh membatalkan pesanan, kapan stok dikurangi, dan berapa lama tautan kedaluwarsa. Itu sebabnya lapisan tengah dijaga paling ketat kebersihannya.',
+        'Bacalah diagram itu sebagai **satu arah panah**, sebab setiap lapisan hanya memanggil lapisan di bawahnya, tidak pernah ke atas dan tidak pernah melompat. Controller tidak boleh langsung menyentuh Database walau secara teknis bisa, sebab begitu lompatan itu dibuat, aturan bisnis yang seharusnya dijaga Service jadi mudah terlewat. Perhatikan juga keterangan di baris Service: *bagian yang benar-benar milikmu*. Route, Controller, dan Repository sebagian besar berisi pola yang mirip di semua project, sedangkan Service-lah yang berisi keputusan khas produkmu seperti siapa boleh membatalkan pesanan, kapan stok dikurangi, dan berapa lama link kedaluwarsa. Itu sebabnya lapisan tengah dijaga paling ketat kebersihannya.',
       ),
       table(
         ['Lapisan', 'Boleh tahu', 'TIDAK boleh tahu'],
@@ -2000,7 +2000,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Laravel memakai MVC secara eksplisit (Bab 4). Express tidak memaksakan apa pun, jadi struktur di atas kamu bangun sendiri (Bab 3.8). Keduanya menyelesaikan masalah yang sama: **jangan campur logika bisnis dengan detail pengiriman**.',
+        'Laravel memakai MVC secara eksplisit (Bab 5). Express tidak memaksakan apa pun, jadi struktur di atas kamu bangun sendiri (Bab 4.8). Keduanya menyelesaikan masalah yang sama: **jangan campur logika bisnis dengan detail pengiriman**.',
       ),
 
       h2('Kapan menambah lapisan'),
@@ -2015,7 +2015,7 @@ export const lessons: LessonDraft[] = [
 
           Untuk satu SELECT sederhana.
           `,
-          notes: ['Tujuh berkas dibuka untuk memahami satu query', 'Tidak ada yang dilindungi'],
+          notes: ['Tujuh file dibuka untuk memahami satu query', 'Tidak ada yang dilindungi'],
         },
         {
           title: 'Secukupnya',
@@ -2031,7 +2031,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Kedua kolom menyelesaikan pekerjaan yang sama, yaitu mengambil satu baris data, tetapi kolom kiri melewati tujuh perhentian untuk melakukannya. Biayanya bukan performa melainkan **waktu paham**, sebab untuk mengubah satu perilaku kecil, seseorang harus membuka tujuh berkas dan menahan ketujuhnya di kepala sekaligus. Catatan "Tidak ada yang dilindungi" adalah inti kritiknya, sebab DAO, Mapper, dan Entity di sana hanya meneruskan nilai tanpa menambah aturan apa pun, jadi lapisannya tidak melindungi apa-apa. Kolom kanan bukan berarti "tiga lapisan selamanya", sebab kalimat terakhirnya berbunyi *tambah lapisan hanya saat ada masalah nyata*. Lapisan keempat sah begitu kamu benar-benar punya dua sumber data yang harus disatukan; yang tidak sah adalah menambahkannya lebih dulu untuk masalah yang belum ada.',
+        'Kedua kolom menyelesaikan pekerjaan yang sama, yaitu mengambil satu baris data, tetapi kolom kiri melewati tujuh perhentian untuk melakukannya. Biayanya bukan performa melainkan **waktu paham**, sebab untuk mengubah satu perilaku kecil, seseorang harus membuka tujuh file dan menahan ketujuhnya di kepala sekaligus. Catatan "Tidak ada yang dilindungi" adalah inti kritiknya, sebab DAO, Mapper, dan Entity di sana hanya meneruskan nilai tanpa menambah aturan apa pun, jadi lapisannya tidak melindungi apa-apa. Kolom kanan bukan berarti "tiga lapisan selamanya", sebab kalimat terakhirnya berbunyi *tambah lapisan hanya saat ada masalah nyata*. Lapisan keempat sah begitu kamu benar-benar punya dua sumber data yang harus disatukan; yang tidak sah adalah menambahkannya lebih dulu untuk masalah yang belum ada.',
       ),
       callout(
         'tip',
@@ -2064,7 +2064,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Dijalankan sungguhan dengan Node 26.5.0. Jejak tumpukannya memperlihatkan lingkarannya.',
+            'Dijalankan sungguhan dengan Node 26.5.0. Stack trace-nya memperlihatkan lingkarannya.',
         },
       ),
       p(
@@ -2236,7 +2236,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mulai dengan microservice',
             'Terdengar lebih siap tumbuh',
-            'Menambah jaringan, penemuan layanan, dan penelusuran terdistribusi sebelum ada masalah yang membutuhkannya',
+            'Menambah jaringan, service discovery, dan penelusuran terdistribusi sebelum ada masalah yang membutuhkannya',
           ],
         ],
       ),
@@ -2252,7 +2252,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           label: 'Laravel — Architecture Concepts',
-          href: 'https://laravel.com/docs/12.x/lifecycle',
+          href: 'https://laravel.com/docs/13.x/lifecycle',
           source: 'Laravel',
           note: 'Contoh MVC yang ditegakkan framework, kebalikan dari pendekatan Express.',
         },
@@ -2301,7 +2301,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'baca sekali saat boot',
           meaning:
-            'Mengumpulkan seluruh `process.env` di satu tempat saat aplikasi menyala, bukan menyebar pemanggilannya di lima berkas. Bedanya: salah ketik nama variabel akan tertangkap **saat start**, bukan meledak saat pengguna pertama datang.',
+            'Mengumpulkan seluruh `process.env` di satu tempat saat aplikasi menyala, bukan menyebar pemanggilannya di lima file. Bedanya: salah ketik nama variabel akan tertangkap **saat start**, bukan meledak saat pengguna pertama datang.',
         },
         {
           term: 'z.coerce',
@@ -2321,7 +2321,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'log ke stdout',
           meaning:
-            'Menulis log ke keluaran standar, bukan mengelola berkas log sendiri. Alasannya operasional: rotasi, pengumpulan, dan pengiriman log adalah urusan lingkungan — aplikasi yang mengurusnya sendiri akan bentrok dengan alat yang sudah ada di sana.',
+            'Menulis log ke keluaran standar, bukan mengelola file log sendiri. Alasannya operasional: rotasi, pengumpulan, dan pengiriman log adalah urusan lingkungan — aplikasi yang mengurusnya sendiri akan bentrok dengan alat yang sudah ada di sana.',
         },
         {
           term: 'dev/prod parity',
@@ -2352,7 +2352,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Dua berkas ini punya nama yang mirip tetapi nasib yang berlawanan, sebab `.env` tidak pernah masuk git sedangkan `.env.example` justru wajib masuk. Bandingkan isinya baris per baris, karena **nama variabelnya identik dan nilainya yang berbeda**. Itulah gunanya, sebab `.env.example` menjawab pertanyaan "apa saja yang harus saya isi" bagi orang baru yang baru meng-clone repo, tanpa membocorkan satu pun rahasia. Perhatikan `PORT` dan `NODE_ENV` tetap terisi di contoh, sebab keduanya bukan rahasia melainkan hanya nilai bawaan yang masuk akal. Yang dikosongkan hanya `DATABASE_URL` dan `JWT_SECRET`, dua baris yang kalau bocor memberi penyerang akses langsung ke data dan kemampuan memalsukan token siapa pun.',
+        'Dua file ini punya nama yang mirip tetapi nasib yang berlawanan, sebab `.env` tidak pernah masuk git sedangkan `.env.example` justru wajib masuk. Bandingkan isinya baris per baris, karena **nama variabelnya identik dan nilainya yang berbeda**. Itulah gunanya, sebab `.env.example` menjawab pertanyaan "apa saja yang harus saya isi" bagi orang baru yang baru meng-clone repo, tanpa membocorkan satu pun rahasia. Perhatikan `PORT` dan `NODE_ENV` tetap terisi di contoh, sebab keduanya bukan rahasia melainkan hanya nilai bawaan yang masuk akal. Yang dikosongkan hanya `DATABASE_URL` dan `JWT_SECRET`, dua baris yang kalau bocor memberi penyerang akses langsung ke data dan kemampuan memalsukan token siapa pun.',
       ),
       callout(
         'danger',
@@ -2422,7 +2422,7 @@ export const lessons: LessonDraft[] = [
           ['**Config**', '**Di environment, tidak pernah di kode**'],
           ['Backing services', 'Database adalah sumber daya yang dilampirkan, bisa ditukar'],
           ['**Processes**', '**Stateless** — jangan simpan sesi di memori proses'],
-          ['**Logs**', '**Tulis ke stdout**, jangan kelola berkas log sendiri'],
+          ['**Logs**', '**Tulis ke stdout**, jangan kelola file log sendiri'],
           ['Dev/prod parity', 'Buat sedekat mungkin — versi database yang sama'],
         ],
       ),
@@ -2434,13 +2434,13 @@ export const lessons: LessonDraft[] = [
       code(
         'bash',
         `
-        # Jangan menulis berkas log sendiri. Tulis ke stdout;
+        # Jangan menulis file log sendiri. Tulis ke stdout;
         # biarkan lingkungan yang mengumpulkan dan merotasinya.
         node server.js | tee -a /var/log/app.log
         `,
       ),
       p(
-        'Perhatikan siapa yang menulis berkas di baris itu: **bukan `server.js`**, melainkan `tee` di luar aplikasi. Aplikasinya sendiri hanya memanggil `console.log` dan tidak tahu tujuannya ke mana. Justru di situ kekuatannya — proses yang sama bisa dijalankan di laptopmu (log muncul di terminal), di dalam kontainer (Docker yang menangkapnya), atau di penyedia hosting (yang mengirimnya ke layanan pemantauan), semuanya **tanpa satu baris kode pun berubah**. Sebaliknya, aplikasi yang membuka berkas log sendiri harus tahu jalurnya, mengurus rotasi agar disk tidak penuh, dan akan bentrok ketika dua salinan proses menulis ke berkas yang sama.',
+        'Perhatikan siapa yang menulis file di baris itu: **bukan `server.js`**, melainkan `tee` di luar aplikasi. Aplikasinya sendiri hanya memanggil `console.log` dan tidak tahu tujuannya ke mana. Justru di situ kekuatannya — proses yang sama bisa dijalankan di laptopmu (log muncul di terminal), di dalam kontainer (Docker yang menangkapnya), atau di penyedia hosting (yang mengirimnya ke layanan pemantauan), semuanya **tanpa satu baris kode pun berubah**. Sebaliknya, aplikasi yang membuka file log sendiri harus tahu jalurnya, mengurus rotasi agar disk tidak penuh, dan akan bentrok ketika dua salinan proses menulis ke file yang sama.',
       ),
       h2('Studi kasus di project nyata'),
       p(
@@ -2581,7 +2581,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Rahasia yang pernah masuk git dianggap sudah bocor',
-        'Menghapus berkas `.env` dari commit terakhir tidak menghapusnya dari riwayat, dan riwayat itu ada di setiap salinan repo yang pernah diambil siapa pun. Satu-satunya perbaikan yang sungguhan adalah **mengganti rahasianya**, bukan membersihkan riwayatnya. Karena itu `.env` masuk `.gitignore` sejak commit pertama, dan yang ikut ke repo hanya `.env.example` berisi nama variabel dengan nilai kosong.',
+        'Menghapus file `.env` dari commit terakhir tidak menghapusnya dari riwayat, dan riwayat itu ada di setiap salinan repo yang pernah diambil siapa pun. Satu-satunya perbaikan yang sungguhan adalah **mengganti rahasianya**, bukan membersihkan riwayatnya. Karena itu `.env` masuk `.gitignore` sejak commit pertama, dan yang ikut ke repo hanya `.env.example` berisi nama variabel dengan nilai kosong.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -2602,7 +2602,7 @@ export const lessons: LessonDraft[] = [
             'Diuji sungguhan, `Number("")` bernilai 0 dan lolos pemeriksaan sederhana. Ubah tipe sekali di titik boot',
           ],
           [
-            'Membaca `process.env` tersebar di banyak berkas',
+            'Membaca `process.env` tersebar di banyak file',
             'Praktis, tinggal panggil',
             'Tidak ada satu tempat pun yang tahu variabel apa saja yang dibutuhkan aplikasi ini',
           ],
@@ -2624,7 +2624,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris keempat pantas diperjelas karena batasnya halus. Nilai bawaan sangat berguna untuk hal yang tidak berbahaya bila salah, misalnya `PORT` dan tingkat log. Ia berbahaya untuk hal yang menentukan keamanan, misalnya kunci penandatanganan token, kata sandi database, dan daftar asal yang diizinkan. Aturan yang mudah dipegang, kalau sebuah nilai bawaan bisa membuat sistem tetap berjalan **dengan tingkat keamanan lebih rendah**, jangan beri bawaan. Biarkan ia menolak menyala.',
+        'Baris keempat pantas diperjelas karena batasnya halus. Nilai bawaan sangat berguna untuk hal yang tidak berbahaya bila salah, misalnya `PORT` dan tingkat log. Ia berbahaya untuk hal yang menentukan keamanan, misalnya signing key untuk token, password database, dan daftar asal yang diizinkan. Aturan yang mudah dipegang, kalau sebuah nilai bawaan bisa membuat sistem tetap berjalan **dengan tingkat keamanan lebih rendah**, jangan beri bawaan. Biarkan ia menolak menyala.',
       ),
       references(
         {
@@ -2918,7 +2918,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        1. Badan permintaan bukan JSON yang sah
+        1. Request body bukan JSON yang sah
              curl -i -X POST http://127.0.0.1:3998/catatan \\
                   -H 'Content-Type: application/json' -d '{judul: "Belanja"}'
 
@@ -2943,10 +2943,10 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan dengan curl 8.5.0.' },
       ),
       p(
-        'Perhatikan perbedaan antara nomor satu dan nomor dua, sebab keduanya sering disamakan menjadi `400`. Nomor satu adalah badan yang **tidak bisa diurai sama sekali**, jadi server belum tahu apa pun tentang isinya. Nomor dua adalah badan yang penguraiannya berhasil tetapi isinya melanggar aturan, dan untuk itu `422` menyampaikan keadaan yang lebih tepat sekaligus memungkinkan klien menampilkan pesan per field.',
+        'Perhatikan perbedaan antara nomor satu dan nomor dua, sebab keduanya sering disamakan menjadi `400`. Nomor satu adalah body yang **tidak bisa diurai sama sekali**, jadi server belum tahu apa pun tentang isinya. Nomor dua adalah body yang penguraiannya berhasil tetapi isinya melanggar aturan, dan untuk itu `422` menyampaikan keadaan yang lebih tepat sekaligus memungkinkan klien menampilkan pesan per field.',
       ),
       p(
-        'Nomor empat memuat keputusan yang mengikat. Respons `500` mengembalikan `requestId` tetapi **tidak** mengembalikan jejak tumpukan maupun pesan asli errornya. Pesan asli bisa memuat nama tabel, jalur berkas di server, potongan query, atau bagian dari data pengguna lain, dan semuanya adalah keterangan yang tidak perlu diketahui klien. Yang rinci tinggal di log server, yang keluar hanya id untuk menemukannya.',
+        'Nomor empat memuat keputusan yang mengikat. Respons `500` mengembalikan `requestId` tetapi **tidak** mengembalikan stack trace maupun pesan asli errornya. Pesan asli bisa memuat nama tabel, jalur file di server, potongan query, atau bagian dari data pengguna lain, dan semuanya adalah keterangan yang tidak perlu diketahui klien. Yang rinci tinggal di log server, yang keluar hanya id untuk menemukannya.',
       ),
       p(
         'Bendera `-w` layak dikenal karena ia menjawab pertanyaan "lambatnya di bagian mana" tanpa alat tambahan.',
@@ -2981,14 +2981,14 @@ export const lessons: LessonDraft[] = [
             'Tidak bisa disaring, tidak bisa dicari, dan tidak punya waktu maupun id. Cetak satu baris JSON',
           ],
           [
-            'Mencatat seluruh isi badan permintaan',
+            'Mencatat seluruh isi request body',
             'Supaya jelas apa yang dikirim',
-            'Kata sandi, token, dan data pribadi ikut tersimpan di log. Catat yang perlu saja, dan sensor sisanya',
+            'Password, token, dan data pribadi ikut tersimpan di log. Catat yang perlu saja, dan sensor sisanya',
           ],
           [
             'Menjawab `500` beserta pesan error aslinya',
             'Supaya klien tahu masalahnya',
-            'Membocorkan nama tabel, jalur berkas, dan potongan query. Kembalikan `requestId`, simpan detailnya di server',
+            'Membocorkan nama tabel, jalur file, dan potongan query. Kembalikan `requestId`, simpan detailnya di server',
           ],
           [
             'Tidak mengembalikan id permintaan di respons',
@@ -3008,7 +3008,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris kedua adalah kesalahan yang paling sulit diperbaiki setelah terjadi. Log biasanya dikirim ke sistem terpusat, disimpan berbulan-bulan, dan bisa dibaca lebih banyak orang daripada yang bisa membaca database. Satu kata sandi yang tercatat di sana berarti satu kata sandi yang tersebar ke seluruh riwayat log, dan menghapusnya jauh lebih sulit daripada menghapus satu baris di database. Karena itu keputusan tentang apa yang dicatat harus diambil sebelum log pertama ditulis, bukan sesudahnya.',
+        'Baris kedua adalah kesalahan yang paling sulit diperbaiki setelah terjadi. Log biasanya dikirim ke sistem terpusat, disimpan berbulan-bulan, dan bisa dibaca lebih banyak orang daripada yang bisa membaca database. Satu password yang tercatat di sana berarti satu password yang tersebar ke seluruh riwayat log, dan menghapusnya jauh lebih sulit daripada menghapus satu baris di database. Karena itu keputusan tentang apa yang dicatat harus diambil sebelum log pertama ditulis, bukan sesudahnya.',
       ),
       references(
         {
@@ -3063,7 +3063,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'middleware pencatat',
           meaning:
-            'Fungsi yang dijalankan untuk **setiap** permintaan sebelum handler-nya, dipakai di sini untuk mencetak apa yang masuk dan apa yang keluar. Ia dibahas tuntas di Bab 3; di sini ia sekadar alat untuk melihat.',
+            'Fungsi yang dijalankan untuk **setiap** permintaan sebelum handler-nya, dipakai di sini untuk mencetak apa yang masuk dan apa yang keluar. Ia dibahas tuntas di Bab 4; di sini ia sekadar alat untuk melihat.',
         },
         {
           term: "res.on('finish')",
@@ -3164,7 +3164,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'server.js' },
       ),
       p(
-        "Berkas ini sengaja mentah tanpa Route, Controller, maupun Service seperti sub-bab 1.5, supaya seluruh perjalanan satu permintaan muat dalam satu layar dan bisa kamu telusuri utuh. Bagian yang paling layak diperhatikan adalah middleware pencatat, sebab ia memberi setiap permintaan sebuah `req.id` acak 8 karakter, mencetak baris `-->` saat masuk, lalu mencetak baris `<--` di dalam `res.on('finish')`. Kenapa harus di dalam `finish` dan bukan langsung setelahnya? Karena respons dikirim **belakangan** setelah handler selesai bekerja, dan hanya pada peristiwa itulah `res.statusCode` sudah final dan selisih `Date.now() - mulai` benar-benar mewakili durasi permintaan.",
+        "File ini sengaja mentah tanpa Route, Controller, maupun Service seperti sub-bab 2.5, supaya seluruh perjalanan satu permintaan muat dalam satu layar dan bisa kamu telusuri utuh. Bagian yang paling layak diperhatikan adalah middleware pencatat, sebab ia memberi setiap permintaan sebuah `req.id` acak 8 karakter, mencetak baris `-->` saat masuk, lalu mencetak baris `<--` di dalam `res.on('finish')`. Kenapa harus di dalam `finish` dan bukan langsung setelahnya? Karena respons dikirim **belakangan** setelah handler selesai bekerja, dan hanya pada peristiwa itulah `res.statusCode` sudah final dan selisih `Date.now() - mulai` benar-benar mewakili durasi permintaan.",
       ),
       p(
         "Tiga handler-nya memperlihatkan tiga status yang berbeda dan alasannya masing-masing. `GET /api/catatan/:id` menjawab `404` ketika `find` mengembalikan `undefined`, sebab sumber daya yang diminta memang tidak ada. `POST` menjawab `422` ketika `judul` kosong, karena permintaannya sah sebagai JSON tetapi **isinya** tidak lolos aturan. Dan pada pembuatan yang berhasil ia menjawab `201` plus header `Location` berisi alamat catatan yang baru lahir, sehingga klien tahu ke mana harus melihat tanpa perlu menebak. Perhatikan pula `express.json({ limit: '10kb' })` di baris atas, sebab tanpa batas itu siapa pun bisa mengirim body 500 MB dan menghabiskan memori servermu. Batas ukuran adalah pertahanan pertama, bukan detail opsional.",
@@ -3174,7 +3174,7 @@ export const lessons: LessonDraft[] = [
       steps(
         {
           title: '1. Lihat percakapan mentahnya',
-          body: 'Jalankan `curl -v http://localhost:3000/api/catatan`. Baris berawalan `>` adalah yang kamu kirim, `<` adalah yang server jawab. Cocokkan dengan bentuk HTTP di sub-bab 1.2 — semuanya ada di sana.',
+          body: 'Jalankan `curl -v http://localhost:3000/api/catatan`. Baris berawalan `>` adalah yang kamu kirim, `<` adalah yang server jawab. Cocokkan dengan bentuk HTTP di sub-bab 2.2 — semuanya ada di sana.',
         },
         {
           title: '2. Bandingkan dengan tab Network',
@@ -3213,7 +3213,7 @@ export const lessons: LessonDraft[] = [
       checklist(
         'bb1-praktik',
         'Checklist praktik bab ini',
-        'Jalankan `curl -v` dan cocokkan keluarannya dengan anatomi HTTP di sub-bab 1.2',
+        'Jalankan `curl -v` dan cocokkan keluarannya dengan anatomi HTTP di sub-bab 2.2',
         'Bandingkan permintaan dari browser dan dari `curl` — buktikan keduanya identik',
         'Kirim body kosong dan JSON rusak; pastikan jawabannya 4xx, bukan 5xx',
         'Minta sumber daya yang tidak ada; pastikan 404 dengan bentuk error yang konsisten',
@@ -3269,15 +3269,15 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Perhatikan bahwa penyebab akhirnya ternyata **bukan di server**. Server sudah menjawab dengan benar, yaitu `400` untuk badan yang tidak bisa diurai dan `422` untuk isi yang tidak valid. Yang rusak adalah klien yang mengabaikan keduanya, dan itu tepat perilaku yang dihasilkan `try/catch` di sekitar `fetch` tanpa pemeriksaan `r.ok`, sebagaimana sudah diukur di sub-bab pertama bab ini.',
+        'Perhatikan bahwa penyebab akhirnya ternyata **bukan di server**. Server sudah menjawab dengan benar, yaitu `400` untuk body yang tidak bisa diurai dan `422` untuk isi yang tidak valid. Yang rusak adalah klien yang mengabaikan keduanya, dan itu tepat perilaku yang dihasilkan `try/catch` di sekitar `fetch` tanpa pemeriksaan `r.ok`, sebagaimana sudah diukur di sub-bab pertama bab ini.',
       ),
       p(
-        'Langkah kedua adalah **menirukan permintaannya** supaya perbaikan bisa dipastikan, bukan diharapkan. Di sini `curl` mengambil peran yang tidak bisa digantikan peramban, sebab ia mengirim persis apa yang kamu tulis.',
+        'Langkah kedua adalah **menirukan permintaannya** supaya perbaikan bisa dipastikan, bukan diharapkan. Di sini `curl` mengambil peran yang tidak bisa digantikan browser, sebab ia mengirim persis apa yang kamu tulis.',
       ),
       code(
         'text',
         `
-        Menirukan badan yang rusak (koma dan kutip seperti JavaScript, bukan JSON):
+        Menirukan body yang rusak (koma dan kutip seperti JavaScript, bukan JSON):
 
           curl -i -X POST http://127.0.0.1:3998/catatan \\
                -H 'Content-Type: application/json' -d '{judul: "Belanja"}'
@@ -3300,7 +3300,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan dengan curl 8.5.0.' },
       ),
       p(
-        'Perbedaan antara `400` dan `422` yang terlihat di dua pemanggilan itu langsung menentukan perbaikan di klien. Yang `422` membawa daftar `detail` per field, jadi klien bisa menempelkan pesannya di sebelah kolom yang bermasalah. Yang `400` tidak membawa apa pun per field karena badannya memang tidak bisa dibaca, jadi klien hanya bisa menampilkan pesan umum. Dua bentuk kegagalan, dua penanganan berbeda, dan keduanya harus ditampilkan.',
+        'Perbedaan antara `400` dan `422` yang terlihat di dua pemanggilan itu langsung menentukan perbaikan di klien. Yang `422` membawa daftar `detail` per field, jadi klien bisa menempelkan pesannya di sebelah kolom yang bermasalah. Yang `400` tidak membawa apa pun per field karena body-nya memang tidak bisa dibaca, jadi klien hanya bisa menampilkan pesan umum. Dua bentuk kegagalan, dua penanganan berbeda, dan keduanya harus ditampilkan.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -3322,7 +3322,7 @@ export const lessons: LessonDraft[] = [
             (tidak ada satu baris kode pun yang memintanya)
         `,
         {
-          caption: 'Dijalankan sungguhan: server Node mencatat header mentah, peramban Chrome 151.',
+          caption: 'Dijalankan sungguhan: server Node mencatat header mentah, browser Chrome 151.',
         },
       ),
       p(
@@ -3354,20 +3354,20 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan.' },
       ),
       p(
-        'Temuan ketiga adalah yang paling sering menjelaskan bug yang "hanya terjadi di peramban". Peramban mengirim sebelas header lebih banyak, mematuhi CORS, menyimpan cookie, dan mengikuti pengalihan dengan aturannya sendiri. Karena itu urutan penelusuran yang benar adalah **`curl` dulu**, sebab kalau `curl` sudah gagal, masalahnya ada di server dan seluruh perilaku peramban bisa dikesampingkan. Kalau `curl` berhasil sementara peramban gagal, penyebabnya berada di lapisan yang hanya dimiliki peramban.',
+        'Temuan ketiga adalah yang paling sering menjelaskan bug yang "hanya terjadi di browser". Browser mengirim sebelas header lebih banyak, mematuhi CORS, menyimpan cookie, dan mengikuti pengalihan dengan aturannya sendiri. Karena itu urutan penelusuran yang benar adalah **`curl` dulu**, sebab kalau `curl` sudah gagal, masalahnya ada di server dan seluruh perilaku browser bisa dikesampingkan. Kalau `curl` berhasil sementara browser gagal, penyebabnya berada di lapisan yang hanya dimiliki browser.',
       ),
       table(
         ['Gejala', 'Uji pemisahnya', 'Kesimpulannya'],
         [
           [
-            'Gagal di peramban, `curl` berhasil',
+            'Gagal di browser, `curl` berhasil',
             'Bandingkan header yang dikirim keduanya',
-            'CORS, cookie, cache peramban, atau pengalihan',
+            'CORS, cookie, cache browser, atau pengalihan',
           ],
           [
             'Gagal di keduanya',
             'Baca log server untuk permintaan itu',
-            'Masalahnya di server. Peramban tidak perlu dilibatkan',
+            'Masalahnya di server. Browser tidak perlu dilibatkan',
           ],
           [
             'Tidak ada satu baris pun di log server',
@@ -3400,12 +3400,12 @@ export const lessons: LessonDraft[] = [
           [
             'Menelusuri `404 /favicon.ico`',
             'Ada 404 berarti ada masalah',
-            'Diukur, peramban memintanya sendiri. Ia tidak berhubungan dengan bug apa pun',
+            'Diukur, browser memintanya sendiri. Ia tidak berhubungan dengan bug apa pun',
           ],
           [
-            'Menyimpulkan dari peramban saja',
-            'Penggunanya kan pakai peramban',
-            'Diukur, peramban menambah sebelas header dan lapisan CORS serta cookie. Pisahkan dengan `curl` lebih dulu',
+            'Menyimpulkan dari browser saja',
+            'Penggunanya kan pakai browser',
+            'Diukur, browser menambah sebelas header dan lapisan CORS serta cookie. Pisahkan dengan `curl` lebih dulu',
           ],
           [
             'Mengabaikan durasi di log',

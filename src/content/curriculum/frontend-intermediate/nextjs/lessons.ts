@@ -55,7 +55,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'SSG',
           meaning:
-            'Singkatan *Static Site Generation* — HTML dibuat **sekali saat build**, lalu disajikan sebagai berkas statis. Tercepat dan paling murah. Website yang sedang kamu baca memakai ini untuk 377 halamannya; progres belajarmu ditambahkan di browser dari `localStorage`.',
+            'Singkatan *Static Site Generation* — HTML dibuat **sekali saat build**, lalu disajikan sebagai file statis. Tercepat dan paling murah. Website yang sedang kamu baca memakai ini untuk 377 halamannya; progres belajarmu ditambahkan di browser dari `localStorage`.',
         },
         {
           term: 'hydration (hidrasi)',
@@ -75,7 +75,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'crawler',
           meaning:
-            'Program mesin pencari atau layanan pratinjau tautan yang membaca halamanmu. Sebagian tidak menjalankan JavaScript sama sekali — jadi pada SPA murni, yang mereka lihat cuma `<div>` kosong. Ini alasan pratinjau di WhatsApp dan Slack sering kosong pada aplikasi SPA.',
+            'Program mesin pencari atau layanan pratinjau link yang membaca halamanmu. Sebagian tidak menjalankan JavaScript sama sekali — jadi pada SPA murni, yang mereka lihat cuma `<div>` kosong. Ini alasan pratinjau di WhatsApp dan Slack sering kosong pada aplikasi SPA.',
         },
         {
           term: 'round trip (RTT)',
@@ -99,7 +99,7 @@ export const lessons: LessonDraft[] = [
       ul(
         '**Layar kosong yang lama.** Pengguna menunggu dua perjalanan bolak-balik sebelum melihat apa pun.',
         '**SEO lemah.** Crawler yang tidak menjalankan JavaScript hanya melihat div kosong.',
-        '**Pratinjau tautan kosong.** WhatsApp, Slack, dan Twitter membaca HTML — bukan hasil render JavaScript.',
+        '**Pratinjau link kosong.** WhatsApp, Slack, dan Twitter membaca HTML — bukan hasil render JavaScript.',
         '**Perangkat lemah dihukum dua kali.** Ia harus mengunduh **dan** menjalankan semuanya.',
       ),
 
@@ -120,7 +120,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Website yang sedang kamu baca memakai SSG untuk hampir semuanya. Materinya tidak berubah per pengguna, jadi 377 halamannya dibuat sekali saat build dan disajikan sebagai berkas statis. Progres belajarmu ditambahkan di browser dari `localStorage`.',
+        'Website yang sedang kamu baca memakai SSG untuk hampir semuanya. Materinya tidak berubah per pengguna, jadi 377 halamannya dibuat sekali saat build dan disajikan sebagai file statis. Progres belajarmu ditambahkan di browser dari `localStorage`.',
       ),
 
       h2('React Server Component: lapisan keempat'),
@@ -167,7 +167,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Toko daring dibangun dengan Vite dan React murni. Setelah dipakai, tiga masalah muncul yang tidak satu pun bisa diselesaikan di sisi klien. Halaman produk tidak muncul di hasil pencarian Google sebab isinya baru ada setelah JavaScript berjalan. Pengguna di jaringan seluler melihat layar putih selama dua detik sebelum apa pun tampil. Dan tautan produk yang dibagikan ke media sosial tidak menampilkan gambar maupun judulnya.',
+        'Toko daring dibangun dengan Vite dan React murni. Setelah dipakai, tiga masalah muncul yang tidak satu pun bisa diselesaikan di sisi klien. Halaman produk tidak muncul di hasil pencarian Google sebab isinya baru ada setelah JavaScript berjalan. Pengguna di jaringan seluler melihat layar putih selama dua detik sebelum apa pun tampil. Dan link produk yang dibagikan ke media sosial tidak menampilkan gambar maupun judulnya.',
       ),
       p(
         'Ketiganya berakar pada satu hal, yaitu HTML yang dikirim server kosong. Yang Next.js tambahkan bukan kemampuan React melainkan **kemampuan menjalankan sebagian kode di server**.',
@@ -190,7 +190,7 @@ export const lessons: LessonDraft[] = [
                Isinya baru ada setelah bundel.js diunduh,
                diurai, dijalankan, lalu memanggil API. -->
           `,
-          notes: ['Layar putih sampai JavaScript selesai', 'Tautan yang dibagikan tanpa pratinjau'],
+          notes: ['Layar putih sampai JavaScript selesai', 'Link yang dibagikan tanpa pratinjau'],
         },
         {
           title: 'Next.js dengan Server Component',
@@ -211,14 +211,14 @@ export const lessons: LessonDraft[] = [
 
           <!-- Isinya sudah ada sebelum satu baris JavaScript berjalan. -->
           `,
-          notes: ['Terbaca perayap dan pratinjau tautan', 'Isi tampil sebelum JavaScript selesai'],
+          notes: ['Terbaca perayap dan pratinjau link', 'Isi tampil sebelum JavaScript selesai'],
         },
       ),
       p(
         'Selisihnya bukan kecepatan JavaScript melainkan **kapan isinya ada**. Pada kolom kiri, isinya baru lahir setelah bundel diunduh, diurai, dijalankan, dan memanggil API. Pada kolom kanan, isinya sudah ada di HTML pertama yang tiba. Untuk perayap yang tidak menjalankan JavaScript, hanya kolom kanan yang berisi apa pun.',
       ),
       p(
-        'Yang perlu jujur disebut, Next.js bukan jawaban untuk semua project. Ia menambah konsep yang harus dipahami, yaitu batas server dan klien, aturan cache, dan konvensi berkas. Untuk panel admin internal yang penggunanya sudah masuk dan tidak perlu terbaca mesin pencari, Vite dengan React saja lebih sederhana dan tidak kehilangan apa pun.',
+        'Yang perlu jujur disebut, Next.js bukan jawaban untuk semua project. Ia menambah konsep yang harus dipahami, yaitu batas server dan klien, aturan cache, dan konvensi file. Untuk panel admin internal yang penggunanya sudah masuk dan tidak perlu terbaca mesin pencari, Vite dengan React saja lebih sederhana dan tidak kehilangan apa pun.',
       ),
       code(
         'text',
@@ -226,7 +226,7 @@ export const lessons: LessonDraft[] = [
         Kapan Next.js benar-benar menang:
 
         - Halaman harus terbaca mesin pencari
-        - Tautan yang dibagikan harus punya pratinjau
+        - Link yang dibagikan harus punya pratinjau
         - Isi harus tampil cepat di jaringan lambat
         - Ada banyak halaman dengan alamat berbeda
         - Sebagian data hanya boleh diambil di server
@@ -243,7 +243,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Next.js tidak menggantikan React, ia membungkusnya',
-        'Seluruh materi enam bab sebelumnya tetap berlaku penuh, yaitu komponen, props, state, hook, dan pantangan mutasi. Yang ditambahkan adalah rute berbasis berkas, kemampuan menjalankan komponen di server, dan aturan cache. Kalau ada yang terasa asing di bab ini, itu bagian Next.js-nya, bukan React-nya.',
+        'Seluruh materi enam bab sebelumnya tetap berlaku penuh, yaitu komponen, props, state, hook, dan pantangan mutasi. Yang ditambahkan adalah rute berbasis file, kemampuan menjalankan komponen di server, dan aturan cache. Kalau ada yang terasa asing di bab ini, itu bagian Next.js-nya, bukan React-nya.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -268,7 +268,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan dengan Next.js 16.2.12.' },
       ),
       p(
-        'Ini error pertama yang hampir semua orang temui, sebab bawaan App Router adalah Server Component. Pesannya menyebut perbaikannya secara langsung, dan justru di situ jebakannya. Menambahkan `use client` di puncak berkas memang menghilangkan errornya, sekaligus memindahkan seluruh isi berkas itu beserta yang diimpornya ke peramban. Pisahkan bagian interaktifnya lebih dulu.',
+        'Ini error pertama yang hampir semua orang temui, sebab bawaan App Router adalah Server Component. Pesannya menyebut perbaikannya secara langsung, dan justru di situ jebakannya. Menambahkan `use client` di puncak file memang menghilangkan errornya, sekaligus memindahkan seluruh isi file itu beserta yang diimpornya ke browser. Pisahkan bagian interaktifnya lebih dulu.',
       ),
       code(
         'text',
@@ -283,7 +283,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan. Metadata hanya bisa dari Server Component.' },
       ),
       p(
-        'Metadata dipakai untuk menyusun tag di bagian kepala HTML, dan itu harus sudah selesai sebelum halamannya digambar. Karena Client Component baru berjalan di peramban, ia terlambat. Pesannya menyarankan jalan keluar yang tepat, yaitu biarkan halamannya Server Component dan pindahkan bagian interaktifnya ke berkas terpisah.',
+        'Metadata dipakai untuk menyusun tag di bagian kepala HTML, dan itu harus sudah selesai sebelum halamannya digambar. Karena Client Component baru berjalan di browser, ia terlambat. Pesannya menyarankan jalan keluar yang tepat, yaitu biarkan halamannya Server Component dan pindahkan bagian interaktifnya ke file terpisah.',
       ),
       code(
         'text',
@@ -306,15 +306,15 @@ export const lessons: LessonDraft[] = [
         // lib/db.ts
         import 'server-only';
 
-        // Diimpor dari berkas ber-'use client':
+        // Diimpor dari file ber-'use client':
         You're importing a module that depends on "server-only". This API is only
         available in Server Components in the App Router, but you are using it in
         the Pages Router.
         `,
-        { caption: 'Dijalankan sungguhan. Penjaga yang mencegah kredensial bocor ke peramban.' },
+        { caption: 'Dijalankan sungguhan. Penjaga yang mencegah kredensial bocor ke browser.' },
       ),
       p(
-        'Paket `server-only` adalah penjaga yang sangat berharga, sebab tanpanya modul berisi kredensial database bisa ikut terkirim ke peramban tanpa satu pun tanda. Perhatikan pesannya menyebut Pages Router walaupun kamu memakai App Router, dan itu kekeliruan penulisan pesan di versi ini. Yang penting bagian pertamanya, yaitu modulnya hanya boleh dipakai di server.',
+        'Paket `server-only` adalah penjaga yang sangat berharga, sebab tanpanya modul berisi kredensial database bisa ikut terkirim ke browser tanpa satu pun tanda. Perhatikan pesannya menyebut Pages Router walaupun kamu memakai App Router, dan itu kekeliruan penulisan pesan di versi ini. Yang penting bagian pertamanya, yaitu modulnya hanya boleh dipakai di server.',
       ),
       table(
         ['Pesan', 'Kapan muncul', 'Perbaikannya'],
@@ -357,7 +357,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menambahkan `use client` di puncak halaman untuk menghilangkan error',
             'Errornya langsung hilang',
-            'Seluruh isi berkas beserta yang diimpornya ikut ke peramban. Pisahkan bagian interaktifnya saja',
+            'Seluruh isi file beserta yang diimpornya ikut ke browser. Pisahkan bagian interaktifnya saja',
           ],
           [
             'Mengira Server Component adalah fitur tambahan',
@@ -382,7 +382,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menyalin pola dari tutorial Pages Router',
             'Sama-sama Next.js',
-            'Konvensi berkas, pengambilan data, dan batas server berbeda sepenuhnya. Pastikan tutorialnya memang App Router',
+            'Konvensi file, pengambilan data, dan batas server berbeda sepenuhnya. Pastikan tutorialnya memang App Router',
           ],
         ],
       ),
@@ -392,7 +392,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Cara memeriksa apa yang benar-benar dikirim server',
-        'Buka halamanmu lalu pilih View Source di peramban, bukan tab Elements. View Source menampilkan HTML asli dari server, sedangkan tab Elements menampilkan DOM setelah JavaScript berjalan. Kalau isi halamanmu tidak ada di View Source, perayap dan pratinjau tautan juga tidak akan melihatnya.',
+        'Buka halamanmu lalu pilih View Source di browser, bukan tab Elements. View Source menampilkan HTML asli dari server, sedangkan tab Elements menampilkan DOM setelah JavaScript berjalan. Kalau isi halamanmu tidak ada di View Source, perayap dan pratinjau link juga tidak akan melihatnya.',
       ),
       references(
         {
@@ -437,7 +437,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'App Router',
           meaning:
-            'Sistem routing Next.js yang berbasis folder `app/`. Prinsipnya satu kalimat: **struktur folder adalah routing**. Tidak ada berkas konfigurasi rute — nama folder menjadi URL, dan nama berkas menentukan perannya.',
+            'Sistem routing Next.js yang berbasis folder `app/`. Prinsipnya satu kalimat: **struktur folder adalah routing**. Tidak ada file konfigurasi rute — nama folder menjadi URL, dan nama file menentukan perannya.',
         },
         {
           term: 'Pages Router',
@@ -447,7 +447,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'page.tsx',
           meaning:
-            'Berkas yang membuat sebuah folder **bisa diakses publik**. Ini titik yang sering membingungkan pemula: folder tanpa `page.tsx` bukan halaman — ia hanya bagian dari alamat, atau sekadar tempat menaruh berkas lain.',
+            'File yang membuat sebuah folder **bisa diakses publik**. Ini titik yang sering membingungkan pemula: folder tanpa `page.tsx` bukan halaman — ia hanya bagian dari alamat, atau sekadar tempat menaruh file lain.',
         },
         {
           term: 'layout.tsx',
@@ -467,7 +467,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'colocation',
           meaning:
-            'Menaruh berkas pendukung seperti komponen, helper, dan tes di **folder rute yang sama** dengan halaman yang memakainya. Cara ini aman karena hanya `page.tsx` dan `route.ts` yang membuat rute, dan sering lebih baik daripada memindahkannya ke `components/` yang jauh.',
+            'Menaruh file pendukung seperti komponen, helper, dan tes di **folder rute yang sama** dengan halaman yang memakainya. Cara ini aman karena hanya `page.tsx` dan `route.ts` yang membuat rute, dan sering lebih baik daripada memindahkannya ke `components/` yang jauh.',
         },
         {
           term: 'route group',
@@ -481,9 +481,9 @@ export const lessons: LessonDraft[] = [
         },
       ),
 
-      h2('Berkas khusus'),
+      h2('File khusus'),
       table(
-        ['Berkas', 'Peran'],
+        ['File', 'Peran'],
         [
           ['`page.tsx`', 'Membuat rute bisa diakses publik. **Tanpa ini, folder bukan halaman.**'],
           [
@@ -519,7 +519,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Struktur rute website yang sedang kamu baca, disederhanakan.' },
       ),
       p(
-        'Bandingkan kolom kiri dengan komentar alamat di kanannya, sebab **struktur folder adalah petanya**, tanpa satu pun berkas konfigurasi rute. Perhatikan `globals.css` dan `layout.tsx` tidak menghasilkan alamat apa pun, karena hanya `page.tsx` yang membuat sebuah folder bisa diakses, dan itu sebabnya folder `kelas/[category]/` punya `page.tsx` sendiri agar `/kelas/frontend-basic` tetap ada. Nama folder berkurung siku seperti `[category]` menandai **segmen dinamis**, sehingga satu berkas melayani semua kategori, dan nilainya diterima komponen sebagai parameter. Tiga tingkat bersarang di bawah `kelas/` menghasilkan alamat pelajaran yang panjang itu tanpa satu baris pun kode routing, dan menambah tingkat keempat cukup dengan membuat folder baru.',
+        'Bandingkan kolom kiri dengan komentar alamat di kanannya, sebab **struktur folder adalah petanya**, tanpa satu pun file konfigurasi rute. Perhatikan `globals.css` dan `layout.tsx` tidak menghasilkan alamat apa pun, karena hanya `page.tsx` yang membuat sebuah folder bisa diakses, dan itu sebabnya folder `kelas/[category]/` punya `page.tsx` sendiri agar `/kelas/frontend-basic` tetap ada. Nama folder berkurung siku seperti `[category]` menandai **segmen dinamis**, sehingga satu file melayani semua kategori, dan nilainya diterima komponen sebagai parameter. Tiga tingkat bersarang di bawah `kelas/` menghasilkan alamat pelajaran yang panjang itu tanpa satu baris pun kode routing, dan menambah tingkat keempat cukup dengan membuat folder baru.',
       ),
 
       h2('Layout bersarang menumpuk'),
@@ -558,7 +558,7 @@ export const lessons: LessonDraft[] = [
         'Di website ini, berpindah antar sub-bab tidak membuat sidebar melompat kembali ke atas. Itu bukan trik — itu konsekuensi langsung dari layout yang tidak di-render ulang.',
       ),
 
-      h2('Colocation: berkas lain di folder rute'),
+      h2('Colocation: file lain di folder rute'),
       code(
         'text',
         `
@@ -570,7 +570,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Hanya `page.tsx` dan `route.ts` yang membuat rute. Berkas lain aman diletakkan di sebelahnya — dan itu sering lebih baik daripada memindahkannya ke folder `components/` yang jauh.',
+        'Hanya `page.tsx` dan `route.ts` yang membuat rute. File lain aman diletakkan di sebelahnya — dan itu sering lebih baik daripada memindahkannya ke folder `components/` yang jauh.',
       ),
 
       h2('Route group: mengelompokkan tanpa mengubah URL'),
@@ -593,30 +593,30 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Tim memindahkan aplikasi ke App Router dan menaruh seluruh komponen di dalam folder `app`. Setelah itu muncul rute yang tidak pernah dimaksudkan, yaitu `/komponen/Tombol` dan `/utils/format` bisa dibuka di peramban dan menampilkan halaman kosong. Penyebabnya satu, yaitu di App Router yang menentukan rute bukan keberadaan berkas melainkan **nama berkasnya**.',
+        'Tim memindahkan aplikasi ke App Router dan menaruh seluruh komponen di dalam folder `app`. Setelah itu muncul rute yang tidak pernah dimaksudkan, yaitu `/komponen/Tombol` dan `/utils/format` bisa dibuka di browser dan menampilkan halaman kosong. Penyebabnya satu, yaitu di App Router yang menentukan rute bukan keberadaan file melainkan **nama file-nya**.',
       ),
       p(
-        'Konvensi nama berkas adalah inti App Router, dan mengetahui daftarnya menghemat banyak kebingungan.',
+        'Konvensi nama file adalah inti App Router, dan mengetahui daftarnya menghemat banyak kebingungan.',
       ),
       table(
-        ['Nama berkas', 'Perannya', 'Wajib?'],
+        ['Nama file', 'Perannya', 'Wajib?'],
         [
           ['`page.tsx`', 'Membuat rute yang bisa diakses publik', 'Ya, untuk sebuah rute'],
           [
             '`layout.tsx`',
-            'Pembungkus yang **tidak** digambar ulang saat rute anaknya berganti',
+            'Pembungkus yang **tidak** di-render ulang saat rute anaknya berganti',
             'Satu di akar',
           ],
           ['`loading.tsx`', 'Batas Suspense otomatis untuk rute itu', 'Tidak'],
           ['`error.tsx`', 'Error boundary otomatis, wajib Client Component', 'Tidak'],
           ['`not-found.tsx`', 'Tampilan saat `notFound()` dipanggil', 'Tidak'],
           ['`route.ts`', 'Endpoint API, tidak bisa bersama `page.tsx`', 'Tidak'],
-          ['`template.tsx`', 'Seperti layout, tapi **digambar ulang** tiap navigasi', 'Tidak'],
+          ['`template.tsx`', 'Seperti layout, tapi **di-render ulang** tiap navigasi', 'Tidak'],
         ],
-        'Berkas dengan nama lain tidak pernah menjadi rute, dan itu yang membuat komponen aman ditaruh di sana.',
+        'File dengan nama lain tidak pernah menjadi rute, dan itu yang membuat komponen aman ditaruh di sana.',
       ),
       p(
-        'Baris pertama menjelaskan kebingungan pada cerita di awal. Folder `app/komponen/Tombol.tsx` **tidak** membuat rute apa pun, sebab namanya bukan `page.tsx`. Yang membuat `/komponen/Tombol` bisa dibuka pastilah ada berkas bernama `page.tsx` di sana. Menaruh komponen di dalam `app` sepenuhnya aman selama namanya bukan salah satu konvensi di atas.',
+        'Baris pertama menjelaskan kebingungan pada cerita di awal. Folder `app/komponen/Tombol.tsx` **tidak** membuat rute apa pun, sebab namanya bukan `page.tsx`. Yang membuat `/komponen/Tombol` bisa dibuka pastilah ada file bernama `page.tsx` di sana. Menaruh komponen di dalam `app` sepenuhnya aman selama namanya bukan salah satu konvensi di atas.',
       ),
       code(
         'text',
@@ -645,13 +645,13 @@ export const lessons: LessonDraft[] = [
         { caption: 'Tanda kurung membuat grup, garis bawah membuat folder privat.' },
       ),
       p(
-        'Folder dalam tanda kurung tidak muncul di alamat sama sekali. Gunanya memberi dua kelompok halaman layout yang berbeda tanpa mengubah alamatnya, misalnya halaman toko punya bilah navigasi pembeli dan halaman admin punya bilah samping. Tanpa grup, satu-satunya cara adalah menaruh percabangan di layout akar dan itu jauh lebih berantakan.',
+        'Folder dalam tanda kurung tidak muncul di alamat sama sekali. Gunanya memberi dua kelompok halaman layout yang berbeda tanpa mengubah alamatnya, misalnya halaman toko punya navigation bar pembeli dan halaman admin punya bilah samping. Tanpa grup, satu-satunya cara adalah menaruh percabangan di layout akar dan itu jauh lebih berantakan.',
       ),
       p(
-        'Folder berawalan garis bawah adalah folder privat yang tidak pernah menjadi rute, apa pun isinya. Ini berguna kalau kamu ingin menegaskan bahwa isinya bukan halaman, walaupun sebenarnya berkas bernama selain konvensi di atas sudah aman dengan sendirinya.',
+        'Folder berawalan garis bawah adalah folder privat yang tidak pernah menjadi rute, apa pun isinya. Ini berguna kalau kamu ingin menegaskan bahwa isinya bukan halaman, walaupun sebenarnya file bernama selain konvensi di atas sudah aman dengan sendirinya.',
       ),
       p(
-        'Perbedaan `layout` dan `template` sering ditanyakan dan jawabannya satu kalimat. Layout **tidak** digambar ulang saat berpindah antar-rute anaknya, sehingga state di dalamnya bertahan dan posisi gulirnya tetap. Template digambar ulang setiap kali, sehingga statenya direset. Pakai layout untuk bilah navigasi, dan template hanya kalau kamu memang butuh reset pada tiap navigasi.',
+        'Perbedaan `layout` dan `template` sering ditanyakan dan jawabannya satu kalimat. Layout **tidak** di-render ulang saat berpindah antar-rute anaknya, sehingga state di dalamnya bertahan dan posisi gulirnya tetap. Template di-render ulang setiap kali, sehingga statenya direset. Pakai layout untuk navigation bar, dan template hanya kalau kamu memang butuh reset pada tiap navigasi.',
       ),
       callout(
         'warning',
@@ -669,10 +669,10 @@ export const lessons: LessonDraft[] = [
 
         # Tidak ada error saat build. Rutenya memang tidak pernah ada.
         `,
-        { caption: 'Nama berkas tidak mengikuti konvensi App Router.' },
+        { caption: 'Nama file tidak mengikuti konvensi App Router.' },
       ),
       p(
-        'Di Pages Router, `index.tsx` yang membuat rute. Di App Router, hanya `page.tsx`. Tidak ada error sebab berkas dengan nama lain memang sah, ia hanya bukan rute. Gejalanya berupa 404 untuk alamat yang kamu yakin sudah dibuat, dan hal pertama yang diperiksa adalah nama berkasnya.',
+        'Di Pages Router, `index.tsx` yang membuat rute. Di App Router, hanya `page.tsx`. Tidak ada error sebab file dengan nama lain memang sah, ia hanya bukan rute. Gejalanya berupa 404 untuk alamat yang kamu yakin sudah dibuat, dan hal pertama yang diperiksa adalah nama file-nya.',
       ),
       code(
         'text',
@@ -681,7 +681,7 @@ export const lessons: LessonDraft[] = [
 
         Error: You cannot have two parallel pages that resolve to the same path.
         `,
-        { caption: 'Dua berkas yang sama-sama menangani satu alamat.' },
+        { caption: 'Dua file yang sama-sama menangani satu alamat.' },
       ),
       p(
         'Satu alamat hanya boleh ditangani satu hal, yaitu halaman atau endpoint API, tidak keduanya. Ini sering terjadi saat seseorang menambahkan `route.ts` ke folder yang sudah punya `page.tsx` untuk menyediakan API di alamat yang sama. Pisahkan alamatnya, misalnya halaman di `/produk` dan APInya di `/api/produk`.',
@@ -707,9 +707,9 @@ export const lessons: LessonDraft[] = [
         # Berpindah dari /produk ke /produk/7.
         # Kotak pencarian di layout kehilangan isinya.
 
-        # Berkasnya bernama template.tsx, bukan layout.tsx.
+        # File-nya bernama template.tsx, bukan layout.tsx.
         `,
-        { caption: 'Template digambar ulang tiap navigasi, layout tidak.' },
+        { caption: 'Template di-render ulang tiap navigasi, layout tidak.' },
       ),
       p(
         'Tidak ada error, dan gejalanya berupa state yang hilang saat berpindah halaman. Ini perbedaan yang menentukan antara keduanya, dan `template` sebenarnya jarang dibutuhkan. Kalau kamu tidak sengaja memilihnya, gejalanya persis seperti ini. Ganti menjadi `layout.tsx` kecuali kamu memang butuh reset pada tiap navigasi.',
@@ -719,7 +719,7 @@ export const lessons: LessonDraft[] = [
         [
           [
             '404 untuk alamat yang sudah dibuat',
-            'Berkasnya bukan `page.tsx`',
+            'File-nya bukan `page.tsx`',
             'Ganti namanya menjadi `page.tsx`',
           ],
           [
@@ -734,7 +734,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'State di pembungkus hilang tiap navigasi',
-            'Berkasnya `template.tsx`, bukan `layout.tsx`',
+            'File-nya `template.tsx`, bukan `layout.tsx`',
             'Ganti ke `layout.tsx`',
           ],
           [
@@ -755,7 +755,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `index.tsx` untuk membuat rute',
             'Itu cara Pages Router',
-            'Di App Router hanya `page.tsx` yang menjadi rute. Berkas lain diabaikan',
+            'Di App Router hanya `page.tsx` yang menjadi rute. File lain diabaikan',
           ],
           [
             'Takut menaruh komponen di dalam `app`',
@@ -770,7 +770,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `template.tsx` tanpa alasan',
             'Namanya mirip layout',
-            'Ia digambar ulang tiap navigasi sehingga state di dalamnya hilang. Pakai `layout.tsx` kecuali reset memang diinginkan',
+            'Ia di-render ulang tiap navigasi sehingga state di dalamnya hilang. Pakai `layout.tsx` kecuali reset memang diinginkan',
           ],
           [
             'Menaruh `html` dan `body` di layout selain akar',
@@ -790,14 +790,14 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Cara cepat memeriksa rute apa saja yang benar-benar ada',
-        'Setelah `next build`, keluarannya menampilkan tabel seluruh rute beserta jenisnya, yaitu statis atau dinamis. Kalau ada alamat yang kamu harapkan tidak muncul di sana, berkasnya bukan `page.tsx`. Kalau ada yang muncul tanpa kamu maksudkan, ada berkas konvensi yang tidak sengaja dibuat.',
+        'Setelah `next build`, keluarannya menampilkan tabel seluruh rute beserta jenisnya, yaitu statis atau dinamis. Kalau ada alamat yang kamu harapkan tidak muncul di sana, file-nya bukan `page.tsx`. Kalau ada yang muncul tanpa kamu maksudkan, ada file konvensi yang tidak sengaja dibuat.',
       ),
       references(
         {
           label: 'Project structure and organization',
           href: 'https://nextjs.org/docs/app/getting-started/project-structure',
           source: 'Next.js',
-          note: 'Daftar lengkap berkas khusus App Router beserta perannya masing-masing.',
+          note: 'Daftar lengkap file khusus App Router beserta perannya masing-masing.',
         },
         {
           label: 'layout.js',
@@ -833,7 +833,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'dynamic route',
           meaning:
-            'Folder yang namanya dibungkus kurung siku, seperti `[lesson]`. Ia cocok dengan **nilai apa pun** di posisi itu, dan nilainya sampai ke halamanmu lewat `params`. Satu berkas melayani ratusan alamat berbeda.',
+            'Folder yang namanya dibungkus kurung siku, seperti `[lesson]`. Ia cocok dengan **nilai apa pun** di posisi itu, dan nilainya sampai ke halamanmu lewat `params`. Satu file melayani ratusan alamat berbeda.',
         },
         {
           term: 'params',
@@ -843,7 +843,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'generateStaticParams',
           meaning:
-            'Fungsi yang memberitahu Next.js **semua kombinasi `params` yang harus dibuat saat build**. Inilah yang mengubah satu berkas `page.tsx` menjadi 440 halaman HTML statis di website ini. Tanpanya, setiap kunjungan dirender di server.',
+            'Fungsi yang memberitahu Next.js **semua kombinasi `params` yang harus dibuat saat build**. Inilah yang mengubah satu file `page.tsx` menjadi satu halaman HTML statis untuk setiap sub-bab di website ini. Tanpanya, setiap kunjungan dirender di server.',
         },
         {
           term: 'catch-all segment',
@@ -868,7 +868,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'penanda (.) (..) (...)',
           meaning:
-            'Awalan folder yang menentukan **dari tingkat mana** sebuah rute dicegat. `(.)` tingkat yang sama, `(..)` satu tingkat di atas, `(...)` dari root `app`. Notasinya sengaja meniru path relatif di sistem berkas.',
+            'Awalan folder yang menentukan **dari tingkat mana** sebuah rute dicegat. `(.)` tingkat yang sama, `(..)` satu tingkat di atas, `(...)` dari root `app`. Notasinya sengaja meniru path relatif di file system.',
         },
         {
           term: 'kegagalan sebagian',
@@ -922,7 +922,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Inilah yang mengubah satu berkas `page.tsx` menjadi 440 halaman HTML statis di website ini. Tanpa fungsi ini, setiap kunjungan akan dirender di server.',
+        'Inilah yang mengubah satu file `page.tsx` menjadi satu halaman HTML statis untuk setiap sub-bab di website ini. Tanpa fungsi ini, setiap kunjungan akan dirender di server.',
       ),
 
       h2('Catch-all segment'),
@@ -939,7 +939,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bedanya dengan `[slug]` biasa ada pada **jumlah segmen yang ditangkap**. `[slug]` hanya cocok untuk satu segmen, sedangkan `[...slug]` menangkap berapa pun dan menyerahkannya sebagai **array**, bukan string. Itu yang membuat satu berkas bisa melayani `/dokumen/a` maupun `/dokumen/a/b/c`. Perhatikan baris ketiga, sebab `[...slug]` **tidak** cocok untuk `/dokumen` polos, karena ia menuntut minimal satu segmen. Bentuk kurung dua `[[...slug]]` menghapus tuntutan itu, sehingga alamat tanpa segmen tetap cocok, hanya `slug`-nya bernilai `undefined`. Karena itu kodenya wajib menangani kemungkinan `undefined`, dan pilihan antara keduanya sederhana, yaitu pakai kurung dua kalau halaman induknya sendiri juga perlu ditangani berkas yang sama.',
+        'Bedanya dengan `[slug]` biasa ada pada **jumlah segmen yang ditangkap**. `[slug]` hanya cocok untuk satu segmen, sedangkan `[...slug]` menangkap berapa pun dan menyerahkannya sebagai **array**, bukan string. Itu yang membuat satu file bisa melayani `/dokumen/a` maupun `/dokumen/a/b/c`. Perhatikan baris ketiga, sebab `[...slug]` **tidak** cocok untuk `/dokumen` polos, karena ia menuntut minimal satu segmen. Bentuk kurung dua `[[...slug]]` menghapus tuntutan itu, sehingga alamat tanpa segmen tetap cocok, hanya `slug`-nya bernilai `undefined`. Karena itu kodenya wajib menangani kemungkinan `undefined`, dan pilihan antara keduanya sederhana, yaitu pakai kurung dua kalau halaman induknya sendiri juga perlu ditangani file yang sama.',
       ),
 
       h2('Parallel route: dua halaman dalam satu layout'),
@@ -1012,7 +1012,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Katalog produk butuh empat bentuk rute sekaligus, yaitu daftar di `/produk`, detail di `/produk/7`, kategori bertingkat di `/produk/pria/atasan/kaos`, dan halaman detail yang bisa dibuka sebagai dialog di atas daftar saat diklik dari daftar tapi menjadi halaman penuh saat alamatnya dibuka langsung. Yang terakhir terdengar rumit dan sebenarnya adalah satu konvensi berkas.',
+        'Katalog produk butuh empat bentuk rute sekaligus, yaitu daftar di `/produk`, detail di `/produk/7`, kategori bertingkat di `/produk/pria/atasan/kaos`, dan halaman detail yang bisa dibuka sebagai dialog di atas daftar saat diklik dari daftar tapi menjadi halaman penuh saat alamatnya dibuka langsung. Yang terakhir terdengar rumit dan sebenarnya adalah satu konvensi file.',
       ),
       table(
         ['Bentuk folder', 'Cocok untuk', 'Contoh alamat'],
@@ -1058,12 +1058,12 @@ export const lessons: LessonDraft[] = [
         'Bahwa `params` berupa janji adalah perubahan yang menyandung banyak orang saat memutakhirkan dari versi lama. Alasannya, Next.js perlu bisa mulai merender sebelum seluruh informasi permintaan tersedia. Konsekuensinya, komponen halaman yang memakainya wajib `async` dan nilainya wajib di-`await`.',
       ),
       p(
-        'Fungsi `generateStaticParams` menentukan alamat mana yang dibangun sebagai HTML statis saat build. Tanpa itu, seluruh alamat dinamis dirender saat diminta. Dengan itu, produk yang sudah ada saat build tersaji seketika dari berkas statis. Ini salah satu keputusan performa terbesar di App Router, dan ia hanya beberapa baris.',
+        'Fungsi `generateStaticParams` menentukan alamat mana yang dibangun sebagai HTML statis saat build. Tanpa itu, seluruh alamat dinamis dirender saat diminta. Dengan itu, produk yang sudah ada saat build tersaji seketika dari file statis. Ini salah satu keputusan performa terbesar di App Router, dan ia hanya beberapa baris.',
       ),
       code(
         'text',
         `
-        Rute pencegat, untuk detail yang bisa jadi dialog:
+        Intercepting route, untuk detail yang bisa jadi dialog:
 
         app/
           produk/
@@ -1080,13 +1080,13 @@ export const lessons: LessonDraft[] = [
         Alamat dibuka langsung -> tidak dicegat, tampil sebagai halaman penuh
         Muat ulang saat dialog terbuka -> menjadi halaman penuh
         `,
-        { caption: 'Satu detail produk, dua cara tampil, satu berkas isi.' },
+        { caption: 'Satu detail produk, dua cara tampil, satu file isi.' },
       ),
       p(
-        'Berkas `default.tsx` di dalam slot paralel sering dilupakan dan menyebabkan 404 yang membingungkan. Ia adalah tampilan saat slot itu tidak punya isi, misalnya saat pengguna berada di `/produk` tanpa dialog terbuka. Tanpa `default.tsx`, Next.js tidak tahu apa yang harus dirender di slot itu dan seluruh rutenya gagal.',
+        'File `default.tsx` di dalam slot paralel sering dilupakan dan menyebabkan 404 yang membingungkan. Ia adalah tampilan saat slot itu tidak punya isi, misalnya saat pengguna berada di `/produk` tanpa dialog terbuka. Tanpa `default.tsx`, Next.js tidak tahu apa yang harus dirender di slot itu dan seluruh rutenya gagal.',
       ),
       p(
-        'Perlu jujur disebut bahwa rute pencegat dan slot paralel adalah bagian App Router yang paling rumit dan paling jarang dibutuhkan. Untuk sebagian besar aplikasi, rute dinamis biasa dan grup sudah cukup. Pakai keduanya hanya kalau kebutuhannya memang persis seperti kasus dialog di atas, sebab kerumitannya nyata.',
+        'Perlu jujur disebut bahwa intercepting route dan slot paralel adalah bagian App Router yang paling rumit dan paling jarang dibutuhkan. Untuk sebagian besar aplikasi, rute dinamis biasa dan grup sudah cukup. Pakai keduanya hanya kalau kebutuhannya memang persis seperti kasus dialog di atas, sebab kerumitannya nyata.',
       ),
       callout(
         'warning',
@@ -1194,7 +1194,7 @@ export const lessons: LessonDraft[] = [
             'Sejak Next.js 15 ia janji. Komponennya wajib `async`',
           ],
           [
-            'Memakai rute pencegat untuk dialog biasa',
+            'Memakai intercepting route untuk dialog biasa',
             'Katanya itu cara yang benar',
             'Untuk dialog yang tidak perlu punya alamat sendiri, state biasa jauh lebih sederhana',
           ],
@@ -1221,7 +1221,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris kedua layak ditegaskan sebab rute pencegat sering dipakai untuk hal yang tidak membutuhkannya. Pertanyaan yang memutuskan, apakah dialog itu perlu punya alamat sendiri yang bisa dibagikan dan bisa dibuka langsung. Kalau tidak, misalnya dialog konfirmasi hapus, state biasa jauh lebih sederhana dan tidak menambah satu pun konvensi.',
+        'Baris kedua layak ditegaskan sebab intercepting route sering dipakai untuk hal yang tidak membutuhkannya. Pertanyaan yang memutuskan, apakah dialog itu perlu punya alamat sendiri yang bisa dibagikan dan bisa dibuka langsung. Kalau tidak, misalnya dialog konfirmasi hapus, state biasa jauh lebih sederhana dan tidak menambah satu pun konvensi.',
       ),
       callout(
         'info',
@@ -1239,7 +1239,7 @@ export const lessons: LessonDraft[] = [
           label: 'generateStaticParams',
           href: 'https://nextjs.org/docs/app/api-reference/functions/generate-static-params',
           source: 'Next.js',
-          note: 'Fungsi yang mengubah satu berkas rute menjadi ratusan halaman statis saat build.',
+          note: 'Fungsi yang mengubah satu file rute menjadi ratusan halaman statis saat build.',
         },
         {
           label: 'Parallel Routes',
@@ -1364,7 +1364,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Query database langsung dari komponen'),
       p(
-        'Karena kodenya hanya berjalan di server, tidak perlu ada endpoint API di antaranya. Komponen boleh menyentuh database, membaca berkas, atau memakai rahasia — semuanya tidak pernah sampai ke browser.',
+        'Karena kodenya hanya berjalan di server, tidak perlu ada endpoint API di antaranya. Komponen boleh menyentuh database, membaca file, atau memakai rahasia — semuanya tidak pernah sampai ke browser.',
       ),
       callout(
         'danger',
@@ -1450,7 +1450,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Halaman detail pesanan dipindahkan ke App Router. Pengambilan datanya masih memakai `useEffect` seperti kebiasaan lama. Hasilnya, pengguna melihat skeleton selama delapan ratus milidetik pada setiap kunjungan, sebab urutannya menjadi server mengirim HTML kosong, peramban mengunduh bundel, menjalankannya, lalu baru memanggil API. Empat langkah, dan tiga di antaranya bisa dihapus.',
+        'Halaman detail pesanan dipindahkan ke App Router. Pengambilan datanya masih memakai `useEffect` seperti kebiasaan lama. Hasilnya, pengguna melihat skeleton selama delapan ratus milidetik pada setiap kunjungan, sebab urutannya menjadi server mengirim HTML kosong, browser mengunduh bundel, menjalankannya, lalu baru memanggil API. Empat langkah, dan tiga di antaranya bisa dihapus.',
       ),
       compare(
         {
@@ -1505,10 +1505,10 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Selisihnya bukan kecepatan jaringan melainkan **jumlah perjalanan bolak-balik**. Kolom kiri butuh peramban mengunduh dan menjalankan bundel lebih dulu sebelum permintaan datanya bahkan dimulai. Kolom kanan mengambil datanya di server yang biasanya berada satu jaringan dengan databasenya, lalu mengirim hasilnya sekaligus.',
+        'Selisihnya bukan kecepatan jaringan melainkan **jumlah perjalanan bolak-balik**. Kolom kiri butuh browser mengunduh dan menjalankan bundel lebih dulu sebelum permintaan datanya bahkan dimulai. Kolom kanan mengambil datanya di server yang biasanya berada satu jaringan dengan databasenya, lalu mengirim hasilnya sekaligus.',
       ),
       p(
-        'Yang tidak terlihat dari perbandingan itu adalah keamanannya. Pada kolom kanan, `db.pesanan.findUnique` dipanggil di kode yang tidak pernah sampai ke peramban, sehingga kredensial database dan bentuk kuerinya tetap di server. Pada kolom kiri, kamu wajib membuat endpoint API terlebih dahulu, dan endpoint itu sendiri harus memeriksa siapa pemanggilnya.',
+        'Yang tidak terlihat dari perbandingan itu adalah keamanannya. Pada kolom kanan, `db.pesanan.findUnique` dipanggil di kode yang tidak pernah sampai ke browser, sehingga kredensial database dan bentuk kuerinya tetap di server. Pada kolom kiri, kamu wajib membuat endpoint API terlebih dahulu, dan endpoint itu sendiri harus memeriksa siapa pemanggilnya.',
       ),
       code(
         'tsx',
@@ -1541,7 +1541,7 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'danger',
-        'Props yang dikirim ke Client Component ikut ke peramban',
+        'Props yang dikirim ke Client Component ikut ke browser',
         'Seluruh props yang diberikan ke Client Component diserialisasi dan dikirim ke browser, dan bisa dilihat siapa pun di tab Network. Jangan pernah mengoper object utuh dari database yang memuat field internal seperti harga modal, catatan admin, atau token. Pilih field yang memang perlu ditampilkan.',
       ),
 
@@ -1563,7 +1563,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan. Hook dipakai di Server Component.' },
       ),
       p(
-        'Pesannya menyebut perbaikannya secara langsung, dan menambahkan `use client` di puncak halaman adalah jalan keluar yang paling merugikan. Ia memindahkan seluruh isi berkas beserta pengambilan datanya ke peramban, sehingga seluruh keunggulan di studi kasus hilang. Pisahkan bagian interaktifnya menjadi komponen kecil, dan beri penanda di sana saja.',
+        'Pesannya menyebut perbaikannya secara langsung, dan menambahkan `use client` di puncak halaman adalah jalan keluar yang paling merugikan. Ia memindahkan seluruh isi file beserta pengambilan datanya ke browser, sehingga seluruh keunggulan di studi kasus hilang. Pisahkan bagian interaktifnya menjadi komponen kecil, dan beri penanda di sana saja.',
       ),
       code(
         'text',
@@ -1578,7 +1578,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan. Penjaga yang mencegah kredensial bocor.' },
       ),
       p(
-        'Paket `server-only` layak ditambahkan ke setiap modul yang menyentuh database atau memegang rahasia. Tanpa itu, kesalahan mengimpornya dari Client Component tidak menghasilkan tanda apa pun dan kredensialnya ikut ke bundel peramban. Perhatikan pesannya menyebut Pages Router walaupun kamu memakai App Router, dan itu kekeliruan penulisan pesan di versi ini.',
+        'Paket `server-only` layak ditambahkan ke setiap modul yang menyentuh database atau memegang rahasia. Tanpa itu, kesalahan mengimpornya dari Client Component tidak menghasilkan tanda apa pun dan kredensialnya ikut ke bundel browser. Perhatikan pesannya menyebut Pages Router walaupun kamu memakai App Router, dan itu kekeliruan penulisan pesan di versi ini.',
       ),
       code(
         'text',
@@ -1604,7 +1604,7 @@ export const lessons: LessonDraft[] = [
 
         ReferenceError: window is not defined
         `,
-        { caption: 'API peramban dipakai di kode yang berjalan di server.' },
+        { caption: 'API browser dipakai di kode yang berjalan di server.' },
       ),
       p(
         'Ini error yang sama dengan perbedaan runtime di Bab 1 Frontend Basic, muncul dalam konteks baru. Server tidak punya `window`, `document`, maupun `localStorage`. Perbaikannya memindahkan pembacaan itu ke Client Component, dan lebih tepat lagi ke dalam efek sebab ukuran jendela baru bisa diketahui setelah komponennya terpasang.',
@@ -1655,7 +1655,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menambahkan `use client` supaya bisa memakai hook',
             'Errornya hilang',
-            'Seluruh isi berkas beserta pengambilan datanya ikut ke peramban',
+            'Seluruh isi file beserta pengambilan datanya ikut ke browser',
           ],
           [
             'Menunggu permintaan satu per satu dengan `await` berurutan',
@@ -1765,7 +1765,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'opsi segmen rute',
           meaning:
-            "Konstanta yang diekspor dari `page.tsx` atau `layout.tsx` untuk memaksa perilaku: `dynamic = 'force-dynamic'`, `dynamic = 'force-static'`, `dynamicParams = false`. Website ini efektif memakai yang terakhir — 440 slug sudah dikenal saat build, jadi slug lain memang seharusnya 404.",
+            "Konstanta yang diekspor dari `page.tsx` atau `layout.tsx` untuk memaksa perilaku: `dynamic = 'force-dynamic'`, `dynamic = 'force-static'`, `dynamicParams = false`. Website ini efektif memakai yang terakhir — seluruh slug sub-bab sudah dikenal saat build, jadi slug lain memang seharusnya 404.",
         },
         {
           term: 'keluaran build',
@@ -1864,7 +1864,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Website ini memakai `dynamicParams = false` secara efektif: seluruh 440 sub-bab sudah dikenal saat build, jadi slug apa pun di luar itu memang seharusnya 404 — bukan dicoba dirender.',
+        'Website ini memakai `dynamicParams = false` secara efektif: seluruh sub-bab sudah dikenal saat build, jadi slug apa pun di luar itu memang seharusnya 404 — bukan dicoba dirender.',
       ),
 
       h2('Cara memastikan apa yang sebenarnya terjadi'),
@@ -2184,7 +2184,7 @@ export const lessons: LessonDraft[] = [
         {
           term: '"use server"',
           meaning:
-            'Direktif yang menandai berkas (atau satu fungsi) sebagai **kode server**. Jangan tertukar dengan `"use client"` yang artinya berlawanan: `"use client"` mengirim kode ke browser, `"use server"` justru menegaskan kode ini tidak boleh ke sana.',
+            'Direktif yang menandai file (atau satu fungsi) sebagai **kode server**. Jangan tertukar dengan `"use client"` yang artinya berlawanan: `"use client"` mengirim kode ke browser, `"use server"` justru menegaskan kode ini tidak boleh ke sana.',
         },
         {
           term: 'endpoint publik',
@@ -2227,7 +2227,7 @@ export const lessons: LessonDraft[] = [
       code(
         'tsx',
         `
-        // Direktif ini menandai seluruh berkas sebagai kode server.
+        // Direktif ini menandai seluruh file sebagai kode server.
         'use server';
 
         import { revalidatePath } from 'next/cache';
@@ -2366,7 +2366,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Formulir tambah produk di panel admin memanggil endpoint API lewat `fetch`. Alurnya lima bagian, yaitu endpoint di `route.ts`, validasi di sana, penangan `onSubmit` di klien, state untuk sedang mengirim, dan penanganan galat. Setelah dipindahkan ke Server Action, tiga di antaranya hilang dan formulirnya tetap bekerja bahkan sebelum JavaScript selesai dimuat.',
+        'Formulir tambah produk di panel admin memanggil endpoint API lewat `fetch`. Alurnya lima bagian, yaitu endpoint di `route.ts`, validasi di sana, penangan `onSubmit` di klien, state untuk sedang mengirim, dan penanganan error. Setelah dipindahkan ke Server Action, tiga di antaranya hilang dan formulirnya tetap bekerja bahkan sebelum JavaScript selesai dimuat.',
       ),
       p(
         'Server Action adalah fungsi yang ditulis di server tapi bisa dipanggil langsung dari komponen klien. Yang menghubungkan keduanya adalah penanda `use server`.',
@@ -2445,7 +2445,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'app/admin/FormProduk.tsx' },
       ),
       p(
-        'Karena formulirnya memakai prop `action` alih-alih `onSubmit`, ia bekerja bahkan sebelum JavaScript selesai dimuat. Peramban mengirimkannya sebagai pengiriman formulir biasa, dan Next.js menanganinya di server. Setelah JavaScript siap, pengirimannya diambil alih tanpa memuat ulang halaman. Ini peningkatan bertahap yang didapat tanpa satu baris kode tambahan.',
+        'Karena formulirnya memakai prop `action` alih-alih `onSubmit`, ia bekerja bahkan sebelum JavaScript selesai dimuat. Browser mengirimkannya sebagai pengiriman formulir biasa, dan Next.js menanganinya di server. Setelah JavaScript siap, pengirimannya diambil alih tanpa memuat ulang halaman. Ini peningkatan bertahap yang didapat tanpa satu baris kode tambahan.',
       ),
       p(
         'Baris `nilai: bacaNilai(data)` pada jalur gagal adalah yang paling sering dilupakan. Karena `defaultValue` dibaca dari keadaan, mengembalikan nilai kosong saat gagal akan membuang ketikan pengguna. Aturan dari Bab 5 Frontend Basic berlaku penuh, yaitu jangan pernah membuang apa yang sudah diketik pengguna.',
@@ -2472,10 +2472,10 @@ export const lessons: LessonDraft[] = [
         ./app/a/aksi.ts:2:17
         Server Actions must be async functions.
         `,
-        { caption: 'Dijalankan sungguhan. Seluruh ekspor di berkas `use server` wajib `async`.' },
+        { caption: 'Dijalankan sungguhan. Seluruh ekspor di file `use server` wajib `async`.' },
       ),
       p(
-        'Aturan ini berlaku untuk **setiap** fungsi yang diekspor dari berkas bertanda `use server`, bukan hanya yang dipakai sebagai aksi. Alasannya, pemanggilannya melewati jaringan sehingga hasilnya selalu berupa janji. Kalau kamu punya fungsi bantu yang tidak perlu `async`, pindahkan ke berkas lain yang tidak bertanda.',
+        'Aturan ini berlaku untuk **setiap** fungsi yang diekspor dari file bertanda `use server`, bukan hanya yang dipakai sebagai aksi. Alasannya, pemanggilannya melewati jaringan sehingga hasilnya selalu berupa janji. Kalau kamu punya fungsi bantu yang tidak perlu `async`, pindahkan ke file lain yang tidak bertanda.',
       ),
       code(
         'text',
@@ -2490,7 +2490,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan. Fungsi biasa tidak bisa diserialisasi.' },
       ),
       p(
-        'Yang bisa dikirim dari Server ke Client Component hanya Server Action, yaitu fungsi yang ditandai `use server`. Fungsi biasa ditolak sebab ia tidak punya alamat yang bisa dipanggil dari peramban. Perhatikan lagi bahwa ini error runtime, sehingga build berhasil dan halamannya baru gagal saat dibuka.',
+        'Yang bisa dikirim dari Server ke Client Component hanya Server Action, yaitu fungsi yang ditandai `use server`. Fungsi biasa ditolak sebab ia tidak punya alamat yang bisa dipanggil dari browser. Perhatikan lagi bahwa ini error runtime, sehingga build berhasil dan halamannya baru gagal saat dibuka.',
       ),
       code(
         'text',
@@ -2532,7 +2532,7 @@ export const lessons: LessonDraft[] = [
           [
             '`Server Actions must be async functions`',
             'Saat build',
-            'Jadikan seluruh ekspor di berkas `use server` sebagai `async`',
+            'Jadikan seluruh ekspor di file `use server` sebagai `async`',
           ],
           [
             '`Event handlers cannot be passed to Client Component props`',
@@ -2580,9 +2580,9 @@ export const lessons: LessonDraft[] = [
             '`redirect` melempar, dan `catch`-mu menangkapnya. Pengalihannya batal',
           ],
           [
-            'Mengekspor fungsi non-async dari berkas `use server`',
+            'Mengekspor fungsi non-async dari file `use server`',
             'Ia hanya fungsi bantu',
-            'Seluruh ekspor di berkas itu wajib `async`. Pindahkan fungsi bantu ke berkas lain',
+            'Seluruh ekspor di file itu wajib `async`. Pindahkan fungsi bantu ke file lain',
           ],
           [
             'Mengembalikan isian kosong pada jalur gagal',
@@ -2602,7 +2602,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Formulirnya bekerja bahkan tanpa JavaScript',
-        'Karena memakai prop `action`, peramban bisa mengirimkannya sebagai pengiriman formulir biasa sebelum bundel selesai dimuat. Ini peningkatan bertahap yang didapat gratis, dan ia hilang begitu kamu menggantinya dengan `onSubmit` dan `fetch`. Untuk formulir penting seperti pendaftaran dan checkout, kemampuan itu layak dipertahankan.',
+        'Karena memakai prop `action`, browser bisa mengirimkannya sebagai pengiriman formulir biasa sebelum bundel selesai dimuat. Ini peningkatan bertahap yang didapat gratis, dan ia hilang begitu kamu menggantinya dengan `onSubmit` dan `fetch`. Untuk formulir penting seperti pendaftaran dan checkout, kemampuan itu layak dipertahankan.',
       ),
       references(
         {
@@ -2635,14 +2635,14 @@ export const lessons: LessonDraft[] = [
 
   written('route-handler', 'Route Handler', 20, 'Membuat API di dalam Next.js.', [
     p(
-      'Route Handler adalah cara membuat endpoint HTTP di App Router. Berkasnya bernama `route.ts` dan mengekspor fungsi bernama sesuai metode HTTP-nya.',
+      'Route Handler adalah cara membuat endpoint HTTP di App Router. File-nya bernama `route.ts` dan mengekspor fungsi bernama sesuai metode HTTP-nya.',
     ),
 
     terms(
       {
         term: 'Route Handler',
         meaning:
-          'Cara membuat **endpoint HTTP** di App Router. Berkasnya bernama `route.ts`, dan ia mengekspor fungsi yang namanya sama dengan metode HTTP-nya: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`. Metode yang tidak kamu ekspor otomatis menjawab `405 Method Not Allowed`.',
+          'Cara membuat **endpoint HTTP** di App Router. File-nya bernama `route.ts`, dan ia mengekspor fungsi yang namanya sama dengan metode HTTP-nya: `GET`, `POST`, `PUT`, `PATCH`, `DELETE`. Metode yang tidak kamu ekspor otomatis menjawab `405 Method Not Allowed`.',
       },
       {
         term: 'NextResponse',
@@ -2824,7 +2824,7 @@ export const lessons: LessonDraft[] = [
     divider,
     h2('Studi kasus di project nyata'),
     p(
-      'Aplikasi seluler dan integrasi mitra butuh mengakses data pesanan. Tim membuat Server Action untuk itu dan menemukan bahwa keduanya tidak bisa memanggilnya, sebab Server Action punya protokol sendiri yang hanya dipahami klien React. Yang dibutuhkan adalah endpoint HTTP biasa, dan di App Router itu berkas bernama `route.ts`.',
+      'Aplikasi seluler dan integrasi mitra butuh mengakses data pesanan. Tim membuat Server Action untuk itu dan menemukan bahwa keduanya tidak bisa memanggilnya, sebab Server Action punya protokol sendiri yang hanya dipahami klien React. Yang dibutuhkan adalah endpoint HTTP biasa, dan di App Router itu file bernama `route.ts`.',
     ),
     p('Pembedaan kapan memakai yang mana bisa diringkas dalam satu tabel.'),
     table(
@@ -2842,9 +2842,9 @@ export const lessons: LessonDraft[] = [
         ],
         ['Webhook dari penyedia pembayaran', '**Route Handler**', 'Penyedia mengirim POST biasa'],
         [
-          'Mengunduh berkas atau gambar',
+          'Mengunduh file atau gambar',
           '**Route Handler**',
-          'Perlu mengatur header dan badan respons',
+          'Perlu mengatur header dan response body',
         ],
         [
           'Endpoint kesehatan untuk pemantauan',
@@ -2918,7 +2918,7 @@ export const lessons: LessonDraft[] = [
         - Satu folder tidak boleh punya route.ts DAN page.tsx sekaligus
         - GET tanpa akses cookies bisa di-cache. Tambahkan header kalau tidak boleh
         - Membaca cookies() atau headers() membuatnya selalu dirender saat diminta
-        - Badan permintaan hanya bisa dibaca SEKALI, sama seperti Response di Bab 5
+        - Request body hanya bisa dibaca SEKALI, sama seperti Response di Bab 5
         `,
       { caption: 'Aturan pertama yang paling sering menyandung.' },
     ),
@@ -2963,10 +2963,10 @@ export const lessons: LessonDraft[] = [
 
         TypeError: Body is unusable: Body has already been read
         `,
-      { caption: 'Badan permintaan dibaca dua kali.' },
+      { caption: 'Request body dibaca dua kali.' },
     ),
     p(
-      'Ini persis masalah yang dibahas di Bab 5 Frontend Basic, muncul di sisi server. Badan permintaan berupa aliran yang mengalir sekali lalu habis. Ini sering terjadi pada kode penanganan galat yang mencoba membaca teksnya setelah `json()` gagal. Salin dengan `permintaan.clone()` sebelum pembacaan pertama, atau baca sekali sebagai teks lalu urai sendiri.',
+      'Ini persis masalah yang dibahas di Bab 5 Frontend Basic, muncul di sisi server. Request body berupa aliran yang mengalir sekali lalu habis. Ini sering terjadi pada kode penanganan error yang mencoba membaca teksnya setelah `json()` gagal. Salin dengan `permintaan.clone()` sebelum pembacaan pertama, atau baca sekali sebagai teks lalu urai sendiri.',
     ),
     code(
       'text',
@@ -2999,7 +2999,7 @@ export const lessons: LessonDraft[] = [
         ],
         [
           '`Body is unusable`',
-          'Badan permintaan dibaca dua kali',
+          'Request body dibaca dua kali',
           'Pakai `permintaan.clone()` sebelum pembacaan pertama',
         ],
         [
@@ -3043,7 +3043,7 @@ export const lessons: LessonDraft[] = [
           'Next.js mencocokkan persis dengan method HTTP kapital. Hasilnya 405',
         ],
         [
-          'Mengembalikan pesan galat teknis ke klien',
+          'Mengembalikan pesan error teknis ke klien',
           'Supaya jelas apa yang salah',
           'Pesan teknis bisa membocorkan nama tabel dan struktur kueri. Kirim pesan umum, catat detailnya di log server',
         ],
@@ -3104,7 +3104,7 @@ export const lessons: LessonDraft[] = [
       {
         term: 'proxy.ts',
         meaning:
-          'Nama baru berkas ini di Next.js 16, dipilih karena "middleware" membuat orang mengira ia tempat menaruh logika berat. `middleware.ts` masih didukung. **Yang berubah namanya, bukan cara kerjanya.**',
+          'Nama baru file ini di Next.js 16, dipilih karena "middleware" membuat orang mengira ia tempat menaruh logika berat. `middleware.ts` masih didukung. **Yang berubah namanya, bukan cara kerjanya.**',
       },
       {
         term: 'matcher',
@@ -3129,7 +3129,7 @@ export const lessons: LessonDraft[] = [
       {
         term: 'X-Content-Type-Options: nosniff',
         meaning:
-          'Header yang melarang browser menebak-nebak tipe sebuah berkas dari isinya. Tanpanya, berkas yang diunggah pengguna bisa "ditebak" sebagai HTML atau JavaScript lalu dieksekusi — jalur XSS yang tidak terlihat di kode mana pun.',
+          'Header yang melarang browser menebak-nebak tipe sebuah file dari isinya. Tanpanya, file yang diunggah pengguna bisa "ditebak" sebagai HTML atau JavaScript lalu dieksekusi — jalur XSS yang tidak terlihat di kode mana pun.',
       },
       {
         term: 'X-Frame-Options: DENY',
@@ -3171,7 +3171,7 @@ export const lessons: LessonDraft[] = [
     callout(
       'info',
       'Penamaan di Next.js 16',
-      'Next.js 16 memperkenalkan `proxy.ts` sebagai nama yang lebih tepat untuk berkas ini, karena "middleware" membuat orang mengira ia tempat menaruh logika berat. `middleware.ts` masih didukung. Yang berubah adalah namanya, bukan cara kerjanya.',
+      'Next.js 16 memperkenalkan `proxy.ts` sebagai nama yang lebih tepat untuk file ini, karena "middleware" membuat orang mengira ia tempat menaruh logika berat. `middleware.ts` masih didukung. Yang berubah adalah namanya, bukan cara kerjanya.',
     ),
 
     h2('Batas kemampuannya'),
@@ -3265,10 +3265,10 @@ export const lessons: LessonDraft[] = [
       { filename: 'middleware.ts — di akar project, bukan di dalam app/' },
     ),
     p(
-      'Berkas ini harus berada di **akar project**, sejajar dengan `app` bukan di dalamnya. Menaruhnya di `app/middleware.ts` membuatnya tidak pernah dijalankan sama sekali, dan tidak ada error apa pun. Ini kesalahan yang sangat sering dan gejalanya berupa middleware yang seolah diabaikan.',
+      'File ini harus berada di **akar project**, sejajar dengan `app` bukan di dalamnya. Menaruhnya di `app/middleware.ts` membuatnya tidak pernah dijalankan sama sekali, dan tidak ada error apa pun. Ini kesalahan yang sangat sering dan gejalanya berupa middleware yang seolah diabaikan.',
     ),
     p(
-      'Bagian `matcher` sering dilewatkan dan dampaknya besar. Tanpa itu, middleware berjalan untuk setiap permintaan termasuk gambar, berkas CSS, dan berkas JavaScript. Untuk halaman dengan lima puluh aset, itu lima puluh pemanggilan tambahan pada setiap kunjungan. Batasi ke jalur yang memang membutuhkannya.',
+      'Bagian `matcher` sering dilewatkan dan dampaknya besar. Tanpa itu, middleware berjalan untuk setiap permintaan termasuk gambar, file CSS, dan file JavaScript. Untuk halaman dengan lima puluh aset, itu lima puluh pemanggilan tambahan pada setiap kunjungan. Batasi ke jalur yang memang membutuhkannya.',
     ),
     code(
       'text',
@@ -3305,15 +3305,15 @@ export const lessons: LessonDraft[] = [
     code(
       'text',
       `
-        # Berkas ditaruh di app/middleware.ts
+        # File ditaruh di app/middleware.ts
 
         # Middleware tidak pernah berjalan.
         # Tidak ada error, tidak ada peringatan.
         `,
-      { caption: 'Letak berkas salah.' },
+      { caption: 'Letak file salah.' },
     ),
     p(
-      'Berkas middleware hanya dikenali kalau berada di akar project, sejajar dengan folder `app`. Kalau projectmu memakai folder `src`, ia diletakkan di `src/middleware.ts`. Menaruhnya di dalam `app` membuatnya diperlakukan sebagai modul biasa yang tidak pernah diimpor siapa pun. Gejalanya berupa pengalihan yang tidak pernah terjadi.',
+      'File middleware hanya dikenali kalau berada di akar project, sejajar dengan folder `app`. Kalau projectmu memakai folder `src`, ia diletakkan di `src/middleware.ts`. Menaruhnya di dalam `app` membuatnya diperlakukan sebagai modul biasa yang tidak pernah diimpor siapa pun. Gejalanya berupa pengalihan yang tidak pernah terjadi.',
     ),
     code(
       'text',
@@ -3343,7 +3343,7 @@ export const lessons: LessonDraft[] = [
       { caption: 'Halaman tujuan pengalihan ikut terkena middleware.' },
     ),
     p(
-      'Ini jebakan klasik yang membuat aplikasinya benar-benar tidak bisa dibuka. Karena `/masuk` juga tidak punya cookie sesi, ia dialihkan ke dirinya sendiri berulang sampai peramban menyerah. Perbaikannya membatasi `matcher` sehingga `/masuk` tidak ikut, atau menambahkan pemeriksaan jalur di awal middleware.',
+      'Ini jebakan klasik yang membuat aplikasinya benar-benar tidak bisa dibuka. Karena `/masuk` juga tidak punya cookie sesi, ia dialihkan ke dirinya sendiri berulang sampai browser menyerah. Perbaikannya membatasi `matcher` sehingga `/masuk` tidak ikut, atau menambahkan pemeriksaan jalur di awal middleware.',
     ),
     code(
       'text',
@@ -3356,14 +3356,14 @@ export const lessons: LessonDraft[] = [
       { caption: 'Tidak ada error, dan inilah kegagalan keamanan yang paling sering.' },
     ),
     p(
-      'Middleware hanya memeriksa bahwa cookienya ada, bukan bahwa isinya sah. Menyetel cookie adalah hal yang bisa dilakukan siapa pun dari console peramban. Middleware berguna sebagai penyaring cepat yang mengurangi permintaan tidak perlu, dan verifikasi sungguhan tetap harus dilakukan di tempat yang mengakses data.',
+      'Middleware hanya memeriksa bahwa cookienya ada, bukan bahwa isinya sah. Menyetel cookie adalah hal yang bisa dilakukan siapa pun dari console browser. Middleware berguna sebagai penyaring cepat yang mengurangi permintaan tidak perlu, dan verifikasi sungguhan tetap harus dilakukan di tempat yang mengakses data.',
     ),
     table(
       ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
       [
         [
           'Middleware tidak pernah berjalan',
-          'Berkasnya bukan di akar project',
+          'File-nya bukan di akar project',
           'Pindahkan ke akar, sejajar dengan `app`',
         ],
         [
@@ -3407,8 +3407,8 @@ export const lessons: LessonDraft[] = [
           'Ia berjalan untuk setiap permintaan termasuk aset. Untuk halaman dengan lima puluh aset, itu lima puluh pemanggilan tambahan',
         ],
         [
-          'Menaruh berkasnya di dalam `app`',
-          'Konsisten dengan berkas lain',
+          'Menaruh file-nya di dalam `app`',
+          'Konsisten dengan file lain',
           'Ia hanya dikenali di akar project. Di dalam `app` ia tidak pernah berjalan',
         ],
         [
@@ -3434,14 +3434,14 @@ export const lessons: LessonDraft[] = [
     callout(
       'tip',
       'Cara memeriksa apakah middleware benar-benar berjalan',
-      'Tambahkan satu baris pencatatan di dalamnya lalu buka halamannya. Kalau tidak ada yang tercetak di terminal, ia tidak pernah berjalan dan penyebabnya hampir selalu letak berkas atau `matcher` yang tidak mencocokkan. Pemeriksaan sepuluh detik itu menghemat banyak waktu menebak.',
+      'Tambahkan satu baris pencatatan di dalamnya lalu buka halamannya. Kalau tidak ada yang tercetak di terminal, ia tidak pernah berjalan dan penyebabnya hampir selalu letak file atau `matcher` yang tidak mencocokkan. Pemeriksaan sepuluh detik itu menghemat banyak waktu menebak.',
     ),
     references(
       {
         label: 'proxy.js (sebelumnya middleware.js)',
         href: 'https://nextjs.org/docs/app/api-reference/file-conventions/proxy',
         source: 'Next.js',
-        note: 'Bentuk berkasnya, opsi `matcher`, dan batas kemampuan runtime-nya.',
+        note: 'Bentuk file-nya, opsi `matcher`, dan batas kemampuan runtime-nya.',
       },
       {
         label: 'headers di next.config',
@@ -3453,7 +3453,7 @@ export const lessons: LessonDraft[] = [
         label: 'X-Content-Type-Options',
         href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options',
         source: 'MDN Web Docs',
-        note: 'Melarang browser menebak tipe berkas — pertahanan terhadap satu kelas XSS.',
+        note: 'Melarang browser menebak tipe file — pertahanan terhadap satu kelas XSS.',
       },
       {
         label: 'Content Security Policy',
@@ -3468,10 +3468,10 @@ export const lessons: LessonDraft[] = [
     'metadata-seo',
     'Metadata, SEO & Open Graph',
     19,
-    'Membuat halaman terbaca mesin pencari dan pratinjau tautan.',
+    'Membuat halaman terbaca mesin pencari dan pratinjau link.',
     [
       p(
-        'Metadata menentukan apa yang muncul di tab browser, hasil pencarian, dan pratinjau saat tautanmu dibagikan. Di App Router ia diekspor sebagai objek atau fungsi — bukan ditulis manual di `<head>`.',
+        'Metadata menentukan apa yang muncul di tab browser, hasil pencarian, dan pratinjau saat link-mu dibagikan. Di App Router ia diekspor sebagai objek atau fungsi — bukan ditulis manual di `<head>`.',
       ),
 
       terms(
@@ -3498,7 +3498,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Open Graph',
           meaning:
-            'Standar yang dipakai WhatsApp, Slack, Facebook, dan LinkedIn untuk membuat **pratinjau tautan**. Tanpa tag ini, tautanmu muncul sebagai teks polos. Perlu diingat: crawler-nya membaca **HTML**, bukan hasil render JavaScript.',
+            'Standar yang dipakai WhatsApp, Slack, Facebook, dan LinkedIn untuk membuat **pratinjau link**. Tanpa tag ini, link-mu muncul sebagai teks polos. Perlu diingat: crawler-nya membaca **HTML**, bukan hasil render JavaScript.',
         },
         {
           term: 'Twitter Card',
@@ -3622,7 +3622,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Nama file `opengraph-image.tsx` di dalam segmen rute adalah konvensi berbasis file, sehingga sama seperti `page.tsx` atau `loading.tsx`, Next.js otomatis menghasilkan gambar dari berkas ini untuk rute yang bersangkutan tanpa kamu mendaftarkannya di `metadata` secara manual. Isi fungsinya menerima `params` yang sama dengan `page.tsx` di folder yang sama, sehingga bisa mengambil `isi.judul` pelajaran yang sedang dibuka dan menuliskannya ke gambar. Yang membuatnya terasa aneh pertama kali adalah JSX di dalam `ImageResponse` yang **tidak dirender sebagai HTML biasa**, sebab ia dikonversi menjadi gambar PNG lewat mesin rendering terpisah, dan mesin itu hanya mendukung subset kecil CSS (kebanyakan properti flexbox seperti yang dipakai di atas), bukan seluruh kemampuan CSS yang biasa dipakai di komponen halaman.',
+        'Nama file `opengraph-image.tsx` di dalam segmen rute adalah konvensi berbasis file, sehingga sama seperti `page.tsx` atau `loading.tsx`, Next.js otomatis menghasilkan gambar dari file ini untuk rute yang bersangkutan tanpa kamu mendaftarkannya di `metadata` secara manual. Isi fungsinya menerima `params` yang sama dengan `page.tsx` di folder yang sama, sehingga bisa mengambil `isi.judul` pelajaran yang sedang dibuka dan menuliskannya ke gambar. Yang membuatnya terasa aneh pertama kali adalah JSX di dalam `ImageResponse` yang **tidak dirender sebagai HTML biasa**, sebab ia dikonversi menjadi gambar PNG lewat mesin rendering terpisah, dan mesin itu hanya mendukung subset kecil CSS (kebanyakan properti flexbox seperti yang dipakai di atas), bukan seluruh kemampuan CSS yang biasa dipakai di komponen halaman.',
       ),
 
       h2('Halaman privat: minta jangan diindeks'),
@@ -3640,9 +3640,9 @@ export const lessons: LessonDraft[] = [
         'Itu permintaan sopan kepada crawler yang patuh — bukan penjagaan. Halaman yang benar-benar privat tetap wajib dilindungi autentikasi di server. Website yang sedang kamu baca memakai `index: false` karena ia memang untuk satu orang, tapi itu bukan yang membuatnya aman.',
       ),
 
-      h2('Berkas metadata lain'),
+      h2('File metadata lain'),
       table(
-        ['Berkas di `app/`', 'Gunanya'],
+        ['File di `app/`', 'Gunanya'],
         [
           ['`icon.png` / `favicon.ico`', 'Ikon tab browser'],
           ['`apple-icon.png`', 'Ikon saat disimpan di layar utama iOS'],
@@ -3654,7 +3654,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Halaman produk sudah dirender di server dan terbaca perayap. Setelah tiga bulan, tim menemukan bahwa seluruh seribu halaman produk punya judul yang sama, yaitu nama toko. Tautan yang dibagikan ke media sosial juga menampilkan gambar yang sama untuk semua produk. Penyebabnya, metadata hanya ditulis sekali di layout akar dan tidak pernah disesuaikan per halaman.',
+        'Halaman produk sudah dirender di server dan terbaca perayap. Setelah tiga bulan, tim menemukan bahwa seluruh seribu halaman produk punya judul yang sama, yaitu nama toko. Link yang dibagikan ke media sosial juga menampilkan gambar yang sama untuk semua produk. Penyebabnya, metadata hanya ditulis sekali di layout akar dan tidak pernah disesuaikan per halaman.',
       ),
       code(
         'tsx',
@@ -3710,7 +3710,7 @@ export const lessons: LessonDraft[] = [
         'Yang sering mengkhawatirkan dari bentuk di atas adalah `ambilProduk` dipanggil dua kali. Kalau ia memakai `fetch`, Next.js menggabungkan permintaan yang identik dalam satu render sehingga hanya satu yang benar-benar dikirim. Kalau ia memanggil database langsung, bungkus dengan `cache` dari React supaya hasilnya dipakai ulang. Tanpa salah satunya, kamu memang memanggilnya dua kali.',
       ),
       p(
-        'Bagian `openGraph` yang menentukan tampilan tautan saat dibagikan ke media sosial dan aplikasi pesan. Ukuran gambar 1200 kali 630 adalah yang paling banyak didukung, dan menyebutkan `width` serta `height` membantu sebagian platform menampilkannya tanpa menunggu unduhan. Tanpa bagian ini, tautan yang dibagikan hanya menampilkan alamatnya.',
+        'Bagian `openGraph` yang menentukan tampilan link saat dibagikan ke media sosial dan aplikasi pesan. Ukuran gambar 1200 kali 630 adalah yang paling banyak didukung, dan menyebutkan `width` serta `height` membantu sebagian platform menampilkannya tanpa menunggu unduhan. Tanpa bagian ini, link yang dibagikan hanya menampilkan alamatnya.',
       ),
       p(
         'Bagian `alternates.canonical` menyelesaikan masalah yang sering luput, yaitu satu halaman yang bisa dicapai lewat beberapa alamat. Kalau `/produk/7` dan `/produk/kaos-polos` menampilkan hal yang sama, mesin pencari perlu tahu mana yang utama. Tanpa itu, keduanya bersaing dan peringkatnya terbagi.',
@@ -3733,7 +3733,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Metadata hanya bisa diekspor dari Server Component',
-        'Diuji sungguhan dengan Next.js 16, mengekspor `metadata` dari berkas ber-`use client` menghentikan build. Alasannya, metadata harus sudah selesai sebelum halamannya digambar, sedangkan Client Component baru berjalan di peramban. Biarkan halamannya Server Component dan pindahkan bagian interaktifnya ke berkas terpisah.',
+        'Diuji sungguhan dengan Next.js 16, mengekspor `metadata` dari file ber-`use client` menghentikan build. Alasannya, metadata harus sudah selesai sebelum halamannya digambar, sedangkan Client Component baru berjalan di browser. Biarkan halamannya Server Component dan pindahkan bagian interaktifnya ke file terpisah.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -3751,7 +3751,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan. Metadata dari Client Component ditolak.' },
       ),
       p(
-        'Pesannya menyebut alasannya sekaligus jalan keluarnya. Ini sering terjadi setelah seseorang menambahkan `use client` ke halaman untuk memakai hook, lalu lupa bahwa metadata di berkas yang sama ikut terkena. Pisahkan bagian interaktifnya menjadi komponen terpisah, dan biarkan halamannya tetap Server Component.',
+        'Pesannya menyebut alasannya sekaligus jalan keluarnya. Ini sering terjadi setelah seseorang menambahkan `use client` ke halaman untuk memakai hook, lalu lupa bahwa metadata di file yang sama ikut terkena. Pisahkan bagian interaktifnya menjadi komponen terpisah, dan biarkan halamannya tetap Server Component.',
       ),
       code(
         'text',
@@ -3808,7 +3808,7 @@ export const lessons: LessonDraft[] = [
             'Tambahkan `generateMetadata` per halaman dinamis',
           ],
           [
-            'Gambar tidak muncul saat tautan dibagikan',
+            'Gambar tidak muncul saat link dibagikan',
             'Alamat relatif tanpa `metadataBase`',
             'Setel `metadataBase` di layout akar',
           ],
@@ -3840,7 +3840,7 @@ export const lessons: LessonDraft[] = [
           [
             'Melupakan `openGraph`',
             'Yang penting terbaca mesin pencari',
-            'Tautan yang dibagikan ke media sosial dan aplikasi pesan tampil tanpa gambar maupun judul',
+            'Link yang dibagikan ke media sosial dan aplikasi pesan tampil tanpa gambar maupun judul',
           ],
           [
             'Memakai alamat relatif tanpa `metadataBase`',
@@ -3865,19 +3865,19 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris kedua sering baru disadari setelah ada yang membagikan tautan produk ke grup pesan dan hasilnya hanya alamat mentah. Bagian `openGraph` tidak mempengaruhi peringkat pencarian sama sekali, dan ia sangat mempengaruhi berapa orang yang mengklik tautan yang dibagikan. Untuk toko daring, itu jalur masuk yang nyata.',
+        'Baris kedua sering baru disadari setelah ada yang membagikan link produk ke grup pesan dan hasilnya hanya alamat mentah. Bagian `openGraph` tidak mempengaruhi peringkat pencarian sama sekali, dan ia sangat mempengaruhi berapa orang yang mengklik link yang dibagikan. Untuk toko daring, itu jalur masuk yang nyata.',
       ),
       callout(
         'tip',
         'Periksa hasilnya dengan alat resmi platformnya',
-        'Buka View Source dan cari tag `meta` untuk memastikan nilainya benar-benar ada. Untuk pratinjau tautan, sebagian besar platform besar menyediakan alat pemeriksa yang menampilkan bagaimana tautanmu akan tampil beserta masalah yang mereka temukan. Memeriksanya sekali jauh lebih cepat daripada membagikan tautan berulang kali untuk melihat hasilnya.',
+        'Buka View Source dan cari tag `meta` untuk memastikan nilainya benar-benar ada. Untuk pratinjau link, sebagian besar platform besar menyediakan alat pemeriksa yang menampilkan bagaimana link-mu akan tampil beserta masalah yang mereka temukan. Memeriksanya sekali jauh lebih cepat daripada membagikan link berulang kali untuk melihat hasilnya.',
       ),
       references(
         {
           label: 'Metadata and OG images',
           href: 'https://nextjs.org/docs/app/getting-started/metadata-and-og-images',
           source: 'Next.js',
-          note: 'Metadata statis, `generateMetadata`, dan berkas metadata berbasis konvensi.',
+          note: 'Metadata statis, `generateMetadata`, dan file metadata berbasis konvensi.',
         },
         {
           label: 'generateMetadata — daftar field lengkap',
@@ -3950,7 +3950,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'next/font/local',
           meaning:
-            'Memuat font dari berkas di dalam repo. Website ini memakainya setelah `next/font/google`, yang mengunduh font **saat build**, membuat `npm run build` gagal ketika Google tidak bisa dihubungi, pada kode yang tidak berubah sama sekali. Alasannya tercatat di ADR-0005.',
+            'Memuat font dari file di dalam repo. Website ini memakainya setelah `next/font/google`, yang mengunduh font **saat build**, membuat `npm run build` gagal ketika Google tidak bisa dihubungi, pada kode yang tidak berubah sama sekali. Alasannya tercatat di ADR-0005.',
         },
         {
           term: 'dynamic import',
@@ -4034,7 +4034,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Pelajaran dari website ini',
-        'Website ini semula memakai `next/font/google`, yang mengunduh font **saat build**. Ketika Google Fonts tidak bisa dihubungi, `npm run build` gagal pada kode yang tidak berubah sama sekali. Berkas font-nya sekarang disimpan di dalam repo dan dimuat dengan `next/font/local`, sehingga build tidak lagi bergantung pada uptime pihak lain. Alasannya tercatat di ADR-0005.',
+        'Website ini semula memakai `next/font/google`, yang mengunduh font **saat build**. Ketika Google Fonts tidak bisa dihubungi, `npm run build` gagal pada kode yang tidak berubah sama sekali. File font-nya sekarang disimpan di dalam repo dan dimuat dengan `next/font/local`, sehingga build tidak lagi bergantung pada uptime pihak lain. Alasannya tercatat di ADR-0005.',
       ),
 
       h2('Dynamic import'),
@@ -4096,8 +4096,8 @@ export const lessons: LessonDraft[] = [
                 height={400}
                 // priority HANYA untuk gambar yang terlihat pertama tanpa menggulir.
                 priority={utama}
-                // sizes memberi tahu peramban lebar sungguhannya per lebar layar,
-                // supaya ia mengunduh berkas yang tepat, bukan yang terbesar.
+                // sizes memberi tahu browser lebar sungguhannya per lebar layar,
+                // supaya ia mengunduh file yang tepat, bukan yang terbesar.
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
               />
               <h3>{produk.nama}</h3>
@@ -4108,10 +4108,10 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/produk/KartuProduk.tsx' },
       ),
       p(
-        'Atribut `width` dan `height` bukan ukuran tampilnya melainkan **perbandingan sisinya**, dan itu yang mencegah pergeseran tata letak. Peramban memakainya untuk menyediakan ruang sebelum gambarnya terunduh. Ini masalah yang sudah diukur di Bab 4 Frontend Basic, dan di sini komponennya mewajibkan keduanya sehingga sulit lupa.',
+        'Atribut `width` dan `height` bukan ukuran tampilnya melainkan **perbandingan sisinya**, dan itu yang mencegah pergeseran tata letak. Browser memakainya untuk menyediakan ruang sebelum gambarnya terunduh. Ini masalah yang sudah diukur di Bab 4 Frontend Basic, dan di sini komponennya mewajibkan keduanya sehingga sulit lupa.',
       ),
       p(
-        'Atribut `sizes` sering dilewatkan dan dampaknya besar pada jaringan lambat. Tanpa itu, peramban tidak tahu seberapa lebar gambarnya akan tampil sehingga sering mengunduh berkas yang jauh lebih besar dari yang diperlukan. Untuk dua belas kartu di ponsel, selisihnya bisa ratusan kilobyte.',
+        'Atribut `sizes` sering dilewatkan dan dampaknya besar pada jaringan lambat. Tanpa itu, browser tidak tahu seberapa lebar gambarnya akan tampil sehingga sering mengunduh file yang jauh lebih besar dari yang diperlukan. Untuk dua belas kartu di ponsel, selisihnya bisa ratusan kilobyte.',
       ),
       p(
         'Atribut `priority` menandai gambar yang menjadi elemen terbesar pertama, dan ia harus dipakai **hemat**. Menandai seluruh dua belas gambar sebagai prioritas berarti tidak ada yang prioritas, sebab semuanya berebut bandwidth di awal. Biasanya hanya satu gambar per halaman yang layak, yaitu yang terlihat tanpa menggulir.',
@@ -4119,7 +4119,7 @@ export const lessons: LessonDraft[] = [
       code(
         'tsx',
         `
-        // Font: berkasnya disimpan DI REPO, bukan diunduh saat build.
+        // Font: file-nya disimpan DI REPO, bukan diunduh saat build.
         import localFont from 'next/font/local';
 
         const inter = localFont({
@@ -4139,7 +4139,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'app/layout.tsx' },
       ),
       p(
-        "Berkas fontnya disimpan di dalam repo lalu disajikan dari domainmu sendiri, sehingga tidak ada permintaan ke server pihak ketiga dan tidak ada penundaan pencarian nama domain. Website ini memakai bentuk itu dengan sengaja setelah `next/font/google` pernah membuat build gagal, dan punya test yang menolak impor itu di seluruh kode. Nilai `display: 'swap'` membuat teks tampil dengan font cadangan lebih dulu alih-alih kosong, dan itu perbedaan besar di jaringan lambat.",
+        "File fontnya disimpan di dalam repo lalu disajikan dari domainmu sendiri, sehingga tidak ada permintaan ke server pihak ketiga dan tidak ada penundaan pencarian nama domain. Website ini memakai bentuk itu dengan sengaja setelah `next/font/google` pernah membuat build gagal, dan punya test yang menolak impor itu di seluruh kode. Nilai `display: 'swap'` membuat teks tampil dengan font cadangan lebih dulu alih-alih kosong, dan itu perbedaan besar di jaringan lambat.",
       ),
       code(
         'tsx',
@@ -4184,7 +4184,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Komponen gambar mewajibkan ukurannya disebutkan.' },
       ),
       p(
-        'Kewajiban ini disengaja, sebab tanpa ukuran peramban tidak bisa menyediakan ruang dan tata letaknya melompat. Kalau ukurannya memang tidak diketahui, ada prop `fill` yang membuat gambarnya mengisi wadah dengan posisi relatif. Yang tidak disediakan adalah cara merender gambar tanpa informasi ukuran sama sekali, dan itu memang batas yang benar.',
+        'Kewajiban ini disengaja, sebab tanpa ukuran browser tidak bisa menyediakan ruang dan tata letaknya melompat. Kalau ukurannya memang tidak diketahui, ada prop `fill` yang membuat gambarnya mengisi wadah dengan posisi relatif. Yang tidak disediakan adalah cara merender gambar tanpa informasi ukuran sama sekali, dan itu memang batas yang benar.',
       ),
       code(
         'text',
@@ -4223,7 +4223,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Opsi khusus klien dipakai di Server Component.' },
       ),
       p(
-        'Opsi `ssr: false` berarti komponennya sengaja tidak dirender di server, dan itu keputusan yang hanya berarti di Client Component. Perbaikannya memindahkan pemanggilan `dynamic` ke berkas ber-`use client`, atau menghapus opsi itu kalau komponennya memang bisa dirender di server.',
+        'Opsi `ssr: false` berarti komponennya sengaja tidak dirender di server, dan itu keputusan yang hanya berarti di Client Component. Perbaikannya memindahkan pemanggilan `dynamic` ke file ber-`use client`, atau menghapus opsi itu kalau komponennya memang bisa dirender di server.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -4246,7 +4246,7 @@ export const lessons: LessonDraft[] = [
           [
             '`ssr: false is not allowed ... in Server Components`',
             'Opsi khusus klien dipakai di Server Component',
-            'Pindahkan ke berkas ber-`use client`',
+            'Pindahkan ke file ber-`use client`',
           ],
           [
             'Teks tidak terlihat selama beberapa detik',
@@ -4266,7 +4266,7 @@ export const lessons: LessonDraft[] = [
           [
             'Melupakan `sizes` pada gambar responsif',
             'Ukurannya sudah disebutkan',
-            'Peramban mengunduh berkas yang jauh lebih besar dari yang tampil. Di ponsel selisihnya ratusan kilobyte',
+            'Browser mengunduh file yang jauh lebih besar dari yang tampil. Di ponsel selisihnya ratusan kilobyte',
           ],
           [
             'Memberi `priority` ke seluruh gambar',
@@ -4276,7 +4276,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai tag `img` biasa untuk menghindari konfigurasi',
             'Lebih sederhana',
-            'Kehilangan pengubahan ukuran otomatis, format modern, dan pemuatan malas. Untuk satu ikon itu wajar, untuk foto produk tidak',
+            'Kehilangan pengubahan ukuran otomatis, format modern, dan lazy loading. Untuk satu ikon itu wajar, untuk foto produk tidak',
           ],
           [
             'Memuat font dari server pihak ketiga',
@@ -4351,7 +4351,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'loading.tsx',
           meaning:
-            'Berkas konvensi yang **otomatis** membungkus `page.tsx` sesegmen dengan `<Suspense>`. Kamu tidak menulis `<Suspense>` sendiri — cukup buat berkasnya, dan layout di atasnya tetap terlihat selama isinya dimuat.',
+            'File konvensi yang **otomatis** membungkus `page.tsx` sesegmen dengan `<Suspense>`. Kamu tidak menulis `<Suspense>` sendiri — cukup buat file-nya, dan layout di atasnya tetap terlihat selama isinya dimuat.',
         },
         {
           term: 'Suspense',
@@ -4551,7 +4551,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'app/dasbor/loading.tsx' },
       ),
       p(
-        'Berkas `loading.tsx` adalah jalan pintas yang membungkus seluruh halaman dengan Suspense tanpa kamu menulisnya. Ia berguna sebagai jaring pengaman untuk perpindahan rute, dan ia **tidak** menggantikan batas Suspense per bagian. Kalau hanya mengandalkan `loading.tsx`, seluruh halaman tetap menunggu bagian terlambat.',
+        'File `loading.tsx` adalah jalan pintas yang membungkus seluruh halaman dengan Suspense tanpa kamu menulisnya. Ia berguna sebagai jaring pengaman untuk perpindahan rute, dan ia **tidak** menggantikan batas Suspense per bagian. Kalau hanya mengandalkan `loading.tsx`, seluruh halaman tetap menunggu bagian terlambat.',
       ),
       p(
         'Yang perlu diperhatikan pada isi fallback, bentuknya harus **menyerupai isi aslinya**. Skeleton yang ukurannya jauh berbeda justru menambah pergeseran tata letak saat isinya tiba, dan itu masalah yang sudah diukur di Bab 4 Frontend Basic. Skeleton yang seukuran isi sungguhannya menghapus pergeseran itu sepenuhnya.',
@@ -4619,13 +4619,13 @@ export const lessons: LessonDraft[] = [
         `
         # Grafik gagal dimuat karena layanan pihak ketiga mati.
 
-        # SELURUH halaman diganti pesan galat,
+        # SELURUH halaman diganti pesan error,
         # padahal tiga bagian lain baik-baik saja.
         `,
-        { caption: 'Tidak ada batas galat per bagian.' },
+        { caption: 'Tidak ada error boundary per bagian.' },
       ),
       p(
-        'Suspense menangani bagian yang sedang dimuat, dan tidak menangani bagian yang gagal. Untuk itu dibutuhkan error boundary di sekitar tiap bagian, dan di App Router berkas `error.tsx` menyediakannya per rute. Untuk per bagian, pasang komponen batas galat sendiri seperti dibahas di bab jenis komponen. Tanpa itu, satu bagian yang gagal menjatuhkan seluruh halaman.',
+        'Suspense menangani bagian yang sedang dimuat, dan tidak menangani bagian yang gagal. Untuk itu dibutuhkan error boundary di sekitar tiap bagian, dan di App Router file `error.tsx` menyediakannya per rute. Untuk per bagian, pasang komponen error boundary sendiri seperti dibahas di bab jenis komponen. Tanpa itu, satu bagian yang gagal menjatuhkan seluruh halaman.',
       ),
       table(
         ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -4647,7 +4647,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Satu bagian gagal menjatuhkan seluruh halaman',
-            'Tidak ada batas galat per bagian',
+            'Tidak ada error boundary per bagian',
             'Pasang error boundary di sekitar tiap bagian',
           ],
           [
@@ -4686,7 +4686,7 @@ export const lessons: LessonDraft[] = [
             'Ukuran yang berbeda menambah pergeseran tata letak. Samakan dengan isi aslinya',
           ],
           [
-            'Melupakan batas galat',
+            'Melupakan error boundary',
             'Suspense sudah menangani',
             'Suspense untuk yang sedang dimuat, bukan yang gagal. Satu bagian gagal menjatuhkan seluruhnya',
           ],
@@ -4703,14 +4703,14 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Cara membuktikan streaming benar-benar bekerja',
-        'Tambahkan penundaan buatan pada salah satu pengambilan data, misalnya tiga detik, lalu buka halamannya dengan pembatas jaringan aktif. Kalau bagian lain tampil lebih dulu, streamingnya bekerja. Kalau seluruh halaman menunggu tiga detik, ada `await` yang berada di luar batas Suspense.',
+        'Tambahkan penundaan buatan pada salah satu pengambilan data, misalnya tiga detik, lalu buka halamannya dengan network throttling aktif. Kalau bagian lain tampil lebih dulu, streamingnya bekerja. Kalau seluruh halaman menunggu tiga detik, ada `await` yang berada di luar batas Suspense.',
       ),
       references(
         {
           label: 'loading.js',
           href: 'https://nextjs.org/docs/app/api-reference/file-conventions/loading',
           source: 'Next.js',
-          note: 'Berkas konvensi yang otomatis menjadi Suspense boundary untuk satu segmen rute.',
+          note: 'File konvensi yang otomatis menjadi Suspense boundary untuk satu segmen rute.',
         },
         {
           label: '<Suspense>',
@@ -4746,14 +4746,14 @@ export const lessons: LessonDraft[] = [
     'Kegagalan yang tetap ramah bagi pembaca.',
     [
       p(
-        'App Router punya dua berkas khusus untuk kegagalan. Keduanya bekerja per segmen rute, sehingga error di satu bagian tidak menghapus seluruh aplikasi.',
+        'App Router punya dua file khusus untuk kegagalan. Keduanya bekerja per segmen rute, sehingga error di satu bagian tidak menghapus seluruh aplikasi.',
       ),
 
       terms(
         {
           term: 'error.tsx',
           meaning:
-            'Berkas konvensi yang otomatis menjadi **Error Boundary** untuk satu segmen rute. Ia **wajib** Client Component (`"use client"`), karena Error Boundary hanya bisa ditulis sebagai class component yang berjalan di browser.',
+            'File konvensi yang otomatis menjadi **Error Boundary** untuk satu segmen rute. Ia **wajib** Client Component (`"use client"`), karena Error Boundary hanya bisa ditulis sebagai class component yang berjalan di browser.',
         },
         {
           term: 'reset',
@@ -4768,12 +4768,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'error.message',
           meaning:
-            'Isi pesan error asli — dan yang **tidak boleh** kamu tampilkan di produksi. Ia bisa memuat nama tabel, jalur berkas, potongan query, atau detail konfigurasi. Next.js sudah menyamarkannya; jangan membuka kembali celah itu sendiri.',
+            'Isi pesan error asli — dan yang **tidak boleh** kamu tampilkan di produksi. Ia bisa memuat nama tabel, jalur file, potongan query, atau detail konfigurasi. Next.js sudah menyamarkannya; jangan membuka kembali celah itu sendiri.',
         },
         {
           term: 'global-error.tsx',
           meaning:
-            'Penangkap error yang terjadi di **root layout** itu sendiri. Karena ia menggantikan seluruh root layout, ia **harus** punya tag `<html>` dan `<body>` sendiri — satu-satunya berkas selain root layout yang begitu.',
+            'Penangkap error yang terjadi di **root layout** itu sendiri. Karena ia menggantikan seluruh root layout, ia **harus** punya tag `<html>` dan `<body>` sendiri — satu-satunya file selain root layout yang begitu.',
         },
         {
           term: 'notFound()',
@@ -4788,7 +4788,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'jalan keluar',
           meaning:
-            'Syarat keadaan error yang baik: pengguna harus punya **sesuatu untuk dilakukan**. Tombol coba lagi, satu tautan ke tempat yang pasti aman, dan penjelasan dalam bahasa yang bisa dipahami. Area kosong tanpa penjelasan bukan penanganan error.',
+            'Syarat keadaan error yang baik: pengguna harus punya **sesuatu untuk dilakukan**. Tombol coba lagi, satu link ke tempat yang pasti aman, dan penjelasan dalam bahasa yang bisa dipahami. Area kosong tanpa penjelasan bukan penanganan error.',
         },
         {
           term: 'role="alert"',
@@ -4833,7 +4833,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Jangan tampilkan `error.message` di produksi',
-        'Pesan error bisa memuat nama tabel, jalur berkas, potongan query, atau detail konfigurasi. Next.js sudah menyamarkan pesan error server di produksi dan menggantinya dengan `digest`; jangan membuka kembali celah itu dengan menampilkannya sendiri.',
+        'Pesan error bisa memuat nama tabel, jalur file, potongan query, atau detail konfigurasi. Next.js sudah menyamarkan pesan error server di produksi dan menggantinya dengan `digest`; jangan membuka kembali celah itu dengan menampilkannya sendiri.',
       ),
 
       h2('`global-error.tsx`'),
@@ -4892,7 +4892,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Dua blok kode di atas adalah dua sisi dari satu mekanisme. Memanggil `notFound()` di `HalamanPelajaran` **tidak** langsung merender sesuatu, sebab ia melempar sinyal khusus yang membatalkan render halaman itu, lalu Next.js mencari berkas `not-found.tsx` terdekat naik ke atas dari segmen rute tempat `notFound()` dipanggil, dan merender itu sebagai gantinya. "Terdekat" di sini berarti kalau `app/kelas/[category]/not-found.tsx` tidak ada, Next.js naik ke `app/kelas/not-found.tsx`, lalu ke `app/not-found.tsx` di root kalau perlu. Berbeda dari `error.tsx`, `TidakDitemukan` di atas **tidak perlu** `"use client"`, sebab ia Server Component biasa yang tugasnya cuma menampilkan pesan statis, bukan menangkap sebuah error yang terjadi di browser.',
+        'Dua blok kode di atas adalah dua sisi dari satu mekanisme. Memanggil `notFound()` di `HalamanPelajaran` **tidak** langsung merender sesuatu, sebab ia melempar sinyal khusus yang membatalkan render halaman itu, lalu Next.js mencari file `not-found.tsx` terdekat naik ke atas dari segmen rute tempat `notFound()` dipanggil, dan merender itu sebagai gantinya. "Terdekat" di sini berarti kalau `app/kelas/[category]/not-found.tsx` tidak ada, Next.js naik ke `app/kelas/not-found.tsx`, lalu ke `app/not-found.tsx` di root kalau perlu. Berbeda dari `error.tsx`, `TidakDitemukan` di atas **tidak perlu** `"use client"`, sebab ia Server Component biasa yang tugasnya cuma menampilkan pesan statis, bukan menangkap sebuah error yang terjadi di browser.',
       ),
 
       h2('Yang TIDAK ditangkap `error.tsx`'),
@@ -4912,27 +4912,27 @@ export const lessons: LessonDraft[] = [
       ul(
         'Jelaskan apa yang gagal dengan bahasa yang bisa dipahami — bukan kode teknis.',
         'Sediakan tombol coba lagi (`reset`).',
-        'Sediakan satu tautan ke tempat yang pasti aman.',
+        'Sediakan satu link ke tempat yang pasti aman.',
         'Pakai `role="alert"` agar screen reader mengumumkannya.',
         'Jangan pernah membiarkan area kosong tanpa penjelasan.',
       ),
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Layanan rekomendasi pihak ketiga mati selama dua jam. Selama itu, seluruh halaman produk menampilkan layar galat dan tidak seorang pun bisa membeli apa pun, padahal data produk, harga, dan stok semuanya baik-baik saja. Satu bagian yang gagal menjatuhkan halaman yang sembilan puluh persennya masih berguna.',
+        'Layanan rekomendasi pihak ketiga mati selama dua jam. Selama itu, seluruh halaman produk menampilkan layar error dan tidak seorang pun bisa membeli apa pun, padahal data produk, harga, dan stok semuanya baik-baik saja. Satu bagian yang gagal menjatuhkan halaman yang sembilan puluh persennya masih berguna.',
       ),
       p(
-        'App Router menyediakan dua berkas konvensi untuk ini, dan keduanya punya cakupan yang berbeda.',
+        'App Router menyediakan dua file konvensi untuk ini, dan keduanya punya cakupan yang berbeda.',
       ),
       table(
-        ['Berkas', 'Menangkap', 'Wajib Client Component?'],
+        ['File', 'Menangkap', 'Wajib Client Component?'],
         [
-          ['`error.tsx`', 'Galat di rute itu dan anaknya', '**Ya**'],
-          ['`global-error.tsx`', 'Galat di layout akar itu sendiri', '**Ya**'],
+          ['`error.tsx`', 'Error di rute itu dan anaknya', '**Ya**'],
+          ['`global-error.tsx`', 'Error di layout akar itu sendiri', '**Ya**'],
           ['`not-found.tsx`', 'Pemanggilan `notFound()`', 'Tidak'],
           ['Error boundary sendiri', 'Bagian tertentu di dalam halaman', 'Ya'],
         ],
-        'Baris terakhir yang menyelesaikan cerita di awal, dan ia bukan konvensi berkas.',
+        'Baris terakhir yang menyelesaikan cerita di awal, dan ia bukan konvensi file.',
       ),
       code(
         'tsx',
@@ -4947,7 +4947,7 @@ export const lessons: LessonDraft[] = [
           reset: () => void;
         }) {
           useEffect(() => {
-            // Laporkan ke pemantauan. digest adalah pengenal galat di server.
+            // Laporkan ke pemantauan. digest adalah pengenal error di server.
             laporkan(error, { digest: error.digest });
           }, [error]);
 
@@ -4964,7 +4964,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'app/produk/error.tsx' },
       ),
       p(
-        'Properti `digest` adalah bagian yang sering dilewatkan dan sangat berguna. Di produksi, Next.js **menyembunyikan** pesan galat asli dari klien demi keamanan, dan menggantinya dengan pengenal acak. Pengenal itu muncul juga di log server, sehingga kamu bisa mencocokkan laporan pengguna dengan galat yang sebenarnya. Tanpa mencatatnya, hubungan itu hilang.',
+        'Properti `digest` adalah bagian yang sering dilewatkan dan sangat berguna. Di produksi, Next.js **menyembunyikan** pesan error asli dari klien demi keamanan, dan menggantinya dengan pengenal acak. Pengenal itu muncul juga di log server, sehingga kamu bisa mencocokkan laporan pengguna dengan error yang sebenarnya. Tanpa mencatatnya, hubungan itu hilang.',
       ),
       p(
         'Fungsi `reset` mencoba merender ulang bagian yang gagal tanpa memuat ulang seluruh halaman. Untuk kegagalan sementara seperti jaringan terputus, ia sering langsung berhasil. Menyediakannya jauh lebih baik daripada hanya menampilkan pesan, sebab pengguna punya jalan keluar yang tidak menghilangkan keadaan halaman lainnya.',
@@ -4995,19 +4995,19 @@ export const lessons: LessonDraft[] = [
         { filename: 'app/produk/[id]/page.tsx' },
       ),
       p(
-        'Batas galat per bagian adalah yang menentukan seberapa besar kerusakannya. Berkas `error.tsx` menangkap galat untuk seluruh rute, sehingga satu bagian yang gagal tetap mengganti seluruh halaman. Batas di sekitar bagian yang boleh gagal membuat kerusakannya berhenti di sana, dan pembeli tetap bisa membeli.',
+        'Error boundary per bagian adalah yang menentukan seberapa besar kerusakannya. File `error.tsx` menangkap error untuk seluruh rute, sehingga satu bagian yang gagal tetap mengganti seluruh halaman. Batas di sekitar bagian yang boleh gagal membuat kerusakannya berhenti di sana, dan pembeli tetap bisa membeli.',
       ),
       p(
-        'Yang perlu ditegaskan, batas galat **tidak** menangkap galat dari penangan peristiwa maupun dari kode asinkron di luar render. Ini sudah diukur di bab jenis komponen. Untuk kegagalan di dalam Server Action, tangani dengan mengembalikan keadaan galat dari aksinya, bukan dengan mengandalkan batas.',
+        'Yang perlu ditegaskan, error boundary **tidak** menangkap error dari event handler maupun dari kode asinkron di luar render. Ini sudah diukur di bab jenis komponen. Untuk kegagalan di dalam Server Action, tangani dengan mengembalikan keadaan error dari aksinya, bukan dengan mengandalkan batas.',
       ),
       callout(
         'danger',
-        'Jangan menampilkan pesan galat asli kepada pengguna',
-        'Di produksi Next.js sudah menyembunyikannya, dan di pengembangan ia terlihat penuh. Kalau kamu menampilkan `error.message` mentah, pesan yang bocor bisa memuat nama tabel, jalur berkas, atau bagian kueri. Tampilkan pesan yang kamu tulis sendiri, dan kirim detailnya ke pemantauan lewat `digest`.',
+        'Jangan menampilkan pesan error asli kepada pengguna',
+        'Di produksi Next.js sudah menyembunyikannya, dan di pengembangan ia terlihat penuh. Kalau kamu menampilkan `error.message` mentah, pesan yang bocor bisa memuat nama tabel, jalur file, atau bagian kueri. Tampilkan pesan yang kamu tulis sendiri, dan kirim detailnya ke pemantauan lewat `digest`.',
       ),
 
       h2('Saat error-nya muncul'),
-      p('Empat kegagalan berikut adalah yang paling sering pada penanganan galat di App Router.'),
+      p('Empat kegagalan berikut adalah yang paling sering pada penanganan error di App Router.'),
       code(
         'text',
         `
@@ -5015,36 +5015,36 @@ export const lessons: LessonDraft[] = [
 
         Error: The default export of error is not a React Component in "/produk"
         `,
-        { caption: 'Berkas `error.tsx` wajib Client Component.' },
+        { caption: 'File `error.tsx` wajib Client Component.' },
       ),
       p(
-        'Alasannya, batas galat membutuhkan komponen kelas dengan lifecycle yang hanya bisa berjalan di klien. Ini salah satu dari sedikit berkas konvensi yang wajib ditandai. Kalau kamu lupa, pesannya menyebut ekspor bawaannya tidak dikenali sebagai komponen, dan itu petunjuk yang agak menyesatkan.',
+        'Alasannya, error boundary membutuhkan komponen kelas dengan lifecycle yang hanya bisa berjalan di klien. Ini salah satu dari sedikit file konvensi yang wajib ditandai. Kalau kamu lupa, pesannya menyebut ekspor bawaannya tidak dikenali sebagai komponen, dan itu petunjuk yang agak menyesatkan.',
       ),
       code(
         'text',
         `
         # Satu widget rekomendasi gagal.
-        # SELURUH halaman diganti tampilan galat.
+        # SELURUH halaman diganti tampilan error.
 
         # Hanya ada error.tsx di tingkat rute.
         `,
-        { caption: 'Tidak ada batas galat per bagian.' },
+        { caption: 'Tidak ada error boundary per bagian.' },
       ),
       p(
-        'Tidak ada error tambahan, dan yang rusak adalah cakupannya. Berkas `error.tsx` menangkap seluruh galat di rute itu, sehingga kegagalan sekecil apa pun mengganti seluruh halaman. Tambahkan batas di sekitar tiap bagian yang kegagalannya masih menyisakan halaman yang berguna.',
+        'Tidak ada error tambahan, dan yang rusak adalah cakupannya. File `error.tsx` menangkap seluruh error di rute itu, sehingga kegagalan sekecil apa pun mengganti seluruh halaman. Tambahkan batas di sekitar tiap bagian yang kegagalannya masih menyisakan halaman yang berguna.',
       ),
       code(
         'text',
         `
-        # Galat terjadi di app/layout.tsx sendiri.
+        # Error terjadi di app/layout.tsx sendiri.
         # error.tsx tidak menangkapnya.
 
         # Yang dibutuhkan global-error.tsx, dan ia harus memuat html dan body.
         `,
-        { caption: 'Galat di layout akar berada di luar jangkauan `error.tsx`.' },
+        { caption: 'Error di layout akar berada di luar jangkauan `error.tsx`.' },
       ),
       p(
-        'Berkas `error.tsx` berada **di dalam** layout, sehingga ia tidak bisa menangkap galat dari layout itu sendiri. Untuk itu ada `global-error.tsx` yang menggantikan seluruh dokumen, dan karena itu ia wajib memuat tag `html` dan `body` sendiri. Ia jarang dibutuhkan, dan ketiadaannya berarti galat di layout akar menghasilkan halaman kosong.',
+        'File `error.tsx` berada **di dalam** layout, sehingga ia tidak bisa menangkap error dari layout itu sendiri. Untuk itu ada `global-error.tsx` yang menggantikan seluruh dokumen, dan karena itu ia wajib memuat tag `html` dan `body` sendiri. Ia jarang dibutuhkan, dan ketiadaannya berarti error di layout akar menghasilkan halaman kosong.',
       ),
       code(
         'text',
@@ -5055,10 +5055,10 @@ export const lessons: LessonDraft[] = [
         #   at ambilProduk (/src/lib/db.ts:42)"
         # Bocor ke pengguna kalau tidak sengaja terbawa ke produksi.
         `,
-        { caption: 'Pesan galat asli ditampilkan ke pengguna.' },
+        { caption: 'Pesan error asli ditampilkan ke pengguna.' },
       ),
       p(
-        'Di produksi Next.js sudah menggantinya dengan pesan umum dan `digest`, sehingga risikonya berkurang. Yang tetap berbahaya adalah kebiasaannya, sebab pesan galat yang kamu lempar sendiri **tidak** disembunyikan. Melempar `new Error(\`Kueri gagal: ${sql}\`)` berarti kuerinya bisa sampai ke pengguna. Tampilkan pesan yang kamu tulis untuk pengguna, dan simpan detailnya di log.',
+        'Di produksi Next.js sudah menggantinya dengan pesan umum dan `digest`, sehingga risikonya berkurang. Yang tetap berbahaya adalah kebiasaannya, sebab pesan error yang kamu lempar sendiri **tidak** disembunyikan. Melempar `new Error(\`Kueri gagal: ${sql}\`)` berarti kuerinya bisa sampai ke pengguna. Tampilkan pesan yang kamu tulis untuk pengguna, dan simpan detailnya di log.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -5074,7 +5074,7 @@ export const lessons: LessonDraft[] = [
             'Tambahkan batas di sekitar tiap bagian yang boleh gagal',
           ],
           [
-            'Galat di layout akar menghasilkan halaman kosong',
+            'Error di layout akar menghasilkan halaman kosong',
             '`error.tsx` tidak menjangkau layout akar',
             'Tambahkan `global-error.tsx` yang memuat `html` dan `body`',
           ],
@@ -5093,19 +5093,19 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Penanganan galat sering dipasang sebagai formalitas di satu tempat, dan di situ ia memberi manfaat paling sedikit.',
+        'Penanganan error sering dipasang sebagai formalitas di satu tempat, dan di situ ia memberi manfaat paling sedikit.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
             'Hanya memasang `error.tsx` di tingkat rute',
-            'Semua galat tertangkap',
+            'Semua error tertangkap',
             'Kegagalan sekecil apa pun mengganti seluruh halaman. Tambahkan batas per bagian',
           ],
           [
             'Melupakan `use client` pada `error.tsx`',
-            'Konsisten dengan berkas lain',
+            'Konsisten dengan file lain',
             'Ia wajib Client Component. Tanpa itu buildnya gagal',
           ],
           [
@@ -5119,19 +5119,19 @@ export const lessons: LessonDraft[] = [
             'Memuat ulang menghilangkan seluruh keadaan halaman. Prop `reset` mencoba ulang bagian yang gagal saja',
           ],
           [
-            'Tidak melaporkan galat ke pemantauan',
-            'Tampilan galatnya sudah muncul',
+            'Tidak melaporkan error ke pemantauan',
+            'Tampilan error-nya sudah muncul',
             'Kamu tidak akan pernah tahu ada kegagalan. Catat di efek, beserta `digest`',
           ],
           [
-            'Memakai batas galat untuk kegagalan yang bisa diperkirakan',
+            'Memakai error boundary untuk kegagalan yang bisa diperkirakan',
             'Lebih sedikit kode',
             'Data yang tidak ditemukan lebih tepat lewat `notFound()`, dan validasi lewat keadaan biasa. Batas untuk yang tidak terduga',
           ],
         ],
       ),
       p(
-        'Baris terakhir menunjuk pembedaan yang penting. Produk yang tidak ada bukan hal yang tidak terduga melainkan keadaan yang wajar, dan `notFound()` yang memicu `not-found.tsx` jauh lebih tepat daripada melemparnya ke batas galat. Batas galat adalah jaring pengaman untuk hal yang **tidak** kamu perkirakan, dan kalau ia sering aktif itu tanda ada keadaan yang seharusnya ditangani secara eksplisit.',
+        'Baris terakhir menunjuk pembedaan yang penting. Produk yang tidak ada bukan hal yang tidak terduga melainkan keadaan yang wajar, dan `notFound()` yang memicu `not-found.tsx` jauh lebih tepat daripada melemparnya ke error boundary. Error boundary adalah jaring pengaman untuk hal yang **tidak** kamu perkirakan, dan kalau ia sering aktif itu tanda ada keadaan yang seharusnya ditangani secara eksplisit.',
       ),
       callout(
         'tip',
@@ -5155,7 +5155,7 @@ export const lessons: LessonDraft[] = [
           label: 'Error Handling',
           href: 'https://nextjs.org/docs/app/getting-started/error-handling',
           source: 'Next.js',
-          note: 'Peta lengkap error mana ditangkap berkas mana — dan mana yang harus kamu tangani sendiri.',
+          note: 'Peta lengkap error mana ditangkap file mana — dan mana yang harus kamu tangani sendiri.',
         },
         {
           label: 'ARIA: alert role',
@@ -5181,12 +5181,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'environment variable',
           meaning:
-            'Nilai konfigurasi yang datang dari **luar kode** — biasanya berkas `.env` saat pengembangan, dan disuntikkan platform saat produksi. Gunanya supaya nilai yang berbeda per lingkungan (dan yang rahasia) tidak pernah ikut tertulis di source.',
+            'Nilai konfigurasi yang datang dari **luar kode** — biasanya file `.env` saat pengembangan, dan disuntikkan platform saat produksi. Gunanya supaya nilai yang berbeda per lingkungan (dan yang rahasia) tidak pernah ikut tertulis di source.',
         },
         {
           term: '.env.local',
           meaning:
-            'Berkas tempat menaruh nilai untuk mesinmu sendiri. **Wajib** masuk `.gitignore`. Yang boleh di-commit hanya `.env.example` berisi placeholder **kosong** — bukan nilai asli "sebagai contoh", yang justru bentuk kebocoran paling sering.',
+            'File tempat menaruh nilai untuk mesinmu sendiri. **Wajib** masuk `.gitignore`. Yang boleh di-commit hanya `.env.example` berisi placeholder **kosong** — bukan nilai asli "sebagai contoh", yang justru bentuk kebocoran paling sering.',
         },
         {
           term: 'NEXT_PUBLIC_',
@@ -5201,7 +5201,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'server-only',
           meaning:
-            'Paket yang membuat **build gagal** kalau sebuah berkas terimpor dari komponen klien. Nilainya: ia mengubah kesalahan diam menjadi kegagalan yang terlihat. Pasangannya `client-only` mencegah modul yang butuh `window` terimpor di server.',
+            'Paket yang membuat **build gagal** kalau sebuah file terimpor dari komponen klien. Nilainya: ia mengubah kesalahan diam menjadi kegagalan yang terlihat. Pasangannya `client-only` mencegah modul yang butuh `window` terimpor di server.',
         },
         {
           term: 'fail loudly saat boot',
@@ -5235,7 +5235,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Satu prefiks memisahkan dua dunia yang sangat berbeda, dan tidak ada mekanisme lain yang mengaturnya. Dua baris pertama tetap tinggal di server, karena nilainya dibaca saat kode server berjalan dan **tidak pernah** ikut ke berkas JavaScript yang diunduh browser. Baris terakhir sebaliknya ditanam langsung ke dalam bundle saat build, jadi bukan diambil saat berjalan melainkan **disalin ke dalam kodenya**. Itu sebabnya nilainya bisa dibaca siapa pun yang membuka DevTools, dan itu pula sebabnya mengubahnya menuntut build ulang. Perhatikan komentar `.gitignore` di baris pertama, sebab berkas ini menyimpan rahasia sungguhan sehingga tidak boleh masuk repositori. Seperti disebut di kotak istilah, rahasia yang pernah ter-push harus dianggap bocor dan dirotasi, bukan sekadar dihapus dari riwayat.',
+        'Satu prefiks memisahkan dua dunia yang sangat berbeda, dan tidak ada mekanisme lain yang mengaturnya. Dua baris pertama tetap tinggal di server, karena nilainya dibaca saat kode server berjalan dan **tidak pernah** ikut ke file JavaScript yang diunduh browser. Baris terakhir sebaliknya ditanam langsung ke dalam bundle saat build, jadi bukan diambil saat berjalan melainkan **disalin ke dalam kodenya**. Itu sebabnya nilainya bisa dibaca siapa pun yang membuka DevTools, dan itu pula sebabnya mengubahnya menuntut build ulang. Perhatikan komentar `.gitignore` di baris pertama, sebab file ini menyimpan rahasia sungguhan sehingga tidak boleh masuk repositori. Seperti disebut di kotak istilah, rahasia yang pernah ter-push harus dianggap bocor dan dirotasi, bukan sekadar dihapus dari riwayat.',
       ),
       callout(
         'danger',
@@ -5246,7 +5246,7 @@ export const lessons: LessonDraft[] = [
       h2('Tiga jalur kebocoran'),
       ol(
         '**Prefiks salah.** `NEXT_PUBLIC_API_SECRET` — namanya saja sudah kontradiksi, tapi ini benar-benar sering terjadi.',
-        '**Rahasia dipakai di Client Component.** Berkas ber-`"use client"` yang membaca `process.env.API_SECRET` akan mendapat `undefined` — dan orang sering "memperbaikinya" dengan menambahkan `NEXT_PUBLIC_`.',
+        '**Rahasia dipakai di Client Component.** File ber-`"use client"` yang membaca `process.env.API_SECRET` akan mendapat `undefined` — dan orang sering "memperbaikinya" dengan menambahkan `NEXT_PUBLIC_`.',
         '**Objek server dioper sebagai props.** Satu `<Klien user={user} />` dengan `user` mentah dari database mengirim seluruh barisnya ke browser lewat payload RSC.',
       ),
 
@@ -5255,7 +5255,7 @@ export const lessons: LessonDraft[] = [
         'ts',
         `
         // src/lib/db.ts
-        import 'server-only';   // build GAGAL kalau berkas ini terimpor komponen klien
+        import 'server-only';   // build GAGAL kalau file ini terimpor komponen klien
 
         export const db = buatKoneksi(process.env.DATABASE_URL!);
         `,
@@ -5286,7 +5286,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Checklist sebelum menyimpan'),
       ul(
-        '`.env`, `.env.local`, dan berkas kunci ada di `.gitignore`.',
+        '`.env`, `.env.local`, dan file kunci ada di `.gitignore`.',
         'Yang di-commit hanya `.env.example` berisi placeholder **kosong** — bukan nilai asli "sebagai contoh".',
         'Tidak ada rahasia asli di belakang `NEXT_PUBLIC_`.',
         'Tidak ada rahasia yang di-`console.log`, termasuk saat debug.',
@@ -5300,21 +5300,21 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Kunci API layanan pembayaran disimpan di variabel bernama `NEXT_PUBLIC_KUNCI_PEMBAYARAN` supaya bisa dipakai di komponen mana pun tanpa error. Tiga bulan kemudian, seseorang menemukan kunci itu dengan membuka tab Network dan mencari di berkas JavaScript yang diunduh. Kunci itu ada di sana sejak hari pertama, terbaca siapa pun, dan tidak ada satu pun peringatan.',
+        'Kunci API layanan pembayaran disimpan di variabel bernama `NEXT_PUBLIC_KUNCI_PEMBAYARAN` supaya bisa dipakai di komponen mana pun tanpa error. Tiga bulan kemudian, seseorang menemukan kunci itu dengan membuka tab Network dan mencari di file JavaScript yang diunduh. Kunci itu ada di sana sejak hari pertama, terbaca siapa pun, dan tidak ada satu pun peringatan.',
       ),
       p(
-        'Awalan `NEXT_PUBLIC_` bukan penanda kenyamanan melainkan **pernyataan bahwa nilainya boleh dilihat publik**. Next.js menyisipkannya langsung ke dalam bundel yang dikirim ke peramban.',
+        'Awalan `NEXT_PUBLIC_` bukan penanda kenyamanan melainkan **pernyataan bahwa nilainya boleh dilihat publik**. Next.js menyisipkannya langsung ke dalam bundel yang dikirim ke browser.',
       ),
       code(
         'text',
         `
         Aturan yang menentukan:
 
-        DATABASE_URL=postgres://...        -> HANYA di server. Tidak pernah ke peramban.
+        DATABASE_URL=postgres://...        -> HANYA di server. Tidak pernah ke browser.
         KUNCI_PEMBAYARAN=sk_live_...       -> HANYA di server.
-        NEXT_PUBLIC_URL_API=https://api... -> IKUT ke bundel peramban. Terbaca siapa pun.
+        NEXT_PUBLIC_URL_API=https://api... -> IKUT ke bundel browser. Terbaca siapa pun.
 
-        Yang berawalan NEXT_PUBLIC_ disisipkan ke dalam berkas JavaScript
+        Yang berawalan NEXT_PUBLIC_ disisipkan ke dalam file JavaScript
         saat build, dan nilainya menjadi bagian dari kode yang diunduh pengguna.
 
         Menghapus awalannya SETELAH terlanjur dibangun tidak cukup.
@@ -5326,7 +5326,7 @@ export const lessons: LessonDraft[] = [
         'ts',
         `
         // Satu tempat yang membaca dan memvalidasi seluruh konfigurasi.
-        import 'server-only';      // penjaga: modul ini TIDAK boleh sampai ke peramban
+        import 'server-only';      // penjaga: modul ini TIDAK boleh sampai ke browser
         import { z } from 'zod';
 
         const Skema = z.object({
@@ -5348,7 +5348,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/lib/konfigurasi.ts' },
       ),
       p(
-        'Impor `server-only` di baris pertama adalah penjaga yang mengubah kesalahan senyap menjadi kegagalan build. Diuji sungguhan dengan Next.js 16, mengimpor modul ini dari berkas ber-`use client` menghentikan build dengan pesan yang jelas. Tanpa itu, kesalahan mengimpornya tidak menghasilkan satu pun tanda dan seluruh isinya ikut ke bundel peramban.',
+        'Impor `server-only` di baris pertama adalah penjaga yang mengubah kesalahan senyap menjadi kegagalan build. Diuji sungguhan dengan Next.js 16, mengimpor modul ini dari file ber-`use client` menghentikan build dengan pesan yang jelas. Tanpa itu, kesalahan mengimpornya tidak menghasilkan satu pun tanda dan seluruh isinya ikut ke bundel browser.',
       ),
       p(
         'Memvalidasi dengan skema lalu melempar saat boot mengikuti aturan `backend.md` project ini, yaitu gagal cepat pada konfigurasi yang tidak lengkap. Layanan yang berhasil menyala dengan variabel yang hilang lalu gagal pada permintaan pertama jauh lebih sulit didiagnosa daripada yang menolak menyala dengan pesan yang menyebut variabel mana yang kurang.',
@@ -5356,13 +5356,13 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Berkas mana yang ikut di git:
+        File mana yang ikut di git:
 
         .env.example      -> IKUT. Berisi nama variabel dengan nilai kosong.
         .env.local        -> TIDAK. Berisi nilai sungguhan di mesin pengembang.
         .env.production   -> TIDAK, kalau berisi rahasia.
 
-        .gitignore wajib memuat .env*.local dan seluruh berkas berisi rahasia.
+        .gitignore wajib memuat .env*.local dan seluruh file berisi rahasia.
         `,
         { caption: 'Rahasia yang pernah masuk git dianggap bocor, walau commit-nya dihapus.' },
       ),
@@ -5380,7 +5380,7 @@ export const lessons: LessonDraft[] = [
         // lib/db.ts
         import 'server-only';
 
-        // Diimpor dari berkas ber-'use client':
+        // Diimpor dari file ber-'use client':
         You're importing a module that depends on "server-only". This API is only
         available in Server Components in the App Router, but you are using it in
         the Pages Router.
@@ -5401,10 +5401,10 @@ export const lessons: LessonDraft[] = [
 
         # undefined. Tidak ada error.
         `,
-        { caption: 'Variabel tanpa awalan publik tidak ada di peramban.' },
+        { caption: 'Variabel tanpa awalan publik tidak ada di browser.' },
       ),
       p(
-        'Ini justru perilaku yang benar dan sering disalahpahami sebagai bug. Variabel tanpa awalan `NEXT_PUBLIC_` memang tidak disisipkan ke bundel, sehingga nilainya `undefined` di peramban. Godaan terbesarnya adalah menambahkan awalan itu supaya errornya hilang, dan itu persis kesalahan pada cerita di awal. Pindahkan pemakaiannya ke server.',
+        'Ini justru perilaku yang benar dan sering disalahpahami sebagai bug. Variabel tanpa awalan `NEXT_PUBLIC_` memang tidak disisipkan ke bundel, sehingga nilainya `undefined` di browser. Godaan terbesarnya adalah menambahkan awalan itu supaya errornya hilang, dan itu persis kesalahan pada cerita di awal. Pindahkan pemakaiannya ke server.',
       ),
       code(
         'text',
@@ -5414,7 +5414,7 @@ export const lessons: LessonDraft[] = [
         $ grep -r "sk_live" .next/static/chunks/
         .next/static/chunks/app-a1b2c3.js:  "sk_live_abc123"
 
-        # Kuncinya ada di berkas yang diunduh setiap pengunjung.
+        # Kuncinya ada di file yang diunduh setiap pengunjung.
         `,
         { caption: 'Tidak ada error, dan rahasianya tersebar sejak build pertama.' },
       ),
@@ -5444,12 +5444,12 @@ export const lessons: LessonDraft[] = [
             'Pindahkan pemanggilannya ke server, atau lewat Server Action',
           ],
           [
-            '`process.env.X` bernilai `undefined` di peramban',
+            '`process.env.X` bernilai `undefined` di browser',
             'Variabel tanpa awalan publik memang tidak disisipkan',
             'Pindahkan pemakaiannya ke server, jangan menambah awalan publik',
           ],
           [
-            'Rahasia ditemukan di berkas bundel',
+            'Rahasia ditemukan di file bundel',
             'Diberi awalan `NEXT_PUBLIC_`',
             'Hapus awalannya, dan **rotasi** kuncinya sebab sudah tersebar',
           ],
@@ -5460,7 +5460,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Rahasia ter-commit ke git',
-            'Berkas `.env` tidak diabaikan',
+            'File `.env` tidak diabaikan',
             'Tambahkan ke `.gitignore`, dan rotasi kuncinya',
           ],
         ],
@@ -5484,7 +5484,7 @@ export const lessons: LessonDraft[] = [
             'Sampai ada yang mengimpornya, dan tidak ada satu pun peringatan',
           ],
           [
-            'Membaca `process.env` tersebar di banyak berkas',
+            'Membaca `process.env` tersebar di banyak file',
             'Lebih langsung',
             'Tidak ada satu tempat yang tahu variabel apa saja yang dibutuhkan, dan yang hilang baru ketahuan saat dipakai',
           ],
@@ -5506,19 +5506,19 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris pertama adalah kesalahan yang paling sering dan paling mahal, dan ia lahir dari niat baik. Seseorang bertemu `undefined` di peramban, mencari solusinya, menemukan bahwa awalan itu memperbaikinya, lalu memakainya tanpa tahu artinya. Awalan itu berarti nilainya boleh dilihat publik, dan tidak ada satu pun yang memeriksa apakah itu benar.',
+        'Baris pertama adalah kesalahan yang paling sering dan paling mahal, dan ia lahir dari niat baik. Seseorang bertemu `undefined` di browser, mencari solusinya, menemukan bahwa awalan itu memperbaikinya, lalu memakainya tanpa tahu artinya. Awalan itu berarti nilainya boleh dilihat publik, dan tidak ada satu pun yang memeriksa apakah itu benar.',
       ),
       callout(
         'tip',
         'Jalankan pemeriksaan ini sebelum setiap rilis',
-        'Setelah `next build`, jalankan `grep -r "sk_live\\|password\\|secret" .next/static/` untuk mencari pola rahasia di berkas yang akan diunduh pengguna. Kalau ada hasilnya, jangan rilis. Pemeriksaan sepuluh detik itu menangkap kelas kebocoran yang tidak menghasilkan satu pun error.',
+        'Setelah `next build`, jalankan `grep -r "sk_live\\|password\\|secret" .next/static/` untuk mencari pola rahasia di file yang akan diunduh pengguna. Kalau ada hasilnya, jangan rilis. Pemeriksaan sepuluh detik itu menangkap kelas kebocoran yang tidak menghasilkan satu pun error.',
       ),
       references(
         {
           label: 'Environment Variables',
           href: 'https://nextjs.org/docs/app/guides/environment-variables',
           source: 'Next.js',
-          note: 'Arti prefiks `NEXT_PUBLIC_` dan urutan pembacaan berkas `.env`.',
+          note: 'Arti prefiks `NEXT_PUBLIC_` dan urutan pembacaan file `.env`.',
         },
         {
           label: 'Keeping Server-only Code out of the Client',
@@ -5632,7 +5632,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Kelima opsi ini bukan daftar praktik baik yang bisa dipilih sebagian, sebab masing-masing menutup celah yang berbeda, dan komentarnya sudah menandai tiga yang terpenting. `httpOnly` membuat cookie **tidak bisa dibaca JavaScript sama sekali**, sehingga celah XSS tidak otomatis berarti sesi tercuri. `secure` memastikan ia hanya melintas lewat HTTPS, menutup penyadapan di jaringan bersama. `sameSite: 'lax'` mencegah cookie ikut terkirim pada permintaan yang dipicu situs lain, yaitu pertahanan dasar terhadap CSRF, dan `lax` dipilih alih-alih `strict` supaya pengguna yang mengeklik tautan ke situsmu dari tempat lain tetap dianggap masuk. `path: '/'` membuatnya berlaku di seluruh aplikasi, dan `maxAge` dalam detik memberi umur tujuh hari, sebab tanpa itu cookie hilang begitu browser ditutup.",
+        "Kelima opsi ini bukan daftar praktik baik yang bisa dipilih sebagian, sebab masing-masing menutup celah yang berbeda, dan komentarnya sudah menandai tiga yang terpenting. `httpOnly` membuat cookie **tidak bisa dibaca JavaScript sama sekali**, sehingga celah XSS tidak otomatis berarti sesi tercuri. `secure` memastikan ia hanya melintas lewat HTTPS, menutup penyadapan di jaringan bersama. `sameSite: 'lax'` mencegah cookie ikut terkirim pada permintaan yang dipicu situs lain, yaitu pertahanan dasar terhadap CSRF, dan `lax` dipilih alih-alih `strict` supaya pengguna yang mengeklik link ke situsmu dari tempat lain tetap dianggap masuk. `path: '/'` membuatnya berlaku di seluruh aplikasi, dan `maxAge` dalam detik memberi umur tujuh hari, sebab tanpa itu cookie hilang begitu browser ditutup.",
       ),
       callout(
         'danger',
@@ -5730,7 +5730,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Halaman admin dilindungi middleware yang memeriksa cookie sesi. Seorang penguji keamanan membuka console peramban, mengetik satu baris yang menyetel cookie bernama `sesi` berisi teks acak, lalu membuka halaman admin dan berhasil masuk. Middleware memeriksa bahwa cookienya **ada**, bukan bahwa isinya sah.',
+        'Halaman admin dilindungi middleware yang memeriksa cookie sesi. Seorang penguji keamanan membuka console browser, mengetik satu baris yang menyetel cookie bernama `sesi` berisi teks acak, lalu membuka halaman admin dan berhasil masuk. Middleware memeriksa bahwa cookienya **ada**, bukan bahwa isinya sah.',
       ),
       p(
         'Autentikasi di App Router punya tiga lapisan, dan mengandalkan satu saja selalu meninggalkan celah.',
@@ -5762,7 +5762,7 @@ export const lessons: LessonDraft[] = [
             const isi = await verifikasiToken(token);
 
             // Periksa pencabutan. Token yang sah bisa saja sudah dicabut
-            // karena keluar, ganti sandi, atau akun dinonaktifkan.
+            // karena keluar, ganti password, atau akun dinonaktifkan.
             const sesi = await db.sesi.findUnique({ where: { id: isi.sesiId } });
             if (!sesi || sesi.dicabutPada) return null;
 
@@ -5785,7 +5785,7 @@ export const lessons: LessonDraft[] = [
         'Pembungkusan dengan `cache` dari React menyelesaikan masalah yang muncul begitu pemeriksaan sesi dipakai di banyak tempat. Tanpa itu, halaman yang memeriksanya di layout, di halaman, dan di tiga komponen akan menjalankan verifikasi lima kali termasuk lima kueri database. Dengan itu, hanya sekali per render dan sisanya memakai hasil yang sama.',
       ),
       p(
-        'Pemeriksaan pencabutan adalah bagian yang sering dilewatkan. Token yang tanda tangannya sah dan belum kedaluwarsa bisa saja sudah tidak berlaku, misalnya karena penggunanya keluar, mengganti kata sandi, atau akunnya dinonaktifkan. Tanpa memeriksanya, seseorang yang tokennya tersalin tetap bisa masuk sampai token itu kedaluwarsa sendiri.',
+        'Pemeriksaan pencabutan adalah bagian yang sering dilewatkan. Token yang tanda tangannya sah dan belum kedaluwarsa bisa saja sudah tidak berlaku, misalnya karena penggunanya keluar, mengganti password, atau akunnya dinonaktifkan. Tanpa memeriksanya, seseorang yang tokennya tersalin tetap bisa masuk sampai token itu kedaluwarsa sendiri.',
       ),
       code(
         'ts',
@@ -5830,7 +5830,7 @@ export const lessons: LessonDraft[] = [
         'text',
         `
         # Middleware memeriksa keberadaan cookie 'sesi'.
-        # Di console peramban: document.cookie = 'sesi=apasaja';
+        # Di console browser: document.cookie = 'sesi=apasaja';
 
         # Halaman admin terbuka. Tidak ada error.
         `,
@@ -5957,7 +5957,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Materi ini punya kelanjutan yang jauh lebih dalam',
-        'Yang dibahas di sini hanya sisi integrasi dengan App Router. Hashing kata sandi, rotasi token, pembatasan percobaan masuk, MFA, dan OAuth semuanya dibahas di Kategori Keamanan Fullstack. Seluruh keputusan di sub-bab ini bertumpu pada lapisan itu dikerjakan dengan benar.',
+        'Yang dibahas di sini hanya sisi integrasi dengan App Router. Hashing password, rotasi token, pembatasan percobaan masuk, MFA, dan OAuth semuanya dibahas di Kategori Keamanan Fullstack. Seluruh keputusan di sub-bab ini bertumpu pada lapisan itu dikerjakan dengan benar.',
       ),
       references(
         {
@@ -6085,7 +6085,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Tidak ada rahasia di bundle',
-          body: 'Periksa tidak ada rahasia asli di belakang `NEXT_PUBLIC_`, tidak ada yang ter-`console.log`, dan tidak ada berkas `.env` yang ikut ter-commit.',
+          body: 'Periksa tidak ada rahasia asli di belakang `NEXT_PUBLIC_`, tidak ada yang ter-`console.log`, dan tidak ada file `.env` yang ikut ter-commit.',
         },
         {
           title: 'Header keamanan terpasang',
@@ -6113,7 +6113,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Dua perintah ini harus dijalankan **berurutan dan bersama-sama**, sebab `npm run start` menyajikan hasil build terakhir, jadi menjalankannya tanpa build ulang hanya menampilkan versi lama. Yang kamu uji di sini bukan fiturnya melainkan **mode produksinya**, sebab kode sudah diminifikasi, penanganan error sudah menyamarkan detail internal, dan halaman statis sudah benar-benar dibuat sebagai berkas. Seperti disebut di kotak berikut, tiga kategori bug hanya bisa muncul di mode ini, yaitu hydration mismatch yang di development hanya berupa peringatan, variabel environment yang ternyata tidak terbaca saat build, dan rute yang ternyata dinamis padahal kamu mengira statis. Sepuluh menit menjalankan ini jauh lebih murah daripada menemukan ketiganya setelah deploy.',
+        'Dua perintah ini harus dijalankan **berurutan dan bersama-sama**, sebab `npm run start` menyajikan hasil build terakhir, jadi menjalankannya tanpa build ulang hanya menampilkan versi lama. Yang kamu uji di sini bukan fiturnya melainkan **mode produksinya**, sebab kode sudah diminifikasi, penanganan error sudah menyamarkan detail internal, dan halaman statis sudah benar-benar dibuat sebagai file. Seperti disebut di kotak berikut, tiga kategori bug hanya bisa muncul di mode ini, yaitu hydration mismatch yang di development hanya berupa peringatan, variabel environment yang ternyata tidak terbaca saat build, dan rute yang ternyata dinamis padahal kamu mengira statis. Sepuluh menit menjalankan ini jauh lebih murah daripada menemukan ketiganya setelah deploy.',
       ),
       callout(
         'warning',
@@ -6142,7 +6142,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Aplikasi berjalan lancar di komputer pengembang dan gagal saat dinaikkan ke produksi. Halaman yang seharusnya statis ternyata dirender pada setiap permintaan sehingga biaya servernya tiga kali lipat perkiraan. Satu variabel lingkungan tidak disetel sehingga fitur pembayaran mati tanpa satu pun peringatan. Dan tidak ada seorang pun tahu ada yang salah selama enam jam, sebab tidak ada pemantauan.',
+        'Aplikasi berjalan lancar di komputer pengembang dan gagal saat dinaikkan ke produksi. Halaman yang seharusnya statis ternyata dirender pada setiap permintaan sehingga biaya servernya tiga kali lipat perkiraan. Satu environment variable tidak disetel sehingga fitur pembayaran mati tanpa satu pun peringatan. Dan tidak ada seorang pun tahu ada yang salah selama enam jam, sebab tidak ada pemantauan.',
       ),
       p(
         'Ketiganya bisa ditangkap sebelum rilis. Keluaran `next build` adalah alat diagnosa yang paling sering diabaikan.',
@@ -6185,7 +6185,7 @@ export const lessons: LessonDraft[] = [
 
         Lalu periksa hal yang HANYA terlihat di mode produksi:
         - Perilaku cache. Mode pengembangan tidak memakai cache yang sama
-        - Pesan galat. Di produksi ia disembunyikan dan diganti digest
+        - Pesan error. Di produksi ia disembunyikan dan diganti digest
         - Ukuran bundel sungguhan
 
         Dan periksa kebocoran:
@@ -6194,7 +6194,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Menjalankan `next start` di lokal menangkap sebagian besar kejutan produksi.' },
       ),
       p(
-        'Langkah `next start` di lokal adalah yang paling sering dilewatkan dan paling banyak menangkap. Mode pengembangan berperilaku berbeda dalam banyak hal, terutama cache dan pesan galat. Masalah yang hanya muncul di produksi hampir selalu bisa direproduksi dengan menjalankan versi produksinya di komputer sendiri, dan itu jauh lebih murah daripada menemukannya setelah rilis.',
+        'Langkah `next start` di lokal adalah yang paling sering dilewatkan dan paling banyak menangkap. Mode pengembangan berperilaku berbeda dalam banyak hal, terutama cache dan pesan error. Masalah yang hanya muncul di produksi hampir selalu bisa direproduksi dengan menjalankan versi produksinya di komputer sendiri, dan itu jauh lebih murah daripada menemukannya setelah rilis.',
       ),
       code(
         'ts',
@@ -6295,7 +6295,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Fitur mati tanpa peringatan setelah rilis',
-            'Variabel lingkungan tidak divalidasi saat boot',
+            'Environment variable tidak divalidasi saat boot',
             'Validasi seluruhnya dengan skema, dan lempar saat menyala',
           ],
           [
@@ -6326,10 +6326,10 @@ export const lessons: LessonDraft[] = [
           [
             'Menguji hanya di mode pengembangan',
             'Aplikasinya sama',
-            'Cache dan pesan galat berperilaku berbeda. Jalankan `next start` di lokal',
+            'Cache dan pesan error berperilaku berbeda. Jalankan `next start` di lokal',
           ],
           [
-            'Tidak memvalidasi variabel lingkungan',
+            'Tidak memvalidasi environment variable',
             'Sudah disetel di panel hosting',
             'Satu yang terlewat membuat fitur mati tanpa peringatan. Validasi saat boot',
           ],
@@ -6445,7 +6445,7 @@ export const lessons: LessonDraft[] = [
         'URL: `/kelas/[category]/[chapter]/[lesson]`',
         'Seluruh halaman dibuat saat build (SSG), tidak ada render per permintaan.',
         'Sidebar navigasi tidak di-render ulang saat pindah antar pelajaran.',
-        'Progres belajar dari `localStorage`, tanpa ketidakcocokan hidrasi.',
+        'Progres belajar dari `localStorage`, tanpa hydration mismatch.',
         'Slug yang tidak ada menghasilkan 404 yang ramah.',
         'Bundle browser **tidak** boleh memuat isi pelajaran mana pun selain yang sedang dibuka.',
       ),
@@ -6507,7 +6507,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Komentar di baris kedua adalah bagian yang paling layak diperhatikan, sebab tes ini **menemukan dua pelanggar yang lolos dari pemeriksaan manual.** Itu bukan kebetulan, karena impor terlarang tidak menghasilkan gejala apa pun, jadi tidak ada yang memicu seseorang untuk memeriksanya. Perhatikan fungsi yang dipakai bernama `imporRuntime` dan bukan sekadar membaca seluruh teks berkas. Bentuk `import type` dihapus saat kompilasi dan tidak menambah apa pun ke bundle, jadi menandainya sebagai pelanggaran hanya akan menghasilkan gagal palsu. Dan `expect(pelanggar).toEqual([])` sengaja membandingkan dengan array kosong alih-alih memeriksa panjangnya, supaya pesan gagalnya langsung **menyebutkan berkas mana** yang bermasalah.',
+        'Komentar di baris kedua adalah bagian yang paling layak diperhatikan, sebab tes ini **menemukan dua pelanggar yang lolos dari pemeriksaan manual.** Itu bukan kebetulan, karena impor terlarang tidak menghasilkan gejala apa pun, jadi tidak ada yang memicu seseorang untuk memeriksanya. Perhatikan fungsi yang dipakai bernama `imporRuntime` dan bukan sekadar membaca seluruh teks file. Bentuk `import type` dihapus saat kompilasi dan tidak menambah apa pun ke bundle, jadi menandainya sebagai pelanggaran hanya akan menghasilkan gagal palsu. Dan `expect(pelanggar).toEqual([])` sengaja membandingkan dengan array kosong alih-alih memeriksa panjangnya, supaya pesan gagalnya langsung **menyebutkan file mana** yang bermasalah.',
       ),
       callout(
         'tip',
@@ -6538,8 +6538,8 @@ export const lessons: LessonDraft[] = [
         'Keluaran build menunjukkan rute pelajaran bertanda ● (SSG), bukan ƒ',
         '`generateMetadata` mengisi judul dan deskripsi per pelajaran',
         'Sidebar menerima proyeksi ramping sebagai prop, tidak mengimpor kurikulum',
-        '`"use client"` hanya ada di komponen daun yang benar-benar interaktif',
-        'Progres dari `localStorage` tidak menimbulkan ketidakcocokan hidrasi',
+        '`"use client"` hanya ada di leaf component yang benar-benar interaktif',
+        'Progres dari `localStorage` tidak menimbulkan hydration mismatch',
         '`not-found.tsx` dan `error.tsx` terpasang dan sudah diuji',
         '`error.tsx` menampilkan `digest`, bukan `error.message`',
         'Tidak ada rahasia di belakang `NEXT_PUBLIC_`',
@@ -6556,7 +6556,7 @@ export const lessons: LessonDraft[] = [
         'tsx',
         `
         // Server Component. Tidak ada 'use client' di sini,
-        // sehingga pustaka pemformat dan kueri database tidak ikut ke peramban.
+        // sehingga pustaka pemformat dan kueri database tidak ikut ke browser.
         import { Suspense } from 'react';
 
         export const revalidate = 3600;      // katalog disegarkan tiap jam
@@ -6637,7 +6637,7 @@ export const lessons: LessonDraft[] = [
       code(
         'tsx',
         `
-        'use client';      // HANYA berkas ini, bukan halamannya.
+        'use client';      // HANYA file ini, bukan halamannya.
 
         export function PanelFilter({ nilaiAwal }: { nilaiAwal: Filter }) {
           const params = useSearchParams();
@@ -6684,7 +6684,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Setiap keputusan di halaman ini bisa disebutkan alasannya',
-        'Halaman Server Component supaya pustaka berat tidak ikut ke peramban. Filter di alamat supaya bisa dibagikan. `PanelFilter` Client Component supaya ketikan terasa seketika. Dua Suspense terpisah supaya rekomendasi yang lambat tidak menahan hasil. Batas galat hanya di rekomendasi sebab hanya bagian itu yang boleh gagal. Kalau ada keputusan yang tidak bisa kamu sebutkan alasannya, itu tempat yang layak diperiksa ulang.',
+        'Halaman Server Component supaya pustaka berat tidak ikut ke browser. Filter di alamat supaya bisa dibagikan. `PanelFilter` Client Component supaya ketikan terasa seketika. Dua Suspense terpisah supaya rekomendasi yang lambat tidak menahan hasil. Error boundary hanya di rekomendasi sebab hanya bagian itu yang boleh gagal. Kalau ada keputusan yang tidak bisa kamu sebutkan alasannya, itu tempat yang layak diperiksa ulang.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -6702,7 +6702,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan. Satu penanda merusak tiga hal sekaligus.' },
       ),
       p(
-        'Menambahkan penanda itu ke halaman merusak tiga hal sekaligus. Metadata ditolak sehingga buildnya gagal, pengambilan data pindah ke peramban sehingga pengguna melihat keadaan kosong, dan pustaka berat ikut ke bundel. Pisahkan bagian interaktifnya menjadi komponen kecil seperti `PanelFilter`, dan biarkan halamannya tetap Server Component.',
+        'Menambahkan penanda itu ke halaman merusak tiga hal sekaligus. Metadata ditolak sehingga buildnya gagal, pengambilan data pindah ke browser sehingga pengguna melihat keadaan kosong, dan pustaka berat ikut ke bundel. Pisahkan bagian interaktifnya menjadi komponen kecil seperti `PanelFilter`, dan biarkan halamannya tetap Server Component.',
       ),
       code(
         'text',
@@ -6794,7 +6794,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menambahkan `use client` ke halaman supaya bisa pakai hook',
             'Errornya hilang',
-            'Metadata ditolak, pengambilan data pindah ke peramban, dan pustaka berat ikut ke bundel',
+            'Metadata ditolak, pengambilan data pindah ke browser, dan pustaka berat ikut ke bundel',
           ],
           [
             'Menunggu seluruh data di komponen halaman',
@@ -6804,7 +6804,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menyimpan filter di `useState`',
             'Itu kan state',
-            'Tautan tidak bisa dibagikan, muat ulang mengosongkan pilihan, dan tombol kembali tidak bekerja',
+            'Link tidak bisa dibagikan, muat ulang mengosongkan pilihan, dan tombol kembali tidak bekerja',
           ],
           [
             'Memercayai nilai dari `searchParams`',
@@ -6812,7 +6812,7 @@ export const lessons: LessonDraft[] = [
             'Siapa pun bisa mengetik apa saja. Validasi seperti data dari server',
           ],
           [
-            'Membungkus seluruh halaman dengan satu batas galat',
+            'Membungkus seluruh halaman dengan satu error boundary',
             'Semua kegagalan tertangkap',
             'Rekomendasi yang gagal menjatuhkan halaman yang sembilan puluh persennya masih berguna',
           ],
@@ -6824,7 +6824,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir adalah kebiasaan yang menangkap sebagian besar masalah di sub-bab ini dalam lima menit. Jalankan `next build`, baca tabel rutenya, lalu jalankan `next start` dan buka halamannya dengan pembatas jaringan aktif. Periksa View Source untuk memastikan isinya benar-benar dari server, salin alamatnya ke tab baru untuk memastikan filternya terbawa, dan matikan satu layanan untuk memastikan batas galatnya bekerja.',
+        'Baris terakhir adalah kebiasaan yang menangkap sebagian besar masalah di sub-bab ini dalam lima menit. Jalankan `next build`, baca tabel rutenya, lalu jalankan `next start` dan buka halamannya dengan network throttling aktif. Periksa View Source untuk memastikan isinya benar-benar dari server, salin alamatnya ke tab baru untuk memastikan filternya terbawa, dan matikan satu layanan untuk memastikan error boundary-nya bekerja.',
       ),
       callout(
         'info',

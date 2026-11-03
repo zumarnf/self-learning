@@ -34,17 +34,17 @@ export const lessons: LessonDraft[] = [
         {
           term: 'container',
           meaning:
-            'Proses yang berjalan terpisah dari sisa sistem, dengan sistem berkas, jaringan, dan daftar proses sendiri, tetapi tetap memakai kernel mesin induknya. Perbedaan itulah yang membuatnya ringan. Yang ia selesaikan adalah masalah "di komputer saya jalan", sebab yang dipindahkan bukan hanya kodemu melainkan seluruh lingkungan tempat ia berjalan.',
+            'Proses yang berjalan terpisah dari sisa sistem, dengan file system, jaringan, dan daftar proses sendiri, tetapi tetap memakai kernel mesin induknya. Perbedaan itulah yang membuatnya ringan. Yang ia selesaikan adalah masalah "di komputer saya jalan", sebab yang dipindahkan bukan hanya kodemu melainkan seluruh lingkungan tempat ia berjalan.',
         },
         {
           term: 'image',
           meaning:
-            'Cetakan container yang berisi sistem berkas beserta metadata cara menjalankannya. Sifatnya hanya-baca dan tidak berubah. Satu image bisa menjalankan banyak container sekaligus, seperti satu kelas menghasilkan banyak objek.',
+            'Cetakan container yang berisi file system beserta metadata cara menjalankannya. Sifatnya hanya-baca dan tidak berubah. Satu image bisa menjalankan banyak container sekaligus, seperti satu kelas menghasilkan banyak objek.',
         },
         {
           term: 'layer (lapisan)',
           meaning:
-            'Potongan perubahan sistem berkas yang dihasilkan tiap instruksi di `Dockerfile`, ditumpuk membentuk image. Lapisan yang tidak berubah dipakai ulang dari cache, dan itulah kenapa urutan instruksi sangat menentukan lama build. Lapisan juga bersifat menumpuk, sehingga berkas yang dihapus di lapisan atas tetap ada di lapisan bawah dan tetap bisa diambil.',
+            'Potongan perubahan file system yang dihasilkan tiap instruksi di `Dockerfile`, ditumpuk membentuk image. Lapisan yang tidak berubah dipakai ulang dari cache, dan itulah kenapa urutan instruksi sangat menentukan lama build. Lapisan juga bersifat menumpuk, sehingga file yang dihapus di lapisan atas tetap ada di lapisan bawah dan tetap bisa diambil.',
         },
         {
           term: 'virtual machine (VM)',
@@ -64,7 +64,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'volume',
           meaning:
-            'Penyimpanan yang hidupnya terpisah dari container, dipakai untuk data yang harus bertahan saat container dibuat ulang. Tanpa volume, seluruh perubahan sistem berkas di dalam container hilang begitu ia dihapus.',
+            'Penyimpanan yang hidupnya terpisah dari container, dipakai untuk data yang harus bertahan saat container dibuat ulang. Tanpa volume, seluruh perubahan file system di dalam container hilang begitu ia dihapus.',
         },
         {
           term: 'stateless',
@@ -90,7 +90,7 @@ export const lessons: LessonDraft[] = [
         'Satu lapisan lagi yang harus dipahami saat mendiagnosis masalah.',
         'Ukuran image dan waktu build yang harus dikelola.',
         'Image dasar juga punya kerentanan yang perlu diperbarui.',
-        'Jaringan, volume, dan izin berkas jadi hal yang perlu dipikirkan.',
+        'Jaringan, volume, dan izin file jadi hal yang perlu dipikirkan.',
         'Untuk produksi berskala, biasanya menyeret orkestrator — dan itu lapisan lagi.',
       ),
       callout(
@@ -121,7 +121,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Container bersifat sementara — apa pun di dalamnya hilang saat ia diganti',
-        'Berkas yang ditulis ke sistem berkas container lenyap saat container dibuat ulang, dan itu terjadi setiap deploy. Unggahan pengguna, log, dan data database **wajib** berada di volume atau di layanan eksternal.',
+        'File yang ditulis ke file system container lenyap saat container dibuat ulang, dan itu terjadi setiap deploy. Unggahan pengguna, log, dan data database **wajib** berada di volume atau di layanan eksternal.',
       ),
       h2('Studi kasus di project nyata'),
       p(
@@ -147,7 +147,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Yang dibawa container bukan hanya versi runtime. Ia membawa pustaka sistem, lokal, zona waktu, dan letak berkas, dan justru hal-hal itulah yang paling sering berbeda tanpa disadari.',
+        'Yang dibawa container bukan hanya versi runtime. Ia membawa pustaka sistem, lokal, zona waktu, dan letak file, dan justru hal-hal itulah yang paling sering berbeda tanpa disadari.',
       ),
       code(
         'text',
@@ -159,7 +159,7 @@ export const lessons: LessonDraft[] = [
           lokal dan zona waktu     urutan sortir, format tanggal
           alat baris perintah      versi openssl, curl, imagemagick
           peka huruf besar kecil   macOS tidak, Linux ya
-          letak dan izin berkas
+          letak dan izin file
 
         Yang TIDAK dibawa, dan tetap harus diurus terpisah:
 
@@ -208,18 +208,18 @@ export const lessons: LessonDraft[] = [
                dibuat ulang. Data harus berada di VOLUME atau di
                layanan terpisah.
 
-          "Berkas yang diunggah kadang tidak ditemukan"
-            -> Berkas tersimpan di disk satu container, sementara
+          "File yang diunggah kadang tidak ditemukan"
+            -> File tersimpan di disk satu container, sementara
                permintaan berikutnya mendarat di container lain.
 
           "Log saya hilang"
             -> Tulis log ke stdout, biarkan platform yang
-               mengumpulkannya. Jangan menulis ke berkas di dalam
+               mengumpulkannya. Jangan menulis ke file di dalam
                container.
         `,
       ),
       p(
-        'Kelas kedua muncul saat container berhenti, dan kode keluarnya memberi tahu penyebabnya bila dibaca.',
+        'Kelas kedua muncul saat container berhenti, dan exit code-nya memberi tahu penyebabnya bila dibaca.',
       ),
       code(
         'text',
@@ -228,12 +228,12 @@ export const lessons: LessonDraft[] = [
 
           api-1 exited with code 137
 
-        Kode keluar yang perlu dikenali:
+        Exit code yang perlu dikenali:
 
           0    berhenti normal
           1    aplikasinya sendiri gagal, baca lognya
           125  perintah docker-nya yang salah
-          126  berkasnya ada, tidak bisa dieksekusi (izin atau format)
+          126  file-nya ada, tidak bisa dieksekusi (izin atau format)
           127  perintahnya TIDAK ADA di dalam image
           137  dihentikan SIGKILL — dimatikan paksa, atau kehabisan memori
           139  segmentation fault
@@ -253,7 +253,7 @@ export const lessons: LessonDraft[] = [
         KESALAHAN LAIN yang gejalanya menyesatkan:
 
           exec /app/start.sh: no such file or directory
-            -> sering BUKAN berkasnya yang hilang, melainkan barisnya
+            -> sering BUKAN file-nya yang hilang, melainkan barisnya
                berakhiran CRLF. Kernel membaca "#!/bin/sh\\r" sebagai
                nama penerjemah yang tidak ada.
 
@@ -279,7 +279,7 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Menyimpan data di dalam container',
-            'Toh berkasnya ada di sana',
+            'Toh file-nya ada di sana',
             'Lapisan tulis container hilang saat dibuat ulang. Data harus di volume atau layanan terpisah',
           ],
           [
@@ -288,7 +288,7 @@ export const lessons: LessonDraft[] = [
             'Di dalam container, itu berarti container itu sendiri. Harus `0.0.0.0` agar bisa dijangkau',
           ],
           [
-            'Menulis log ke berkas di dalam container',
+            'Menulis log ke file di dalam container',
             'Supaya rapi',
             'Lognya ikut hilang. Tulis ke stdout, biarkan platform yang mengumpulkan',
           ],
@@ -303,7 +303,7 @@ export const lessons: LessonDraft[] = [
             'Siapa pun yang bisa menarik image itu memegang rahasianya. Suntikkan saat menjalankan',
           ],
           [
-            'Mengabaikan kode keluar saat container mati',
+            'Mengabaikan exit code saat container mati',
             'Yang penting lognya dibaca',
             'Diamati, `137` berarti dimatikan paksa atau kehabisan memori, dan `127` berarti perintahnya tidak ada di image',
           ],
@@ -345,7 +345,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Dockerfile',
           meaning:
-            'Berkas teks berisi instruksi langkah demi langkah untuk membangun sebuah image. Namanya ditulis persis begitu tanpa ekstensi. Tiap instruksi menghasilkan satu lapisan, sehingga urutannya berpengaruh langsung pada seberapa sering cache bisa dipakai ulang.',
+            'File teks berisi instruksi langkah demi langkah untuk membangun sebuah image. Namanya ditulis persis begitu tanpa ekstensi. Tiap instruksi menghasilkan satu lapisan, sehingga urutannya berpengaruh langsung pada seberapa sering cache bisa dipakai ulang.',
         },
         {
           term: 'FROM',
@@ -360,7 +360,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'COPY',
           meaning:
-            'Instruksi yang menyalin berkas dari konteks build ke dalam image. Menyalin `package.json` lebih dulu lalu memasang dependensi, baru menyalin sisa kode, membuat lapisan dependensi tetap tersimpan di cache selama daftar dependensinya tidak berubah.',
+            'Instruksi yang menyalin file dari konteks build ke dalam image. Menyalin `package.json` lebih dulu lalu memasang dependensi, baru menyalin sisa kode, membuat lapisan dependensi tetap tersimpan di cache selama daftar dependensinya tidak berubah.',
         },
         {
           term: 'CMD dan ENTRYPOINT',
@@ -375,12 +375,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'build context',
           meaning:
-            'Kumpulan berkas yang dikirim ke proses build dan bisa disalin dengan `COPY`. Seluruh isinya dikirim lebih dulu, jadi folder besar yang tidak diperlukan memperlambat build meski tidak pernah disalin.',
+            'Kumpulan file yang dikirim ke proses build dan bisa disalin dengan `COPY`. Seluruh isinya dikirim lebih dulu, jadi folder besar yang tidak diperlukan memperlambat build meski tidak pernah disalin.',
         },
         {
           term: 'ENV',
           meaning:
-            'Instruksi yang menetapkan variabel lingkungan di dalam image. Nilainya ikut tersimpan di image dan terbaca siapa pun yang memeriksanya, sehingga rahasia tidak boleh ditaruh di sini. Menyetel `ENV NODE_ENV=production` terlalu awal juga membuat pemasangan dependensi melewatkan `devDependencies` yang masih dibutuhkan tahap build.',
+            'Instruksi yang menetapkan environment variable di dalam image. Nilainya ikut tersimpan di image dan terbaca siapa pun yang memeriksanya, sehingga rahasia tidak boleh ditaruh di sini. Menyetel `ENV NODE_ENV=production` terlalu awal juga membuat pemasangan dependensi melewatkan `devDependencies` yang masih dibutuhkan tahap build.',
         },
       ),
 
@@ -428,13 +428,13 @@ export const lessons: LessonDraft[] = [
         { filename: 'Dockerfile' },
       ),
       p(
-        'Berkas ini punya tiga `FROM`, dan itulah yang disebut **multi-stage**, sebab tiap `FROM` memulai image baru dari nol, dan hanya tahap terakhir yang benar-benar dikirim. Tahap `deps` dan `builder` boleh berisi apa saja, entah compiler, devDependencies, atau berkas sumber, karena semuanya ditinggalkan. Yang ikut ke tahap `runner` hanya yang disalin eksplisit lewat `COPY --from=`.',
+        'File ini punya tiga `FROM`, dan itulah yang disebut **multi-stage**, sebab tiap `FROM` memulai image baru dari nol, dan hanya tahap terakhir yang benar-benar dikirim. Tahap `deps` dan `builder` boleh berisi apa saja, entah compiler, devDependencies, atau file sumber, karena semuanya ditinggalkan. Yang ikut ke tahap `runner` hanya yang disalin eksplisit lewat `COPY --from=`.',
       ),
       p(
         'Perhatikan tahap `deps` menyalin **hanya** `package.json` dan `package-lock.json` sebelum menjalankan `npm ci`. Docker menyimpan hasil tiap baris sebagai layer dan memakainya ulang selama masukannya tidak berubah; kalau `COPY . .` diletakkan di atas `npm ci`, satu perubahan huruf di README sudah membatalkan cache dan memasang ulang seluruh dependency. Perbandingan di bawah menunjukkan selisihnya secara konkret.',
       ),
       p(
-        'Dua baris di tahap `runner` menutup dua risiko berbeda. `RUN addgroup … && adduser …` diikuti `USER nextjs` membuat proses berjalan sebagai pengguna biasa, bukan root — dan `--chown=nextjs:nodejs` pada tiap `COPY` memastikan berkasnya memang bisa dibaca pengguna itu. Sementara `ENV NODE_ENV=production` memberi tahu Next.js dan library lain untuk mematikan mode pengembangan; melewatkannya membuat image produksi berjalan dengan perilaku dev yang lebih lambat dan lebih cerewet.',
+        'Dua baris di tahap `runner` menutup dua risiko berbeda. `RUN addgroup … && adduser …` diikuti `USER nextjs` membuat proses berjalan sebagai pengguna biasa, bukan root — dan `--chown=nextjs:nodejs` pada tiap `COPY` memastikan file-nya memang bisa dibaca pengguna itu. Sementara `ENV NODE_ENV=production` memberi tahu Next.js dan library lain untuk mematikan mode pengembangan; melewatkannya membuat image produksi berjalan dengan perilaku dev yang lebih lambat dan lebih cerewet.',
       ),
       callout(
         'danger',
@@ -478,7 +478,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Kedua kolom memasang dependency yang sama persis; yang berbeda hanya **urutan dua baris**. Di kiri, `COPY . .` mendahului `RUN npm ci`, sehingga masukan layer itu adalah seluruh isi repositori — berubah satu berkas apa pun, layernya batal dan `npm ci` berjalan lagi. Di kanan, masukan layer `npm ci` hanya `package*.json`, yang jarang berubah.',
+        'Kedua kolom memasang dependency yang sama persis; yang berbeda hanya **urutan dua baris**. Di kiri, `COPY . .` mendahului `RUN npm ci`, sehingga masukan layer itu adalah seluruh isi repositori — berubah satu file apa pun, layernya batal dan `npm ci` berjalan lagi. Di kanan, masukan layer `npm ci` hanya `package*.json`, yang jarang berubah.',
       ),
       p(
         'Angka 3 menit versus 20 detik itu adalah selisih per build, dan build terjadi setiap kali kamu push. Yang perlu diingat sebagai aturan umum: **letakkan yang paling jarang berubah di atas, yang paling sering berubah di bawah**. Docker membatalkan cache secara berantai — begitu satu layer batal, semua layer di bawahnya ikut dibangun ulang, sehingga urutan menentukan berapa banyak pekerjaan yang terbuang.',
@@ -516,15 +516,15 @@ export const lessons: LessonDraft[] = [
         'Polanya sama dengan versi Node, dengan istilah PHP. `COPY composer.json composer.lock ./` lalu `composer install` mendahului `COPY . .` untuk alasan cache yang identik. Flag `--no-scripts --no-autoloader` di baris itu penting: tanpa keduanya, Composer mencoba membangun autoloader padahal kode aplikasinya **belum** disalin — karena itu `composer dump-autoload --optimize` dijalankan terpisah setelah `COPY . .`.',
       ),
       p(
-        'Baris `docker-php-ext-install pdo_pgsql intl opcache` memasang ekstensi yang tidak ikut di image dasar. `pdo_pgsql` dibutuhkan untuk berbicara dengan PostgreSQL, `intl` untuk format tanggal dan angka per-lokal, dan `opcache` menyimpan bytecode PHP di memori — tanpa yang terakhir, setiap permintaan mengurai ulang seluruh berkas PHP, dan bedanya terasa besar di produksi.',
+        'Baris `docker-php-ext-install pdo_pgsql intl opcache` memasang ekstensi yang tidak ikut di image dasar. `pdo_pgsql` dibutuhkan untuk berbicara dengan PostgreSQL, `intl` untuk format tanggal dan angka per-lokal, dan `opcache` menyimpan bytecode PHP di memori — tanpa yang terakhir, setiap permintaan mengurai ulang seluruh file PHP, dan bedanya terasa besar di produksi.',
       ),
       p(
-        '`chown -R www-data:www-data storage bootstrap/cache` hanya menyentuh **dua** direktori, bukan seluruh `/var/www`. Itu disengaja: hanya kedua folder itu yang benar-benar ditulis Laravel saat berjalan (log, cache, sesi, berkas terkompilasi). Sisanya tetap milik root dan hanya bisa dibaca — sehingga celah yang memungkinkan penulisan berkas tidak bisa menimpa kode aplikasimu sendiri.',
+        '`chown -R www-data:www-data storage bootstrap/cache` hanya menyentuh **dua** direktori, bukan seluruh `/var/www`. Itu disengaja: hanya kedua folder itu yang benar-benar ditulis Laravel saat berjalan (log, cache, sesi, file terkompilasi). Sisanya tetap milik root dan hanya bisa dibaca — sehingga celah yang memungkinkan penulisan file tidak bisa menimpa kode aplikasimu sendiri.',
       ),
       callout(
         'danger',
         'Jangan pernah menyalin `.env` ke dalam image',
-        'Layer image bersifat permanen — menghapus berkasnya di layer berikutnya **tidak** menghapusnya dari image, dan ia bisa diekstrak siapa pun yang bisa menarik image itu. Rahasia disuntikkan saat runtime lewat environment atau secrets manager.',
+        'Layer image bersifat permanen — menghapus file-nya di layer berikutnya **tidak** menghapusnya dari image, dan ia bisa diekstrak siapa pun yang bisa menarik image itu. Rahasia disuntikkan saat runtime lewat environment atau secrets manager.',
       ),
 
       h2('Rahasia saat build'),
@@ -543,10 +543,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kedua potongan itu satu pasangan: baris pertama di dalam `Dockerfile`, baris kedua adalah perintah yang menjalankannya. `--mount=type=secret,id=npmrc` memasang berkas rahasia ke `/root/.npmrc` **hanya selama** perintah `npm ci` berjalan, lalu melepasnya. Karena ia tidak pernah menjadi bagian dari sistem berkas layer, ia juga tidak ikut tersimpan di image.',
+        'Kedua potongan itu satu pasangan: baris pertama di dalam `Dockerfile`, baris kedua adalah perintah yang menjalankannya. `--mount=type=secret,id=npmrc` memasang file rahasia ke `/root/.npmrc` **hanya selama** perintah `npm ci` berjalan, lalu melepasnya. Karena ia tidak pernah menjadi bagian dari file system layer, ia juga tidak ikut tersimpan di image.',
       ),
       p(
-        'Bandingkan dengan cara yang salah tetapi sering dipakai, yaitu `COPY .npmrc ./` lalu `RUN rm .npmrc`. Perintah `rm` itu membuat layer baru yang menyembunyikan berkasnya, tetapi layer sebelumnya yang berisi berkas utuh tetap ada di image dan bisa diekstrak. Nilai `id=npmrc` di kedua sisi harus sama persis, sebab itulah yang memasangkan mount di `Dockerfile` dengan berkas yang disebut `src=` di perintah build.',
+        'Bandingkan dengan cara yang salah tetapi sering dipakai, yaitu `COPY .npmrc ./` lalu `RUN rm .npmrc`. Perintah `rm` itu membuat layer baru yang menyembunyikan file-nya, tetapi layer sebelumnya yang berisi file utuh tetap ada di image dan bisa diekstrak. Nilai `id=npmrc` di kedua sisi harus sama persis, sebab itulah yang memasangkan mount di `Dockerfile` dengan file yang disebut `src=` di perintah build.',
       ),
 
       h2('Image dasar'),
@@ -710,10 +710,10 @@ export const lessons: LessonDraft[] = [
 
         1. exec /app/start.sh: no such file or directory
 
-           Berkasnya ADA. Yang salah biasanya akhiran baris CRLF,
+           File-nya ADA. Yang salah biasanya akhiran baris CRLF,
            atau bit eksekusinya belum dipasang.
            Perbaikan: COPY --chmod=755, dan pastikan git tidak
-           mengubah akhiran baris untuk berkas .sh.
+           mengubah akhiran baris untuk file .sh.
 
         2. npm ci gagal: lockfile tidak sinkron
 
@@ -778,7 +778,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Satu pemeriksaan sederhana menangkap sebagian besar baris di tabel itu, yaitu mengubah satu karakter di satu berkas sumber lalu membangun ulang. Bila `RUN npm install` ikut berjalan lagi, urutan lapisannya belum benar. Bila hasilnya jauh lebih besar daripada image dasarnya, ada yang ikut terbawa dan tidak seharusnya. Kedua pemeriksaan itu memakan waktu satu menit dan menghemat menit-menit yang terbuang pada setiap build sesudahnya.',
+        'Satu pemeriksaan sederhana menangkap sebagian besar baris di tabel itu, yaitu mengubah satu karakter di satu file sumber lalu membangun ulang. Bila `RUN npm install` ikut berjalan lagi, urutan lapisannya belum benar. Bila hasilnya jauh lebih besar daripada image dasarnya, ada yang ikut terbawa dan tidak seharusnya. Kedua pemeriksaan itu memakan waktu satu menit dan menghemat menit-menit yang terbuang pada setiap build sesudahnya.',
       ),
       references(
         {
@@ -813,37 +813,37 @@ export const lessons: LessonDraft[] = [
         {
           term: '.dockerignore',
           meaning:
-            'Berkas berisi pola nama yang dikecualikan dari konteks build. Bekerja mirip `.gitignore` tetapi untuk keperluan yang berbeda, dan keduanya perlu ada sendiri-sendiri sebab yang berbahaya di image belum tentu sama dengan yang tidak perlu masuk riwayat.',
+            'File berisi pola nama yang dikecualikan dari konteks build. Bekerja mirip `.gitignore` tetapi untuk keperluan yang berbeda, dan keduanya perlu ada sendiri-sendiri sebab yang berbahaya di image belum tentu sama dengan yang tidak perlu masuk riwayat.',
         },
         {
           term: 'konteks build',
           meaning:
-            'Seluruh berkas yang dikirim ke daemon Docker sebelum instruksi pertama dijalankan. Karena pengirimannya terjadi lebih dulu, folder seperti `node_modules/` dan `.next/` memperlambat setiap build meski tidak pernah disalin ke image.',
+            'Seluruh file yang dikirim ke daemon Docker sebelum instruksi pertama dijalankan. Karena pengirimannya terjadi lebih dulu, folder seperti `node_modules/` dan `.next/` memperlambat setiap build meski tidak pernah disalin ke image.',
         },
         {
           term: 'pola glob',
           meaning:
-            'Bentuk penulisan pola nama berkas, misalnya `*.log` untuk semua berkas log dan `**/tmp` untuk folder `tmp` di kedalaman mana pun. Tanda `!` di depan sebuah pola mengecualikan kembali berkas yang sudah terkena pola sebelumnya.',
+            'Bentuk penulisan pola nama file, misalnya `*.log` untuk semua file log dan `**/tmp` untuk folder `tmp` di kedalaman mana pun. Tanda `!` di depan sebuah pola mengecualikan kembali file yang sudah terkena pola sebelumnya.',
         },
         {
           term: 'kebocoran rahasia lewat image',
           meaning:
-            'Masuknya berkas seperti `.env` atau kunci privat ke dalam image karena tidak dikecualikan. Yang membuatnya berbahaya, siapa pun yang bisa menarik image itu bisa membacanya, dan menghapus berkasnya di instruksi berikutnya tidak menolong sebab lapisan sebelumnya tetap menyimpannya.',
+            'Masuknya file seperti `.env` atau kunci privat ke dalam image karena tidak dikecualikan. Yang membuatnya berbahaya, siapa pun yang bisa menarik image itu bisa membacanya, dan menghapus file-nya di instruksi berikutnya tidak menolong sebab lapisan sebelumnya tetap menyimpannya.',
         },
         {
           term: 'cache invalidation',
           meaning:
-            'Batalnya cache sebuah lapisan karena masukannya berubah, sehingga lapisan itu dan seluruh lapisan sesudahnya dibangun ulang. Berkas yang sering berubah dan ikut tersalin lebih awal akan membatalkan cache hampir setiap build.',
+            'Batalnya cache sebuah lapisan karena masukannya berubah, sehingga lapisan itu dan seluruh lapisan sesudahnya dibangun ulang. File yang sering berubah dan ikut tersalin lebih awal akan membatalkan cache hampir setiap build.',
         },
         {
           term: 'image bloat',
           meaning:
-            'Membengkaknya ukuran image oleh berkas yang tidak diperlukan saat menjalankan aplikasi, misalnya kode sumber, dependensi pengembangan, cache paket, dan folder `.git`. Akibatnya bukan hanya boros ruang, melainkan waktu tarik yang lebih lama pada setiap deploy dan setiap penskalaan.',
+            'Membengkaknya ukuran image oleh file yang tidak diperlukan saat menjalankan aplikasi, misalnya kode sumber, dependensi pengembangan, cache paket, dan folder `.git`. Akibatnya bukan hanya boros ruang, melainkan waktu tarik yang lebih lama pada setiap deploy dan setiap penskalaan.',
         },
         {
           term: 'reproducible build',
           meaning:
-            'Build yang menghasilkan isi sama bila masukannya sama. Konteks build yang rapi mendekatkan ke sifat ini, sebab berkas lokal yang tidak sengaja ikut membuat hasilnya bergantung pada keadaan mesin yang membangunnya.',
+            'Build yang menghasilkan isi sama bila masukannya sama. Konteks build yang rapi mendekatkan ke sifat ini, sebab file lokal yang tidak sengaja ikut membuat hasilnya bergantung pada keadaan mesin yang membangunnya.',
         },
       ),
 
@@ -876,10 +876,10 @@ export const lessons: LessonDraft[] = [
         { filename: '.dockerignore' },
       ),
       p(
-        'Berkas ini dikelompokkan menurut **alasan**, bukan menurut abjad. Kelompok pertama (`node_modules`, `vendor`, `.next`, `dist`, `build`) adalah hasil build yang akan dibuat ulang di dalam image — menyalinnya bukan hanya sia-sia, tapi berbahaya: `node_modules` dari laptop bisa memuat binary yang dikompilasi untuk sistem operasi lain.',
+        'File ini dikelompokkan menurut **alasan**, bukan menurut abjad. Kelompok pertama (`node_modules`, `vendor`, `.next`, `dist`, `build`) adalah hasil build yang akan dibuat ulang di dalam image — menyalinnya bukan hanya sia-sia, tapi berbahaya: `node_modules` dari laptop bisa memuat binary yang dikompilasi untuk sistem operasi lain.',
       ),
       p(
-        'Kelompok kedua adalah yang benar-benar soal keamanan. `.env` dan `.env.*` menutup berkas rahasia, sementara `!.env.example` adalah **pengecualian** — tanda seru membalikkan aturan di atasnya, sehingga berkas contoh yang isinya placeholder tetap ikut. `*.pem` dan `*.key` menutup kunci privat dan sertifikat, yang sering tergeletak di direktori project tanpa disadari.',
+        'Kelompok kedua adalah yang benar-benar soal keamanan. `.env` dan `.env.*` menutup file rahasia, sementara `!.env.example` adalah **pengecualian** — tanda seru membalikkan aturan di atasnya, sehingga file contoh yang isinya placeholder tetap ikut. `*.pem` dan `*.key` menutup kunci privat dan sertifikat, yang sering tergeletak di direktori project tanpa disadari.',
       ),
       p(
         'Yang paling mudah terlewat adalah `.git`. Direktori itu memuat **seluruh riwayat** repositori — termasuk commit lama yang mungkin masih menyimpan kredensial yang sudah kamu hapus dari kode. Menghapusnya dari kode saat ini tidak menghapusnya dari riwayat, dan riwayat itulah yang ikut tersalin kalau `.git` tidak diabaikan.',
@@ -887,12 +887,12 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Tanpa `.dockerignore`, `.env` dan `.git` ikut masuk ke image',
-        '`COPY . .` menyalin **semuanya** — termasuk berkas rahasia dan seluruh riwayat git. Riwayat itu bisa memuat kredensial yang sudah lama dihapus dari kode tapi masih ada di commit lama. Siapa pun yang bisa menarik image itu bisa membacanya.',
+        '`COPY . .` menyalin **semuanya** — termasuk file rahasia dan seluruh riwayat git. Riwayat itu bisa memuat kredensial yang sudah lama dihapus dari kode tapi masih ada di commit lama. Siapa pun yang bisa menarik image itu bisa membacanya.',
       ),
       callout(
         'warning',
         '`.gitignore` tidak otomatis berlaku untuk Docker',
-        'Keduanya berkas terpisah dengan aturan sendiri. Project yang punya `.gitignore` rapi tapi tidak punya `.dockerignore` tetap menyalin `node_modules` dan `.env` ke dalam build context.',
+        'Keduanya file terpisah dengan aturan sendiri. Project yang punya `.gitignore` rapi tapi tidak punya `.dockerignore` tetap menyalin `node_modules` dan `.env` ke dalam build context.',
       ),
 
       h2('Build context'),
@@ -936,7 +936,7 @@ export const lessons: LessonDraft[] = [
         'Empat perintah pertama menjawab pertanyaan yang berbeda. `docker images app` memberi total ukurannya, sedangkan `docker history app` memecahnya **per layer** sehingga kamu bisa melihat instruksi mana yang menyumbang paling banyak, biasanya satu `COPY` atau satu `RUN apk add` yang tidak dibersihkan. `docker run --rm -it app sh` membuka shell di dalam container sehingga isinya bisa ditelusuri langsung, dan `--rm` membuat container itu terhapus begitu kamu keluar.',
       ),
       p(
-        'Perintah terakhir, yaitu `sh -c "ls -la /app | grep -E \'\\.env|\\.git\'"`, adalah pemeriksaan yang layak dijalankan sekali setelah `.dockerignore` dibuat. Ia tidak menghasilkan apa-apa kalau semuanya benar, dan itulah hasil yang diinginkan. `dive` melakukan hal yang sama dengan `docker history` tetapi interaktif, sebab kamu bisa menyorot satu layer dan melihat persis berkas apa yang ia tambahkan.',
+        'Perintah terakhir, yaitu `sh -c "ls -la /app | grep -E \'\\.env|\\.git\'"`, adalah pemeriksaan yang layak dijalankan sekali setelah `.dockerignore` dibuat. Ia tidak menghasilkan apa-apa kalau semuanya benar, dan itulah hasil yang diinginkan. `dive` melakukan hal yang sama dengan `docker history` tetapi interaktif, sebab kamu bisa menyorot satu layer dan melihat persis file apa yang ia tambahkan.',
       ),
 
       h2('Memperkecil'),
@@ -960,7 +960,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Blok "SALAH" memakai tiga `RUN`, dan itu berarti tiga layer. `rm -rf /var/cache/apk/*` di baris ketiga hanya menandai berkas cache sebagai terhapus di layer ketiga — isinya tetap tersimpan utuh di layer pertama dan kedua, dan ikut terbawa setiap kali image ditarik. Ukuran image tidak berkurang sedikit pun.',
+        'Blok "SALAH" memakai tiga `RUN`, dan itu berarti tiga layer. `rm -rf /var/cache/apk/*` di baris ketiga hanya menandai file cache sebagai terhapus di layer ketiga — isinya tetap tersimpan utuh di layer pertama dan kedua, dan ikut terbawa setiap kali image ditarik. Ukuran image tidak berkurang sedikit pun.',
       ),
       p(
         'Blok "BENAR" menggabungkannya menjadi satu `RUN`, sehingga pemasangan dan pembersihan terjadi **di dalam layer yang sama** — yang tersimpan hanya hasil akhirnya. Di contoh ini flag `--no-cache` bahkan membuat `rm` tidak diperlukan: ia menyuruh `apk` tidak menulis cache sama sekali. Prinsip yang sama berlaku untuk `apt-get`, yang padanannya adalah `rm -rf /var/lib/apt/lists/*` di baris yang sama.',
@@ -968,7 +968,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Menghapus di layer berikutnya tidak mengurangi ukuran',
-        'Setiap instruksi membuat layer baru, dan layer sebelumnya tetap ada di image. Berkas yang "dihapus" masih menempati ruang dan masih bisa diekstrak. Bersihkan di **baris yang sama** dengan yang membuatnya.',
+        'Setiap instruksi membuat layer baru, dan layer sebelumnya tetap ada di image. File yang "dihapus" masih menempati ruang dan masih bisa diekstrak. Bersihkan di **baris yang sama** dengan yang membuatnya.',
       ),
 
       h2('Memindai kerentanan'),
@@ -1026,7 +1026,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Isi `.dockerignore` yang lazim mengikuti satu pertanyaan, yaitu apakah berkas ini dibutuhkan **untuk membangun** image.',
+        'Isi `.dockerignore` yang lazim mengikuti satu pertanyaan, yaitu apakah file ini dibutuhkan **untuk membangun** image.',
       ),
       code(
         'text',
@@ -1063,11 +1063,11 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Blok rahasia itu yang paling penting: berkas .env yang ikut ter-COPY tersimpan permanen di lapisan image.',
+            'Blok rahasia itu yang paling penting: file .env yang ikut ter-COPY tersimpan permanen di lapisan image.',
         },
       ),
       p(
-        'Kata "permanen" di situ harus dibaca harfiah. Menghapus sebuah berkas pada lapisan berikutnya tidak menghapusnya dari lapisan sebelumnya, dan lapisan itu tetap ada di dalam image.',
+        'Kata "permanen" di situ harus dibaca harfiah. Menghapus sebuah file pada lapisan berikutnya tidak menghapusnya dari lapisan sebelumnya, dan lapisan itu tetap ada di dalam image.',
       ),
       code(
         'text',
@@ -1077,7 +1077,7 @@ export const lessons: LessonDraft[] = [
           COPY . .              <- .env ikut, tersimpan di lapisan ini
           RUN rm -f .env        <- lapisan BARU yang menandainya hilang
 
-        Berkasnya tidak terlihat saat container berjalan, dan ia tetap
+        File-nya tidak terlihat saat container berjalan, dan ia tetap
         ada di lapisan sebelumnya. Siapa pun yang bisa menarik image
         itu bisa membacanya.
 
@@ -1154,7 +1154,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Berkas ini sering dianggap pelengkap yang bisa ditunda, padahal ia satu-satunya penghalang antara isi direktori kerjamu dan image yang akan didistribusikan.',
+        'File ini sering dianggap pelengkap yang bisa ditunda, padahal ia satu-satunya penghalang antara isi direktori kerjamu dan image yang akan didistribusikan.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
@@ -1177,7 +1177,7 @@ export const lessons: LessonDraft[] = [
           [
             'Membiarkan `.git` ikut',
             'Cuma riwayat, tidak berbahaya',
-            'Riwayatnya memuat setiap berkas yang pernah ada, termasuk rahasia yang sudah dihapus. Dan cache batal tiap commit',
+            'Riwayatnya memuat setiap file yang pernah ada, termasuk rahasia yang sudah dihapus. Dan cache batal tiap commit',
           ],
           [
             'Memakai pola terlalu luas seperti `*.json`',
@@ -1231,12 +1231,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Docker Compose',
           meaning:
-            'Alat untuk mendefinisikan dan menjalankan beberapa container sekaligus lewat satu berkas YAML. Dipakai saat aplikasimu butuh pendamping seperti basis data dan cache, supaya seluruhnya menyala dengan satu perintah dan konfigurasinya ikut masuk version control.',
+            'Alat untuk mendefinisikan dan menjalankan beberapa container sekaligus lewat satu file YAML. Dipakai saat aplikasimu butuh pendamping seperti basis data dan cache, supaya seluruhnya menyala dengan satu perintah dan konfigurasinya ikut masuk version control.',
         },
         {
           term: 'compose.yaml',
           meaning:
-            'Berkas konfigurasi Compose. Nama lamanya `docker-compose.yml` dan keduanya masih dikenali. Isinya mendeklarasikan `services`, `volumes`, dan `networks`.',
+            'File konfigurasi Compose. Nama lamanya `docker-compose.yml` dan keduanya masih dikenali. Isinya mendeklarasikan `services`, `volumes`, dan `networks`.',
         },
         {
           term: 'service',
@@ -1256,7 +1256,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'bind mount',
           meaning:
-            'Pemetaan folder di mesinmu ke dalam container, sehingga perubahan berkas langsung terlihat tanpa membangun ulang image. Berguna saat pengembangan, dan justru dihindari di produksi karena membuat isi container bergantung pada isi mesin induk.',
+            'Pemetaan folder di mesinmu ke dalam container, sehingga perubahan file langsung terlihat tanpa membangun ulang image. Berguna saat pengembangan, dan justru dihindari di produksi karena membuat isi container bergantung pada isi mesin induk.',
         },
         {
           term: 'profiles',
@@ -1266,7 +1266,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'override',
           meaning:
-            'Berkas tambahan yang menimpa sebagian konfigurasi, misalnya `compose.override.yaml` untuk pengembangan. Memungkinkan satu definisi dasar dipakai bersama sambil tiap lingkungan mengubah bagian yang perlu.',
+            'File tambahan yang menimpa sebagian konfigurasi, misalnya `compose.override.yaml` untuk pengembangan. Memungkinkan satu definisi dasar dipakai bersama sambil tiap lingkungan mengubah bagian yang perlu.',
         },
       ),
 
@@ -1330,7 +1330,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'compose.yaml' },
       ),
       p(
-        "Empat layanan di berkas ini otomatis berada dalam satu jaringan, dan **nama layanan menjadi nama host**. Itulah sebabnya `DATABASE_URL` menyebut `@db:5432` dan bukan `localhost` — dari sudut pandang container `app`, `localhost` adalah dirinya sendiri. Perhatikan porta `5432` di URL itu adalah porta **di dalam** jaringan Docker, terpisah dari `ports: ['5432:5432']` yang hanya membuka akses dari laptopmu.",
+        "Empat layanan di file ini otomatis berada dalam satu jaringan, dan **nama layanan menjadi nama host**. Itulah sebabnya `DATABASE_URL` menyebut `@db:5432` dan bukan `localhost` — dari sudut pandang container `app`, `localhost` adalah dirinya sendiri. Perhatikan porta `5432` di URL itu adalah porta **di dalam** jaringan Docker, terpisah dari `ports: ['5432:5432']` yang hanya membuka akses dari laptopmu.",
       ),
       p(
         'Blok `volumes` di layanan `app` memuat dua baris yang bekerja berlawanan dengan sengaja. `.:/app` menautkan direktori kerja ke dalam container sehingga suntinganmu langsung terlihat tanpa build ulang. Baris `/app/node_modules` di bawahnya adalah **volume anonim** yang menutupi kembali satu subdirektori itu — tanpanya, `node_modules` milik laptop akan menimpa milik container, dan modul native yang dikompilasi untuk sistem operasi berbeda akan gagal dengan pesan yang membingungkan.',
@@ -1435,7 +1435,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Compose menggabungkan `compose.yaml` dengan `compose.override.yaml` secara otomatis. Ini cara memisahkan pengaturan pribadi tanpa mengubah berkas bersama.',
+        'Compose menggabungkan `compose.yaml` dengan `compose.override.yaml` secara otomatis. Ini cara memisahkan pengaturan pribadi tanpa mengubah file bersama.',
       ),
       h2('Studi kasus di project nyata'),
       p(
@@ -1486,7 +1486,7 @@ export const lessons: LessonDraft[] = [
         'Bagian `condition: service_healthy` itu yang membedakannya dari `depends_on` biasa. Tanpa syarat itu, compose hanya menunggu container-nya **dimulai**, bukan sampai aplikasinya siap menerima permintaan.',
       ),
       p(
-        'Untuk pengembangan lokal, bentuk yang paling berguna menggabungkan basis data, penyimpanan, dan aplikasi dalam satu berkas.',
+        'Untuk pengembangan lokal, bentuk yang paling berguna menggabungkan basis data, penyimpanan, dan aplikasi dalam satu file.',
       ),
       code(
         'text',
@@ -1643,8 +1643,8 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Menaruh kredensial produksi di `compose.yaml`',
-            'Biar satu berkas saja',
-            'Berkas itu ikut ke repositori. Pakai nilai lokal saja, dan baca rahasia produksi dari tempat lain',
+            'Biar satu file saja',
+            'File itu ikut ke repositori. Pakai nilai lokal saja, dan baca rahasia produksi dari tempat lain',
           ],
         ],
       ),
@@ -1733,7 +1733,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Instruksi `HEALTHCHECK` membuat Docker menjalankan perintah itu berkala dan menilai **kode keluar**-nya, dengan `0` berarti sehat dan `1` berarti tidak. Itulah yang dilakukan `process.exit(r.statusCode === 200 ? 0 : 1)`, yaitu menerjemahkan status HTTP menjadi kode keluar. Bagian `.on('error', () => process.exit(1))` menangani kasus yang lebih parah, yaitu server tidak menjawab sama sekali, sehingga tidak ada `statusCode` untuk diperiksa.",
+        "Instruksi `HEALTHCHECK` membuat Docker menjalankan perintah itu berkala dan menilai **exit code**-nya, dengan `0` berarti sehat dan `1` berarti tidak. Itulah yang dilakukan `process.exit(r.statusCode === 200 ? 0 : 1)`, yaitu menerjemahkan status HTTP menjadi exit code. Bagian `.on('error', () => process.exit(1))` menangani kasus yang lebih parah, yaitu server tidak menjawab sama sekali, sehingga tidak ada `statusCode` untuk diperiksa.",
       ),
       p(
         'Empat flag di baris pertama menentukan seberapa cepat kegagalan terdeteksi dan seberapa toleran ia terhadap gangguan sesaat. `--interval=30s` adalah jarak antar pemeriksaan, `--timeout=3s` batas sabar satu pemeriksaan, dan `--retries=3` berarti container baru dinyatakan tidak sehat setelah **tiga** kegagalan berurutan — kira-kira 90 detik. Menaikkan `retries` membuatnya lebih tahan gangguan sesaat tetapi memperlambat deteksi; itu trade-off yang harus dipilih sadar.',
@@ -1873,7 +1873,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Tanpa batas, berkas log Docker tumbuh sampai memenuhi disk — dan disk penuh menjatuhkan seluruh host, bukan hanya container itu.',
+        'Tanpa batas, file log Docker tumbuh sampai memenuhi disk — dan disk penuh menjatuhkan seluruh host, bukan hanya container itu.',
       ),
 
       h2('Checklist container produksi'),
@@ -1886,7 +1886,7 @@ export const lessons: LessonDraft[] = [
         'Batas memori dan CPU ditetapkan; `NODE_OPTIONS` disesuaikan.',
         'Rotasi log dibatasi.',
         'Data yang harus bertahan ada di volume atau layanan eksternal.',
-        'Sistem berkas root **read-only** bila memungkinkan.',
+        'File system root **read-only** bila memungkinkan.',
       ),
       code(
         'yaml',
@@ -1903,7 +1903,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        '`read_only: true` membuat seluruh sistem berkas container tidak bisa ditulis — dan karena itu `tmpfs: - /tmp` harus menyertainya. Banyak library menulis berkas sementara ke `/tmp`; `tmpfs` memberi mereka satu direktori tulis yang berada **di memori** dan lenyap saat container berhenti. Kalau aplikasimu perlu menulis di tempat lain (misalnya `storage/` pada Laravel), direktori itu harus dipasang sebagai volume tersendiri.',
+        '`read_only: true` membuat seluruh file system container tidak bisa ditulis — dan karena itu `tmpfs: - /tmp` harus menyertainya. Banyak library menulis file sementara ke `/tmp`; `tmpfs` memberi mereka satu direktori tulis yang berada **di memori** dan lenyap saat container berhenti. Kalau aplikasimu perlu menulis di tempat lain (misalnya `storage/` pada Laravel), direktori itu harus dipasang sebagai volume tersendiri.',
       ),
       p(
         'Dua baris terakhir bekerja di lapisan kernel. `no-new-privileges:true` mencegah proses di dalam container menaikkan haknya lewat binary `setuid` — jalur klasik dari eksekusi kode biasa menuju root. `cap_drop: - ALL` mencabut seluruh Linux capability; aplikasi web tidak butuh satu pun dari daftar itu, dan kalau ada yang benar-benar diperlukan (misalnya `NET_BIND_SERVICE` untuk mendengarkan porta di bawah 1024), ia bisa dikembalikan satu per satu lewat `cap_add`.',
@@ -1911,7 +1911,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Empat baris terakhir menutup banyak jalur eskalasi sekaligus',
-        'Sistem berkas read-only mencegah penyerang menulis berkas; `no-new-privileges` mencegah eskalasi lewat binary setuid; `cap_drop: ALL` mencabut kemampuan kernel yang hampir tidak pernah dibutuhkan aplikasi web. Semuanya murah dipasang.',
+        'File system read-only mencegah penyerang menulis file; `no-new-privileges` mencegah eskalasi lewat binary setuid; `cap_drop: ALL` mencabut kemampuan kernel yang hampir tidak pernah dibutuhkan aplikasi web. Semuanya murah dipasang.',
       ),
       h2('Studi kasus di project nyata'),
       p(
@@ -1933,7 +1933,7 @@ export const lessons: LessonDraft[] = [
           exit=1  exit=0  exit=0  exit=0
 
         Selama tiga detik pertama, prosesnya BERJALAN dan aplikasinya
-        BELUM SIAP. Tanpa healthcheck, penyeimbang beban sudah
+        BELUM SIAP. Tanpa healthcheck, load balancer sudah
         mengirimkan lalu lintas ke sana.
         `,
         { caption: 'Status "starting" adalah keadaan tersendiri, bukan sekadar belum sehat.' },
@@ -1998,7 +1998,7 @@ export const lessons: LessonDraft[] = [
 
           1. Docker mengirim SIGTERM
           2. Aplikasi BERHENTI menjawab /readyz dengan 200
-             -> penyeimbang beban berhenti mengirim permintaan baru
+             -> load balancer berhenti mengirim permintaan baru
           3. Aplikasi menyelesaikan permintaan yang SEDANG berjalan
           4. Koneksi basis data dan antrean ditutup
           5. Proses keluar dengan kode 0
@@ -2018,7 +2018,7 @@ export const lessons: LessonDraft[] = [
         for (const sinyal of ['SIGTERM', 'SIGINT']) {
           process.on(sinyal, async () => {
             siap = false;                       // /readyz mulai menjawab 503
-            // Beri penyeimbang beban waktu MELIHAT perubahan itu
+            // Beri load balancer waktu MELIHAT perubahan itu
             // sebelum berhenti menerima koneksi.
             await new Promise((r) => setTimeout(r, 5000));
             server.close(async () => {
@@ -2032,7 +2032,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Jeda lima detik itu sering dianggap berlebihan dan justru bagian yang paling menentukan. Penyeimbang beban memerlukan waktu untuk melihat bahwa sebuah instance tidak lagi siap, dan tanpa jeda itu, permintaan tetap dikirim ke proses yang sudah menutup pendengarnya.',
+        'Jeda lima detik itu sering dianggap berlebihan dan justru bagian yang paling menentukan. Load balancer memerlukan waktu untuk melihat bahwa sebuah instance tidak lagi siap, dan tanpa jeda itu, permintaan tetap dikirim ke proses yang sudah menutup pendengarnya.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -2103,7 +2103,7 @@ export const lessons: LessonDraft[] = [
           {"ok":true,"versi":"2.4.1","db":"postgres://app:rahasia@db:5432",
            "commit":"a1b2c3d","env":{"NODE_ENV":"production",...}}
 
-        Endpoint ini biasanya tidak dilindungi, sebab penyeimbang beban
+        Endpoint ini biasanya tidak dilindungi, sebab load balancer
         harus bisa memanggilnya. Ia tidak boleh memuat apa pun selain
         status. Rincian diagnostik ditaruh di endpoint terpisah yang
         memerlukan autentikasi.
@@ -2140,7 +2140,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menutup server seketika saat `SIGTERM` tiba',
             'Itu kan yang diminta',
-            'Penyeimbang beban belum sempat tahu. Tandai tidak siap dulu, beri jeda, baru tutup',
+            'Load balancer belum sempat tahu. Tandai tidak siap dulu, beri jeda, baru tutup',
           ],
           [
             'Membuat `/healthz` yang memuat rincian konfigurasi',

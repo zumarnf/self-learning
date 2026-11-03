@@ -8,6 +8,23 @@ import type { Block, QuizQuestion } from '@/lib/content/types';
  * without breaking a bookmark or orphaning saved progress (SDD §4.2).
  */
 
+/**
+ * A career path: an ordered run of categories that build on each other.
+ *
+ * Paths exist because the site stopped being Fullstack-only. A QA Engineer path does not depend on
+ * Architecture Design or Prompt Engineering, so a single straight line would tell that reader to
+ * finish nine unrelated categories first. Prerequisites may still point across paths — they are
+ * advice, not a gate.
+ */
+export type TrackSlug = 'fullstack' | 'qa-engineer' | 'spreadsheet';
+
+export type Track = {
+  slug: TrackSlug;
+  title: string;
+  tagline: string;
+  description: string;
+};
+
 export type CategorySlug =
   | 'frontend-basic'
   | 'frontend-intermediate'
@@ -17,7 +34,11 @@ export type CategorySlug =
   | 'deployment'
   | 'system-design'
   | 'architecture-design'
-  | 'prompt-engineering';
+  | 'prompt-engineering'
+  | 'qa-basic'
+  | 'qa-automation'
+  | 'spreadsheet-dasar'
+  | 'spreadsheet-mahir';
 
 export type ChapterRef = {
   category: CategorySlug;
@@ -60,7 +81,8 @@ export type Chapter = {
 
 export type Category = {
   slug: CategorySlug;
-  /** 1-based position in the learning path. */
+  track: TrackSlug;
+  /** 1-based position within its track, not across the whole curriculum. */
   order: number;
   title: string;
   tagline: string;

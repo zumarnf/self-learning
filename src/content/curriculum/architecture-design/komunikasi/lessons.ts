@@ -107,7 +107,7 @@ export const lessons: LessonDraft[] = [
             'Asinkron',
           ],
           [
-            'Membuat berkas PDF invoice',
+            'Membuat file PDF invoice',
             'Tidak. Bisa disediakan beberapa detik kemudian',
             'Asinkron',
           ],
@@ -355,11 +355,11 @@ export const lessons: LessonDraft[] = [
           HTTP round trip ke internet         p50 70,04 ms
                                               p99 362,72 ms
 
-        Dan dihitung, latensi ekor yang berlipat:
+        Dan dihitung, tail latency yang berlipat:
           bila p99 tiap layanan 1%, peluang setidaknya satu kena
           ekor pada 10 layanan berantai adalah 1 - 0,99^10 = 9,6%
 
-        Hampir 1 dari 10 permintaan merasakan latensi ekor, meski
+        Hampir 1 dari 10 permintaan merasakan tail latency, meski
         tiap layanannya hanya 1%.
         `,
         {
@@ -453,7 +453,7 @@ export const lessons: LessonDraft[] = [
         Yang wajib ada:
           BATAS WAKTU pada setiap panggilan keluar
           BACKOFF yang membesar DENGAN komponen acak
-          PEMUTUS SIRKUIT yang berhenti mencoba setelah sekian
+          CIRCUIT BREAKER yang berhenti mencoba setelah sekian
             kegagalan berturut-turut
           PERILAKU DEGRADASI: apa yang dijawab saat sirkuitnya terbuka
 
@@ -517,7 +517,7 @@ export const lessons: LessonDraft[] = [
             'Satu hilir yang menggantung menahan seluruh permintaan, dan koneksinya habis',
           ],
           [
-            'Mengulang tanpa backoff dan pemutus sirkuit',
+            'Mengulang tanpa backoff dan circuit breaker',
             'Nanti juga berhasil',
             'Beban naik dua kali lipat saat hilirnya paling lemah. Pakai backoff acak yang membesar',
           ],
@@ -590,7 +590,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'contract (kontrak)',
           meaning:
-            'Kesepakatan tentang bentuk data dan perilaku yang dipertukarkan dua bagian, misalnya bentuk badan permintaan, bentuk respons, dan arti tiap kode status. Dibaca "kontrak". Kontrak bisa berupa tipe TypeScript bersama, berkas OpenAPI, atau skema pesan antrean.',
+            'Kesepakatan tentang bentuk data dan perilaku yang dipertukarkan dua bagian, misalnya bentuk request body, bentuk respons, dan arti tiap kode status. Dibaca "kontrak". Kontrak bisa berupa tipe TypeScript bersama, file OpenAPI, atau skema pesan antrean.',
         },
         {
           term: 'breaking change (perubahan yang merusak)',
@@ -820,7 +820,7 @@ export const lessons: LessonDraft[] = [
             'Compiler dan pemeriksaan saat berjalan',
           ],
           [
-            'Berkas OpenAPI atau skema pesan',
+            'File OpenAPI atau skema pesan',
             'Kedua pihak terpisah repositori atau terpisah tim',
             'Alat pembuat klien dan contract test',
           ],
@@ -1012,7 +1012,7 @@ export const lessons: LessonDraft[] = [
           if (!r.ok) {
             const tipe = r.headers.get('content-type') ?? '';
             if (tipe.includes('json')) throw new GagalApi(JSON.parse(teks), r.status);
-            // Badan kosong atau HTML: laporkan apa adanya.
+            // Body kosong atau HTML: laporkan apa adanya.
             throw new GagalApi(
               { title: 'Server gagal', status: r.status, detail: teks.slice(0, 200) || '(badan kosong)' },
               r.status,
@@ -1090,7 +1090,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memanggil `.json()` tanpa memeriksa `content-type`',
             'API-nya kan mengirim JSON',
-            'Diukur, error fatal server mengirim badan kosong bertipe HTML. Pesannya menyesatkan sepenuhnya',
+            'Diukur, error fatal server mengirim body kosong bertipe HTML. Pesannya menyesatkan sepenuhnya',
           ],
         ],
       ),
@@ -1102,7 +1102,7 @@ export const lessons: LessonDraft[] = [
           label: 'API design for microservices',
           href: 'https://learn.microsoft.com/en-us/azure/architecture/microservices/design/api-design',
           source: 'Microsoft',
-          note: 'Termasuk pembahasan kompatibilitas mundur dan kenapa ia menentukan kemandirian rilis.',
+          note: 'Termasuk pembahasan backward compatibility dan kenapa ia menentukan kemandirian rilis.',
         },
         {
           label: 'RESTful web API design',
@@ -1169,7 +1169,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'event sourcing',
           meaning:
-            'Bentuk paling jauh, yaitu deretan event **menjadi** sumber kebenaran, dan keadaan sekarang dihitung dengan memutar ulang seluruh event. Dibaca "ivent sorsing". Sangat kuat untuk kebutuhan audit dan penelusuran, sekaligus jauh lebih rumit sehingga jarang sepadan untuk aplikasi biasa.',
+            'Bentuk paling jauh, yaitu deretan event **menjadi** source of truth, dan keadaan sekarang dihitung dengan memutar ulang seluruh event. Dibaca "ivent sorsing". Sangat kuat untuk kebutuhan audit dan penelusuran, sekaligus jauh lebih rumit sehingga jarang sepadan untuk aplikasi biasa.',
         },
         {
           term: 'choreography dan orchestration',
@@ -1226,7 +1226,7 @@ export const lessons: LessonDraft[] = [
           `,
           notes: [
             'Fungsi ini hanya tahu urusannya sendiri',
-            'Kebutuhan keenam ditambahkan tanpa menyentuh berkas ini',
+            'Kebutuhan keenam ditambahkan tanpa menyentuh file ini',
             'Kegagalan pendengar tidak membatalkan pembayaran',
           ],
         },
@@ -1300,7 +1300,7 @@ export const lessons: LessonDraft[] = [
           terjadiPada: string;
         };
 
-        // Tingkat 3 — event sourcing. Deretan event ADALAH sumber kebenarannya,
+        // Tingkat 3 — event sourcing. Deretan event ADALAH source of truth-nya,
         // dan keadaan sekarang dihitung dengan memutar ulang semuanya.
         // Jarang sepadan untuk aplikasi biasa, disebut di sini supaya kamu mengenalinya.
         `,
@@ -1376,7 +1376,7 @@ export const lessons: LessonDraft[] = [
         'ts',
         `
         // src/notifikasi/pendengar.ts
-        // Modul notifikasi mendaftar sendiri. Modul pembayaran tidak tahu berkas ini ada.
+        // Modul notifikasi mendaftar sendiri. Modul pembayaran tidak tahu file ini ada.
 
         import { dengarkan } from '@/bersama/bus';
         import type { PesananDibayar } from '@/pesanan';
@@ -1397,7 +1397,7 @@ export const lessons: LessonDraft[] = [
         'Kelemahan bentuk ini nyata, yaitu alur menjadi tersebar dan sulit dilihat sebagai satu kesatuan. Ada empat kebiasaan yang menutup sebagian besar rasa sakit itu, dan keempatnya murah.',
       ),
       ol(
-        '**Satu daftar event di satu tempat.** Semua jenis event beserta artinya ditulis di satu berkas, sehingga ada satu tempat untuk melihat kosakata sistem.',
+        '**Satu daftar event di satu tempat.** Semua jenis event beserta artinya ditulis di satu file, sehingga ada satu tempat untuk melihat kosakata sistem.',
         '**Sertakan id korelasi di setiap event.** Dengan begitu seluruh akibat dari satu permintaan bisa dikumpulkan kembali di log, meskipun terjadi di waktu dan proses yang berbeda.',
         '**Tulis di dokumentasi siapa mendengarkan apa.** Satu tabel sederhana yang diperbarui bersama kode jauh lebih berharga daripada mencari pemanggil di seluruh repositori.',
         '**Jangan pakai event untuk alur yang harus urut dan harus berhasil semua.** Alur seperti itu lebih baik dipimpin satu pihak, dan sub-bab berikutnya membahas polanya.',
@@ -1525,7 +1525,7 @@ export const lessons: LessonDraft[] = [
           terbitkan lebih dulu, lalu COMMIT gagal
           -> event tentang pesanan yang tidak pernah ada
 
-        Yang menutupnya: KOTAK KELUAR TRANSAKSIONAL.
+        Yang menutupnya: TRANSACTIONAL OUTBOX.
           BEGIN;
             INSERT INTO pesanan ...;
             INSERT INTO kotak_keluar (event, muatan) VALUES (...);
@@ -1610,16 +1610,16 @@ export const lessons: LessonDraft[] = [
         `
         KEGAGALAN KEENAM: tidak ada cara melihat apa yang terjadi.
 
-        Di pemanggilan langsung, satu jejak tumpukan menunjukkan
+        Di pemanggilan langsung, satu stack trace menunjukkan
         seluruh rantainya.
         Di arsitektur event, rantainya terputus di setiap batas.
 
-        Yang menutupnya: penanda korelasi yang ikut di dalam SETIAP
+        Yang menutupnya: correlation ID yang ikut di dalam SETIAP
         event, dan ikut ke setiap baris log pendengarnya.
 
           {"event":"PesananDibuat","jejak":"req_ezj2c4in", ...}
 
-        Tanpa itu, pertanyaan "kenapa surel ini terkirim" tidak
+        Tanpa itu, pertanyaan "kenapa email ini terkirim" tidak
         punya jawaban yang bisa ditelusuri.
         `,
       ),
@@ -1639,7 +1639,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menerbitkan event di luar transaksi',
             'Setelah commit kan sudah pasti',
-            'Proses yang mati di antaranya membuat pesanan ada tanpa event. Pakai kotak keluar transaksional',
+            'Proses yang mati di antaranya membuat pesanan ada tanpa event. Pakai transactional outbox',
           ],
           [
             'Menjalankan semua pendengar dalam satu jalur',
@@ -1657,7 +1657,7 @@ export const lessons: LessonDraft[] = [
             'Pekerja paralel memprosesnya dengan urutan berbeda. Pakai partisi per entitas atau nomor versi',
           ],
           [
-            'Tidak menyertakan penanda korelasi',
+            'Tidak menyertakan correlation ID',
             'Event-nya kan sudah punya id',
             'Rantainya terputus di setiap batas. Pertanyaan "kenapa ini terjadi" tidak bisa ditelusuri',
           ],
@@ -1696,10 +1696,10 @@ export const lessons: LessonDraft[] = [
     'Satu pemilik per data, dan cara hidup dengan salinan yang tidak selalu terkini.',
     [
       p(
-        'Bayangkan sebuah kantor yang punya satu lemari arsip bersama. Semua orang boleh membuka lacinya, mengambil berkas, mengubah isinya, dan mengembalikannya. Awalnya praktis sekali, karena tidak perlu izin siapa pun.',
+        'Bayangkan sebuah kantor yang punya satu lemari arsip bersama. Semua orang boleh membuka lacinya, mengambil file, mengubah isinya, dan mengembalikannya. Awalnya praktis sekali, karena tidak perlu izin siapa pun.',
       ),
       p(
-        'Enam bulan kemudian, ada angka yang salah di sebuah berkas. Pertanyaan pertama yang muncul adalah siapa yang mengubahnya, dan jawabannya tidak ada. Pertanyaan kedua, bolehkah kita mengganti format berkasnya supaya lebih rapi, dan jawabannya juga tidak ada, karena tidak ada yang tahu siapa saja yang sudah terbiasa dengan format lama.',
+        'Enam bulan kemudian, ada angka yang salah di sebuah file. Pertanyaan pertama yang muncul adalah siapa yang mengubahnya, dan jawabannya tidak ada. Pertanyaan kedua, bolehkah kita mengganti format file-nya supaya lebih rapi, dan jawabannya juga tidak ada, karena tidak ada yang tahu siapa saja yang sudah terbiasa dengan format lama.',
       ),
       p(
         'Kantor yang sehat menyelesaikan ini dengan cara sederhana, yaitu **tiap lemari punya penanggung jawab**. Orang lain tetap boleh meminta isinya, hanya saja lewat orangnya, bukan dengan membuka laci sendiri.',
@@ -1896,7 +1896,7 @@ export const lessons: LessonDraft[] = [
         'Query itu memang membaca dua schema sekaligus, dan itu terlihat melanggar aturan yang baru saja ditegakkan. Perbedaannya penting, yaitu ia **bukan bagian dari jalur permintaan** melainkan pekerjaan pemeliharaan yang dijalankan terjadwal. Kalau nanti kedua bagian benar-benar terpisah menjadi dua layanan, pemeriksaan ini berubah bentuk menjadi perbandingan lewat API atau perbandingan ekspor berkala.',
       ),
       p(
-        'Yang penting bukan bentuk query-nya melainkan tiga hal berikut. Ada yang **memeriksa** secara berkala, ada **alert** kalau selisihnya melewati ambang, dan ada **cara memperbaiki** yaitu membangun ulang salinan dari sumbernya. Salinan yang tidak punya cara dibangun ulang adalah salinan yang berubah menjadi sumber kebenaran tanpa pernah diputuskan.',
+        'Yang penting bukan bentuk query-nya melainkan tiga hal berikut. Ada yang **memeriksa** secara berkala, ada **alert** kalau selisihnya melewati ambang, dan ada **cara memperbaiki** yaitu membangun ulang salinan dari sumbernya. Salinan yang tidak punya cara dibangun ulang adalah salinan yang berubah menjadi source of truth tanpa pernah diputuskan.',
       ),
 
       h2('Batas yang memotong data yang wajib konsisten'),
@@ -1956,16 +1956,16 @@ export const lessons: LessonDraft[] = [
           modul/pesanan dan modul/katalog terpisah rapi
           dan keduanya membaca tabel produk secara LANGSUNG
 
-        Batas itu fiktif, dan tandanya tidak muncul di graf impor
+        Batas itu fiktif, dan tandanya tidak muncul di import graph
         sama sekali. Fitness function berbasis impor tidak akan
         menemukannya.
 
         Yang menemukannya: memeriksa nama tabel yang disentuh tiap
         modul. Tabel yang disentuh dua modul adalah batas yang bocor.
 
-        Diukur pada project ini sebagai pembanding, graf impornya
+        Diukur pada project ini sebagai pembanding, import graph-nya
         bisa ditelusuri sepenuhnya:
-          116 berkas, 337 sisi, dan satu pelanggaran arah ditemukan
+          116 file, 337 sisi, dan satu pelanggaran arah ditemukan
           src/lib/curriculum/queries.ts -> src/content/curriculum/index.ts
 
         Pelanggaran seperti itu TERLIHAT. Pelanggaran kepemilikan
@@ -2110,14 +2110,14 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        KEGAGALAN KETIGA: salinan yang dianggap sumber kebenaran.
+        KEGAGALAN KETIGA: salinan yang dianggap source of truth.
 
           Laporan dibuat dari salinan yang diperbarui lewat event.
           Satu event hilang. Laporannya salah, dan tidak ada yang
           tahu sampai ada yang membandingkannya dengan sumbernya.
 
         Aturan yang menutupnya:
-          - sumber kebenaran HANYA satu, dan ia milik pemiliknya
+          - source of truth HANYA satu, dan ia milik pemiliknya
           - salinan boleh dipakai untuk membaca, TIDAK untuk
             memutuskan hal yang tidak bisa dibatalkan
           - keputusan uang dan keputusan otorisasi dibaca dari sumber
@@ -2138,7 +2138,7 @@ export const lessons: LessonDraft[] = [
           [
             'Membiarkan dua modul membaca tabel yang sama',
             'Basis datanya kan satu',
-            'Batasnya fiktif dan tidak muncul di graf impor. Periksa tabel yang disentuh tiap modul',
+            'Batasnya fiktif dan tidak muncul di import graph. Periksa tabel yang disentuh tiap modul',
           ],
           [
             'Membiarkan dua modul MENULIS kolom yang sama',
@@ -2234,7 +2234,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'transactional outbox',
           meaning:
-            'Pola menyimpan pesan yang akan dikirim ke dalam tabel di database yang sama dengan perubahan datanya, sehingga keduanya masuk satu transaksi. Dibaca "transaksyonal autboks", artinya kotak keluar yang ikut transaksi. Analoginya kotak surat keluar di meja kerja. Kamu tidak langsung berlari ke kantor pos setiap menulis surat, melainkan menaruhnya di kotak keluar bersamaan dengan mengarsipkan salinannya. Nanti ada petugas yang mengambil seluruh isi kotak lalu mengirimkannya. Kalau kamu pingsan setelah menaruh surat, suratnya tetap terkirim, karena ia sudah ada di kotak.',
+            'Pola menyimpan pesan yang akan dikirim ke dalam tabel di database yang sama dengan perubahan datanya, sehingga keduanya masuk satu transaksi. Dibaca "transaksyonal autboks", artinya kotak keluar yang ikut transaksi. Analoginya kotak surat keluar di meja kerja. Kamu tidak langsung berlari ke kantor pos setiap menulis surat, melainkan menaruhnya di kotak surat keluar bersamaan dengan mengarsipkan salinannya. Nanti ada petugas yang mengambil seluruh isi kotak lalu mengirimkannya. Kalau kamu pingsan setelah menaruh surat, suratnya tetap terkirim, karena ia sudah ada di kotak.',
         },
         {
           term: 'dual write problem',
@@ -2244,7 +2244,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'idempoten',
           meaning:
-            'Sifat operasi yang menghasilkan keadaan sama meskipun dijalankan berkali-kali. Dibaca "idempoten". Contoh yang idempoten, `status = "dibayar"` yang dijalankan lima kali tetap menghasilkan satu status dibayar. Contoh yang **tidak** idempoten, `saldo = saldo + 100000` yang dijalankan lima kali menambah lima ratus ribu. Sifat ini wajib untuk setiap langkah saga dan setiap pengerja antrean, karena antrean menjamin pesan sampai **minimal sekali**, bukan tepat sekali, sehingga pengerjaan ulang adalah kepastian bukan kemungkinan.',
+            'Sifat operasi yang menghasilkan keadaan sama meskipun dijalankan berkali-kali. Dibaca "idempoten". Contoh yang idempoten, `status = "dibayar"` yang dijalankan lima kali tetap menghasilkan satu status dibayar. Contoh yang **tidak** idempoten, `saldo = saldo + 100000` yang dijalankan lima kali menambah lima ratus ribu. Sifat ini wajib untuk setiap langkah saga dan setiap queue worker, karena antrean menjamin pesan sampai **minimal sekali**, bukan tepat sekali, sehingga pengerjaan ulang adalah kepastian bukan kemungkinan.',
         },
         {
           term: 'orchestration saga',
@@ -2506,7 +2506,7 @@ export const lessons: LessonDraft[] = [
             'Satu pihak yang memimpin',
             'Tersebar, tiap langkah bereaksi pada event',
           ],
-          ['Membaca alur utuh', 'Mudah, ada di satu berkas', 'Sulit, harus mengumpulkan pendengar'],
+          ['Membaca alur utuh', 'Mudah, ada di satu file', 'Sulit, harus mengumpulkan pendengar'],
           [
             'Menambah langkah',
             'Menyentuh pemimpinnya',
@@ -2565,8 +2565,8 @@ export const lessons: LessonDraft[] = [
 
         Sesudah beban selesai, keduanya sama: 1.300.000 baris.
 
-        Itulah arti "akhirnya" — ia datang, dan waktunya tidak
-        dijanjikan.
+        Itulah arti "eventual", yaitu pada akhirnya. Datanya pasti
+        sampai, tetapi waktunya tidak dijanjikan.
         `,
         {
           caption:
@@ -2594,7 +2594,7 @@ export const lessons: LessonDraft[] = [
           await t.saldo.kurangi(penggunaId, 100_000);
           await t.kotakKeluar.create({ data: { jenis: 'tagih', penggunaId, jumlah: 100_000 } });
         });
-        // Proses terpisah membaca kotak keluar dan memanggil
+        // Proses terpisah membaca outbox dan memanggil
         // layanan pembayaran, dengan kunci idempotensi.
         `,
       ),
@@ -2614,7 +2614,7 @@ export const lessons: LessonDraft[] = [
           Jumlah pembayaran yang benar-benar lahir: 1
 
         Dan sebagai pembanding, tanpa kunci:
-          POST dua kali dengan badan IDENTIK -> 201, 201 -> DUA data
+          POST dua kali dengan body identik -> 201, 201 -> DUA data
         `,
       ),
       p(
@@ -2633,7 +2633,7 @@ export const lessons: LessonDraft[] = [
           - ada jendela ketika keadaannya SETENGAH JADI, dan itu
             harus terlihat di antarmuka
           - pembatalnya juga bisa gagal, dan itu butuh alarm
-          - sebagian langkah TIDAK bisa dibatalkan: surel yang sudah
+          - sebagian langkah TIDAK bisa dibatalkan: email yang sudah
             terkirim, webhook yang sudah dikirim ke sistem lain
 
         Karena itu langkah yang tidak bisa dibatalkan ditaruh
@@ -2641,7 +2641,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Aturan itu sederhana dan sering dilewatkan: kirim surel sesudah semuanya pasti, bukan di tengah.',
+            'Aturan itu sederhana dan sering dilewatkan: kirim email sesudah semuanya pasti, bukan di tengah.',
         },
       ),
 
@@ -2660,16 +2660,16 @@ export const lessons: LessonDraft[] = [
           pembayaran berhasil, pesanan tidak tercatat
             -> pelanggan tertagih tanpa pesanan
 
-          berkas terunggah, metadata gagal ditulis
-            -> berkas yatim, memakan ruang selamanya
+          file terunggah, metadata gagal ditulis
+            -> orphan file, memakan ruang selamanya
 
-          metadata tertulis, berkas gagal diunggah
-            -> baris yang menunjuk berkas tidak ada, setiap
+          metadata tertulis, file gagal diunggah
+            -> baris yang menunjuk file tidak ada, setiap
                pembacaannya 404
 
-        Dua yang terakhir sudah diukur di bab Unggah Berkas, dan
+        Dua yang terakhir sudah diukur di bab Unggah File, dan
         penutupnya berupa urutan: tulis ke lokasi sementara, catat
-        metadata di transaksi, lalu PINDAHKAN berkasnya, plus satu
+        metadata di transaksi, lalu PINDAHKAN file-nya, plus satu
         tugas berkala yang membersihkan yang tidak pernah dipindah.
         `,
       ),
@@ -2755,7 +2755,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menaruh langkah yang tidak bisa dibatalkan di tengah',
             'Urutannya kan logis',
-            'Surel yang sudah terkirim tidak bisa ditarik. Taruh paling akhir, setelah semuanya pasti',
+            'Email yang sudah terkirim tidak bisa ditarik. Taruh paling akhir, setelah semuanya pasti',
           ],
           [
             'Tidak memasang pendamaian berkala',
@@ -3062,7 +3062,7 @@ export const lessons: LessonDraft[] = [
           [
             'Pemisahan penyimpanan',
             'Tabel atau indeks khusus baca, diperbarui dari jalur tulis',
-            'Konsistensi akhir, dan pendamaian',
+            'Eventual consistency, dan pendamaian',
           ],
           [
             'Pemisahan sistem',
@@ -3197,7 +3197,7 @@ export const lessons: LessonDraft[] = [
         tabel — dan itu yang 468,922 ms.
 
         Memisahkan model baca untuk query yang sudah 0,736 ms
-        berarti membayar konsistensi akhir tanpa membeli apa pun.
+        berarti membayar eventual consistency tanpa membeli apa pun.
         `,
       ),
 
@@ -3216,7 +3216,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memisahkan model baca untuk query yang sudah cepat',
             'Biar konsisten polanya',
-            'Diukur, JOIN berindeks untuk 20 baris 0,736 ms. Konsistensi akhir dibayar tanpa membeli apa pun',
+            'Diukur, JOIN berindeks untuk 20 baris 0,736 ms. Eventual consistency dibayar tanpa membeli apa pun',
           ],
           [
             'Tidak memasang query pembanding',
@@ -3241,7 +3241,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Bentuk CQRS yang paling sering benar juga yang paling jarang disebut dengan namanya, yaitu memakai bentuk data yang berbeda untuk membaca dan untuk menulis di dalam satu basis data yang sama. Ia tidak menambah satu pun komponen, tidak menimbulkan konsistensi akhir, dan menyelesaikan sebagian besar alasan orang tertarik pada CQRS sejak awal.',
+        'Bentuk CQRS yang paling sering benar juga yang paling jarang disebut dengan namanya, yaitu memakai bentuk data yang berbeda untuk membaca dan untuk menulis di dalam satu basis data yang sama. Ia tidak menambah satu pun komponen, tidak menimbulkan eventual consistency, dan menyelesaikan sebagian besar alasan orang tertarik pada CQRS sejak awal.',
       ),
       references(
         {
@@ -3559,7 +3559,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Dan dihitung untuk latensi ekor, manfaatnya bahkan lebih besar daripada yang terlihat dari angka p50.',
+        'Dan dihitung untuk tail latency, manfaatnya bahkan lebih besar daripada yang terlihat dari angka p50.',
       ),
       code(
         'text',
@@ -3567,7 +3567,7 @@ export const lessons: LessonDraft[] = [
         Dihitung, bila p99 tiap panggilan 1%:
 
           5 panggilan dari klien lewat internet:
-            peluang setidaknya satu kena ekor = 1 - 0,99^5 = 4,9%
+            peluang setidaknya satu terkena tail latency = 1 - 0,99^5 = 4,9%
             dan ekornya p99 362,72 ms
 
           1 panggilan dari klien + 5 dari BFF di jaringan yang sama:
@@ -3587,7 +3587,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Bagaimana gerbang menjadi objek dewa:
+        Bagaimana gerbang menjadi god object:
 
           bulan 1 : hanya meneruskan, plus pembatasan laju
           bulan 3 : "kecil saja, tambahkan penggabungan dua endpoint"
@@ -3599,7 +3599,7 @@ export const lessons: LessonDraft[] = [
           - setiap tim harus mengubah gerbang untuk fiturnya
           - gerbang menjadi titik koordinasi yang menghambat semua
           - dan diukur sebagai pola umum, fan-in tinggi DITAMBAH
-            sering berubah adalah tanda objek dewa
+            sering berubah adalah tanda god object
 
         Diukur pada project ini sebagai pembanding yang SEHAT:
           src/lib/curriculum/authoring.ts

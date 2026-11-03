@@ -32,7 +32,7 @@ export const lessons: LessonDraft[] = [
     'Menemukan bagian yang matinya menjatuhkan semuanya, lalu memutuskan mana yang layak digandakan.',
     [
       p(
-        'Tiga bab sebelumnya membangun sebuah susunan. Bab ini bertanya apa yang terjadi ketika bagian-bagiannya mati, karena semuanya pasti mati pada satu titik. Mesin rusak, disk penuh, sertifikat kedaluwarsa, penyedia awan mengalami gangguan, dan seseorang menjalankan perintah yang salah.',
+        'Tiga bab sebelumnya membangun sebuah susunan. Bab ini bertanya apa yang terjadi ketika bagian-bagiannya mati, karena semuanya pasti mati pada satu titik. Mesin rusak, disk penuh, sertifikat kedaluwarsa, cloud provider mengalami gangguan, dan seseorang menjalankan perintah yang salah.',
       ),
       p(
         'Perbedaan antara sistem yang tangguh dan sistem yang rapuh bukan pada seberapa jarang bagiannya gagal, melainkan pada **berapa banyak yang ikut jatuh** ketika satu bagian gagal.',
@@ -127,7 +127,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Antrean',
-            'Pekerjaan latar berhenti',
+            'Background job berhenti',
             'Sebagian',
             'Permintaan tetap dilayani, pekerjaan tertunda',
           ],
@@ -171,7 +171,7 @@ export const lessons: LessonDraft[] = [
             'Rekomendasi, statistik',
             'Tidak perlu, cukup graceful degradation',
           ],
-          ['Pekerjaan latar tertunda', 'Email, laporan', 'Cukup worker lebih dari satu'],
+          ['Background job tertunda', 'Email, laporan', 'Cukup worker lebih dari satu'],
         ],
       ),
       p(
@@ -331,7 +331,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Correlated failure'),
       p(
-        'Perhitungan di sub-bab [ketersediaan dan angka sembilan](/kelas/system-design/fondasi-sistem/ketersediaan-dan-sla) menunjukkan dua salinan sejajar menaikkan ketersediaan secara dramatis. Perhitungan itu punya satu syarat, yaitu kegagalannya tidak berkorelasi. Dalam kenyataan, banyak kegagalan justru berkorelasi.',
+        'Perhitungan di sub-bab [ketersediaan dan SLA](/kelas/system-design/fondasi-sistem/ketersediaan-dan-sla) menunjukkan dua salinan sejajar menaikkan ketersediaan secara dramatis. Perhitungan itu punya satu syarat, yaitu kegagalannya tidak berkorelasi. Dalam kenyataan, banyak kegagalan justru berkorelasi.',
       ),
       table(
         ['Penyebab berkorelasi', 'Kenapa redundansi tidak menolong', 'Yang mengurangi'],
@@ -379,7 +379,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Menguji bahwa redundansinya benar-benar bekerja'),
       p(
-        'Redundansi yang tidak pernah diuji hampir selalu gagal ketika pertama kali dibutuhkan, biasanya karena satu detail yang tidak terpikir, misalnya alamat leader yang ternyata ditulis mati di berkas konfigurasi.',
+        'Redundansi yang tidak pernah diuji hampir selalu gagal ketika pertama kali dibutuhkan, biasanya karena satu detail yang tidak terpikir, misalnya alamat leader yang ternyata ditulis mati di file konfigurasi.',
       ),
       ol(
         '**Matikan satu mesin aplikasi saat ada lalu lintas.** Pastikan tidak ada permintaan yang terpotong, dan pastikan itu berkat draining pada sub-bab load balancer.',
@@ -405,7 +405,7 @@ export const lessons: LessonDraft[] = [
 
           basis data primary mati       -> seluruh penulisan berhenti
           cache mati                    -> ? tergantung kodenya
-          penyeimbang beban mati        -> semuanya mati
+          load balancer mati        -> semuanya mati
           layanan autentikasi mati      -> tidak ada yang bisa masuk
           DNS salah                     -> semuanya mati, dan sulit
                                            diperbaiki cepat karena TTL
@@ -499,7 +499,7 @@ export const lessons: LessonDraft[] = [
           10 komponen @ 99,9% -> 99,0045%   ( 87,2 jam/tahun)
           30 komponen @ 99,9% -> 97,0431%   (259,0 jam/tahun)
 
-        Menambah cache, antrean, dan penyeimbang beban berarti
+        Menambah cache, antrean, dan load balancer berarti
         menambah tiga komponen BERANTAI, bukan tiga salinan paralel.
 
         Tiga puluh layanan yang masing-masing 99,9% menghasilkan
@@ -533,7 +533,7 @@ export const lessons: LessonDraft[] = [
            naik dua kali lipat justru saat ia paling tidak sanggup.
 
            Menutupnya: backoff yang membesar DENGAN komponen acak,
-           dan pemutus sirkuit yang berhenti mencoba sama sekali.
+           dan circuit breaker yang berhenti mencoba sama sekali.
 
         3. Badai penyambungan ulang
 
@@ -598,7 +598,7 @@ export const lessons: LessonDraft[] = [
             'Seluruh armada direstart bersamaan lalu menyerbu basis data yang sedang lemah',
           ],
           [
-            'Mengulang tanpa backoff dan tanpa pemutus sirkuit',
+            'Mengulang tanpa backoff dan tanpa circuit breaker',
             'Nanti juga berhasil',
             'Beban naik justru saat hilirnya paling tidak sanggup. Pakai backoff acak yang membesar',
           ],
@@ -1024,7 +1024,7 @@ export const lessons: LessonDraft[] = [
         `
         SLI  Indikator. Yang DIUKUR.
              "persentase permintaan yang 2xx/3xx dan selesai
-              di bawah 300 ms, diukur di penyeimbang beban"
+              di bawah 300 ms, diukur di load balancer"
 
         SLO  Sasaran. Angka yang DIKEJAR tim.
              "SLI di atas >= 99,9% per 30 hari bergulir"
@@ -1110,7 +1110,7 @@ export const lessons: LessonDraft[] = [
         1. SLI diukur di tempat yang salah
 
            Diukur di aplikasi: permintaan yang tidak pernah sampai
-           karena penyeimbang beban mati TIDAK terhitung gagal.
+           karena load balancer mati TIDAK terhitung gagal.
            SLI-nya tetap 100% selama pemadaman.
 
            Ukur sedekat mungkin dengan pengguna.
@@ -1188,7 +1188,7 @@ export const lessons: LessonDraft[] = [
           label: 'Prometheus: Alerting Rules',
           href: 'https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/',
           source: 'Prometheus',
-          note: 'Bentuk berkas aturan alert yang dicontohkan di sub-bab ini.',
+          note: 'Bentuk file aturan alert yang dicontohkan di sub-bab ini.',
         },
         {
           label: 'Prometheus: Instrumentation best practices',
@@ -1212,7 +1212,7 @@ export const lessons: LessonDraft[] = [
     'Menambah dan mengurangi mesin otomatis, beserta tiga hal yang tidak bisa diskalakan begitu saja.',
     [
       p(
-        'Penskalaan otomatis menjanjikan hal yang menarik, yaitu kapasitas mengikuti beban dengan sendirinya sehingga tidak ada mesin yang menganggur dan tidak ada lonjakan yang tidak tertampung. Janji itu benar untuk sebagian komponen dan menyesatkan untuk sebagian lain.',
+        'Autoscaling menjanjikan hal yang menarik, yaitu kapasitas mengikuti beban dengan sendirinya sehingga tidak ada mesin yang menganggur dan tidak ada lonjakan yang tidak tertampung. Janji itu benar untuk sebagian komponen dan menyesatkan untuk sebagian lain.',
       ),
       p(
         'Sub-bab ini membahas apa yang bisa diskalakan otomatis, ukuran apa yang benar untuk memicunya, dan tiga hal yang justru menjadi lebih buruk ketika mesin di depannya bertambah.',
@@ -1266,7 +1266,7 @@ export const lessons: LessonDraft[] = [
             'Terbatas',
             'Menambah simpul memindahkan kunci, jadi pakai consistent hashing',
           ],
-          ['Replika baca basis data', 'Terbatas', 'Butuh waktu lama untuk menyalin data awal'],
+          ['Read replica basis data', 'Terbatas', 'Butuh waktu lama untuk menyalin data awal'],
           [
             'Leader basis data',
             '**Tidak**',
@@ -1280,7 +1280,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris keempat sering mengejutkan. Menambah replika baca berarti menyalin seluruh basis data ke mesin baru lebih dulu, dan untuk basis data berukuran ratusan gigabita itu bisa memakan puluhan menit sampai jam. Lonjakan lalu lintas tidak akan menunggu selama itu, sehingga replika baca sebaiknya disediakan lebih dulu, bukan ditambahkan saat dibutuhkan.',
+        'Baris keempat sering mengejutkan. Menambah read replica berarti menyalin seluruh basis data ke mesin baru lebih dulu, dan untuk basis data berukuran ratusan gigabita itu bisa memakan puluhan menit sampai jam. Lonjakan lalu lintas tidak akan menunggu selama itu, sehingga read replica sebaiknya disediakan lebih dulu, bukan ditambahkan saat dibutuhkan.',
       ),
 
       h2('Memilih ukuran pemicu'),
@@ -1417,7 +1417,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Jawabannya adalah pooler seperti yang dibahas di sub-bab [naik kelas atau menambah mesin](/kelas/system-design/skala-data/naik-kelas-atau-menambah-mesin), atau memperkecil ukuran kolam per salinan. Yang jelas, `maxReplicas` harus dipilih dengan mengingat batas sambungan basis datanya, bukan hanya kapasitas prosesornya.',
+        'Jawabannya adalah pooler seperti yang dibahas di sub-bab [vertical scaling atau horizontal scaling](/kelas/system-design/skala-data/naik-kelas-atau-menambah-mesin), atau memperkecil ukuran pool per salinan. Yang jelas, `maxReplicas` harus dipilih dengan mengingat batas sambungan basis datanya, bukan hanya kapasitas prosesornya.',
       ),
       h2('Kedua, layanan pihak ketiga'),
       p(
@@ -1468,8 +1468,8 @@ export const lessons: LessonDraft[] = [
             'Melindungi basis data dan anggaran',
           ],
           ['Sasaran pemakaian', '50 sampai 70 persen', 'Menyisakan ruang untuk warm-up'],
-          ['Jendela naik', '30 sampai 60 detik', 'Menjawab lonjakan dengan cepat'],
-          ['Jendela turun', '300 detik atau lebih', 'Mencegah ayunan'],
+          ['Cooldown sebelum naik', '30 sampai 60 detik', 'Menjawab lonjakan dengan cepat'],
+          ['Cooldown sebelum turun', '300 detik atau lebih', 'Mencegah ayunan'],
           ['Langkah naik', 'Sampai 100 persen per menit', 'Bisa menggandakan cepat bila perlu'],
           ['Langkah turun', '10 sampai 25 persen per menit', 'Turun perlahan dan aman'],
         ],
@@ -1522,7 +1522,7 @@ export const lessons: LessonDraft[] = [
           menyediakan mesin atau container
           menarik image
           menyala dan menghubungkan dependency
-          dinyatakan sehat oleh penyeimbang beban
+          dinyatakan sehat oleh load balancer
 
         Bila lonjakan trafiknya berlangsung 90 detik dan rantai itu
         memakan 120 detik, autoscaling tiba SETELAH lonjakannya
@@ -1581,8 +1581,8 @@ export const lessons: LessonDraft[] = [
            terputus. Diukur di bab Docker: tanpa penanganan SIGTERM,
            container keluar dengan kode 137, yaitu dimatikan paksa.
 
-           Menutupnya: tandai tidak siap, beri jeda supaya penyeimbang
-           beban melihatnya, baru tutup server.
+           Menutupnya: tandai tidak siap, beri jeda supaya load
+           balancer melihatnya, baru tutup server.
 
         3. Naik terus tanpa batas
 
@@ -1785,7 +1785,7 @@ export const lessons: LessonDraft[] = [
             'Bisa dipulihkan sebagian dari catatan lain',
           ],
           ['Konten buatan pengguna', '1 jam', '4 jam', 'Menyakitkan, dan tidak berakibat hukum'],
-          ['Berkas unggahan', '24 jam', '24 jam', 'Biasanya sudah berlipat di object storage'],
+          ['File unggahan', '24 jam', '24 jam', 'Biasanya sudah berlipat di object storage'],
           ['Cache', 'Tak terbatas', 'Nol', 'Boleh hilang seluruhnya, dibangun ulang sendiri'],
           ['Data analitik', '24 jam', '1 minggu', 'Bisa dihitung ulang dari sumbernya'],
         ],
@@ -1853,7 +1853,7 @@ export const lessons: LessonDraft[] = [
         # Pengarsipan WAL yang membuat PITR mungkin.
         archive_mode = on
         archive_command = 'aws s3 cp %p s3://cadangan-wal/%f'
-        archive_timeout = 60      # paksa berpindah berkas tiap menit
+        archive_timeout = 60      # paksa berpindah file tiap menit
         wal_level = replica
         `,
         {
@@ -2082,14 +2082,14 @@ export const lessons: LessonDraft[] = [
 
           - skrip cadangan gagal berminggu-minggu; yang dipantau
             hanya bahwa job-nya TERJADWAL, bukan bahwa ia BERHASIL
-          - disk cadangan penuh; berkas terakhir terpotong di tengah
+          - disk cadangan penuh; file terakhir terpotong di tengah
           - kredensial cadangan dirotasi; skripnya tidak diperbarui
           - cadangan disimpan di wilayah yang SAMA dengan primary
           - ukurannya mengecil drastis, dan tidak ada yang memeriksanya
 
         Yang menutup semuanya satu hal: pantau HASIL, bukan proses.
-          ukuran berkas terakhir, dibandingkan dengan sebelumnya
-          umur berkas terakhir
+          ukuran file terakhir, dibandingkan dengan sebelumnya
+          umur file terakhir
           dan yang paling menentukan: pemulihan otomatis berkala ke
           basis data uji, lalu hitung jumlah barisnya
         `,
@@ -2180,7 +2180,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memantau bahwa job cadangan terjadwal',
             'Jadwalnya sudah dipasang',
-            'Job yang berjalan dan gagal tetap terlihat terjadwal. Pantau ukuran dan umur berkas hasilnya',
+            'Job yang berjalan dan gagal tetap terlihat terjadwal. Pantau ukuran dan umur file hasilnya',
           ],
           [
             'Menyimpan cadangan di wilayah yang sama',
@@ -2232,7 +2232,7 @@ export const lessons: LessonDraft[] = [
   ),
   written(
     'studi-kasus-pemendek-url',
-    'Studi Kasus: Pemendek Alamat',
+    'Studi Kasus: URL Shortener',
     21,
     'Proses empat langkah dijalankan penuh pada sistem yang kecil tetapi lengkap.',
     [
@@ -2262,7 +2262,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'power law',
           meaning:
-            'Pola sebaran ketika sebagian sangat kecil dari populasi menguasai sebagian sangat besar dari kejadian. Pada pemendek alamat, beberapa ratus alamat biasanya menguasai sebagian besar kunjungan, dan pola itulah yang membuat cache sangat efektif.',
+            'Pola sebaran ketika sebagian sangat kecil dari populasi menguasai sebagian sangat besar dari kejadian. Pada URL shortener, beberapa ratus alamat biasanya menguasai sebagian besar kunjungan, dan pola itulah yang membuat cache sangat efektif.',
         },
       ),
 
@@ -2389,8 +2389,8 @@ export const lessons: LessonDraft[] = [
         'Pertanyaan pilihan penyimpanan dijawab langsung oleh pola aksesnya. Sembilan puluh sembilan persen operasinya adalah mengambil satu baris berdasarkan kunci utamanya, dan itu adalah bentuk yang paling cocok untuk penyimpanan key-value seperti yang dibahas di sub-bab [memilih SQL atau NoSQL](/kelas/system-design/skala-data/sql-atau-nosql). Tabel di atas ditulis sebagai SQL karena bentuknya paling mudah dibaca, dan pada skala tiga puluh tiga terabita penyimpanan key-value yang bisa di-shard adalah pilihan yang lebih tepat.',
       ),
 
-      h2('Langkah 3, menyelam pada dua hal yang menentukan'),
-      h2('Selam pertama, menerbitkan kode'),
+      h2('Langkah 3, deep dive pada dua hal yang menentukan'),
+      h2('Deep dive pertama, menerbitkan kode'),
       p(
         'Ini keputusan paling menarik pada sistem ini, karena kodenya harus unik secara global sementara pembuatnya berjalan di beberapa mesin sekaligus.',
       ),
@@ -2490,7 +2490,7 @@ export const lessons: LessonDraft[] = [
       p(
         'Bagian kerugian di atas adalah contoh pertukaran yang layak diterima secara terbuka. Kode yang berlompatan memang terlihat tidak rapi, dan kerapian itu tidak punya nilai apa pun di sini sementara ketiadaan koordinasi punya nilai yang sangat besar.',
       ),
-      h2('Selam kedua, jalur pengalihan'),
+      h2('Deep dive kedua, jalur pengalihan'),
       p(
         'Jalur ini menanggung dua puluh sembilan ribu permintaan per detik, dan targetnya lima puluh milidetik pada P99. Seluruh perancangannya bertumpu pada satu kenyataan, yaitu sebaran kunjungan mengikuti power law.',
       ),
@@ -2602,7 +2602,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Pemendek alamat terlihat sederhana, dan justru karena itu ia latihan yang baik. Hampir setiap keputusannya bisa dihitung, dan hasil hitungannya langsung menentukan rancangannya.',
+        'URL shortener terlihat sederhana, dan justru karena itu ia latihan yang baik. Hampir setiap keputusannya bisa dihitung, dan hasil hitungannya langsung menentukan rancangannya.',
       ),
       code(
         'text',
@@ -2635,7 +2635,7 @@ export const lessons: LessonDraft[] = [
           8 karakter: peluang tabrakan 50% setelah ~17.397.806 kunci
 
         Untuk 7 karakter, tabrakan menjadi kemungkinan besar setelah
-        hanya 2,2 juta tautan — bukan setelah 3,5 triliun.
+        hanya 2,2 juta link — bukan setelah 3,5 triliun.
 
         Itulah kenapa kode ACAK menuntut pemeriksaan tabrakan pada
         setiap penulisan, sementara ID BERURUTAN yang di-encode
@@ -2663,7 +2663,7 @@ export const lessons: LessonDraft[] = [
         }
 
         // Kelemahannya: kodenya BISA DITEBAK berurutan, sehingga
-        // seluruh tautan yang pernah dibuat bisa disisir.
+        // seluruh link yang pernah dibuat bisa disisir.
         // Menutupnya TANPA kembali ke acak: acak urutannya dengan
         // permutasi yang bisa dibalik (misalnya Feistel), sehingga
         // id 1, 2, 3 menghasilkan kode yang tersebar dan tetap unik.
@@ -2689,7 +2689,7 @@ export const lessons: LessonDraft[] = [
 
         Yang langsung diputuskan angka-angka itu:
           34.722 QPS baca  -> satu basis data tidak cukup untuk baca;
-                              butuh cache, dan pemendek alamat adalah
+                              butuh cache, dan URL shortener adalah
                               kasus IDEAL untuk cache sebab isinya
                               tidak pernah berubah
           10,3 TB di tahun pertama -> satu mesin masih mungkin
@@ -2706,42 +2706,42 @@ export const lessons: LessonDraft[] = [
         'text',
         `
           301 Moved Permanently
-            Peramban MENYIMPAN pengalihannya. Kunjungan berikutnya
+            Browser MENYIMPAN pengalihannya. Kunjungan berikutnya
             tidak pernah menyentuh servermu.
             + beban baca turun drastis
             - kamu KEHILANGAN data klik
-            - dan bila tautannya perlu diubah atau dihapus, peramban
+            - dan bila link-nya perlu diubah atau dihapus, browser
               yang sudah menyimpannya tidak akan pernah tahu
 
           302 Found / 307 Temporary Redirect
             Setiap kunjungan menyentuh servermu.
-            + data klik lengkap, tautan bisa diubah dan dicabut
+            + data klik lengkap, link bisa diubah dan dicabut
             - seluruh 34.722 QPS itu benar-benar sampai ke sistemmu
 
         Pilihannya bukan teknis melainkan produk: apakah statistik
-        klik dan kemampuan mencabut tautan lebih penting daripada
+        klik dan kemampuan mencabut link lebih penting daripada
         beban baca.
         `,
         {
           caption:
-            'Memakai 301 lalu menyadari perlu mencabut tautan adalah keputusan yang tidak bisa dibatalkan untuk pengunjung lama.',
+            'Memakai 301 lalu menyadari perlu mencabut link adalah keputusan yang tidak bisa dibatalkan untuk pengunjung lama.',
         },
       ),
       p(
-        'Kesalahan kedua menyangkut keamanan, dan pemendek alamat adalah salah satu fitur yang paling sering disalahgunakan.',
+        'Kesalahan kedua menyangkut keamanan, dan URL shortener adalah salah satu fitur yang paling sering disalahgunakan.',
       ),
       code(
         'text',
         `
         1. Pengalihan terbuka
 
-           Siapa pun bisa membuat tautan pendek di DOMAINMU yang
+           Siapa pun bisa membuat link pendek di DOMAINMU yang
            mengarah ke situs penipuan. Korban melihat domain yang
            ia percaya.
 
            Menutupnya: pemindaian URL berbahaya, daftar tolak, dan
            halaman antara yang menampilkan tujuan sebenarnya untuk
-           tautan yang mencurigakan.
+           link yang mencurigakan.
 
         2. SSRF lewat pratinjau
 
@@ -2759,7 +2759,7 @@ export const lessons: LessonDraft[] = [
 
         3. Penyisiran kode
 
-           Kode berurutan bisa ditebak satu per satu. Seluruh tautan
+           Kode berurutan bisa ditebak satu per satu. Seluruh link
            yang pernah dibuat, termasuk yang dikira pribadi, bisa
            disisir.
 
@@ -2776,7 +2776,7 @@ export const lessons: LessonDraft[] = [
           2.000 UPDATE ke BARIS YANG SAMA  : 459 ms
           2.000 UPDATE ke baris BERBEDA    :  29 ms
 
-        Satu tautan viral menerima jutaan klik. Memperbarui satu
+        Satu link viral menerima jutaan klik. Memperbarui satu
         baris penghitung pada setiap klik menjadikan baris itu
         penghambat seluruh sistem.
 
@@ -2801,17 +2801,17 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai id berurutan tanpa pengacakan',
             'Sederhana dan tidak pernah bertabrakan',
-            'Seluruh tautan bisa disisir. Diukur, 200.000 percobaan berurutan memakan 52 ms',
+            'Seluruh link bisa disisir. Diukur, 200.000 percobaan berurutan memakan 52 ms',
           ],
           [
             'Memakai `301` untuk semua pengalihan',
             'Lebih cepat dan lebih hemat',
-            'Peramban menyimpannya. Data klik hilang, dan tautan tidak bisa dicabut untuk pengunjung lama',
+            'Browser menyimpannya. Data klik hilang, dan link tidak bisa dicabut untuk pengunjung lama',
           ],
           [
             'Memperbarui penghitung klik secara sinkron',
             'Satu `UPDATE` saja',
-            'Diukur, 2.000 UPDATE ke baris yang sama 459 ms melawan 29 ms. Tautan viral menjadi penghambat',
+            'Diukur, 2.000 UPDATE ke baris yang sama 459 ms melawan 29 ms. Link viral menjadi penghambat',
           ],
           [
             'Mengambil pratinjau dari URL pengguna tanpa penjagaan',
@@ -2881,12 +2881,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'fixed window',
           meaning:
-            'Menghitung permintaan per potongan waktu yang tetap, misalnya per menit kalender. Paling sederhana, dan punya cacat pada batas jendela karena dua kali lipat jatah bisa lolos di sekitar pergantian menit.',
+            'Menghitung permintaan per potongan waktu yang tetap, misalnya per menit kalender. Paling sederhana, dan punya cacat di pergantian window, karena dua kali lipat jatah bisa lolos di sekitar pergantian menit.',
         },
         {
           term: 'sliding window',
           meaning:
-            'Menghitung permintaan dalam rentang waktu yang bergerak mengikuti sekarang, bukan potongan tetap. Menutup cacat fixed window. Ada dua bentuk, yaitu mencatat setiap stempel waktu yang sangat tepat tetapi boros memori, dan menghitung berbobot dari dua jendela yang hampir setepat itu dengan memori sangat kecil.',
+            'Menghitung permintaan dalam rentang waktu yang bergerak mengikuti sekarang, bukan potongan tetap. Menutup cacat fixed window. Ada dua bentuk, yaitu mencatat setiap timestamp yang sangat tepat tetapi boros memori, dan menghitung berbobot dari dua jendela yang hampir setepat itu dengan memori sangat kecil.',
         },
         {
           term: 'kode 429',
@@ -2933,11 +2933,11 @@ export const lessons: LessonDraft[] = [
             '1 angka',
             'Rendah',
             'Ya, tidak sengaja',
-            '2x jatah lolos di batas jendela',
+            '2x jatah lolos di pergantian window',
           ],
           [
             'Sliding window dengan catatan',
-            'N stempel waktu',
+            'N timestamp',
             'Sempurna',
             'Tidak',
             'Boros memori pada batas besar',
@@ -2964,8 +2964,8 @@ export const lessons: LessonDraft[] = [
         `
         Batas 100 permintaan per menit, fixed window per menit kalender.
 
-        10:00:59  100 permintaan  -> semuanya lolos (jendela menit 10:00)
-        10:01:00  100 permintaan  -> semuanya lolos (jendela menit 10:01)
+        10:00:59  100 permintaan  -> semuanya lolos (window menit 10:00)
+        10:01:00  100 permintaan  -> semuanya lolos (window menit 10:01)
 
         Dalam rentang 1 detik, 200 permintaan lolos.
         Batas yang tertulis 100 per menit, kenyataannya 200 per detik.
@@ -3110,7 +3110,7 @@ export const lessons: LessonDraft[] = [
             try {
               hasil = await periksaBatas(kunci, kapasitas, laju);
             } catch (err) {
-              // GAGAL TERBUKA: pembatas mati tidak boleh menjatuhkan API.
+              // FAIL OPEN: rate limiter mati tidak boleh menjatuhkan API.
               // Keputusan ini diambil di langkah 1 dan dicatat di langkah 4.
               metrics.increment('pembatas.error');
               logger.error({ err, kelompok }, 'rate limiter tidak terjangkau, permintaan diizinkan');
@@ -3141,10 +3141,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bentuk badan respons 429 di atas mengikuti format error yang sudah dipakai di sub-bab [bentuk error](/kelas/backend-intermediate/desain-api/bentuk-error). Header `Retry-After` adalah bagian yang paling sering dilupakan dan paling berguna, karena tanpanya klien yang naif akan mencoba ulang seketika dan justru memperbesar beban yang sedang kamu batasi.',
+        'Bentuk response body 429 di atas mengikuti format error yang sudah dipakai di sub-bab [bentuk error](/kelas/backend-intermediate/desain-api/bentuk-error). Header `Retry-After` adalah bagian yang paling sering dilupakan dan paling berguna, karena tanpanya klien yang naif akan mencoba ulang seketika dan justru memperbesar beban yang sedang kamu batasi.',
       ),
 
-      h2('Keputusan tersulit, gagal terbuka atau gagal tertutup'),
+      h2('Keputusan tersulit, fail open atau fail closed'),
       p(
         'Ketika Redis tidak terjangkau, rate limiter tidak bisa memutuskan. Ada dua sikap, dan keduanya salah dengan cara yang berbeda.',
       ),
@@ -3152,13 +3152,13 @@ export const lessons: LessonDraft[] = [
         ['Sikap', 'Artinya', 'Risikonya', 'Cocok untuk'],
         [
           [
-            'Gagal terbuka',
+            'Fail open',
             'Izinkan semua permintaan',
             'Tidak ada perlindungan selama Redis mati',
             'API umum, dan itu pilihan pada studi kasus ini',
           ],
           [
-            'Gagal tertutup',
+            'Fail closed',
             'Tolak semua permintaan',
             'Pemadaman total karena satu komponen pendukung',
             'Endpoint yang penyalahgunaannya sangat merugikan',
@@ -3166,7 +3166,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Pilihan pada studi kasus ini adalah gagal terbuka, dan pilihan itu berasal langsung dari baris ketersediaan pada langkah satu. Perlu dicatat sikap ini bertentangan dengan aturan umum keamanan yang menyatakan kegagalan harus menutup, dan pertentangan itu diselesaikan dengan membedakan jenis endpointnya.',
+        'Pilihan pada studi kasus ini adalah fail open, dan pilihan itu berasal langsung dari baris ketersediaan pada langkah satu. Perlu dicatat sikap ini bertentangan dengan aturan umum keamanan yang menyatakan kegagalan harus menutup, dan pertentangan itu diselesaikan dengan membedakan jenis endpointnya.',
       ),
       code(
         'js',
@@ -3205,9 +3205,9 @@ export const lessons: LessonDraft[] = [
         'text',
         `
         PERTUKARAN YANG DITERIMA
-        - Gagal terbuka untuk API umum. Selama Redis mati, tidak ada batas bersama.
+        - Fail open untuk API umum. Selama Redis mati, tidak ada batas bersama.
           Diredam batas cadangan per mesin.
-        - Gagal tertutup untuk endpoint auth. Login tidak bisa dipakai selama Redis
+        - Fail closed untuk endpoint auth. Login tidak bisa dipakai selama Redis
           mati, dan itu lebih baik daripada penebakan tanpa batas.
         - Token bucket mengizinkan ledakan sebesar kapasitas. Disengaja, karena klien
           nyata memang mengirim beberapa permintaan sekaligus.
@@ -3241,22 +3241,22 @@ export const lessons: LessonDraft[] = [
         Diukur sungguhan dengan Node 26.5.0. Batas 10 permintaan
         per 1 detik.
 
-        UJI A — ledakan di batas jendela:
+        UJI A — ledakan di pergantian window:
         10 permintaan di milidetik 999, 10 lagi di milidetik 1000.
 
-          jendela tetap  ms 999: 10 lolos, ms 1000: 10 lolos
+          fixed window  ms 999: 10 lolos, ms 1000: 10 lolos
                          TOTAL 20 dalam 2 ms
-          jendela geser  ms 999: 10 lolos, ms 1000:  0 lolos
+          sliding window  ms 999: 10 lolos, ms 1000:  0 lolos
                          TOTAL 10
           token bucket   ms 999: 10 lolos, ms 1000:  0 lolos
                          TOTAL 10
 
-        Jendela tetap meloloskan DUA KALI batasnya dalam dua
+        Fixed window meloloskan DUA KALI batasnya dalam dua
         milidetik, dan itu bukan bug melainkan sifatnya.
         `,
         {
           caption:
-            'Batas "10 per detik" pada jendela tetap sebenarnya berarti "sampai 20 dalam sekejap di perbatasan jendela".',
+            'Batas "10 per detik" pada fixed window sebenarnya berarti "sampai 20 dalam sekejap di pergantian window".',
         },
       ),
       p(
@@ -3267,18 +3267,18 @@ export const lessons: LessonDraft[] = [
         `
         UJI B — lalu lintas mantap 10 permintaan/detik selama 5 detik:
 
-          jendela tetap  lolos 50, ditolak 0
-          jendela geser  lolos 50, ditolak 0
+          fixed window  lolos 50, ditolak 0
+          sliding window  lolos 50, ditolak 0
           token bucket   lolos 50, ditolak 0
 
         UJI C — ledakan mendadak 20 permintaan serentak, lalu diam:
 
-          jendela tetap  10 lolos dari 20
-          jendela geser  10 lolos dari 20
+          fixed window  10 lolos dari 20
+          sliding window  10 lolos dari 20
           token bucket   10 lolos dari 20
 
         Ketiganya identik. Yang membedakan hanya perilaku di
-        PERBATASAN jendela, dan itu satu-satunya alasan memilih.
+        PERGANTIAN window, dan itu satu-satunya alasan memilih.
         `,
       ),
       p(
@@ -3287,9 +3287,9 @@ export const lessons: LessonDraft[] = [
       table(
         ['Algoritma', 'Yang disimpan per kunci', 'Perilaku di perbatasan', 'Mengizinkan ledakan'],
         [
-          ['Jendela tetap', '2 angka, tetap', 'Sampai 2x batas', 'Tidak sengaja'],
-          ['Jendela geser (log)', 'Satu waktu per permintaan', 'Tepat', 'Tidak'],
-          ['Jendela geser (hitung)', '2 angka, tetap', 'Hampir tepat', 'Tidak'],
+          ['Fixed window', '2 angka, tetap', 'Sampai 2x batas', 'Tidak sengaja'],
+          ['Sliding window (log)', 'Satu waktu per permintaan', 'Tepat', 'Tidak'],
+          ['Sliding window (hitung)', '2 angka, tetap', 'Hampir tepat', 'Tidak'],
           ['Token bucket', '2 angka, tetap', 'Tepat', 'Ya, dan itu disengaja'],
           ['Leaky bucket', '2 angka, tetap', 'Tepat', 'Tidak, lajunya dihaluskan'],
         ],
@@ -3310,7 +3310,7 @@ export const lessons: LessonDraft[] = [
           10 instance aplikasi, masing-masing membatasi 10/detik
           -> batas SESUNGGUHNYA adalah 100/detik
 
-        Dan lebih buruk: penyeimbang beban tidak menjamin permintaan
+        Dan lebih buruk: load balancer tidak menjamin permintaan
         dari satu pengguna mendarat di instance yang sama, sehingga
         batasnya tidak dapat diprediksi sama sekali.
 
@@ -3342,7 +3342,7 @@ export const lessons: LessonDraft[] = [
           Diuji sungguhan: header X-Forwarded-For yang dikirim
           LANGSUNG oleh klien diterima apa adanya oleh aplikasi yang
           membacanya tanpa penjagaan.
-          -> pembatas laju yang memakai nilai itu tidak membatasi
+          -> rate limiter yang memakai nilai itu tidak membatasi
              apa pun, sebab penyerang mengganti nilainya tiap permintaan
 
         KUNCI = id pengguna
@@ -3354,7 +3354,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Diukur di bab Keamanan: membatasi hanya per akun tidak menghentikan credential stuffing yang mencoba satu sandi ke ribuan akun.',
+            'Diukur di bab Keamanan: membatasi hanya per akun tidak menghentikan credential stuffing yang mencoba satu password ke ribuan akun.',
         },
       ),
       code(
@@ -3387,21 +3387,21 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        KESALAHAN KEEMPAT: pembatas laju yang gagal menutup.
+        KESALAHAN KEEMPAT: rate limiter yang gagal menutup.
 
           const sisa = await penghitung.ambil(kunci);   // melempar bila mati
 
         Bila penyimpanan penghitungnya mati, apa yang terjadi?
 
-          GAGAL TERBUKA  -> semua permintaan lolos. Sistem tidak
+          FAIL OPEN  -> semua permintaan lolos. Sistem tidak
                             terlindungi tepat saat ia mungkin sedang
                             diserang
-          GAGAL TERTUTUP -> semua permintaan ditolak. Pemadaman total
+          FAIL CLOSED -> semua permintaan ditolak. Pemadaman total
                             karena komponen pendukung
 
         Untuk pembatas anti-penyalahgunaan pada endpoint biasa,
-        gagal TERBUKA biasanya benar. Untuk endpoint login dan
-        pembayaran, gagal TERTUTUP lebih tepat.
+        fail open biasanya benar. Untuk endpoint login dan
+        pembayaran, fail closed lebih tepat.
 
         Yang salah adalah tidak memutuskannya sama sekali dan
         membiarkan perilakunya ditentukan oleh di mana exception-nya
@@ -3415,9 +3415,9 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Memakai jendela tetap',
+            'Memakai fixed window',
             'Paling sederhana',
-            'Diukur, 20 permintaan lolos dalam 2 ms di perbatasan jendela, yaitu dua kali batasnya',
+            'Diukur, 20 permintaan lolos dalam 2 ms di pergantian window, yaitu dua kali batasnya',
           ],
           [
             'Menyimpan penghitung di memori proses',
@@ -3447,7 +3447,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Hasil pengukuran di awal sub-bab ini pantas diingat karena ia sangat spesifik. Jendela tetap bukan pendekatan yang "kurang teliti", melainkan pendekatan yang secara terukur meloloskan dua kali batasnya pada keadaan yang paling mungkin terjadi saat ada serangan, yaitu ketika permintaan datang berkelompok. Token bucket menyimpan jumlah keadaan yang sama persis dan tidak punya kelemahan itu, sehingga pada hampir semua kasus ia pilihan yang lebih baik tanpa biaya tambahan.',
+        'Hasil pengukuran di awal sub-bab ini pantas diingat karena ia sangat spesifik. Fixed window bukan pendekatan yang "kurang teliti", melainkan pendekatan yang secara terukur meloloskan dua kali batasnya pada keadaan yang paling mungkin terjadi saat ada serangan, yaitu ketika permintaan datang berkelompok. Token bucket menyimpan jumlah keadaan yang sama persis dan tidak punya kelemahan itu, sehingga pada hampir semua kasus ia pilihan yang lebih baik tanpa biaya tambahan.',
       ),
       references(
         {
@@ -3487,7 +3487,7 @@ export const lessons: LessonDraft[] = [
         'Studi kasus terakhir adalah yang paling menarik karena seluruh sistemnya berputar pada satu keputusan tunggal. Keputusan itu tidak punya jawaban yang benar untuk semua kasus, dan jawabannya berubah menurut satu angka, yaitu berapa banyak pengikut yang dimiliki sebuah akun.',
       ),
       p(
-        'Sistem ini juga memaksa hampir setiap teknik pada tiga bab sebelumnya dipakai sekaligus, yaitu cache, antrean, sharding, denormalisasi, penanganan hot key, dan konsistensi akhir.',
+        'Sistem ini juga memaksa hampir setiap teknik pada tiga bab sebelumnya dipakai sekaligus, yaitu cache, antrean, sharding, denormalisasi, penanganan hot key, dan eventual consistency.',
       ),
 
       terms(
@@ -3514,7 +3514,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'sorted set',
           meaning:
-            'Struktur data Redis yang menyimpan anggota beserta nilai skor, dan selalu menjaganya terurut menurut skor itu. Dibaca "sorted set". Sangat cocok untuk linimasa karena stempel waktu bisa dipakai sebagai skor, sehingga mengambil lima puluh terbaru menjadi satu operasi.',
+            'Struktur data Redis yang menyimpan anggota beserta nilai skor, dan selalu menjaganya terurut menurut skor itu. Dibaca "sorted set". Sangat cocok untuk linimasa karena timestamp bisa dipakai sebagai skor, sehingga mengambil lima puluh terbaru menjadi satu operasi.',
         },
         {
           term: 'write amplification',
@@ -3561,7 +3561,7 @@ export const lessons: LessonDraft[] = [
         TULIS  50jt x 0,5 / 86.400 = ~290 QPS,   puncak 3x = ~870 QPS
         BACA   50jt x 10  / 86.400 = ~5.800 QPS, puncak 3x = ~17.400 QPS
 
-        PENGUATAN TULIS bila fanout saat tulis
+        PENULISAN BERLIPAT bila fan-out saat tulis
         290 posting/detik x 200 pengikut rata-rata = ~58.000 penulisan/detik
         Puncak = ~174.000 penulisan/detik
 
@@ -3623,12 +3623,12 @@ export const lessons: LessonDraft[] = [
         'Langkah kedua tetap murah karena jumlah akun besar yang diikuti seseorang biasanya sangat sedikit. Seseorang mungkin mengikuti dua ratus akun, dan dari dua ratus itu biasanya hanya beberapa yang tergolong besar. Menggabungkan satu daftar siap pakai dengan lima daftar kecil masih jauh di bawah anggaran dua ratus milidetik.',
       ),
 
-      h2('Langkah 3, menyelam'),
+      h2('Langkah 3, deep dive'),
       h2('Struktur data linimasa'),
       code(
         'js',
         `
-        // Satu sorted set per pengguna. Skornya stempel waktu, jadi selalu terurut.
+        // Satu sorted set per pengguna. Skornya timestamp, jadi selalu terurut.
         // Kunci: linimasa:{penggunaId}
         // Anggota: tulisanId, Skor: waktu dalam milidetik
 
@@ -3674,7 +3674,7 @@ export const lessons: LessonDraft[] = [
           // 1. Simpan tulisannya. Ini source of truth-nya.
           const tulisan = await db.tulisan.buat({ penulisId, isi });
 
-          // 2. Jawab SEKARANG. Penyebaran tidak boleh menahan respons.
+          // 2. Jawab SEKARANG. Fan-out tidak boleh menahan respons.
           res.status(201).json(tulisan);
 
           // 3. Putuskan cara menyebarkannya.
@@ -3700,9 +3700,9 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Urutan pada potongan itu disengaja. Respons dikirim pada langkah kedua, sebelum keputusan penyebaran diambil, sehingga waktu tanggap memposting tidak pernah bergantung pada jumlah pengikut. Seorang pengguna dengan lima pengikut dan seorang dengan lima juta pengikut mendapat pengalaman memposting yang sama persis.',
+        'Urutan pada potongan itu disengaja. Respons dikirim pada langkah kedua, sebelum keputusan fan-out diambil, sehingga waktu tanggap memposting tidak pernah bergantung pada jumlah pengikut. Seorang pengguna dengan lima pengikut dan seorang dengan lima juta pengikut mendapat pengalaman memposting yang sama persis.',
       ),
-      h2('Worker penyebaran'),
+      h2('Worker fan-out'),
       code(
         'js',
         `
@@ -3726,7 +3726,7 @@ export const lessons: LessonDraft[] = [
 
             kursor = pengikut[pengikut.length - 1].pengikutId;
 
-            // Beri napas agar penyebaran akun besar tidak memonopoli Redis.
+            // Beri napas agar fan-out akun besar tidak memonopoli Redis.
             await new Promise((resolve) => setImmediate(resolve));
           }
         });
@@ -4123,7 +4123,7 @@ export const lessons: LessonDraft[] = [
     'praktik-rancang-sendiri',
     'Praktik: Rancang Sistemmu Sendiri',
     20,
-    'Kerangka kerja, daftar periksa, dan tiga latihan dengan tingkat kesulitan menaik.',
+    'Framework, daftar periksa, dan tiga latihan dengan tingkat kesulitan menaik.',
     [
       p(
         'Sub-bab penutup kategori ini tidak memperkenalkan konsep baru. Isinya adalah cara memakai seluruh isi empat bab sebelumnya pada sistem yang kamu pilih sendiri, beserta daftar periksa yang bisa dipakai untuk menilai hasilnya.',
@@ -4296,7 +4296,7 @@ export const lessons: LessonDraft[] = [
       ),
 
       h2('Latihan 3, unggah dan pemutaran video'),
-      p('Tingkat sulit. Berkas besar, pemrosesan berat, dan bandwidth yang mendominasi.'),
+      p('Tingkat sulit. File besar, pemrosesan berat, dan bandwidth yang mendominasi.'),
       code(
         'text',
         `
@@ -4330,7 +4330,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Pertanyaan kedua akan menghasilkan angka yang sangat besar, dan angka itu langsung menutup sebagian besar pilihan rancangan. Pertanyaan ketujuh adalah tempat idempotensi pada sub-bab [antrean pesan](/kelas/system-design/blok-penyusun/antrean-pesan) menjadi sangat konkret, karena mengulang pengubahan mutu dari awal untuk berkas dua gigabita adalah pemborosan yang sangat besar bila pekerjaannya tidak dipecah menjadi bagian-bagian yang bisa dilanjutkan.',
+        'Pertanyaan kedua akan menghasilkan angka yang sangat besar, dan angka itu langsung menutup sebagian besar pilihan rancangan. Pertanyaan ketujuh adalah tempat idempotensi pada sub-bab [antrean pesan](/kelas/system-design/blok-penyusun/antrean-pesan) menjadi sangat konkret, karena mengulang pengubahan mutu dari awal untuk file dua gigabita adalah pemborosan yang sangat besar bila pekerjaannya tidak dipecah menjadi bagian-bagian yang bisa dilanjutkan.',
       ),
 
       h2('Menilai desainmu sendiri'),
@@ -4468,7 +4468,7 @@ export const lessons: LessonDraft[] = [
 
         2. Estimasi yang dihitung sampai digit terakhir
 
-           Yang dicari urutan besarannya. 1.157 melawan 1.200 QPS
+           Yang dicari orde besarannya. 1.157 melawan 1.200 QPS
            tidak mengubah satu pun keputusan; 1.157 melawan 34.722
            mengubah semuanya.
 

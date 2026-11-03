@@ -93,10 +93,11 @@ describe('cheatsheet — gaya bahasa (memori prosa-tanda-baca-minim)', () => {
 
 describe('cheatsheet — cakupan (ratchet)', () => {
   // Numbers may go up, never down. The count that lives only in a plan drifts within weeks.
-  it('memuat minimal 20 lembar dan 562 baris', () => {
+  // 2026-10-20: dua lembar Spreadsheet, 196 baris.
+  it('memuat minimal 24 lembar dan 865 baris', () => {
     const baris = cheatsheets.flatMap((s) => s.sections.flatMap((x) => x.rows));
-    expect(cheatsheets.length).toBeGreaterThanOrEqual(20);
-    expect(baris.length).toBeGreaterThanOrEqual(562);
+    expect(cheatsheets.length).toBeGreaterThanOrEqual(24);
+    expect(baris.length).toBeGreaterThanOrEqual(865);
   });
 
   it('setiap kelompok punya minimal satu lembar', () => {

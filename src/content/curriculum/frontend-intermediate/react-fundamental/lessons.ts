@@ -50,7 +50,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'state',
           meaning:
-            'Terjemahannya **keadaan**. Data yang bisa berubah dan menentukan tampilan saat ini. Perubahannya adalah **satu-satunya pemicu** React menggambar ulang — dan itulah sebabnya mengubah variabel biasa tidak membuat apa pun bergerak di layar.',
+            'Terjemahannya **keadaan**. Data yang bisa berubah dan menentukan tampilan saat ini. Perubahannya adalah **satu-satunya pemicu** React merender ulang — dan itulah sebabnya mengubah variabel biasa tidak membuat apa pun bergerak di layar.',
         },
         {
           term: 'source of truth',
@@ -129,14 +129,14 @@ export const lessons: LessonDraft[] = [
         // style.css   -> tampilan
         // app.js      -> perilaku
         //
-        // Memindahkan "kartu produk" ke halaman lain berarti menyalin dari tiga berkas
+        // Memindahkan "kartu produk" ke halaman lain berarti menyalin dari tiga file
         // dan berharap tidak ada yang tertinggal.
         `,
       ),
       code(
         'jsx',
         `
-        // Satu berkas berisi ketiganya, dan bisa dipindahkan utuh
+        // Satu file berisi ketiganya, dan bisa dipindahkan utuh
         export function KartuProduk({ produk, onBeli }) {
           return (
             <article className="rounded-lg border border-border p-4">
@@ -148,7 +148,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan ketiga hal yang tadi tersebar di tiga berkas kini berada dalam satu fungsi, dengan **strukturnya** ada di JSX, **tampilannya** di `className`, dan **perilakunya** di `onClick`. Karena semuanya menyatu, memindahkan kartu produk ini ke halaman lain berarti memindahkan satu berkas, tanpa potongan CSS yang tertinggal dan tanpa listener yang lupa dipasang. Perhatikan juga `onBeli` diterima sebagai prop alih-alih ditulis di dalam, sebab komponen ini tahu **bagaimana menampilkan** kartu produk tapi tidak tahu apa yang terjadi saat tombolnya ditekan. Justru ketidaktahuan itu yang membuatnya bisa dipakai ulang di keranjang, di halaman pencarian, maupun di daftar rekomendasi dengan perilaku yang berbeda-beda.',
+        'Perhatikan ketiga hal yang tadi tersebar di tiga file kini berada dalam satu fungsi, dengan **strukturnya** ada di JSX, **tampilannya** di `className`, dan **perilakunya** di `onClick`. Karena semuanya menyatu, memindahkan kartu produk ini ke halaman lain berarti memindahkan satu file, tanpa potongan CSS yang tertinggal dan tanpa listener yang lupa dipasang. Perhatikan juga `onBeli` diterima sebagai prop alih-alih ditulis di dalam, sebab komponen ini tahu **bagaimana menampilkan** kartu produk tapi tidak tahu apa yang terjadi saat tombolnya ditekan. Justru ketidaktahuan itu yang membuatnya bisa dipakai ulang di keranjang, di halaman pencarian, maupun di daftar rekomendasi dengan perilaku yang berbeda-beda.',
       ),
 
       h2('Yang React TIDAK selesaikan'),
@@ -242,10 +242,10 @@ export const lessons: LessonDraft[] = [
         'Perhatikan `key={t.id}` di kolom kanan, sebab ia bukan formalitas melainkan padanan langsung dari `Map` yang kamu buat sendiri. React memakainya untuk mencocokkan elemen lama dengan elemen baru, persis seperti `elemenTugas.get(tugas.id)` di kolom kiri. Karena itu memakai indeks array sebagai `key` sama saja dengan memakai posisi sebagai kunci `Map`, dan akibatnya identik, yaitu keadaan berpindah ke baris yang salah.',
       ),
       p(
-        'Pemeriksaan `if (judulEl.textContent !== tugas.judul)` di kolom kiri juga punya padanan, yaitu React melakukan perbandingan yang sama sebelum menyentuh DOM. Itu sebabnya menulis ulang seluruh JSX pada tiap perubahan tidak berarti seluruh DOM dibangun ulang. Yang dibangun ulang hanya deskripsinya, dan deskripsi itu hanya object biasa seperti dibahas di Bab 6 Frontend Basic.',
+        'Pemeriksaan `if (judulEl.textContent !== tugas.judul)` di kolom kiri juga punya padanan, yaitu React melakukan perbandingan yang sama sebelum menyentuh DOM. Itu sebabnya menulis ulang seluruh JSX pada tiap perubahan tidak berarti seluruh DOM dibangun ulang. Yang dibangun ulang hanya deskripsinya, dan deskripsi itu hanya object biasa seperti dibahas di Bab 9 Frontend Basic.',
       ),
       p(
-        'Yang perlu jujur disebut, React bukan tanpa biaya. Ia menambah sekitar seratus kilobyte ke bundel, menambah satu lapisan yang harus dipahami saat menelusuri bug, dan mengharuskan alat pembangun. Untuk halaman yang isinya tidak pernah berubah setelah dimuat, seluruh biaya itu tidak terbayar. React menang justru saat tampilan sering berubah mengikuti data, dan semakin banyak keadaan yang saling mempengaruhi, semakin besar selisihnya.',
+        'Yang perlu jujur disebut, React bukan tanpa biaya. Ia menambah sekitar seratus kilobyte ke bundel, menambah satu lapisan yang harus dipahami saat menelusuri bug, dan mengharuskan build tool. Untuk halaman yang isinya tidak pernah berubah setelah dimuat, seluruh biaya itu tidak terbayar. React menang justru saat tampilan sering berubah mengikuti data, dan semakin banyak keadaan yang saling mempengaruhi, semakin besar selisihnya.',
       ),
       callout(
         'info',
@@ -298,7 +298,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Pesan yang bahkan menyertakan contoh perbaikannya.' },
       ),
       p(
-        'Ini termasuk pesan error React yang paling menolong, sebab ia menyebutkan bentuk yang benar lengkap dengan contoh. Sudah dibahas di Bab 6 Frontend Basic dari sisi tipe, dan di sini ia muncul sebagai error saat berjalan pada project tanpa TypeScript. Perhatikan React melempar alih-alih mengabaikan, dan itu pilihan yang baik sebab kesalahan ini selalu berarti bug.',
+        'Ini termasuk pesan error React yang paling menolong, sebab ia menyebutkan bentuk yang benar lengkap dengan contoh. Sudah dibahas di Bab 9 Frontend Basic dari sisi tipe, dan di sini ia muncul sebagai error saat berjalan pada project tanpa TypeScript. Perhatikan React melempar alih-alih mengabaikan, dan itu pilihan yang baik sebab kesalahan ini selalu berarti bug.',
       ),
       code(
         'text',
@@ -311,7 +311,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Elemen yang tidak boleh punya anak menolak diberi anak.' },
       ),
       p(
-        'Elemen seperti `img`, `input`, `br`, dan `hr` tidak bisa punya anak menurut HTML, dan React menegakkannya alih-alih membiarkan peramban memperbaikinya diam-diam. Kalau kamu bermaksud memberi teks pengganti untuk gambar, yang dibutuhkan atribut `alt`, bukan anak. Sikap tegas React di sini justru menghemat waktu, sebab HTML yang tidak sah biasanya menghasilkan tata letak yang aneh tanpa penjelasan.',
+        'Elemen seperti `img`, `input`, `br`, dan `hr` tidak bisa punya anak menurut HTML, dan React menegakkannya alih-alih membiarkan browser memperbaikinya diam-diam. Kalau kamu bermaksud memberi teks pengganti untuk gambar, yang dibutuhkan atribut `alt`, bukan anak. Sikap tegas React di sini justru menghemat waktu, sebab HTML yang tidak sah biasanya menghasilkan tata letak yang aneh tanpa penjelasan.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -324,7 +324,7 @@ export const lessons: LessonDraft[] = [
           [
             '`Invalid hook call`',
             'Hook dipanggil di luar komponen, atau ada dua salinan React',
-            'Panggil di badan komponen, dan periksa `npm ls react`',
+            'Panggil di isi komponen, dan periksa `npm ls react`',
           ],
           [
             '`The \\`style\\` prop expects a mapping ... not a string`',
@@ -438,7 +438,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Vite',
           meaning:
-            'Dibaca "vit" (dari bahasa Prancis, artinya *cepat*). Alat build yang menjalankan server pengembangan hampir seketika dan hanya memproses berkas yang benar-benar kamu buka. Untuk **belajar React murni**, ini pilihan yang tepat: konsep yang harus dipelajari sedikit, dan tidak ada lapisan server yang mengaburkan apa yang sebenarnya terjadi.',
+            'Dibaca "vit" (dari bahasa Prancis, artinya *cepat*). Alat build yang menjalankan server pengembangan hampir seketika dan hanya memproses file yang benar-benar kamu buka. Untuk **belajar React murni**, ini pilihan yang tepat: konsep yang harus dipelajari sedikit, dan tidak ada lapisan server yang mengaburkan apa yang sebenarnya terjadi.',
         },
         {
           term: 'Next.js',
@@ -458,7 +458,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'CSR',
           meaning:
-            'Singkatan *Client-Side Rendering* — HTML awalnya nyaris kosong, dan seluruh isi digambar JavaScript di browser. Konsekuensinya: mesin pencari dan pratinjau tautan media sosial sering hanya melihat halaman kosong.',
+            'Singkatan *Client-Side Rendering* — HTML awalnya nyaris kosong, dan seluruh isi digambar JavaScript di browser. Konsekuensinya: mesin pencari dan pratinjau link media sosial sering hanya melihat halaman kosong.',
         },
         {
           term: 'SEO',
@@ -468,17 +468,17 @@ export const lessons: LessonDraft[] = [
         {
           term: 'HMR',
           meaning:
-            'Singkatan *Hot Module Replacement*, terjemahannya **penggantian modul panas**. Kemampuan mengganti kode yang sedang berjalan **tanpa memuat ulang halaman**, sehingga state-mu tidak hilang saat menyimpan berkas. Ini yang membuat pengembangan terasa langsung.',
+            'Singkatan *Hot Module Replacement*, terjemahannya **penggantian modul panas**. Kemampuan mengganti kode yang sedang berjalan **tanpa memuat ulang halaman**, sehingga state-mu tidak hilang saat menyimpan file. Ini yang membuat pengembangan terasa langsung.',
         },
         {
           term: 'bundler',
           meaning:
-            'Alat yang menggabungkan banyak berkas modul menjadi sedikit berkas siap kirim. Vite memakai esbuild dan Rollup; Next.js memakai Turbopack. Kamu jarang menyentuhnya langsung — tapi berguna tahu siapa yang bekerja saat build terasa lambat.',
+            'Alat yang menggabungkan banyak file modul menjadi sedikit file siap kirim. Vite memakai esbuild dan Rollup; Next.js memakai Turbopack. Kamu jarang menyentuhnya langsung — tapi berguna tahu siapa yang bekerja saat build terasa lambat.',
         },
         {
           term: 'boilerplate',
           meaning:
-            'Terjemahannya **kode kerangka** — berkas dan konfigurasi awal yang selalu ada di project baru. Semakin banyak boilerplate, semakin banyak yang harus dipahami sebelum kamu sempat menulis baris pertama yang benar-benar milikmu.',
+            'Terjemahannya **kode kerangka** — file dan konfigurasi awal yang selalu ada di project baru. Semakin banyak boilerplate, semakin banyak yang harus dipahami sebelum kamu sempat menulis baris pertama yang benar-benar milikmu.',
         },
       ),
 
@@ -497,7 +497,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Untuk belajar Bab 2 ini, pakai Vite',
-        'Next.js membawa Server Component, routing berbasis berkas, dan strategi caching sekaligus. Mempelajari React **dan** ketiganya bersamaan membuat sulit membedakan mana yang React dan mana yang Next. Next.js dibahas tuntas di Bab 8.',
+        'Next.js membawa Server Component, routing berbasis file, dan strategi caching sekaligus. Mempelajari React **dan** ketiganya bersamaan membuat sulit membedakan mana yang React dan mana yang Next. Next.js dibahas tuntas di Bab 8.',
       ),
 
       h2('Vite'),
@@ -511,7 +511,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan tanda `--` sebelum `--template` di baris pertama, karena ia memisahkan argumen milik `npm` dari argumen yang diteruskan ke `create-vite`, dan melewatkannya membuat template diabaikan sehingga kamu mendapat pilihan interaktif. Template `react-ts` dipilih alih-alih `react` karena seluruh materi ini memakai TypeScript sesuai Bab 6, sebab memilih yang tanpa `-ts` berarti mengonversinya belakangan, yang sudah kamu tahu lebih mahal. Tiga baris berikutnya adalah urutan yang selalu sama untuk project Node mana pun, yaitu masuk ke foldernya, pasang dependensinya, lalu jalankan server pengembangannya. `npm run dev` menyalakan server yang memuat ulang halaman otomatis setiap kali berkas disimpan.',
+        'Perhatikan tanda `--` sebelum `--template` di baris pertama, karena ia memisahkan argumen milik `npm` dari argumen yang diteruskan ke `create-vite`, dan melewatkannya membuat template diabaikan sehingga kamu mendapat pilihan interaktif. Template `react-ts` dipilih alih-alih `react` karena seluruh materi ini memakai TypeScript sesuai Bab 9 Frontend Basic, sebab memilih yang tanpa `-ts` berarti mengonversinya belakangan, yang sudah kamu tahu lebih mahal. Tiga baris berikutnya adalah urutan yang selalu sama untuk project Node mana pun, yaitu masuk ke foldernya, pasang dependensinya, lalu jalankan server pengembangannya. `npm run dev` menyalakan server yang memuat ulang halaman otomatis setiap kali file disimpan.',
       ),
       code(
         'text',
@@ -540,7 +540,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/main.tsx' },
       ),
       p(
-        "Berkas ini adalah **satu-satunya tempat** React bertemu DOM, dan setelah ini kamu praktis tidak akan menyentuh DOM lagi sepanjang bab. `document.getElementById('root')` mengambil satu `<div>` kosong dari `index.html`, lalu `createRoot(...)` menyerahkan elemen itu ke React sebagai wilayah yang ia kelola, dan `.render(<App />)` menyuruhnya menggambar. Tanda seru pada `getElementById('root')!` adalah **non-null assertion** TypeScript yang berkata \"aku tahu ini tidak `null`\", dan di sini sah karena elemennya memang ditulis di `index.html`. Perhatikan `<App />` dibungkus `<StrictMode>`, yang tidak menghasilkan apa pun di layar melainkan menyalakan pemeriksaan tambahan selama pengembangan, dan efeknya dijelaskan di kotak berikut serta sering mengejutkan kalau tidak tahu.",
+        "File ini adalah **satu-satunya tempat** React bertemu DOM, dan setelah ini kamu praktis tidak akan menyentuh DOM lagi sepanjang bab. `document.getElementById('root')` mengambil satu `<div>` kosong dari `index.html`, lalu `createRoot(...)` menyerahkan elemen itu ke React sebagai wilayah yang ia kelola, dan `.render(<App />)` menyuruhnya menggambar. Tanda seru pada `getElementById('root')!` adalah **non-null assertion** TypeScript yang berkata \"aku tahu ini tidak `null`\", dan di sini sah karena elemennya memang ditulis di `index.html`. Perhatikan `<App />` dibungkus `<StrictMode>`, yang tidak menghasilkan apa pun di layar melainkan menyalakan pemeriksaan tambahan selama pengembangan, dan efeknya dijelaskan di kotak berikut serta sering mengejutkan kalau tidak tahu.",
       ),
       callout(
         'warning',
@@ -567,7 +567,7 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'info',
-        'Kelompokkan per fitur, bukan per jenis berkas',
+        'Kelompokkan per fitur, bukan per jenis file',
         'Folder `components/`, `hooks/`, `utils/` yang berisi semua fitur bercampur terlihat rapi saat kecil, tapi mengerjakan satu fitur berarti membuka lima folder berbeda. Setelah aplikasi tumbuh, kelompokkan per fitur — semua yang berubah bersama, disimpan bersama.',
       ),
 
@@ -584,12 +584,12 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Butuh halaman yang dirender di server?',
-            'Next.js atau kerangka kerja sejenis',
+            'Next.js atau framework sejenis',
             'Vite dengan React saja sudah cukup',
           ],
           [
             'Butuh alamat halaman yang berbeda-beda?',
-            'Kerangka kerja, atau tambahkan pustaka rute',
+            'Framework, atau tambahkan pustaka rute',
             'Satu halaman tanpa rute, jauh lebih sederhana',
           ],
           [
@@ -611,10 +611,10 @@ export const lessons: LessonDraft[] = [
         npx create-next-app@latest toko --typescript --app --eslint
         cd toko && npm run dev
         `,
-        { caption: 'Keduanya menyiapkan TypeScript, alat pembangun, dan server pengembangan.' },
+        { caption: 'Keduanya menyiapkan TypeScript, build tool, dan server pengembangan.' },
       ),
       p(
-        'Kata kunci `--template react-ts` dan `--typescript` bukan tambahan opsional. Menyiapkan TypeScript di awal jauh lebih murah daripada menambahkannya nanti, seperti dibahas di Bab 6 Frontend Basic. Kalau kamu memutuskan tidak memakainya, itu keputusan yang sah asal diambil sadar, bukan karena perintahnya lebih panjang.',
+        'Kata kunci `--template react-ts` dan `--typescript` bukan tambahan opsional. Menyiapkan TypeScript di awal jauh lebih murah daripada menambahkannya nanti, seperti dibahas di Bab 9 Frontend Basic. Kalau kamu memutuskan tidak memakainya, itu keputusan yang sah asal diambil sadar, bukan karena perintahnya lebih panjang.',
       ),
       code(
         'text',
@@ -624,9 +624,9 @@ export const lessons: LessonDraft[] = [
         src/                 <- seluruh kode yang kamu tulis
           main.tsx           <- titik masuk, memasang React ke satu elemen
           App.tsx            <- komponen paling atas
-        public/              <- berkas yang disalin apa adanya, tanpa diproses
+        public/              <- file yang disalin apa adanya, tanpa diproses
         index.html           <- satu-satunya HTML, berisi elemen tempat React dipasang
-        vite.config.ts       <- konfigurasi alat pembangun
+        vite.config.ts       <- konfigurasi build tool
         tsconfig.json        <- konfigurasi TypeScript
         package.json         <- daftar dependency dan perintah
         node_modules/        <- JANGAN disentuh, dan jangan ikut di git
@@ -635,7 +635,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Yang paling sering salah paham adalah beda `public/` dan `src/`.' },
       ),
       p(
-        'Perbedaan `public/` dan `src/` menentukan cara mengacu berkas dan sering keliru. Berkas di `public/` disalin apa adanya tanpa diproses, dan diacu dengan alamat mutlak seperti `/logo.svg`. Berkas gambar di dalam `src/` diproses alat pembangun, diberi nama berisi sidik jari isinya untuk keperluan cache, dan diacu lewat `import`. Menaruh gambar di `public/` berarti melewatkan pengoptimalan dan penanganan cache itu.',
+        'Perbedaan `public/` dan `src/` menentukan cara mengacu file dan sering keliru. File di `public/` disalin apa adanya tanpa diproses, dan diacu dengan alamat mutlak seperti `/logo.svg`. File gambar di dalam `src/` diproses build tool, diberi nama berisi sidik jari isinya untuk keperluan cache, dan diacu lewat `import`. Menaruh gambar di `public/` berarti melewatkan pengoptimalan dan penanganan cache itu.',
       ),
       code(
         'tsx',
@@ -658,7 +658,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/main.tsx' },
       ),
       p(
-        'Pemeriksaan `if (!wadah) throw` menggantikan tanda seru yang biasa ditulis di berkas bawaan. Ini penerapan langsung aturan dari Bab 6, yaitu tanda seru adalah janji tanpa pemeriksaan. Kalau elemen `#root` benar-benar hilang dari `index.html`, pesan yang menyebut nama elemennya jauh lebih menolong daripada `Cannot read properties of null`.',
+        'Pemeriksaan `if (!wadah) throw` menggantikan tanda seru yang biasa ditulis di file bawaan. Ini penerapan langsung aturan dari Bab 9 Frontend Basic, yaitu tanda seru adalah janji tanpa pemeriksaan. Kalau elemen `#root` benar-benar hilang dari `index.html`, pesan yang menyebut nama elemennya jauh lebih menolong daripada `Cannot read properties of null`.',
       ),
       p(
         '`StrictMode` sengaja membuat React menjalankan komponen dua kali di mode pengembangan. Itu bukan bug dan bukan pemborosan, melainkan cara menemukan efek samping yang seharusnya tidak ada. Komponen yang benar akan berperilaku sama dijalankan berapa kali pun. Kalau ada yang rusak karenanya, yang rusak adalah komponenmu, dan mematikan `StrictMode` hanya menyembunyikannya sampai muncul di produksi dengan cara yang lebih sulit ditelusuri.',
@@ -671,7 +671,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Kegagalan saat penyiapan punya sifat khas, yaitu ia terjadi sebelum satu baris kodemu sempat berjalan sehingga jejaknya menunjuk ke berkas yang tidak kamu tulis.',
+        'Kegagalan saat penyiapan punya sifat khas, yaitu ia terjadi sebelum satu baris kodemu sempat berjalan sehingga jejaknya menunjuk ke file yang tidak kamu tulis.',
       ),
       code(
         'text',
@@ -716,7 +716,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Bukan error, dan alamatnya berubah tanpa kamu sadari.' },
       ),
       p(
-        'Ini pesan yang mudah terlewat dan menyebabkan kebingungan yang tidak perlu. Server pengembangan berpindah port, sedangkan tab peramban yang masih terbuka menunjuk port lama yang dipakai proses lain. Yang kamu lihat adalah versi lama aplikasimu, dan perubahan kode seolah tidak berpengaruh. Selalu baca alamat yang dicetak di terminal, bukan mengandalkan tab yang sudah terbuka.',
+        'Ini pesan yang mudah terlewat dan menyebabkan kebingungan yang tidak perlu. Server pengembangan berpindah port, sedangkan tab browser yang masih terbuka menunjuk port lama yang dipakai proses lain. Yang kamu lihat adalah versi lama aplikasimu, dan perubahan kode seolah tidak berpengaruh. Selalu baca alamat yang dicetak di terminal, bukan mengandalkan tab yang sudah terbuka.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -737,14 +737,14 @@ export const lessons: LessonDraft[] = [
             'Hapus `node_modules` dan lockfile, lalu pasang ulang',
           ],
           [
-            'Perubahan kode tidak terlihat di peramban',
+            'Perubahan kode tidak terlihat di browser',
             'Server pindah port, dan tab lama menunjuk port lama',
             'Buka alamat yang dicetak terminal',
           ],
           [
             'Gambar dari `src/` tidak muncul',
             'Diacu dengan alamat teks, bukan lewat `import`',
-            'Impor berkasnya, atau pindahkan ke `public/`',
+            'Impor file-nya, atau pindahkan ke `public/`',
           ],
         ],
       ),
@@ -782,7 +782,7 @@ export const lessons: LessonDraft[] = [
             'Sebagian besar tidak pernah dipakai, dan tiap satunya kontrak jangka panjang. Pasang saat kebutuhannya nyata',
           ],
           [
-            'Memakai kerangka kerja lengkap untuk satu halaman tanpa rute',
+            'Memakai framework lengkap untuk satu halaman tanpa rute',
             'Lebih lengkap lebih baik',
             'Menambah konsep yang harus dipahami tanpa manfaat. Vite dengan React saja lebih sederhana',
           ],
@@ -802,7 +802,7 @@ export const lessons: LessonDraft[] = [
         'Vite untuk belajar dan aplikasi di balik login; Next.js kalau butuh SEO atau kode server.',
         'StrictMode memanggil komponen dua kali di development untuk membongkar efek samping.',
         'Jangan matikan StrictMode — perbaiki penyebabnya.',
-        'Kelompokkan berkas per fitur begitu aplikasi tumbuh.',
+        'Kelompokkan file per fitur begitu aplikasi tumbuh.',
       ),
       references(
         {
@@ -864,7 +864,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'render pertama',
           meaning:
-            'Terjemahan dari *initial render* — saat komponen digambar untuk pertama kalinya. Berbeda dari **re-render**, yaitu penggambaran ulang yang terjadi setelah state atau props berubah. Pembedaan ini akan penting sekali saat membahas `useEffect` di bab berikutnya.',
+            'Terjemahan dari *initial render* — saat komponen dirender untuk pertama kalinya. Berbeda dari **re-render**, yaitu re-render yang terjadi setelah state atau props berubah. Pembedaan ini akan penting sekali saat membahas `useEffect` di bab berikutnya.',
         },
         {
           term: 'pure function',
@@ -884,7 +884,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'top-down',
           meaning:
-            'Terjemahannya **dari atas ke bawah**. Arah render React: sebuah komponen yang digambar ulang akan menyebabkan anak-anaknya ikut dipanggil ulang. Ini yang membuat perilakunya bisa ditebak — dan sekaligus yang membuat penempatan state menjadi keputusan yang berpengaruh.',
+            'Terjemahannya **dari atas ke bawah**. Arah render React: sebuah komponen yang di-render ulang akan menyebabkan anak-anaknya ikut dipanggil ulang. Ini yang membuat perilakunya bisa ditebak — dan sekaligus yang membuat penempatan state menjadi keputusan yang berpengaruh.',
         },
       ),
 
@@ -901,7 +901,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Tidak ada kelas, tidak ada pendaftaran, dan tidak ada API khusus, sebab sebuah komponen React **hanyalah fungsi JavaScript biasa** yang mengembalikan JSX. Yang membuatnya "komponen" cuma dua hal, yaitu namanya diawali huruf besar dan ia mengembalikan sesuatu yang bisa dirender. Baris terakhir menunjukkan cara memakainya, dan sekarang alasannya sudah kamu ketahui dari Bab 6. `<Sapaan />` dikompilasi menjadi pemanggilan dengan **referensi variabel** `Sapaan` sebagai argumen pertama, sedangkan huruf kecil akan dikirim sebagai string nama tag. Perlu ditegaskan kamu **tidak pernah memanggil** `Sapaan()` sendiri, karena React yang memanggilnya kapan pun ia merasa perlu, dan kebebasan itulah yang menuntut aturan-aturan di tabel berikut.',
+        'Tidak ada kelas, tidak ada pendaftaran, dan tidak ada API khusus, sebab sebuah komponen React **hanyalah fungsi JavaScript biasa** yang mengembalikan JSX. Yang membuatnya "komponen" cuma dua hal, yaitu namanya diawali huruf besar dan ia mengembalikan sesuatu yang bisa dirender. Baris terakhir menunjukkan cara memakainya, dan sekarang alasannya sudah kamu ketahui dari Bab 9 Frontend Basic. `<Sapaan />` dikompilasi menjadi pemanggilan dengan **referensi variabel** `Sapaan` sebagai argumen pertama, sedangkan huruf kecil akan dikirim sebagai string nama tag. Perlu ditegaskan kamu **tidak pernah memanggil** `Sapaan()` sendiri, karena React yang memanggilnya kapan pun ia merasa perlu, dan kebebasan itulah yang menuntut aturan-aturan di tabel berikut.',
       ),
       table(
         ['Aturan', 'Kenapa'],
@@ -960,11 +960,11 @@ export const lessons: LessonDraft[] = [
         }
         `,
         {
-          caption: 'Menaruh log di badan komponen adalah cara tercepat melihat kapan ia dirender.',
+          caption: 'Menaruh log di isi komponen adalah cara tercepat melihat kapan ia dirender.',
         },
       ),
       p(
-        'Trik sederhana ini menghubungkan kelima langkah di atas dengan sesuatu yang bisa kamu lihat sendiri. `console.log` di badan komponen berjalan pada langkah **Render**, jadi tiap baris yang tercetak berarti React memanggil fungsimu sekali. Cobalah, dan dua hal akan terlihat. Pertama, di bawah StrictMode tiap render tercetak **dua kali**, persis seperti yang dijelaskan di sub-bab sebelumnya. Kedua, dan yang lebih penting, log bisa muncul tanpa satu piksel pun berubah di layar, karena langkah Rekonsiliasi mendapati hasilnya sama sehingga langkah Commit tidak punya apa-apa untuk diterapkan. Kesalahpahaman inilah yang dikoreksi kotak berikut, bahwa "di-render ulang" tidak berarti "digambar ulang", dan menyamakan keduanya adalah sumber optimasi prematur yang paling umum di React.',
+        'Trik sederhana ini menghubungkan kelima langkah di atas dengan sesuatu yang bisa kamu lihat sendiri. `console.log` di isi komponen berjalan pada langkah **Render**, jadi tiap baris yang tercetak berarti React memanggil fungsimu sekali. Cobalah, dan dua hal akan terlihat. Pertama, di bawah StrictMode tiap render tercetak **dua kali**, persis seperti yang dijelaskan di sub-bab sebelumnya. Kedua, dan yang lebih penting, log bisa muncul tanpa satu piksel pun berubah di layar, karena langkah Rekonsiliasi mendapati hasilnya sama sehingga langkah Commit tidak punya apa-apa untuk diterapkan. Kesalahpahaman inilah yang dikoreksi kotak berikut, bahwa "di-render ulang" tidak berarti "digambar ulang", dan menyamakan keduanya adalah sumber optimasi prematur yang paling umum di React.',
       ),
       callout(
         'info',
@@ -994,7 +994,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Halaman detail pesanan berisi kepala halaman, ringkasan pembeli, daftar barang, rincian biaya, dan bilah aksi. Ditulis sebagai satu komponen, panjangnya tiga ratus baris dan setiap perubahan kecil menuntut menggulir mencari bagian yang tepat. Ditulis sebagai lima belas komponen kecil, kamu harus membuka enam berkas untuk memahami satu layar. Keduanya sama-sama menyulitkan, dan keduanya berasal dari memecah berdasarkan ukuran.',
+        'Halaman detail pesanan berisi kepala halaman, ringkasan pembeli, daftar barang, rincian biaya, dan bilah aksi. Ditulis sebagai satu komponen, panjangnya tiga ratus baris dan setiap perubahan kecil menuntut menggulir mencari bagian yang tepat. Ditulis sebagai lima belas komponen kecil, kamu harus membuka enam file untuk memahami satu layar. Keduanya sama-sama menyulitkan, dan keduanya berasal dari memecah berdasarkan ukuran.',
       ),
       p(
         'Yang menentukan bukan panjangnya melainkan **alasan berubahnya**. Bagian yang selalu berubah bersama tetap satu, dan bagian yang berubah karena alasan berbeda dipisah.',
@@ -1002,7 +1002,7 @@ export const lessons: LessonDraft[] = [
       code(
         'tsx',
         `
-        // Satu berkas, empat komponen. Tiga di antaranya tidak diekspor,
+        // Satu file, empat komponen. Tiga di antaranya tidak diekspor,
         // sebab hanya dipakai di halaman ini.
         export function HalamanPesanan({ pesanan }: { pesanan: Pesanan }) {
           return (
@@ -1051,10 +1051,10 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/pesanan/HalamanPesanan.tsx' },
       ),
       p(
-        'Tiga komponen di bawah tidak diekspor, dan itu keputusan yang disengaja. Selama ia hanya dipakai di halaman ini, menaruhnya di berkas yang sama membuat seluruh layar bisa dibaca tanpa berpindah berkas, sekaligus tetap memberi nama pada tiap bagiannya. Kalau nanti `Lencana` dipakai halaman lain, barulah ia pindah ke berkas sendiri. Pindahkan saat pemakai kedua benar-benar ada, bukan sebelum itu.',
+        'Tiga komponen di bawah tidak diekspor, dan itu keputusan yang disengaja. Selama ia hanya dipakai di halaman ini, menaruhnya di file yang sama membuat seluruh layar bisa dibaca tanpa berpindah file, sekaligus tetap memberi nama pada tiap bagiannya. Kalau nanti `Lencana` dipakai halaman lain, barulah ia pindah ke file sendiri. Pindahkan saat pemakai kedua benar-benar ada, bukan sebelum itu.',
       ),
       p(
-        'Perhatikan `DaftarBarang` menerima `barang` saja, bukan seluruh `pesanan`. Ini pembedaan yang berpengaruh besar. Komponen yang hanya menerima yang ia butuhkan lebih mudah diuji, lebih mudah dipakai ulang, dan tidak ikut digambar ulang saat bagian pesanan yang lain berubah. Sebaliknya `RincianBiaya` memang menerima seluruh `pesanan` karena ia butuh dua bagian yang berbeda darinya.',
+        'Perhatikan `DaftarBarang` menerima `barang` saja, bukan seluruh `pesanan`. Ini pembedaan yang berpengaruh besar. Komponen yang hanya menerima yang ia butuhkan lebih mudah diuji, lebih mudah dipakai ulang, dan tidak ikut di-render ulang saat bagian pesanan yang lain berubah. Sebaliknya `RincianBiaya` memang menerima seluruh `pesanan` karena ia butuh dua bagian yang berbeda darinya.',
       ),
       p(
         'Nama komponen memakai kata benda, bukan kata kerja, dan itu bukan sekadar gaya. Komponen adalah **sesuatu** yang ditampilkan, bukan tindakan. Nama seperti `RenderBarang` atau `TampilkanBiaya` menyiratkan pemanggilan fungsi, padahal yang kamu tulis di JSX adalah deskripsi bentuk. Penamaan yang tepat membuat JSX terbaca seperti susunan benda, dan itu memang yang ia gambarkan.',
@@ -1081,7 +1081,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Nama berhuruf kecil dianggap tag HTML.' },
       ),
       p(
-        'Sudah dibahas di Bab 6 Frontend Basic dan muncul lagi di sini karena inilah tempatnya paling sering terjadi, yaitu saat orang baru mulai memecah halaman menjadi komponen. Tidak ada error, tidak ada peringatan, dan yang terlihat hanya bagian halaman yang kosong. Kebiasaan mengawali seluruh nama komponen dengan huruf besar menutup seluruh kelas bug ini.',
+        'Sudah dibahas di Bab 9 Frontend Basic dan muncul lagi di sini karena inilah tempatnya paling sering terjadi, yaitu saat orang baru mulai memecah halaman menjadi komponen. Tidak ada error, tidak ada peringatan, dan yang terlihat hanya bagian halaman yang kosong. Kebiasaan mengawali seluruh nama komponen dengan huruf besar menutup seluruh kelas bug ini.',
       ),
       code(
         'text',
@@ -1094,7 +1094,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Komponen yang tidak mengembalikan apa pun sah dan menghasilkan kekosongan.' },
       ),
       p(
-        'Komponen yang mengembalikan `undefined` diperbolehkan sejak React 18 dan diperlakukan sama dengan mengembalikan `null`, yaitu tidak merender apa pun. Karena itu `return` yang hilang tidak lagi melempar, dan gejalanya hanya bagian halaman yang kosong. Penyebab yang paling sering adalah titik koma otomatis setelah `return`, seperti dibahas di Bab 6.',
+        'Komponen yang mengembalikan `undefined` diperbolehkan sejak React 18 dan diperlakukan sama dengan mengembalikan `null`, yaitu tidak merender apa pun. Karena itu `return` yang hilang tidak lagi melempar, dan gejalanya hanya bagian halaman yang kosong. Penyebab yang paling sering adalah titik koma otomatis setelah `return`, seperti dibahas di Bab 9 Frontend Basic.',
       ),
       code(
         'text',
@@ -1143,12 +1143,12 @@ export const lessons: LessonDraft[] = [
             'Panggil seluruh hook sebelum `return` mana pun',
           ],
           [
-            'Komponen digambar ulang padahal datanya tidak berubah',
+            'Komponen di-render ulang padahal datanya tidak berubah',
             'Ia menerima seluruh object padahal hanya butuh satu field',
             'Kirim field yang dibutuhkan saja',
           ],
           [
-            'Satu berkas berisi lima belas komponen yang tidak berhubungan',
+            'Satu file berisi lima belas komponen yang tidak berhubungan',
             'Dipecah berdasarkan ukuran, bukan alasan berubah',
             'Satukan yang selalu berubah bersama',
           ],
@@ -1168,14 +1168,14 @@ export const lessons: LessonDraft[] = [
             'Lima komponen dangkal yang harus dibuka bergantian lebih sulit dipahami daripada satu yang panjang tapi kohesif. Pecah berdasarkan alasan berubah',
           ],
           [
-            'Membuat satu berkas untuk setiap komponen sekecil apa pun',
+            'Membuat satu file untuk setiap komponen sekecil apa pun',
             'Lebih rapi dan seragam',
-            'Komponen yang hanya dipakai di satu halaman lebih enak berada di berkas yang sama. Pindahkan saat pemakai kedua benar-benar ada',
+            'Komponen yang hanya dipakai di satu halaman lebih enak berada di file yang sama. Pindahkan saat pemakai kedua benar-benar ada',
           ],
           [
             'Mengirim seluruh object padahal hanya butuh satu field',
             'Lebih fleksibel kalau butuh yang lain nanti',
-            'Komponennya jadi terikat pada bentuk data, lebih sulit diuji, dan ikut digambar ulang saat field lain berubah',
+            'Komponennya jadi terikat pada bentuk data, lebih sulit diuji, dan ikut di-render ulang saat field lain berubah',
           ],
           [
             'Menamai komponen dengan kata kerja',
@@ -1373,7 +1373,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bagian bawah menunjukkan perbedaan yang membuat `children` istimewa, yaitu isi `<Panel>` ditulis **di tempat pemakaian** alih-alih dioper sebagai atribut. Padahal seperti dibahas di Bab 6, keduanya sebenarnya sama, sebab `children` hanyalah prop biasa yang kebetulan punya penulisan khusus. Yang penting adalah akibatnya. `Panel` menyediakan bingkai berupa border, padding, dan judul, **tanpa perlu tahu apa yang akan ditaruh di dalamnya**, sehingga pemakainya bebas mengisi apa saja termasuk komponen lain. Bandingkan dengan mengoper `isi` sebagai prop string, karena itu akan membatasi isinya pada teks dan setiap variasi baru menuntut prop tambahan. Kotak berikut menyebut konsekuensi yang lebih jauh, sebab pola ini juga jalan keluar dari *prop drilling* karena mengoper komponen jadi lebih murah daripada mengoper datanya melewati banyak lapisan.',
+        'Bagian bawah menunjukkan perbedaan yang membuat `children` istimewa, yaitu isi `<Panel>` ditulis **di tempat pemakaian** alih-alih dioper sebagai atribut. Padahal seperti dibahas di Bab 9 Frontend Basic, keduanya sebenarnya sama, sebab `children` hanyalah prop biasa yang kebetulan punya penulisan khusus. Yang penting adalah akibatnya. `Panel` menyediakan bingkai berupa border, padding, dan judul, **tanpa perlu tahu apa yang akan ditaruh di dalamnya**, sehingga pemakainya bebas mengisi apa saja termasuk komponen lain. Bandingkan dengan mengoper `isi` sebagai prop string, karena itu akan membatasi isinya pada teks dan setiap variasi baru menuntut prop tambahan. Kotak berikut menyebut konsekuensi yang lebih jauh, sebab pola ini juga jalan keluar dari *prop drilling* karena mengoper komponen jadi lebih murah daripada mengoper datanya melewati banyak lapisan.',
       ),
       callout(
         'tip',
@@ -1518,7 +1518,7 @@ export const lessons: LessonDraft[] = [
         'Sebaliknya `type="button"` ditulis **sebelum** spread, dan itu juga disengaja. Nilainya menjadi bawaan yang bisa ditimpa pemanggil dengan `type="submit"`. Kalau ia ditulis setelah spread, pemanggil tidak akan pernah bisa mengubahnya. Aturan yang bisa dipegang, taruh sebelum spread untuk nilai bawaan, dan setelah spread untuk nilai yang tidak boleh ditimpa.',
       ),
       p(
-        "Bagian `ComponentPropsWithoutRef<'button'>` membuat seluruh atribut tombol yang sah otomatis diterima, yaitu `onClick`, `disabled`, `aria-label`, `form`, dan puluhan lainnya. Tanpa itu, tiap kebutuhan baru berarti menyunting tipe props. Ini pola yang sudah dibahas di Bab 6 Frontend Basic, dan di sini terlihat gunanya pada komponen yang benar-benar dipakai banyak tempat.",
+        "Bagian `ComponentPropsWithoutRef<'button'>` membuat seluruh atribut tombol yang sah otomatis diterima, yaitu `onClick`, `disabled`, `aria-label`, `form`, dan puluhan lainnya. Tanpa itu, tiap kebutuhan baru berarti menyunting tipe props. Ini pola yang sudah dibahas di Bab 9 Frontend Basic, dan di sini terlihat gunanya pada komponen yang benar-benar dipakai banyak tempat.",
       ),
       callout(
         'warning',
@@ -1539,7 +1539,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Salah ketik ditolak, dan pilihannya disebut lengkap.' },
       ),
       p(
-        'Inilah manfaat union yang paling langsung terasa. Dengan `ukuran: string`, salah ketik ini lolos tanpa suara dan menghasilkan kelas CSS `tombol-kcil` yang tidak ada, sehingga tombolnya tampil tanpa ukuran. Pesan errornya bahkan menyebut seluruh pilihan yang sah, sehingga perbaikannya tidak perlu membuka berkas tipenya.',
+        'Inilah manfaat union yang paling langsung terasa. Dengan `ukuran: string`, salah ketik ini lolos tanpa suara dan menghasilkan kelas CSS `tombol-kcil` yang tidak ada, sehingga tombolnya tampil tanpa ukuran. Pesan errornya bahkan menyebut seluruh pilihan yang sah, sehingga perbaikannya tidak perlu membuka file tipenya.',
       ),
       code(
         'text',
@@ -1550,7 +1550,7 @@ export const lessons: LessonDraft[] = [
         // Kalau hapus memanggil setState, muncul:
         Warning: Cannot update a component while rendering a different component.
         `,
-        { caption: 'Tanda kurung ikut ditulis pada penangan peristiwa.' },
+        { caption: 'Tanda kurung ikut ditulis pada event handler.' },
       ),
       p(
         'Gejalanya khas dan mudah dikenali, yaitu aksi berjalan sendiri saat halaman dimuat sebelum ada yang mengklik. Kalau fungsi itu mengubah state, React memberi peringatan tambahan sebab mengubah state komponen lain selama render adalah pelanggaran yang bisa menyebabkan putaran tak berujung. Bungkus menjadi `onClick={() => hapus(id)}`.',
@@ -1595,7 +1595,7 @@ export const lessons: LessonDraft[] = [
           [
             'Aksi berjalan sendiri saat halaman dimuat',
             'Tanda kurung ikut ditulis pada penangan',
-            'Bungkus menjadi fungsi panah',
+            'Bungkus menjadi arrow function',
           ],
           [
             'Data induk berubah tanpa sepengetahuannya',
@@ -1660,7 +1660,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Urutan menulis tipe props yang jarang keliru',
-        'Mulai dari data yang wajib, lalu pilihan tampilan sebagai union, lalu penangan peristiwa, lalu `children` kalau ada. Warisi atribut elemen dengan `ComponentPropsWithoutRef` kalau komponenmu membungkus satu elemen HTML. Urutan itu juga membuat tipenya terbaca sebagai penjelasan tentang apa yang komponen ini butuhkan.',
+        'Mulai dari data yang wajib, lalu pilihan tampilan sebagai union, lalu event handler, lalu `children` kalau ada. Warisi atribut elemen dengan `ComponentPropsWithoutRef` kalau komponenmu membungkus satu elemen HTML. Urutan itu juga membuat tipenya terbaca sebagai penjelasan tentang apa yang komponen ini butuhkan.',
       ),
       divider,
       h2('Rangkuman'),
@@ -1916,7 +1916,7 @@ export const lessons: LessonDraft[] = [
         'Syarat pertama di kolom kanan sengaja berbunyi `memuat && data.length === 0`, bukan sekadar `memuat`. Ini menutup masalah pengalaman yang sudah dibahas di Bab 5 Frontend Basic, yaitu menampilkan skeleton penuh saat filter diganti membuat daftar yang sudah ada lenyap dan layar berkedip. Dengan syarat itu, skeleton hanya muncul pada pemuatan pertama, dan pemuatan ulang ditandai `aria-busy` tanpa membuang isinya.',
       ),
       p(
-        'Urutan pemeriksaannya juga menentukan. Galat diperiksa sebelum kosong, sebab daftar yang gagal dimuat memang panjangnya nol dan tanpa urutan itu pengguna akan melihat pesan belum ada data padahal yang terjadi gangguan. Ini kesalahan yang sangat sering, dan ia hanya muncul saat server sedang bermasalah sehingga jarang tertangkap saat pengujian.',
+        'Urutan pemeriksaannya juga menentukan. Error diperiksa sebelum kosong, sebab daftar yang gagal dimuat memang panjangnya nol dan tanpa urutan itu pengguna akan melihat pesan belum ada data padahal yang terjadi gangguan. Ini kesalahan yang sangat sering, dan ia hanya muncul saat server sedang bermasalah sehingga jarang tertangkap saat pengujian.',
       ),
       code(
         'tsx',
@@ -1943,7 +1943,7 @@ export const lessons: LessonDraft[] = [
         'Pola tabel ini sudah muncul di Bab 2 Frontend Basic sebagai pengganti rantai `if`, dan di React ia sama bergunanya. Menambah status kelima berarti menambah satu baris di object, bukan menyunting rantai percabangan. Karena `Record<StatusPesanan, ...>` mengharuskan seluruh anggota union ada, lupa menambahkan status baru akan ditolak TypeScript sebelum dijalankan.',
       ),
       p(
-        'Penjaga `if (!info)` tetap diperlukan meskipun tipenya sudah menjamin kelengkapan. Alasannya, data dari server tidak tunduk pada tipe TypeScript seperti dibahas di Bab 6 Frontend Basic. Kalau server suatu hari mengirim status yang belum dikenal, tanpa penjaga itu halaman akan melempar. Dengan penjaga, ia menampilkan status mentahnya dan halaman tetap berguna.',
+        'Penjaga `if (!info)` tetap diperlukan meskipun tipenya sudah menjamin kelengkapan. Alasannya, data dari server tidak tunduk pada tipe TypeScript seperti dibahas di Bab 8 Frontend Basic. Kalau server suatu hari mengirim status yang belum dikenal, tanpa penjaga itu halaman akan melempar. Dengan penjaga, ia menampilkan status mentahnya dan halaman tetap berguna.',
       ),
       callout(
         'tip',
@@ -1966,7 +1966,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Angka nol dirender, sedangkan `false` dan `null` tidak.' },
       ),
       p(
-        "Sudah dibahas di Bab 6 Frontend Basic dan diulang di sini karena inilah tempatnya paling sering muncul, yaitu percabangan berdasarkan panjang daftar. Diuji dengan React sungguhan, `render(0, '', false, null, undefined, 'akhir')` menghasilkan `0akhir`, yang membuktikan hanya angka dan teks yang dirender. Bandingkan lebih dulu supaya sisi kiri `&&` benar-benar boolean.",
+        "Sudah dibahas di Bab 9 Frontend Basic dan diulang di sini karena inilah tempatnya paling sering muncul, yaitu percabangan berdasarkan panjang daftar. Diuji dengan React sungguhan, `render(0, '', false, null, undefined, 'akhir')` menghasilkan `0akhir`, yang membuktikan hanya angka dan teks yang dirender. Bandingkan lebih dulu supaya sisi kiri `&&` benar-benar boolean.",
       ),
       code(
         'text',
@@ -1993,7 +1993,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Bukan error, dan dua syarat yang harus dijaga tetap berlawanan.' },
       ),
       p(
-        'Menulis dua `&&` yang syaratnya berlawanan menciptakan dua sumber kebenaran untuk satu keputusan. Kalau nanti syaratnya berubah menjadi lebih rumit, misalnya menambah satu kondisi, ada kemungkinan hanya satu yang disesuaikan. Hasilnya keadaan di mana keduanya tampil atau keduanya hilang. Pakai ternary supaya keputusannya tertulis sekali.',
+        'Menulis dua `&&` yang syaratnya berlawanan menciptakan dua source of truth untuk satu keputusan. Kalau nanti syaratnya berubah menjadi lebih rumit, misalnya menambah satu kondisi, ada kemungkinan hanya satu yang disesuaikan. Hasilnya keadaan di mana keduanya tampil atau keduanya hilang. Pakai ternary supaya keputusannya tertulis sekali.',
       ),
       code(
         'text',
@@ -2018,7 +2018,7 @@ export const lessons: LessonDraft[] = [
           [
             'Pesan belum ada data muncul saat server bermasalah',
             'Kekosongan diperiksa sebelum kegagalan',
-            'Periksa galat lebih dulu',
+            'Periksa error lebih dulu',
           ],
           [
             'Dua bagian tampil bersamaan atau keduanya hilang',
@@ -2083,7 +2083,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Empat keadaan itu bukan aturan React melainkan aturan project ini',
-        'Baseline frontend project ini mewajibkan tiap tampilan yang mengambil data punya keadaan memuat, kosong, galat, dan sukses. React hanya menyediakan caranya. Yang menentukan apakah keempatnya ada adalah disiplin menulisnya, dan cara termurah menjaganya adalah menulis keempatnya sebelum jalur suksesnya.',
+        'Baseline frontend project ini mewajibkan tiap tampilan yang mengambil data punya keadaan memuat, kosong, error, dan sukses. React hanya menyediakan caranya. Yang menentukan apakah keempatnya ada adalah disiplin menulisnya, dan cara termurah menjaganya adalah menulis keempatnya sebelum jalur suksesnya.',
       ),
       divider,
       h2('Rangkuman'),
@@ -2525,7 +2525,7 @@ export const lessons: LessonDraft[] = [
           [
             'Merender ribuan baris sekaligus',
             'Datanya memang sebanyak itu',
-            'Peramban harus membuat ribuan elemen DOM. Pakai paginasi, atau daftar tervirtualisasi untuk yang benar-benar panjang',
+            'Browser harus membuat ribuan elemen DOM. Pakai paginasi, atau daftar tervirtualisasi untuk yang benar-benar panjang',
           ],
         ],
       ),
@@ -2585,7 +2585,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'CSS Module',
           meaning:
-            'Berkas CSS biasa berakhiran `.module.css` yang **nama class-nya diacak otomatis** saat build, sehingga mustahil bertabrakan dengan berkas lain. Kelebihannya: kamu menulis CSS biasa. Kekurangannya: setiap komponen jadi butuh dua berkas yang harus dibuka bergantian.',
+            'File CSS biasa berakhiran `.module.css` yang **nama class-nya diacak otomatis** saat build, sehingga mustahil bertabrakan dengan file lain. Kelebihannya: kamu menulis CSS biasa. Kekurangannya: setiap komponen jadi butuh dua file yang harus dibuka bergantian.',
         },
         {
           term: 'scoping',
@@ -2595,7 +2595,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'CSS-in-JS',
           meaning:
-            'Pendekatan menulis style di dalam berkas JavaScript, seperti styled-components dan Emotion. Sempat sangat populer, kini banyak ditinggalkan karena **biaya saat program berjalan**: style harus dihitung dan disisipkan di browser, dan itu bertabrakan dengan Server Component yang berjalan tanpa browser sama sekali.',
+            'Pendekatan menulis style di dalam file JavaScript, seperti styled-components dan Emotion. Sempat sangat populer, kini banyak ditinggalkan karena **biaya saat program berjalan**: style harus dihitung dan disisipkan di browser, dan itu bertabrakan dengan Server Component yang berjalan tanpa browser sama sekali.',
         },
         {
           term: 'runtime cost',
@@ -2610,7 +2610,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'CSS global',
           meaning:
-            'Berkas CSS yang berlaku untuk **seluruh aplikasi**. Bukan berarti selalu salah — reset, token, dan gaya dasar elemen memang tempatnya di sini. Yang bermasalah adalah menaruh style **komponen** di dalamnya, karena di situlah tabrakan nama dan CSS mati bermula.',
+            'File CSS yang berlaku untuk **seluruh aplikasi**. Bukan berarti selalu salah — reset, token, dan gaya dasar elemen memang tempatnya di sini. Yang bermasalah adalah menaruh style **komponen** di dalamnya, karena di situlah tabrakan nama dan CSS mati bermula.',
         },
         {
           term: 'clsx / cn',
@@ -2629,7 +2629,7 @@ export const lessons: LessonDraft[] = [
         ['Pendekatan', 'Kelebihan', 'Kekurangan'],
         [
           ['**Tailwind**', 'Tidak ada penamaan, style ikut komponen', 'Markup panjang'],
-          ['**CSS Module**', 'CSS biasa, scope otomatis', 'Dua berkas per komponen'],
+          ['**CSS Module**', 'CSS biasa, scope otomatis', 'Dua file per komponen'],
           ['**CSS-in-JS**', 'Style dinamis dari props', 'Biaya runtime, banyak yang ditinggalkan'],
           ['**CSS global**', 'Sederhana', 'Tabrakan nama, tidak bisa dihapus dengan yakin'],
         ],
@@ -2654,7 +2654,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Yang membuat CSS Module berbeda dari CSS biasa: `import gaya from './Kartu.module.css'` tidak mengimpor style-nya secara langsung, melainkan mengimpor sebuah **objek** yang tiap propertinya adalah nama class asli yang dipetakan ke nama unik hasil build (`gaya.kartu` berisi string seperti `'Kartu_kartu__x7f2a'`). Karena nama aslinya (`.kartu`, `.aktif`) hanya berlaku di dalam berkas ini, dua komponen berbeda boleh sama-sama punya class bernama `.kartu` tanpa pernah bertabrakan — inilah yang dimaksud \"scope otomatis\" di tabel sebelumnya, menyelesaikan masalah tabrakan nama yang dimiliki CSS global.",
+        "Yang membuat CSS Module berbeda dari CSS biasa: `import gaya from './Kartu.module.css'` tidak mengimpor style-nya secara langsung, melainkan mengimpor sebuah **objek** yang tiap propertinya adalah nama class asli yang dipetakan ke nama unik hasil build (`gaya.kartu` berisi string seperti `'Kartu_kartu__x7f2a'`). Karena nama aslinya (`.kartu`, `.aktif`) hanya berlaku di dalam file ini, dua komponen berbeda boleh sama-sama punya class bernama `.kartu` tanpa pernah bertabrakan — inilah yang dimaksud \"scope otomatis\" di tabel sebelumnya, menyelesaikan masalah tabrakan nama yang dimiliki CSS global.",
       ),
 
       h2('Class kondisional'),
@@ -2693,7 +2693,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Solusinya membalik arah pencarian: alih-alih **menyusun** nama class dari variabel (`bg-${warna}-500`, yang gagal terdeteksi), tulis **seluruh** nama class lengkap di objek `WARNA`, lalu pilih string mana yang dipakai lewat `WARNA[status]`. Karena `'bg-accent-fill text-accent'` muncul utuh sebagai teks di berkas sumber, Tailwind menemukannya saat memindai — meski nilai yang dipilih saat runtime tergantung `status`.",
+        "Solusinya membalik arah pencarian: alih-alih **menyusun** nama class dari variabel (`bg-${warna}-500`, yang gagal terdeteksi), tulis **seluruh** nama class lengkap di objek `WARNA`, lalu pilih string mana yang dipakai lewat `WARNA[status]`. Karena `'bg-accent-fill text-accent'` muncul utuh sebagai teks di file sumber, Tailwind menemukannya saat memindai — meski nilai yang dipilih saat runtime tergantung `status`.",
       ),
 
       h2('Style inline: hanya untuk nilai yang dihitung'),
@@ -2723,7 +2723,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Tim mulai dengan gaya inline karena paling cepat. Tiga bulan kemudian ada permintaan menambahkan tema gelap, dan ternyata warna tersebar di seratus dua puluh berkas komponen. Tim kedua mulai dengan berkas CSS global, dan setelah setahun tidak ada yang berani menghapus satu aturan pun karena tidak tahu siapa yang memakainya. Keduanya masalah yang sama, yaitu tidak ada batas antara keputusan visual dan kode komponen.',
+        'Tim mulai dengan gaya inline karena paling cepat. Tiga bulan kemudian ada permintaan menambahkan tema gelap, dan ternyata warna tersebar di seratus dua puluh file komponen. Tim kedua mulai dengan file CSS global, dan setelah setahun tidak ada yang berani menghapus satu aturan pun karena tidak tahu siapa yang memakainya. Keduanya masalah yang sama, yaitu tidak ada batas antara keputusan visual dan kode komponen.',
       ),
       p(
         'Empat pendekatan yang umum dipakai, dan yang membedakan bukan mana yang paling modern melainkan di mana batasnya berada.',
@@ -2736,15 +2736,15 @@ export const lessons: LessonDraft[] = [
             'Di dalam komponen',
             'Nilai yang benar-benar dihitung saat berjalan, misalnya posisi',
           ],
-          ['CSS Modules', 'Berkas CSS per komponen', 'Project tanpa pustaka gaya, batasnya jelas'],
+          ['CSS Modules', 'File CSS per komponen', 'Project tanpa pustaka gaya, batasnya jelas'],
           [
             'Tailwind',
-            'Berkas token, dipakai lewat kelas',
+            'File token, dipakai lewat kelas',
             'Yang dipakai project ini, konsisten dan tanpa penamaan',
           ],
           [
             'CSS-in-JS',
-            'Di dalam berkas komponen',
+            'Di dalam file komponen',
             'Jarang diperlukan, dan menambah biaya saat berjalan',
           ],
         ],
@@ -2909,11 +2909,11 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Menulis warna dan ukuran lewat gaya inline',
-            'Langsung terlihat tanpa berpindah berkas',
+            'Langsung terlihat tanpa berpindah file',
             'Nilai visual tersebar ke seluruh JavaScript, tema gelap jadi mustahil, dan gayanya tidak bisa ditimpa',
           ],
           [
-            'Membuat satu berkas CSS global untuk semuanya',
+            'Membuat satu file CSS global untuk semuanya',
             'Semua aturan di satu tempat',
             'Nama kelas bertabrakan antar-komponen, dan tidak ada yang berani menghapus aturan karena tidak tahu pemakainya',
           ],
@@ -2924,13 +2924,13 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Memakai pustaka CSS-in-JS untuk project sederhana',
-            'Gaya dan komponen jadi di satu berkas',
+            'Gaya dan komponen jadi di satu file',
             'Menambah biaya saat berjalan dan mempersulit rendering di server. Untuk sebagian besar kasus, kelas sudah cukup',
           ],
           [
             'Menyalin nilai warna dari desain ke tiap komponen',
             'Warnanya kan sudah pasti',
-            'Satu perubahan merek berarti menyunting puluhan berkas. Simpan sebagai token, lalu rujuk tokennya',
+            'Satu perubahan merek berarti menyunting puluhan file. Simpan sebagai token, lalu rujuk tokennya',
           ],
           [
             'Menganimasikan `width`, `height`, atau `top`',
@@ -2961,7 +2961,7 @@ export const lessons: LessonDraft[] = [
           label: 'CSS Modules',
           href: 'https://nextjs.org/docs/app/getting-started/css',
           source: 'Next.js',
-          note: 'Dukungan bawaan CSS Module beserta aturan penamaan berkasnya.',
+          note: 'Dukungan bawaan CSS Module beserta aturan penamaan file-nya.',
         },
         {
           label: 'Styling with utility classes',
@@ -3143,7 +3143,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        '`children` hanya menyediakan **satu** lubang isian, tepat di antara tag pembuka dan penutup. `Toolbar` di atas butuh tiga posisi berbeda (kiri, tengah, kanan), sehingga `children` saja tidak cukup, dan dua posisi tambahan (`kiri`, `kanan`) ditulis sebagai prop biasa yang nilainya berupa elemen JSX alih-alih string atau angka. Pemanggil kemudian memilih elemen mana yang mengisi slot mana lewat nama prop-nya, sehingga `kiri={<Logo />}` secara eksplisit mengisi posisi kiri sementara `<Pencarian />` yang ditulis di antara tag otomatis menjadi `children` dan mengisi posisi tengah.',
+        '`children` hanya menyediakan **satu** slot, tepat di antara tag pembuka dan penutup. `Toolbar` di atas butuh tiga posisi berbeda (kiri, tengah, kanan), sehingga `children` saja tidak cukup, dan dua posisi tambahan (`kiri`, `kanan`) ditulis sebagai prop biasa yang nilainya berupa elemen JSX alih-alih string atau angka. Pemanggil kemudian memilih elemen mana yang mengisi slot mana lewat nama prop-nya, sehingga `kiri={<Logo />}` secara eksplisit mengisi posisi kiri sementara `<Pencarian />` yang ditulis di antara tag otomatis menjadi `children` dan mengisi posisi tengah.',
       ),
 
       h2('Compound component'),
@@ -3239,7 +3239,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Perbedaan yang menentukan bukan panjangnya melainkan **siapa yang memutuskan isinya**. Di kolom kiri, `Dialog` harus tahu segala kemungkinan isi kakinya, sehingga tiap kebutuhan baru menjadi prop baru. Di kolom kanan, `Dialog` hanya tahu ia punya tiga area dan tidak peduli apa isinya. Menambah tombol ketiga tidak menyentuh berkas `Dialog` sama sekali.',
+        'Perbedaan yang menentukan bukan panjangnya melainkan **siapa yang memutuskan isinya**. Di kolom kiri, `Dialog` harus tahu segala kemungkinan isi kakinya, sehingga tiap kebutuhan baru menjadi prop baru. Di kolom kanan, `Dialog` hanya tahu ia punya tiga area dan tidak peduli apa isinya. Menambah tombol ketiga tidak menyentuh file `Dialog` sama sekali.',
       ),
       p(
         'Yang perlu jujur disebut, kolom kanan lebih panjang di tempat pemakaian. Itu memang harganya, dan ia sepadan justru ketika pemakaiannya beragam. Untuk dialog konfirmasi yang bentuknya selalu sama di sepuluh tempat, membuat komponen `DialogKonfirmasi` yang menerima tiga prop justru lebih tepat. Keduanya bisa hidup berdampingan, yaitu yang komposisional sebagai dasar, dan yang berprop sebagai pembungkus untuk pola yang sering berulang.',
@@ -3279,7 +3279,7 @@ export const lessons: LessonDraft[] = [
         'Slot bernama lebih tepat daripada `children` saat ada beberapa area yang posisinya berbeda dan tidak boleh tertukar. Keunggulannya, tipe memaksa `kepala` diisi dan membiarkan `samping` opsional, sedangkan dengan `children` saja urutan dan kelengkapannya tidak bisa dijamin. Kekurangannya, JSX di tempat pemakaian menjadi lebih padat karena elemen ditulis di dalam atribut.',
       ),
       p(
-        'Ada satu manfaat komposisi yang jarang disebut dan sangat berpengaruh, yaitu elemen yang dikirim sebagai prop **dibuat oleh induknya**. Artinya kalau `Panel` digambar ulang karena keadaannya sendiri berubah, `<Grafik data={data} />` yang sudah dibuat induknya tidak ikut dibuat ulang. Ini cara paling sederhana menghindari penggambaran ulang yang tidak perlu, dan ia bekerja tanpa satu pun pengoptimalan eksplisit.',
+        'Ada satu manfaat komposisi yang jarang disebut dan sangat berpengaruh, yaitu elemen yang dikirim sebagai prop **dibuat oleh induknya**. Artinya kalau `Panel` di-render ulang karena keadaannya sendiri berubah, `<Grafik data={data} />` yang sudah dibuat induknya tidak ikut dibuat ulang. Ini cara paling sederhana menghindari re-render yang tidak perlu, dan ia bekerja tanpa satu pun pengoptimalan eksplisit.',
       ),
       callout(
         'tip',
@@ -3342,10 +3342,10 @@ export const lessons: LessonDraft[] = [
         // Kalau dipakai di luar Dialog:
         Error: Dialog.Kepala harus berada di dalam Dialog
         `,
-        { caption: 'Bagian dari komponen majemuk dipakai di luar induknya.' },
+        { caption: 'Bagian dari compound component dipakai di luar induknya.' },
       ),
       p(
-        'Komponen majemuk seperti `Dialog.Kepala` biasanya bergantung pada konteks yang disediakan `Dialog`. Kalau dipakai sendirian, konteksnya tidak ada. Pesan error yang kamu tulis sendiri jauh lebih menolong daripada `Cannot read properties of undefined`, dan menuliskannya cukup satu baris pemeriksaan di dalam bagian itu. Pola lengkapnya dibahas di bab jenis komponen.',
+        'Compound component seperti `Dialog.Kepala` biasanya bergantung pada konteks yang disediakan `Dialog`. Kalau dipakai sendirian, konteksnya tidak ada. Pesan error yang kamu tulis sendiri jauh lebih menolong daripada `Cannot read properties of undefined`, dan menuliskannya cukup satu baris pemeriksaan di dalam bagian itu. Pola lengkapnya dibahas di bab jenis komponen.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -3366,7 +3366,7 @@ export const lessons: LessonDraft[] = [
             'Definisikan di luar, kirim perbedaannya lewat props',
           ],
           [
-            'Bagian komponen majemuk gagal di luar induknya',
+            'Bagian compound component gagal di luar induknya',
             'Konteks yang ia butuhkan tidak ada',
             'Tulis pemeriksaan dengan pesan yang menyebut induknya',
           ],
@@ -3422,8 +3422,8 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'info',
-        'Elemen sebagai prop menghindari penggambaran ulang tanpa pengoptimalan apa pun',
-        'Karena elemen yang dikirim sebagai `children` dibuat oleh induknya, ia tidak dibuat ulang saat komponen penerimanya digambar ulang. Ini yang membuat pola membungkus bagian yang sering berubah dengan komponen berkeadaan, lalu mengirim bagian yang jarang berubah sebagai `children`, menjadi pengoptimalan yang tidak menuntut satu pun pemanggilan khusus.',
+        'Elemen sebagai prop menghindari re-render tanpa pengoptimalan apa pun',
+        'Karena elemen yang dikirim sebagai `children` dibuat oleh induknya, ia tidak dibuat ulang saat komponen penerimanya di-render ulang. Ini yang membuat pola membungkus bagian yang sering berubah dengan komponen berkeadaan, lalu mengirim bagian yang jarang berubah sebagai `children`, menjadi pengoptimalan yang tidak menuntut satu pun pemanggilan khusus.',
       ),
       divider,
       h2('Rangkuman'),
@@ -3473,7 +3473,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Virtual DOM',
           meaning:
-            'Terjemahannya **DOM maya**. Gambaran struktur tampilan yang disimpan React di memori sebagai **object JavaScript biasa** — jauh lebih murah dibuat dan dibandingkan daripada elemen DOM sungguhan. Perlu diluruskan: ia **bukan** teknologi rahasia, hanya object bersarang seperti yang kamu lihat di Sub-bab 6.4 Frontend Basic.',
+            'Terjemahannya **DOM maya**. Gambaran struktur tampilan yang disimpan React di memori sebagai **object JavaScript biasa** — jauh lebih murah dibuat dan dibandingkan daripada elemen DOM sungguhan. Perlu diluruskan: ia **bukan** teknologi rahasia, hanya object bersarang seperti yang kamu lihat di Sub-bab 9.4 Frontend Basic.',
         },
         {
           term: 'reconciliation',
@@ -3637,9 +3637,9 @@ export const lessons: LessonDraft[] = [
                       Ini yang disebut rekonsiliasi.
 
         3. COMMIT   — React mengubah DOM, HANYA pada bagian yang berbeda.
-                      Ini yang menyentuh peramban, dan biasanya paling mahal.
+                      Ini yang menyentuh browser, dan biasanya paling mahal.
 
-        Digambar ulang TIDAK berarti DOM berubah.
+        Di-render ulang TIDAK berarti DOM berubah.
         Sebagian besar render berakhir tanpa satu pun perubahan DOM.
         `,
         { caption: 'Tiga tahap yang sering dianggap satu.' },
@@ -3676,7 +3676,7 @@ export const lessons: LessonDraft[] = [
         'Ini pola yang sudah muncul di Bab 1 Frontend Basic saat membahas `formatRupiah`, yaitu objek pemformat dibuat sekali di luar fungsi. Di React alasannya sama dan dampaknya lebih besar, sebab fungsi komponen dipanggil ulang jauh lebih sering daripada fungsi biasa. Aturan yang bisa dipegang, apa pun yang tidak bergantung pada props atau state layak dipindahkan ke luar komponen.',
       ),
       p(
-        'Cara menemukan penyebab sungguhan seperti ini bukan menebak melainkan mengukur. Tab Profiler di React DevTools merekam tiap render, menyebut komponen mana yang memakan waktu, dan menyebut alasan ia digambar ulang. Sepuluh detik merekam di sana menghemat berjam-jam menebak, dan hampir selalu penyebabnya bukan yang pertama kali diduga.',
+        'Cara menemukan penyebab sungguhan seperti ini bukan menebak melainkan mengukur. Tab Profiler di React DevTools merekam tiap render, menyebut komponen mana yang memakan waktu, dan menyebut alasan ia di-render ulang. Sepuluh detik merekam di sana menghemat berjam-jam menebak, dan hampir selalu penyebabnya bukan yang pertama kali diduga.',
       ),
       callout(
         'warning',
@@ -3698,7 +3698,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Putaran render tak berujung.' },
       ),
       p(
-        'Penyebab paling sering di komponen fungsi adalah `setState` dipanggil langsung di badan komponen alih-alih di dalam penangan peristiwa atau efek. Setiap render memicu pembaruan, dan pembaruan memicu render lagi. Penyebab kedua adalah efek yang dependensinya berupa object atau array yang dibuat baru tiap render, dan itu dibahas tuntas di Bab 7.',
+        'Penyebab paling sering di komponen fungsi adalah `setState` dipanggil langsung di isi komponen alih-alih di dalam event handler atau efek. Setiap render memicu pembaruan, dan pembaruan memicu render lagi. Penyebab kedua adalah efek yang dependensinya berupa object atau array yang dibuat baru tiap render, dan itu dibahas tuntas di Bab 7.',
       ),
       code(
         'text',
@@ -3722,10 +3722,10 @@ export const lessons: LessonDraft[] = [
         // Tidak ada peringatan apa pun.
         // Profiler menunjukkan komponen ini dirender 400 kali dalam satu detik.
         `,
-        { caption: 'Penggambaran ulang berlebihan yang tidak melempar apa pun.' },
+        { caption: 'Re-render berlebihan yang tidak melempar apa pun.' },
       ),
       p(
-        'Ini gejala yang paling sering dan paling tidak terlihat. Halaman tetap benar, hanya terasa berat. Cara menemukannya adalah menyalakan opsi Highlight updates di React DevTools, yang membuat komponen berkedip saat digambar ulang. Kalau seluruh halaman berkedip setiap kali satu huruf diketik, itu berarti keadaannya berada terlalu tinggi di pohon komponen.',
+        'Ini gejala yang paling sering dan paling tidak terlihat. Halaman tetap benar, hanya terasa berat. Cara menemukannya adalah menyalakan opsi Highlight updates di React DevTools, yang membuat komponen berkedip saat di-render ulang. Kalau seluruh halaman berkedip setiap kali satu huruf diketik, itu berarti keadaannya berada terlalu tinggi di pohon komponen.',
       ),
       code(
         'text',
@@ -3743,8 +3743,8 @@ export const lessons: LessonDraft[] = [
         [
           [
             '`Maximum update depth exceeded`',
-            '`setState` dipanggil di badan komponen, atau efek memicu dirinya sendiri',
-            'Pindahkan ke penangan peristiwa, dan periksa dependensi efeknya',
+            '`setState` dipanggil di isi komponen, atau efek memicu dirinya sendiri',
+            'Pindahkan ke event handler, dan periksa dependensi efeknya',
           ],
           [
             '`change in the order of Hooks called by ...`',
@@ -3753,7 +3753,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Halaman berat tanpa satu pun peringatan',
-            'Penggambaran ulang berlebihan, atau pekerjaan mahal di dalam komponen',
+            'Re-render berlebihan, atau pekerjaan mahal di dalam komponen',
             'Rekam di Profiler, dan nyalakan Highlight updates',
           ],
           [
@@ -3762,7 +3762,7 @@ export const lessons: LessonDraft[] = [
             'Periksa komponen bersarang, `key` acak, dan struktur JSX yang berubah',
           ],
           [
-            'Perubahan state tidak menyebabkan penggambaran ulang',
+            'Perubahan state tidak menyebabkan re-render',
             'Object atau array diubah di tempat, bukan diganti',
             'Buat nilai baru, jangan mengubah yang lama',
           ],
@@ -3804,17 +3804,17 @@ export const lessons: LessonDraft[] = [
           [
             'Menaruh state di komponen paling atas',
             'Supaya bisa dijangkau semua',
-            'Setiap perubahan menggambar ulang seluruh pohon. Simpan state sedekat mungkin dengan yang memakainya',
+            'Setiap perubahan merender ulang seluruh pohon. Simpan state sedekat mungkin dengan yang memakainya',
           ],
         ],
       ),
       p(
-        'Baris terakhir adalah pengoptimalan paling ampuh sekaligus paling sering dilewatkan, dan ia tidak menuntut satu pun pemanggilan khusus. Kotak pencarian yang statenya berada di komponen halaman akan menggambar ulang seluruh halaman pada tiap ketikan. Memindahkan state itu ke dalam komponen kotak pencarian membuat hanya kotak itu yang digambar ulang. Ini penerapan aturan simpan state sedekat mungkin dengan pembacanya, yang sudah ada di baseline frontend project ini.',
+        'Baris terakhir adalah pengoptimalan paling ampuh sekaligus paling sering dilewatkan, dan ia tidak menuntut satu pun pemanggilan khusus. Kotak pencarian yang statenya berada di komponen halaman akan merender ulang seluruh halaman pada tiap ketikan. Memindahkan state itu ke dalam komponen kotak pencarian membuat hanya kotak itu yang di-render ulang. Ini penerapan aturan simpan state sedekat mungkin dengan pembacanya, yang sudah ada di baseline frontend project ini.',
       ),
       callout(
         'tip',
         'Tiga alat yang menjawab hampir semua pertanyaan performa React',
-        'Tab Profiler di React DevTools merekam tiap render beserta durasinya dan alasannya. Opsi Highlight updates membuat komponen berkedip saat digambar ulang, sehingga penggambaran berlebihan langsung terlihat. Tab Performance peramban menunjukkan apakah waktunya habis di JavaScript, di tata letak, atau di penggambaran. Pakai ketiganya sebelum mengubah satu baris pun.',
+        'Tab Profiler di React DevTools merekam tiap render beserta durasinya dan alasannya. Opsi Highlight updates membuat komponen berkedip saat di-render ulang, sehingga re-render berlebihan langsung terlihat. Tab Performance browser menunjukkan apakah waktunya habis di JavaScript, di tata letak, atau di penggambaran. Pakai ketiganya sebelum mengubah satu baris pun.',
       ),
       divider,
       h2('Rangkuman'),
@@ -3958,7 +3958,7 @@ export const lessons: LessonDraft[] = [
 
         // Yang membuatnya melewati komponenmu:
         //   - mengubah props atau state secara langsung
-        //   - efek samping di badan komponen
+        //   - efek samping di isi komponen
         //   - memanggil hook di dalam kondisi atau loop
         `,
       ),
@@ -4035,7 +4035,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Tabel pesanan digambar ulang setiap kali pengguna mengetik di kotak pencarian, dan tim menghabiskan dua hari menaburkan pembungkus pengoptimalan ke seluruh komponen. Hasilnya kode yang penuh pembungkus, satu bug baru karena daftar dependensi yang tidak lengkap, dan peningkatan kecepatan yang nyaris tidak terukur. Sebulan kemudian React Compiler dinyalakan, seluruh pembungkus itu dihapus, dan hasilnya justru lebih cepat.',
+        'Tabel pesanan di-render ulang setiap kali pengguna mengetik di kotak pencarian, dan tim menghabiskan dua hari menaburkan pembungkus pengoptimalan ke seluruh komponen. Hasilnya kode yang penuh pembungkus, satu bug baru karena daftar dependensi yang tidak lengkap, dan peningkatan kecepatan yang nyaris tidak terukur. Sebulan kemudian React Compiler dinyalakan, seluruh pembungkus itu dihapus, dan hasilnya justru lebih cepat.',
       ),
       p(
         'Compiler mengubah pertanyaan yang perlu kamu jawab. Yang tadinya di mana harus memasang pengoptimalan, kini menjadi apakah kodeku mengikuti aturan React.',
@@ -4200,7 +4200,7 @@ export const lessons: LessonDraft[] = [
           [
             '`Writing to a variable defined outside a component`',
             'Efek samping selama render',
-            'Pindahkan ke penangan peristiwa atau efek',
+            'Pindahkan ke event handler atau efek',
           ],
           [
             '`React Hook ... is called conditionally`',
@@ -4265,7 +4265,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Cara memeriksa apakah compiler benar-benar bekerja',
-        'React DevTools menandai komponen yang dioptimalkan compiler dengan lencana khusus. Buka tab Components, pilih sebuah komponen, dan lihat apakah lencananya ada. Kalau sebuah komponen yang kamu harapkan dioptimalkan ternyata tidak bertanda, jalankan plugin lint pada berkas itu dan hampir selalu ada pelanggaran aturan di dalamnya.',
+        'React DevTools menandai komponen yang dioptimalkan compiler dengan lencana khusus. Buka tab Components, pilih sebuah komponen, dan lihat apakah lencananya ada. Kalau sebuah komponen yang kamu harapkan dioptimalkan ternyata tidak bertanda, jalankan plugin lint pada file itu dan hampir selalu ada pelanggaran aturan di dalamnya.',
       ),
       divider,
       h2('Rangkuman'),
@@ -4339,7 +4339,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'kapan memecah',
           meaning:
-            'Dua tanda yang cukup jelas: bagian itu **berulang**, atau ia punya **satu tanggung jawab yang bisa disebutkan dalam satu kalimat**. Memecah sebelum salah satunya muncul hanya menambah berkas yang harus dibuka tanpa manfaat apa pun.',
+            'Dua tanda yang cukup jelas: bagian itu **berulang**, atau ia punya **satu tanggung jawab yang bisa disebutkan dalam satu kalimat**. Memecah sebelum salah satunya muncul hanya menambah file yang harus dibuka tanpa manfaat apa pun.',
         },
         {
           term: 'empty state',
@@ -4359,7 +4359,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'props sebagai kontrak',
           meaning:
-            'Daftar props sebuah komponen adalah **janji tentang apa yang ia butuhkan**. Menuliskannya sebagai tipe membuat janji itu diperiksa mesin — dan sekaligus menjadi dokumentasi yang tidak bisa basi, seperti yang kamu pelajari di Sub-bab 6.7 Frontend Basic.',
+            'Daftar props sebuah komponen adalah **janji tentang apa yang ia butuhkan**. Menuliskannya sebagai tipe membuat janji itu diperiksa mesin — dan sekaligus menjadi dokumentasi yang tidak bisa basi, seperti yang kamu pelajari di Sub-bab 9.7 Frontend Basic.',
         },
       ),
 
@@ -4407,7 +4407,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/data/profil.ts' },
       ),
       p(
-        "Berkas ini ditulis **lebih dulu, sebelum satu komponen pun**, dan urutan itu yang dianjurkan kotak berikutnya. Perhatikan `status: 'aktif' | 'arsip'` ditulis sebagai union literal alih-alih `string`, sehingga salah ketik `'arsipp'` tertangkap saat mengetik dan `KartuProyek` nanti bisa membandingkannya dengan aman. Perhatikan juga tiap proyek punya `id` yang **terpisah dari `nama`**, sebab id-lah yang nanti menjadi `key` saat merender daftar, dan memakai nama sebagai key akan rapuh begitu ada dua proyek bernama sama. Field `tag` berupa array karena satu proyek boleh punya beberapa label, dan bentuk array itulah yang menentukan bahwa nanti akan ada `map` bersarang di dalam kartu. Inilah maksud \"komponen mengikuti bentuk data\", sebab hampir semua keputusan struktur komponen sudah tersirat di berkas ini.",
+        "File ini ditulis **lebih dulu, sebelum satu komponen pun**, dan urutan itu yang dianjurkan kotak berikutnya. Perhatikan `status: 'aktif' | 'arsip'` ditulis sebagai union literal alih-alih `string`, sehingga salah ketik `'arsipp'` tertangkap saat mengetik dan `KartuProyek` nanti bisa membandingkannya dengan aman. Perhatikan juga tiap proyek punya `id` yang **terpisah dari `nama`**, sebab id-lah yang nanti menjadi `key` saat merender daftar, dan memakai nama sebagai key akan rapuh begitu ada dua proyek bernama sama. Field `tag` berupa array karena satu proyek boleh punya beberapa label, dan bentuk array itulah yang menentukan bahwa nanti akan ada `map` bersarang di dalam kartu. Inilah maksud \"komponen mengikuti bentuk data\", sebab hampir semua keputusan struktur komponen sudah tersirat di file ini.",
       ),
       callout(
         'tip',
@@ -4431,7 +4431,7 @@ export const lessons: LessonDraft[] = [
         'Aturan sederhana untuk memecah: **kalau ia muncul lebih dari sekali, atau punya satu tanggung jawab yang bisa disebut dalam satu kalimat — jadikan komponen.**',
       ),
 
-      h2('3. Komponen daun'),
+      h2('3. Leaf component'),
       code(
         'tsx',
         `
@@ -4480,7 +4480,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/components/KartuProyek.tsx' },
       ),
       p(
-        '`Label` adalah komponen daun yang paling murni, sebab ia hanya menerima `children` dan membungkusnya dengan gaya. Ia tidak tahu isinya tag proyek, dan justru itu yang membuatnya bisa dipakai untuk apa pun. `KartuProyek` di bawahnya menyusun satu tingkat lebih tinggi, dan dua `&&` di dalamnya adalah penerapan langsung dari sub-bab rendering kondisional. Perhatikan yang dipakai `proyek.tag.length > 0` alih-alih `proyek.tag.length`, sesuai jebakan angka nol yang sudah dibahas. Perhatikan juga `<article>` dipilih untuk kartu karena ia satuan yang berdiri sendiri, dan tiap tag dibungkus `<li>` di dalam `<ul>` karena ia memang daftar. Semantik itulah yang membuat pembaca layar mengumumkan "daftar dengan tiga item" alih-alih membacakan tiga kata yang menggantung. Terakhir, `key={t}` di sini sah karena isi tag unik dalam satu proyek.',
+        '`Label` adalah leaf component yang paling murni, sebab ia hanya menerima `children` dan membungkusnya dengan gaya. Ia tidak tahu isinya tag proyek, dan justru itu yang membuatnya bisa dipakai untuk apa pun. `KartuProyek` di bawahnya menyusun satu tingkat lebih tinggi, dan dua `&&` di dalamnya adalah penerapan langsung dari sub-bab rendering kondisional. Perhatikan yang dipakai `proyek.tag.length > 0` alih-alih `proyek.tag.length`, sesuai jebakan angka nol yang sudah dibahas. Perhatikan juga `<article>` dipilih untuk kartu karena ia satuan yang berdiri sendiri, dan tiap tag dibungkus `<li>` di dalam `<ul>` karena ia memang daftar. Semantik itulah yang membuat pembaca layar mengumumkan "daftar dengan tiga item" alih-alih membacakan tiga kata yang menggantung. Terakhir, `key={t}` di sini sah karena isi tag unik dalam satu proyek.',
       ),
 
       h2('4. Daftar dengan empty state'),
@@ -4725,13 +4725,13 @@ export const lessons: LessonDraft[] = [
         <img src={profil.fotoUrl} alt="" />
 
         // fotoUrl bernilai null.
-        // Peramban meminta alamat halaman itu sendiri sebagai gambar,
+        // Browser meminta alamat halaman itu sendiri sebagai gambar,
         // lalu gagal, lalu menampilkan ikon gambar rusak.
         `,
         { caption: 'Tidak ada error di console, dan permintaan sia-sia tetap dikirim.' },
       ),
       p(
-        'Atribut `src` bernilai `null` diubah menjadi teks kosong, dan peramban memperlakukan teks kosong sebagai alamat halaman saat ini. Akibatnya satu permintaan jaringan sia-sia untuk tiap gambar yang kosong, dan pada daftar berisi lima puluh profil itu lima puluh permintaan. Jangan render elemen `img` sama sekali kalau alamatnya tidak ada.',
+        'Atribut `src` bernilai `null` diubah menjadi teks kosong, dan browser memperlakukan teks kosong sebagai alamat halaman saat ini. Akibatnya satu permintaan jaringan sia-sia untuk tiap gambar yang kosong, dan pada daftar berisi lima puluh profil itu lima puluh permintaan. Jangan render elemen `img` sama sekali kalau alamatnya tidak ada.',
       ),
       code(
         'text',
@@ -4755,7 +4755,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Pergeseran tata letak, tanpa satu pun pesan.' },
       ),
       p(
-        'Sebelum gambar terunduh, peramban tidak tahu ukurannya sehingga menyediakan ruang nol. Begitu terunduh, ruang itu tiba-tiba terisi dan mendorong seluruh isi di bawahnya. Pengguna yang sedang hendak mengklik sesuatu bisa mengklik hal yang salah. Atribut `width` dan `height` menyelesaikannya sepenuhnya, dan keduanya tetap berlaku walaupun ukuran akhirnya diatur CSS.',
+        'Sebelum gambar terunduh, browser tidak tahu ukurannya sehingga menyediakan ruang nol. Begitu terunduh, ruang itu tiba-tiba terisi dan mendorong seluruh isi di bawahnya. Pengguna yang sedang hendak mengklik sesuatu bisa mengklik hal yang salah. Atribut `width` dan `height` menyelesaikannya sepenuhnya, dan keduanya tetap berlaku walaupun ukuran akhirnya diatur CSS.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -4813,12 +4813,12 @@ export const lessons: LessonDraft[] = [
           [
             'Melupakan `width` dan `height` pada gambar',
             'Ukurannya kan sudah diatur CSS',
-            'Sebelum gambar terunduh peramban tidak tahu ukurannya, dan tata letak melompat saat ia muncul',
+            'Sebelum gambar terunduh browser tidak tahu ukurannya, dan tata letak melompat saat ia muncul',
           ],
           [
             'Menaruh state saringan di komponen halaman',
             'Supaya bisa dijangkau dari mana-mana',
-            'Setiap ketikan menggambar ulang seluruh halaman termasuk kepala profil. Simpan sedekat mungkin dengan yang memakainya',
+            'Setiap ketikan merender ulang seluruh halaman termasuk kepala profil. Simpan sedekat mungkin dengan yang memakainya',
           ],
           [
             'Memakai indeks sebagai `key` pada daftar keahlian',
@@ -4840,7 +4840,7 @@ export const lessons: LessonDraft[] = [
       ul(
         'Rancang bentuk data sebelum komponen.',
         'Pecah jadi komponen saat ia berulang atau punya satu tanggung jawab yang jelas.',
-        'Komponen daun tidak tahu-menahu soal data induknya.',
+        'Leaf component tidak tahu-menahu soal data induknya.',
         'Empty state ditangani di komponen daftar, bukan di pemanggilnya.',
         'Bab berikutnya menambahkan state — dan semua kebiasaan ini tetap berlaku.',
       ),

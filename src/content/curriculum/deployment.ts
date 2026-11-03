@@ -193,7 +193,7 @@ const deployBe = defineChapter({
   objectives: [
     'Men-deploy API ke VPS maupun ke PaaS',
     'Menjalankan migrasi tanpa menutup jalan rollback',
-    'Memisahkan penyimpanan berkas dari server aplikasi',
+    'Memisahkan penyimpanan file dari server aplikasi',
   ],
   prerequisites: [{ category: 'backend-intermediate', chapter: 'express-intermediate' }],
   stackVersions: ['PM2 5', 'Nginx 1.27', 'PHP-FPM 8.3'],
@@ -240,7 +240,7 @@ const deployBe = defineChapter({
     items: [
       'Deploy satu API ke VPS dengan reverse proxy dan proses yang dipantau',
       'Jalankan migrasi dengan pola expand–migrate–contract',
-      'Pindahkan penyimpanan berkas ke object storage',
+      'Pindahkan penyimpanan file ke object storage',
     ],
   },
 });
@@ -290,7 +290,7 @@ const docker = defineChapter({
         'Karena Docker tidak mendukung string panjang',
       ],
       1,
-      'Menghapus berkas rahasia di layer berikutnya tidak menghapusnya dari riwayat layer. Suntikkan rahasia saat runtime, atau pakai mekanisme secret khusus.',
+      'Menghapus file rahasia di layer berikutnya tidak menghapusnya dari riwayat layer. Suntikkan rahasia saat runtime, atau pakai mekanisme secret khusus.',
     ),
   ],
   practice: {
@@ -442,6 +442,7 @@ const setelahRilis = defineChapter({
 
 export const deployment = defineCategory({
   slug: 'deployment',
+  track: 'fullstack',
   order: 6,
   title: 'Deployment',
   tagline: 'Dari laptop ke internet',

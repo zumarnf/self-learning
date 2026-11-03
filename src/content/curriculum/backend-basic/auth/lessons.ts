@@ -16,7 +16,7 @@ import {
 import { type LessonDraft, written } from '@/lib/curriculum/authoring';
 
 /**
- * Backend Basic — Chapter 5, all nine lessons.
+ * Backend Basic — Chapter 6, all nine lessons.
  *
  * The security chapter. Written to be read as a set of hard rules rather than options, because
  * every item here has a well-documented failure mode and none of them announce themselves when
@@ -66,7 +66,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'IDOR',
           meaning:
-            'Singkatan *Insecure Direct Object Reference* — akibat langsung dari hilangnya otorisasi tingkat objek. Setiap pengguna yang sudah masuk bisa membaca data siapa pun hanya dengan mengubah id di URL. Dibahas tuntas di sub-bab 5.7.',
+            'Singkatan *Insecure Direct Object Reference* — akibat langsung dari hilangnya otorisasi tingkat objek. Setiap pengguna yang sudah masuk bisa membaca data siapa pun hanya dengan mengubah id di URL. Dibahas tuntas di sub-bab 6.7.',
         },
         {
           term: 'default deny',
@@ -109,7 +109,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Setiap pengguna yang **sudah masuk** bisa membaca catatan **siapa pun** hanya dengan mengganti angka di URL. Endpoint-nya terlindungi dari orang asing, tapi tidak dari sesama pengguna. Ini IDOR, dibahas tuntas di sub-bab 5.7.',
+        'Setiap pengguna yang **sudah masuk** bisa membaca catatan **siapa pun** hanya dengan mengganti angka di URL. Endpoint-nya terlindungi dari orang asing, tapi tidak dari sesama pengguna. Ini IDOR, dibahas tuntas di sub-bab 6.7.',
       ),
       code(
         'js',
@@ -170,7 +170,7 @@ export const lessons: LessonDraft[] = [
         'Kedua kolom memakai struktur yang hampir sama, yaitu sebuah daftar dan sebuah `if`, dan hari ini keduanya berperilaku identik. Yang berbeda adalah **apa yang terjadi ketika seseorang lupa**. Pada kolom kiri, endpoint baru yang tidak didaftarkan ke `RUTE_TERLINDUNGI` langsung terbuka untuk siapa saja. Pada kolom kanan, endpoint baru yang tidak didaftarkan ke `RUTE_PUBLIK` justru ikut terlindungi.',
       ),
       p(
-        'Perhatikan tanda `!` pada kolom kanan, sebab satu karakter itu yang membalik arah kelalaian. Kelupaan tetap akan terjadi, bukan karena orangnya ceroboh melainkan karena daftar seperti ini hidup jauh dari berkas tempat rute baru ditulis. Karena itu rancangannya harus membuat kelalaian **berujung pada penolakan** alih-alih pada keterbukaan. Kelalaian di kolom kanan menghasilkan keluhan "kenapa endpoint saya 401" yang ketahuan dalam hitungan menit, sedangkan kelalaian di kolom kiri menghasilkan kebocoran yang bisa tidak ketahuan berbulan-bulan.',
+        'Perhatikan tanda `!` pada kolom kanan, sebab satu karakter itu yang membalik arah kelalaian. Kelupaan tetap akan terjadi, bukan karena orangnya ceroboh melainkan karena daftar seperti ini hidup jauh dari file tempat rute baru ditulis. Karena itu rancangannya harus membuat kelalaian **berujung pada penolakan** alih-alih pada keterbukaan. Kelalaian di kolom kanan menghasilkan keluhan "kenapa endpoint saya 401" yang ketahuan dalam hitungan menit, sedangkan kelalaian di kolom kiri menghasilkan kebocoran yang bisa tidak ketahuan berbulan-bulan.',
       ),
       callout(
         'danger',
@@ -248,7 +248,7 @@ export const lessons: LessonDraft[] = [
           2. buat satu sumber daya, catat id-nya
           3. login sebagai pengguna B
           4. buka sumber daya milik A dengan id itu
-          5. HARUS 404 (atau 403), dan badan responsnya HARUS kosong dari data A
+          5. HARUS 404 (atau 403), dan response body-nya HARUS kosong dari data A
 
         Langkah 5 yang paling sering dilewatkan. Status 404 saja belum cukup —
         periksa juga bahwa tidak ada potongan data A di dalam responsnya.
@@ -276,7 +276,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Bentuk ini menutup satu jalur dan membiarkan yang lain terbuka. Data milik orang lain sudah berada di dalam proses, jadi ia bisa ikut masuk ke log, ke pesan error yang dicetak lengkap dengan objeknya, ke jejak tumpukan yang dikirim sistem pemantauan, atau ke respons yang lupa disaring pada satu cabang kode. Menaruh syarat kepemilikan **di dalam query** menutup semuanya sekaligus, sebab datanya tidak pernah keluar dari database.',
+        'Bentuk ini menutup satu jalur dan membiarkan yang lain terbuka. Data milik orang lain sudah berada di dalam proses, jadi ia bisa ikut masuk ke log, ke pesan error yang dicetak lengkap dengan objeknya, ke stack trace yang dikirim sistem pemantauan, atau ke respons yang lupa disaring pada satu cabang kode. Menaruh syarat kepemilikan **di dalam query** menutup semuanya sekaligus, sebab datanya tidak pernah keluar dari database.',
       ),
       p('Kesalahan ketiga yang sama seringnya adalah menganggap antarmuka sebagai kontrol akses.'),
       code(
@@ -336,7 +336,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris keempat pantas ditegaskan karena bentuknya sangat mudah ditulis tanpa sadar. Sebuah endpoint yang menerima `pelangganId` dari badan permintaan atau dari query string menyerahkan keputusan identitas kepada pemanggil, dan pemanggil tidak pernah terikat aturan apa pun. Identitas pengguna hanya boleh dibaca dari sesi atau token yang sudah diverifikasi server, dan nilai itu tidak pernah boleh bisa ditimpa oleh apa pun yang dikirim klien.',
+        'Baris keempat pantas ditegaskan karena bentuknya sangat mudah ditulis tanpa sadar. Sebuah endpoint yang menerima `pelangganId` dari request body atau dari query string menyerahkan keputusan identitas kepada pemanggil, dan pemanggil tidak pernah terikat aturan apa pun. Identitas pengguna hanya boleh dibaca dari sesi atau token yang sudah diverifikasi server, dan nilai itu tidak pernah boleh bisa ditimpa oleh apa pun yang dikirim klien.',
       ),
       references(
         {
@@ -391,7 +391,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'cepat = lemah',
           meaning:
-            'Pembalikan intuisi yang penting. SHA-256 dirancang **cepat** — itu gunanya untuk memeriksa integritas berkas. Untuk password, kecepatan itu senjata penyerang: dengan GPU biasa, miliaran tebakan per detik. Algoritma password sengaja dibuat **lambat**.',
+            'Pembalikan intuisi yang penting. SHA-256 dirancang **cepat** — itu gunanya untuk memeriksa integritas file. Untuk password, kecepatan itu senjata penyerang: dengan GPU biasa, miliaran tebakan per detik. Algoritma password sengaja dibuat **lambat**.',
         },
         {
           term: 'argon2id',
@@ -439,7 +439,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Cepat adalah kelemahan, bukan keunggulan',
-        'SHA-256 dirancang untuk cepat — itulah gunanya untuk memeriksa integritas berkas. Untuk password, kecepatan itu justru senjata penyerang: dengan GPU biasa, miliaran tebakan per detik. Algoritma password sengaja dibuat **lambat**.',
+        'SHA-256 dirancang untuk cepat — itulah gunanya untuk memeriksa integritas file. Untuk password, kecepatan itu justru senjata penyerang: dengan GPU biasa, miliaran tebakan per detik. Algoritma password sengaja dibuat **lambat**.',
       ),
 
       h2('Yang dipakai: algoritma adaptif'),
@@ -583,19 +583,19 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Alasan sandi tidak boleh di-hash dengan SHA-256 sering dijelaskan dengan kalimat "terlalu cepat", dan kalimat itu benar tapi tidak memberi gambaran seberapa. Berikut angkanya, diukur di satu mesin biasa.',
+        'Alasan password tidak boleh di-hash dengan SHA-256 sering dijelaskan dengan kalimat "terlalu cepat", dan kalimat itu benar tapi tidak memberi gambaran seberapa. Berikut angkanya, diukur di satu mesin biasa.',
       ),
       code(
         'text',
         `
-        HASH CEPAT — yang TIDAK boleh dipakai untuk sandi
+        HASH CEPAT — yang TIDAK boleh dipakai untuk password
 
           MD5                             0,0009 ms/hash    1.170.031 hash/detik
           SHA-1                           0,0008 ms/hash    1.212.523 hash/detik
           SHA-256                         0,0008 ms/hash    1.270.049 hash/detik
           SHA-256 + salt                  0,0008 ms/hash    1.228.039 hash/detik
 
-        HASH ADAPTIF — yang memang dirancang untuk sandi
+        HASH ADAPTIF — yang memang dirancang untuk password
 
           scrypt N=2^14 (bawaan Node)    28,6949 ms/hash           35 hash/detik
           scrypt N=2^15                  69,3542 ms/hash           14 hash/detik
@@ -615,19 +615,19 @@ export const lessons: LessonDraft[] = [
         [
           ['Menggagalkan tabel pelangi', 'Ya', 'Tidak'],
           ['Menggagalkan penebakan massal', 'Tidak', 'Ya'],
-          ['Membuat dua sandi sama jadi hash berbeda', 'Ya', 'Tidak'],
+          ['Membuat dua password sama jadi hash berbeda', 'Ya', 'Tidak'],
           ['Bisa disimpan terbuka bersama hash-nya', 'Ya', 'Ya — memang harus'],
         ],
       ),
       p(
-        'Bahwa salt boleh disimpan terbuka sering mengejutkan. Ia memang bukan rahasia, sebab tugasnya hanya membuat setiap hash unik. Yang harus dirahasiakan adalah sandi aslinya, dan itu tidak pernah disimpan di mana pun.',
+        'Bahwa salt boleh disimpan terbuka sering mengejutkan. Ia memang bukan rahasia, sebab tugasnya hanya membuat setiap hash unik. Yang harus dirahasiakan adalah password aslinya, dan itu tidak pernah disimpan di mana pun.',
       ),
       code(
         'ts',
         `
         import { scryptSync, randomBytes, timingSafeEqual } from 'node:crypto';
 
-        // Faktor biayanya disimpan BERSAMA hash-nya, supaya sandi lama tetap bisa
+        // Faktor biayanya disimpan BERSAMA hash-nya, supaya password lama tetap bisa
         // diverifikasi ketika suatu hari faktornya dinaikkan.
         const OPSI = { N: 2 ** 14, r: 8, p: 1, maxmem: 128 * 1024 * 1024 };
 
@@ -698,12 +698,12 @@ export const lessons: LessonDraft[] = [
         'Angka operator `===` di atas tidak naik seiring banyaknya karakter yang cocok, dan itu berlawanan dengan gambaran umum tentang perbandingan yang berhenti di karakter pertama yang berbeda. Penyebabnya, mesin JavaScript melakukan banyak hal di balik layar, mulai dari memeriksa panjang lebih dulu, menyamakan string identik menjadi satu objek, sampai membandingkan beberapa byte sekaligus. Jadi pada JavaScript, kamu **tidak bisa memperkirakan** apakah sebuah perbandingan bocor atau tidak.',
       ),
       p(
-        'Ketidakpastian itulah alasan memakai `timingSafeEqual`, bukan bukti bahwa `===` pasti bocor. Perhatikan bahwa angka `timingSafeEqual` memang rata di ketiga kasus, yaitu 70,87 sampai 78,50 nanodetik, dan kerataan itulah yang dijaminnya. Untuk membandingkan hash sandi, token sesi, kunci API, dan tanda tangan webhook, jaminan yang bisa dipegang jauh lebih berharga daripada perilaku yang kebetulan aman hari ini dan bisa berubah pada pembaruan mesin JavaScript berikutnya.',
+        'Ketidakpastian itulah alasan memakai `timingSafeEqual`, bukan bukti bahwa `===` pasti bocor. Perhatikan bahwa angka `timingSafeEqual` memang rata di ketiga kasus, yaitu 70,87 sampai 78,50 nanodetik, dan kerataan itulah yang dijaminnya. Untuk membandingkan hash password, token sesi, kunci API, dan tanda tangan webhook, jaminan yang bisa dipegang jauh lebih berharga daripada perilaku yang kebetulan aman hari ini dan bisa berubah pada pembaruan mesin JavaScript berikutnya.',
       ),
 
       h2('Kesalahan umum pemula'),
       p(
-        'Penyimpanan sandi adalah bagian yang paling mudah ditulis salah dengan kode yang terlihat sangat meyakinkan.',
+        'Penyimpanan password adalah bagian yang paling mudah ditulis salah dengan kode yang terlihat sangat meyakinkan.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
@@ -719,7 +719,7 @@ export const lessons: LessonDraft[] = [
             'Lambat di CPU biasa, tetap sangat cepat di perangkat keras khusus. Pakai yang memang dirancang untuk ini',
           ],
           [
-            'Menyimpan salt di berkas konfigurasi, satu untuk semua',
+            'Menyimpan salt di file konfigurasi, satu untuk semua',
             'Rahasianya jadi terjaga',
             'Salt tidak rahasia dan harus BERBEDA per pengguna. Yang satu untuk semua kehilangan seluruh gunanya',
           ],
@@ -731,17 +731,17 @@ export const lessons: LessonDraft[] = [
           [
             'Menyimpan faktor biaya di konfigurasi, bukan di hash-nya',
             'Satu tempat, lebih rapi',
-            'Menaikkan faktornya membuat seluruh sandi lama tidak bisa diverifikasi lagi',
+            'Menaikkan faktornya membuat seluruh password lama tidak bisa diverifikasi lagi',
           ],
           [
-            'Memaksa sandi rumit dan diganti tiap 90 hari',
+            'Memaksa password rumit dan diganti tiap 90 hari',
             'Terdengar lebih aman',
-            'Menghasilkan sandi yang ditulis di kertas dan pola `Sandi1!`, `Sandi2!`. Panjang minimum lebih berpengaruh',
+            'Menghasilkan password yang ditulis di kertas dan pola `Sandi1!`, `Sandi2!`. Panjang minimum lebih berpengaruh',
           ],
         ],
       ),
       p(
-        'Baris terakhir sudah berubah dari saran lama, dan perubahannya berdasar pengamatan atas perilaku manusia. Aturan yang mewajibkan huruf besar, angka, dan simbol menghasilkan sandi yang sulit diingat manusia tetapi tidak sulit ditebak mesin, sedangkan pemaksaan penggantian berkala menghasilkan variasi berurutan yang mudah diprediksi. Yang benar-benar berpengaruh adalah **panjang minimum yang layak**, menolak sandi yang sudah diketahui bocor, dan mewajibkan faktor kedua untuk akun berhak tinggi.',
+        'Baris terakhir sudah berubah dari saran lama, dan perubahannya berdasar pengamatan atas perilaku manusia. Aturan yang mewajibkan huruf besar, angka, dan simbol menghasilkan password yang sulit diingat manusia tetapi tidak sulit ditebak mesin, sedangkan pemaksaan penggantian berkala menghasilkan variasi berurutan yang mudah diprediksi. Yang benar-benar berpengaruh adalah **panjang minimum yang layak**, menolak password yang sudah diketahui bocor, dan mewajibkan faktor kedua untuk akun berhak tinggi.',
       ),
       references(
         {
@@ -764,7 +764,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           label: 'Laravel — Hashing',
-          href: 'https://laravel.com/docs/12.x/hashing',
+          href: 'https://laravel.com/docs/13.x/hashing',
           source: 'Laravel',
           note: '`Hash::make`, `Hash::check`, dan pola `needsRehash` yang menaikkan biaya bertahap.',
         },
@@ -811,7 +811,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'session fixation',
           meaning:
-            'Penyerang memberi korban tautan berisi **id sesi yang ia tentukan sendiri**. Kalau id itu tidak berubah setelah login, penyerang kini memegang id sesi yang **sudah terautentikasi** sebagai korban.',
+            'Penyerang memberi korban link berisi **id sesi yang ia tentukan sendiri**. Kalau id itu tidak berubah setelah login, penyerang kini memegang id sesi yang **sudah terautentikasi** sebagai korban.',
         },
         {
           term: 'regenerasi sesi',
@@ -898,12 +898,12 @@ export const lessons: LessonDraft[] = [
         'Urutan tiga baris di dalamnya adalah keseluruhan pelajaran di sini. `regenerate` dipanggil **lebih dulu**, dan `req.session.penggunaId` baru diisi setelah id sesinya berganti. Kalau dibalik, yaitu mengisi identitas ke sesi lama lalu meregenerasi, id yang sudah terautentikasi sempat ada sesaat, dan itulah yang ingin dicegah. Yang dilakukan `regenerate` adalah membuang id sesi lama sepenuhnya dan menerbitkan id baru yang belum pernah dilihat siapa pun.',
       ),
       p(
-        'Perhatikan pula respons yang dikirim hanya berisi `id` dan `nama`. Baris ini adalah tempat yang sangat mudah tergelincir: menuliskan `res.json({ data: pengguna })` akan ikut mengirim `kata_sandi_hash` dan setiap kolom lain di tabel itu, persis kebocoran `SELECT *` yang dibahas di Bab 3. Sebutkan field yang keluar satu per satu, terutama pada endpoint autentikasi.',
+        'Perhatikan pula respons yang dikirim hanya berisi `id` dan `nama`. Baris ini adalah tempat yang sangat mudah tergelincir: menuliskan `res.json({ data: pengguna })` akan ikut mengirim `kata_sandi_hash` dan setiap kolom lain di tabel itu, persis kebocoran `SELECT *` yang dibahas di Bab 4. Sebutkan field yang keluar satu per satu, terutama pada endpoint autentikasi.',
       ),
       callout(
         'warning',
         'Session fixation',
-        'Penyerang memberi korban tautan berisi id sesi yang ia tentukan sendiri. Kalau id itu tidak berubah setelah login, penyerang kini memegang id sesi yang **sudah terautentikasi** sebagai korban. Regenerasi setelah login menutupnya sepenuhnya.',
+        'Penyerang memberi korban link berisi id sesi yang ia tentukan sendiri. Kalau id itu tidak berubah setelah login, penyerang kini memegang id sesi yang **sudah terautentikasi** sebagai korban. Regenerasi setelah login menutupnya sepenuhnya.',
       ),
 
       h2('Menyimpan sesi'),
@@ -925,7 +925,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Ini penerapan langsung prinsip stateless dari sub-bab 1.7: proses aplikasi tidak boleh menyimpan state. Dengan sesi di memori, menjalankan dua proses membuat pengguna "logout sendiri" secara acak.',
+        'Ini penerapan langsung prinsip stateless dari sub-bab 2.7: proses aplikasi tidak boleh menyimpan state. Dengan sesi di memori, menjalankan dua proses membuat pengguna "logout sendiri" secara acak.',
       ),
 
       h2('Laravel'),
@@ -985,7 +985,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Atribut cookie sering disalin dari contoh tanpa diketahui apa yang sebenarnya dilakukannya. Berikut pengukurannya, memakai server yang mengirim tiga cookie sekaligus dan peramban sungguhan yang membacanya.',
+        'Atribut cookie sering disalin dari contoh tanpa diketahui apa yang sebenarnya dilakukannya. Berikut pengukurannya, memakai server yang mengirim tiga cookie sekaligus dan browser sungguhan yang membacanya.',
       ),
       code(
         'text',
@@ -1001,7 +1001,7 @@ export const lessons: LessonDraft[] = [
           tema=gelap
           analitik=xyz
 
-        Yang DIKIRIM peramban kembali ke server pada permintaan berikutnya:
+        Yang DIKIRIM browser kembali ke server pada permintaan berikutnya:
 
           sesi=rahasia-abc123; tema=gelap; analitik=xyz
         `,
@@ -1037,11 +1037,11 @@ export const lessons: LessonDraft[] = [
             'CSRF, dengan biaya pengalaman pengguna',
           ],
           ['`Path`', 'Hanya dikirim pada jalur tertentu', 'Mengurangi tempat token beredar'],
-          ['`Max-Age`', 'Kedaluwarsa otomatis di peramban', 'Sesi yang menggantung selamanya'],
+          ['`Max-Age`', 'Kedaluwarsa otomatis di browser', 'Sesi yang menggantung selamanya'],
         ],
       ),
       p(
-        'Baris `SameSite=Strict` perlu penjelasan karena biayanya nyata. Dengan `Strict`, pengguna yang mengeklik tautan ke aplikasimu dari surel atau dari situs lain akan tiba dalam keadaan **belum masuk**, sebab cookie-nya tidak ikut pada navigasi itu. Untuk aplikasi biasa, `Lax` adalah titik yang tepat. `Strict` masuk akal untuk hal yang memang tidak pernah dituju dari luar, misalnya panel administrasi internal.',
+        'Baris `SameSite=Strict` perlu penjelasan karena biayanya nyata. Dengan `Strict`, pengguna yang mengeklik link ke aplikasimu dari email atau dari situs lain akan tiba dalam keadaan **belum masuk**, sebab cookie-nya tidak ikut pada navigasi itu. Untuk aplikasi biasa, `Lax` adalah titik yang tepat. `Strict` masuk akal untuk hal yang memang tidak pernah dituju dari luar, misalnya panel administrasi internal.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -1054,10 +1054,10 @@ export const lessons: LessonDraft[] = [
         Alur serangannya, dan semua langkahnya adalah perilaku yang sah:
 
           1. penyerang membuka situsmu, menerima id sesi  A1B2C3
-          2. penyerang mengirim korban tautan berisi id itu, misalnya lewat
+          2. penyerang mengirim korban link berisi id itu, misalnya lewat
              parameter yang diterima aplikasi, atau lewat subdomain yang
              bisa menulis cookie untuk domain induknya
-          3. korban membuka tautannya, lalu LOGIN dengan sandinya sendiri
+          3. korban membuka link-nya, lalu LOGIN dengan password-nya sendiri
           4. server menandai sesi A1B2C3 sebagai "sudah login sebagai korban"
           5. penyerang memakai A1B2C3 yang sejak awal dipegangnya
 
@@ -1098,7 +1098,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Kegagalan kedua muncul dari konsekuensi memakai cookie, yaitu **peramban mengirimkannya secara otomatis pada setiap permintaan ke domain itu**, termasuk permintaan yang dipicu situs lain. Itu tepat yang dimanfaatkan CSRF.',
+        'Kegagalan kedua muncul dari konsekuensi memakai cookie, yaitu **browser mengirimkannya secara otomatis pada setiap permintaan ke domain itu**, termasuk permintaan yang dipicu situs lain. Itu tepat yang dimanfaatkan CSRF.',
       ),
       code(
         'text',
@@ -1111,16 +1111,16 @@ export const lessons: LessonDraft[] = [
           </form>
           <script>document.forms[0].submit()</script>
 
-        Peramban korban mengirim formulir itu BESERTA cookie sesinya,
+        Browser korban mengirim formulir itu BESERTA cookie sesinya,
         sebab cookie memang dikirim otomatis ke domain tujuannya.
         Server melihat permintaan yang terautentikasi dengan sempurna.
         `,
       ),
       p(
-        'Perlindungannya berlapis dan yang pertama sudah hampir cukup. `SameSite=Lax` membuat cookie tidak ikut pada pengiriman formulir lintas-situs seperti di atas, dan itu menutup bentuk yang paling umum. Lapisan keduanya adalah token anti-CSRF, yaitu nilai acak yang harus disertakan di badan atau header permintaan, dan yang tidak bisa dibaca situs lain karena terhalang aturan asal-sama.',
+        'Perlindungannya berlapis dan yang pertama sudah hampir cukup. `SameSite=Lax` membuat cookie tidak ikut pada pengiriman formulir lintas-situs seperti di atas, dan itu menutup bentuk yang paling umum. Lapisan keduanya adalah token anti-CSRF, yaitu nilai acak yang harus disertakan di body atau header permintaan, dan yang tidak bisa dibaca situs lain karena terhalang aturan asal-sama.',
       ),
       p(
-        'Satu catatan penting yang sering membuat orang memasang perlindungan di tempat yang salah. API yang autentikasinya memakai **header** `Authorization`, bukan cookie, secara alami tidak rentan CSRF, sebab situs lain tidak bisa membuat peramban korban mengirimkan header itu. Memasang token anti-CSRF di API seperti itu menambah kerumitan tanpa menutup apa pun.',
+        'Satu catatan penting yang sering membuat orang memasang perlindungan di tempat yang salah. API yang autentikasinya memakai **header** `Authorization`, bukan cookie, secara alami tidak rentan CSRF, sebab situs lain tidak bisa membuat browser korban mengirimkan header itu. Memasang token anti-CSRF di API seperti itu menambah kerumitan tanpa menutup apa pun.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -1186,7 +1186,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           label: 'Laravel — Authentication',
-          href: 'https://laravel.com/docs/12.x/authentication',
+          href: 'https://laravel.com/docs/13.x/authentication',
           source: 'Laravel',
           note: '`Auth::attempt` dan regenerasi sesi yang sudah ditangani framework.',
         },
@@ -1480,7 +1480,7 @@ export const lessons: LessonDraft[] = [
         ---------------------------      ------------------------------------------
         Logout   : hapus barisnya        Logout   : tokennya TETAP SAH sampai exp
         Ganti     : hapus semua baris     Ganti    : token lama tetap bisa dipakai
-          sandi     milik pengguna itu     sandi
+          password  milik pengguna itu     password
         Blokir    : hapus barisnya        Blokir   : tetap bisa masuk sampai exp
           akun
 
@@ -1617,7 +1617,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'SameSite=Strict',
           meaning:
-            'Setelan paling ketat: cookie **tidak pernah** ikut pada permintaan yang datang dari situs lain. Cocok untuk refresh token, yang memang hanya dipakai aplikasimu sendiri — dan tidak cocok untuk cookie sesi yang perlu bertahan saat pengguna datang dari tautan luar.',
+            'Setelan paling ketat: cookie **tidak pernah** ikut pada permintaan yang datang dari situs lain. Cocok untuk refresh token, yang memang hanya dipakai aplikasimu sendiri — dan tidak cocok untuk cookie sesi yang perlu bertahan saat pengguna datang dari link luar.',
         },
       ),
 
@@ -1767,7 +1767,7 @@ export const lessons: LessonDraft[] = [
       code(
         'ts',
         `
-        // Refresh token disimpan sebagai HASH, persis seperti sandi. Alasannya sama:
+        // Refresh token disimpan sebagai HASH, persis seperti password. Alasannya sama:
         // bocornya basis data tidak langsung berarti bocornya seluruh sesi.
         const hash = (t: string) => createHash('sha256').update(t).digest('hex');
 
@@ -1825,7 +1825,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir memuat detail yang sering dianggap kosmetik. Membatasi `Path` refresh token ke endpoint pembaruannya saja berarti peramban **tidak mengirimkannya** pada permintaan biasa. Dengan begitu, token yang paling berharga tidak ikut melintas ratusan kali sehari, dan tidak ikut tercatat di log perantara mana pun.',
+        'Baris terakhir memuat detail yang sering dianggap kosmetik. Membatasi `Path` refresh token ke endpoint pembaruannya saja berarti browser **tidak mengirimkannya** pada permintaan biasa. Dengan begitu, token yang paling berharga tidak ikut melintas ratusan kali sehari, dan tidak ikut tercatat di log perantara mana pun.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -1897,14 +1897,14 @@ export const lessons: LessonDraft[] = [
         `
         Peristiwa yang WAJIB mencabut seluruh refresh token milik pengguna:
 
-          ganti sandi          -> yang paling sering dilupakan, dan paling penting:
-                                  orang mengganti sandi TEPAT KARENA curiga dibobol
+          ganti password       -> yang paling sering dilupakan, dan paling penting:
+                                  orang mengganti password TEPAT KARENA curiga dibobol
           keluar dari semua perangkat
           akun dinonaktifkan atau dihapus
           peran atau izin berubah   -> token lama membawa izin lama
           deteksi pemakaian ulang   -> seluruh keluarga
 
-        Ganti sandi yang TIDAK mencabut sesi lain berarti penyerang tetap
+        Ganti password yang TIDAK mencabut sesi lain berarti penyerang tetap
         memegang sesinya, dan korban merasa sudah aman.
         `,
       ),
@@ -1923,13 +1923,13 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Menyimpan refresh token apa adanya di basis data',
-            'Bukan sandi, kan',
-            'Bocornya basis data langsung berarti bocornya seluruh sesi. Simpan hash-nya, seperti sandi',
+            'Bukan password, kan',
+            'Bocornya basis data langsung berarti bocornya seluruh sesi. Simpan hash-nya, seperti password',
           ],
           [
-            'Tidak mencabut sesi lain saat sandi diganti',
-            'Sandinya sudah diganti',
-            'Penyerang tetap memegang sesinya. Orang mengganti sandi justru karena curiga dibobol',
+            'Tidak mencabut sesi lain saat password diganti',
+            'Password-nya sudah diganti',
+            'Penyerang tetap memegang sesinya. Orang mengganti password justru karena curiga dibobol',
           ],
           [
             'Membiarkan beberapa permintaan memanggil `/refresh` bersamaan',
@@ -2030,7 +2030,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'jangan taruh peran di JWT tanpa rencana',
           meaning:
-            'Peran yang ikut di dalam token **tidak berubah** sampai token itu kedaluwarsa. Menurunkan hak seseorang tidak langsung berlaku — dan itu persis masalah pencabutan dari sub-bab 5.4, muncul lagi di bentuk lain.',
+            'Peran yang ikut di dalam token **tidak berubah** sampai token itu kedaluwarsa. Menurunkan hak seseorang tidak langsung berlaku — dan itu persis masalah pencabutan dari sub-bab 6.4, muncul lagi di bentuk lain.',
         },
       ),
 
@@ -2077,7 +2077,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Perhatikan `wajibIzin` menerima **nama izin**, bukan nama peran, dan pemetaan peran-ke-izin tinggal di satu tabel di atasnya. Bedanya terasa ketika ada peran baru: menambahkan `supervisor` dengan sebagian hak admin cukup menambah satu baris di `IZIN_PER_PERAN`, tanpa menyentuh satu pun berkas rute. Sebaliknya, kode yang menyebar `if (peran === 'admin')` ke puluhan tempat menuntut kamu menemukan dan mengubah semuanya — dan satu yang terlewat adalah celah atau bug.",
+        "Perhatikan `wajibIzin` menerima **nama izin**, bukan nama peran, dan pemetaan peran-ke-izin tinggal di satu tabel di atasnya. Bedanya terasa ketika ada peran baru: menambahkan `supervisor` dengan sebagian hak admin cukup menambah satu baris di `IZIN_PER_PERAN`, tanpa menyentuh satu pun file rute. Sebaliknya, kode yang menyebar `if (peran === 'admin')` ke puluhan tempat menuntut kamu menemukan dan mengubah semuanya — dan satu yang terlewat adalah celah atau bug.",
       ),
       p(
         'Dua detail kecilnya penting. `?? []` menangani peran yang tidak dikenal dengan **daftar izin kosong**, sehingga nilai peran yang aneh berujung penolakan alih-alih error, dan sekali lagi kelalaian harus mengarah ke penolakan. Dan `log.warn` mencatat setiap penolakan berikut siapa serta izin apa yang diminta. Satu penolakan itu wajar, tetapi puluhan dari satu akun dalam semenit adalah seseorang yang sedang memetakan apa yang bisa ia sentuh. Perhatikan pula status yang dipakai `403` dan bukan `401`, sebab penggunanya sudah terbukti siapa dan hanya memang tidak berwenang.',
@@ -2306,7 +2306,7 @@ export const lessons: LessonDraft[] = [
           pengguna aplikasi   -> peran dan policy, seperti di atas
           akun database       -> aplikasi yang tidak pernah membuat tabel TIDAK PERLU
                                  terhubung sebagai pemilik skema
-          service account     -> layanan pengirim surel tidak perlu membaca tabel pesanan
+          service account     -> layanan pengirim email tidak perlu membaca tabel pesanan
           kunci API           -> satu kunci per klien, dengan izin sesempit kebutuhannya
           token CI/CD         -> hanya izin yang dibutuhkan pipeline-nya
 
@@ -2360,7 +2360,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir pantas ditegaskan karena nilainya baru terasa saat dibutuhkan. Satu penolakan akses adalah kejadian biasa, misalnya pengguna membuka tautan lama. Tiga ratus penolakan dalam lima menit dari satu akun, terhadap tiga ratus id yang berurutan, adalah seseorang yang sedang mencoba IDOR satu per satu. Yang membedakan keduanya bukan peristiwanya melainkan polanya, dan pola hanya terlihat kalau setiap peristiwanya dicatat beserta aktor, tindakan, objek, dan waktunya.',
+        'Baris terakhir pantas ditegaskan karena nilainya baru terasa saat dibutuhkan. Satu penolakan akses adalah kejadian biasa, misalnya pengguna membuka link lama. Tiga ratus penolakan dalam lima menit dari satu akun, terhadap tiga ratus id yang berurutan, adalah seseorang yang sedang mencoba IDOR satu per satu. Yang membedakan keduanya bukan peristiwanya melainkan polanya, dan pola hanya terlihat kalau setiap peristiwanya dicatat beserta aktor, tindakan, objek, dan waktunya.',
       ),
       references(
         {
@@ -2371,7 +2371,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           label: 'Laravel — Authorization Policies',
-          href: 'https://laravel.com/docs/12.x/authorization#creating-policies',
+          href: 'https://laravel.com/docs/13.x/authorization#creating-policies',
           source: 'Laravel',
           note: 'Termasuk perilaku `before()` dan beda antara `false` dan `null`.',
         },
@@ -2410,7 +2410,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'referensi objek langsung',
           meaning:
-            'Nilai dari klien yang menunjuk sesuatu di sistemmu — id baris, nama berkas, id job, kunci cache. Aturannya: kalau klien yang **menyebutkan**, kewenangannya harus **diperiksa**.',
+            'Nilai dari klien yang menunjuk sesuatu di sistemmu — id baris, nama file, id job, kunci cache. Aturannya: kalau klien yang **menyebutkan**, kewenangannya harus **diperiksa**.',
         },
         {
           term: 'kenapa sering lolos',
@@ -2435,12 +2435,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'IDOR di luar database',
           meaning:
-            'Aturannya berlaku untuk **setiap** referensi objek, bukan hanya baris tabel: berkas unggahan (`faktur-1042.pdf` → coba `1043`), laporan berparameter, id job latar, dan kunci cache yang tidak menyertakan id pengguna.',
+            'Aturannya berlaku untuk **setiap** referensi objek, bukan hanya baris tabel: file unggahan (`faktur-1042.pdf` → coba `1043`), laporan berparameter, id job latar, dan kunci cache yang tidak menyertakan id pengguna.',
         },
         {
           term: 'UUID bukan perbaikan',
           meaning:
-            'UUID membuat id **sulit ditebak**, bukan **terlarang diakses**. Kalau id-nya bocor lewat tautan yang dibagikan, log, atau header `Referer`, celahnya terbuka lagi. Ia memperlambat penyerang, tidak menutup lubangnya.',
+            'UUID membuat id **sulit ditebak**, bukan **terlarang diakses**. Kalau id-nya bocor lewat link yang dibagikan, log, atau header `Referer`, celahnya terbuka lagi. Ia memperlambat penyerang, tidak menutup lubangnya.',
         },
         {
           term: 'menguji IDOR',
@@ -2529,7 +2529,7 @@ export const lessons: LessonDraft[] = [
       table(
         ['Objek', 'Bentuk serangannya'],
         [
-          ['Berkas unggahan', '`/unggahan/faktur-1042.pdf` -> coba `1043`'],
+          ['File unggahan', '`/unggahan/faktur-1042.pdf` -> coba `1043`'],
           ['Laporan', '`/laporan?perusahaanId=7` -> ganti angkanya'],
           ['Job latar', '`/job/abc123/status` -> tebak id job orang lain'],
           ['Kunci cache', 'Kunci yang tidak menyertakan id pengguna'],
@@ -2548,7 +2548,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Alamat ini memang mematikan serangan `for` di atas, sebab tidak ada "id berikutnya" yang bisa ditebak dari 128 bit acak. Tetapi perhatikan apa yang **tidak** berubah, karena kalau query di belakangnya masih `WHERE id = $1` tanpa `penulis_id`, maka siapa pun yang memegang UUID itu tetap mendapat datanya. Dan UUID bocor dengan cara yang tidak terduga, entah lewat tautan yang dibagikan di grup, dari respons API lain yang menyertakannya, dari log server, atau dari header `Referer` saat pengguna mengklik tautan keluar. Perlakukan UUID sebagai pengurang paparan alih-alih sebagai kontrol akses.',
+        'Alamat ini memang mematikan serangan `for` di atas, sebab tidak ada "id berikutnya" yang bisa ditebak dari 128 bit acak. Tetapi perhatikan apa yang **tidak** berubah, karena kalau query di belakangnya masih `WHERE id = $1` tanpa `penulis_id`, maka siapa pun yang memegang UUID itu tetap mendapat datanya. Dan UUID bocor dengan cara yang tidak terduga, entah lewat link yang dibagikan di grup, dari respons API lain yang menyertakannya, dari log server, atau dari header `Referer` saat pengguna mengklik link keluar. Perlakukan UUID sebagai pengurang paparan alih-alih sebagai kontrol akses.',
       ),
       callout(
         'warning',
@@ -2660,7 +2660,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Setelah baris itu berada di dalam proses, ada banyak jalan ia bisa bocor tanpa siapa pun berniat membocorkannya. Ia bisa ikut tercetak ke log saat sebuah pesan error mencetak objeknya, ikut ke jejak tumpukan yang dikirim sistem pemantauan, ikut ke respons pada satu cabang kode yang lupa disaring, atau ikut ke cache yang menyimpan hasil query berdasarkan id saja. Menaruh syaratnya di dalam query menutup semua jalan itu sekaligus.',
+        'Setelah baris itu berada di dalam proses, ada banyak jalan ia bisa bocor tanpa siapa pun berniat membocorkannya. Ia bisa ikut tercetak ke log saat sebuah pesan error mencetak objeknya, ikut ke stack trace yang dikirim sistem pemantauan, ikut ke respons pada satu cabang kode yang lupa disaring, atau ikut ke cache yang menyimpan hasil query berdasarkan id saja. Menaruh syaratnya di dalam query menutup semua jalan itu sekaligus.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -2682,7 +2682,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'UUID memang membuat penebakan acak menjadi tidak praktis, dan itu manfaat yang nyata. Yang tidak dilakukannya adalah menutup akses bagi siapa pun yang **sudah memegang** nilainya, dan nilai seperti itu beredar di banyak tempat. Ia muncul di riwayat peramban, di header `Referer` yang terkirim ke situs pihak ketiga, di log server dan log proxy, di tautan yang dibagikan lewat pesan, dan di tangkapan layar. Keamanan yang bergantung pada nilai yang beredar seperti itu bukan kontrol akses melainkan penundaan.',
+        'UUID memang membuat penebakan acak menjadi tidak praktis, dan itu manfaat yang nyata. Yang tidak dilakukannya adalah menutup akses bagi siapa pun yang **sudah memegang** nilainya, dan nilai seperti itu beredar di banyak tempat. Ia muncul di riwayat browser, di header `Referer` yang terkirim ke situs pihak ketiga, di log server dan log proxy, di link yang dibagikan lewat pesan, dan di tangkapan layar. Keamanan yang bergantung pada nilai yang beredar seperti itu bukan kontrol akses melainkan penundaan.',
       ),
       p(
         'IDOR juga tidak hanya soal baris basis data, dan bentuk-bentuk berikut sering luput karena tidak melibatkan query sama sekali.',
@@ -2692,20 +2692,20 @@ export const lessons: LessonDraft[] = [
         `
         Referensi objek yang SEMUANYA butuh pemeriksaan kepemilikan:
 
-          /berkas/laporan-q3.pdf          berkas di penyimpanan
-          /faktur/2026-09/INV-4211.pdf    berkas yang dibuat per pengguna
-          /ekspor/status/8821             id pekerjaan latar
+          /berkas/laporan-q3.pdf          file di penyimpanan
+          /faktur/2026-09/INV-4211.pdf    file yang dibuat per pengguna
+          /ekspor/status/8821             id background job
           /notifikasi/9931/baca           id notifikasi
           cache key "pesanan:4211"        kunci cache yang tidak memuat pemilik
           antrean pesan { pesananId: 4211 }  payload job yang dipercaya apa adanya
 
-        Baris terakhir sering dilewatkan sepenuhnya: pekerjaan latar yang membaca
+        Baris terakhir sering dilewatkan sepenuhnya: background job yang membaca
         id dari antrean dan langsung memprosesnya tanpa memeriksa siapa pemiliknya.
         Antrean milik sendiri BUKAN alasan untuk mempercayai isinya.
         `,
       ),
       p(
-        'Pilihan antara `404` dan `403` juga bagian dari perbaikannya, dan keduanya benar untuk situasi yang berbeda. Menjawab `403` berarti mengakui bahwa objek bernomor itu **ada**, dan untuk sebagian data keberadaannya sendiri sudah merupakan keterangan. Bahwa ada faktur bernomor tertentu, atau ada berkas bernama tertentu, bisa cukup berarti bagi penyerang.',
+        'Pilihan antara `404` dan `403` juga bagian dari perbaikannya, dan keduanya benar untuk situasi yang berbeda. Menjawab `403` berarti mengakui bahwa objek bernomor itu **ada**, dan untuk sebagian data keberadaannya sendiri sudah merupakan keterangan. Bahwa ada faktur bernomor tertentu, atau ada file bernama tertentu, bisa cukup berarti bagi penyerang.',
       ),
       code(
         'text',
@@ -2747,7 +2747,7 @@ export const lessons: LessonDraft[] = [
           [
             'Melupakan referensi selain baris database',
             'Yang penting datanya aman',
-            'Berkas, id pekerjaan, kunci cache, dan payload antrean semuanya referensi objek yang sama rentannya',
+            'File, id pekerjaan, kunci cache, dan payload antrean semuanya referensi objek yang sama rentannya',
           ],
           [
             'Mempercayai payload dari antrean sendiri',
@@ -2888,7 +2888,7 @@ export const lessons: LessonDraft[] = [
         'Kolom kiri memberi pesan yang lebih membantu — dan justru itu masalahnya, karena yang paling terbantu adalah penyerang. Dengan `404 Email tidak terdaftar` versus `401 Password salah`, siapa pun bisa mengirim daftar sejuta email dan memilah mana yang punya akun di sistemmu, tanpa pernah menebak satu password pun. Perhatikan status kodenya juga ikut membocorkan, jadi menyeragamkan pesannya saja tidak cukup kalau angkanya tetap berbeda.',
       ),
       p(
-        'Kolom kanan menyatukan dua keadaan itu dengan `||` menjadi satu cabang, satu status, dan satu pesan. Pengguna sah yang salah ketik memang jadi tidak tahu apakah emailnya keliru atau passwordnya — sedikit merepotkan, tetapi ia bisa memakai alur "lupa password" yang aman. Perhatikan alur lupa password pun harus mengikuti aturan yang sama: balas "kalau email itu terdaftar, kami sudah mengirim tautannya", bukan "email tidak ditemukan".',
+        'Kolom kanan menyatukan dua keadaan itu dengan `||` menjadi satu cabang, satu status, dan satu pesan. Pengguna sah yang salah ketik memang jadi tidak tahu apakah emailnya keliru atau passwordnya — sedikit merepotkan, tetapi ia bisa memakai alur "lupa password" yang aman. Perhatikan alur lupa password pun harus mengikuti aturan yang sama: balas "kalau email itu terdaftar, kami sudah mengirim link-nya", bukan "email tidak ditemukan".',
       ),
       callout(
         'danger',
@@ -3009,7 +3009,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Reset password yang aman'),
       ol(
-        'Selalu jawab **sama** dengan kalimat "kalau email terdaftar, kami sudah mengirim tautan", baik emailnya ada maupun tidak.',
+        'Selalu jawab **sama** dengan kalimat "kalau email terdaftar, kami sudah mengirim link", baik emailnya ada maupun tidak.',
         'Token acak berentropi tinggi, disimpan sebagai **hash**.',
         'Berumur pendek: 15–60 menit.',
         '**Sekali pakai** — hapus begitu digunakan.',
@@ -3042,14 +3042,14 @@ export const lessons: LessonDraft[] = [
         VERSI RENTAN — keluar lebih awal ketika emailnya tidak ada
 
           email TIDAK terdaftar      median     0,0 ms
-          email ada, sandi SALAH     median    28,7 ms
-          email ada, sandi BENAR     median    30,0 ms
+          email ada, password SALAH  median    28,7 ms
+          email ada, password BENAR  median    30,0 ms
 
         VERSI AMAN — SELALU menghitung hash, meski emailnya tidak ada
 
           email TIDAK terdaftar      median    28,4 ms
-          email ada, sandi SALAH     median    28,5 ms
-          email ada, sandi BENAR     median    28,2 ms
+          email ada, password SALAH  median    28,5 ms
+          email ada, password BENAR  median    28,2 ms
         `,
         {
           caption:
@@ -3057,7 +3057,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Selisih 28 milidetik pada versi rentan bukan angka yang samar. Ia jauh lebih besar daripada derau jaringan biasa, dan penyerang yang mengirim satu permintaan per alamat email bisa memilah daftar sejuta alamat menjadi "terdaftar" dan "tidak terdaftar" tanpa pernah menebak satu sandi pun. Daftar hasilnya kemudian dipakai untuk hal-hal yang jauh lebih merugikan, mulai dari penipuan bersasar sampai penebakan sandi yang terfokus.',
+        'Selisih 28 milidetik pada versi rentan bukan angka yang samar. Ia jauh lebih besar daripada derau jaringan biasa, dan penyerang yang mengirim satu permintaan per alamat email bisa memilah daftar sejuta alamat menjadi "terdaftar" dan "tidak terdaftar" tanpa pernah menebak satu password pun. Daftar hasilnya kemudian dipakai untuk hal-hal yang jauh lebih merugikan, mulai dari penipuan bersasar sampai penebakan password yang terfokus.',
       ),
       p('Penyebabnya terlihat begitu alurnya ditulis berdampingan.'),
       code(
@@ -3073,7 +3073,7 @@ export const lessons: LessonDraft[] = [
 
         // AMAN: hash SELALU dihitung, dan pesannya identik.
         // HASH_UMPAN dibuat sekali saat boot dari nilai acak — ia tidak pernah cocok
-        // dengan sandi apa pun, dan biayanya sama persis dengan hash sungguhan.
+        // dengan password apa pun, dan biayanya sama persis dengan hash sungguhan.
         const HASH_UMPAN = buatHash(randomBytes(32).toString('hex'));
 
         function loginAman(email: string, sandi: string) {
@@ -3094,9 +3094,9 @@ export const lessons: LessonDraft[] = [
         Pesan yang dikembalikan keduanya:
 
           rentan, email tak ada  : Email tidak terdaftar
-          rentan, sandi salah    : Sandi salah
+          rentan, password salah  : Sandi salah
           aman,   email tak ada  : Email atau sandi salah
-          aman,   sandi salah    : Email atau sandi salah
+          aman,   password salah  : Email atau sandi salah
         `,
         { caption: 'Dijalankan sungguhan. Dua pesan identik, dan dua waktu yang juga identik.' },
       ),
@@ -3106,7 +3106,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Pembatasan laju punya satu keputusan yang menentukan apakah ia melindungi atau justru menjadi senjata, yaitu **backoff** atau **penguncian keras**. Berikut simulasi penyerang yang menebak sandi satu akun, dengan backoff eksponensial.',
+        'Pembatasan laju punya satu keputusan yang menentukan apakah ia melindungi atau justru menjadi senjata, yaitu **backoff** atau **penguncian keras**. Berikut simulasi penyerang yang menebak password satu akun, dengan backoff eksponensial.',
       ),
       code(
         'text',
@@ -3134,7 +3134,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Angka 298 tebakan per hari itu yang membuat penebakan sandi menjadi tidak praktis, dan perhatikan bahwa tiga percobaan pertama tetap berjalan tanpa jeda sama sekali. Pengguna yang salah mengetik sandinya sekali atau dua kali tidak merasakan apa pun, sementara penyerang yang mencoba ke sepuluh sudah menunggu dua menit.',
+        'Angka 298 tebakan per hari itu yang membuat penebakan password menjadi tidak praktis, dan perhatikan bahwa tiga percobaan pertama tetap berjalan tanpa jeda sama sekali. Pengguna yang salah mengetik password-nya sekali atau dua kali tidak merasakan apa pun, sementara penyerang yang mencoba ke sepuluh sudah menunggu dua menit.',
       ),
       p('Sekarang alternatifnya, dan kenapa ia memindahkan masalah alih-alih menyelesaikannya.'),
       code(
@@ -3146,14 +3146,14 @@ export const lessons: LessonDraft[] = [
 
           1. ambil daftar email pelanggan (atau tebak dari pola email perusahaan)
           2. kirim 5 percobaan asal untuk SETIAP email
-          3. seluruh pengguna terkunci, dan tidak satu pun sandinya perlu ditebak
+          3. seluruh pengguna terkunci, dan tidak satu pun password-nya perlu ditebak
 
         Serangan berpindah dari pencurian akun menjadi penolakan layanan,
         dan tombolnya justru disediakan oleh perlindungan yang kita pasang.
         `,
       ),
       p(
-        'Karena itu backoff lebih disukai, sebab ia memperlambat penyerang **tanpa memberinya kemampuan mengunci korban**. Penguncian keras masih punya tempat, yaitu sebagai lapisan terakhir dengan ambang yang jauh lebih tinggi dan disertai jalan pemulihan mandiri lewat surel.',
+        'Karena itu backoff lebih disukai, sebab ia memperlambat penyerang **tanpa memberinya kemampuan mengunci korban**. Penguncian keras masih punya tempat, yaitu sebagai lapisan terakhir dengan ambang yang jauh lebih tinggi dan disertai jalan pemulihan mandiri lewat email.',
       ),
       p(
         'Pembatasan laju juga harus dipasang pada **dua sumbu sekaligus**, dan memasang satu saja meninggalkan lubang yang besar.',
@@ -3166,7 +3166,7 @@ export const lessons: LessonDraft[] = [
              sebab tiap IP hanya mencoba beberapa kali
 
         HANYA per akun:
-          -> penyerang menebak SATU sandi yang sangat umum terhadap
+          -> penyerang menebak SATU password yang sangat umum terhadap
              SEJUTA akun berbeda. Tiap akun hanya kena satu percobaan,
              jadi backoff per akun tidak pernah menyala. Ini namanya
              password spraying, dan ia berhasil dengan mengejutkan sering
@@ -3175,7 +3175,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Endpoint lain yang sering dilupakan padahal sama rentannya adalah pendaftaran, permintaan reset sandi, pengiriman ulang kode verifikasi, dan pemeriksaan ketersediaan nama pengguna. Yang terakhir itu bahkan tidak butuh sandi sama sekali untuk membocorkan siapa saja yang sudah terdaftar.',
+        'Endpoint lain yang sering dilupakan padahal sama rentannya adalah pendaftaran, permintaan reset password, pengiriman ulang kode verifikasi, dan pemeriksaan ketersediaan nama pengguna. Yang terakhir itu bahkan tidak butuh password sama sekali untuk membocorkan siapa saja yang sudah terdaftar.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -3186,7 +3186,7 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Memakai pesan berbeda untuk email salah dan sandi salah',
+            'Memakai pesan berbeda untuk email salah dan password salah',
             'Lebih membantu pengguna',
             'Memberitahu penyerang email mana yang terdaftar. Pakai satu pesan untuk keduanya',
           ],
@@ -3208,17 +3208,17 @@ export const lessons: LessonDraft[] = [
           [
             'Membatasi laju hanya per akun',
             'Yang diserang kan akunnya',
-            'Password spraying satu sandi ke sejuta akun tidak pernah menyalakan batas per akun',
+            'Password spraying satu password ke sejuta akun tidak pernah menyalakan batas per akun',
           ],
           [
-            'Memberi pesan berbeda pada reset sandi untuk email tak terdaftar',
+            'Memberi pesan berbeda pada reset password untuk email tak terdaftar',
             'Supaya pengguna tahu salah ketik',
-            'Bocoran yang sama persis, lewat pintu lain. Jawab identik: "Bila terdaftar, tautan sudah dikirim"',
+            'Bocoran yang sama persis, lewat pintu lain. Jawab identik: "Bila terdaftar, link sudah dikirim"',
           ],
         ],
       ),
       p(
-        'Baris terakhir melengkapi seluruh bagian ini, sebab perbaikan di halaman login jadi sia-sia bila halaman reset sandi membocorkan hal yang sama. Bentuk yang benar untuk reset adalah selalu menjawab dengan kalimat yang sama, misalnya "Bila alamat itu terdaftar, tautan pemulihan sudah kami kirim", dan mengirim surelnya hanya bila memang ada. Tokennya sendiri harus acak, berumur pendek, sekali pakai, dan mencabut seluruh sesi lain begitu sandinya benar-benar diganti.',
+        'Baris terakhir melengkapi seluruh bagian ini, sebab perbaikan di halaman login jadi sia-sia bila halaman reset password membocorkan hal yang sama. Bentuk yang benar untuk reset adalah selalu menjawab dengan kalimat yang sama, misalnya "Bila alamat itu terdaftar, link pemulihan sudah kami kirim", dan mengirim email-nya hanya bila memang ada. Tokennya sendiri harus acak, berumur pendek, sekali pakai, dan mencabut seluruh sesi lain begitu password-nya benar-benar diganti.',
       ),
       references(
         {
@@ -3359,7 +3359,7 @@ export const lessons: LessonDraft[] = [
         'Komentar pada `RETURNING id, nama, email` menandai keputusan yang mudah terlewat, yaitu `kata_sandi_hash` sengaja tidak ikut dikembalikan. Kalau ditulis `RETURNING *`, hash password akan langsung terkirim ke klien pada respons pendaftaran, dan itu kebocoran paling telanjang yang bisa terjadi di endpoint ini. Perhatikan pula urutannya, sebab hash dihitung **sebelum** `INSERT` karena yang masuk ke database memang harus sudah berupa hash, bukan password mentah.',
       ),
       p(
-        'Blok `catch` menangani kode error PostgreSQL `23505`, yaitu pelanggaran batasan `UNIQUE` yang terjadi ketika emailnya sudah terdaftar. Jawaban yang mudah adalah "email sudah dipakai", dan itulah jebakannya, sebab pesan tersebut memberi penyerang daftar akun yang sama persis seperti pesan login yang berbeda. Karena itu jawabannya `202` dengan kalimat yang **sama** seperti pendaftaran yang berhasil. Yang membedakan hanyalah isi email yang diterima pemilik alamat itu, karena pemilik lama mendapat pemberitahuan sedangkan pemilik baru mendapat tautan verifikasi. Perhatikan error lain tetap dilempar ulang lewat `throw err`, sehingga masalah database sungguhan tidak tersamar sebagai pendaftaran yang berhasil.',
+        'Blok `catch` menangani kode error PostgreSQL `23505`, yaitu pelanggaran batasan `UNIQUE` yang terjadi ketika emailnya sudah terdaftar. Jawaban yang mudah adalah "email sudah dipakai", dan itulah jebakannya, sebab pesan tersebut memberi penyerang daftar akun yang sama persis seperti pesan login yang berbeda. Karena itu jawabannya `202` dengan kalimat yang **sama** seperti pendaftaran yang berhasil. Yang membedakan hanyalah isi email yang diterima pemilik alamat itu, karena pemilik lama mendapat pemberitahuan sedangkan pemilik baru mendapat link verifikasi. Perhatikan error lain tetap dilempar ulang lewat `throw err`, sehingga masalah database sungguhan tidak tersamar sebagai pendaftaran yang berhasil.',
       ),
       callout(
         'tip',
@@ -3604,7 +3604,7 @@ export const lessons: LessonDraft[] = [
         const OPSI = { N: 2 ** 14, r: 8, p: 1, maxmem: 128 * 1024 * 1024 };
 
         // Dibuat SEKALI saat boot. Biayanya sama persis dengan hash sungguhan,
-        // dan ia tidak akan pernah cocok dengan sandi apa pun.
+        // dan ia tidak akan pernah cocok dengan password apa pun.
         const HASH_UMPAN = buatHash(randomBytes(32).toString('hex'));
 
         export async function daftar(email: string, sandi: string) {
@@ -3614,7 +3614,7 @@ export const lessons: LessonDraft[] = [
           } catch (e) {
             // 1. Email ganda TIDAK boleh dibedakan dari pendaftaran berhasil,
             //    sebab selisihnya membocorkan siapa yang sudah terdaftar.
-            //    Yang benar: kirim surel yang isinya BERBEDA, responsnya SAMA.
+            //    Yang benar: kirim email yang isinya BERBEDA, responsnya SAMA.
             if (kodeUnikDilanggar(e)) {
               await surel.kirimPemberitahuanPercobaanDaftar(email);
               return null;           // pemanggil tetap menjawab 201
@@ -3638,7 +3638,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dua bagian ini dijalankan sungguhan sebagai loginAman di sub-bab rate limit.' },
       ),
       p(
-        'Bagian pendaftaran itu memuat keputusan yang sering mengejutkan, yaitu **tidak memberitahu bahwa email sudah terdaftar**. Terasa tidak ramah, dan memang ada biayanya bagi pengguna. Tapi pesan "email sudah terdaftar" adalah alat enumerasi yang sama persis dengan pesan login yang membedakan email dan sandi. Jalan tengah yang dipakai layanan besar adalah menjawab sama untuk keduanya, lalu mengirim surel yang isinya berbeda, yaitu tautan verifikasi untuk yang baru dan pemberitahuan "ada yang mencoba mendaftar dengan alamat Anda" untuk yang sudah ada.',
+        'Bagian pendaftaran itu memuat keputusan yang sering mengejutkan, yaitu **tidak memberitahu bahwa email sudah terdaftar**. Terasa tidak ramah, dan memang ada biayanya bagi pengguna. Tapi pesan "email sudah terdaftar" adalah alat enumerasi yang sama persis dengan pesan login yang membedakan email dan password. Jalan tengah yang dipakai layanan besar adalah menjawab sama untuk keduanya, lalu mengirim email yang isinya berbeda, yaitu link verifikasi untuk yang baru dan pemberitahuan "ada yang mencoba mendaftar dengan alamat Anda" untuk yang sudah ada.',
       ),
       code(
         'ts',
@@ -3675,7 +3675,7 @@ export const lessons: LessonDraft[] = [
         const SkemaDaftar = z.object({
           email: z.email(),
           // Panjang minimum yang layak, TANPA mewajibkan simbol dan angka.
-          // Aturan rumit menghasilkan "Sandi1!" dan sandi yang ditulis di kertas.
+          // Aturan rumit menghasilkan "Sandi1!" dan password yang ditulis di kertas.
           sandi: z.string().min(12, 'Minimal 12 karakter').max(200),
         });
 
@@ -3685,13 +3685,13 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Batas atas pada panjang sandi adalah perlindungan DoS, bukan pembatasan pengguna.',
+            'Batas atas pada panjang password adalah perlindungan DoS, bukan pembatasan pengguna.',
         },
       ),
 
       h2('Saat error-nya muncul'),
       p(
-        'Alur yang paling sering ditulis setengah benar adalah **ganti sandi**, dan yang terlewat bukan penggantian sandinya melainkan apa yang harus terjadi sesudahnya.',
+        'Alur yang paling sering ditulis setengah benar adalah **ganti password**, dan yang terlewat bukan penggantian password-nya melainkan apa yang harus terjadi sesudahnya.',
       ),
       code(
         'ts',
@@ -3699,14 +3699,14 @@ export const lessons: LessonDraft[] = [
         export async function gantiSandi(penggunaId: string, lama: string, baru: string) {
           const pengguna = await repo.cariPengguna(penggunaId);
 
-          // 1. Verifikasi sandi LAMA. Tanpa ini, siapa pun yang menemukan
+          // 1. Verifikasi password LAMA. Tanpa ini, siapa pun yang menemukan
           //    laptop terbuka bisa mengunci pemiliknya dari akunnya sendiri.
           if (!cocok(lama, pengguna.sandiHash)) throw new SandiSalah();
 
           await repo.simpanSandi(penggunaId, buatHash(baru));
 
           // 2. INI yang paling sering dilupakan, dan justru yang paling penting.
-          //    Orang mengganti sandi TEPAT KARENA curiga akunnya dibobol.
+          //    Orang mengganti password TEPAT KARENA curiga akunnya dibobol.
           //    Tanpa dua baris ini, penyerang tetap memegang sesinya.
           await sesi.hancurkanSemuaKecuali(penggunaId, sesiSaatIni);
           await refreshToken.cabutSemua(penggunaId);
@@ -3717,11 +3717,11 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Langkah 2 adalah pembeda antara ganti sandi yang mengamankan dan yang hanya terasa mengamankan.',
+            'Langkah 2 adalah pembeda antara ganti password yang mengamankan dan yang hanya terasa mengamankan.',
         },
       ),
       p(
-        'Langkah ketiga layak diperhatikan. Pemberitahuan lewat surel berguna justru ketika penyerangnyalah yang mengganti sandinya, sebab itu satu-satunya kesempatan pemilik sah mengetahui bahwa akunnya diambil alih. Karena itu pemberitahuannya dikirim ke alamat **lama** ketika alamat surel ikut diubah.',
+        'Langkah ketiga layak diperhatikan. Pemberitahuan lewat email berguna justru ketika penyerangnyalah yang mengganti password-nya, sebab itu satu-satunya kesempatan pemilik sah mengetahui bahwa akunnya diambil alih. Karena itu pemberitahuannya dikirim ke alamat **lama** ketika alamat email ikut diubah.',
       ),
       p(
         'Bagian terakhir yang memisahkan siap pakai dari latihan adalah menguji jalur yang tidak nyaman. Kedelapan baris berikut menutup seluruh kebocoran yang diukur di bab ini.',
@@ -3774,20 +3774,20 @@ export const lessons: LessonDraft[] = [
           [
             'Menjawab "email sudah terdaftar" saat mendaftar',
             'Lebih membantu pengguna',
-            'Alat enumerasi yang sama persis dengan pesan login. Jawab sama, bedakan isi surelnya',
+            'Alat enumerasi yang sama persis dengan pesan login. Jawab sama, bedakan isi email-nya',
           ],
           [
-            'Mengganti sandi tanpa mencabut sesi lain',
-            'Sandinya sudah diganti',
+            'Mengganti password tanpa mencabut sesi lain',
+            'Password-nya sudah diganti',
             'Penyerang tetap memegang sesinya, dan korban merasa sudah aman',
           ],
           [
-            'Mengganti sandi tanpa meminta sandi lama',
+            'Mengganti password tanpa meminta password lama',
             'Penggunanya kan sudah login',
             'Siapa pun yang menemukan perangkat terbuka bisa mengunci pemiliknya dari akunnya sendiri',
           ],
           [
-            'Tidak membatasi panjang maksimum sandi',
+            'Tidak membatasi panjang maksimum password',
             'Makin panjang makin aman',
             'scrypt atas masukan sangat panjang menahan utasnya. Batas atas adalah kontrol ketersediaan',
           ],
@@ -3810,7 +3810,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           label: 'Laravel — Authentication & Sanctum',
-          href: 'https://laravel.com/docs/12.x/authentication',
+          href: 'https://laravel.com/docs/13.x/authentication',
           source: 'Laravel',
           note: 'Sisi Laravel dari latihan ini: `Auth::attempt`, regenerasi sesi, dan pencabutan token.',
         },

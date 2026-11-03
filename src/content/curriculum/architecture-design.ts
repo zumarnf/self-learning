@@ -70,12 +70,12 @@ const fondasi = defineChapter({
       'Sebuah tim memutuskan memakai library kecil untuk memformat tanggal, dipakai di tiga tempat lewat satu fungsi pembungkus. Apakah ini keputusan arsitektur?',
       [
         'Ya, karena setiap pilihan library adalah keputusan arsitektur',
-        'Bukan, karena membatalkannya hanya berarti mengubah satu berkas pembungkus',
+        'Bukan, karena membatalkannya hanya berarti mengubah satu file pembungkus',
         'Ya, karena library adalah ketergantungan luar',
         'Bukan, karena library kecil tidak pernah penting',
       ],
       1,
-      'Ukuran yang menentukan bukan jenis keputusannya melainkan seberapa banyak hal lain yang ikut berubah kalau ia dicabut. Karena pemakaiannya sudah dibungkus satu fungsi, penggantinya menyentuh satu berkas, sehingga ia detail implementasi. Kalau library yang sama dipanggil langsung di dua ratus tempat, jawabannya berubah.',
+      'Ukuran yang menentukan bukan jenis keputusannya melainkan seberapa banyak hal lain yang ikut berubah kalau ia dicabut. Karena pemakaiannya sudah dibungkus satu fungsi, penggantinya menyentuh satu file, sehingga ia detail implementasi. Kalau library yang sama dipanggil langsung di dua ratus tempat, jawabannya berubah.',
     ),
     q(
       'ad1-q2',
@@ -111,7 +111,7 @@ const fondasi = defineChapter({
         'Buruk, karena lima lapisan melebihi batas maksimum yang dianjurkan',
       ],
       1,
-      'Jumlah lapisan bukan ukuran kualitas. Uji yang benar adalah menanyakan apa yang bisa berubah di sebuah lapisan tanpa memaksa lapisan lain ikut berubah. Kalau jawabannya kosong, lapisan itu tidak membeli kebebasan apa pun dan hanya menambah berkas yang harus dibuka saat menelusuri.',
+      'Jumlah lapisan bukan ukuran kualitas. Uji yang benar adalah menanyakan apa yang bisa berubah di sebuah lapisan tanpa memaksa lapisan lain ikut berubah. Kalau jawabannya kosong, lapisan itu tidak membeli kebebasan apa pun dan hanya menambah file yang harus dibuka saat menelusuri.',
     ),
   ],
   practice: {
@@ -121,7 +121,7 @@ const fondasi = defineChapter({
       'Ambil tiga keputusan terakhir di projectmu, lalu tandai mana yang pintu satu arah dan mana yang dua arah',
       'Tulis tiga sampai empat atribut kualitas penggerak untuk projectmu, beserta yang sengaja tidak dikejar',
       'Cari satu tempat di kodemu yang tahu nama kolom milik modul lain, lalu rancang permukaan resmi penggantinya',
-      'Jalankan perintah git yang mencari berkas paling sering berubah, lalu periksa apakah ada yang seharusnya stabil',
+      'Jalankan perintah git yang mencari file paling sering berubah, lalu periksa apakah ada yang seharusnya stabil',
       'Ambil satu fungsi aturan bisnis yang menyentuh `req` dan `res`, lalu pisahkan sehingga bisa diuji tanpa server',
       'Periksa kodemu terhadap delapan anti-pola, dan catat gejala awal mana yang sudah terlihat',
     ],
@@ -219,7 +219,7 @@ const gayaDanBatas = defineChapter({
     items: [
       'Tulis enam ciri monolit yang baik, lalu periksa berapa yang sudah dipenuhi projectmu',
       'Pasang satu aturan `no-restricted-imports` yang melarang impor menembus pintu masuk modul, lalu jalankan lint',
-      'Jalankan perintah git yang mencari pasangan berkas paling sering berubah bersamaan, lalu bandingkan dengan batas modul sekarang',
+      'Jalankan perintah git yang mencari pasangan file paling sering berubah bersamaan, lalu bandingkan dengan batas modul sekarang',
       'Jawab empat pertanyaan tabel keputusan untuk projectmu berdasarkan kejadian tiga bulan terakhir',
       'Pilih satu bagian yang paling mudah ditarik keluar, lalu tulis enam langkah pemindahannya',
       'Tentukan bagian mana di projectmu yang pola bebannya cocok untuk serverless, beserta alasannya',
@@ -398,7 +398,7 @@ const dokumentasiEvolusi = defineChapter({
         'Matikan test-nya sampai seluruh pelanggaran selesai diperbaiki',
         'Pakai ratchet, yaitu tetapkan 247 sebagai ambang yang hanya boleh turun, sehingga pelanggaran baru gagal di CI sementara yang lama diperbaiki bertahap',
         'Perbaiki seluruh 247 pelanggaran sebelum menggabungkan pekerjaan lain',
-        'Kecualikan seluruh berkas lama dari pemeriksaan secara permanen',
+        'Kecualikan seluruh file lama dari pemeriksaan secara permanen',
       ],
       1,
       'Menuntut nol pelanggaran di kode lama terlalu jauh dari keadaan sekarang, dan hasilnya test dimatikan lalu tidak pernah dinyalakan lagi. Ratchet mencegah kemunduran sambil memberi ruang perbaikan bertahap, dan angkanya yang turun terlihat di diff sehingga kemajuannya kelihatan.',
@@ -423,7 +423,7 @@ const dokumentasiEvolusi = defineChapter({
       'Gambar diagram konteks dan diagram container untuk projectmu, cukup kotak dan panah berketerangan',
       'Tulis satu ADR lengkap untuk keputusan yang paling sering dipertanyakan di projectmu',
       'Tulis dokumen arsitektur satu halaman berisi lima bagian minimum, lalu hapus semua yang bisa disimpulkan dari kode',
-      'Pasang satu test arsitektur, misalnya pemeriksa ketergantungan melingkar, lalu jalankan dan baca outputnya',
+      'Pasang satu test arsitektur, misalnya pemeriksa circular dependency, lalu jalankan dan baca outputnya',
       'Tulis pemicu peninjauan untuk dua keputusan yang sudah kamu ambil, lalu jadwalkan pemeriksaannya',
       'Jalankan tujuh langkah studi kasus pada satu sistem milikmu sendiri, dan tulis temuan dari langkah ketujuh',
     ],
@@ -432,6 +432,7 @@ const dokumentasiEvolusi = defineChapter({
 
 export const architectureDesign = defineCategory({
   slug: 'architecture-design',
+  track: 'fullstack',
   order: 8,
   title: 'Architecture Design',
   tagline: 'Dari "tetap jalan" ke "tetap bisa diubah"',

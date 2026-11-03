@@ -31,7 +31,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'state',
           meaning:
-            'Terjemahannya **keadaan**. Data yang dimiliki sebuah komponen, bisa berubah, dan **memicu penggambaran ulang** saat berubah. Inilah yang membedakannya dari variabel biasa: mengubah variabel biasa tidak membuat apa pun bergerak di layar, karena React tidak tahu ada yang berubah.',
+            'Terjemahannya **keadaan**. Data yang dimiliki sebuah komponen, bisa berubah, dan **memicu re-render** saat berubah. Inilah yang membedakannya dari variabel biasa: mengubah variabel biasa tidak membuat apa pun bergerak di layar, karena React tidak tahu ada yang berubah.',
         },
         {
           term: 'useState',
@@ -151,7 +151,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perbedaannya benar-benar hanya sepasang tanda kurung, tapi artinya berlawanan. `useState(bacaLocalStorage())` **menjalankan** fungsinya lebih dulu lalu mengoper hasilnya, dan karena badan komponen dijalankan ulang di setiap render, pembacaan itu terjadi berulang-ulang meski nilainya hanya dipakai sekali di render pertama. `useState(() => bacaLocalStorage())` mengoper **fungsinya**, dan React memanggilnya tepat sekali saat state itu pertama dibuat. Bentuk ini disebut *lazy initializer*. Ia layak dipakai setiap kali nilai awalnya butuh pekerjaan nyata, misalnya membaca `localStorage`, mengurai JSON, atau menghitung dari data besar. Untuk nilai murah seperti `useState(0)`, pembungkus fungsi hanya menambah teks tanpa manfaat.',
+        'Perbedaannya benar-benar hanya sepasang tanda kurung, tapi artinya berlawanan. `useState(bacaLocalStorage())` **menjalankan** fungsinya lebih dulu lalu mengoper hasilnya, dan karena isi komponen dijalankan ulang di setiap render, pembacaan itu terjadi berulang-ulang meski nilainya hanya dipakai sekali di render pertama. `useState(() => bacaLocalStorage())` mengoper **fungsinya**, dan React memanggilnya tepat sekali saat state itu pertama dibuat. Bentuk ini disebut *lazy initializer*. Ia layak dipakai setiap kali nilai awalnya butuh pekerjaan nyata, misalnya membaca `localStorage`, mengurai JSON, atau menghitung dari data besar. Untuk nilai murah seperti `useState(0)`, pembungkus fungsi hanya menambah teks tanpa manfaat.',
       ),
       callout(
         'tip',
@@ -209,16 +209,16 @@ export const lessons: LessonDraft[] = [
 
             return (
               <>
-                <KepalaHalaman />          {/* ikut digambar ulang */}
+                <KepalaHalaman />          {/* ikut di-render ulang */}
                 <input value={cari} onChange={(e) => setCari(e.target.value)} />
                 <PilihKategori nilai={kategori} onUbah={setKategori} />
                 <DaftarProduk cari={cari} kategori={kategori} />
-                <KakiHalaman />            {/* ikut digambar ulang */}
+                <KakiHalaman />            {/* ikut di-render ulang */}
               </>
             );
           }
           `,
-          notes: ['Tiap ketikan menggambar ulang seluruh isi halaman'],
+          notes: ['Tiap ketikan merender ulang seluruh isi halaman'],
         },
         {
           title: 'State di komponen yang memakainya',
@@ -251,7 +251,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Perubahan ini tidak menuntut satu pun pemanggilan pengoptimalan, dan hasilnya sudah terasa. Alasannya, React menggambar ulang komponen tempat state berubah beserta seluruh keturunannya. Memindahkan state turun satu tingkat berarti mengeluarkan seluruh saudara di atasnya dari cakupan itu. Ini pengoptimalan dengan rasio hasil terhadap usaha yang paling tinggi, dan ia sering dilewatkan karena tidak terlihat seperti pengoptimalan.',
+        'Perubahan ini tidak menuntut satu pun pemanggilan pengoptimalan, dan hasilnya sudah terasa. Alasannya, React merender ulang komponen tempat state berubah beserta seluruh keturunannya. Memindahkan state turun satu tingkat berarti mengeluarkan seluruh saudara di atasnya dari cakupan itu. Ini pengoptimalan dengan rasio hasil terhadap usaha yang paling tinggi, dan ia sering dilewatkan karena tidak terlihat seperti pengoptimalan.',
       ),
       code(
         'tsx',
@@ -289,7 +289,7 @@ export const lessons: LessonDraft[] = [
         `
         function Kartu() {
           const [n, setN] = useState(0);
-          setN(n + 1);              // dipanggil langsung di badan komponen
+          setN(n + 1);              // dipanggil langsung di isi komponen
           return <div>{n}</div>;
         }
 
@@ -299,7 +299,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Setiap render memicu pembaruan, dan pembaruan memicu render lagi.' },
       ),
       p(
-        'React menghentikan putarannya setelah sekitar lima puluh render dan melempar. Tanpa batas itu, tab akan membeku total. Penyebabnya selalu sama, yaitu setter dipanggil selama render alih-alih di dalam penangan peristiwa atau efek. Kalau kamu memang perlu menghitung sesuatu dari props, itu bukan state melainkan nilai turunan yang cukup dihitung langsung.',
+        'React menghentikan putarannya setelah sekitar lima puluh render dan melempar. Tanpa batas itu, tab akan membeku total. Penyebabnya selalu sama, yaitu setter dipanggil selama render alih-alih di dalam event handler atau efek. Kalau kamu memang perlu menghitung sesuatu dari props, itu bukan state melainkan nilai turunan yang cukup dihitung langsung.',
       ),
       code(
         'text',
@@ -329,7 +329,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'State diubah langsung, bukan lewat setternya.' },
       ),
       p(
-        'Error ini justru menolong sebab ia menghentikan kesalahan yang paling mendasar. Menugaskan langsung tidak akan pernah bekerja walaupun deklarasinya `let`, sebab React tidak punya cara mengetahui nilainya berubah sehingga tidak ada penggambaran ulang. Satu-satunya cara mengubah state adalah lewat setternya, dan itu bukan formalitas melainkan cara React tahu ada yang perlu digambar ulang.',
+        'Error ini justru menolong sebab ia menghentikan kesalahan yang paling mendasar. Menugaskan langsung tidak akan pernah bekerja walaupun deklarasinya `let`, sebab React tidak punya cara mengetahui nilainya berubah sehingga tidak ada re-render. Satu-satunya cara mengubah state adalah lewat setternya, dan itu bukan formalitas melainkan cara React tahu ada yang perlu di-render ulang.',
       ),
       code(
         'text',
@@ -344,15 +344,15 @@ export const lessons: LessonDraft[] = [
         { caption: 'Array diubah di tempat, lalu diserahkan kembali sebagai dirinya sendiri.' },
       ),
       p(
-        'React membandingkan nilai lama dan baru dengan `Object.is`, dan karena `daftar` masih object yang sama persis, ia menyimpulkan tidak ada yang berubah lalu melewati penggambaran ulang. Ini pantangan mutasi dari Bab 1 Frontend Basic, dan di React akibatnya berupa tampilan yang diam. Bentuk yang benar `setDaftar([...daftar, itemBaru])`, dan pembahasan lengkapnya ada di Sub-bab 4.4.',
+        'React membandingkan nilai lama dan baru dengan `Object.is`, dan karena `daftar` masih object yang sama persis, ia menyimpulkan tidak ada yang berubah lalu melewati re-render. Ini pantangan mutasi dari Bab 1 Frontend Basic, dan di React akibatnya berupa tampilan yang diam. Bentuk yang benar `setDaftar([...daftar, itemBaru])`, dan pembahasan lengkapnya ada di Sub-bab 4.4.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
         [
           [
             '`Too many re-renders`',
-            'Setter dipanggil langsung di badan komponen',
-            'Pindahkan ke penangan peristiwa atau efek',
+            'Setter dipanggil langsung di isi komponen',
+            'Pindahkan ke event handler atau efek',
           ],
           [
             'State tidak mengikuti perubahan props',
@@ -387,7 +387,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menyimpan nilai yang bisa dihitung dari state lain',
             'Supaya tidak dihitung ulang tiap render',
-            'Dua sumber kebenaran yang harus dijaga tetap sinkron, dan itu selalu gagal. Hitung saat render, dan ini dibahas di Sub-bab 4.9',
+            'Dua source of truth yang harus dijaga tetap sinkron, dan itu selalu gagal. Hitung saat render, dan ini dibahas di Sub-bab 4.9',
           ],
           [
             'Menyalin props ke state dengan `useState(props.x)`',
@@ -402,12 +402,12 @@ export const lessons: LessonDraft[] = [
           [
             'Menyimpan state di komponen paling atas',
             'Supaya bisa dijangkau semua',
-            'Setiap perubahan menggambar ulang seluruh pohon. Simpan sedekat mungkin dengan pembacanya',
+            'Setiap perubahan merender ulang seluruh pohon. Simpan sedekat mungkin dengan pembacanya',
           ],
           [
             'Memanggil fungsi mahal langsung sebagai nilai awal',
             'Ia kan hanya nilai awal',
-            'Fungsinya dipanggil pada tiap render dan hasilnya dibuang. Bungkus dengan fungsi panah',
+            'Fungsinya dipanggil pada tiap render dan hasilnya dibuang. Bungkus dengan arrow function',
           ],
           [
             'Menyimpan keadaan yang harus bertahan di state',
@@ -505,7 +505,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'event handler',
           meaning:
-            'Fungsi penangan peristiwa. Perlu diingat bahwa ia **dibuat ulang setiap render**, dan tiap versinya menangkap potret state saat render itu. Karena itu handler yang tersimpan di suatu tempat dan dipanggil belakangan bisa membaca nilai yang sudah lama berganti.',
+            'Fungsi event handler. Perlu diingat bahwa ia **dibuat ulang setiap render**, dan tiap versinya menangkap potret state saat render itu. Karena itu handler yang tersimpan di suatu tempat dan dipanggil belakangan bisa membaca nilai yang sudah lama berganti.',
         },
         {
           term: 'updater function',
@@ -694,7 +694,7 @@ export const lessons: LessonDraft[] = [
         'Penyebabnya bukan penundaan melainkan **closure**, dan itu materi yang sudah kamu pelajari di Bab 1 Frontend Basic. Variabel `n` di dalam penangan adalah konstanta yang nilainya ditetapkan saat render itu terjadi. Memanggil `setN` tidak mengubah konstanta itu, sebab tidak ada yang bisa mengubah konstanta. Yang ia lakukan adalah memberi tahu React untuk menjalankan komponennya lagi dengan nilai baru, dan di render berikutnya `n` adalah konstanta baru yang berbeda.',
       ),
       p(
-        'Istilah yang dipakai untuk ini adalah snapshot, yaitu tiap render memotret seluruh nilainya dan penangan peristiwa yang dibuat di render itu selamanya memegang potret tersebut. Sekali gagasan ini masuk, sebagian besar kebingungan tentang state React selesai sekaligus, termasuk yang dibahas di sub-bab berikutnya tentang tiga pemanggilan yang hanya menambah satu.',
+        'Istilah yang dipakai untuk ini adalah snapshot, yaitu tiap render memotret seluruh nilainya dan event handler yang dibuat di render itu selamanya memegang potret tersebut. Sekali gagasan ini masuk, sebagian besar kebingungan tentang state React selesai sekaligus, termasuk yang dibahas di sub-bab berikutnya tentang tiga pemanggilan yang hanya menambah satu.',
       ),
       code(
         'tsx',
@@ -706,7 +706,7 @@ export const lessons: LessonDraft[] = [
           return (
             <button
               onClick={() => {
-                const berikut = n + 1;      // satu sumber kebenaran di dalam penangan
+                const berikut = n + 1;      // satu source of truth di dalam penangan
                 setN(berikut);
                 tampilkanPesan(\`Sekarang ada \${berikut} barang\`);
                 catatAnalitik('tambah_keranjang', { jumlah: berikut });
@@ -723,12 +723,12 @@ export const lessons: LessonDraft[] = [
         'Pola ini menyelesaikan seluruh masalahnya tanpa satu pun hook tambahan. Karena `berikut` dihitung sekali lalu dipakai di tiga tempat, tidak ada satu pun yang membaca nilai lama. Yang perlu dihindari adalah menghitung `n + 1` berulang di tiap baris, sebab itu mengulang perhitungan yang sama dan membuka peluang salah satu terlewat saat kode berubah.',
       ),
       p(
-        'Ada satu kasus di mana pola ini tidak cukup, yaitu ketika nilai barunya harus dihitung dari nilai terbaru yang mungkin sudah diubah pemanggilan lain. Untuk itu ada bentuk fungsi pada setter, dan itu topik sub-bab berikutnya. Untuk penangan peristiwa biasa yang hanya menyetel sekali, menghitung ke variabel sudah tepat dan lebih terbaca.',
+        'Ada satu kasus di mana pola ini tidak cukup, yaitu ketika nilai barunya harus dihitung dari nilai terbaru yang mungkin sudah diubah pemanggilan lain. Untuk itu ada bentuk fungsi pada setter, dan itu topik sub-bab berikutnya. Untuk event handler biasa yang hanya menyetel sekali, menghitung ke variabel sudah tepat dan lebih terbaca.',
       ),
       callout(
         'info',
         'Snapshot berlaku juga untuk props dan variabel lain di dalam komponen',
-        'Bukan hanya state. Setiap nilai yang dibaca penangan peristiwa adalah nilai dari render tempat penangan itu dibuat, termasuk props, hasil perhitungan, dan variabel biasa. Ini penting saat kamu memakai `setTimeout` atau `await` di dalam penangan, sebab nilainya tetap yang lama walaupun sudah lewat beberapa detik.',
+        'Bukan hanya state. Setiap nilai yang dibaca event handler adalah nilai dari render tempat penangan itu dibuat, termasuk props, hasil perhitungan, dan variabel biasa. Ini penting saat kamu memakai `setTimeout` atau `await` di dalam penangan, sebab nilainya tetap yang lama walaupun sudah lewat beberapa detik.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -847,7 +847,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `ref` untuk menghindari snapshot pada semua hal',
             '`ref` selalu berisi nilai terbaru',
-            'Mengubah `ref` tidak menggambar ulang, sehingga tampilan tidak mengikuti. Pakai `ref` hanya untuk nilai yang tidak mempengaruhi tampilan',
+            'Mengubah `ref` tidak merender ulang, sehingga tampilan tidak mengikuti. Pakai `ref` hanya untuk nilai yang tidak mempengaruhi tampilan',
           ],
           [
             'Mengira snapshot hanya berlaku untuk state',
@@ -957,7 +957,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'transisi',
           meaning:
-            'Kemampuan React menandai sebagian pembaruan sebagai **tidak mendesak** lewat `useTransition`, sehingga ketikan pengguna tetap responsif meski ada penggambaran berat di belakangnya. Dibahas di bab hooks; disebut di sini karena ia perluasan dari gagasan penjadwalan yang sama.',
+            'Kemampuan React menandai sebagian pembaruan sebagai **tidak mendesak** lewat `useTransition`, sehingga ketikan pengguna tetap responsif meski ada render berat di belakangnya. Dibahas di bab hooks; disebut di sini karena ia perluasan dari gagasan penjadwalan yang sama.',
         },
       ),
 
@@ -1127,13 +1127,13 @@ export const lessons: LessonDraft[] = [
         onClick={() => {
           setN(n + 1);
           setPesan('Ditambahkan');
-          // Halaman digambar ulang SEKALI, dengan kedua nilai baru sekaligus.
+          // Halaman di-render ulang SEKALI, dengan kedua nilai baru sekaligus.
         }}
         `,
         { caption: 'Batching berlaku juga untuk penangan asinkron sejak React 18.' },
       ),
       p(
-        'Sejak React 18, batching berlaku di mana pun termasuk di dalam `setTimeout`, di dalam janji, dan di penangan peristiwa asli. Sebelumnya batching hanya berlaku di penangan peristiwa React, dan itu sumber perbedaan perilaku yang membingungkan. Kalau kamu membaca tulisan lama yang menyebut setter di dalam `setTimeout` tidak di-batch, itu sudah tidak berlaku.',
+        'Sejak React 18, batching berlaku di mana pun termasuk di dalam `setTimeout`, di dalam janji, dan di event handler asli. Sebelumnya batching hanya berlaku di event handler React, dan itu sumber perbedaan perilaku yang membingungkan. Kalau kamu membaca tulisan lama yang menyebut setter di dalam `setTimeout` tidak di-batch, itu sudah tidak berlaku.',
       ),
       code(
         'tsx',
@@ -1295,7 +1295,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris kelima layak dipertimbangkan begitu kamu punya tiga state atau lebih yang selalu berubah bersama, misalnya `memuat`, `data`, dan `galat`. Ketiganya menggambarkan satu keadaan, dan memisahkannya membuka kemungkinan keadaan yang tidak masuk akal, misalnya sedang memuat sekaligus punya galat. Menggabungkannya menjadi satu object atau satu reducer membuat kombinasi yang tidak masuk akal menjadi mustahil.',
+        'Baris kelima layak dipertimbangkan begitu kamu punya tiga state atau lebih yang selalu berubah bersama, misalnya `memuat`, `data`, dan `galat`. Ketiganya menggambarkan satu keadaan, dan memisahkannya membuka kemungkinan keadaan yang tidak masuk akal, misalnya sedang memuat sekaligus punya error. Menggabungkannya menjadi satu object atau satu reducer membuat kombinasi yang tidak masuk akal menjadi mustahil.',
       ),
       callout(
         'info',
@@ -1438,7 +1438,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Ketujuh baris ini punya satu benang merah, yaitu **tidak satu pun menyentuh array aslinya.** Semuanya menghasilkan array baru, sehingga referensinya berubah dan React melihat perubahannya. Perhatikan tiga nama method yang mungkin masih asing. `toSorted` dan `with` adalah padanan aman dari `sort` dan `arr[i] = x` yang sudah kamu pelajari di Frontend Basic, dan awalan `to` adalah janji bahwa ia mengembalikan versi baru. Baris "Ubah satu" layak dibaca pelan karena ia menumpuk dua gagasan. `map` menghasilkan array baru, dan ternary di dalamnya menyalin **hanya item yang cocok** dengan `{ ...x, selesai: true }` sambil mengembalikan item lain apa adanya. Menyalin seperlunya itu penting, karena item yang alamatnya tidak berubah memberi tahu React bahwa baris itu tidak perlu digambar ulang.',
+        'Ketujuh baris ini punya satu benang merah, yaitu **tidak satu pun menyentuh array aslinya.** Semuanya menghasilkan array baru, sehingga referensinya berubah dan React melihat perubahannya. Perhatikan tiga nama method yang mungkin masih asing. `toSorted` dan `with` adalah padanan aman dari `sort` dan `arr[i] = x` yang sudah kamu pelajari di Frontend Basic, dan awalan `to` adalah janji bahwa ia mengembalikan versi baru. Baris "Ubah satu" layak dibaca pelan karena ia menumpuk dua gagasan. `map` menghasilkan array baru, dan ternary di dalamnya menyalin **hanya item yang cocok** dengan `{ ...x, selesai: true }` sambil mengembalikan item lain apa adanya. Menyalin seperlunya itu penting, karena item yang alamatnya tidak berubah memberi tahu React bahwa baris itu tidak perlu di-render ulang.',
       ),
       table(
         ['Jangan pakai (mutasi)', 'Pakai ini'],
@@ -1603,7 +1603,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Aturannya bisa dinyatakan satu kalimat, yaitu salin setiap object di sepanjang jalur dari akar sampai ke nilai yang diubah, dan biarkan sisanya. Object `push` pada contoh di atas tidak disalin dan tetap menunjuk object yang sama, dan itu justru diinginkan sebab ia memang tidak berubah. React akan melihat rujukannya sama lalu melewati penggambaran ulang bagian yang membacanya.',
+        'Aturannya bisa dinyatakan satu kalimat, yaitu salin setiap object di sepanjang jalur dari akar sampai ke nilai yang diubah, dan biarkan sisanya. Object `push` pada contoh di atas tidak disalin dan tetap menunjuk object yang sama, dan itu justru diinginkan sebab ia memang tidak berubah. React akan melihat rujukannya sama lalu melewati re-render bagian yang membacanya.',
       ),
       code(
         'tsx',
@@ -1671,7 +1671,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Rujukan yang sama diserahkan kembali.' },
       ),
       p(
-        'React membandingkan dengan `Object.is`, dan `daftar` masih array yang sama persis. Karena tidak ada perbedaan, ia melewati penggambaran ulang. Gejalanya sangat khas, yaitu data bertambah kalau kamu cetak ke console tapi layar tidak berubah. Kalau kamu melihat itu, tersangka pertamanya selalu mutasi.',
+        'React membandingkan dengan `Object.is`, dan `daftar` masih array yang sama persis. Karena tidak ada perbedaan, ia melewati re-render. Gejalanya sangat khas, yaitu data bertambah kalau kamu cetak ke console tapi layar tidak berubah. Kalau kamu melihat itu, tersangka pertamanya selalu mutasi.',
       ),
       code(
         'text',
@@ -1684,7 +1684,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Lapisan dalam diganti seluruhnya, bukan disalin lalu diubah.' },
       ),
       p(
-        'Ini kebalikan dari kesalahan pertama, yaitu penggambaran ulangnya terjadi dan datanya yang rusak. Object `kanal` baru hanya memuat `email`, sehingga `push` lenyap. Object `email` baru hanya memuat `aktif`, sehingga `jenis` lenyap. Setiap lapisan yang dilewati wajib disebar dengan spread, dan melewatkan satu berarti menghapus seluruh isinya.',
+        'Ini kebalikan dari kesalahan pertama, yaitu re-rendernya terjadi dan datanya yang rusak. Object `kanal` baru hanya memuat `email`, sehingga `push` lenyap. Object `email` baru hanya memuat `aktif`, sehingga `jenis` lenyap. Setiap lapisan yang dilewati wajib disebar dengan spread, dan melewatkan satu berarti menghapus seluruh isinya.',
       ),
       code(
         'text',
@@ -1696,7 +1696,7 @@ export const lessons: LessonDraft[] = [
 
         // Tampilan berubah, DAN nilai lama di riwayat ikut berubah.
         `,
-        { caption: 'Salinan dangkal membagi lapisan dalam dengan aslinya.' },
+        { caption: 'Shallow copy membagi lapisan dalam dengan aslinya.' },
       ),
       p(
         'Ini masalah yang sudah dibahas di Bab 1 Frontend Basic, dan di React akibatnya lebih luas. Kalau kamu menyimpan riwayat untuk fitur urungkan, seluruh entri riwayat menunjuk object `alamat` yang sama, sehingga mengubah satu mengubah semuanya. Fitur urungkan mengembalikan keadaan yang isinya sudah ikut berubah, dan gejalanya berupa urungkan yang tidak melakukan apa-apa.',
@@ -1714,7 +1714,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Array-nya baru, dan isinya masih object yang sama.' },
       ),
       p(
-        'Ini bentuk yang paling menipu sebab `map` memang menghasilkan array baru, sehingga penggambaran ulang tingkat atas terjadi. Yang tidak berubah adalah rujukan tiap anggotanya, sehingga komponen anak yang menerima anggota sebagai props akan menyimpulkan propnya tidak berubah. Gejalanya berupa sebagian baris yang diperbarui dan sebagian tidak, tergantung apakah anaknya dioptimalkan. Kembalikan object baru dari dalam `map`.',
+        'Ini bentuk yang paling menipu sebab `map` memang menghasilkan array baru, sehingga re-render tingkat atas terjadi. Yang tidak berubah adalah rujukan tiap anggotanya, sehingga komponen anak yang menerima anggota sebagai props akan menyimpulkan propnya tidak berubah. Gejalanya berupa sebagian baris yang diperbarui dan sebagian tidak, tergantung apakah anaknya dioptimalkan. Kembalikan object baru dari dalam `map`.',
       ),
       table(
         ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -1757,7 +1757,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `push` lalu memanggil setter dengan array yang sama',
             'Datanya kan sudah bertambah',
-            'React membandingkan rujukan, dan rujukannya sama. Tidak ada penggambaran ulang',
+            'React membandingkan rujukan, dan rujukannya sama. Tidak ada re-render',
           ],
           [
             'Menyalin dengan spread lalu mengubah lapisan dalam',
@@ -1873,7 +1873,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'preventDefault',
           meaning:
-            'Membatalkan **perilaku bawaan browser**: form yang memuat ulang halaman, tautan yang berpindah, checkbox yang berubah. Di React ia bekerja persis sama seperti di DOM — tidak ada perbedaan yang perlu diingat.',
+            'Membatalkan **perilaku bawaan browser**: form yang memuat ulang halaman, link yang berpindah, checkbox yang berubah. Di React ia bekerja persis sama seperti di DOM — tidak ada perbedaan yang perlu diingat.',
         },
         {
           term: 'e.target vs currentTarget',
@@ -1991,7 +1991,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'React hanya menyediakan prop `on*` untuk event yang terjadi **pada elemen**, seperti klik, ketik, dan submit. Event yang terjadi pada `window` atau `document`, seperti `resize`, `scroll`, dan `online`/`offline`, tidak punya padanan prop, jadi harus dipasang sendiri lewat `useEffect`. Perhatikan `onResize` didefinisikan **di dalam** Effect dan bukan di badan komponen, sebab itu memastikan fungsi yang dipasang dan yang dilepas benar-benar objek yang sama, karena `removeEventListener` mencocokkan berdasarkan alamat fungsi. `{ passive: true }` adalah janji bahwa handler ini tidak akan memanggil `preventDefault`, sehingga browser tidak perlu menunggunya. Dan `return () => ...` adalah pembersihan yang wajib ada, dengan alasan yang dijelaskan di kotak berikut.',
+        'React hanya menyediakan prop `on*` untuk event yang terjadi **pada elemen**, seperti klik, ketik, dan submit. Event yang terjadi pada `window` atau `document`, seperti `resize`, `scroll`, dan `online`/`offline`, tidak punya padanan prop, jadi harus dipasang sendiri lewat `useEffect`. Perhatikan `onResize` didefinisikan **di dalam** Effect dan bukan di isi komponen, sebab itu memastikan fungsi yang dipasang dan yang dilepas benar-benar objek yang sama, karena `removeEventListener` mencocokkan berdasarkan alamat fungsi. `{ passive: true }` adalah janji bahwa handler ini tidak akan memanggil `preventDefault`, sehingga browser tidak perlu menunggunya. Dan `return () => ...` adalah pembersihan yang wajib ada, dengan alasan yang dijelaskan di kotak berikut.',
       ),
       callout(
         'warning',
@@ -2009,7 +2009,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Ketiganya membatalkan perilaku bawaan browser yang berjalan **otomatis** kalau tidak dicegah. Form yang di-submit tanpa `preventDefault` akan memuat ulang seluruh halaman, kebiasaan lama sebelum JavaScript menangani form. Tautan `href="#"` tanpa `preventDefault` akan menggulir halaman ke atas. Dan yang paling mudah terlupa, `onDragOver` tanpa `preventDefault` membuat `onDrop` di elemen yang sama **tidak pernah terpicu sama sekali**, karena browser memperlakukan area itu sebagai "tidak menerima drop" secara default kecuali kamu menyatakan sebaliknya di `onDragOver`.',
+        'Ketiganya membatalkan perilaku bawaan browser yang berjalan **otomatis** kalau tidak dicegah. Form yang di-submit tanpa `preventDefault` akan memuat ulang seluruh halaman, kebiasaan lama sebelum JavaScript menangani form. Link `href="#"` tanpa `preventDefault` akan menggulir halaman ke atas. Dan yang paling mudah terlupa, `onDragOver` tanpa `preventDefault` membuat `onDrop` di elemen yang sama **tidak pernah terpicu sama sekali**, karena browser memperlakukan area itu sebagai "tidak menerima drop" secara default kecuali kamu menyatakan sebaliknya di `onDragOver`.',
       ),
 
       divider,
@@ -2158,7 +2158,7 @@ export const lessons: LessonDraft[] = [
         { caption: '`preventDefault` dipanggil setelah `await`.' },
       ),
       p(
-        'Begitu `await` menyerahkan giliran, React menganggap penanganmu selesai dan peramban melanjutkan pengiriman formulir. Gejalanya berupa halaman yang berkedip lalu memuat ulang, dan seluruh state hilang. Panggil `preventDefault` sebagai baris pertama, lalu kerjakan pemeriksaannya.',
+        'Begitu `await` menyerahkan giliran, React menganggap penanganmu selesai dan browser melanjutkan pengiriman formulir. Gejalanya berupa halaman yang berkedip lalu memuat ulang, dan seluruh state hilang. Panggil `preventDefault` sebagai baris pertama, lalu kerjakan pemeriksaannya.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -2166,7 +2166,7 @@ export const lessons: LessonDraft[] = [
           [
             '`Too many re-renders` saat halaman dimuat',
             'Tanda kurung ikut ditulis pada penangan',
-            'Bungkus menjadi fungsi panah',
+            'Bungkus menjadi arrow function',
           ],
           [
             '`Cannot read properties of null` pada `currentTarget`',
@@ -2193,7 +2193,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Penangan peristiwa di React terlihat sama dengan DOM biasa, dan sebagian besar kesalahan di bawah berasal dari perbedaan kecil yang tidak terlihat.',
+        'Event handler di React terlihat sama dengan DOM biasa, dan sebagian besar kesalahan di bawah berasal dari perbedaan kecil yang tidak terlihat.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
@@ -2201,7 +2201,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menulis `onClick={fungsi(arg)}`',
             'Bentuknya seperti memanggil fungsi',
-            'Fungsinya berjalan saat render, bukan saat diklik. Bungkus dengan fungsi panah',
+            'Fungsinya berjalan saat render, bukan saat diklik. Bungkus dengan arrow function',
           ],
           [
             'Memakai `stopPropagation` untuk memperbaiki penangan yang bentrok',
@@ -2311,7 +2311,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'ref pada input',
           meaning:
-            'Cara membaca nilai input uncontrolled: `ref.current.value`. Ingat dari Sub-bab 6.8 Frontend Basic bahwa `ref.current` **selalu bisa `null`** sebelum React memasangnya, jadi pemeriksaan `?.` tetap wajib.',
+            'Cara membaca nilai input uncontrolled: `ref.current.value`. Ingat dari Sub-bab 9.8 Frontend Basic bahwa `ref.current` **selalu bisa `null`** sebelum React memasangnya, jadi pemeriksaan `?.` tetap wajib.',
         },
         {
           term: 'render per ketikan',
@@ -2371,7 +2371,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Input file selalu uncontrolled',
-        '`<input type="file" value={x} />` tidak diizinkan — karena kalau bisa, halaman mana pun dapat menetapkan berkas mana yang "sudah dipilih" pengguna tanpa dialog. Baca lewat `ref` atau dari `e.target.files`.',
+        '`<input type="file" value={x} />` tidak diizinkan — karena kalau bisa, halaman mana pun dapat menetapkan file mana yang "sudah dipilih" pengguna tanpa dialog. Baca lewat `ref` atau dari `e.target.files`.',
       ),
 
       h2('Peringatan yang paling sering muncul'),
@@ -2400,7 +2400,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Peringatan kedua ini menandai input yang **terkunci tanpa disengaja**. Begitu `value` diberikan, React yang memegang kendali penuh atas isinya, dan tanpa `onChange` tidak ada apa pun yang memperbarui state saat pengguna mengetik, sehingga React langsung menggambar ulang nilai lamanya. Bagi pengguna, inputnya terlihat normal tapi tidak bisa diketik sama sekali. Dua baris perbaikan mewakili dua niat yang berbeda. Kalau memang harus bisa diubah, pasangkan `onChange`, dan kalau memang sengaja tidak boleh diubah, nyatakan dengan `readOnly`. Cara kedua lebih baik daripada membiarkan peringatannya, karena `readOnly` juga memberi tahu pembaca layar bahwa field itu tidak untuk diisi.',
+        'Peringatan kedua ini menandai input yang **terkunci tanpa disengaja**. Begitu `value` diberikan, React yang memegang kendali penuh atas isinya, dan tanpa `onChange` tidak ada apa pun yang memperbarui state saat pengguna mengetik, sehingga React langsung merender ulang nilai lamanya. Bagi pengguna, inputnya terlihat normal tapi tidak bisa diketik sama sekali. Dua baris perbaikan mewakili dua niat yang berbeda. Kalau memang harus bisa diubah, pasangkan `onChange`, dan kalau memang sengaja tidak boleh diubah, nyatakan dengan `readOnly`. Cara kedua lebih baik daripada membiarkan peringatannya, karena `readOnly` juga memberi tahu pembaca layar bahwa field itu tidak untuk diisi.',
       ),
       code(
         'tsx',
@@ -2458,7 +2458,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Formulir alamat pengiriman punya delapan kolom. Versi pertama membuat delapan state dan delapan penangan perubahan, dan berkasnya seratus baris sebelum satu baris logika pun ditulis. Versi kedua menghapus seluruh state dan membaca nilainya saat dikirim, dan tiba-tiba fitur validasi per kolom menjadi mustahil. Keduanya benar untuk kebutuhan yang berbeda, dan yang salah adalah memilih tanpa menimbang.',
+        'Formulir alamat pengiriman punya delapan kolom. Versi pertama membuat delapan state dan delapan penangan perubahan, dan file-nya seratus baris sebelum satu baris logika pun ditulis. Versi kedua menghapus seluruh state dan membaca nilainya saat dikirim, dan tiba-tiba fitur validasi per kolom menjadi mustahil. Keduanya benar untuk kebutuhan yang berbeda, dan yang salah adalah memilih tanpa menimbang.',
       ),
       table(
         ['Kebutuhan', 'Terkendali', 'Tak terkendali'],
@@ -2514,7 +2514,7 @@ export const lessons: LessonDraft[] = [
         'Satu object state untuk seluruh kolom menggantikan delapan state terpisah, dan fungsi `ubah` yang menerima nama kolom menggantikan delapan penangan. Bentuk `[kolom]: isi` di dalamnya adalah nama properti terhitung yang sudah dibahas di Bab 1 Frontend Basic. Bentuk fungsi pada setter dipakai karena nilai barunya dihitung dari nilai lama, dan itu aturan dari Sub-bab 4.3.',
       ),
       p(
-        'Perhatikan `teleponSah` dan `bolehKirim` **tidak** disimpan sebagai state melainkan dihitung saat render. Keduanya bisa disimpulkan sepenuhnya dari `nilai`, sehingga menyimpannya berarti dua sumber kebenaran yang harus dijaga tetap cocok. Ini nilai turunan, dan pembahasan lengkapnya ada di Sub-bab 4.9.',
+        'Perhatikan `teleponSah` dan `bolehKirim` **tidak** disimpan sebagai state melainkan dihitung saat render. Keduanya bisa disimpulkan sepenuhnya dari `nilai`, sehingga menyimpannya berarti dua source of truth yang harus dijaga tetap cocok. Ini nilai turunan, dan pembahasan lengkapnya ada di Sub-bab 4.9.',
       ),
       code(
         'tsx',
@@ -2548,10 +2548,10 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/alamat/FormAlamat.tsx' },
       ),
       p(
-        'Versi ini nol state dan tetap punya validasi, yaitu lewat atribut `required` dan `pattern` yang ditangani peramban. Pesan galatnya sudah diterjemahkan mengikuti bahasa peramban dan sudah dibacakan pembaca layar dengan benar, seperti dibahas di Bab 5 Frontend Basic. Untuk formulir yang hanya perlu diperiksa saat dikirim, ini bentuk yang lebih sedikit kodenya dan lebih baik aksesibilitasnya.',
+        'Versi ini nol state dan tetap punya validasi, yaitu lewat atribut `required` dan `pattern` yang ditangani browser. Pesan error-nya sudah diterjemahkan mengikuti bahasa browser dan sudah dibacakan pembaca layar dengan benar, seperti dibahas di Bab 5 Frontend Basic. Untuk formulir yang hanya perlu diperiksa saat dikirim, ini bentuk yang lebih sedikit kodenya dan lebih baik aksesibilitasnya.',
       ),
       p(
-        'Perhatikan `defaultValue`, bukan `value`. Perbedaannya menentukan, yaitu `defaultValue` hanya menetapkan nilai awal lalu membiarkan peramban yang mengurus sisanya, sedangkan `value` membuat React mengambil alih sepenuhnya. Memakai `value` tanpa `onChange` menghasilkan kolom yang tidak bisa diketik sama sekali, dan itu peringatan yang dibahas di bagian error.',
+        'Perhatikan `defaultValue`, bukan `value`. Perbedaannya menentukan, yaitu `defaultValue` hanya menetapkan nilai awal lalu membiarkan browser yang mengurus sisanya, sedangkan `value` membuat React mengambil alih sepenuhnya. Memakai `value` tanpa `onChange` menghasilkan kolom yang tidak bisa diketik sama sekali, dan itu peringatan yang dibahas di bagian error.',
       ),
       callout(
         'tip',
@@ -2666,7 +2666,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai kolom terkendali untuk semua formulir',
             'Katanya itu cara React',
-            'Untuk formulir yang hanya dibaca saat dikirim, ia menambah state dan penggambaran ulang tiap ketikan tanpa manfaat',
+            'Untuk formulir yang hanya dibaca saat dikirim, ia menambah state dan re-render tiap ketikan tanpa manfaat',
           ],
           [
             'Memakai `value` untuk centang',
@@ -2681,7 +2681,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menyimpan hasil validasi sebagai state',
             'Supaya tidak dihitung ulang',
-            'Ia bisa disimpulkan dari nilainya, jadi dua sumber kebenaran. Hitung saat render',
+            'Ia bisa disimpulkan dari nilainya, jadi dua source of truth. Hitung saat render',
           ],
           [
             'Mengganti seluruh validasi bawaan dengan validasi sendiri',
@@ -2731,7 +2731,7 @@ export const lessons: LessonDraft[] = [
           label: '<input type="file">',
           href: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file',
           source: 'MDN',
-          note: 'Alasan keamanan kenapa input berkas tidak bisa dijadikan controlled.',
+          note: 'Alasan keamanan kenapa input file tidak bisa dijadikan controlled.',
         },
       ),
     ],
@@ -2752,7 +2752,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'register',
           meaning:
-            'Fungsi React Hook Form yang **menyambungkan sebuah input** ke sistemnya: `{...register("email")}`. Ia mengembalikan `name`, `ref`, dan penangan peristiwa sekaligus — itulah sebabnya ia disebar dengan spread.',
+            'Fungsi React Hook Form yang **menyambungkan sebuah input** ke sistemnya: `{...register("email")}`. Ia mengembalikan `name`, `ref`, dan event handler sekaligus — itulah sebabnya ia disebar dengan spread.',
         },
         {
           term: 'handleSubmit',
@@ -2767,7 +2767,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Zod',
           meaning:
-            'Library pendefinisi skema yang memeriksa bentuk data **saat program berjalan**, sekaligus menghasilkan tipe TypeScript-nya. Inilah yang menutup celah dari Sub-bab 6.10 Frontend Basic: TypeScript sudah dihapus saat build, jadi data dari luar tetap butuh pemeriksaan sungguhan.',
+            'Library pendefinisi skema yang memeriksa bentuk data **saat program berjalan**, sekaligus menghasilkan tipe TypeScript-nya. Inilah yang menutup celah dari Sub-bab 8.4 Frontend Basic: TypeScript sudah dihapus saat build, jadi data dari luar tetap butuh pemeriksaan sungguhan.',
         },
         {
           term: 'validasi berlapis',
@@ -2944,7 +2944,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Baris impornya yang paling penting, karena **skema yang sama** diimpor dari berkas bersama dan bukan ditulis ulang. Itu menutup masalah klasik validasi ganda, yaitu aturan di klien dan server yang perlahan menyimpang karena satu diperbarui dan yang lain lupa. `safeParse` dipilih alih-alih `parse` supaya kegagalan datang sebagai nilai yang bisa diperiksa dan bukan error yang harus ditangkap, sedangkan `error.flatten()` mengubahnya menjadi bentuk yang mudah dipetakan ke field di form. Status `422` dipakai, bukan `400`, karena bentuk permintaannya sebenarnya sudah benar dan yang gagal adalah **isinya** menurut aturan bisnis. Perhatikan komentar terakhir. Setelah `safeParse` lolos, `hasil.data` sudah bertipe, jadi kode di bawahnya tidak perlu memeriksa apa pun lagi.',
+        'Baris impornya yang paling penting, karena **skema yang sama** diimpor dari file bersama dan bukan ditulis ulang. Itu menutup masalah klasik validasi ganda, yaitu aturan di klien dan server yang perlahan menyimpang karena satu diperbarui dan yang lain lupa. `safeParse` dipilih alih-alih `parse` supaya kegagalan datang sebagai nilai yang bisa diperiksa dan bukan error yang harus ditangkap, sedangkan `error.flatten()` mengubahnya menjadi bentuk yang mudah dipetakan ke field di form. Status `422` dipakai, bukan `400`, karena bentuk permintaannya sebenarnya sudah benar dan yang gagal adalah **isinya** menurut aturan bisnis. Perhatikan komentar terakhir. Setelah `safeParse` lolos, `hasil.data` sudah bertipe, jadi kode di bawahnya tidak perlu memeriksa apa pun lagi.',
       ),
       callout(
         'danger',
@@ -2962,7 +2962,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Formulir pendaftaran punya enam kolom, validasi per kolom, tombol kirim yang mati saat ada kesalahan, dan penanganan galat dari server yang harus menyorot kolom yang bermasalah. Versi pertama menyimpan enam state nilai ditambah enam state pesan galat ditambah satu state sedang mengirim, yaitu tiga belas state untuk satu formulir. Setengah bug yang muncul berasal dari salah satunya lupa direset.',
+        'Formulir pendaftaran punya enam kolom, validasi per kolom, tombol kirim yang mati saat ada kesalahan, dan penanganan error dari server yang harus menyorot kolom yang bermasalah. Versi pertama menyimpan enam state nilai ditambah enam state pesan error ditambah satu state sedang mengirim, yaitu tiga belas state untuk satu formulir. Setengah bug yang muncul berasal dari salah satunya lupa direset.',
       ),
       p(
         'Bentuk di bawah memakai tiga state saja, dan sisanya dihitung. Perbedaannya bukan jumlah baris melainkan jumlah hal yang bisa tidak sinkron.',
@@ -2993,7 +2993,7 @@ export const lessons: LessonDraft[] = [
 
           function ubah(kolom: keyof Nilai, isi: string) {
             setNilai((n) => ({ ...n, [kolom]: isi }));
-            // Galat dari server hilang begitu kolomnya disentuh lagi.
+            // Error dari server hilang begitu kolomnya disentuh lagi.
             setGalatServer((g) => ({ ...g, [kolom]: undefined }));
           }
 
@@ -3015,18 +3015,18 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/daftar/FormDaftar.tsx' },
       ),
       p(
-        'Keputusan yang paling menentukan di sini adalah `galat` **dihitung** dari `nilai`, bukan disimpan. Karena itu mustahil ada keadaan di mana nilainya sudah benar tapi pesan galatnya masih tampil. Dengan enam state galat terpisah, keadaan itu terjadi setiap kali ada satu jalur yang lupa mengosongkannya, dan jalur seperti itu selalu ada.',
+        'Keputusan yang paling menentukan di sini adalah `galat` **dihitung** dari `nilai`, bukan disimpan. Karena itu mustahil ada keadaan di mana nilainya sudah benar tapi pesan error-nya masih tampil. Dengan enam state error terpisah, keadaan itu terjadi setiap kali ada satu jalur yang lupa mengosongkannya, dan jalur seperti itu selalu ada.',
       ),
       p(
-        'State `disentuh` menyelesaikan masalah pengalaman yang sangat nyata, yaitu formulir yang menampilkan tiga pesan galat merah sebelum pengguna sempat mengetik satu huruf pun. Dengan menandai kolom yang sudah pernah kehilangan fokus, pesan galat hanya muncul setelah pengguna benar-benar meninggalkan kolom itu. Ini pola yang dipakai hampir seluruh pustaka formulir.',
+        'State `disentuh` menyelesaikan masalah pengalaman yang sangat nyata, yaitu formulir yang menampilkan tiga pesan error merah sebelum pengguna sempat mengetik satu huruf pun. Dengan menandai kolom yang sudah pernah kehilangan fokus, pesan error hanya muncul setelah pengguna benar-benar meninggalkan kolom itu. Ini pola yang dipakai hampir seluruh pustaka formulir.',
       ),
       p(
-        'Atribut `noValidate` pada formulir mematikan validasi bawaan peramban, dan itu disengaja di sini. Karena kamu sudah menampilkan pesan galat sendiri per kolom, dialog bawaan peramban justru menampilkan dua pesan untuk satu masalah. Yang perlu diingat, mematikan validasi bawaan berarti kamu bertanggung jawab penuh atas pengalamannya, termasuk mengumumkan galat ke pembaca layar.',
+        'Atribut `noValidate` pada formulir mematikan validasi bawaan browser, dan itu disengaja di sini. Karena kamu sudah menampilkan pesan error sendiri per kolom, dialog bawaan browser justru menampilkan dua pesan untuk satu masalah. Yang perlu diingat, mematikan validasi bawaan berarti kamu bertanggung jawab penuh atas pengalamannya, termasuk mengumumkan error ke pembaca layar.',
       ),
       code(
         'tsx',
         `
-        // Kolom yang menghubungkan label, kolom, dan pesan galat dengan benar.
+        // Kolom yang menghubungkan label, kolom, dan pesan error dengan benar.
         function Kolom({ label, nilai, galat, onUbah, onBlur }: KolomProps) {
           const id = useId();
           const idGalat = \`\${id}-galat\`;
@@ -3052,10 +3052,10 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/ui/Kolom.tsx' },
       ),
       p(
-        'Tiga atribut di sini yang membuat formulirnya bisa dipakai pengguna pembaca layar. Atribut `htmlFor` dan `id` menghubungkan label ke kolomnya, sehingga mengklik label memfokuskan kolom dan pembaca layar mengumumkan namanya. Atribut `aria-describedby` menghubungkan pesan galat ke kolomnya, sehingga pesannya dibacakan setelah nama kolom. Atribut `role="alert"` membuat pesan yang baru muncul langsung diumumkan.',
+        'Tiga atribut di sini yang membuat formulirnya bisa dipakai pengguna pembaca layar. Atribut `htmlFor` dan `id` menghubungkan label ke kolomnya, sehingga mengklik label memfokuskan kolom dan pembaca layar mengumumkan namanya. Atribut `aria-describedby` menghubungkan pesan error ke kolomnya, sehingga pesannya dibacakan setelah nama kolom. Atribut `role="alert"` membuat pesan yang baru muncul langsung diumumkan.',
       ),
       p(
-        'Hook `useId` menghasilkan id yang unik dan stabil, dan ia memang dibuat untuk keperluan ini. Memakai nilai acak biasa akan menghasilkan id berbeda antara render di server dan di klien, dan itu menyebabkan ketidakcocokan hidrasi. Memakai id tetap seperti `nama` akan bentrok kalau komponennya dipakai dua kali di satu halaman.',
+        'Hook `useId` menghasilkan id yang unik dan stabil, dan ia memang dibuat untuk keperluan ini. Memakai nilai acak biasa akan menghasilkan id berbeda antara render di server dan di klien, dan itu menyebabkan hydration mismatch. Memakai id tetap seperti `nama` akan bentrok kalau komponennya dipakai dua kali di satu halaman.',
       ),
       callout(
         'danger',
@@ -3086,10 +3086,10 @@ export const lessons: LessonDraft[] = [
         // Kolom email masih kosong, dan pengguna belum menyentuhnya.
         // Halaman sudah menampilkan: "Email tidak sah"
         `,
-        { caption: 'Galat ditampilkan sebelum pengguna sempat mengetik.' },
+        { caption: 'Error ditampilkan sebelum pengguna sempat mengetik.' },
       ),
       p(
-        'Tidak ada error, dan yang rusak adalah pengalamannya. Formulir yang menyambut pengguna dengan tiga pesan merah terasa menghakimi dan membuat sebagian orang meninggalkannya. Penjaga `disentuh` pada studi kasus menutup ini. Pilihan lain yang juga umum adalah menampilkan galat hanya setelah tombol kirim ditekan sekali, dan keduanya sah.',
+        'Tidak ada error, dan yang rusak adalah pengalamannya. Formulir yang menyambut pengguna dengan tiga pesan merah terasa menghakimi dan membuat sebagian orang meninggalkannya. Penjaga `disentuh` pada studi kasus menutup ini. Pilihan lain yang juga umum adalah menampilkan error hanya setelah tombol kirim ditekan sekali, dan keduanya sah.',
       ),
       code(
         'text',
@@ -3104,7 +3104,7 @@ export const lessons: LessonDraft[] = [
         { caption: '`preventDefault` tidak dipanggil.' },
       ),
       p(
-        'Ini kegagalan yang paling merugikan pada formulir panjang, sebab seluruh yang sudah diketik pengguna hilang. Tanpa `preventDefault`, peramban mengirim formulir ke alamat di atribut `action` lalu memuat halaman baru. Panggil sebagai baris pertama, sebelum `await` apa pun, seperti dibahas di Sub-bab 4.5.',
+        'Ini kegagalan yang paling merugikan pada formulir panjang, sebab seluruh yang sudah diketik pengguna hilang. Tanpa `preventDefault`, browser mengirim formulir ke alamat di atribut `action` lalu memuat halaman baru. Panggil sebagai baris pertama, sebelum `await` apa pun, seperti dibahas di Sub-bab 4.5.',
       ),
       code(
         'text',
@@ -3126,8 +3126,8 @@ export const lessons: LessonDraft[] = [
             'Tambahkan `onChange`, dan periksa ejaan namanya',
           ],
           [
-            'Pesan galat muncul sebelum pengguna mengetik',
-            'Galat ditampilkan tanpa penjaga',
+            'Pesan error muncul sebelum pengguna mengetik',
+            'Error ditampilkan tanpa penjaga',
             'Tampilkan hanya setelah kolomnya disentuh, atau setelah tombol kirim ditekan',
           ],
           [
@@ -3141,7 +3141,7 @@ export const lessons: LessonDraft[] = [
             'Kosongkan hanya setelah berhasil',
           ],
           [
-            'Pesan galat tidak dibacakan pembaca layar',
+            'Pesan error tidak dibacakan pembaca layar',
             'Tidak ada `aria-describedby` dan `role="alert"`',
             'Hubungkan pesan ke kolomnya, dan tandai sebagai peringatan',
           ],
@@ -3156,12 +3156,12 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Menyimpan pesan galat sebagai state terpisah per kolom',
-            'Tiap kolom punya galatnya sendiri',
-            'Dua sumber kebenaran yang harus dijaga sinkron, dan selalu ada jalur yang lupa mengosongkannya. Hitung galat dari nilainya',
+            'Menyimpan pesan error sebagai state terpisah per kolom',
+            'Tiap kolom punya error-nya sendiri',
+            'Dua source of truth yang harus dijaga sinkron, dan selalu ada jalur yang lupa mengosongkannya. Hitung error dari nilainya',
           ],
           [
-            'Menampilkan seluruh galat sejak halaman dibuka',
+            'Menampilkan seluruh error sejak halaman dibuka',
             'Supaya pengguna tahu apa yang diminta',
             'Terasa menghakimi dan membuat sebagian orang meninggalkan formulir. Tampilkan setelah kolomnya disentuh',
           ],
@@ -3173,10 +3173,10 @@ export const lessons: LessonDraft[] = [
           [
             'Menonaktifkan tombol kirim tanpa menjelaskan kenapa',
             'Supaya tidak bisa mengirim yang salah',
-            'Pengguna tidak tahu apa yang kurang. Sertakan pesan, atau biarkan tombolnya aktif lalu tampilkan galat saat ditekan',
+            'Pengguna tidak tahu apa yang kurang. Sertakan pesan, atau biarkan tombolnya aktif lalu tampilkan error saat ditekan',
           ],
           [
-            'Menaruh pesan galat umum di atas formulir',
+            'Menaruh pesan error umum di atas formulir',
             'Cukup memberi tahu ada yang salah',
             'Pengguna harus mencari sendiri kolom mana yang bermasalah. Taruh di sebelah kolomnya',
           ],
@@ -3188,7 +3188,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris keempat punya jalan keluar yang sering diabaikan. Tombol kirim yang mati tanpa penjelasan membuat pengguna menekannya berkali-kali lalu menyerah. Dua pilihan yang lebih baik, yaitu membiarkan tombolnya aktif lalu menampilkan seluruh galat saat ditekan sambil memindahkan fokus ke kolom pertama yang bermasalah, atau menonaktifkannya sambil menampilkan ringkasan apa yang masih kurang di sebelahnya.',
+        'Baris keempat punya jalan keluar yang sering diabaikan. Tombol kirim yang mati tanpa penjelasan membuat pengguna menekannya berkali-kali lalu menyerah. Dua pilihan yang lebih baik, yaitu membiarkan tombolnya aktif lalu menampilkan seluruh error saat ditekan sambil memindahkan fokus ke kolom pertama yang bermasalah, atau menonaktifkannya sambil menampilkan ringkasan apa yang masih kurang di sebelahnya.',
       ),
       callout(
         'tip',
@@ -3253,7 +3253,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'biaya menaikkan terlalu tinggi',
           meaning:
-            'Tiga akibat yang nyata: setiap perubahan **melakukan re-render seluruh cabang** di bawahnya, komponen di tengah jadi harus mengoper props yang tidak ia pakai (prop drilling), dan komponen daun kehilangan kemandiriannya. Karena itu aturannya: **serendah mungkin, tapi setinggi yang diperlukan**.',
+            'Tiga akibat yang nyata: setiap perubahan **melakukan re-render seluruh cabang** di bawahnya, komponen di tengah jadi harus mengoper props yang tidak ia pakai (prop drilling), dan leaf component kehilangan kemandiriannya. Karena itu aturannya: **serendah mungkin, tapi setinggi yang diperlukan**.',
         },
         {
           term: 'colocation',
@@ -3359,7 +3359,7 @@ export const lessons: LessonDraft[] = [
           ['Dua sibling component berdekatan', '**Lifting state**'],
           ['Melewati banyak lapisan yang tidak memakainya', 'Composition (`children`)'],
           ['Dibutuhkan banyak cabang berjauhan', 'Context'],
-          ['Harus bisa dibagikan lewat tautan', 'URL (`searchParams`)'],
+          ['Harus bisa dibagikan lewat link', 'URL (`searchParams`)'],
           ['Source of truthnya di server', 'Cache server (TanStack Query)'],
         ],
       ),
@@ -3434,7 +3434,7 @@ export const lessons: LessonDraft[] = [
         'Pola yang terbentuk di sini punya nama, yaitu komponen terkendali. `SidebarFilter` tidak menyimpan apa pun dan hanya menerima nilai beserta cara mengubahnya. Ini bentuk yang sama dengan kolom formulir terkendali di Sub-bab 4.6, dan keunggulannya sama, yaitu ada tepat satu tempat yang menyimpan kebenaran sehingga tidak mungkin ada dua nilai yang berbeda.',
       ),
       p(
-        'Perhatikan `PanelKatalog` adalah induk **terdekat** yang memiliki keduanya, bukan komponen halaman atau komponen aplikasi. Mengangkat lebih tinggi dari yang dibutuhkan menyebabkan seluruh saudara di tingkat itu ikut digambar ulang pada tiap ketikan, dan itu masalah yang dibahas di Sub-bab 4.1. Naikkan tepat sampai induk bersama, lalu berhenti.',
+        'Perhatikan `PanelKatalog` adalah induk **terdekat** yang memiliki keduanya, bukan komponen halaman atau komponen aplikasi. Mengangkat lebih tinggi dari yang dibutuhkan menyebabkan seluruh saudara di tingkat itu ikut di-render ulang pada tiap ketikan, dan itu masalah yang dibahas di Sub-bab 4.1. Naikkan tepat sampai induk bersama, lalu berhenti.',
       ),
       code(
         'tsx',
@@ -3463,7 +3463,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Komposisi menyelesaikan sebagian besar kasus props berantai.' },
       ),
       p(
-        'Jalan keluar pertama sering dilewatkan padahal ia yang paling sederhana. Karena elemen React hanya object seperti dibahas di Bab 6 Frontend Basic, ia bisa dibuat di tempat datanya tersedia lalu dikirim sebagai `children`. Komponen di antaranya tidak perlu tahu apa pun tentang `tema`. Konteks baru diperlukan kalau nilainya dibutuhkan di banyak cabang yang berbeda, dan pembahasannya ada di bab jenis komponen.',
+        'Jalan keluar pertama sering dilewatkan padahal ia yang paling sederhana. Karena elemen React hanya object seperti dibahas di Bab 9 Frontend Basic, ia bisa dibuat di tempat datanya tersedia lalu dikirim sebagai `children`. Komponen di antaranya tidak perlu tahu apa pun tentang `tema`. Konteks baru diperlukan kalau nilainya dibutuhkan di banyak cabang yang berbeda, dan pembahasannya ada di bab jenis komponen.',
       ),
       p(
         'Ada satu tanda yang layak diperhatikan, yaitu kalau kamu mengangkat state lalu menemukan induknya tidak memakainya sama sekali dan hanya meneruskan, itu berarti kamu mengangkat terlalu tinggi atau seharusnya memakai komposisi. State yang diangkat sebaiknya benar-benar dipakai induknya, minimal untuk meneruskan ke dua anak yang berbeda.',
@@ -3524,13 +3524,13 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        // Mengetik satu huruf di sidebar menggambar ulang seluruh halaman,
+        // Mengetik satu huruf di sidebar merender ulang seluruh halaman,
         // termasuk kepala, kaki, dan tiga panel yang tidak berhubungan.
         `,
         { caption: 'State diangkat lebih tinggi daripada yang dibutuhkan.' },
       ),
       p(
-        'Tidak ada error, dan gejalanya berupa halaman yang terasa berat. Cara menemukannya adalah menyalakan Highlight updates di React DevTools, yang membuat komponen berkedip saat digambar ulang. Kalau seluruh halaman berkedip untuk perubahan yang hanya menyentuh satu panel, statenya berada terlalu tinggi. Turunkan sampai induk bersama yang sesungguhnya.',
+        'Tidak ada error, dan gejalanya berupa halaman yang terasa berat. Cara menemukannya adalah menyalakan Highlight updates di React DevTools, yang membuat komponen berkedip saat di-render ulang. Kalau seluruh halaman berkedip untuk perubahan yang hanya menyentuh satu panel, statenya berada terlalu tinggi. Turunkan sampai induk bersama yang sesungguhnya.',
       ),
       table(
         ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -3573,17 +3573,17 @@ export const lessons: LessonDraft[] = [
           [
             'Menaruh seluruh state di komponen paling atas',
             'Supaya bisa dijangkau semua',
-            'Setiap perubahan menggambar ulang seluruh pohon. Angkat tepat sampai induk bersama',
+            'Setiap perubahan merender ulang seluruh pohon. Angkat tepat sampai induk bersama',
           ],
           [
             'Menyalin props ke state supaya bisa diubah di dalam',
             'Datanya kan perlu berubah',
-            'Dua sumber kebenaran yang bisa berbeda, dan salinannya tidak mengikuti perubahan induk',
+            'Dua source of truth yang bisa berbeda, dan salinannya tidak mengikuti perubahan induk',
           ],
           [
             'Memakai variabel modul untuk berbagi antar-komponen',
             'Paling cepat dan bekerja',
-            'Dibagi seluruh instance, sehingga dua panel di satu halaman saling mengganggu. Dan perubahannya tidak memicu penggambaran ulang',
+            'Dibagi seluruh instance, sehingga dua panel di satu halaman saling mengganggu. Dan perubahannya tidak memicu re-render',
           ],
           [
             'Meneruskan props lima tingkat',
@@ -3593,7 +3593,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai konteks untuk semua state yang dibagi dua komponen',
             'Supaya tidak perlu meneruskan',
-            'Konteks membuat setiap pembacanya digambar ulang saat nilainya berubah. Untuk dua komponen bersebelahan, mengangkat ke induk lebih tepat',
+            'Konteks membuat setiap pembacanya di-render ulang saat nilainya berubah. Untuk dua komponen bersebelahan, mengangkat ke induk lebih tepat',
           ],
           [
             'Mengangkat state lalu induknya hanya meneruskan',
@@ -3603,7 +3603,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris ketiga layak diwaspadai karena ia sering dipilih di awal dan biayanya baru terasa jauh kemudian. Variabel modul memang dibagi antar-komponen, dan itu justru masalahnya. Ia dibagi oleh **seluruh** instance di seluruh aplikasi, sehingga dua katalog di satu halaman akan saling menimpa filternya. Ditambah lagi, mengubahnya tidak memicu penggambaran ulang sehingga tampilannya tidak ikut berubah.',
+        'Baris ketiga layak diwaspadai karena ia sering dipilih di awal dan biayanya baru terasa jauh kemudian. Variabel modul memang dibagi antar-komponen, dan itu justru masalahnya. Ia dibagi oleh **seluruh** instance di seluruh aplikasi, sehingga dua katalog di satu halaman akan saling menimpa filternya. Ditambah lagi, mengubahnya tidak memicu re-render sehingga tampilannya tidak ikut berubah.',
       ),
       callout(
         'info',
@@ -3667,7 +3667,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'hitung saat render',
           meaning:
-            'Jalan keluarnya, dan lebih sederhana dari dugaan: `const total = items.reduce(...)` ditulis biasa di badan komponen. Tidak ada state tambahan, tidak ada efek, dan **mustahil tidak sinkron** — karena hanya ada satu sumbernya.',
+            'Jalan keluarnya, dan lebih sederhana dari dugaan: `const total = items.reduce(...)` ditulis biasa di isi komponen. Tidak ada state tambahan, tidak ada efek, dan **mustahil tidak sinkron** — karena hanya ada satu sumbernya.',
         },
         {
           term: 'useEffect untuk sinkronisasi',
@@ -3839,7 +3839,7 @@ export const lessons: LessonDraft[] = [
         'Halaman keranjang menyimpan tiga state, yaitu daftar barang, jumlah barang, dan total harga. Ketiganya diperbarui bersama setiap kali ada perubahan. Setelah fitur hapus barang ditambahkan, jumlahnya berkurang dan totalnya tidak, sebab jalur hapus lupa memperbarui yang ketiga. Setelah diperbaiki, fitur ubah jumlah ditambahkan dan masalah yang sama terjadi lagi di jalur yang berbeda.',
       ),
       p(
-        'Ini bukan kelalaian melainkan konsekuensi struktur. Dua dari tiga nilai itu bisa disimpulkan sepenuhnya dari yang pertama, sehingga menyimpannya berarti tiga sumber kebenaran yang harus dijaga tetap cocok di setiap jalur perubahan.',
+        'Ini bukan kelalaian melainkan konsekuensi struktur. Dua dari tiga nilai itu bisa disimpulkan sepenuhnya dari yang pertama, sehingga menyimpannya berarti tiga source of truth yang harus dijaga tetap cocok di setiap jalur perubahan.',
       ),
       compare(
         {
@@ -3926,7 +3926,7 @@ export const lessons: LessonDraft[] = [
 
         // Tidak ada error. Salah satu jalur lupa memperbarui 'jumlah'.
         `,
-        { caption: 'Dua sumber kebenaran yang menyimpang.' },
+        { caption: 'Dua source of truth yang menyimpang.' },
       ),
       p(
         'Gejalanya khas, yaitu dua tempat menampilkan angka berbeda untuk hal yang sama. Yang membuatnya sulit ditelusuri adalah penyebabnya bukan di tempat angkanya salah melainkan di jalur perubahan yang lupa memperbarui. Dengan empat jalur perubahan, kamu harus memeriksa keempatnya. Menghapus state turunannya menyelesaikan seluruh kelas bug ini sekaligus.',
@@ -4013,7 +4013,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menyimpan jumlah, total, atau hasil filter sebagai state',
             'Supaya tidak dihitung ulang tiap render',
-            'Sumber kebenaran kedua yang harus dijaga di setiap jalur perubahan, dan selalu ada yang terlewat',
+            'Source of truth kedua yang harus dijaga di setiap jalur perubahan, dan selalu ada yang terlewat',
           ],
           [
             'Menyinkronkan dua state dengan `useEffect`',
@@ -4043,7 +4043,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris kedua layak ditegaskan karena ia pola yang paling sering ditulis dan paling sering keliru. Efek dirancang untuk menyinkronkan dengan sesuatu **di luar** React, misalnya jaringan, timer, atau API peramban. Menyinkronkan satu state dengan state lain bukan itu, dan hampir selalu berarti salah satunya seharusnya bukan state. Bab 7 membahas ini dengan judul tersendiri, dan itu menunjukkan seberapa sering ia terjadi.',
+        'Baris kedua layak ditegaskan karena ia pola yang paling sering ditulis dan paling sering keliru. Efek dirancang untuk menyinkronkan dengan sesuatu **di luar** React, misalnya jaringan, timer, atau API browser. Menyinkronkan satu state dengan state lain bukan itu, dan hampir selalu berarti salah satunya seharusnya bukan state. Bab 7 membahas ini dengan judul tersendiri, dan itu menunjukkan seberapa sering ia terjadi.',
       ),
       callout(
         'tip',
@@ -4379,7 +4379,7 @@ export const lessons: LessonDraft[] = [
         'Yang berubah bukan jumlah baris melainkan **di mana aturannya tinggal**. Seluruh aturan tentang bagaimana keadaan boleh berpindah kini berada di satu fungsi, dan komponen hanya mengirim aksi. Aturan bahwa lompat hanya boleh ke langkah yang sudah selesai tertulis satu kali, bukan diulang di tiap tempat yang memanggilnya.',
       ),
       p(
-        "Bentuk `case 'maju'` yang mengembalikan `keadaan` apa adanya saat sudah di ujung adalah pola yang layak dicontoh. Reducer boleh memutuskan tidak ada yang berubah, dan mengembalikan object yang sama membuat React melewati penggambaran ulang. Ini lebih baik daripada memeriksa syaratnya di komponen, sebab pemeriksaannya menjadi bagian dari aturan bukan bagian dari tampilan.",
+        "Bentuk `case 'maju'` yang mengembalikan `keadaan` apa adanya saat sudah di ujung adalah pola yang layak dicontoh. Reducer boleh memutuskan tidak ada yang berubah, dan mengembalikan object yang sama membuat React melewati re-render. Ini lebih baik daripada memeriksa syaratnya di komponen, sebab pemeriksaannya menjadi bagian dari aturan bukan bagian dari tampilan.",
       ),
       code(
         'tsx',
@@ -4421,12 +4421,12 @@ export const lessons: LessonDraft[] = [
         'Perhatikan tombol Kembali tidak perlu memeriksa apakah sudah di langkah pertama, sebab reducer yang memutuskan. Kalau nanti aturannya berubah, misalnya mundur dari pembayaran harus mengosongkan data pembayaran, perubahannya satu tempat dan seluruh pemanggil ikut. Dengan `useState`, aturan itu harus diulang di setiap tombol yang bisa memundurkan langkah.',
       ),
       p(
-        'Keuntungan lain yang sering menentukan adalah pengujian. Fungsi `reducer` adalah fungsi murni yang menerima keadaan dan aksi lalu mengembalikan keadaan baru, sehingga seluruh aturan alurnya bisa diuji tanpa merender apa pun. Menguji bahwa lompat ke langkah yang belum selesai tidak mengubah apa-apa cukup satu baris pemanggilan, tanpa peramban dan tanpa klik.',
+        'Keuntungan lain yang sering menentukan adalah pengujian. Fungsi `reducer` adalah fungsi murni yang menerima keadaan dan aksi lalu mengembalikan keadaan baru, sehingga seluruh aturan alurnya bisa diuji tanpa merender apa pun. Menguji bahwa lompat ke langkah yang belum selesai tidak mengubah apa-apa cukup satu baris pemanggilan, tanpa browser dan tanpa klik.',
       ),
       callout(
         'tip',
         'Tanda bahwa `useState` sudah tidak cukup',
-        'Ada tiga atau lebih state yang selalu berubah bersama. Satu penangan menyetel tiga state sekaligus. Aturan tentang apa yang boleh berubah menjadi apa diulang di beberapa tempat. Muncul keadaan yang tidak masuk akal, misalnya sedang memuat sekaligus punya galat. Kalau dua di antaranya benar, `useReducer` biasanya sepadan.',
+        'Ada tiga atau lebih state yang selalu berubah bersama. Satu penangan menyetel tiga state sekaligus. Aturan tentang apa yang boleh berubah menjadi apa diulang di beberapa tempat. Muncul keadaan yang tidak masuk akal, misalnya sedang memuat sekaligus punya error. Kalau dua di antaranya benar, `useReducer` biasanya sepadan.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -4449,7 +4449,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Reducer mengubah keadaan di tempat lalu mengembalikannya.' },
       ),
       p(
-        'Ini pantangan mutasi yang muncul lagi, dan di reducer ia sangat mudah terjadi karena `keadaan` terlihat seperti variabel biasa. React membandingkan rujukan, dan karena objectnya sama persis ia melewati penggambaran ulang. Reducer wajib mengembalikan object **baru** untuk setiap perubahan, dan mengembalikan yang lama hanya kalau memang tidak ada yang berubah.',
+        'Ini pantangan mutasi yang muncul lagi, dan di reducer ia sangat mudah terjadi karena `keadaan` terlihat seperti variabel biasa. React membandingkan rujukan, dan karena objectnya sama persis ia melewati re-render. Reducer wajib mengembalikan object **baru** untuk setiap perubahan, dan mengembalikan yang lama hanya kalau memang tidak ada yang berubah.',
       ),
       code(
         'text',
@@ -4516,7 +4516,7 @@ export const lessons: LessonDraft[] = [
           [
             'Efek samping berjalan dua kali di pengembangan',
             'Ada pemanggilan server atau pencatatan di dalam reducer',
-            'Pindahkan ke penangan peristiwa atau efek',
+            'Pindahkan ke event handler atau efek',
           ],
           [
             'Sebagian komponen tidak ikut diperbarui',
@@ -4915,7 +4915,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Kekosongan diperiksa sebelum kegagalan.' },
       ),
       p(
-        'Pengguna menyimpulkan datanya hilang, dan pada aplikasi keuangan itu bisa menimbulkan kepanikan yang nyata. Yang lebih merugikan bagimu, kamu kehilangan satu-satunya tanda bahwa ada gangguan, sebab tidak ada laporan galat yang masuk. Periksa kegagalan lebih dulu, selalu, dan pastikan keadaan gagal punya wujud yang jelas berbeda dari keadaan kosong.',
+        'Pengguna menyimpulkan datanya hilang, dan pada aplikasi keuangan itu bisa menimbulkan kepanikan yang nyata. Yang lebih merugikan bagimu, kamu kehilangan satu-satunya tanda bahwa ada gangguan, sebab tidak ada laporan error yang masuk. Periksa kegagalan lebih dulu, selalu, dan pastikan keadaan gagal punya wujud yang jelas berbeda dari keadaan kosong.',
       ),
       code(
         'text',
@@ -5010,19 +5010,19 @@ export const lessons: LessonDraft[] = [
             'Kedipan terbaca lebih lambat daripada tidak ada indikator. Tunda memunculkannya, atau tahan minimalnya',
           ],
           [
-            'Memakai pesan galat yang sama untuk semua kegagalan',
+            'Memakai pesan error yang sama untuk semua kegagalan',
             'Pengguna tidak peduli detailnya',
             'Gangguan jaringan bisa pengguna perbaiki sendiri, gangguan server tidak. Bedakan keduanya',
           ],
           [
             'Menguji hanya di jaringan cepat dengan data lengkap',
             'Alurnya kan sama',
-            'Ketiga keadaan selain sukses hampir tidak pernah muncul. Pakai pembatas jaringan dan data uji yang kosong',
+            'Ketiga keadaan selain sukses hampir tidak pernah muncul. Pakai network throttling dan data uji yang kosong',
           ],
         ],
       ),
       p(
-        'Baris terakhir adalah kebiasaan yang menemukan sebagian besar masalah di sub-bab ini dalam dua menit. Buka DevTools, pilih pembatas jaringan Slow 4G, lalu matikan servernya di tengah pemuatan. Setelah itu, hapus seluruh data uji dan buka halamannya lagi. Dua percobaan itu memaksa ketiga keadaan selain sukses muncul, dan hampir selalu ada satu yang belum ditulis.',
+        'Baris terakhir adalah kebiasaan yang menemukan sebagian besar masalah di sub-bab ini dalam dua menit. Buka DevTools, pilih network throttling Slow 4G, lalu matikan servernya di tengah pemuatan. Setelah itu, hapus seluruh data uji dan buka halamannya lagi. Dua percobaan itu memaksa ketiga keadaan selain sukses muncul, dan hampir selalu ada satu yang belum ditulis.',
       ),
       callout(
         'info',
@@ -5102,7 +5102,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'reset halaman',
           meaning:
-            'Kasus tepi yang selalu terlupakan: mengganti kata pencarian **harus mengembalikan halaman ke satu**. Tanpa itu, pengguna yang sedang di halaman 5 lalu mencari sesuatu yang baru akan melihat layar kosong, meski hasilnya sebenarnya ada.',
+            'Edge case yang selalu terlupakan: mengganti kata pencarian **harus mengembalikan halaman ke satu**. Tanpa itu, pengguna yang sedang di halaman 5 lalu mencari sesuatu yang baru akan melihat layar kosong, meski hasilnya sebenarnya ada.',
         },
         {
           term: 'aria-live untuk hasil',
@@ -5112,12 +5112,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'URL sebagai state',
           meaning:
-            'Menyimpan kata pencarian dan filter di **query string** alih-alih di state komponen. Keuntungannya nyata: hasil pencarian bisa dibagikan lewat tautan, tombol Kembali browser bekerja, dan menyegarkan halaman tidak menghapus apa pun. Dibahas tuntas di bab state management.',
+            'Menyimpan kata pencarian dan filter di **query string** alih-alih di state komponen. Keuntungannya nyata: hasil pencarian bisa dibagikan lewat link, tombol Kembali browser bekerja, dan menyegarkan halaman tidak menghapus apa pun. Dibahas tuntas di bab state management.',
         },
         {
           term: 'fitur utuh',
           meaning:
-            'Tujuan praktik ini: bukan sekadar membuat pencarian yang bekerja, melainkan yang **lengkap** — keempat keadaan UI, atribut ARIA, kasus tepi halaman, dan logika yang bisa diuji. Ketiga hal terakhir itulah yang membedakan latihan dari kode yang benar-benar dipakai.',
+            'Tujuan praktik ini: bukan sekadar membuat pencarian yang bekerja, melainkan yang **lengkap** — keempat keadaan UI, atribut ARIA, edge case halaman, dan logika yang bisa diuji. Ketiga hal terakhir itulah yang membedakan latihan dari kode yang benar-benar dipakai.',
         },
       ),
 
@@ -5170,7 +5170,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/lib/saring.ts' },
       ),
       p(
-        "Perhatikan berkas ini **tidak mengimpor React sama sekali**, karena ia hanya menerima data beserta opsinya lalu mengembalikan hasil, persis pola modul `todo.js` dari Frontend Basic Bab 1. Karena murni, ia bisa diuji dengan memanggilnya langsung memakai array biasa, tanpa perlu merender komponen dan tanpa perlu mensimulasikan ketikan. Rantai dua `filter` dipisah dengan sengaja alih-alih digabung jadi satu kondisi panjang, sehingga tiap tahap menjawab satu pertanyaan, yang pertama menyaring berdasarkan status dan yang kedua berdasarkan kata kunci. Baris `const q = cari.trim().toLowerCase()` dihitung **sekali di luar** kedua filter dan bukan di dalamnya, sebab kalau ditaruh di dalam, normalisasi yang sama diulang untuk setiap item. Dan `q === '' ? true : …` memastikan pencarian kosong meloloskan semuanya alih-alih tidak mencocokkan apa pun.",
+        "Perhatikan file ini **tidak mengimpor React sama sekali**, karena ia hanya menerima data beserta opsinya lalu mengembalikan hasil, persis pola modul `todo.js` dari Frontend Basic Bab 1. Karena murni, ia bisa diuji dengan memanggilnya langsung memakai array biasa, tanpa perlu merender komponen dan tanpa perlu mensimulasikan ketikan. Rantai dua `filter` dipisah dengan sengaja alih-alih digabung jadi satu kondisi panjang, sehingga tiap tahap menjawab satu pertanyaan, yang pertama menyaring berdasarkan status dan yang kedua berdasarkan kata kunci. Baris `const q = cari.trim().toLowerCase()` dihitung **sekali di luar** kedua filter dan bukan di dalamnya, sebab kalau ditaruh di dalam, normalisasi yang sama diulang untuk setiap item. Dan `q === '' ? true : …` memastikan pencarian kosong meloloskan semuanya alih-alih tidak mencocokkan apa pun.",
       ),
 
       h2('3. Debounce pencarian'),
@@ -5290,7 +5290,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan `setHalaman(1)` dipanggil bersama `setCari`, persis seperti pada tombol filter di atas. Itu penanganan kasus tepi yang paling mudah terlewat, sebab pengguna yang sedang di halaman 3 lalu mengetik pencarian baru akan melihat daftar kosong, karena hasil pencariannya mungkin hanya punya satu halaman. Menyetel ulang halaman **di tempat penyebabnya** lebih sederhana daripada mengawasinya lewat `useEffect`, sekaligus bekerja berdampingan dengan `halamanAman` sebagai jaring pengaman kedua. Sisa atributnya menerapkan aturan form dari Bab 3, sebab `<label>` dengan `sr-only` memberi nama yang terbaca pembaca layar tanpa memakan ruang, `type="search"` memberi tombol hapus bawaan, dan `autoComplete="off"` beserta `spellCheck={false}` mematikan dua bantuan browser yang hanya mengganggu di kotak pencarian.',
+        'Perhatikan `setHalaman(1)` dipanggil bersama `setCari`, persis seperti pada tombol filter di atas. Itu penanganan edge case yang paling mudah terlewat, sebab pengguna yang sedang di halaman 3 lalu mengetik pencarian baru akan melihat daftar kosong, karena hasil pencariannya mungkin hanya punya satu halaman. Menyetel ulang halaman **di tempat penyebabnya** lebih sederhana daripada mengawasinya lewat `useEffect`, sekaligus bekerja berdampingan dengan `halamanAman` sebagai jaring pengaman kedua. Sisa atributnya menerapkan aturan form dari Bab 3, sebab `<label>` dengan `sr-only` memberi nama yang terbaca pembaca layar tanpa memakan ruang, `type="search"` memberi tombol hapus bawaan, dan `autoComplete="off"` beserta `spellCheck={false}` mematikan dua bantuan browser yang hanya mengganggu di kotak pencarian.',
       ),
 
       h2('7. Menguji bagian yang murni'),
@@ -5325,7 +5325,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Keempat tes ini menutup empat jenis kemungkinan yang berbeda, bukan empat variasi dari hal yang sama. Yang pertama menguji **jalur normal** tanpa saringan apa pun. Yang kedua menguji **normalisasi**, karena `'  REACT '` dengan spasi berlebih dan huruf besar tetap harus cocok dengan `'Belajar React'`, dan inilah yang membuktikan `trim().toLowerCase()` bekerja. Yang ketiga menguji **kombinasi** pencarian dan filter sekaligus, karena keduanya benar sendiri-sendiri tidak menjamin benar bersamaan. Dan yang keempat menguji **jalur tidak bahagia** dari Frontend Basic, yaitu daftar kosong tidak boleh melempar error. Perhatikan tidak ada satu pun tes yang merender komponen, dan seperti disebut kotak berikut, itulah imbalan memisahkan `saring` ke berkasnya sendiri.",
+        "Keempat tes ini menutup empat jenis kemungkinan yang berbeda, bukan empat variasi dari hal yang sama. Yang pertama menguji **jalur normal** tanpa saringan apa pun. Yang kedua menguji **normalisasi**, karena `'  REACT '` dengan spasi berlebih dan huruf besar tetap harus cocok dengan `'Belajar React'`, dan inilah yang membuktikan `trim().toLowerCase()` bekerja. Yang ketiga menguji **kombinasi** pencarian dan filter sekaligus, karena keduanya benar sendiri-sendiri tidak menjamin benar bersamaan. Dan yang keempat menguji **jalur tidak bahagia** dari Frontend Basic, yaitu daftar kosong tidak boleh melempar error. Perhatikan tidak ada satu pun tes yang merender komponen, dan seperti disebut kotak berikut, itulah imbalan memisahkan `saring` ke file-nya sendiri.",
       ),
       callout(
         'tip',
@@ -5353,7 +5353,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Halaman daftar produk yang baru kamu bangun bekerja. Sekarang tiga permintaan datang, yaitu filternya harus bisa dibagikan lewat tautan, tombol kembali peramban harus mengembalikan filter sebelumnya, dan memuat ulang halaman tidak boleh mengosongkan pilihan pengguna. Ketiganya tidak bisa diselesaikan `useState`, sebab state React hilang begitu halaman dimuat ulang.',
+        'Halaman daftar produk yang baru kamu bangun bekerja. Sekarang tiga permintaan datang, yaitu filternya harus bisa dibagikan lewat link, tombol kembali browser harus mengembalikan filter sebelumnya, dan memuat ulang halaman tidak boleh mengosongkan pilihan pengguna. Ketiganya tidak bisa diselesaikan `useState`, sebab state React hilang begitu halaman dimuat ulang.',
       ),
       p(
         'Jawabannya bukan menambah state melainkan **memindahkannya**. Alamat halaman adalah tempat penyimpanan yang sudah tersedia, sudah dipahami setiap pengguna, dan sudah terhubung dengan tombol kembali tanpa satu baris kode tambahan.',
@@ -5377,11 +5377,7 @@ export const lessons: LessonDraft[] = [
             'State komponen',
             'Alamat baru diperbarui setelah pengguna berhenti mengetik',
           ],
-          [
-            'Tema terang atau gelap',
-            'Penyimpanan peramban',
-            'Preferensi yang bertahan lintas sesi',
-          ],
+          ['Tema terang atau gelap', 'Penyimpanan browser', 'Preferensi yang bertahan lintas sesi'],
           [
             'Daftar produk dari server',
             'Cache pengambil data',
@@ -5396,7 +5392,7 @@ export const lessons: LessonDraft[] = [
         function DaftarProduk() {
           const [params, setParams] = useSearchParams();
 
-          // Dibaca dari alamat, bukan disimpan. Satu sumber kebenaran.
+          // Dibaca dari alamat, bukan disimpan. Satu source of truth.
           const cari = params.get('q') ?? '';
           const kategori = params.get('kategori') ?? '';
           const urut = (params.get('urut') as Urut) ?? 'terbaru';
@@ -5436,13 +5432,13 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/produk/DaftarProduk.tsx' },
       ),
       p(
-        'Bagian yang paling mudah keliru adalah kotak pencarian. Ia tetap memakai state lokal karena mengetik harus terasa seketika, dan memperbarui alamat pada tiap huruf akan memenuhi riwayat peramban sehingga tombol kembali harus ditekan dua puluh kali. Alamat diperbarui setelah pengguna berhenti mengetik, memakai debounce dari Bab 1 Frontend Basic, dan dengan `replace` supaya tidak menambah entri riwayat.',
+        'Bagian yang paling mudah keliru adalah kotak pencarian. Ia tetap memakai state lokal karena mengetik harus terasa seketika, dan memperbarui alamat pada tiap huruf akan memenuhi riwayat browser sehingga tombol kembali harus ditekan dua puluh kali. Alamat diperbarui setelah pengguna berhenti mengetik, memakai debounce dari Bab 1 Frontend Basic, dan dengan `replace` supaya tidak menambah entri riwayat.',
       ),
       p(
         'Baris `halaman: null` pada penangan filter menyelesaikan bug yang sangat sering. Kalau pengguna berada di halaman lima lalu mengganti kategori, hasil kategori baru mungkin hanya punya satu halaman sehingga daftarnya kosong. Mereset halaman setiap kali filter berubah adalah aturan yang berlaku di hampir semua daftar berpaginasi, dan menuliskannya di satu fungsi `perbarui` membuatnya tidak mungkin terlewat.',
       ),
       p(
-        'Fungsi `perbarui` juga menghapus parameter yang nilainya kosong, dan itu bukan sekadar kerapian. Alamat `?q=&kategori=` dan alamat tanpa parameter menghasilkan halaman yang sama, dan cache peramban maupun CDN menyimpannya sebagai dua entri terpisah. Menjaga alamat tetap kanonik meningkatkan keberhasilan cache dan membuat tautan yang dibagikan lebih bersih.',
+        'Fungsi `perbarui` juga menghapus parameter yang nilainya kosong, dan itu bukan sekadar kerapian. Alamat `?q=&kategori=` dan alamat tanpa parameter menghasilkan halaman yang sama, dan cache browser maupun CDN menyimpannya sebagai dua entri terpisah. Menjaga alamat tetap kanonik meningkatkan keberhasilan cache dan membuat link yang dibagikan lebih bersih.',
       ),
       code(
         'tsx',
@@ -5460,12 +5456,12 @@ export const lessons: LessonDraft[] = [
         { caption: 'Siapa pun bisa mengetik apa saja di alamat halaman.' },
       ),
       p(
-        'Ini penerapan aturan dari Bab 6 Frontend Basic, yaitu tipe TypeScript hilang saat build sehingga data dari luar tetap harus diperiksa saat berjalan. Alamat halaman adalah data dari luar, sama seperti respons server. Tanpa pemeriksaan ini, `?urut=xyz` akan menghasilkan kelas CSS yang tidak ada, pemanggilan API dengan parameter tidak sah, atau bahkan halaman yang gagal dimuat.',
+        'Ini penerapan aturan dari Bab 8 Frontend Basic, yaitu tipe TypeScript hilang saat build sehingga data dari luar tetap harus diperiksa saat berjalan. Alamat halaman adalah data dari luar, sama seperti respons server. Tanpa pemeriksaan ini, `?urut=xyz` akan menghasilkan kelas CSS yang tidak ada, pemanggilan API dengan parameter tidak sah, atau bahkan halaman yang gagal dimuat.',
       ),
       callout(
         'tip',
         'Pertanyaan yang memutuskan tempat sebuah nilai',
-        'Apakah nilainya perlu bertahan setelah halaman dimuat ulang, sebab kalau ya tempatnya bukan state. Apakah pengguna perlu bisa membagikannya lewat tautan, sebab kalau ya tempatnya alamat halaman. Apakah ia hanya berarti bagi satu pengguna di satu perangkat, sebab kalau ya penyimpanan peramban cocok. Kalau ketiganya tidak, `useState` memang jawabannya.',
+        'Apakah nilainya perlu bertahan setelah halaman dimuat ulang, sebab kalau ya tempatnya bukan state. Apakah pengguna perlu bisa membagikannya lewat link, sebab kalau ya tempatnya alamat halaman. Apakah ia hanya berarti bagi satu pengguna di satu perangkat, sebab kalau ya penyimpanan browser cocok. Kalau ketiganya tidak, `useState` memang jawabannya.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -5495,7 +5491,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Nilai dari alamat dipakai tanpa diperiksa.' },
       ),
       p(
-        'Siapa pun bisa mengetik apa saja di bilah alamat, dan tautan lama yang beredar bisa memuat nilai yang sudah tidak didukung. Tanpa pemeriksaan terhadap daftar nilai yang sah, akibatnya bisa berupa gaya yang hilang, pemanggilan API yang gagal, atau pada kasus terburuk nilai yang disisipkan ke tempat yang berbahaya. Perlakukan alamat sebagai masukan yang tidak dipercaya.',
+        'Siapa pun bisa mengetik apa saja di address bar, dan link lama yang beredar bisa memuat nilai yang sudah tidak didukung. Tanpa pemeriksaan terhadap daftar nilai yang sah, akibatnya bisa berupa gaya yang hilang, pemanggilan API yang gagal, atau pada kasus terburuk nilai yang disisipkan ke tempat yang berbahaya. Perlakukan alamat sebagai masukan yang tidak dipercaya.',
       ),
       code(
         'text',
@@ -5524,7 +5520,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Nilai dari alamat disalin ke state, dan salinannya tidak mengikuti.' },
       ),
       p(
-        'Ini kesalahan menyalin props ke state dari Sub-bab 4.1, muncul kembali dengan alamat sebagai sumbernya. Argumen `useState` hanya dibaca sekali, sehingga perubahan alamat dari tombol kembali tidak pernah sampai. Baca langsung dari alamat sebagai sumber kebenaran, dan pakai state lokal hanya untuk ketikan yang belum sempat dikirim ke alamat.',
+        'Ini kesalahan menyalin props ke state dari Sub-bab 4.1, muncul kembali dengan alamat sebagai sumbernya. Argumen `useState` hanya dibaca sekali, sehingga perubahan alamat dari tombol kembali tidak pernah sampai. Baca langsung dari alamat sebagai source of truth, dan pakai state lokal hanya untuk ketikan yang belum sempat dikirim ke alamat.',
       ),
       table(
         ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -5547,7 +5543,7 @@ export const lessons: LessonDraft[] = [
           [
             'Kotak pencarian tidak mengikuti tombol kembali',
             'Nilai alamat disalin ke state',
-            'Baca langsung dari alamat sebagai sumber kebenaran',
+            'Baca langsung dari alamat sebagai source of truth',
           ],
           [
             'Daftar kosong setelah mengganti filter',
@@ -5567,7 +5563,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menyimpan filter dan halaman di `useState`',
             'Itu kan state',
-            'Tautan tidak bisa dibagikan, tombol kembali tidak bekerja, dan memuat ulang mengosongkan pilihan pengguna',
+            'Link tidak bisa dibagikan, tombol kembali tidak bekerja, dan memuat ulang mengosongkan pilihan pengguna',
           ],
           [
             'Memperbarui alamat pada tiap ketikan',
@@ -5577,7 +5573,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memercayai nilai dari alamat halaman',
             'Kita sendiri yang menulisnya',
-            'Siapa pun bisa mengetik apa saja, dan tautan lama bisa memuat nilai yang sudah tidak didukung. Periksa terhadap daftar yang sah',
+            'Siapa pun bisa mengetik apa saja, dan link lama bisa memuat nilai yang sudah tidak didukung. Periksa terhadap daftar yang sah',
           ],
           [
             'Menyimpan seluruh state di alamat',
@@ -5592,7 +5588,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menguji hanya dengan mengklik, tidak dengan memuat ulang',
             'Alurnya kan sama',
-            'Seluruh masalah di sub-bab ini hanya muncul saat halaman dimuat ulang atau tautan dibuka langsung. Selalu uji dengan menempelkan alamatnya di tab baru',
+            'Seluruh masalah di sub-bab ini hanya muncul saat halaman dimuat ulang atau link dibuka langsung. Selalu uji dengan menempelkan alamatnya di tab baru',
           ],
         ],
       ),

@@ -226,7 +226,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perulangan pertama menyerang dari sisi **data**, yaitu kirim token milik Ana ke sumber daya milik Budi lalu baca status codenya. Komentar terakhirnya menyatakan kriteria yang tegas, bahwa setiap `200` adalah temuan. Perhatikan daftar jalurnya mencakup lebih dari baris database, sebab berkas unggahan dan status job ekspor juga objek yang punya pemilik, dan keduanya sering terlewat karena tidak terasa seperti "data".',
+        'Perulangan pertama menyerang dari sisi **data**, yaitu kirim token milik Ana ke sumber daya milik Budi lalu baca status codenya. Komentar terakhirnya menyatakan kriteria yang tegas, bahwa setiap `200` adalah temuan. Perhatikan daftar jalurnya mencakup lebih dari baris database, sebab file unggahan dan status job ekspor juga objek yang punya pemilik, dan keduanya sering terlewat karena tidak terasa seperti "data".',
       ),
       p(
         'Perintah kedua menyerang dari sisi **konfigurasi**, dan ia menemukan kelas masalah yang berbeda. `select(.middleware | contains("auth") | not)` menyaring rute yang **tidak** punya middleware auth, jadi keluarannya adalah daftar endpoint terbuka. Sebagian memang seharusnya publik, seperti `/health` dan halaman login, tetapi apa pun di luar itu adalah rute yang lupa dimasukkan ke grup terlindungi. Ini cara tercepat menemukan kelalaian yang tidak akan pernah muncul lewat pengujian biasa, karena endpoint-nya bekerja sempurna.',
@@ -308,7 +308,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Karena itu mengganti id berurutan dengan UUID **bukan** perbaikan. Ia hanya membuat penebakan mahal, dan id yang bocor lewat tautan, tangkapan layar, atau log tetap bisa dipakai. Yang memperbaiki adalah pemeriksaan kepemilikan di lapisan data.',
+        'Karena itu mengganti id berurutan dengan UUID **bukan** perbaikan. Ia hanya membuat penebakan mahal, dan id yang bocor lewat link, tangkapan layar, atau log tetap bisa dipakai. Yang memperbaiki adalah pemeriksaan kepemilikan di lapisan data.',
       ),
       code(
         'ts',
@@ -409,7 +409,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mengganti id berurutan dengan UUID lalu merasa aman',
             'Tidak bisa ditebak lagi',
-            'Id yang bocor lewat tautan atau tangkapan layar tetap berlaku. Yang memperbaiki adalah pemeriksaan, bukan bentuk id',
+            'Id yang bocor lewat link atau tangkapan layar tetap berlaku. Yang memperbaiki adalah pemeriksaan, bukan bentuk id',
           ],
           [
             'Menyaring daftar di memori setelah query',
@@ -457,7 +457,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           label: 'Authorization',
-          href: 'https://laravel.com/docs/12.x/authorization',
+          href: 'https://laravel.com/docs/13.x/authorization',
           source: 'Laravel',
           note: 'Gate dan Policy, termasuk peringatan bahwa endpoint daftar harus disaring di query.',
         },
@@ -705,7 +705,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Kategori ini jarang berarti "enkripsinya dibobol". Hampir selalu ia berarti sesuatu yang seharusnya dilindungi ternyata tidak dilindungi sama sekali, atau dilindungi dengan cara yang salah pilih. Contoh paling mahalnya adalah cara menyimpan sandi.',
+        'Kategori ini jarang berarti "enkripsinya dibobol". Hampir selalu ia berarti sesuatu yang seharusnya dilindungi ternyata tidak dilindungi sama sekali, atau dilindungi dengan cara yang salah pilih. Contoh paling mahalnya adalah cara menyimpan password.',
       ),
       code(
         'text',
@@ -720,7 +720,7 @@ export const lessons: LessonDraft[] = [
           sha256 vs bcrypt cost=12  ->  479.027 kali lebih cepat
 
         Artinya, bila basis datamu bocor:
-          dengan sha256, daftar sandi umum sepanjang 10 juta
+          dengan sha256, daftar password umum sepanjang 10 juta
           selesai dicoba dalam sekitar 4 detik.
           dengan bcrypt cost=12, butuh sekitar 23 hari.
         `,
@@ -732,7 +732,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Dua pengguna berbeda dengan sandi yang sama persis:
+        Dua pengguna berbeda dengan password yang sama persis:
 
           sha256("rahasia123") Ana  : bee5688aea66a47460b19c76f8f199c6b9585eb726f8322b1429793863609ca2
           sha256("rahasia123") Budi : bee5688aea66a47460b19c76f8f199c6b9585eb726f8322b1429793863609ca2
@@ -743,11 +743,11 @@ export const lessons: LessonDraft[] = [
                                 ^ garamnya berbeda, jadi hash-nya berbeda
 
         Hash sha256 yang identik memberi tahu penyerang bahwa keduanya
-        memakai sandi yang sama, dan satu kali pecah membuka dua akun.
+        memakai password yang sama, dan satu kali pecah membuka dua akun.
         `,
       ),
       p(
-        'Menaikkan biaya di kemudian hari juga tidak perlu memaksa semua orang mengganti sandinya, dan itu sudah ada mekanismenya.',
+        'Menaikkan biaya di kemudian hari juga tidak perlu memaksa semua orang mengganti password-nya, dan itu sudah ada mekanismenya.',
       ),
       code(
         'php',
@@ -755,7 +755,7 @@ export const lessons: LessonDraft[] = [
         // Saat login berhasil, periksa apakah hash lamanya perlu dinaikkan.
         if (password_verify($sandi, $baris['sandi_hash'])) {
             if (password_needs_rehash($baris['sandi_hash'], PASSWORD_BCRYPT, ['cost' => 12])) {
-                // Kita sedang memegang sandi mentahnya SEKARANG — satu-satunya
+                // Kita sedang memegang password mentahnya SEKARANG — satu-satunya
                 // momen ia bisa di-hash ulang tanpa mengganggu pengguna.
                 simpanHash($baris['id'], password_hash($sandi, PASSWORD_BCRYPT, ['cost' => 12]));
             }
@@ -866,7 +866,7 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Menyimpan sandi dengan `sha256` atau `md5`',
+            'Menyimpan password dengan `sha256` atau `md5`',
             'Itu kan hash juga',
             'Diukur, sha256 479.027 kali lebih cepat dicoba daripada bcrypt cost=12. Cepat adalah kelemahannya',
           ],
@@ -921,7 +921,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           label: 'Encryption',
-          href: 'https://laravel.com/docs/12.x/encryption',
+          href: 'https://laravel.com/docs/13.x/encryption',
           source: 'Laravel',
           note: 'Cara Laravel mengenkripsi kolom dan peran `APP_KEY` di dalamnya.',
         },
@@ -989,7 +989,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'command injection',
           meaning:
-            'Input pengguna masuk ke perintah shell dan diurai sebagai sintaks shell. `; rm -rf /` yang tersisip di nama berkas menjadi perintah kedua yang sungguh dijalankan.',
+            'Input pengguna masuk ke perintah shell dan diurai sebagai sintaks shell. `; rm -rf /` yang tersisip di nama file menjadi perintah kedua yang sungguh dijalankan.',
         },
         {
           term: '`execFile` vs `exec`',
@@ -999,12 +999,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'path traversal',
           meaning:
-            'Menaiki direktori dengan `../` untuk menyentuh berkas di luar folder yang dimaksud. Punya banyak encoding (`..%2f`, `....//`), jadi pertahanannya adalah **resolve lalu bandingkan**, bukan menyaring.',
+            'Menaiki direktori dengan `../` untuk menyentuh file di luar folder yang dimaksud. Punya banyak encoding (`..%2f`, `....//`), jadi pertahanannya adalah **resolve lalu bandingkan**, bukan menyaring.',
         },
         {
           term: 'XXE',
           meaning:
-            '**XML External Entity** — parser XML disuruh memuat entitas dari luar, sehingga bisa membaca berkas server atau memicu permintaan jaringan. Cegah dengan mematikan entitas eksternal di parser.',
+            '**XML External Entity** — parser XML disuruh memuat entitas dari luar, sehingga bisa membaca file server atau memicu permintaan jaringan. Cegah dengan mematikan entitas eksternal di parser.',
         },
         {
           term: 'deserialisasi tidak aman',
@@ -1078,7 +1078,7 @@ export const lessons: LessonDraft[] = [
         'Baris `$queryRawUnsafe` memberi pelajaran tentang penamaan, sebab kata **Unsafe** ada di namanya karena memang begitulah adanya. Fungsi seperti ini punya alasan untuk ada, sebab sesekali kamu benar-benar butuh menyusun query secara dinamis, tetapi namanya memastikan tidak ada yang memakainya tanpa sadar, dan pencarian `Unsafe` di codebase langsung menemukan setiap tempat yang perlu ditinjau.',
       ),
       p(
-        'Di Laravel, `whereRaw` adalah jebakan yang lebih halus daripada `DB::select` mentah. `User::where(...)` yang biasa memang aman dan memparameterkan sendiri, sehingga orang terbiasa menganggap "pakai Eloquent berarti aman". Lalu datang satu kondisi rumit yang tidak terwakili query builder, `whereRaw` dipakai dengan interpolasi string — dan satu baris itu membatalkan seluruh perlindungan di berkas yang sama.',
+        'Di Laravel, `whereRaw` adalah jebakan yang lebih halus daripada `DB::select` mentah. `User::where(...)` yang biasa memang aman dan memparameterkan sendiri, sehingga orang terbiasa menganggap "pakai Eloquent berarti aman". Lalu datang satu kondisi rumit yang tidak terwakili query builder, `whereRaw` dipakai dengan interpolasi string — dan satu baris itu membatalkan seluruh perlindungan di file yang sama.',
       ),
 
       h2('NoSQL injection'),
@@ -1145,13 +1145,13 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bedanya ada pada siapa yang mengurai perintahnya. `exec` menyerahkan seluruh string ke **shell**, dan shell memberi arti khusus pada `;`, `|`, `&&`, `$()`, serta backtick. Karena itu `namaBerkas` bernilai `"a.jpg; rm -rf /"` bukan dibaca sebagai nama berkas aneh, melainkan sebagai **dua perintah** — dan keduanya dijalankan dengan hak akses aplikasimu.',
+        'Bedanya ada pada siapa yang mengurai perintahnya. `exec` menyerahkan seluruh string ke **shell**, dan shell memberi arti khusus pada `;`, `|`, `&&`, `$()`, serta backtick. Karena itu `namaBerkas` bernilai `"a.jpg; rm -rf /"` bukan dibaca sebagai nama file aneh, melainkan sebagai **dua perintah** — dan keduanya dijalankan dengan hak akses aplikasimu.',
       ),
       p(
-        '`execFile` tidak melibatkan shell sama sekali. Nama program disebut terpisah dari argumennya, dan argumen diserahkan sebagai **array** — jadi `"a.jpg; rm -rf /"` sampai ke `convert` sebagai satu nama berkas utuh, yang lalu ditolak karena berkas itu tidak ada. Tidak ada yang perlu disaring, karena tidak ada yang bisa ditafsirkan.',
+        '`execFile` tidak melibatkan shell sama sekali. Nama program disebut terpisah dari argumennya, dan argumen diserahkan sebagai **array** — jadi `"a.jpg; rm -rf /"` sampai ke `convert` sebagai satu nama file utuh, yang lalu ditolak karena file itu tidak ada. Tidak ada yang perlu disaring, karena tidak ada yang bisa ditafsirkan.',
       ),
       p(
-        'Perhatikan `{ timeout: 30_000 }` yang mudah dianggap opsional. Proses eksternal bisa menggantung — menunggu masukan, terjebak pada berkas rusak, atau memproses gambar yang sengaja dibuat mahal. Tanpa timeout, setiap permintaan seperti itu meninggalkan satu proses yang tidak pernah selesai, dan cukup beberapa puluh untuk menghabiskan sumber daya server.',
+        'Perhatikan `{ timeout: 30_000 }` yang mudah dianggap opsional. Proses eksternal bisa menggantung — menunggu masukan, terjebak pada file rusak, atau memproses gambar yang sengaja dibuat mahal. Tanpa timeout, setiap permintaan seperti itu meninggalkan satu proses yang tidak pernah selesai, dan cukup beberapa puluh untuk menghabiskan sumber daya server.',
       ),
       ol(
         'Pakai API yang menerima **array argumen**, bukan string perintah.',
@@ -1165,7 +1165,7 @@ export const lessons: LessonDraft[] = [
       table(
         ['Jenis', 'Vektornya'],
         [
-          ['Path traversal', '`../../etc/passwd` sebagai nama berkas'],
+          ['Path traversal', '`../../etc/passwd` sebagai nama file'],
           ['LDAP injection', 'Filter LDAP dari input'],
           ['Template injection', 'Template dikompilasi dari input pengguna'],
           ['Header injection', '`\\r\\n` disisipkan ke header respons'],
@@ -1195,12 +1195,12 @@ export const lessons: LessonDraft[] = [
         'Perhatikan `AKAR + path.sep`, bukan `AKAR` saja. Tanpa pemisah itu, jalur `/var/data/unggahan-lama/rahasia.txt` akan lolos — ia memang diawali `/var/data/unggahan`, tetapi berada di direktori yang **berbeda**. Kesalahan satu karakter yang membuka kembali celah yang baru saja ditutup.',
       ),
       p(
-        'Yang tidak boleh dilakukan adalah **menyaring karakter**. Menghapus `../` dari input terlihat masuk akal sampai kamu menyadari `....//` menjadi `../` setelah penghapusan itu sendiri, dan `..%2f` belum ter-decode saat penyaringan berjalan. Daftar bentuk berbahaya tidak pernah lengkap; membandingkan hasil resolve dengan akar tidak bergantung pada daftar apa pun. Lebih baik lagi, seperti di sub-bab 2.7: jangan pernah memakai nama dari klien sebagai jalur berkas sama sekali.',
+        'Yang tidak boleh dilakukan adalah **menyaring karakter**. Menghapus `../` dari input terlihat masuk akal sampai kamu menyadari `....//` menjadi `../` setelah penghapusan itu sendiri, dan `..%2f` belum ter-decode saat penyaringan berjalan. Daftar bentuk berbahaya tidak pernah lengkap; membandingkan hasil resolve dengan akar tidak bergantung pada daftar apa pun. Lebih baik lagi, seperti di sub-bab 2.7: jangan pernah memakai nama dari klien sebagai jalur file sama sekali.',
       ),
       callout(
         'warning',
         'Path traversal punya banyak bentuk',
-        '`../`, `..%2f`, `....//`, dan jalur absolut semuanya harus tertutup. Karena itu jangan menyaring karakter — **resolve dulu, lalu bandingkan** dengan direktori akar. Lebih baik lagi: jangan pernah memakai nama dari klien sebagai jalur berkas sama sekali.',
+        '`../`, `..%2f`, `....//`, dan jalur absolut semuanya harus tertutup. Karena itu jangan menyaring karakter — **resolve dulu, lalu bandingkan** dengan direktori akar. Lebih baik lagi: jangan pernah memakai nama dari klien sebagai jalur file sama sekali.',
       ),
 
       h2('Deserialisasi tidak aman'),
@@ -1281,7 +1281,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Nama berkas dari pengguna: "catatan.txt; id"
+        Nama file dari pengguna: "catatan.txt; id"
 
           exec(\`cat /tmp/\${berkas}\`)
             -> "uid=1000(zum) gid=1000(zum) groups=1000(zum),4(adm),24(cdrom),
@@ -1292,7 +1292,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'exec menyerahkan teksnya ke shell. execFile memperlakukan seluruh teks sebagai SATU nama berkas.',
+            'exec menyerahkan teksnya ke shell. execFile memperlakukan seluruh teks sebagai SATU nama file.',
         },
       ),
       p(
@@ -1389,7 +1389,7 @@ export const lessons: LessonDraft[] = [
             'Setiap ORM punya jalan keluar untuk SQL mentah. Yang dirakit dengan string di sana tetap rentan',
           ],
           [
-            'Memakai `exec` dengan nama berkas dari pengguna',
+            'Memakai `exec` dengan nama file dari pengguna',
             'Cuma menjalankan `cat`',
             'Diukur, `catatan.txt; id` menjalankan perintah kedua dan membocorkan identitas proses server',
           ],
@@ -1497,12 +1497,12 @@ export const lessons: LessonDraft[] = [
         {
           term: '`Referrer-Policy: no-referrer`',
           meaning:
-            'Instruksi agar browser **tidak mengirim URL halaman asal** saat pengguna mengeklik tautan keluar. Penting untuk halaman yang URL-nya sendiri adalah rahasia, seperti tautan berbagi bertoken.',
+            'Instruksi agar browser **tidak mengirim URL halaman asal** saat pengguna mengeklik link keluar. Penting untuk halaman yang URL-nya sendiri adalah rahasia, seperti link berbagi bertoken.',
         },
         {
           term: 'token acak vs id berurutan',
           meaning:
-            'Tautan berbagi yang memakai id artikel bisa ditebak dengan menaikkan angkanya. Token acak 32 byte tidak — dan itu perbedaan antara fitur berbagi dan kebocoran massal.',
+            'Link berbagi yang memakai id artikel bisa ditebak dengan menaikkan angkanya. Token acak 32 byte tidak — dan itu perbedaan antara fitur berbagi dan kebocoran massal.',
         },
       ),
 
@@ -1518,7 +1518,7 @@ export const lessons: LessonDraft[] = [
           ['Kupon tanpa batas pemakaian per akun', 'Bisa dipakai berulang lewat akun baru'],
           ['Harga dikirim dari klien', 'Klien bisa mengirim harga berapa pun'],
           ['Ekspor tanpa batas laju', 'Satu akun bisa menarik seluruh basis data'],
-          ['Undangan tanpa kedaluwarsa', 'Tautan lama tetap memberi akses selamanya'],
+          ['Undangan tanpa kedaluwarsa', 'Link lama tetap memberi akses selamanya'],
         ],
       ),
       callout(
@@ -1547,19 +1547,19 @@ export const lessons: LessonDraft[] = [
         },
       ),
 
-      h2('Contoh singkat: fitur "bagikan tautan"'),
+      h2('Contoh singkat: fitur "bagikan link"'),
       code(
         'text',
         `
-        Fitur: pengguna bisa membagikan artikel privat lewat tautan.
+        Fitur: pengguna bisa membagikan artikel privat lewat link.
 
-        Trust boundary: siapa pun yang memegang tautan.
+        Trust boundary: siapa pun yang memegang link.
 
         Yang bisa salah:
-          - Tautan diteruskan ke orang yang tidak dimaksud
-          - Tautan muncul di log server dan header Referer
-          - Tautan bisa ditebak kalau id-nya berurutan
-          - Tautan berlaku selamanya, jauh setelah tidak dibutuhkan
+          - Link diteruskan ke orang yang tidak dimaksud
+          - Link muncul di log server dan header Referer
+          - Link bisa ditebak kalau id-nya berurutan
+          - Link berlaku selamanya, jauh setelah tidak dibutuhkan
           - Tidak ada cara mencabutnya
 
         Keputusan:
@@ -1568,18 +1568,18 @@ export const lessons: LessonDraft[] = [
           - Bisa dicabut oleh pemiliknya kapan saja
           - Halaman berbagi memakai Referrer-Policy: no-referrer
           - Catat setiap akses, tampilkan ke pemiliknya
-          - DITERIMA: siapa pun yang memegang tautan bisa membaca.
+          - DITERIMA: siapa pun yang memegang link bisa membaca.
             Ini memang inti fiturnya. Dinyatakan jelas di antarmuka.
         `,
       ),
       p(
-        'Perhatikan dokumen ini tidak berisi satu baris kode pun, sebab ia dibuat **sebelum** implementasi, dan justru itu nilainya. Baris "Trust boundary: siapa pun yang memegang tautan" adalah kalimat yang mengubah seluruh sisanya, karena begitu dinyatakan seterang itu, kelima risiko di bawahnya menjadi konsekuensi yang jelas alih-alih penemuan mengejutkan setelah rilis.',
+        'Perhatikan dokumen ini tidak berisi satu baris kode pun, sebab ia dibuat **sebelum** implementasi, dan justru itu nilainya. Baris "Trust boundary: siapa pun yang memegang link" adalah kalimat yang mengubah seluruh sisanya, karena begitu dinyatakan seterang itu, kelima risiko di bawahnya menjadi konsekuensi yang jelas alih-alih penemuan mengejutkan setelah rilis.',
       ),
       p(
-        'Setiap keputusan menjawab satu risiko di atasnya, dan pasangannya bisa ditelusuri satu per satu. "Bisa ditebak kalau id-nya berurutan" dijawab token acak 32 byte. "Berlaku selamanya" dijawab kedaluwarsa wajib. "Muncul di header Referer" dijawab `Referrer-Policy: no-referrer`, yang mencegah URL rahasia ikut terkirim saat pengguna mengeklik tautan keluar dari halaman itu. Dan "tidak ada cara mencabutnya" dijawab tombol cabut — kemampuan yang hampir mustahil ditambahkan belakangan kalau tautannya terlanjur dirancang sebagai id permanen.',
+        'Setiap keputusan menjawab satu risiko di atasnya, dan pasangannya bisa ditelusuri satu per satu. "Bisa ditebak kalau id-nya berurutan" dijawab token acak 32 byte. "Berlaku selamanya" dijawab kedaluwarsa wajib. "Muncul di header Referer" dijawab `Referrer-Policy: no-referrer`, yang mencegah URL rahasia ikut terkirim saat pengguna mengeklik link keluar dari halaman itu. Dan "tidak ada cara mencabutnya" dijawab tombol cabut — kemampuan yang hampir mustahil ditambahkan belakangan kalau link-nya terlanjur dirancang sebagai id permanen.',
       ),
       p(
-        'Baris `DITERIMA` di akhir yang paling sering hilang dari dokumen semacam ini. Risiko itu **tidak bisa dimitigasi** tanpa membunuh fiturnya — inti berbagi tautan memang siapa pun yang memegangnya bisa membaca. Menuliskannya sebagai keputusan sadar, lengkap dengan alasannya, mengubahnya dari kelalaian menjadi pilihan yang bisa ditinjau ulang saat keadaan berubah. Yang berbahaya bukan risiko yang diterima, melainkan risiko yang tidak pernah disebut.',
+        'Baris `DITERIMA` di akhir yang paling sering hilang dari dokumen semacam ini. Risiko itu **tidak bisa dimitigasi** tanpa membunuh fiturnya — inti berbagi link memang siapa pun yang memegangnya bisa membaca. Menuliskannya sebagai keputusan sadar, lengkap dengan alasannya, mengubahnya dari kelalaian menjadi pilihan yang bisa ditinjau ulang saat keadaan berubah. Yang berbahaya bukan risiko yang diterima, melainkan risiko yang tidak pernah disebut.',
       ),
       callout(
         'tip',
@@ -1686,7 +1686,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Threat modeling ringkas adalah cara menemukan hal-hal ini sebelum ditulis, dan tidak memerlukan kerangka kerja formal. Empat pertanyaan sudah cukup untuk sebagian besar fitur.',
+        'Threat modeling ringkas adalah cara menemukan hal-hal ini sebelum ditulis, dan tidak memerlukan framework formal. Empat pertanyaan sudah cukup untuk sebagian besar fitur.',
       ),
       code(
         'text',
@@ -1826,7 +1826,7 @@ export const lessons: LessonDraft[] = [
           label: 'Referrer-Policy',
           href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy',
           source: 'MDN Web Docs',
-          note: 'Mencegah URL rahasia, seperti tautan berbagi bertoken, bocor lewat header `Referer`.',
+          note: 'Mencegah URL rahasia, seperti link berbagi bertoken, bocor lewat header `Referer`.',
         },
       ),
     ],
@@ -1877,7 +1877,7 @@ export const lessons: LessonDraft[] = [
         {
           term: '`nosniff`',
           meaning:
-            'Nilai `X-Content-Type-Options` yang melarang browser **menebak** tipe berkas dari isinya. Tanpa itu, berkas yang dikirim sebagai teks bisa ditebak sebagai skrip lalu dijalankan.',
+            'Nilai `X-Content-Type-Options` yang melarang browser **menebak** tipe file dari isinya. Tanpa itu, file yang dikirim sebagai teks bisa ditebak sebagai skrip lalu dijalankan.',
         },
         {
           term: 'document root',
@@ -1911,7 +1911,7 @@ export const lessons: LessonDraft[] = [
           ],
           ['Kredensial default tidak diganti', 'Masuk tanpa usaha'],
           ['Endpoint admin/metrik terbuka', 'Data internal dan kontrol sistem'],
-          ['Direktori bisa dijelajahi', 'Berkas yang tidak dimaksudkan publik'],
+          ['Direktori bisa dijelajahi', 'File yang tidak dimaksudkan publik'],
           ['Header keamanan tidak dipasang', 'XSS, clickjacking, downgrade'],
           ['Bucket storage publik', 'Kebocoran massal'],
           ['CORS memantulkan origin', 'Situs mana pun bisa membaca API-mu'],
@@ -1992,7 +1992,7 @@ export const lessons: LessonDraft[] = [
         #   - Halaman dokumentasi API yang tidak dilindungi
         #   - Dashboard antrean/monitoring tanpa auth
         #   - Endpoint /metrics terbuka
-        #   - Berkas .map sumber untuk kode server
+        #   - File .map sumber untuk kode server
         `,
       ),
       p(
@@ -2016,7 +2016,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Ketiga dashboard ini dipasang lewat paket dan langsung punya rutenya sendiri — tanpa kamu menulis satu baris pun di berkas rute. Itulah yang membuatnya sering luput dari audit: perintah `route:list` menampilkannya, tetapi tidak ada berkas di project-mu yang menyebutnya, sehingga ia tidak muncul saat kamu menelusuri kode.',
+        'Ketiga dashboard ini dipasang lewat paket dan langsung punya rutenya sendiri — tanpa kamu menulis satu baris pun di file rute. Itulah yang membuatnya sering luput dari audit: perintah `route:list` menampilkannya, tetapi tidak ada file di project-mu yang menyebutnya, sehingga ia tidak muncul saat kamu menelusuri kode.',
       ),
       p(
         'Perhatikan apa yang sebenarnya mereka perlihatkan. Horizon menampilkan **payload job**, yang menurut sub-bab 2.8 seharusnya hanya berisi id — tetapi kalau ada satu saja job yang membawa data lengkap, ia terpampang di sana. Telescope lebih jauh lagi: ia merekam permintaan **beserta body-nya**, termasuk yang berisi password saat pendaftaran. Dibiarkan terbuka, keduanya memberi lebih banyak daripada endpoint API mana pun yang kamu jaga ketat.',
@@ -2039,7 +2039,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Selisihnya satu segmen jalur, dan akibatnya adalah seluruh isi project-mu bisa diunduh dari internet. Berkas `.env` berada di **akar** project, satu tingkat di atas `public/` — jadi document root yang menunjuk akar membuat `https://contoh.com/.env` melayani berkas berisi kredensial database, `APP_KEY`, dan setiap rahasia lain. Tidak ada yang perlu diretas; cukup mengetik alamatnya.',
+        'Selisihnya satu segmen jalur, dan akibatnya adalah seluruh isi project-mu bisa diunduh dari internet. File `.env` berada di **akar** project, satu tingkat di atas `public/` — jadi document root yang menunjuk akar membuat `https://contoh.com/.env` melayani file berisi kredensial database, `APP_KEY`, dan setiap rahasia lain. Tidak ada yang perlu diretas; cukup mengetik alamatnya.',
       ),
       p(
         'Dan bukan hanya `.env`. `storage/` memuat log yang bisa berisi data pengguna, `vendor/` memperlihatkan setiap paket beserta versinya — daftar belanja bagi siapa pun yang mencari kerentanan yang sudah diketahui. Kesalahan ini masih sering ditemukan di server sungguhan karena ia **tidak menimbulkan gejala apa pun**: aplikasinya berjalan normal, semua halaman terbuka, dan tidak ada satu pun error di log.',
@@ -2053,7 +2053,7 @@ export const lessons: LessonDraft[] = [
         curl -sI https://api.contoh.com | grep -iE \\
           "content-security-policy|strict-transport|x-content-type|referrer-policy|x-frame"
 
-        # Berkas yang seharusnya tidak terjangkau
+        # File yang seharusnya tidak terjangkau
         for f in .env .git/config composer.json package.json .env.backup; do
           kode=$(curl -s -o /dev/null -w "%{http_code}" https://contoh.com/$f)
           echo "$f -> $kode"     # harus 404, bukan 200
@@ -2071,7 +2071,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Judulnya menyatakan alasannya: seluruh sub-bab ini tentang **konfigurasi**, dan konfigurasi yang benar di berkas tidak berarti apa-apa kalau tidak diterapkan di server. Berkas `.env` yang salah salin, deploy yang gagal separuh, atau proxy di depan yang menimpa header — ketiganya menghasilkan server yang berperilaku berbeda dari yang tertulis di repo. Yang membuktikannya hanya memanggil server yang **benar-benar berjalan**.',
+        'Judulnya menyatakan alasannya: seluruh sub-bab ini tentang **konfigurasi**, dan konfigurasi yang benar di file tidak berarti apa-apa kalau tidak diterapkan di server. File `.env` yang salah salin, deploy yang gagal separuh, atau proxy di depan yang menimpa header — ketiganya menghasilkan server yang berperilaku berbeda dari yang tertulis di repo. Yang membuktikannya hanya memanggil server yang **benar-benar berjalan**.',
       ),
       p(
         'Perulangan kedua dan ketiga memakai pola yang sama dan layak diperhatikan, karena keduanya **berharap gagal**. `.env` yang menjawab `200` berarti document root salah, sedangkan `/horizon` yang menjawab `200` berarti dashboard-nya terbuka. Perhatikan komentarnya menyebut `401/403/404` sebagai jawaban yang benar untuk endpoint internal, sebab ketiganya sama-sama menutup akses, dan `404` bahkan sedikit lebih baik karena tidak mengonfirmasi endpoint itu ada.',
@@ -2082,7 +2082,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Jadikan ini bagian dari checklist rilis',
-        'Konfigurasi yang benar di berkas tapi tidak diterapkan di server adalah kegagalan yang paling mudah terlewat — dan paling mudah dideteksi. Sepuluh baris `curl` di atas menangkap sebagian besar kesalahan konfigurasi yang pernah menyebabkan kebocoran.',
+        'Konfigurasi yang benar di file tapi tidak diterapkan di server adalah kegagalan yang paling mudah terlewat — dan paling mudah dideteksi. Sepuluh baris `curl` di atas menangkap sebagian besar kesalahan konfigurasi yang pernah menyebabkan kebocoran.',
       ),
 
       h2('Studi kasus di project nyata'),
@@ -2104,7 +2104,7 @@ export const lessons: LessonDraft[] = [
 
           header keamanan yang ada: (tidak ada satu pun)
 
-        Dalam satu respons, penyerang mendapat: nama tabel, jalur berkas
+        Dalam satu respons, penyerang mendapat: nama tabel, jalur file
         di server, struktur direktori, dan versi runtime.
         `,
       ),
@@ -2148,13 +2148,13 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '`Strict-Transport-Security`',
-            'Memaksa peramban selalu memakai HTTPS untuk domain ini',
+            'Memaksa browser selalu memakai HTTPS untuk domain ini',
             'Kunjungan pertama lewat `http://` bisa dibajak sebelum pengalihan ke HTTPS terjadi',
           ],
           [
             '`X-Content-Type-Options: nosniff`',
-            'Melarang peramban menebak tipe berkas dari isinya',
-            'Berkas unggahan bertipe teks bisa dieksekusi sebagai skrip oleh peramban lama',
+            'Melarang browser menebak tipe file dari isinya',
+            'File unggahan bertipe teks bisa dieksekusi sebagai skrip oleh browser lama',
           ],
           [
             '`Referrer-Policy`',
@@ -2187,7 +2187,7 @@ export const lessons: LessonDraft[] = [
           Server: nginx/1.24.0           <- versi server web diumumkan
           /debug, /metrics, /health?full=1 terbuka tanpa autentikasi
           direktori unggahan bisa dijelajahi
-          akun bawaan masih memakai sandi bawaan
+          akun bawaan masih memakai password bawaan
           CORS: Access-Control-Allow-Origin dipantulkan dari Origin
 
         Semua itu menjawab 200. Tidak ada satu pun yang tercatat
@@ -2212,7 +2212,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Wajah kedua adalah CSP yang dipasang terlalu cepat, dan gejalanya sangat khas karena muncul di konsol peramban, bukan di log server.',
+        'Wajah kedua adalah CSP yang dipasang terlalu cepat, dan gejalanya sangat khas karena muncul di konsol browser, bukan di log server.',
       ),
       code(
         'text',
@@ -2230,7 +2230,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Halamannya tampak rusak tanpa satu pun error di sisi server. Konsol peramban satu-satunya tempat pesan ini ada.',
+            'Halamannya tampak rusak tanpa satu pun error di sisi server. Konsol browser satu-satunya tempat pesan ini ada.',
         },
       ),
       p(
@@ -2264,7 +2264,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mengirim pesan dan stack error ke klien',
             'Biar gampang debug di produksi',
-            'Diukur, satu respons membocorkan nama tabel, jalur berkas, dan struktur direktori server',
+            'Diukur, satu respons membocorkan nama tabel, jalur file, dan struktur direktori server',
           ],
           [
             'Memakai konfigurasi yang sama untuk dev dan produksi',
@@ -2323,7 +2323,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           label: 'Configuration — Debug Mode',
-          href: 'https://laravel.com/docs/12.x/configuration#debug-mode',
+          href: 'https://laravel.com/docs/13.x/configuration#debug-mode',
           source: 'Laravel',
           note: 'Peringatan resmi mengapa `APP_DEBUG` wajib `false` di produksi.',
         },
@@ -2355,7 +2355,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'lockfile',
           meaning:
-            'Berkas yang mengunci versi persis setiap paket (`package-lock.json`, `composer.lock`). Ia yang membuat pemasangan hari ini menghasilkan pohon yang sama dengan pemasangan bulan lalu.',
+            'File yang mengunci versi persis setiap paket (`package-lock.json`, `composer.lock`). Ia yang membuat pemasangan hari ini menghasilkan pohon yang sama dengan pemasangan bulan lalu.',
         },
         {
           term: '`npm ci` vs `npm install`',
@@ -3044,7 +3044,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Kegagalan autentikasi jarang berupa sandi yang bisa ditebak. Lebih sering ia berupa **saluran sampingan** yang memberi tahu penyerang lebih banyak daripada yang dimaksudkan, dan yang paling murah dieksploitasi adalah pesan errornya sendiri.',
+        'Kegagalan autentikasi jarang berupa password yang bisa ditebak. Lebih sering ia berupa **saluran sampingan** yang memberi tahu penyerang lebih banyak daripada yang dimaksudkan, dan yang paling murah dieksploitasi adalah pesan errornya sendiri.',
       ),
       code(
         'text',
@@ -3055,7 +3055,7 @@ export const lessons: LessonDraft[] = [
           budi@contoh.id -> {"status":404,"pesan":"Email tidak terdaftar"}
 
         Penyerang kini tahu ana@contoh.id TERDAFTAR dan budi@contoh.id tidak,
-        tanpa pernah menebak satu sandi pun.
+        tanpa pernah menebak satu password pun.
 
         Pesan seragam:
           ana@contoh.id  -> {"status":401,"pesan":"Email atau password salah"}
@@ -3063,7 +3063,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Menyeragamkan pesannya belum cukup, sebab ada saluran kedua yang tidak terlihat di badan respons, yaitu **berapa lama** server menjawab.',
+        'Menyeragamkan pesannya belum cukup, sebab ada saluran kedua yang tidak terlihat di response body, yaitu **berapa lama** server menjawab.',
       ),
       code(
         'text',
@@ -3125,7 +3125,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kunci perbaikannya ada pada kata sekali. Menghitung hash palsu pada tiap permintaan justru menambahkan kerja baru yang waktunya ikut berubah-ubah, dan pengukuran di bab ini menunjukkan selisihnya malah membesar. Karena patokannya dihitung saat proses menyala, jalur pengguna yang tidak ada dan jalur sandi yang salah mengerjakan jumlah kerja yang sama.',
+        'Kunci perbaikannya ada pada kata sekali. Menghitung hash palsu pada tiap permintaan justru menambahkan kerja baru yang waktunya ikut berubah-ubah, dan pengukuran di bab ini menunjukkan selisihnya malah membesar. Karena patokannya dihitung saat proses menyala, jalur pengguna yang tidak ada dan jalur password yang salah mengerjakan jumlah kerja yang sama.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -3163,7 +3163,7 @@ export const lessons: LessonDraft[] = [
 
         Perhatikan: hash yang lambat SUDAH menjadi pembatas alami.
         Tapi 350 tebakan per 10 detik tetap berarti 3.000 per menit,
-        dan daftar seribu sandi terpopuler habis dalam 20 detik.
+        dan daftar seribu password terpopuler habis dalam 20 detik.
         `,
       ),
       p(
@@ -3180,7 +3180,7 @@ export const lessons: LessonDraft[] = [
                      100 percobaan/jam per IP
 
         Keduanya diperlukan:
-          - hanya per akun  -> penyerang mencoba satu sandi populer
+          - hanya per akun  -> penyerang mencoba satu password populer
                                ke 10.000 akun berbeda (credential stuffing)
           - hanya per IP    -> penyerang memakai 10.000 IP berbeda
                                untuk menyerang satu akun
@@ -3193,7 +3193,7 @@ export const lessons: LessonDraft[] = [
       code(
         'ts',
         `
-        // Token setel-ulang sandi: tiga sifat yang wajib ada sekaligus.
+        // Token setel-ulang password: tiga sifat yang wajib ada sekaligus.
         async function buatTokenSetelUlang(penggunaId: number) {
           const mentah = crypto.randomBytes(32).toString('base64url');   // 1. acak kriptografis
           await db.simpanToken({
@@ -3204,7 +3204,7 @@ export const lessons: LessonDraft[] = [
             kedaluwarsa: Date.now() + 15 * 60 * 1000,                    // 3. berumur pendek
             terpakai: false,
           });
-          return mentah;   // hanya ini yang dikirim lewat surel
+          return mentah;   // hanya ini yang dikirim lewat email
         }
 
         // Dan saat dipakai: tandai terpakai DI DALAM transaksi yang sama,
@@ -3212,7 +3212,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Ketiga sifat itu menutup lubang yang berbeda, dan menghilangkan satu saja membatalkan dua lainnya. Acak kriptografis menutup tebakan, menyimpan hash menutup akibat bocornya basis data, dan umur pendek menutup token lama yang tertinggal di kotak surel. Penandaan terpakai di dalam transaksi yang sama menutup yang keempat, yaitu dua permintaan yang tiba bersamaan dan sama-sama lolos.',
+        'Ketiga sifat itu menutup lubang yang berbeda, dan menghilangkan satu saja membatalkan dua lainnya. Acak kriptografis menutup tebakan, menyimpan hash menutup akibat bocornya basis data, dan umur pendek menutup token lama yang tertinggal di kotak email. Penandaan terpakai di dalam transaksi yang sama menutup yang keempat, yaitu dua permintaan yang tiba bersamaan dan sama-sama lolos.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -3225,7 +3225,7 @@ export const lessons: LessonDraft[] = [
           [
             'Membedakan "email tidak terdaftar" dan "password salah"',
             'Pengguna jadi tahu masalahnya',
-            'Diukur, itu memberi penyerang daftar email yang terdaftar tanpa menebak satu sandi pun',
+            'Diukur, itu memberi penyerang daftar email yang terdaftar tanpa menebak satu password pun',
           ],
           [
             'Menyeragamkan pesan lalu menganggapnya selesai',
@@ -3245,7 +3245,7 @@ export const lessons: LessonDraft[] = [
           [
             'Membatasi laju hanya per akun',
             'Yang diserang kan akunnya',
-            'Credential stuffing mencoba satu sandi ke ribuan akun. Batasi per IP juga',
+            'Credential stuffing mencoba satu password ke ribuan akun. Batasi per IP juga',
           ],
           [
             'Menyimpan token setel-ulang apa adanya di basis data',
@@ -3582,12 +3582,12 @@ export const lessons: LessonDraft[] = [
         jalur pilihan penyerang.
 
         Di aplikasi sungguhan, kelas seperti ini ada di mana-mana:
-        pembersih berkas sementara, penulis cache, pengirim log.
+        pembersih file sementara, penulis cache, pengirim log.
         Rangkaiannya punya nama sendiri: gadget chain.
         `,
         {
           caption:
-            'Kerentanannya bukan pada kelas Berkas. Kelas itu benar. Kerentanannya pada siapa yang boleh memilih kelas.',
+            'Kerentanannya bukan pada kelas File. Kelas itu benar. Kerentanannya pada siapa yang boleh memilih kelas.',
         },
       ),
       code(
@@ -3595,8 +3595,8 @@ export const lessons: LessonDraft[] = [
         `
         // Bila format asli benar-benar tidak bisa dihindari, batasi kelasnya.
         $aman = unserialize($data, ['allowed_classes' => ['Sesi']]);
-        // Diuji: payload Berkas menjadi __PHP_Incomplete_Class,
-        //        dan __destruct kelas Berkas TIDAK berjalan.
+        // Diuji: payload File menjadi __PHP_Incomplete_Class,
+        //        dan __destruct kelas File TIDAK berjalan.
 
         // Yang jauh lebih baik: pakai format yang tidak bisa membangkitkan
         // objek apa pun.
@@ -3630,7 +3630,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Sisi kedua dari kategori ini adalah integritas rantai pembangunan, dan di sinilah lockfile berhenti menjadi berkas yang mengganggu dan mulai menjadi kontrol keamanan.',
+        'Sisi kedua dari kategori ini adalah integritas rantai pembangunan, dan di sinilah lockfile berhenti menjadi file yang mengganggu dan mulai menjadi kontrol keamanan.',
       ),
       code(
         'text',
@@ -3662,7 +3662,7 @@ export const lessons: LessonDraft[] = [
            <script src="https://cdn.contoh.com/paket.js"
                    integrity="sha384-oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/uxy9rx7HNQlGYl1kPzQho1wx4JwY8wC"
                    crossorigin="anonymous"></script>
-           -> peramban MENOLAK menjalankannya bila isinya berubah
+           -> browser MENOLAK menjalankannya bila isinya berubah
 
         2. Pembaruan otomatis tanpa verifikasi tanda tangan
            -> saluran pembaruan adalah jalur masuk paling langsung
@@ -3704,7 +3704,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memuat skrip dari CDN tanpa `integrity`',
             'CDN-nya besar dan terpercaya',
-            'Satu CDN yang dibajak menjalankan kode apa pun di halamanmu. `integrity` membuat peramban menolaknya',
+            'Satu CDN yang dibajak menjalankan kode apa pun di halamanmu. `integrity` membuat browser menolaknya',
           ],
           [
             'Mempercayai pesan dari antrean internal',
@@ -3785,12 +3785,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'sentralisasi log',
           meaning:
-            'Mengirim log keluar dari instance yang menghasilkannya. Penyerang yang menguasai satu server bisa menghapus berkas log lokal — tapi tidak bisa menarik kembali yang sudah terkirim.',
+            'Mengirim log keluar dari instance yang menghasilkannya. Penyerang yang menguasai satu server bisa menghapus file log lokal — tapi tidak bisa menarik kembali yang sudah terkirim.',
         },
         {
           term: 'stdout sebagai keluaran log',
           meaning:
-            'Aplikasi menulis ke keluaran standar dan **lingkungan** yang mengumpulkannya. Ini praktik Twelve-Factor: aplikasi tidak mengurus rotasi berkas dan tujuan penyimpanan.',
+            'Aplikasi menulis ke keluaran standar dan **lingkungan** yang mengumpulkannya. Ini praktik Twelve-Factor: aplikasi tidak mengurus rotasi file dan tujuan penyimpanan.',
         },
         {
           term: 'alert',
@@ -3883,7 +3883,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan perintahnya sengaja **polos** — tidak ada pengalihan ke berkas, tidak ada konfigurasi rotasi. Aplikasinya hanya menulis ke stdout, dan lingkungan yang menangkapnya: Docker, systemd, atau agen pengumpul milik penyedia hosting. Ini prinsip 12-Factor dari sub-bab 1.7, tetapi di konteks keamanan ia punya alasan tambahan yang lebih penting.',
+        'Perhatikan perintahnya sengaja **polos** — tidak ada pengalihan ke file, tidak ada konfigurasi rotasi. Aplikasinya hanya menulis ke stdout, dan lingkungan yang menangkapnya: Docker, systemd, atau agen pengumpul milik penyedia hosting. Ini prinsip 12-Factor dari sub-bab 1.7, tetapi di konteks keamanan ia punya alasan tambahan yang lebih penting.',
       ),
       p(
         'Komentar di dalamnya menyebutkannya: **penyerang yang menguasai satu instance tidak bisa menghapus log yang sudah terkirim keluar**. Log yang hanya ada di disk instance adalah log yang bisa dihapus oleh siapa pun yang berhasil masuk ke sana — dan menghapus jejak adalah salah satu hal pertama yang dilakukan penyerang. Begitu log terkirim ke sistem terpusat, ia berada di luar jangkauan mesin yang dibobol.',
@@ -3983,7 +3983,7 @@ export const lessons: LessonDraft[] = [
            "body":{"surel":"ana@contoh.id","sandi":"RahasiaSaya123!",
                    "kartu":"4111111111111111"}}
 
-        Sandi, token, cookie sesi, dan nomor kartu kini ada di berkas
+        Password, token, cookie sesi, dan nomor kartu kini ada di file
         log yang dibaca lebih banyak orang daripada basis datamu,
         disalin ke layanan pemantauan, dan disimpan berbulan-bulan.
         `,
@@ -4082,7 +4082,7 @@ export const lessons: LessonDraft[] = [
           - lonjakan 403 dari satu pengguna, dari 0 menjadi 900
           - permintaan berisi "../", "UNION SELECT", "169.254.169.254"
           - job latar yang berhenti sama sekali tiga hari lalu
-          - ukuran berkas log yang turun drastis
+          - ukuran file log yang turun drastis
 
         Yang terakhir sering justru tanda paling serius: log yang
         MENGECIL bisa berarti seseorang menghapus jejaknya.
@@ -4112,7 +4112,7 @@ export const lessons: LessonDraft[] = [
       code(
         'ts',
         `
-        // Penanda korelasi: satu id yang ikut ke SELURUH lapisan.
+        // Correlation ID: satu id yang ikut ke SELURUH lapisan.
         // Tanpa ini, satu permintaan yang melewati empat layanan
         // meninggalkan empat baris log yang tidak bisa disambungkan.
         app.use((req, res, next) => {
@@ -4140,9 +4140,9 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Mencatat seluruh badan permintaan',
+            'Mencatat seluruh request body',
             'Biar lengkap kalau perlu debug',
-            'Diukur, sandi, token, cookie, dan nomor kartu ikut masuk ke berkas yang dibaca banyak orang',
+            'Diukur, password, token, cookie, dan nomor kartu ikut masuk ke file yang dibaca banyak orang',
           ],
           [
             'Menganggap redaksi berbasis kunci sudah menjamin',
@@ -4232,7 +4232,7 @@ export const lessons: LessonDraft[] = [
       {
         term: 'skema URL',
         meaning:
-          'Bagian sebelum `://`. Selain `http:` dan `https:`, ada `file:`, `gopher:`, dan `ftp:` yang bisa dipakai membaca berkas lokal — karena itu skema wajib di-allow-list.',
+          'Bagian sebelum `://`. Selain `http:` dan `https:`, ada `file:`, `gopher:`, dan `ftp:` yang bisa dipakai membaca file lokal — karena itu skema wajib di-allow-list.',
       },
       {
         term: 'redirect',
@@ -4270,7 +4270,7 @@ export const lessons: LessonDraft[] = [
     ul(
       '"Impor dari URL" — gambar, dokumen, umpan RSS.',
       'Webhook yang alamatnya ditentukan pengguna.',
-      'Pratinjau tautan yang mengambil metadata halaman.',
+      'Pratinjau link yang mengambil metadata halaman.',
       'Proxy gambar dan pembuat thumbnail.',
       'Konverter HTML ke PDF yang memuat sumber daya eksternal.',
       'Integrasi yang endpoint-nya bisa dikonfigurasi pengguna.',
@@ -4290,7 +4290,7 @@ export const lessons: LessonDraft[] = [
           http://localhost:6379          Redis tanpa autentikasi
           http://localhost:9200          Elasticsearch
           http://10.0.0.5/admin          panel internal
-          file:///etc/passwd             berkas lokal
+          file:///etc/passwd             file lokal
           http://localhost:3000/api/admin  API-mu sendiri, dari dalam
         `,
     ),
@@ -4377,12 +4377,12 @@ export const lessons: LessonDraft[] = [
 
     h2('Kalau URL sepenuhnya bebas'),
     p(
-      'Untuk fitur yang memang harus mengambil URL apa pun (pratinjau tautan, crawler), jalankan pengambilannya di **layanan terpisah** yang berada di jaringan terisolasi tanpa akses ke database, rahasia, maupun layanan internal. Dengan begitu, SSRF di sana tidak mendapat apa-apa.',
+      'Untuk fitur yang memang harus mengambil URL apa pun (pratinjau link, crawler), jalankan pengambilannya di **layanan terpisah** yang berada di jaringan terisolasi tanpa akses ke database, rahasia, maupun layanan internal. Dengan begitu, SSRF di sana tidak mendapat apa-apa.',
     ),
 
     h2('Studi kasus di project nyata'),
     p(
-      'SSRF muncul di fitur yang terdengar tidak berbahaya sama sekali, misalnya "impor dari URL", pratinjau tautan, pengambil gambar profil, pembuat PDF, atau webhook yang alamatnya ditentukan pengguna. Semuanya punya bentuk yang sama, yaitu servermu mengambil alamat pilihan orang lain.',
+      'SSRF muncul di fitur yang terdengar tidak berbahaya sama sekali, misalnya "impor dari URL", pratinjau link, pengambil gambar profil, pembuat PDF, atau webhook yang alamatnya ditentukan pengguna. Semuanya punya bentuk yang sama, yaitu servermu mengambil alamat pilihan orang lain.',
     ),
     p(
       'Pertahanan pertama yang hampir selalu ditulis adalah daftar tolak berbasis teks, dan itu bisa diuji.',
@@ -4568,7 +4568,7 @@ export const lessons: LessonDraft[] = [
         [
           'Membiarkan skema apa pun diterima',
           'Penggunanya kan memasukkan alamat web',
-          '`file://`, `gopher://`, dan `dict://` membaca berkas lokal dan berbicara ke Redis atau Memcached',
+          '`file://`, `gopher://`, dan `dict://` membaca file lokal dan berbicara ke Redis atau Memcached',
         ],
       ],
     ),
@@ -4618,7 +4618,7 @@ export const lessons: LessonDraft[] = [
         {
           term: '`.env`',
           meaning:
-            'Berkas berisi variabel environment untuk pengembangan lokal. Ia **wajib** di-gitignore; yang boleh masuk repo hanya `.env.example` dengan nilai kosong.',
+            'File berisi variabel environment untuk pengembangan lokal. Ia **wajib** di-gitignore; yang boleh masuk repo hanya `.env.example` dengan nilai kosong.',
         },
         {
           term: '`.env.example`',
@@ -4675,7 +4675,7 @@ export const lessons: LessonDraft[] = [
       h2('Aturan dasar'),
       ol(
         'Rahasia **tidak pernah** ditulis di source code.',
-        '`.env` dan berkas kunci di-gitignore; hanya `.env.example` dengan placeholder **kosong**.',
+        '`.env` dan file kunci di-gitignore; hanya `.env.example` dengan placeholder **kosong**.',
         'Rahasia tidak pernah di-log, termasuk di level debug.',
         'Rahasia tidak pernah dibakukan ke dalam image container atau bundle klien.',
         'Rahasia yang **pernah** ter-commit dianggap bocor — rotasi, jangan hanya hapus riwayatnya.',
@@ -4700,7 +4700,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Prefiks `NEXT_PUBLIC_` dan `VITE_` bukan sekadar konvensi penamaan — keduanya **instruksi kepada bundler**. Saat build, nilainya disalin langsung ke dalam JavaScript yang diunduh browser, jadi ia bukan lagi variabel yang dibaca saat berjalan melainkan teks yang tertanam di berkas. Siapa pun bisa menemukannya dengan membuka DevTools dan mencari di berkas bundle.',
+        'Prefiks `NEXT_PUBLIC_` dan `VITE_` bukan sekadar konvensi penamaan — keduanya **instruksi kepada bundler**. Saat build, nilainya disalin langsung ke dalam JavaScript yang diunduh browser, jadi ia bukan lagi variabel yang dibaca saat berjalan melainkan teks yang tertanam di file. Siapa pun bisa menemukannya dengan membuka DevTools dan mencari di file bundle.',
       ),
       p(
         'Perhatikan dua contoh publik di atas memang **layak** publik: alamat situs dan alamat API akan terlihat di setiap permintaan jaringan, jadi tidak ada yang disembunyikan. Itulah pemakaian prefiks yang benar — untuk konfigurasi yang kebetulan dibutuhkan browser, bukan untuk rahasia yang ingin kamu jangkau dari sana.',
@@ -4770,14 +4770,14 @@ export const lessons: LessonDraft[] = [
         'Tetapi hook lokal bisa dilewati: `git commit --no-verify` melewatinya, dan mesin yang belum menjalankan `npm install` tidak punya hook-nya sama sekali. Karena itu pemindaian di CI ada sebagai jaring kedua — ia berjalan di server dan tidak bisa dilewati siapa pun. Perhatikan komentar "gagalkan CI kalau ada yang terdeteksi": pemindai yang hanya memberi peringatan akan diabaikan pada temuan kelima.',
       ),
       p(
-        'Perhatikan pula opsi `--secretlintignore .gitignore` pada hook. Tanpa itu, pemindainya akan memeriksa berkas `.env` lokalmu yang **memang** berisi rahasia sungguhan dan gagal setiap kali — lalu orang mematikan hook-nya. Menghormati `.gitignore` membuat pemindai fokus pada apa yang benar-benar akan ter-commit.',
+        'Perhatikan pula opsi `--secretlintignore .gitignore` pada hook. Tanpa itu, pemindainya akan memeriksa file `.env` lokalmu yang **memang** berisi rahasia sungguhan dan gagal setiap kali — lalu orang mematikan hook-nya. Menghormati `.gitignore` membuat pemindai fokus pada apa yang benar-benar akan ter-commit.',
       ),
 
       h2('Vault untuk produksi'),
       table(
         ['Cara', 'Kapan pantas'],
         [
-          ['Berkas `.env`', 'Pengembangan lokal saja'],
+          ['File `.env`', 'Pengembangan lokal saja'],
           ['Environment dari platform', 'Baik — disuntikkan saat deploy'],
           ['Secrets manager (Vault, AWS SM)', '**Terbaik** — audit, rotasi, akses terkontrol'],
           ['Rahasia di image container', '**Tidak pernah**'],
@@ -4796,10 +4796,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kedua baris salah dengan cara yang berbeda tetapi berakhir sama. `ENV` menanam nilainya sebagai **metadata image** — siapa pun bisa membacanya dengan `docker inspect`, tanpa perlu menjalankan container-nya. `COPY .env .env` menyalin berkasnya ke dalam sistem berkas image, tempat ia bisa diekstrak dengan membongkar layer-nya.',
+        'Kedua baris salah dengan cara yang berbeda tetapi berakhir sama. `ENV` menanam nilainya sebagai **metadata image** — siapa pun bisa membacanya dengan `docker inspect`, tanpa perlu menjalankan container-nya. `COPY .env .env` menyalin file-nya ke dalam file system image, tempat ia bisa diekstrak dengan membongkar layer-nya.',
       ),
       p(
-        'Komentar terakhir menandai bagian yang paling sering disalahpahami: menambahkan `RUN rm .env` di baris berikutnya **tidak menghapusnya**. Image Docker tersusun dari layer bertumpuk, dan setiap layer menyimpan perubahannya sendiri secara permanen. Layer yang menghapus berkas hanya menandainya tidak terlihat di lapisan atas; isinya tetap utuh di layer sebelumnya dan bisa dibaca dengan menarik layer itu sendiri.',
+        'Komentar terakhir menandai bagian yang paling sering disalahpahami: menambahkan `RUN rm .env` di baris berikutnya **tidak menghapusnya**. Image Docker tersusun dari layer bertumpuk, dan setiap layer menyimpan perubahannya sendiri secara permanen. Layer yang menghapus file hanya menandainya tidak terlihat di lapisan atas; isinya tetap utuh di layer sebelumnya dan bisa dibaca dengan menarik layer itu sendiri.',
       ),
       p(
         'Konsekuensinya sama persis dengan rahasia yang pernah masuk git: begitu image-nya pernah di-push ke registry, rahasianya harus **dirotasi**, bukan sekadar dibangun ulang tanpanya. Yang benar adalah menyuntikkan rahasia **saat menjalankan** container — lewat variabel environment dari platform, atau lewat secrets manager yang dibaca aplikasi saat boot.',
@@ -4807,7 +4807,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Layer image bersifat permanen',
-        'Menghapus berkas di layer berikutnya **tidak** menghapusnya dari image — ia masih ada di layer sebelumnya dan bisa diekstrak. Rahasia yang pernah masuk image harus dianggap bocor, sama seperti yang pernah masuk git.',
+        'Menghapus file di layer berikutnya **tidak** menghapusnya dari image — ia masih ada di layer sebelumnya dan bisa diekstrak. Rahasia yang pernah masuk image harus dianggap bocor, sama seperti yang pernah masuk git.',
       ),
 
       h2('Rotasi'),
@@ -4823,19 +4823,19 @@ export const lessons: LessonDraft[] = [
         'ts',
         `
         // src/lib/db.ts
-        import 'server-only';   // build GAGAL kalau berkas ini terimpor komponen klien
+        import 'server-only';   // build GAGAL kalau file ini terimpor komponen klien
 
         export const db = buatKoneksi(env.DATABASE_URL);
         `,
       ),
       p(
-        "Satu baris `import 'server-only'` mengubah kesepakatan tim menjadi **pertahanan waktu-kompilasi**. Paketnya sendiri tidak melakukan apa-apa saat berjalan; ia dirancang agar **gagal di-resolve** dalam konteks bundle klien, sehingga build berhenti dengan pesan jelas begitu ada Client Component yang mengimpor berkas ini — entah langsung, atau lewat rantai impor sepanjang lima berkas.",
+        "Satu baris `import 'server-only'` mengubah kesepakatan tim menjadi **pertahanan waktu-kompilasi**. Paketnya sendiri tidak melakukan apa-apa saat berjalan; ia dirancang agar **gagal di-resolve** dalam konteks bundle klien, sehingga build berhenti dengan pesan jelas begitu ada Client Component yang mengimpor file ini — entah langsung, atau lewat rantai impor sepanjang lima file.",
       ),
       p(
-        'Tanpa itu, kebocorannya **tidak bergejala sama sekali**. Bundler dengan patuh menyertakan modul yang diminta, dan `env.DATABASE_URL` ikut ke berkas JavaScript yang diunduh browser. Aplikasinya tetap berjalan normal, tidak ada error, tidak ada peringatan — kredensial databasemu hanya diam-diam terbit ke setiap pengunjung.',
+        'Tanpa itu, kebocorannya **tidak bergejala sama sekali**. Bundler dengan patuh menyertakan modul yang diminta, dan `env.DATABASE_URL` ikut ke file JavaScript yang diunduh browser. Aplikasinya tetap berjalan normal, tidak ada error, tidak ada peringatan — kredensial databasemu hanya diam-diam terbit ke setiap pengunjung.',
       ),
       p(
-        'Pasang di setiap modul yang menyentuh rahasia atau koneksi: `lib/db.ts`, `lib/redis.ts`, `config/env.ts`, dan berkas yang memuat kunci penandatangan. Project ini memakai pendekatan yang sama untuk masalah berbeda — `client-bundle-boundary.test.ts` menjaga agar kurikulum tidak terimpor Client Component, karena kebocoran itu juga tidak terlihat di UI dan hanya membengkakkan bundle pembaca.',
+        'Pasang di setiap modul yang menyentuh rahasia atau koneksi: `lib/db.ts`, `lib/redis.ts`, `config/env.ts`, dan file yang memuat signing key. Project ini memakai pendekatan yang sama untuk masalah berbeda — `client-bundle-boundary.test.ts` menjaga agar kurikulum tidak terimpor Client Component, karena kebocoran itu juga tidak terlihat di UI dan hanya membengkakkan bundle pembaca.',
       ),
       callout(
         'tip',
@@ -4845,7 +4845,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Checklist'),
       ul(
-        '`.env`, `.env.local`, dan berkas kunci ada di `.gitignore`.',
+        '`.env`, `.env.local`, dan file kunci ada di `.gitignore`.',
         '`.env.example` hanya berisi placeholder kosong.',
         'Tidak ada rahasia asli di belakang prefiks publik.',
         'Tidak ada rahasia yang di-`console.log` atau masuk log.',
@@ -4861,7 +4861,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Diuji sungguhan dengan git. Berkas konfigurasi berisi kredensial
+        Diuji sungguhan dengan git. File konfigurasi berisi kredensial
         di-commit, lalu disadari salah dan dikeluarkan dari repo.
 
           git status sesudah dihapus
@@ -4878,7 +4878,7 @@ export const lessons: LessonDraft[] = [
         `,
         { caption: 'Nilai di atas sengaja dibuat palsu. Yang nyata adalah mekanismenya.' },
       ),
-      p('Dan penyerang tidak perlu tahu nama berkasnya, sebab riwayatnya bisa disisir seluruhnya.'),
+      p('Dan penyerang tidak perlu tahu nama file-nya, sebab riwayatnya bisa disisir seluruhnya.'),
       code(
         'text',
         `
@@ -4917,7 +4917,7 @@ export const lessons: LessonDraft[] = [
         'ts',
         `
         // Awalan NEXT_PUBLIC_ BUKAN penanda "boleh dipakai di komponen".
-        // Ia penanda "nilai ini AKAN ikut terkirim ke peramban", dan
+        // Ia penanda "nilai ini AKAN ikut terkirim ke browser", dan
         // nilainya ditanam ke dalam bundel saat build.
 
         const salah = process.env.NEXT_PUBLIC_STRIPE_SECRET;   // BOCOR ke semua pengunjung
@@ -5027,7 +5027,7 @@ export const lessons: LessonDraft[] = [
             'Awalan itu menandai nilai yang ditanam ke bundel klien. Pindahkan pekerjaannya ke server, bukan nilainya ke klien',
           ],
           [
-            'Membaca `process.env` tersebar di banyak berkas',
+            'Membaca `process.env` tersebar di banyak file',
             'Praktis, langsung di tempat pakainya',
             'Variabel yang hilang baru ketahuan saat permintaan pertama, sebagai error yang tidak menyebut namanya',
           ],
@@ -5044,7 +5044,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir sering muncul justru karena kebiasaan yang baik, yaitu ingin memastikan konfigurasi benar-benar terbaca. Yang perlu diubah hanya apa yang dicetak. Menuliskan daftar nama variabel yang berhasil dibaca beserta jumlahnya sudah menjawab pertanyaan itu sepenuhnya, dan tidak meninggalkan satu pun kredensial di berkas yang akan disalin ke layanan pemantauan dan disimpan berbulan-bulan.',
+        'Baris terakhir sering muncul justru karena kebiasaan yang baik, yaitu ingin memastikan konfigurasi benar-benar terbaca. Yang perlu diubah hanya apa yang dicetak. Menuliskan daftar nama variabel yang berhasil dibaca beserta jumlahnya sudah menjawab pertanyaan itu sepenuhnya, dan tidak meninggalkan satu pun kredensial di file yang akan disalin ke layanan pemantauan dan disimpan berbulan-bulan.',
       ),
       references(
         {
@@ -5175,7 +5175,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Ketiga uji ini menyerang kategori peringkat satu OWASP dari tiga arah berbeda, dan ketiganya perlu. Yang pertama menguji **akses per objek** — token Ana terhadap sumber daya milik Budi. Perhatikan daftar jalurnya melampaui baris database: berkas unggahan dan status job ekspor juga objek yang punya pemilik, dan keduanya paling sering terlewat karena tidak terasa seperti "data".',
+        'Ketiga uji ini menyerang kategori peringkat satu OWASP dari tiga arah berbeda, dan ketiganya perlu. Yang pertama menguji **akses per objek** — token Ana terhadap sumber daya milik Budi. Perhatikan daftar jalurnya melampaui baris database: file unggahan dan status job ekspor juga objek yang punya pemilik, dan keduanya paling sering terlewat karena tidak terasa seperti "data".',
       ),
       p(
         "Uji kedua menyerang **endpoint daftar**, titik buta yang dibahas di sub-bab 5.1. `jq '[.data[].penulisId] | unique'` mengambil seluruh `penulisId` dari hasil lalu membuang duplikatnya — jadi keluarannya seharusnya array berisi **satu** id saja, milik Ana. Dua id atau lebih berarti scope query-nya bocor. Ini cara memeriksa yang jauh lebih cepat daripada membaca dua puluh objek satu per satu.",
@@ -5302,7 +5302,7 @@ export const lessons: LessonDraft[] = [
           "content-security-policy|strict-transport|x-content-type|referrer-policy|x-frame|x-powered-by"
         # x-powered-by TIDAK boleh ada.
 
-        # Berkas yang seharusnya tidak terjangkau
+        # File yang seharusnya tidak terjangkau
         for f in .env .git/config package.json composer.json; do
           printf "%-20s -> %s\\n" "$f" "$(curl -s -o /dev/null -w '%{http_code}' localhost:3000/$f)"
         done
@@ -5321,7 +5321,7 @@ export const lessons: LessonDraft[] = [
         'Uji header pertama mencari enam nama sekaligus, tetapi yang keenam **berbeda maksud** dari lima lainnya. Lima yang pertama harus **ada**; `x-powered-by` harus **tidak ada** — ia mengumumkan framework beserta versinya, dan itu pengintaian gratis bagi penyerang yang mencari kerentanan yang sudah diketahui.',
       ),
       p(
-        'Dua perulangan berikutnya menguji apa yang **tidak boleh terjangkau**. Berkas `.env` yang menjawab `200` berarti document root menunjuk akar project, bukan `public/` — kebocoran total yang tidak bergejala sama sekali. Dan endpoint internal seperti `/horizon` atau `/metrics` yang menjawab `200` berarti dashboard-nya terbuka; ingat dari sub-bab 5.9, keduanya memperlihatkan payload job dan peta operasional yang sering lebih kaya daripada endpoint API mana pun.',
+        'Dua perulangan berikutnya menguji apa yang **tidak boleh terjangkau**. File `.env` yang menjawab `200` berarti document root menunjuk akar project, bukan `public/` — kebocoran total yang tidak bergejala sama sekali. Dan endpoint internal seperti `/horizon` atau `/metrics` yang menjawab `200` berarti dashboard-nya terbuka; ingat dari sub-bab 5.9, keduanya memperlihatkan payload job dan peta operasional yang sering lebih kaya daripada endpoint API mana pun.',
       ),
       p(
         'Uji CORS di akhir memakai pola yang perlu dibaca terbalik: ia **berhasil ketika `grep` tidak menemukan apa-apa**. Keluaran "menolak (benar)" berarti tidak ada header `Access-Control-Allow-Origin` untuk origin asing. Kalau yang muncul "MEMANTULKAN ORIGIN", berarti servermu memantulkan origin apa pun kembali — dan kebijakan CORS-mu sama saja tidak ada.',
@@ -5348,10 +5348,10 @@ export const lessons: LessonDraft[] = [
         "Uji pertama memeriksa hasilnya lewat `jq '.data | length'`, bukan lewat status code — dan itu disengaja. Permintaan `?per_hal=999999` akan tetap menjawab `200`; yang membuktikan batasnya ditegakkan adalah **jumlah item** yang benar-benar dikembalikan. Kalau angkanya 4.213, berarti seluruh tabel ikut terkirim dan batas atasnya tidak pernah dipasang.",
       ),
       p(
-        'Uji kedua membangun berkas 20 MB berisi huruf `a` lewat `head -c` dan `tr`, lalu mengirimkannya sebagai body. Komentar terakhir menyatakan dua hasil yang berbeda maknanya: `413` berarti batas ukuran bekerja dan permintaannya ditolak sebelum diuraikan. Yang **tidak boleh** terjadi adalah server mati atau menggantung — itu berarti body raksasa sempat masuk ke memori, dan satu permintaan seperti ini cukup untuk menjatuhkan layanan.',
+        'Uji kedua membangun file 20 MB berisi huruf `a` lewat `head -c` dan `tr`, lalu mengirimkannya sebagai body. Komentar terakhir menyatakan dua hasil yang berbeda maknanya: `413` berarti batas ukuran bekerja dan permintaannya ditolak sebelum diuraikan. Yang **tidak boleh** terjadi adalah server mati atau menggantung — itu berarti body raksasa sempat masuk ke memori, dan satu permintaan seperti ini cukup untuk menjatuhkan layanan.',
       ),
       p(
-        'Ingat dari sub-bab 2.6 bahwa setiap jalur masuk punya batasnya sendiri. Lulus uji ini pada endpoint JSON **tidak** berarti endpoint unggahan berkas ikut terlindungi — Multer punya `limits` terpisah yang perlu diuji sendiri dengan berkas besar sungguhan.',
+        'Ingat dari sub-bab 2.6 bahwa setiap jalur masuk punya batasnya sendiri. Lulus uji ini pada endpoint JSON **tidak** berarti endpoint unggahan file ikut terlindungi — Multer punya `limits` terpisah yang perlu diuji sendiri dengan file besar sungguhan.',
       ),
 
       h2('8. Dependency'),
@@ -5367,7 +5367,7 @@ export const lessons: LessonDraft[] = [
         'Tiga perintah ini menutup dua kategori OWASP sekaligus. Dua yang pertama memeriksa **dependency rentan**, dengan opsi yang membuat hasilnya bisa ditindaklanjuti: `--production` membuang temuan di `devDependencies` yang tidak terekspos ke pengguna, dan `--audit-level=high` menetapkan ambang yang memang layak menghentikan rilis.',
       ),
       p(
-        'Perintah ketiga memeriksa **rahasia yang bocor**, dan opsi `--no-git` di sana penting. Tanpanya, `gitleaks` hanya menyisir riwayat commit; dengan `--no-git`, ia memeriksa berkas yang benar-benar ada di direktori kerja — termasuk berkas yang belum ter-commit, hasil build, dan berkas konfigurasi yang tersalin ke tempat yang tidak seharusnya. Keduanya berguna, dan menjalankan yang ini melengkapi pemindai riwayat yang sudah berjalan di CI.',
+        'Perintah ketiga memeriksa **rahasia yang bocor**, dan opsi `--no-git` di sana penting. Tanpanya, `gitleaks` hanya menyisir riwayat commit; dengan `--no-git`, ia memeriksa file yang benar-benar ada di direktori kerja — termasuk file yang belum ter-commit, hasil build, dan file konfigurasi yang tersalin ke tempat yang tidak seharusnya. Keduanya berguna, dan menjalankan yang ini melengkapi pemindai riwayat yang sudah berjalan di CI.',
       ),
 
       h2('Menuliskan temuan'),
@@ -5392,7 +5392,7 @@ export const lessons: LessonDraft[] = [
         [ ] Tidak ada Content-Security-Policy
 
         DITERIMA SECARA SADAR
-        [ ] Tautan berbagi bisa diteruskan siapa pun — ini memang inti fiturnya,
+        [ ] Link berbagi bisa diteruskan siapa pun — ini memang inti fiturnya,
             dinyatakan jelas di antarmuka, dan bisa dicabut pemiliknya.
         `,
       ),
@@ -5403,7 +5403,7 @@ export const lessons: LessonDraft[] = [
         'Label BERAT diberi keterangan **"tunda rilis sampai diperbaiki"**, dan itu bukan hiasan. Pembagian tingkatnya bukan soal seberapa mudah diperbaiki melainkan **seberapa besar akibatnya kalau dibiarkan** — dua butir BERAT di atas sama-sama membocorkan data pengguna lain, sementara `X-Powered-By` yang masih terkirim hanya mempermudah pengintaian. Menaruh keduanya sederet akan mengubur yang penting di antara yang sepele.',
       ),
       p(
-        'Bagian **DITERIMA SECARA SADAR** adalah yang paling sering hilang dari laporan audit, dan ketiadaannya justru berbahaya. Risiko itu tidak bisa dimitigasi tanpa membunuh fiturnya — inti berbagi tautan memang siapa pun yang memegangnya bisa membaca. Menuliskannya lengkap dengan alasan dan mitigasi yang menyertainya mengubahnya dari kelalaian menjadi keputusan yang bisa **ditinjau ulang** saat keadaan berubah, misalnya saat fitur itu nanti dipakai untuk dokumen yang jauh lebih sensitif.',
+        'Bagian **DITERIMA SECARA SADAR** adalah yang paling sering hilang dari laporan audit, dan ketiadaannya justru berbahaya. Risiko itu tidak bisa dimitigasi tanpa membunuh fiturnya — inti berbagi link memang siapa pun yang memegangnya bisa membaca. Menuliskannya lengkap dengan alasan dan mitigasi yang menyertainya mengubahnya dari kelalaian menjadi keputusan yang bisa **ditinjau ulang** saat keadaan berubah, misalnya saat fitur itu nanti dipakai untuk dokumen yang jauh lebih sensitif.',
       ),
       callout(
         'tip',
@@ -5424,7 +5424,7 @@ export const lessons: LessonDraft[] = [
         'Rate limit aktif per akun dan per IP, termasuk pada OTP dan reset password',
         'Token dicabut saat keluar, ganti password, dan perubahan peran',
         'Tidak ada hash, token, atau data sensitif di respons mana pun',
-        'Error 5xx tidak membocorkan stack trace, nama tabel, atau jalur berkas',
+        'Error 5xx tidak membocorkan stack trace, nama tabel, atau jalur file',
         'Header keamanan terpasang; `X-Powered-By` tidak ada',
         'Mode debug mati; endpoint internal dan dashboard dilindungi',
         'CORS memakai allow-list persis; origin asing benar-benar ditolak',

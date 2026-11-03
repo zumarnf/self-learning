@@ -32,7 +32,7 @@ const fondasi = defineChapter({
     'Kosakata, urutan kerja, dan aritmetika yang mengubah "penggunanya banyak" menjadi angka yang bisa ditindaklanjuti.',
   objectives: [
     'Memisahkan kebutuhan fungsional dari non-fungsional, dan menetapkan konsistensi per jenis data',
-    'Menghitung QPS, penyimpanan, bandwidth, dan jumlah mesin dengan estimasi di balik amplop',
+    'Menghitung QPS, penyimpanan, bandwidth, dan jumlah mesin dengan estimasi kasar',
     'Memakai angka latensi untuk menilai target mana yang mungkin dan mana yang tidak',
     'Menghitung ketersediaan sebuah rantai layanan, dan memakai error budget sebagai keputusan',
     'Menulis dokumen desain satu halaman yang bisa dibaca dan diperiksa orang lain',
@@ -57,7 +57,10 @@ const fondasi = defineChapter({
   //   - Naskah awal sub-bab estimasi memakai angka turunan "1 panggilan loopback ~0,2 ms".
   //     Pengukuran menunjukkan 1,69 ms, hampir sepuluh kali lebih besar. Seluruh turunan
   //     yang memakai angka itu ditulis ulang dari hasil pengukuran.
-  reviewedAt: '2026-09-14',
+  // REVISI BAHASA 2026-10-09: judul dan istilah yang diterjemahkan kata per kata (misalnya
+  //   "estimasi di balik amplop", "replika baca") diganti ke nama yang dipakai developer.
+  //   Isi teknis dan hasil eksekusi tidak berubah. Rinciannya di plans/kategori-system-design.
+  reviewedAt: '2026-10-09',
   lessons: lessonsFondasi,
   quiz: [
     q(
@@ -96,12 +99,12 @@ const fondasi = defineChapter({
       'Apa yang salah dengan menjawab "sistem kami harus konsisten kuat" untuk seluruh aplikasi sekaligus?',
       [
         'Tidak ada yang salah, itu jawaban paling aman',
-        'Jawaban itu menutup pintu bagi cache dan replika baca untuk seluruh data, padahal sebagian besar data tidak membutuhkannya',
-        'Konsistensi kuat tidak mungkin dicapai pada satu basis data',
-        'Konsistensi kuat membuat penulisan menjadi tidak atomik',
+        'Jawaban itu menutup pintu bagi cache dan read replica untuk seluruh data, padahal sebagian besar data tidak membutuhkannya',
+        'Strong consistency tidak mungkin dicapai pada satu basis data',
+        'Strong consistency membuat penulisan menjadi tidak atomik',
       ],
       1,
-      'Keputusan konsistensi diambil per jenis data. Saldo, stok, dan hak akses memang harus kuat. Jumlah suka, linimasa, dan hasil pencarian tidak, dan memaksakan konsistensi kuat di sana berarti membuang dua cara termurah menambah kapasitas tanpa mendapat apa pun sebagai gantinya.',
+      'Keputusan konsistensi diambil per jenis data. Saldo, stok, dan hak akses memang harus kuat. Jumlah suka, linimasa, dan hasil pencarian tidak, dan memaksakan strong consistency di sana berarti membuang dua cara termurah menambah kapasitas tanpa mendapat apa pun sebagai gantinya.',
     ),
   ],
   practice: {
@@ -138,7 +141,7 @@ const blokPenyusun = defineChapter({
   ],
   stackVersions: ['Nginx 1.27', 'Redis 8', 'BullMQ 5', 'Socket.IO 4'],
   // Yang BENAR-BENAR dieksekusi untuk bab ini (Node 26.5.0, PostgreSQL 16.15, dig, Chrome 149):
-  //   - penyeimbang beban: tiga backend (5 ms, 5 ms, 60 ms), 600 permintaan, 12 serentak.
+  //   - load balancer: tiga backend (5 ms, 5 ms, 60 ms), 600 permintaan, 12 serentak.
   //     round robin 200/200/200 dalam 1.354 ms; least connections 282/281/37 dalam 624 ms
   //   - consistent hashing: dari 4 ke 5 server, modulo memindahkan 80,2% kunci sementara
   //     200 vnode memindahkan 16,8%; satu server mati -> 80,2% melawan 20,3%
@@ -150,11 +153,14 @@ const blokPenyusun = defineChapter({
   //   - Consistent hashing memberi sebaran yang LEBIH BURUK daripada modulo: simpangan
   //     7,8% pada 200 vnode dan 49,8% pada 1 vnode, melawan 0,9% untuk modulo. Yang ia
   //     beli adalah kestabilan saat jumlah simpul berubah, bukan kerataan.
-  //   - Percobaan penyeimbang beban yang PERTAMA mengirim seluruh 300 permintaan sekaligus,
+  //   - Percobaan load balancer yang PERTAMA mengirim seluruh 300 permintaan sekaligus,
   //     sehingga least connections tidak punya informasi apa pun dan hasilnya 100/100/100
   //     untuk ketiga strategi, yaitu tidak menunjukkan apa-apa. Angka yang dipakai berasal
-  //     dari percobaan kedua dengan kolam pekerja terbatas.
-  reviewedAt: '2026-09-14',
+  //     dari percobaan kedua dengan worker pool terbatas.
+  // REVISI BAHASA 2026-10-09: judul dan istilah yang diterjemahkan kata per kata (misalnya
+  //   "estimasi di balik amplop", "replika baca") diganti ke nama yang dipakai developer.
+  //   Isi teknis dan hasil eksekusi tidak berubah. Rinciannya di plans/kategori-system-design.
+  reviewedAt: '2026-10-09',
   lessons: lessonsBlokPenyusun,
   quiz: [
     q(
@@ -171,7 +177,7 @@ const blokPenyusun = defineChapter({
     ),
     q(
       'sd2-q2',
-      'Sebuah kunci cache populer kedaluwarsa saat lalu lintas 1.000 QPS. Apa yang terjadi tanpa kunci pengisian?',
+      'Sebuah kunci cache populer kedaluwarsa saat lalu lintas 1.000 QPS. Apa yang terjadi tanpa locking?',
       [
         'Tidak ada, permintaan berikutnya mengisinya kembali',
         'Seribu permintaan menemukan cache kosong bersamaan lalu menjalankan query identik ke database secara serentak',
@@ -179,7 +185,7 @@ const blokPenyusun = defineChapter({
         'Load balancer mengalihkan lalu lintas ke mesin lain',
       ],
       1,
-      'Ini cache stampede. Polanya berulang tiap TTL, sehingga grafik beban database menjadi bergerigi tajam dengan jarak sebesar TTL-nya. Penutupnya adalah kunci pengisian sehingga hanya satu permintaan yang pergi ke database, atau penyegaran lebih awal sehingga tidak pernah ada kekosongan.',
+      'Ini cache stampede. Polanya berulang tiap TTL, sehingga grafik beban database menjadi bergerigi tajam dengan jarak sebesar TTL-nya. Penutupnya adalah locking sehingga hanya satu permintaan yang pergi ke database, atau penyegaran lebih awal sehingga tidak pernah ada kekosongan.',
     ),
     q(
       'sd2-q3',
@@ -229,7 +235,7 @@ const skalaData = defineChapter({
   objectives: [
     'Memilih jenis penyimpanan berdasarkan pola akses, bukan berdasarkan besarnya skala',
     'Mengenali sumber daya mana yang benar-benar habis sebelum menambah mesin',
-    'Memasang replika baca dan menangani replication lag yang menyertainya',
+    'Memasang read replica dan menangani replication lag yang menyertainya',
     'Menetapkan kebutuhan konsistensi per jenis data, dan menegakkan yang harus kuat di lapisan data',
     'Memilih shard key yang tidak menyesal, dan mengetahui apa yang hilang begitu data terbagi',
     'Memakai denormalisasi secara sadar, lengkap dengan rekonsiliasi yang menjaganya jujur',
@@ -255,7 +261,10 @@ const skalaData = defineChapter({
   //     lima dari lima. Bila pengujiannya berhenti di situ, kesimpulannya adalah bahwa
   //     read-after-write aman. Yang membalikkannya adalah mengulang percobaan yang sama
   //     di bawah beban tulis. Materinya memakai kedua hasil itu berdampingan.
-  reviewedAt: '2026-09-14',
+  // REVISI BAHASA 2026-10-09: judul dan istilah yang diterjemahkan kata per kata (misalnya
+  //   "estimasi di balik amplop", "replika baca") diganti ke nama yang dipakai developer.
+  //   Isi teknis dan hasil eksekusi tidak berubah. Rinciannya di plans/kategori-system-design.
+  reviewedAt: '2026-10-09',
   lessons: lessonsSkalaData,
   quiz: [
     q(
@@ -288,7 +297,7 @@ const skalaData = defineChapter({
       [
         'Ketika query mulai terasa lambat',
         'Ketika pembacaannya sudah terlalu banyak untuk satu mesin',
-        'Ketika laju penulisan atau ukuran datanya sendiri sudah melampaui satu mesin, sesudah index, cache, mesin lebih besar, dan replika baca semuanya habis',
+        'Ketika laju penulisan atau ukuran datanya sendiri sudah melampaui satu mesin, sesudah index, cache, mesin lebih besar, dan read replica semuanya habis',
         'Ketika tabelnya sudah melewati sepuluh juta baris',
       ],
       2,
@@ -342,21 +351,24 @@ const keandalanStudiKasus = defineChapter({
   ],
   stackVersions: ['Google SRE Book', 'Prometheus 3', 'Kubernetes 1.32', 'Redis 8', 'RFC 9110'],
   // Yang BENAR-BENAR dieksekusi untuk bab ini (Node 26.5.0, PostgreSQL 16.15, Docker 29.8.0):
-  //   - rate limiter: jendela tetap meloloskan 20 permintaan dalam 2 ms di perbatasan
-  //     jendela (dua kali batasnya), sementara jendela geser dan token bucket menahan di 10
+  //   - rate limiter: fixed window meloloskan 20 permintaan dalam 2 ms di pergantian
+  //     window (dua kali batasnya), sementara sliding window dan token bucket menahan di 10
   //   - pada beban mantap dan pada ledakan serentak, ketiganya berperilaku IDENTIK —
-  //     selisihnya hanya muncul di perbatasan jendela
+  //     selisihnya hanya muncul di pergantian window
   //   - healthcheck container: starting -> healthy, /healthz 000 -> 503 -> 200
   //   - pg_dump/pg_restore: 552 KB dalam 84 ms, pemulihan penuh 123 ms
   //   - pg_restore --data-only ke tabel tanpa primary key melipatgandakan 1.000 menjadi
   //     2.000 tanpa satu pun error, sementara ke tabel ber-primary key ia gagal
-  //   - aritmetika pemendek alamat: ruang base62, paradoks ulang tahun, proyeksi penyimpanan
+  //   - aritmetika URL shortener: ruang base62, paradoks ulang tahun, proyeksi penyimpanan
   //
   // SATU HASIL YANG SENGAJA DILAPORKAN:
   //   - Paradoks ulang tahun menunjukkan tabrakan 50% pada 7 karakter base62 sudah tercapai
   //     setelah 2,2 juta kunci acak, bukan setelah 3,5 triliun. Angka itu yang dipakai untuk
   //     menjelaskan kenapa id berurutan yang di-encode lebih aman daripada kode acak.
-  reviewedAt: '2026-09-14',
+  // REVISI BAHASA 2026-10-09: judul dan istilah yang diterjemahkan kata per kata (misalnya
+  //   "estimasi di balik amplop", "replika baca") diganti ke nama yang dipakai developer.
+  //   Isi teknis dan hasil eksekusi tidak berubah. Rinciannya di plans/kategori-system-design.
+  reviewedAt: '2026-10-09',
   lessons: lessonsKeandalanStudiKasus,
   quiz: [
     q(
@@ -385,7 +397,7 @@ const keandalanStudiKasus = defineChapter({
     ),
     q(
       'sd4-q3',
-      'Pada studi kasus pemendek alamat, kenapa kode 302 dipilih meskipun kode 301 jauh lebih ringan bagi server?',
+      'Pada studi kasus URL shortener, kenapa kode 302 dipilih meskipun kode 301 jauh lebih ringan bagi server?',
       [
         'Karena 301 tidak didukung semua browser',
         'Karena kebutuhan fungsional menuntut jumlah klik bisa dihitung, sedangkan 301 disimpan browser sehingga kunjungan berikutnya tidak pernah menyentuh server',
@@ -424,6 +436,7 @@ const keandalanStudiKasus = defineChapter({
 
 export const systemDesign = defineCategory({
   slug: 'system-design',
+  track: 'fullstack',
   order: 7,
   title: 'System Design',
   tagline: 'Dari "bisa jalan" ke "tetap jalan"',

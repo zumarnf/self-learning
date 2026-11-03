@@ -499,7 +499,7 @@ export const lessons: LessonDraft[] = [
           label: 'Truthy',
           href: 'https://developer.mozilla.org/en-US/docs/Glossary/Truthy',
           source: 'MDN',
-          note: 'Definisi resminya, dengan tautan ke daftar lengkap nilai falsy.',
+          note: 'Definisi resminya, dengan link ke daftar lengkap nilai falsy.',
         },
         {
           label: 'Nullish coalescing operator (??)',
@@ -679,7 +679,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Perhatikan `case 'sabtu':` yang badannya benar-benar **kosong**, tanpa kode apa pun di bawahnya sebelum `case 'minggu'`. Itu bukan kelalaian, melainkan pemanfaatan sengaja dari sifat \"jatuh\" yang baru saja disebut. Karena tidak ada `return` maupun `break` yang menghentikannya, `'sabtu'` meluncur turun dan menjalankan badan `case 'minggu'`. Hasilnya dua nilai berbagi satu jawaban tanpa penulisan ganda. Bedanya dengan bug fall-through terletak pada niatnya. Di sini `case`-nya sengaja dikosongkan dan ditumpuk berurutan, sedangkan bug terjadi ketika sebuah `case` **punya isi** lalu lupa diakhiri, sehingga kode `case` berikutnya ikut berjalan tanpa ada yang menyadari. Kalau kamu memang bermaksud membuatnya jatuh, biasakan menulis komentar penanda supaya pembaca berikutnya tidak mengiranya kelalaian.",
+        "Perhatikan `case 'sabtu':` yang isinya benar-benar **kosong**, tanpa kode apa pun di bawahnya sebelum `case 'minggu'`. Itu bukan kelalaian, melainkan pemanfaatan sengaja dari sifat \"jatuh\" yang baru saja disebut. Karena tidak ada `return` maupun `break` yang menghentikannya, `'sabtu'` meluncur turun dan menjalankan isi `case 'minggu'`. Hasilnya dua nilai berbagi satu jawaban tanpa penulisan ganda. Bedanya dengan bug fall-through terletak pada niatnya. Di sini `case`-nya sengaja dikosongkan dan ditumpuk berurutan, sedangkan bug terjadi ketika sebuah `case` **punya isi** lalu lupa diakhiri, sehingga kode `case` berikutnya ikut berjalan tanpa ada yang menyadari. Kalau kamu memang bermaksud membuatnya jatuh, biasakan menulis komentar penanda supaya pembaca berikutnya tidak mengiranya kelalaian.",
       ),
       callout(
         'tip',
@@ -814,7 +814,7 @@ export const lessons: LessonDraft[] = [
         { caption: '`else` tidak menempel langsung pada penutup `if`-nya.' },
       ),
       p(
-        '`else` harus berada tepat setelah kurung kurawal penutup blok `if`, tanpa pernyataan apa pun di antaranya. Karena ini `SyntaxError`, seluruh berkas gagal dijalankan bukan hanya baris ini, jadi kalau tiba-tiba tidak ada satu pun kode di berkas itu yang bekerja, periksa dulu apakah ada kesalahan penulisan seperti ini. Editor biasanya sudah menandainya dengan garis merah sebelum kamu menyimpan.',
+        '`else` harus berada tepat setelah kurung kurawal penutup blok `if`, tanpa pernyataan apa pun di antaranya. Karena ini `SyntaxError`, seluruh file gagal dijalankan bukan hanya baris ini, jadi kalau tiba-tiba tidak ada satu pun kode di file itu yang bekerja, periksa dulu apakah ada kesalahan penulisan seperti ini. Editor biasanya sudah menandainya dengan garis merah sebelum kamu menyimpan.',
       ),
       code(
         'text',
@@ -893,7 +893,7 @@ export const lessons: LessonDraft[] = [
           [
             'Membungkus seluruh isi fungsi dalam satu `if` besar',
             'Terlihat seperti melindungi seluruh isi sekaligus',
-            'Seluruh badan fungsi menjorok satu tingkat dan penolakannya tersembunyi di `else` paling bawah. Balik syaratnya lalu keluar lebih awal',
+            'Seluruh isi fungsi menjorok satu tingkat dan penolakannya tersembunyi di `else` paling bawah. Balik syaratnya lalu keluar lebih awal',
           ],
           [
             'Menulis `if (sah === true)`',
@@ -911,7 +911,7 @@ export const lessons: LessonDraft[] = [
             'Nilai baru yang muncul kemudian tidak tertangani, dan fungsinya diam-diam mengembalikan `undefined`',
           ],
           [
-            'Menyalin badan `if` dan `else` yang isinya hampir sama',
+            'Menyalin isi `if` dan `else` yang isinya hampir sama',
             'Menyalin lebih cepat daripada memikirkan strukturnya',
             'Perbaikan nanti hanya diterapkan di satu sisi. Pisahkan bagian yang berbeda saja, lalu jalankan bagian yang sama sekali',
           ],
@@ -1119,7 +1119,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bedanya dengan `for` terletak pada **siapa yang bertanggung jawab menghentikan loop**. Pada `for`, penghitungnya ditulis di satu baris bersama kondisi dan kenaikannya, sehingga sulit terlupakan. Pada `while`, kondisinya di atas tetapi yang mengubahnya ada di dalam badan, dan baris `sisa--` itulah satu-satunya hal yang membuat loop ini berakhir. Hapus baris itu, maka `sisa` selamanya bernilai `3`, kondisinya selamanya `true`, dan halaman membeku. Karena itu `while` paling cocok dipakai justru ketika **jumlah putarannya tidak diketahui di awal**, misalnya memproses antrean sampai habis atau mencoba sampai berhasil. Blok kedua menunjukkan varian `do...while`, yang kondisinya diperiksa **setelah** badan dijalankan sehingga isinya dijamin berjalan minimal sekali. Contoh itu pas untuk kasusnya, sebab kamu harus bertanya lebih dulu sebelum bisa menilai jawabannya kosong atau tidak.',
+        'Bedanya dengan `for` terletak pada **siapa yang bertanggung jawab menghentikan loop**. Pada `for`, penghitungnya ditulis di satu baris bersama kondisi dan kenaikannya, sehingga sulit terlupakan. Pada `while`, kondisinya di atas tetapi yang mengubahnya ada di dalam isi, dan baris `sisa--` itulah satu-satunya hal yang membuat loop ini berakhir. Hapus baris itu, maka `sisa` selamanya bernilai `3`, kondisinya selamanya `true`, dan halaman membeku. Karena itu `while` paling cocok dipakai justru ketika **jumlah putarannya tidak diketahui di awal**, misalnya memproses antrean sampai habis atau mencoba sampai berhasil. Blok kedua menunjukkan varian `do...while`, yang kondisinya diperiksa **setelah** isi dijalankan sehingga isinya dijamin berjalan minimal sekali. Contoh itu pas untuk kasusnya, sebab kamu harus bertanya lebih dulu sebelum bisa menilai jawabannya kosong atau tidak.',
       ),
       callout(
         'danger',
@@ -1539,12 +1539,12 @@ export const lessons: LessonDraft[] = [
         (a) => { return a * 2; }; // dengan kurawal, 'return' wajib ditulis
 
         // Mengembalikan object literal butuh kurung tambahan,
-        // kalau tidak, { } dibaca sebagai badan fungsi:
+        // kalau tidak, { } dibaca sebagai isi fungsi:
         () => ({ nama: 'Zum' });
         `,
       ),
       p(
-        "Aturan pembeda seluruh contoh di atas cuma satu, yaitu **ada tidaknya kurung kurawal setelah tanda panah**. Tanpa kurawal, apa pun yang ditulis setelah `=>` otomatis menjadi return value, dan itulah yang disebut *return implisit*, sehingga `(a, b) => a + b` tidak perlu menulis `return`. Begitu kurawal dipasang, kamu sedang membuka **badan fungsi** yang bisa memuat beberapa baris, dan JavaScript berhenti menebak, sehingga tanpa `return` yang ditulis sendiri hasilnya `undefined`. Baris terakhir adalah tempat kedua aturan itu bertabrakan. Karena `{` sudah punya arti \"mulai badan fungsi\", menulis `() => { nama: 'Zum' }` tidak menghasilkan object, karena JavaScript membacanya sebagai badan fungsi kosong. Membungkusnya dengan kurung biasa, `({ nama: 'Zum' })`, memaksa `{` dibaca sebagai awal object. Inilah penyebab paling umum sebuah `map` mengembalikan array berisi `undefined`.",
+        "Aturan pembeda seluruh contoh di atas cuma satu, yaitu **ada tidaknya kurung kurawal setelah tanda panah**. Tanpa kurawal, apa pun yang ditulis setelah `=>` otomatis menjadi return value, dan itulah yang disebut *return implisit*, sehingga `(a, b) => a + b` tidak perlu menulis `return`. Begitu kurawal dipasang, kamu sedang membuka **isi fungsi** yang bisa memuat beberapa baris, dan JavaScript berhenti menebak, sehingga tanpa `return` yang ditulis sendiri hasilnya `undefined`. Baris terakhir adalah tempat kedua aturan itu bertabrakan. Karena `{` sudah punya arti \"mulai isi fungsi\", menulis `() => { nama: 'Zum' }` tidak menghasilkan object, karena JavaScript membacanya sebagai isi fungsi kosong. Membungkusnya dengan kurung biasa, `({ nama: 'Zum' })`, memaksa `{` dibaca sebagai awal object. Inilah penyebab paling umum sebuah `map` mengembalikan array berisi `undefined`.",
       ),
       callout(
         'info',
@@ -1598,7 +1598,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kedua fungsi itu memperlihatkan hal yang sama dari dua arah, yaitu **setiap fungsi di JavaScript selalu mengembalikan sesuatu**, dan bila kamu tidak menyebutkan apa, yang dikembalikan adalah `undefined`. Tidak ada konsep "fungsi tanpa return value" seperti di sebagian bahasa lain. Ini penting karena `undefined` tidak menimbulkan error saat itu juga. Ia diam saja, ikut mengalir ke variabel berikutnya, dan baru meledak beberapa baris kemudian di tempat yang sama sekali tidak berhubungan dengan sumber masalahnya. Gejala yang paling sering muncul persis seperti yang disebut di bagian `map` tadi, yaitu sebuah fungsi yang badannya memakai kurawal tapi lupa `return`, lalu menghasilkan array penuh `undefined` tanpa satu pun pesan kesalahan.',
+        'Kedua fungsi itu memperlihatkan hal yang sama dari dua arah, yaitu **setiap fungsi di JavaScript selalu mengembalikan sesuatu**, dan bila kamu tidak menyebutkan apa, yang dikembalikan adalah `undefined`. Tidak ada konsep "fungsi tanpa return value" seperti di sebagian bahasa lain. Ini penting karena `undefined` tidak menimbulkan error saat itu juga. Ia diam saja, ikut mengalir ke variabel berikutnya, dan baru meledak beberapa baris kemudian di tempat yang sama sekali tidak berhubungan dengan sumber masalahnya. Gejala yang paling sering muncul persis seperti yang disebut di bagian `map` tadi, yaitu sebuah fungsi yang isinya memakai kurawal tapi lupa `return`, lalu menghasilkan array penuh `undefined` tanpa satu pun pesan kesalahan.',
       ),
       callout(
         'danger',
@@ -1690,7 +1690,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/pemformat.js' },
       ),
       p(
-        'Fungsi ini disebut factory, yaitu fungsi yang tugasnya membuat sesuatu lalu mengembalikannya. Yang membuat pola ini berguna adalah ketiga objek `Intl` dibuat sekali di dalam badan fungsi, lalu dipakai berkali-kali oleh ketiga fungsi kecil yang dikembalikan. Ketiga fungsi kecil itu tetap bisa mengakses `uang` dan `tanggal` bahkan setelah `buatPemformat` selesai berjalan, dan kemampuan itulah yang dibahas tuntas di Sub-bab 1.13 dengan nama closure.',
+        'Fungsi ini disebut factory, yaitu fungsi yang tugasnya membuat sesuatu lalu mengembalikannya. Yang membuat pola ini berguna adalah ketiga objek `Intl` dibuat sekali di dalam isi fungsi, lalu dipakai berkali-kali oleh ketiga fungsi kecil yang dikembalikan. Ketiga fungsi kecil itu tetap bisa mengakses `uang` dan `tanggal` bahkan setelah `buatPemformat` selesai berjalan, dan kemampuan itulah yang dibahas tuntas di Sub-bab 1.13 dengan nama closure.',
       ),
       p(
         "Perhatikan parameter `{ lokal = 'id-ID', mataUang = 'IDR' } = {}` di baris pertama. Dua nilai bawaan di dalam kurung kurawal membuat pemanggil boleh mengisi salah satu saja. Tanda `= {}` di luarnya membuat `buatPemformat()` tanpa argumen tetap bekerja. Karena itu satu fungsi yang sama bisa dipakai untuk versi Indonesia maupun versi berbahasa Inggris, cukup dengan `buatPemformat({ lokal: 'en-US', mataUang: 'USD' })`.",
@@ -1714,7 +1714,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kedua fungsi menghitung hal yang sama, dan yang membedakan hanya dari mana tarif pajaknya datang. `tidakMurni` membaca variabel di luar dirinya, sehingga hasilnya bisa berubah tanpa satu pun argumennya berubah. Kalau nanti ada bug yang menyebutkan angka pajaknya salah, kamu harus menelusuri seluruh berkas untuk mencari siapa yang mengubah `pajak`. `murni` tidak punya masalah itu, sebab seluruh yang ia butuhkan tertulis di daftar parameternya.',
+        'Kedua fungsi menghitung hal yang sama, dan yang membedakan hanya dari mana tarif pajaknya datang. `tidakMurni` membaca variabel di luar dirinya, sehingga hasilnya bisa berubah tanpa satu pun argumennya berubah. Kalau nanti ada bug yang menyebutkan angka pajaknya salah, kamu harus menelusuri seluruh file untuk mencari siapa yang mengubah `pajak`. `murni` tidak punya masalah itu, sebab seluruh yang ia butuhkan tertulis di daftar parameternya.',
       ),
       p(
         'Sisi praktis yang paling langsung terasa adalah pengujian. Menguji `murni` cukup memanggilnya dan membandingkan hasilnya. Menguji `tidakMurni` menuntut kamu menyiapkan nilai variabel luarnya lebih dulu, dan mengembalikannya sesudahnya supaya test berikutnya tidak terpengaruh. Angka `111000.00000000001` di keluaran juga sekaligus mengingatkan kembali pada pembahasan pecahan di Sub-bab 1.3, dan itu alasan lain kenapa uang sebaiknya disimpan sebagai bilangan bulat.',
@@ -1735,7 +1735,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Nama yang dipanggil ada, tapi isinya bukan fungsi.' },
       ),
       p(
-        'Pesan ini menyebut jalur lengkapnya, dan itu petunjuk terbesar. Kalau yang disebut `pemformat.rupiah`, berarti `pemformat` sendiri ada, dan yang bermasalah hanya isinya. Penyebab paling sering adalah salah ketik nama, atau modul yang diimpor dengan bentuk yang salah. Kalau kamu menulis `import buatPemformat from ...` padahal berkasnya mengekspor dengan nama, yang kamu dapat adalah `undefined` dan errornya muncul di titik pemanggilan bukan di baris impor.',
+        'Pesan ini menyebut jalur lengkapnya, dan itu petunjuk terbesar. Kalau yang disebut `pemformat.rupiah`, berarti `pemformat` sendiri ada, dan yang bermasalah hanya isinya. Penyebab paling sering adalah salah ketik nama, atau modul yang diimpor dengan bentuk yang salah. Kalau kamu menulis `import buatPemformat from ...` padahal file-nya mengekspor dengan nama, yang kamu dapat adalah `undefined` dan errornya muncul di titik pemanggilan bukan di baris impor.',
       ),
       code(
         'text',
@@ -1749,7 +1749,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Nilai bawaan parameter mengacu ke parameter yang ditulis sesudahnya.' },
       ),
       p(
-        'Nilai bawaan parameter dievaluasi dari kiri ke kanan pada setiap pemanggilan, jadi saat `a = b` dijalankan, `b` belum sempat diberi nilai. Ini Temporal Dead Zone yang sudah dibahas di Sub-bab 1.2, muncul lagi di tempat yang tidak diduga. Perbaikannya menukar urutan parameternya, atau memindahkan perhitungannya ke dalam badan fungsi.',
+        'Nilai bawaan parameter dievaluasi dari kiri ke kanan pada setiap pemanggilan, jadi saat `a = b` dijalankan, `b` belum sempat diberi nilai. Ini Temporal Dead Zone yang sudah dibahas di Sub-bab 1.2, muncul lagi di tempat yang tidak diduga. Perbaikannya menukar urutan parameternya, atau memindahkan perhitungannya ke dalam isi fungsi.',
       ),
       code(
         'text',
@@ -1760,10 +1760,10 @@ export const lessons: LessonDraft[] = [
 
         ReferenceError: arguments is not defined
         `,
-        { caption: 'Fungsi panah tidak punya `arguments`.' },
+        { caption: 'Arrow function tidak punya `arguments`.' },
       ),
       p(
-        'Ini salah satu perbedaan nyata antara fungsi panah dan `function` biasa, dan ia bukan kelalaian melainkan keputusan desain. Fungsi panah sengaja tidak membawa `arguments` sendiri, sama seperti ia tidak membawa `this` sendiri. Kalau kamu butuh seluruh argumen, pakai parameter rest `(...arg)` yang menghasilkan array sungguhan dan bekerja di kedua bentuk fungsi. Parameter rest juga lebih baik daripada `arguments` karena hasilnya array, sehingga `map` dan `filter` langsung bisa dipakai.',
+        'Ini salah satu perbedaan nyata antara arrow function dan `function` biasa, dan ia bukan kelalaian melainkan keputusan desain. Arrow function sengaja tidak membawa `arguments` sendiri, sama seperti ia tidak membawa `this` sendiri. Kalau kamu butuh seluruh argumen, pakai parameter rest `(...arg)` yang menghasilkan array sungguhan dan bekerja di kedua bentuk fungsi. Parameter rest juga lebih baik daripada `arguments` karena hasilnya array, sehingga `map` dan `filter` langsung bisa dipakai.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -1776,16 +1776,16 @@ export const lessons: LessonDraft[] = [
           [
             "`Cannot access 'b' before initialization` di daftar parameter",
             'Nilai bawaan mengacu ke parameter yang ditulis di sebelah kanannya',
-            'Tukar urutan parameternya, atau hitung di dalam badan fungsi',
+            'Tukar urutan parameternya, atau hitung di dalam isi fungsi',
           ],
           [
             '`arguments is not defined`',
-            'Fungsi panah tidak punya `arguments`',
+            'Arrow function tidak punya `arguments`',
             'Pakai parameter rest `(...arg)`',
           ],
           [
             'Fungsi mengembalikan `undefined` padahal ada nilainya',
-            'Fungsi panah berkurung kurawal tanpa `return`',
+            'Arrow function berkurung kurawal tanpa `return`',
             'Tambahkan `return`, atau hapus kurung kurawalnya',
           ],
           [
@@ -1806,12 +1806,12 @@ export const lessons: LessonDraft[] = [
           [
             'Menulis `(x) => { x * 2 }` untuk fungsi satu baris',
             'Kurung kurawal terasa lebih formal dan aman',
-            'Kurung kurawal menandai badan fungsi, jadi hasilnya `undefined`. Untuk satu ekspresi, tulis `(x) => x * 2` tanpa kurung kurawal',
+            'Kurung kurawal menandai isi fungsi, jadi hasilnya `undefined`. Untuk satu ekspresi, tulis `(x) => x * 2` tanpa kurung kurawal',
           ],
           [
             'Menulis `(x) => { nama: x }` untuk mengembalikan object',
             'Bentuknya sama dengan menulis object di tempat lain',
-            'Dibaca sebagai badan fungsi berisi label, bukan object. Bungkus menjadi `(x) => ({ nama: x })`',
+            'Dibaca sebagai isi fungsi berisi label, bukan object. Bungkus menjadi `(x) => ({ nama: x })`',
           ],
           [
             'Memberi nilai bawaan berupa array atau object di parameter',
@@ -1836,12 +1836,12 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris pertama dan kedua bersama-sama menyumbang porsi terbesar kebingungan pemula soal fungsi panah, dan keduanya berasal dari satu aturan yang sama. Kurung kurawal setelah tanda panah selalu berarti badan fungsi. Kalau kamu ingin mengembalikan object, kurung kurawal itu harus dibungkus tanda kurung supaya JavaScript membacanya sebagai nilai bukan sebagai blok.',
+        'Baris pertama dan kedua bersama-sama menyumbang porsi terbesar kebingungan pemula soal arrow function, dan keduanya berasal dari satu aturan yang sama. Kurung kurawal setelah tanda panah selalu berarti isi fungsi. Kalau kamu ingin mengembalikan object, kurung kurawal itu harus dibungkus tanda kurung supaya JavaScript membacanya sebagai nilai bukan sebagai blok.',
       ),
       callout(
         'tip',
         'Kapan memakai `function` dan kapan memakai panah',
-        'Pakai fungsi panah untuk fungsi kecil yang diberikan ke method lain seperti `map` dan `filter`, dan untuk fungsi yang tidak butuh `this`. Pakai `function` untuk fungsi tingkat atas yang punya nama, sebab namanya muncul di stack trace dan itu memudahkan menelusuri error. Perbedaan `this` di antara keduanya dibahas di Bab 3 tentang OOP.',
+        'Pakai arrow function untuk fungsi kecil yang diberikan ke method lain seperti `map` dan `filter`, dan untuk fungsi yang tidak butuh `this`. Pakai `function` untuk fungsi tingkat atas yang punya nama, sebab namanya muncul di stack trace dan itu memudahkan menelusuri error. Perbedaan `this` di antara keduanya dibahas di Bab 3 tentang OOP.',
       ),
       divider,
       h2('Rangkuman'),
@@ -1912,12 +1912,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'global',
           meaning:
-            'Artinya **menyeluruh**. Scope terluar yang terlihat dari mana pun di dalam program. Di browser ia menempel pada objek `window`, di Node.js pada `globalThis`. Menaruh terlalu banyak hal di sini berbahaya karena dua berkas berbeda bisa memakai nama yang sama dan saling menimpa tanpa peringatan apa pun — masalah yang justru diselesaikan oleh modul ES di Sub-bab 1.13.',
+            'Artinya **menyeluruh**. Scope terluar yang terlihat dari mana pun di dalam program. Di browser ia menempel pada objek `window`, di Node.js pada `globalThis`. Menaruh terlalu banyak hal di sini berbahaya karena dua file berbeda bisa memakai nama yang sama dan saling menimpa tanpa peringatan apa pun — masalah yang justru diselesaikan oleh modul ES di Sub-bab 1.13.',
         },
         {
           term: 'lexical scoping',
           meaning:
-            'Dibaca "lek-si-kal skou-ping". Kata *lexical* berhubungan dengan **teks kode itu sendiri**, bukan dengan jalannya program. Aturannya: scope sebuah fungsi ditentukan oleh **tempat ia ditulis**, bukan tempat ia dipanggil. Akibat praktisnya sangat berguna — kamu bisa menentukan variabel apa saja yang bisa dilihat sebuah fungsi hanya dengan membaca berkasnya, tanpa perlu menjalankan programnya sama sekali. Ini juga fondasi yang membuat closure masuk akal.',
+            'Dibaca "lek-si-kal skou-ping". Kata *lexical* berhubungan dengan **teks kode itu sendiri**, bukan dengan jalannya program. Aturannya: scope sebuah fungsi ditentukan oleh **tempat ia ditulis**, bukan tempat ia dipanggil. Akibat praktisnya sangat berguna — kamu bisa menentukan variabel apa saja yang bisa dilihat sebuah fungsi hanya dengan membaca file-nya, tanpa perlu menjalankan programnya sama sekali. Ini juga fondasi yang membuat closure masuk akal.',
         },
         {
           term: 'hoisting',
@@ -2238,7 +2238,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Nama dipakai sebelum baris deklarasinya dijalankan.' },
       ),
       p(
-        'Kalimat `Cannot access` menyatakan bahwa namanya sudah dikenali, hanya saja belum siap. Perbedaan dengan `is not defined` sangat penting saat menelusuri, sebab yang satu berarti salah tempat dan yang satu berarti salah nama. Di berkas panjang, penyebab tersering adalah fungsi yang dipanggil di bagian atas berkas padahal nilai yang ia butuhkan dideklarasikan di bawah.',
+        'Kalimat `Cannot access` menyatakan bahwa namanya sudah dikenali, hanya saja belum siap. Perbedaan dengan `is not defined` sangat penting saat menelusuri, sebab yang satu berarti salah tempat dan yang satu berarti salah nama. Di file panjang, penyebab tersering adalah fungsi yang dipanggil di bagian atas file padahal nilai yang ia butuhkan dideklarasikan di bawah.',
       ),
       code(
         'text',

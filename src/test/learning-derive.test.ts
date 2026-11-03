@@ -88,6 +88,34 @@ describe('resolveContinue', () => {
     const data = completed(...lessons.map((location) => location.key));
     expect(resolveContinue(data, lessons)).toBeUndefined();
   });
+
+  describe('dengan lebih dari satu jalur', () => {
+    const duaJalur = [
+      { key: 'frontend-basic/js/satu', track: 'fullstack' },
+      { key: 'frontend-basic/js/dua', track: 'fullstack' },
+      { key: 'qa-basic/fondasi/satu', track: 'qa-engineer' },
+      { key: 'qa-basic/fondasi/dua', track: 'qa-engineer' },
+    ];
+
+    it('tetap di jalur QA saat sub-bab QA terakhir yang dibuka sudah selesai', () => {
+      // Learning order puts Fullstack first, so without the track step this would answer
+      // frontend-basic/js/satu, a lesson the reader never chose to take.
+      const data = { ...completed('qa-basic/fondasi/satu'), lastVisited: 'qa-basic/fondasi/satu' };
+      expect(resolveContinue(data, duaJalur)?.key).toBe('qa-basic/fondasi/dua');
+    });
+
+    it('pindah ke jalur lain yang belum selesai bila jalur yang dijalani sudah tuntas', () => {
+      const data = {
+        ...completed('qa-basic/fondasi/satu', 'qa-basic/fondasi/dua'),
+        lastVisited: 'qa-basic/fondasi/dua',
+      };
+      expect(resolveContinue(data, duaJalur)?.key).toBe('frontend-basic/js/satu');
+    });
+
+    it('tanpa sub-bab terakhir yang dibuka, mulai dari urutan pertama', () => {
+      expect(resolveContinue(emptyData(), duaJalur)?.key).toBe('frontend-basic/js/satu');
+    });
+  });
 });
 
 describe('streak', () => {

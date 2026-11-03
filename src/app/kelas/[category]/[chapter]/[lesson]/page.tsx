@@ -71,7 +71,9 @@ export default async function LessonPage({ params }: Params) {
             <span className="tabular text-faint font-sans text-3xl font-light" aria-hidden="true">
               {number}
             </span>
-            <h1 className="text-text font-sans text-2xl leading-tight font-semibold tracking-tight md:text-[1.75rem]">
+            {/* min-w-0: a flex item never shrinks below its longest word by default, and a title
+                such as "useSyncExternalStore" is wider than a phone next to the number. */}
+            <h1 className="text-text min-w-0 font-sans text-2xl leading-tight font-semibold tracking-tight md:text-[1.75rem]">
               {parseInline(lesson.title)}
             </h1>
           </div>

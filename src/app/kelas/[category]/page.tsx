@@ -9,6 +9,7 @@ import {
   categoryMinutes,
   chapterMinutes,
   findCategory,
+  findTrack,
   writtenLessonCount,
 } from '@/lib/curriculum/queries';
 import { formatDuration } from '@/lib/utils/format';
@@ -45,7 +46,9 @@ export default async function CategoryPage({ params }: Params) {
       </nav>
 
       <header className="mt-4">
-        <Eyebrow>Tahap {category.order}</Eyebrow>
+        <Eyebrow>
+          {findTrack(category.track)?.title} · Tahap {category.order}
+        </Eyebrow>
         <h1 className="text-text mt-2 font-sans text-2xl font-semibold tracking-tight md:text-3xl">
           {category.title}
         </h1>

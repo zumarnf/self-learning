@@ -40,12 +40,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'staging area (index)',
           meaning:
-            'Ruang antara berkas kerjamu dan commit berikutnya, tempat kamu memilih perubahan mana yang ikut. Diisi dengan `git add`. Keberadaannya yang memungkinkan satu perubahan besar dipecah menjadi beberapa commit yang masing-masing utuh.',
+            'Ruang antara file kerjamu dan commit berikutnya, tempat kamu memilih perubahan mana yang ikut. Diisi dengan `git add`. Keberadaannya yang memungkinkan satu perubahan besar dipecah menjadi beberapa commit yang masing-masing utuh.',
         },
         {
           term: 'working tree',
           meaning:
-            'Berkas yang benar-benar ada di folder kerjamu sekarang, yaitu yang dibuka editor. Perubahan di sini belum tersimpan di riwayat, sehingga perintah yang mengembalikan keadaan seperti `git restore` atau `git reset --hard` bisa menghapusnya tanpa cara memulihkan.',
+            'File yang benar-benar ada di folder kerjamu sekarang, yaitu yang dibuka editor. Perubahan di sini belum tersimpan di riwayat, sehingga perintah yang mengembalikan keadaan seperti `git restore` atau `git reset --hard` bisa menghapusnya tanpa cara memulihkan.',
         },
         {
           term: 'hash (SHA)',
@@ -60,7 +60,7 @@ export const lessons: LessonDraft[] = [
         {
           term: '.gitignore',
           meaning:
-            'Berkas berisi pola nama yang memberi tahu Git agar mengabaikan berkas tertentu, misalnya `node_modules/` dan `.env`. Batasnya penting dipahami, berkas yang sudah pernah ikut ter-commit tidak menjadi terabaikan hanya karena polanya kemudian ditambahkan.',
+            'File berisi pola nama yang memberi tahu Git agar mengabaikan file tertentu, misalnya `node_modules/` dan `.env`. Batasnya penting dipahami, file yang sudah pernah ikut ter-commit tidak menjadi terabaikan hanya karena polanya kemudian ditambahkan.',
         },
         {
           term: 'HEAD',
@@ -77,11 +77,11 @@ export const lessons: LessonDraft[] = [
         git diff                         # yang belum di-stage
         git diff --staged                # yang akan ikut commit
 
-        git add src/fitur.ts             # per berkas, BUKAN 'git add .'
+        git add src/fitur.ts             # per file, BUKAN 'git add .'
         git commit -m "..."
 
         git log --oneline -10
-        git log -p src/fitur.ts          # riwayat satu berkas
+        git log -p src/fitur.ts          # riwayat satu file
         `,
       ),
       p(
@@ -91,12 +91,12 @@ export const lessons: LessonDraft[] = [
         'Dua bentuk `git diff` menunjukkan **tahap yang berbeda**. Tanpa argumen, ia memperlihatkan perubahan yang belum di-stage; dengan `--staged`, yang **akan ikut commit**. Keduanya perlu karena keduanya bisa berbeda — dan yang menentukan isi commit adalah yang kedua.',
       ),
       p(
-        'Komentar `per berkas, BUKAN git add .` menandai aturan yang alasannya ada di peringatan berikut: `git add .` menyapu apa pun yang kebetulan ada di direktori, termasuk `.env` yang baru dibuat, dump database, atau berkas percobaan. Menyebut berkasnya satu per satu memaksamu melihat apa yang masuk — dan itu satu-satunya penjagaan yang bekerja sebelum rahasianya terlanjur masuk riwayat.',
+        'Komentar `per berkas, BUKAN git add .` menandai aturan yang alasannya ada di peringatan berikut: `git add .` menyapu apa pun yang kebetulan ada di direktori, termasuk `.env` yang baru dibuat, dump database, atau file percobaan. Menyebut file-nya satu per satu memaksamu melihat apa yang masuk — dan itu satu-satunya penjagaan yang bekerja sebelum rahasianya terlanjur masuk riwayat.',
       ),
       callout(
         'warning',
         'Hindari `git add .` dan `git add -A`',
-        'Keduanya menyapu apa pun yang kebetulan ada di direktori — berkas `.env` yang baru dibuat, dump database, kunci pribadi, atau berkas percobaan. Menambahkan per berkas memaksamu melihat apa yang masuk. Dan setelah staging, **selalu** jalankan `git status` sekali lagi sebelum commit.',
+        'Keduanya menyapu apa pun yang kebetulan ada di direktori — file `.env` yang baru dibuat, dump database, kunci pribadi, atau file percobaan. Menambahkan per file memaksamu melihat apa yang masuk. Dan setelah staging, **selalu** jalankan `git status` sekali lagi sebelum commit.',
       ),
 
       h2('Memeriksa sebelum commit'),
@@ -111,7 +111,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Baris `grep` di akhir adalah pemeriksaan sepuluh detik yang menutup kelas kesalahan yang tidak bisa dibatalkan. `--name-only` mencetak **daftar nama berkas** yang akan ikut commit, dan pola di belakangnya menangkap empat jenis yang paling sering tidak sengaja masuk: berkas environment, sertifikat, kunci pribadi, dan dump database.',
+        'Baris `grep` di akhir adalah pemeriksaan sepuluh detik yang menutup kelas kesalahan yang tidak bisa dibatalkan. `--name-only` mencetak **daftar nama file** yang akan ikut commit, dan pola di belakangnya menangkap empat jenis yang paling sering tidak sengaja masuk: file environment, sertifikat, kunci pribadi, dan dump database.',
       ),
       p(
         'Perhatikan ini pemeriksaan yang **berhasil kalau tidak menemukan apa pun** — keluaran kosong berarti aman. Dan ingat konsekuensi kalau ia menemukan sesuatu setelah terlanjur di-push: rahasia yang pernah masuk git ada di setiap clone dan fork, jadi menghapus commit-nya tidak menutup kebocoran. Yang tersisa hanya rotasi.',
@@ -126,7 +126,7 @@ export const lessons: LessonDraft[] = [
           ['Batalkan commit, simpan perubahan', '`git reset --soft HEAD~1`', 'Tidak'],
           ['Batalkan commit, kembalikan ke unstaged', '`git reset HEAD~1`', 'Tidak'],
           [
-            '**Buang perubahan di berkas**',
+            '**Buang perubahan di file**',
             '`git restore <berkas>`',
             '**Ya — tidak bisa dibatalkan**',
           ],
@@ -177,7 +177,7 @@ export const lessons: LessonDraft[] = [
         git stash pop                    # ambil dan hapus dari stash
         git stash apply stash@{1}        # ambil tanpa menghapus
 
-        git stash -u                     # sertakan berkas baru yang belum dilacak
+        git stash -u                     # sertakan file baru yang belum dilacak
         `,
       ),
       p(
@@ -187,7 +187,7 @@ export const lessons: LessonDraft[] = [
         'Beda `pop` dan `apply` adalah apakah stash-nya ikut terhapus. `pop` mengambil lalu **membuang** entrinya — praktis, tetapi kalau penerapannya bentrok dan kamu salah menyelesaikannya, tidak ada salinan yang tersisa. `apply` menyimpan entrinya, jadi ia lebih aman untuk perubahan yang penting.',
       ),
       p(
-        'Opsi `-u` menutup jebakan yang sering mengejutkan: secara bawaan `stash` **tidak menyertakan berkas baru yang belum dilacak** git. Berkas yang baru kamu buat akan tetap tertinggal di direktori kerja — dan kalau kamu lalu berpindah branch dan menjalankan perintah yang membersihkan, berkas itu hilang tanpa pernah tersimpan di mana pun.',
+        'Opsi `-u` menutup jebakan yang sering mengejutkan: secara bawaan `stash` **tidak menyertakan file baru yang belum dilacak** git. File yang baru kamu buat akan tetap tertinggal di direktori kerja — dan kalau kamu lalu berpindah branch dan menjalankan perintah yang membersihkan, file itu hilang tanpa pernah tersimpan di mana pun.',
       ),
 
       h2('Menemukan penyebab'),
@@ -247,15 +247,15 @@ export const lessons: LessonDraft[] = [
         'Ketiga kelompok di dalamnya diabaikan karena alasan yang berbeda. Kelompok pertama, yaitu `node_modules/`, `vendor/`, `.next/`, dan `dist/`, adalah hal yang **bisa dibangun ulang** dari lockfile dan kode sumber, sehingga menyimpannya di git hanya membengkakkan repo tanpa menambah informasi. Kelompok kedua adalah **rahasia**, dan itu yang paling penting. Kelompok ketiga sekadar sampah lokal.',
       ),
       p(
-        'Perhatikan pola `.env.*.local` menangkap varian seperti `.env.production.local` yang mudah terlewat kalau kamu hanya menulis `.env`. Perhatikan pula `.env.example` **tidak** ada di daftar — berkas itu memang harus ikut di-commit, berisi nama variabel dengan nilai kosong, supaya orang baru tahu apa yang harus diisi.',
+        'Perhatikan pola `.env.*.local` menangkap varian seperti `.env.production.local` yang mudah terlewat kalau kamu hanya menulis `.env`. Perhatikan pula `.env.example` **tidak** ada di daftar — file itu memang harus ikut di-commit, berisi nama variabel dengan nilai kosong, supaya orang baru tahu apa yang harus diisi.',
       ),
       p(
-        'Peringatan berikutnya menyebut batas yang sering mengejutkan, yaitu **`.gitignore` tidak berlaku surut**. Berkas yang sudah terlanjur terlacak tetap terlacak meski kemudian ditambahkan ke daftar, dan mengeluarkannya butuh `git rm --cached <berkas>`. Dan kalau berkas itu memuat rahasia, mengeluarkannya sekarang **tidak cukup**, sebab rahasianya sudah ada di riwayat dan harus dirotasi.',
+        'Peringatan berikutnya menyebut batas yang sering mengejutkan, yaitu **`.gitignore` tidak berlaku surut**. File yang sudah terlanjur terlacak tetap terlacak meski kemudian ditambahkan ke daftar, dan mengeluarkannya butuh `git rm --cached <berkas>`. Dan kalau file itu memuat rahasia, mengeluarkannya sekarang **tidak cukup**, sebab rahasianya sudah ada di riwayat dan harus dirotasi.',
       ),
       callout(
         'warning',
         '`.gitignore` tidak berlaku surut',
-        'Berkas yang sudah terlacak tetap terlacak meski kemudian masuk `.gitignore`. Untuk mengeluarkannya: `git rm --cached <berkas>`. Dan kalau berkas itu memuat rahasia, mengeluarkannya **tidak cukup** — rahasianya sudah ada di riwayat, jadi harus dirotasi.',
+        'File yang sudah terlacak tetap terlacak meski kemudian masuk `.gitignore`. Untuk mengeluarkannya: `git rm --cached <berkas>`. Dan kalau file itu memuat rahasia, mengeluarkannya **tidak cukup** — rahasianya sudah ada di riwayat, jadi harus dirotasi.',
       ),
       h2('Studi kasus di project nyata'),
       p(
@@ -288,7 +288,7 @@ export const lessons: LessonDraft[] = [
           reset --mixed  HEAD mundur, staging=kosong,      isi=satu/dua/tiga
           reset --hard   HEAD mundur, staging=kosong,      isi=satu/dua
 
-        Hanya --hard yang MENGUBAH isi berkas. Baris "tiga" hilang,
+        Hanya --hard yang MENGUBAH isi file. Baris "tiga" hilang,
         dan tidak ada perintah git yang bisa mengembalikannya bila ia
         belum pernah masuk commit mana pun.
         `,
@@ -327,7 +327,7 @@ export const lessons: LessonDraft[] = [
           git stash        -> perubahan disimpan, direktori kerja bersih
           git stash pop    -> kembali:  M a.txt  A  b.txt
 
-        Perhatikan kolom staging ikut pulih. Untuk berkas yang belum
+        Perhatikan kolom staging ikut pulih. Untuk file yang belum
         pernah dilacak git, tambahkan -u, atau ia akan tertinggal.
         `,
       ),
@@ -375,8 +375,8 @@ export const lessons: LessonDraft[] = [
         BISA MENGHAPUS PEKERJAAN, tanpa bertanya:
 
           git reset --hard          membuang perubahan yang belum di-commit
-          git checkout -- <berkas>  membuang perubahan pada berkas itu
-          git clean -fd             MENGHAPUS berkas yang belum dilacak
+          git checkout -- <berkas>  membuang perubahan pada file itu
+          git clean -fd             MENGHAPUS file yang belum dilacak
           git push --force          menimpa riwayat di remote
 
         AMAN, bisa dibatalkan:
@@ -386,8 +386,8 @@ export const lessons: LessonDraft[] = [
           git branch <nama>         hanya menandai, tidak mengubah apa pun
 
         git clean -fd yang paling sering menyesal, sebab yang dihapus
-        justru berkas yang belum pernah masuk git sama sekali —
-        termasuk .env lokal dan berkas yang baru dibuat.
+        justru file yang belum pernah masuk git sama sekali —
+        termasuk .env lokal dan file yang baru dibuat.
         `,
         {
           caption:
@@ -424,12 +424,12 @@ export const lessons: LessonDraft[] = [
           [
             '`git reset --hard` saat bingung',
             'Biar kembali bersih',
-            'Diuji, hanya `--hard` yang mengubah isi berkas. Perubahan yang belum di-commit hilang permanen',
+            'Diuji, hanya `--hard` yang mengubah isi file. Perubahan yang belum di-commit hilang permanen',
           ],
           [
             '`git clean -fd` untuk merapikan',
-            'Cuma menghapus berkas sampah',
-            'Ia menghapus berkas yang belum dilacak, termasuk `.env` lokal. Jalankan `-nd` dulu untuk melihatnya',
+            'Cuma menghapus file sampah',
+            'Ia menghapus file yang belum dilacak, termasuk `.env` lokal. Jalankan `-nd` dulu untuk melihatnya',
           ],
           [
             '`git push --force` saat push ditolak',
@@ -447,9 +447,9 @@ export const lessons: LessonDraft[] = [
             'Diuji, `reflog` mencatat setiap perpindahan HEAD. Commit yang hilang biasanya masih bisa dikembalikan',
           ],
           [
-            'Meng-commit berkas besar atau rahasia lalu menghapusnya',
+            'Meng-commit file besar atau rahasia lalu menghapusnya',
             'Sudah dihapus di commit berikutnya',
-            'Riwayatnya tetap menyimpannya. Untuk rahasia, rotasi nilainya. Untuk berkas besar, ukurannya tetap ikut',
+            'Riwayatnya tetap menyimpannya. Untuk rahasia, rotasi nilainya. Untuk file besar, ukurannya tetap ikut',
           ],
         ],
       ),
@@ -467,7 +467,7 @@ export const lessons: LessonDraft[] = [
           label: 'Recording Changes to the Repository',
           href: 'https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository',
           source: 'Pro Git',
-          note: 'Alur berkas dari working tree ke staging area lalu ke commit',
+          note: 'Alur file dari working tree ke staging area lalu ke commit',
         },
         {
           label: 'gitignore',
@@ -500,7 +500,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'branch utama',
           meaning:
-            'Branch yang menjadi sumber kebenaran project, bernama `main` pada konvensi sekarang dan `master` pada konvensi lama. Aturan yang berlaku di hampir semua tim, branch ini harus selalu dalam keadaan bisa dirilis.',
+            'Branch yang menjadi source of truth project, bernama `main` pada konvensi sekarang dan `master` pada konvensi lama. Aturan yang berlaku di hampir semua tim, branch ini harus selalu dalam keadaan bisa dirilis.',
         },
         {
           term: 'feature branch',
@@ -592,8 +592,8 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Branch 2 hari:   10 berkas berubah, konflik kecil, review 20 menit
-        Branch 3 minggu: 80 berkas berubah, konflik besar, review ditunda terus
+        Branch 2 hari:   10 file berubah, konflik kecil, review 20 menit
+        Branch 3 minggu: 80 file berubah, konflik besar, review ditunda terus
                          -> makin lama ditunda, makin besar, makin ditunda lagi
         `,
       ),
@@ -677,7 +677,7 @@ export const lessons: LessonDraft[] = [
           CONFLICT (content): Merge conflict in harga.py
           Automatic merge failed; fix conflicts and then commit the result.
 
-        Isi berkasnya saat konflik:
+        Isi file-nya saat konflik:
 
           harga = 1000
           <<<<<<< HEAD
@@ -771,7 +771,7 @@ export const lessons: LessonDraft[] = [
             -> normal selama rebase berjalan. Ia akan kembali sendiri.
 
           fatal: Exiting because of an unresolved conflict
-            -> masih ada berkas berstatus UU. Selesaikan, git add,
+            -> masih ada file berstatus UU. Selesaikan, git add,
                lalu --continue.
 
           Automatic merge failed; fix conflicts
@@ -787,14 +787,14 @@ export const lessons: LessonDraft[] = [
         Gejalanya bertingkat, dan makin lama makin buruk:
 
           minggu 1  : konflik kecil, lima menit
-          minggu 3  : konflik di banyak berkas, setengah hari
+          minggu 3  : konflik di banyak file, setengah hari
           minggu 6  : perubahan di branch utama membuat pendekatannya
                       tidak lagi masuk akal, dan sebagian pekerjaan
                       harus ditulis ulang
           minggu 10 : tidak ada yang berani menggabungkannya
 
         Sebabnya bukan git. Sebabnya satuan kerja yang terlalu besar.
-        Yang menutupnya: pecah pekerjaannya, dan pakai saklar fitur
+        Yang menutupnya: pecah pekerjaannya, dan pakai feature flag
         supaya kode yang belum siap bisa masuk lebih dulu dalam
         keadaan mati.
         `,
@@ -802,7 +802,7 @@ export const lessons: LessonDraft[] = [
       code(
         'ts',
         `
-        // Saklar fitur membuat "belum selesai" dan "belum digabung"
+        // Feature flag membuat "belum selesai" dan "belum digabung"
         // menjadi dua hal yang berbeda.
         export function checkoutBaru() {
           if (!env.FITUR_CHECKOUT_BARU) return checkoutLama();
@@ -829,7 +829,7 @@ export const lessons: LessonDraft[] = [
           [
             'Membiarkan branch fitur hidup berminggu-minggu',
             'Fiturnya memang besar',
-            'Konfliknya tumbuh dari lima menit menjadi setengah hari. Pecah pekerjaannya, pakai saklar fitur',
+            'Konfliknya tumbuh dari lima menit menjadi setengah hari. Pecah pekerjaannya, pakai feature flag',
           ],
           [
             'Me-rebase branch yang sudah ditarik orang lain',
@@ -923,7 +923,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'amend',
           meaning:
-            'Menulis ulang commit terakhir, lewat `git commit --amend`. Berguna memperbaiki pesan atau menambahkan berkas yang lupa. Karena menghasilkan hash baru, perintah ini tidak aman dipakai pada commit yang sudah dikirim ke branch bersama.',
+            'Menulis ulang commit terakhir, lewat `git commit --amend`. Berguna memperbaiki pesan atau menambahkan file yang lupa. Karena menghasilkan hash baru, perintah ini tidak aman dipakai pada commit yang sudah dikirim ke branch bersama.',
         },
         {
           term: 'squash',
@@ -969,13 +969,13 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Enam baris di kolom kiri punya satu kesamaan, yaitu **semuanya bisa disimpulkan dari diff**. "Ubah controller.ts" mengulang informasi yang sudah ada di daftar berkas, sedangkan "fix bug" tidak menyebut bug yang mana. Pesan seperti itu bukan sekadar malas, sebab ia membuat `git log` tidak berguna sebagai alat penelusuran, dan `git bisect` yang tadi menemukan commit penyebab jadi berhenti di pesan yang tidak menjelaskan apa-apa.',
+        'Enam baris di kolom kiri punya satu kesamaan, yaitu **semuanya bisa disimpulkan dari diff**. "Ubah controller.ts" mengulang informasi yang sudah ada di daftar file, sedangkan "fix bug" tidak menyebut bug yang mana. Pesan seperti itu bukan sekadar malas, sebab ia membuat `git log` tidak berguna sebagai alat penelusuran, dan `git bisect` yang tadi menemukan commit penyebab jadi berhenti di pesan yang tidak menjelaskan apa-apa.',
       ),
       p(
         'Kolom kanan menjawab tiga hal yang **tidak terlihat di diff**. Paragraf pertama menyebut **sebabnya**: apa yang rusak dan bagaimana ditemukan. Paragraf kedua menyebut **alasan pilihannya** — batas ditegakkan di skema, bukan di controller, supaya berlaku untuk semua endpoint. Itu keputusan yang enam bulan lagi akan dipertanyakan orang lain, dan pesan inilah yang menjawabnya.',
       ),
       p(
-        'Perhatikan struktur tiga bagiannya: baris pertama ringkas, baris kosong, lalu penjelasan. Baris kosong itu bukan kosmetik — git memperlakukan baris pertama sebagai **judul** dan sisanya sebagai badan, dan banyak perkakas hanya menampilkan judulnya. Menulis paragraf panjang tanpa baris kosong membuat seluruhnya menjadi satu judul raksasa yang terpotong di mana-mana.',
+        'Perhatikan struktur tiga bagiannya: baris pertama ringkas, baris kosong, lalu penjelasan. Baris kosong itu bukan kosmetik — git memperlakukan baris pertama sebagai **judul** dan sisanya sebagai body, dan banyak perkakas hanya menampilkan judulnya. Menulis paragraf panjang tanpa baris kosong membuat seluruhnya menjadi satu judul raksasa yang terpotong di mana-mana.',
       ),
 
       h2('Conventional Commits'),
@@ -1067,7 +1067,7 @@ export const lessons: LessonDraft[] = [
         'Kolom kiri terlihat rapi karena isinya berupa daftar berpoin, tetapi keempat butir itu adalah **empat perubahan logis yang berbeda** dalam satu commit. Akibat terbesarnya disebut di catatan: ia **tidak bisa di-revert sebagian**. Kalau endpoint ekspornya bermasalah dan harus ditarik, `git revert` akan ikut membatalkan perbaikan paginasi dan upgrade Prisma.',
       ),
       p(
-        'Catatan kedua sama nyatanya: "review jadi sangat sulit". Reviewer yang membuka diff itu melihat empat puluh berkas berubah karena formatter, dan perubahan yang benar-benar penting tenggelam di antaranya. Ini persis alasan aturan "jangan campur perubahan nyata dengan reformat" ada.',
+        'Catatan kedua sama nyatanya: "review jadi sangat sulit". Reviewer yang membuka diff itu melihat empat puluh file berubah karena formatter, dan perubahan yang benar-benar penting tenggelam di antaranya. Ini persis alasan aturan "jangan campur perubahan nyata dengan reformat" ada.',
       ),
       p(
         'Kolom kanan memecahnya menjadi empat commit dengan urutan yang juga masuk akal, yaitu dependency dulu, lalu format, lalu perbaikan, baru fitur. Perhatikan urutan itu membuat setiap commit **bisa dijalankan sendiri**, dan itulah syarat yang membuat `git bisect` dari sub-bab 2.1 berguna. Saat bisect menunjuk `feat(ekspor)` sebagai penyebab, kamu tahu persis bagian mana yang bersalah, sedangkan dengan commit gabungan ia hanya menunjuk ke gumpalan.',
@@ -1075,7 +1075,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Ini yang membuat `git bisect` dan `git revert` benar-benar berguna',
-        'Commit yang mencampur perbaikan bug dengan reformat 40 berkas tidak bisa di-revert tanpa membawa serta yang lain. Dan saat `bisect` menunjuk commit itu sebagai penyebab, kamu tetap tidak tahu bagian mana yang bersalah.',
+        'Commit yang mencampur perbaikan bug dengan reformat 40 file tidak bisa di-revert tanpa membawa serta yang lain. Dan saat `bisect` menunjuk commit itu sebagai penyebab, kamu tetap tidak tahu bagian mana yang bersalah.',
       ),
 
       h2('Menegakkannya'),
@@ -1092,7 +1092,7 @@ export const lessons: LessonDraft[] = [
         'Konvensi yang hanya tertulis di dokumen akan luntur dalam beberapa minggu; yang **ditegakkan mesin** bertahan. `commitlint` memeriksa format pesan, dan hook `commit-msg` menjalankannya tepat sebelum commit dibuat — sehingga pesan yang tidak sesuai ditolak saat itu juga, bukan ditemukan saat review.',
       ),
       p(
-        'Perhatikan hook yang dipakai adalah `commit-msg`, bukan `pre-commit`. Keduanya berjalan di waktu yang berbeda: `pre-commit` sebelum pesan ditulis (tempat linter dan secret scanner), `commit-msg` sesudahnya, saat pesannya sudah ada untuk diperiksa. Argumen `$1` yang dioper adalah jalur berkas sementara berisi pesan itu.',
+        'Perhatikan hook yang dipakai adalah `commit-msg`, bukan `pre-commit`. Keduanya berjalan di waktu yang berbeda: `pre-commit` sebelum pesan ditulis (tempat linter dan secret scanner), `commit-msg` sesudahnya, saat pesannya sudah ada untuk diperiksa. Argumen `$1` yang dioper adalah jalur file sementara berisi pesan itu.',
       ),
       p(
         'Batasnya sama seperti hook lain: ia bisa dilewati dengan `--no-verify`, dan tidak ada di mesin yang belum menjalankan `npm install`. Untuk penegakan yang sungguh-sungguh, pasangkan dengan pemeriksaan yang sama di CI — di sana tidak ada yang bisa melewatinya.',
@@ -1146,7 +1146,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Bentuk yang lazim membaginya menjadi subjek dan badan, dan pembagian itu bukan formalitas sebab banyak alat hanya menampilkan barisnya yang pertama.',
+        'Bentuk yang lazim membaginya menjadi subjek dan body, dan pembagian itu bukan formalitas sebab banyak alat hanya menampilkan barisnya yang pertama.',
       ),
       code(
         'text',
@@ -1155,7 +1155,7 @@ export const lessons: LessonDraft[] = [
 
           baris 1   ringkas, di bawah ~50 karakter, kalimat perintah
           baris 2   KOSONG
-          baris 3+  badan, dibungkus di ~72 karakter
+          baris 3+  body, dibungkus di ~72 karakter
 
         Kenapa baris kedua harus kosong: git memakai baris pertama
         sebagai subjek di git log --oneline, di daftar commit, dan di
@@ -1184,7 +1184,7 @@ export const lessons: LessonDraft[] = [
 
           fix:   -> menaikkan angka PATCH
           feat:  -> menaikkan angka MINOR
-          BREAKING CHANGE: di badan, atau tanda ! sesudah tipe
+          BREAKING CHANGE: di body, atau tanda ! sesudah tipe
                  -> menaikkan angka MAJOR
 
           feat(api)!: hapus field namaLengkap dari respons
@@ -1264,12 +1264,12 @@ export const lessons: LessonDraft[] = [
         JANGAN pernah menulis di pesan commit:
 
           - kredensial, token, atau kunci, meski hanya sebagai contoh
-          - tautan ke sistem internal yang memuat token di URL-nya
+          - link ke sistem internal yang memuat token di URL-nya
           - data pribadi pelanggan, termasuk saat menjelaskan bug
 
         Pesan commit ikut ke setiap klon, tidak bisa diubah tanpa
         menulis ulang riwayat, dan sering ikut ke changelog publik.
-        Berlaku aturan yang sama dengan berkas: yang pernah masuk
+        Berlaku aturan yang sama dengan file: yang pernah masuk
         riwayat dihitung bocor.
         `,
       ),
@@ -1307,14 +1307,14 @@ export const lessons: LessonDraft[] = [
             '`Fix:` atau `fix :` tidak dikenali. Commit-nya hilang dari changelog tanpa satu pun error',
           ],
           [
-            'Menyalin pesan error berisi token ke badan commit',
+            'Menyalin pesan error berisi token ke body commit',
             'Biar konteksnya lengkap',
             'Pesan commit ikut ke setiap klon dan tidak bisa dihapus tanpa menulis ulang riwayat',
           ],
         ],
       ),
       p(
-        'Ada satu pertanyaan yang bisa diajukan sebelum menulis pesan, dan ia hampir selalu menghasilkan pesan yang berguna. Bayangkan seseorang menemukan commit ini enam bulan lagi karena ia menyebabkan masalah, dan orang itu sedang mempertimbangkan untuk membatalkannya. Apa yang perlu ia ketahui sebelum menekan tombol itu? Jawaban atas pertanyaan itulah badan pesan commit-nya.',
+        'Ada satu pertanyaan yang bisa diajukan sebelum menulis pesan, dan ia hampir selalu menghasilkan pesan yang berguna. Bayangkan seseorang menemukan commit ini enam bulan lagi karena ia menyebabkan masalah, dan orang itu sedang mempertimbangkan untuk membatalkannya. Apa yang perlu ia ketahui sebelum menekan tombol itu? Jawaban atas pertanyaan itulah body commit-nya.',
       ),
       references(
         {
@@ -1379,7 +1379,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'CODEOWNERS',
           meaning:
-            'Berkas yang memetakan path berkas ke orang atau tim yang otomatis diminta meninjau bila path itu tersentuh. Berguna supaya bagian yang sensitif tidak lolos tanpa dilihat orang yang paling paham.',
+            'File yang memetakan path file ke orang atau tim yang otomatis diminta meninjau bila path itu tersentuh. Berguna supaya bagian yang sensitif tidak lolos tanpa dilihat orang yang paling paham.',
         },
         {
           term: 'merge queue',
@@ -1427,7 +1427,7 @@ export const lessons: LessonDraft[] = [
         - [x] Klik dua kali tidak membuat dua job
 
         ## Risiko
-        Berkas ekspor memuat email pengguna. Disimpan di S3 privat
+        File ekspor memuat email pengguna. Disimpan di S3 privat
         dengan URL bertanda tangan 5 menit, dan dihapus setelah 24 jam.
 
         ## Yang TIDAK termasuk
@@ -1441,12 +1441,12 @@ export const lessons: LessonDraft[] = [
         'Bagian **Yang diuji** mencantumkan angka nyata (50.000 baris, 12 detik) dan **dua tes larangan**: pengguna lain tidak bisa membaca job orang lain, dan klik dua kali tidak membuat dua job. Keduanya adalah jenis pemeriksaan yang paling sering tidak dilakukan, dan menuliskannya di sini berarti reviewer tidak perlu menebak apakah ia sudah dipikirkan.',
       ),
       p(
-        'Bagian **Risiko** menyatakan terus terang bahwa berkas ekspor memuat email pengguna, **beserta mitigasinya**. Menyembunyikan hal seperti itu tidak membuatnya hilang; menuliskannya membuat reviewer bisa menilai apakah mitigasinya memadai. Dan **Yang TIDAK termasuk** menutup pertanyaan yang pasti muncul — tanpa bagian itu, review sering melebar menjadi diskusi tentang fitur yang memang sengaja ditunda.',
+        'Bagian **Risiko** menyatakan terus terang bahwa file ekspor memuat email pengguna, **beserta mitigasinya**. Menyembunyikan hal seperti itu tidak membuatnya hilang; menuliskannya membuat reviewer bisa menilai apakah mitigasinya memadai. Dan **Yang TIDAK termasuk** menutup pertanyaan yang pasti muncul — tanpa bagian itu, review sering melebar menjadi diskusi tentang fitur yang memang sengaja ditunda.',
       ),
 
       h2('Yang dicari saat review'),
       ol(
-        '**Kebenaran** — apakah ia menyelesaikan masalahnya, dan apakah kasus tepinya tertangani?',
+        '**Kebenaran** — apakah ia menyelesaikan masalahnya, dan apakah edge case-nya tertangani?',
         '**Keamanan** — otorisasi, validasi, kebocoran data, injeksi.',
         '**Tes** — apakah ada tes untuk jalur yang **tidak** bahagia, bukan hanya yang sukses?',
         '**Keterbacaan** — apakah pembaca berikutnya bisa memahaminya tanpa bertanya?',
@@ -1503,7 +1503,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Self-review lebih dulu'),
       p(
-        'Baca diff-mu sendiri di antarmuka PR sebelum meminta orang lain. Kamu akan menemukan: `console.log` yang tertinggal, berkas yang tidak sengaja ikut, komentar `TODO` tanpa konteks, dan kode yang tidak lagi terpakai. Semua itu tidak layak menghabiskan waktu reviewer.',
+        'Baca diff-mu sendiri di antarmuka PR sebelum meminta orang lain. Kamu akan menemukan: `console.log` yang tertinggal, file yang tidak sengaja ikut, komentar `TODO` tanpa konteks, dan kode yang tidak lagi terpakai. Semua itu tidak layak menghabiskan waktu reviewer.',
       ),
 
       h2('Untuk project satu orang'),
@@ -1522,12 +1522,12 @@ export const lessons: LessonDraft[] = [
         - [ ] \`npm run check\` hijau
         - [ ] Ada tes untuk unhappy path, bukan hanya sukses
         - [ ] Endpoint baru punya pemeriksaan otorisasi
-        - [ ] Tidak ada rahasia, \`console.log\`, atau berkas yang tidak sengaja ikut
+        - [ ] Tidak ada rahasia, \`console.log\`, atau file yang tidak sengaja ikut
         - [ ] Dokumentasi diperbarui kalau perilakunya berubah
         `,
       ),
       p(
-        'Berkas `.github/pull_request_template.md` diisikan otomatis ke setiap PR baru di GitHub, sehingga checklist ini muncul tanpa perlu diingat. Nilainya bukan pada kotak centangnya, sebab tidak ada yang memaksamu mencentang jujur, melainkan pada **daftar pertanyaan yang selalu terlihat**. Lima baris itu adalah lima hal yang paling sering terlupa, dan membacanya sekali sebelum minta review sudah menyaring sebagian besar temuan sepele.',
+        'File `.github/pull_request_template.md` diisikan otomatis ke setiap PR baru di GitHub, sehingga checklist ini muncul tanpa perlu diingat. Nilainya bukan pada kotak centangnya, sebab tidak ada yang memaksamu mencentang jujur, melainkan pada **daftar pertanyaan yang selalu terlihat**. Lima baris itu adalah lima hal yang paling sering terlupa, dan membacanya sekali sebelum minta review sudah menyaring sebagian besar temuan sepele.',
       ),
       p(
         'Perhatikan baris pertama dan kedua bekerja berpasangan: `npm run check` hijau membuktikan tes yang **ada** lulus, sedangkan "ada tes untuk unhappy path" menanyakan apakah tesnya memeriksa hal yang benar. Suite yang hanya menguji jalur sukses tetap hijau meskipun otorisasinya bocor — itulah sebabnya baris ketiga tentang pemeriksaan otorisasi berdiri sendiri, bukan dianggap tercakup oleh CI.',
@@ -1570,7 +1570,7 @@ export const lessons: LessonDraft[] = [
              ini sekaligus yang membuat expand-contract mungkin.
 
           3. Pisahkan endpoint dari antarmukanya
-             backend lebih dulu, ditutup saklar fitur, lalu frontend.
+             backend lebih dulu, ditutup feature flag, lalu frontend.
 
           4. Pisahkan perbaikan yang ditemukan di jalan
              catat, buat PR sendiri. Jangan diselipkan.
@@ -1583,18 +1583,18 @@ export const lessons: LessonDraft[] = [
         'text',
         `
         ## Kenapa
-        Pengguna yang mengganti sandi karena curiga akunnya diakses
+        Pengguna yang mengganti password karena curiga akunnya diakses
         orang lain tetap membiarkan sesi penyusup hidup. Dilaporkan
         di tiket #482.
 
         ## Apa yang berubah
-        Mengubah sandi kini mencabut seluruh keluarga refresh token
+        Mengubah password kini mencabut seluruh keluarga refresh token
         milik pengguna itu, kecuali sesi yang sedang dipakai.
 
         ## Cara mengujinya
-        1. Masuk di dua peramban berbeda
-        2. Ubah sandi di peramban A
-        3. Muat ulang di peramban B -> harus diminta login lagi
+        1. Masuk di dua browser berbeda
+        2. Ubah password di browser A
+        3. Muat ulang di browser B -> harus diminta login lagi
 
         ## Yang saya ragu
         Apakah sesi yang sedang dipakai memang harus dikecualikan?
@@ -1699,11 +1699,11 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Menyelipkan perbaikan lain yang ditemukan di jalan',
-            'Sekalian, sudah terlanjur buka berkasnya',
+            'Sekalian, sudah terlanjur buka file-nya',
             'Membatalkan fiturnya berarti membatalkan perbaikannya juga. Buat PR terpisah',
           ],
           [
-            'Menulis deskripsi yang mengulang daftar berkas',
+            'Menulis deskripsi yang mengulang daftar file',
             'Biar reviewer tahu apa yang berubah',
             'Diff sudah menunjukkannya. Yang dibutuhkan adalah kenapa, dan cara mengujinya',
           ],
@@ -1780,7 +1780,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'lockfile',
           meaning:
-            'Berkas yang mencatat versi persis setiap dependensi yang benar-benar terpasang, misalnya `package-lock.json`. Fungsinya memastikan semua orang dan semua mesin CI memasang pohon dependensi yang identik, sebab rentang versi saja bisa menghasilkan hasil berbeda pada waktu berbeda.',
+            'File yang mencatat versi persis setiap dependensi yang benar-benar terpasang, misalnya `package-lock.json`. Fungsinya memastikan semua orang dan semua mesin CI memasang pohon dependensi yang identik, sebab rentang versi saja bisa menghasilkan hasil berbeda pada waktu berbeda.',
         },
         {
           term: 'changelog',
@@ -2013,7 +2013,7 @@ export const lessons: LessonDraft[] = [
           id job yang bisa dipantau.
 
         ### Diperbaiki
-        - Mengubah sandi kini mencabut sesi di perangkat lain (#482).
+        - Mengubah password kini mencabut sesi di perangkat lain (#482).
 
         ### Dihapus
         - Endpoint \`GET /v1/users\` yang sudah ditandai usang sejak 1.3.0.

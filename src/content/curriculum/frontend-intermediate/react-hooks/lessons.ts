@@ -41,7 +41,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'level teratas',
           meaning:
-            'Terjemahan dari *top level*. Hook hanya boleh dipanggil **langsung di badan komponen** — bukan di dalam `if`, loop, `try`, atau fungsi bersarang. Alasannya ada di bawah, dan begitu kamu tahu cara React menyimpan state, aturan ini berubah dari sewenang-wenang menjadi konsekuensi yang tak terhindarkan.',
+            'Terjemahan dari *top level*. Hook hanya boleh dipanggil **langsung di isi komponen** — bukan di dalam `if`, loop, `try`, atau fungsi bersarang. Alasannya ada di bawah, dan begitu kamu tahu cara React menyimpan state, aturan ini berubah dari sewenang-wenang menjadi konsekuensi yang tak terhindarkan.',
         },
         {
           term: 'urutan pemanggilan',
@@ -565,7 +565,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Editor catatan menyimpan draf ke penyimpanan peramban. Nilai awalnya dibaca dengan `useState(bacaDraf())`, dan setelah dipakai beberapa minggu editor terasa tersendat saat mengetik cepat. Setelah diukur, ternyata `bacaDraf` yang mengurai JSON berukuran ratusan kilobyte dipanggil pada **setiap** ketikan, dan hasilnya dibuang kecuali pada render pertama.',
+        'Editor catatan menyimpan draf ke penyimpanan browser. Nilai awalnya dibaca dengan `useState(bacaDraf())`, dan setelah dipakai beberapa minggu editor terasa tersendat saat mengetik cepat. Setelah diukur, ternyata `bacaDraf` yang mengurai JSON berukuran ratusan kilobyte dipanggil pada **setiap** ketikan, dan hasilnya dibuang kecuali pada render pertama.',
       ),
       p(
         'Argumen `useState` dievaluasi setiap render, dan hanya dipakai pada render pertama. Bentuk fungsi mengubah itu.',
@@ -613,12 +613,12 @@ export const lessons: LessonDraft[] = [
         'Pola `key` untuk mereset state adalah yang paling sering dilewatkan padahal paling bersih. Versi efek menghasilkan dua render untuk satu perubahan, dan pada render pertama catatan lama masih tampil untuk pesanan yang baru. Versi `key` tidak punya masalah itu sebab React membongkar komponennya dan membangunnya dari nol dengan nilai awal.',
       ),
       p(
-        'Yang perlu diperhatikan, `key` membongkar **seluruh** state di dalam komponen itu beserta keturunannya. Itu diinginkan saat berpindah ke pesanan yang berbeda, dan tidak diinginkan kalau kamu hanya ingin mereset satu kolom. Untuk reset sebagian, setel state itu secara eksplisit di dalam penangan peristiwa yang menyebabkannya.',
+        'Yang perlu diperhatikan, `key` membongkar **seluruh** state di dalam komponen itu beserta keturunannya. Itu diinginkan saat berpindah ke pesanan yang berbeda, dan tidak diinginkan kalau kamu hanya ingin mereset satu kolom. Untuk reset sebagian, setel state itu secara eksplisit di dalam event handler yang menyebabkannya.',
       ),
       code(
         'tsx',
         `
-        // Menyetel nilai yang SAMA: React melewati penggambaran ulang.
+        // Menyetel nilai yang SAMA: React melewati re-render.
         const [n, setN] = useState(5);
         setN(5);      // tidak ada render baru
 
@@ -629,12 +629,12 @@ export const lessons: LessonDraft[] = [
         { caption: 'Perbandingannya pada rujukan, bukan pada isi.' },
       ),
       p(
-        'Ini penyebab penggambaran ulang yang tidak perlu dan sulit dilihat. Menyetel state dengan object yang isinya sama persis tetap memicu render, sebab `Object.is` membandingkan rujukan. Kalau kamu menyetel state dari respons server yang isinya belum berubah, bandingkan lebih dulu atau simpan hanya bagian yang memang berubah.',
+        'Ini penyebab re-render yang tidak perlu dan sulit dilihat. Menyetel state dengan object yang isinya sama persis tetap memicu render, sebab `Object.is` membandingkan rujukan. Kalau kamu menyetel state dari respons server yang isinya belum berubah, bandingkan lebih dulu atau simpan hanya bagian yang memang berubah.',
       ),
       callout(
         'warning',
         'Menyetel nilai yang sama tidak selalu berarti nol render',
-        'React memang melewati penggambaran ulang saat nilainya identik, dan pada pengukuran ia bisa tetap menjalankan komponennya sekali sebelum menyimpulkan tidak ada yang berubah. Ini disebut bailout, dan yang dijamin adalah anak-anaknya tidak ikut digambar ulang. Jangan mengandalkan ini sebagai pengoptimalan, dan pakai sebagai jaring pengaman saja.',
+        'React memang melewati re-render saat nilainya identik, dan pada pengukuran ia bisa tetap menjalankan komponennya sekali sebelum menyimpulkan tidak ada yang berubah. Ini disebut bailout, dan yang dijamin adalah anak-anaknya tidak ikut di-render ulang. Jangan mengandalkan ini sebagai pengoptimalan, dan pakai sebagai jaring pengaman saja.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -652,7 +652,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Nilai awal yang mahal dievaluasi berulang.' },
       ),
       p(
-        'Cara menemukannya adalah menaruh `console.log` di dalam fungsinya lalu mengetik beberapa huruf. Kalau tercetak berkali-kali, ia dipanggil tiap render. Perbaikannya membungkusnya dengan fungsi panah, dan itu satu pasang tanda kurung. Perhatikan ini berbeda dari `useMemo`, sebab `useState` hanya memanggilnya sekali seumur hidup komponen bukan sekali per perubahan dependensi.',
+        'Cara menemukannya adalah menaruh `console.log` di dalam fungsinya lalu mengetik beberapa huruf. Kalau tercetak berkali-kali, ia dipanggil tiap render. Perbaikannya membungkusnya dengan arrow function, dan itu satu pasang tanda kurung. Perhatikan ini berbeda dari `useMemo`, sebab `useState` hanya memanggilnya sekali seumur hidup komponen bukan sekali per perubahan dependensi.',
       ),
       code(
         'text',
@@ -704,7 +704,7 @@ export const lessons: LessonDraft[] = [
           [
             'Fungsi mahal dipanggil tiap ketikan',
             'Nilai awal ditulis sebagai pemanggilan langsung',
-            'Bungkus dengan fungsi panah, yaitu `useState(() => f())`',
+            'Bungkus dengan arrow function, yaitu `useState(() => f())`',
           ],
           [
             'State tidak mengikuti perubahan props',
@@ -739,7 +739,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memanggil fungsi mahal langsung sebagai nilai awal',
             'Ia kan hanya nilai awal',
-            'Dipanggil tiap render dan hasilnya dibuang. Bungkus dengan fungsi panah',
+            'Dipanggil tiap render dan hasilnya dibuang. Bungkus dengan arrow function',
           ],
           [
             'Membungkus semua nilai awal dengan fungsi',
@@ -759,7 +759,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menyimpan nilai yang bisa dihitung dari state lain',
             'Supaya tidak dihitung ulang',
-            'Dua sumber kebenaran yang harus dijaga sinkron. Hitung saat render',
+            'Dua source of truth yang harus dijaga sinkron. Hitung saat render',
           ],
           [
             'Membuat satu state untuk tiap field formulir',
@@ -955,7 +955,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Halaman peta memasang pustaka peta pihak ketiga yang menyentuh DOM langsung. Tim menaruh pemasangannya di badan komponen, dan hasilnya peta dibuat ulang pada tiap render sehingga posisi dan tingkat perbesaran yang diatur pengguna hilang setiap kali ada state lain berubah. Setelah dipindahkan ke efek, masalahnya berganti, yaitu peta lama tidak pernah dilepas sehingga sepuluh peta menumpuk di memori.',
+        'Halaman peta memasang pustaka peta pihak ketiga yang menyentuh DOM langsung. Tim menaruh pemasangannya di isi komponen, dan hasilnya peta dibuat ulang pada tiap render sehingga posisi dan tingkat perbesaran yang diatur pengguna hilang setiap kali ada state lain berubah. Setelah dipindahkan ke efek, masalahnya berganti, yaitu peta lama tidak pernah dilepas sehingga sepuluh peta menumpuk di memori.',
       ),
       p(
         'Efek dirancang untuk satu hal, yaitu **menyinkronkan komponen dengan sistem di luar React**. Kedua masalah di atas adalah dua sisi dari pemakaian yang benar, yaitu memasang dan melepas.',
@@ -1042,7 +1042,7 @@ export const lessons: LessonDraft[] = [
         useEffect(() => {
           const peta = buatPeta(wadah);
         }, []);
-        // tanpa fungsi pembersih
+        // tanpa cleanup function
 
         // Pengguna bolak-balik halaman sepuluh kali.
         // Sepuluh instansi peta hidup di memori, dan semuanya masih mendengarkan peristiwa.
@@ -1066,7 +1066,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Diukur sungguhan. Urutannya sering disalahpahami.' },
       ),
       p(
-        'Banyak orang mengira fungsi pembersih hanya berjalan saat komponen dilepas. Pengukuran di atas menunjukkan ia juga berjalan **sebelum setiap kali efeknya dijalankan ulang**. Ini justru yang membuat pola langganan bekerja benar, yaitu langganan lama dilepas sebelum yang baru dipasang. Kalau kamu mengira pembersih hanya untuk unmount, kamu akan menulis efek yang menumpuk langganan.',
+        'Banyak orang mengira cleanup function hanya berjalan saat komponen dilepas. Pengukuran di atas menunjukkan ia juga berjalan **sebelum setiap kali efeknya dijalankan ulang**. Ini justru yang membuat pola langganan bekerja benar, yaitu langganan lama dilepas sebelum yang baru dipasang. Kalau kamu mengira pembersih hanya untuk unmount, kamu akan menulis efek yang menumpuk langganan.',
       ),
       code(
         'text',
@@ -1081,7 +1081,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Tidak ada pembatalan, sehingga respons basi menang.' },
       ),
       p(
-        'Ini race condition dari Bab 3 Frontend Basic yang muncul dalam bentuk efek. Fungsi pembersih adalah tempat yang tepat untuk membatalkannya, baik dengan `AbortController` maupun dengan bendera `dibatalkan` yang diperiksa sebelum menyetel state. Tanpa itu, hasil pencarian bisa menampilkan kata yang sudah lama ditinggalkan pengguna.',
+        'Ini race condition dari Bab 3 Frontend Basic yang muncul dalam bentuk efek. Cleanup function adalah tempat yang tepat untuk membatalkannya, baik dengan `AbortController` maupun dengan bendera `dibatalkan` yang diperiksa sebelum menyetel state. Tanpa itu, hasil pencarian bisa menampilkan kata yang sudah lama ditinggalkan pengguna.',
       ),
       code(
         'text',
@@ -1103,7 +1103,7 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Memori naik terus setelah bolak-balik halaman',
-            'Efek tidak mengembalikan fungsi pembersih',
+            'Efek tidak mengembalikan cleanup function',
             'Setiap efek yang memulai sesuatu wajib menghentikannya',
           ],
           [
@@ -1137,7 +1137,7 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Melupakan fungsi pembersih',
+            'Melupakan cleanup function',
             'Efeknya hanya memasang sekali',
             'Di aplikasi satu halaman, komponen dilepas tiap kali pengguna berpindah. Langganan dan timer menumpuk',
           ],
@@ -1169,7 +1169,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir adalah pembedaan yang paling menentukan. Kalau sesuatu terjadi **karena pengguna melakukan sesuatu**, tempatnya di penangan peristiwa. Kalau sesuatu terjadi **karena komponennya tampil di layar**, barulah efek. Mengirim analitik saat tombol diklik masuk kategori pertama, dan berlangganan peristiwa jaringan masuk kategori kedua.',
+        'Baris terakhir adalah pembedaan yang paling menentukan. Kalau sesuatu terjadi **karena pengguna melakukan sesuatu**, tempatnya di event handler. Kalau sesuatu terjadi **karena komponennya tampil di layar**, barulah efek. Mengirim analitik saat tombol diklik masuk kategori pertama, dan berlangganan peristiwa jaringan masuk kategori kedua.',
       ),
       callout(
         'info',
@@ -1229,7 +1229,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'loop tak berujung',
           meaning:
-            'Effect jalan → memicu render → objek dependency dibuat ulang → dianggap berubah → Effect jalan lagi. Gejalanya: tab browser panas, request menumpuk di Network tab. Penyebabnya hampir selalu objek, array, atau fungsi yang dibuat langsung di badan komponen lalu didaftarkan sebagai dependency.',
+            'Effect jalan → memicu render → objek dependency dibuat ulang → dianggap berubah → Effect jalan lagi. Gejalanya: tab browser panas, request menumpuk di Network tab. Penyebabnya hampir selalu objek, array, atau fungsi yang dibuat langsung di isi komponen lalu didaftarkan sebagai dependency.',
         },
         {
           term: 'AbortController',
@@ -1365,7 +1365,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Komponen pencarian memanggil server setiap kali kata kuncinya berubah. Setelah dipasang, tab Network menunjukkan permintaan yang mengalir terus-menerus bahkan saat pengguna tidak menyentuh apa pun. Penyebabnya satu baris, yaitu daftar dependensi memuat object opsi yang dibuat baru di badan komponen.',
+        'Komponen pencarian memanggil server setiap kali kata kuncinya berubah. Setelah dipasang, tab Network menunjukkan permintaan yang mengalir terus-menerus bahkan saat pengguna tidak menyentuh apa pun. Penyebabnya satu baris, yaitu daftar dependensi memuat object opsi yang dibuat baru di isi komponen.',
       ),
       p('Perilaku ini bisa diukur. Berikut hasil pengukuran dengan React 19 sungguhan.'),
       code(
@@ -1383,7 +1383,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Diukur sungguhan. Penyimpanan hasilnya tidak pernah terpakai.' },
       ),
       p(
-        'React membandingkan dependensi dengan `Object.is`, yaitu perbandingan **rujukan** bukan isi. Object literal `{ batas: 10 }` menghasilkan object baru pada tiap render, sehingga perbandingannya selalu berbeda. Hal yang sama berlaku untuk array literal dan untuk fungsi panah yang ditulis langsung di badan komponen.',
+        'React membandingkan dependensi dengan `Object.is`, yaitu perbandingan **rujukan** bukan isi. Object literal `{ batas: 10 }` menghasilkan object baru pada tiap render, sehingga perbandingannya selalu berbeda. Hal yang sama berlaku untuk array literal dan untuk arrow function yang ditulis langsung di isi komponen.',
       ),
       code(
         'tsx',
@@ -1413,12 +1413,12 @@ export const lessons: LessonDraft[] = [
         { caption: 'Jalan keluar kedua dan keempat paling sering yang tepat.' },
       ),
       p(
-        'Jalan keluar keempat sering dilewatkan padahal paling bersih. Kalau object itu hanya dipakai di dalam efek, tidak ada alasan membuatnya di badan komponen. Memindahkannya ke dalam efek menghapus seluruh masalah dependensi sekaligus, dan daftar dependensinya menjadi nilai primitif yang perbandingannya jelas.',
+        'Jalan keluar keempat sering dilewatkan padahal paling bersih. Kalau object itu hanya dipakai di dalam efek, tidak ada alasan membuatnya di isi komponen. Memindahkannya ke dalam efek menghapus seluruh masalah dependensi sekaligus, dan daftar dependensinya menjadi nilai primitif yang perbandingannya jelas.',
       ),
       code(
         'tsx',
         `
-        // Fungsi pembersih: dua bentuk yang paling sering dibutuhkan.
+        // Cleanup function: dua bentuk yang paling sering dibutuhkan.
 
         // Membatalkan permintaan.
         useEffect(() => {
@@ -1506,7 +1506,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Tidak ada pembatalan, sehingga respons basi menang.' },
       ),
       p(
-        'Tidak ada error, dan bugnya hanya muncul saat jaringan tidak seragam. Karena di komputer pengembangan jaringan biasanya cepat dan stabil, ia hampir tidak pernah tertangkap saat pengujian manual. Pakai pembatas jaringan di DevTools untuk membuatnya bisa direproduksi, lalu tambahkan pembatalan di fungsi pembersih.',
+        'Tidak ada error, dan bugnya hanya muncul saat jaringan tidak seragam. Karena di komputer pengembangan jaringan biasanya cepat dan stabil, ia hampir tidak pernah tertangkap saat pengujian manual. Pakai network throttling di DevTools untuk membuatnya bisa direproduksi, lalu tambahkan pembatalan di cleanup function.',
       ),
       code(
         'text',
@@ -1590,12 +1590,12 @@ export const lessons: LessonDraft[] = [
           [
             'Menaruh fungsi dari props langsung di dependensi',
             'Ia memang dipakai di dalam efek',
-            'Fungsi panah dari induk adalah rujukan baru tiap render. Minta induk menstabilkannya, atau pindahkan pemanggilannya',
+            'Arrow function dari induk adalah rujukan baru tiap render. Minta induk menstabilkannya, atau pindahkan pemanggilannya',
           ],
         ],
       ),
       p(
-        'Baris terakhir sering menjadi sumber efek yang berjalan terus dan penyebabnya berada di berkas lain. Komponen induk yang mengirim `onSelesai={() => segarkan()}` menghasilkan fungsi baru tiap render, dan anak yang menaruhnya di dependensi efek akan menjalankan efeknya terus. Pada project dengan React Compiler ini biasanya ditangani otomatis, dan tanpa compiler induknya perlu membungkus dengan `useCallback`.',
+        'Baris terakhir sering menjadi sumber efek yang berjalan terus dan penyebabnya berada di file lain. Komponen induk yang mengirim `onSelesai={() => segarkan()}` menghasilkan fungsi baru tiap render, dan anak yang menaruhnya di dependensi efek akan menjalankan efeknya terus. Pada project dengan React Compiler ini biasanya ditangani otomatis, dan tanpa compiler induknya perlu membungkus dengan `useCallback`.',
       ),
       callout(
         'tip',
@@ -1712,7 +1712,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Kesalahan ini paling sering muncul karena `total` **terasa** seperti sesuatu yang harus disimpan. Padahal ia sepenuhnya bisa dihitung dari `items`, dan begitu ia disimpan terpisah, ada dua tempat yang harus dijaga tetap cocok, persis seperti masalah "satu perubahan, beberapa pembaruan" dari sub-bab kenapa React. Catatan kedua di kolom kiri menyebut biaya yang tidak terlihat, sebab karena Effect berjalan setelah render, ada satu render penuh yang menampilkan `total` **lama** bersama `items` yang baru. Versi kanan menghapus keduanya dengan satu baris yang dihitung saat render. Aturan yang bisa dipakai untuk mengenali kasus serupa, kalau sebuah state selalu bisa dihitung dari state lain maka ia bukan state melainkan **derived value**, dan tempatnya di badan komponen.',
+        'Kesalahan ini paling sering muncul karena `total` **terasa** seperti sesuatu yang harus disimpan. Padahal ia sepenuhnya bisa dihitung dari `items`, dan begitu ia disimpan terpisah, ada dua tempat yang harus dijaga tetap cocok, persis seperti masalah "satu perubahan, beberapa pembaruan" dari sub-bab kenapa React. Catatan kedua di kolom kiri menyebut biaya yang tidak terlihat, sebab karena Effect berjalan setelah render, ada satu render penuh yang menampilkan `total` **lama** bersama `items` yang baru. Versi kanan menghapus keduanya dengan satu baris yang dihitung saat render. Aturan yang bisa dipakai untuk mengenali kasus serupa, kalau sebuah state selalu bisa dihitung dari state lain maka ia bukan state melainkan **derived value**, dan tempatnya di isi komponen.',
       ),
 
       h2('2. Menyalin props ke state'),
@@ -1818,7 +1818,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kode yang ditulis **di luar** definisi komponen, yaitu langsung di level modul, hanya berjalan **sekali**, tepat saat berkas itu pertama kali diimpor oleh JavaScript, tidak peduli berapa kali komponennya sendiri dipasang, dilepas, atau di-render ulang. Itulah kenapa versi BENAR meletakkan `daftarkanAplikasi()` di luar `App`, sebab pemanggilan sekali seumur aplikasi tidak butuh Effect sama sekali, karena masalah "dijalankan dua kali oleh Strict Mode" itu spesifik untuk kode yang berjalan **di dalam** siklus render komponen.',
+        'Kode yang ditulis **di luar** definisi komponen, yaitu langsung di level modul, hanya berjalan **sekali**, tepat saat file itu pertama kali diimpor oleh JavaScript, tidak peduli berapa kali komponennya sendiri dipasang, dilepas, atau di-render ulang. Itulah kenapa versi BENAR meletakkan `daftarkanAplikasi()` di luar `App`, sebab pemanggilan sekali seumur aplikasi tidak butuh Effect sama sekali, karena masalah "dijalankan dua kali oleh Strict Mode" itu spesifik untuk kode yang berjalan **di dalam** siklus render komponen.',
       ),
 
       h2('6. Mengambil data'),
@@ -1859,7 +1859,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Sebuah berkas komponen berisi tujuh `useEffect`. Setelah ditelusuri satu per satu, lima di antaranya ternyata tidak diperlukan sama sekali. Satu menghitung total dari daftar, satu menyalin props ke state, satu menyinkronkan dua state, satu mengirim analitik saat tombol diklik, dan satu mereset formulir saat id berubah. Kelimanya punya jalan yang lebih pendek, lebih cepat, dan tanpa render tambahan.',
+        'Sebuah file komponen berisi tujuh `useEffect`. Setelah ditelusuri satu per satu, lima di antaranya ternyata tidak diperlukan sama sekali. Satu menghitung total dari daftar, satu menyalin props ke state, satu menyinkronkan dua state, satu mengirim analitik saat tombol diklik, dan satu mereset formulir saat id berubah. Kelimanya punya jalan yang lebih pendek, lebih cepat, dan tanpa render tambahan.',
       ),
       p(
         'Sub-bab ini membongkar kelimanya. Polanya sama, yaitu efek dipakai untuk sesuatu yang bukan sinkronisasi dengan dunia luar.',
@@ -1935,17 +1935,17 @@ export const lessons: LessonDraft[] = [
         { caption: 'Kelimanya tidak butuh efek sama sekali.' },
       ),
       p(
-        'Kasus keempat adalah pembedaan yang paling menentukan di seluruh bab ini. Kalau sesuatu terjadi **karena pengguna melakukan sesuatu**, tempatnya di penangan peristiwa. Kalau sesuatu terjadi **karena komponennya tampil di layar**, barulah efek. Analitik pengiriman formulir masuk kategori pertama, dan versi efeknya bahkan salah, sebab ia juga akan terpicu kalau `terkirim` bernilai benar saat halaman baru dimuat.',
+        'Kasus keempat adalah pembedaan yang paling menentukan di seluruh bab ini. Kalau sesuatu terjadi **karena pengguna melakukan sesuatu**, tempatnya di event handler. Kalau sesuatu terjadi **karena komponennya tampil di layar**, barulah efek. Analitik pengiriman formulir masuk kategori pertama, dan versi efeknya bahkan salah, sebab ia juga akan terpicu kalau `terkirim` bernilai benar saat halaman baru dimuat.',
       ),
       p(
-        'Pertanyaan yang memisahkan efek yang diperlukan dari yang tidak bisa diringkas satu kalimat, yaitu **apakah aku sedang menyinkronkan dengan sesuatu di luar React**. Peta pihak ketiga, langganan peristiwa peramban, timer, koneksi WebSocket, dan judul dokumen semuanya di luar React. State React, props, dan nilai turunan semuanya di dalam.',
+        'Pertanyaan yang memisahkan efek yang diperlukan dari yang tidak bisa diringkas satu kalimat, yaitu **apakah aku sedang menyinkronkan dengan sesuatu di luar React**. Peta pihak ketiga, langganan peristiwa browser, timer, koneksi WebSocket, dan judul dokumen semuanya di luar React. State React, props, dan nilai turunan semuanya di dalam.',
       ),
       code(
         'text',
         `
         Efek yang MEMANG diperlukan:
 
-        - Berlangganan peristiwa peramban (online, resize, keydown global)
+        - Berlangganan peristiwa browser (online, resize, keydown global)
         - Memasang dan melepas pustaka pihak ketiga yang menyentuh DOM
         - Timer dan interval
         - Koneksi WebSocket atau EventSource
@@ -1978,7 +1978,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Diuji dengan ESLint project ini. Aturan React Compiler, berstatus error.' },
       ),
       p(
-        'Pesan ini bahkan menyertakan tautan ke halaman dokumentasi resmi yang membahas persis topik sub-bab ini. Statusnya error bukan peringatan, sehingga ia menghentikan `npm run lint`. Ini keputusan yang disengaja, sebab pola ini hampir selalu berarti ada nilai yang seharusnya dihitung saat render.',
+        'Pesan ini bahkan menyertakan link ke halaman dokumentasi resmi yang membahas persis topik sub-bab ini. Statusnya error bukan peringatan, sehingga ia menghentikan `npm run lint`. Ini keputusan yang disengaja, sebab pola ini hampir selalu berarti ada nilai yang seharusnya dihitung saat render.',
       ),
       code(
         'text',
@@ -2005,20 +2005,20 @@ export const lessons: LessonDraft[] = [
         { caption: 'Efek terpicu oleh keadaan awal, bukan oleh tindakan pengguna.' },
       ),
       p(
-        'Tidak ada error, dan data analitiknya salah tanpa ada yang menyadari. Efek tidak bisa membedakan perubahan yang disebabkan pengguna dari nilai awal yang kebetulan sama. Penangan peristiwa tidak punya masalah itu sebab ia hanya berjalan saat pengguna benar-benar melakukan sesuatu.',
+        'Tidak ada error, dan data analitiknya salah tanpa ada yang menyadari. Efek tidak bisa membedakan perubahan yang disebabkan pengguna dari nilai awal yang kebetulan sama. Event handler tidak punya masalah itu sebab ia hanya berjalan saat pengguna benar-benar melakukan sesuatu.',
       ),
       code(
         'text',
         `
         useEffect(() => { setNilai(props.nilai); }, [props.nilai]);
 
-        // Pengguna sedang mengetik. Induk digambar ulang karena alasan lain.
+        // Pengguna sedang mengetik. Induk di-render ulang karena alasan lain.
         // Ketikan pengguna tertimpa nilai dari props.
         `,
         { caption: 'Menyalin props ke state menimpa masukan pengguna.' },
       ),
       p(
-        'Ini bug yang paling menyakitkan dari kelima pola di atas, sebab ia membuang pekerjaan pengguna. Efeknya berjalan setiap kali `props.nilai` berubah, termasuk saat induknya digambar ulang dan mengirim nilai yang sama. Untuk kolom yang sedang diketik, ini berarti ketikan hilang di tengah jalan. Pakai props langsung, atau reset dengan `key`.',
+        'Ini bug yang paling menyakitkan dari kelima pola di atas, sebab ia membuang pekerjaan pengguna. Efeknya berjalan setiap kali `props.nilai` berubah, termasuk saat induknya di-render ulang dan mengirim nilai yang sama. Untuk kolom yang sedang diketik, ini berarti ketikan hilang di tengah jalan. Pakai props langsung, atau reset dengan `key`.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -2036,7 +2036,7 @@ export const lessons: LessonDraft[] = [
           [
             'Analitik tercatat tanpa tindakan pengguna',
             'Efek terpicu oleh keadaan awal',
-            'Pindahkan ke penangan peristiwa',
+            'Pindahkan ke event handler',
           ],
           [
             'Ketikan pengguna tertimpa',
@@ -2066,7 +2066,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menyalin props ke state lewat efek',
             'Supaya bisa diubah di dalam',
-            'Menimpa ketikan pengguna saat induk digambar ulang. Pakai props langsung atau `key`',
+            'Menimpa ketikan pengguna saat induk di-render ulang. Pakai props langsung atau `key`',
           ],
           [
             'Memakai efek untuk bereaksi terhadap klik',
@@ -2275,14 +2275,14 @@ export const lessons: LessonDraft[] = [
         Urutan lengkapnya:
           1. React menjalankan komponen (render)
           2. React mengubah DOM (commit)
-          3. useLayoutEffect berjalan          <- SEBELUM peramban menggambar
-          4. Peramban menggambar layar
-          5. useEffect berjalan                <- SETELAH peramban menggambar
+          3. useLayoutEffect berjalan          <- SEBELUM browser menggambar
+          4. Browser menggambar layar
+          5. useEffect berjalan                <- SETELAH browser menggambar
         `,
         { caption: 'Diukur sungguhan. Selisihnya satu langkah, dan itu yang menentukan.' },
       ),
       p(
-        'Karena `useLayoutEffect` berjalan sebelum penggambaran, perubahan DOM yang ia lakukan tidak pernah terlihat sebagai kedipan. Peramban menahan penggambaran sampai ia selesai. Itu yang menyelesaikan masalah tooltip pada cerita di awal, sekaligus yang membuatnya harus dipakai hemat.',
+        'Karena `useLayoutEffect` berjalan sebelum penggambaran, perubahan DOM yang ia lakukan tidak pernah terlihat sebagai kedipan. Browser menahan penggambaran sampai ia selesai. Itu yang menyelesaikan masalah tooltip pada cerita di awal, sekaligus yang membuatnya harus dipakai hemat.',
       ),
       code(
         'tsx',
@@ -2292,7 +2292,7 @@ export const lessons: LessonDraft[] = [
           const [posisi, setPosisi] = useState({ atas: 0, kiri: 0 });
 
           // useLayoutEffect, bukan useEffect. Pengukuran harus selesai
-          // sebelum peramban menggambar, kalau tidak tooltip berkedip.
+          // sebelum browser menggambar, kalau tidak tooltip berkedip.
           useLayoutEffect(() => {
             if (!ref.current || !pemicuRef.current) return;
 
@@ -2319,7 +2319,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/ui/Tooltip.tsx' },
       ),
       p(
-        'Yang perlu diperhatikan, `useLayoutEffect` berjalan **secara sinkron** dan menahan penggambaran. Kode yang lambat di dalamnya membuat halaman terasa tersendat, sebab peramban tidak bisa menggambar apa pun sampai ia selesai. Ini kebalikan dari `useEffect` yang berjalan setelah penggambaran sehingga tidak pernah menahan apa pun.',
+        'Yang perlu diperhatikan, `useLayoutEffect` berjalan **secara sinkron** dan menahan penggambaran. Kode yang lambat di dalamnya membuat halaman terasa tersendat, sebab browser tidak bisa menggambar apa pun sampai ia selesai. Ini kebalikan dari `useEffect` yang berjalan setelah penggambaran sehingga tidak pernah menahan apa pun.',
       ),
       p(
         'Dependensi `[isi, pemicuRef]` diperlukan sebab ukuran tooltip berubah kalau isinya berubah. Menghitung ulang hanya saat pemasangan berarti tooltip yang isinya berganti akan salah posisi. Perhatikan `pemicuRef` sendiri adalah object yang stabil dari `useRef`, sehingga menaruhnya di dependensi aman.',
@@ -2467,7 +2467,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mengabaikan peringatan tentang server',
             'Halamannya tetap tampil',
-            'HTML dari server berbeda dari yang dimaksudkan, dan itu bisa menyebabkan ketidakcocokan hidrasi',
+            'HTML dari server berbeda dari yang dimaksudkan, dan itu bisa menyebabkan hydration mismatch',
           ],
           [
             'Menaruh pekerjaan berat di dalamnya',
@@ -2487,7 +2487,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Sebagian pengukuran bisa dihindari sama sekali',
-        'CSS modern menyediakan banyak hal yang dulu butuh pengukuran JavaScript, misalnya `position: sticky`, kueri wadah, `aspect-ratio`, dan `anchor positioning` untuk tooltip pada peramban yang mendukungnya. Sebelum menulis pengukuran, periksa apakah CSS sudah bisa menyelesaikannya, sebab solusi CSS tidak pernah menahan penggambaran.',
+        'CSS modern menyediakan banyak hal yang dulu butuh pengukuran JavaScript, misalnya `position: sticky`, kueri wadah, `aspect-ratio`, dan `anchor positioning` untuk tooltip pada browser yang mendukungnya. Sebelum menulis pengukuran, periksa apakah CSS sudah bisa menyelesaikannya, sebab solusi CSS tidak pernah menahan penggambaran.',
       ),
       references(
         {
@@ -2656,7 +2656,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perbedaannya bukan pada baris `ref.current += 1` melainkan pada **kapan baris itu dijalankan**. Di versi SALAH ia berada di badan komponen, sehingga berjalan setiap kali React memanggil fungsinya, dan karena mengubah ref tidak memicu render, angkanya bisa berbeda-beda tanpa ada yang mengubah data apa pun. Ini pelanggaran kemurnian yang sama seperti `hitungan++` di sub-bab komponen, hanya memakai ref alih-alih variabel modul. Di versi BENAR baris itu dipindah ke dalam handler, yang berjalan **sebagai respons peristiwa** dan bukan sebagai bagian dari render. Aturan praktisnya, ref boleh dibaca dan ditulis di handler maupun Effect tetapi tidak pernah di badan komponen, dan kalau nilainya memang perlu ditampilkan, yang kamu butuhkan sebenarnya state.',
+        'Perbedaannya bukan pada baris `ref.current += 1` melainkan pada **kapan baris itu dijalankan**. Di versi SALAH ia berada di isi komponen, sehingga berjalan setiap kali React memanggil fungsinya, dan karena mengubah ref tidak memicu render, angkanya bisa berbeda-beda tanpa ada yang mengubah data apa pun. Ini pelanggaran kemurnian yang sama seperti `hitungan++` di sub-bab komponen, hanya memakai ref alih-alih variabel modul. Di versi BENAR baris itu dipindah ke dalam handler, yang berjalan **sebagai respons peristiwa** dan bukan sebagai bagian dari render. Aturan praktisnya, ref boleh dibaca dan ditulis di handler maupun Effect tetapi tidak pernah di isi komponen, dan kalau nilainya memang perlu ditampilkan, yang kamu butuhkan sebenarnya state.',
       ),
       callout(
         'warning',
@@ -2702,7 +2702,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Komponen unggah berkas menampilkan bilah kemajuan. Nilai kemajuannya disimpan di `ref` supaya tidak memicu render pada tiap potongan yang terkirim, dan hasilnya bilah kemajuannya tidak pernah bergerak. Setelah diubah menjadi state, bilahnya bergerak dan halaman terasa tersendat sebab ia digambar ulang ratusan kali per detik.',
+        'Komponen unggah file menampilkan bilah kemajuan. Nilai kemajuannya disimpan di `ref` supaya tidak memicu render pada tiap potongan yang terkirim, dan hasilnya bilah kemajuannya tidak pernah bergerak. Setelah diubah menjadi state, bilahnya bergerak dan halaman terasa tersendat sebab ia di-render ulang ratusan kali per detik.',
       ),
       p(
         'Kedua masalah itu adalah dua sisi dari satu pembedaan. Berikut buktinya, diukur dengan React 19 sungguhan.',
@@ -2721,7 +2721,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Diukur sungguhan. Inilah seluruh perbedaannya.' },
       ),
       p(
-        'Baris terakhir yang menentukan. Nilai `ref` **tetap tersimpan** dengan benar, yaitu dua klik menghasilkan nilai dua. Yang tidak terjadi adalah penggambaran ulang, sehingga layar tidak pernah menunjukkan perubahannya. Untuk bilah kemajuan, itu berarti nilainya benar dan tampilannya diam.',
+        'Baris terakhir yang menentukan. Nilai `ref` **tetap tersimpan** dengan benar, yaitu dua klik menghasilkan nilai dua. Yang tidak terjadi adalah re-render, sehingga layar tidak pernah menunjukkan perubahannya. Untuk bilah kemajuan, itu berarti nilainya benar dan tampilannya diam.',
       ),
       code(
         'tsx',
@@ -2776,13 +2776,13 @@ export const lessons: LessonDraft[] = [
           nilaiSebelumnyaRef.current = nilai;   // disimpan setelah render
         });
         `,
-        { caption: 'Yang menyatukan keduanya: tidak ada yang perlu digambar ulang.' },
+        { caption: 'Yang menyatukan keduanya: tidak ada yang perlu di-render ulang.' },
       ),
       p(
         'Nilai `ref` untuk elemen DOM selalu dimulai dari `null`, dan itu bukan pilihan melainkan kenyataan. React baru mengisinya setelah komponennya terpasang, sehingga kode yang berjalan sebelum itu benar-benar mendapat `null`. Itu sebabnya `kotakRef.current?.focus()` dengan tanda tanya bukan kehati-hatian berlebihan melainkan satu-satunya bentuk yang benar.',
       ),
       p(
-        'Perlu ditegaskan `ref` **tidak boleh dibaca maupun ditulis selama render**. Membacanya saat render menghasilkan nilai yang bisa berbeda antar-render tanpa React tahu, dan menulisnya melanggar aturan bahwa render harus murni. Bacalah dan tulislah di dalam penangan peristiwa atau di dalam efek. Aturan lint React Compiler di project ini menandai pelanggarannya.',
+        'Perlu ditegaskan `ref` **tidak boleh dibaca maupun ditulis selama render**. Membacanya saat render menghasilkan nilai yang bisa berbeda antar-render tanpa React tahu, dan menulisnya melanggar aturan bahwa render harus murni. Bacalah dan tulislah di dalam event handler atau di dalam efek. Aturan lint React Compiler di project ini menandai pelanggarannya.',
       ),
       callout(
         'warning',
@@ -2802,25 +2802,25 @@ export const lessons: LessonDraft[] = [
         <p>{hitung.current}</p>
 
         // Diukur: dua klik, dan angka di layar tetap 0.
-        // Nilainya benar-benar 2, hanya tidak digambar ulang.
+        // Nilainya benar-benar 2, hanya tidak di-render ulang.
         `,
         { caption: 'Diukur sungguhan. Nilai tersimpan, tampilan diam.' },
       ),
       p(
-        'Ini kesalahan `ref` yang paling sering dan paling membingungkan, sebab tidak ada yang rusak. Nilainya benar, kodenya benar, dan hanya penggambarannya yang tidak pernah dipicu. Gejalanya khas, yaitu angkanya tiba-tiba melompat ke nilai yang benar saat pengguna mengklik hal lain yang kebetulan mengubah state. Kalau nilainya ditampilkan, ia harus berupa state.',
+        'Ini kesalahan `ref` yang paling sering dan paling membingungkan, sebab tidak ada yang rusak. Nilainya benar, kodenya benar, dan hanya re-render-nya yang tidak pernah dipicu. Gejalanya khas, yaitu angkanya tiba-tiba melompat ke nilai yang benar saat pengguna mengklik hal lain yang kebetulan mengubah state. Kalau nilainya ditampilkan, ia harus berupa state.',
       ),
       code(
         'text',
         `
         const ref = useRef<HTMLInputElement>(null);
-        ref.current.focus();      // dipanggil di badan komponen
+        ref.current.focus();      // dipanggil di isi komponen
 
         TypeError: Cannot read properties of null (reading 'focus')
         `,
-        { caption: '`ref` belum terisi saat badan komponen berjalan.' },
+        { caption: '`ref` belum terisi saat isi komponen berjalan.' },
       ),
       p(
-        'React mengisi `ref` setelah komponennya terpasang di DOM, dan badan komponen berjalan sebelum itu. Perbaikannya memindahkan pemanggilannya ke dalam efek. Yang harus dihindari adalah tanda seru untuk memaksa TypeScript diam, sebab itu mengubah error yang jelas menjadi kegagalan saat berjalan di tempat yang lebih sulit ditelusuri.',
+        'React mengisi `ref` setelah komponennya terpasang di DOM, dan isi komponen berjalan sebelum itu. Perbaikannya memindahkan pemanggilannya ke dalam efek. Yang harus dihindari adalah tanda seru untuk memaksa TypeScript diam, sebab itu mengubah error yang jelas menjadi kegagalan saat berjalan di tempat yang lebih sulit ditelusuri.',
       ),
       code(
         'text',
@@ -2847,22 +2847,22 @@ export const lessons: LessonDraft[] = [
 
         error  Ref values may not be written during render.
         `,
-        { caption: '`ref` ditulis di badan komponen.' },
+        { caption: '`ref` ditulis di isi komponen.' },
       ),
       p(
-        'Render harus murni, yaitu menghasilkan hal yang sama untuk masukan yang sama tanpa efek samping. Menulis `ref` selama render melanggar itu, dan akibatnya nyata di `StrictMode` yang menjalankan render dua kali. Aturan lint React Compiler di project ini menandainya. Tulis `ref` di dalam efek atau di dalam penangan peristiwa.',
+        'Render harus murni, yaitu menghasilkan hal yang sama untuk masukan yang sama tanpa efek samping. Menulis `ref` selama render melanggar itu, dan akibatnya nyata di `StrictMode` yang menjalankan render dua kali. Aturan lint React Compiler di project ini menandainya. Tulis `ref` di dalam efek atau di dalam event handler.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
         [
           [
             'Nilai berubah tapi layar diam',
-            '`ref` tidak memicu penggambaran ulang',
+            '`ref` tidak memicu re-render',
             'Kalau nilainya ditampilkan, pakai state',
           ],
           [
             '`Cannot read properties of null` pada `ref.current`',
-            '`ref` belum terisi saat badan komponen berjalan',
+            '`ref` belum terisi saat isi komponen berjalan',
             'Baca di dalam efek atau penangan, dan pakai `?.`',
           ],
           [
@@ -2872,8 +2872,8 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '`Ref values may not be written during render`',
-            '`ref` ditulis di badan komponen',
-            'Tulis di dalam efek atau penangan peristiwa',
+            '`ref` ditulis di isi komponen',
+            'Tulis di dalam efek atau event handler',
           ],
           [
             'Halaman tersendat saat nilai berubah sangat sering',
@@ -2885,7 +2885,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        '`useRef` sering dipakai sebagai jalan pintas untuk menghindari penggambaran ulang, dan itu justru yang membuatnya sering salah tempat.',
+        '`useRef` sering dipakai sebagai jalan pintas untuk menghindari re-render, dan itu justru yang membuatnya sering salah tempat.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
@@ -2896,7 +2896,7 @@ export const lessons: LessonDraft[] = [
             'Layar tidak pernah menunjukkan perubahannya. Nilai yang ditampilkan harus berupa state',
           ],
           [
-            'Membaca `ref.current` di badan komponen',
+            'Membaca `ref.current` di isi komponen',
             'Nilainya kan sudah ada',
             'Ia baru terisi setelah komponen terpasang. Baca di dalam efek',
           ],
@@ -3146,7 +3146,7 @@ export const lessons: LessonDraft[] = [
         const opsi = useMemo(() => ({ batas, urut }), [batas, urut]);
         useEffect(() => { ambil(opsi); }, [opsi]);   // efek tidak berjalan terus
 
-        // 3. Nilai konteks, supaya pembacanya tidak digambar ulang tanpa perlu.
+        // 3. Nilai konteks, supaya pembacanya tidak di-render ulang tanpa perlu.
         const nilai = useMemo(() => ({ pengguna, keluar }), [pengguna, keluar]);
         `,
         { caption: 'Kasus kedua sering lebih penting daripada yang pertama.' },
@@ -3230,12 +3230,12 @@ export const lessons: LessonDraft[] = [
 
         <Anak onKlik={() => kirim(id)} />   // fungsi baru tiap render
 
-        # memo tidak pernah menolong. Anak digambar ulang terus.
+        # memo tidak pernah menolong. Anak di-render ulang terus.
         `,
         { caption: '`memo` dibatalkan oleh prop yang identitasnya berubah.' },
       ),
       p(
-        'Ini pasangan kesalahan yang sering terjadi bersamaan, yaitu membungkus anak dengan `memo` lalu mengirimkan fungsi baru sebagai prop. `memo` membandingkan props dengan `Object.is`, dan fungsi panah baru selalu berbeda. Hasilnya biaya perbandingan `memo` dibayar tanpa satu pun penghematan. Perbaikannya membungkus fungsinya dengan `useCallback`, atau pada project dengan React Compiler membiarkan compiler yang mengurusnya.',
+        'Ini pasangan kesalahan yang sering terjadi bersamaan, yaitu membungkus anak dengan `memo` lalu mengirimkan fungsi baru sebagai prop. `memo` membandingkan props dengan `Object.is`, dan arrow function baru selalu berbeda. Hasilnya biaya perbandingan `memo` dibayar tanpa satu pun penghematan. Perbaikannya membungkus fungsinya dengan `useCallback`, atau pada project dengan React Compiler membiarkan compiler yang mengurusnya.',
       ),
       table(
         ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -3256,7 +3256,7 @@ export const lessons: LessonDraft[] = [
             'Sertakan seluruh nilai yang dipakai di dalamnya',
           ],
           [
-            '`memo` tidak mencegah penggambaran ulang',
+            '`memo` tidak mencegah re-render',
             'Ada prop berupa fungsi atau object baru tiap render',
             'Stabilkan propnya, atau andalkan React Compiler',
           ],
@@ -3292,7 +3292,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Membungkus dengan `memo` tanpa menstabilkan propsnya',
-            'Anaknya jadi tidak digambar ulang',
+            'Anaknya jadi tidak di-render ulang',
             'Satu prop berupa fungsi atau object baru sudah cukup membatalkan seluruh manfaatnya',
           ],
           [
@@ -3484,7 +3484,7 @@ export const lessons: LessonDraft[] = [
     divider,
     h2('Studi kasus di project nyata'),
     p(
-      'Tema terang dan gelap disimpan di konteks yang dibaca lima puluh komponen. Setelah dipasang, mengetik satu huruf di kotak pencarian membuat seluruh halaman digambar ulang. Penyebabnya bukan pencariannya melainkan nilai konteks yang berupa object literal, sehingga setiap render penyedianya membuat object baru dan seluruh pembacanya menganggap nilainya berubah.',
+      'Tema terang dan gelap disimpan di konteks yang dibaca lima puluh komponen. Setelah dipasang, mengetik satu huruf di kotak pencarian membuat seluruh halaman di-render ulang. Penyebabnya bukan pencariannya melainkan nilai konteks yang berupa object literal, sehingga setiap render penyedianya membuat object baru dan seluruh pembacanya menganggap nilainya berubah.',
     ),
     p(
       'Konteks membandingkan nilainya dengan `Object.is`, yaitu perbandingan rujukan. Ini konsekuensi yang sama dengan dependensi efek, muncul dalam bentuk yang dampaknya jauh lebih luas.',
@@ -3518,7 +3518,7 @@ export const lessons: LessonDraft[] = [
       'tsx',
       `
         // Memisahkan konteks yang berubah sering dari yang jarang.
-        // Pembaca yang hanya butuh 'keluar' tidak ikut digambar ulang
+        // Pembaca yang hanya butuh 'keluar' tidak ikut di-render ulang
         // saat 'pengguna' berubah.
         const KonteksPengguna = createContext<Pengguna | null>(null);
         const KonteksAksi = createContext<{ keluar: () => void } | null>(null);
@@ -3543,7 +3543,7 @@ export const lessons: LessonDraft[] = [
       { filename: 'src/auth/PenyediaAuth.tsx' },
     ),
     p(
-      'Memisahkan menjadi dua konteks adalah pengoptimalan yang sering menentukan pada aplikasi besar. Tombol Keluar di bilah navigasi hanya butuh fungsinya, dan tanpa pemisahan ia akan digambar ulang setiap kali data pengguna disegarkan. Dengan pemisahan, ia membaca konteks yang nilainya tidak pernah berubah sehingga tidak pernah ikut digambar ulang.',
+      'Memisahkan menjadi dua konteks adalah pengoptimalan yang sering menentukan pada aplikasi besar. Tombol Keluar di navigation bar hanya butuh fungsinya, dan tanpa pemisahan ia akan di-render ulang setiap kali data pengguna disegarkan. Dengan pemisahan, ia membaca konteks yang nilainya tidak pernah berubah sehingga tidak pernah ikut di-render ulang.',
     ),
     code(
       'tsx',
@@ -3563,7 +3563,7 @@ export const lessons: LessonDraft[] = [
     callout(
       'warning',
       'Konteks bukan pengganti pustaka state',
-      'Setiap pembaca konteks digambar ulang saat nilainya berubah, tanpa cara memilih hanya bagian yang ia pakai. Untuk nilai yang jarang berubah seperti tema dan pengguna, itu tidak masalah. Untuk state yang berubah sering dan dibaca banyak komponen, pustaka state yang mendukung pemilihan bagian jauh lebih tepat, dan itu dibahas di bab berikutnya.',
+      'Setiap pembaca konteks di-render ulang saat nilainya berubah, tanpa cara memilih hanya bagian yang ia pakai. Untuk nilai yang jarang berubah seperti tema dan pengguna, itu tidak masalah. Untuk state yang berubah sering dan dibaca banyak komponen, pustaka state yang mendukung pemilihan bagian jauh lebih tepat, dan itu dibahas di bab berikutnya.',
     ),
 
     h2('Saat error-nya muncul'),
@@ -3588,8 +3588,8 @@ export const lessons: LessonDraft[] = [
       `
         <KonteksTema.Provider value={{ tema, setTema }}>
 
-        # Tidak ada error. Seluruh pembaca konteks digambar ulang
-        # tiap kali penyedianya digambar ulang, walau tema tidak berubah.
+        # Tidak ada error. Seluruh pembaca konteks di-render ulang
+        # tiap kali penyedianya di-render ulang, walau tema tidak berubah.
         `,
       { caption: 'Nilai konteks berupa object literal baru tiap render.' },
     ),
@@ -3636,7 +3636,7 @@ export const lessons: LessonDraft[] = [
           'Tulis penjaga di fungsi pembaca',
         ],
         [
-          'Seluruh halaman digambar ulang untuk perubahan kecil',
+          'Seluruh halaman di-render ulang untuk perubahan kecil',
           'Nilai konteks berupa object literal baru tiap render',
           'Bungkus dengan `useMemo`',
         ],
@@ -3646,13 +3646,13 @@ export const lessons: LessonDraft[] = [
           'Pakai fungsi pembaca dengan penjaga',
         ],
         [
-          'Komponen yang hanya butuh aksi ikut digambar ulang',
+          'Komponen yang hanya butuh aksi ikut di-render ulang',
           'Data dan aksi berada di konteks yang sama',
           'Pisahkan menjadi dua konteks',
         ],
         [
           'Konteks terasa lambat pada state yang sering berubah',
-          'Setiap pembaca digambar ulang tanpa bisa memilih bagian',
+          'Setiap pembaca di-render ulang tanpa bisa memilih bagian',
           'Pakai pustaka state yang mendukung pemilihan bagian',
         ],
       ],
@@ -3668,12 +3668,12 @@ export const lessons: LessonDraft[] = [
         [
           'Memberikan object literal sebagai nilai konteks',
           'Nilainya kan sama',
-          'Rujukannya baru tiap render, sehingga seluruh pembaca digambar ulang',
+          'Rujukannya baru tiap render, sehingga seluruh pembaca di-render ulang',
         ],
         [
           'Menaruh seluruh state aplikasi di satu konteks',
           'Satu tempat untuk semuanya',
-          'Setiap perubahan apa pun menggambar ulang seluruh pembacanya. Pisahkan per kebutuhan',
+          'Setiap perubahan apa pun merender ulang seluruh pembacanya. Pisahkan per kebutuhan',
         ],
         [
           'Memakai konteks untuk state yang dibagi dua komponen bersebelahan',
@@ -3688,7 +3688,7 @@ export const lessons: LessonDraft[] = [
         [
           'Memakai konteks sebagai pengganti pustaka state',
           'Ia sudah bawaan React',
-          'Tidak ada cara memilih hanya bagian yang dipakai, sehingga seluruh pembaca ikut digambar ulang',
+          'Tidak ada cara memilih hanya bagian yang dipakai, sehingga seluruh pembaca ikut di-render ulang',
         ],
         [
           'Memberikan nilai bawaan yang terlihat sah saat `createContext`',
@@ -3904,7 +3904,7 @@ export const lessons: LessonDraft[] = [
     divider,
     h2('Studi kasus di project nyata'),
     p(
-      'Komponen keranjang belanja punya lima state, yaitu daftar barang, kode promo, ongkir, sedang menghitung, dan pesan galat. Tujuh penangan peristiwa masing-masing menyetel tiga sampai empat state sekaligus. Setelah fitur hapus barang ditambahkan, muncul keadaan di mana barangnya kosong sementara ongkirnya masih terhitung, dan tombol bayar tetap aktif.',
+      'Komponen keranjang belanja punya lima state, yaitu daftar barang, kode promo, ongkir, sedang menghitung, dan pesan error. Tujuh event handler masing-masing menyetel tiga sampai empat state sekaligus. Setelah fitur hapus barang ditambahkan, muncul keadaan di mana barangnya kosong sementara ongkirnya masih terhitung, dan tombol bayar tetap aktif.',
     ),
     p(
       'Ini gejala yang khas, yaitu beberapa state yang selalu berubah bersama tapi diperbarui di banyak tempat. `useReducer` memindahkan seluruh aturan perubahannya ke satu fungsi.',
@@ -3966,7 +3966,7 @@ export const lessons: LessonDraft[] = [
       'Aturan bahwa keranjang kosong berarti promo dan ongkir ikut hilang kini tertulis **satu kali**. Pada versi `useState`, aturan itu harus diulang di setiap tempat yang bisa mengosongkan keranjang, yaitu hapus satu barang, hapus semua, dan kembalikan pesanan. Salah satu selalu terlewat saat aturannya berubah.',
     ),
     p(
-      "Bentuk `case 'promo-dipakai'` yang mengembalikan `k` apa adanya saat keranjang kosong adalah pola yang layak dicontoh. Reducer boleh memutuskan tidak ada yang berubah, dan mengembalikan object yang sama membuat React melewati penggambaran ulang. Ini lebih baik daripada memeriksa syaratnya di komponen, sebab pemeriksaannya menjadi bagian dari aturan.",
+      "Bentuk `case 'promo-dipakai'` yang mengembalikan `k` apa adanya saat keranjang kosong adalah pola yang layak dicontoh. Reducer boleh memutuskan tidak ada yang berubah, dan mengembalikan object yang sama membuat React melewati re-render. Ini lebih baik daripada memeriksa syaratnya di komponen, sebab pemeriksaannya menjadi bagian dari aturan.",
     ),
     code(
       'tsx',
@@ -3998,7 +3998,7 @@ export const lessons: LessonDraft[] = [
       'Ini pembedaan yang sering keliru. `useReducer` untuk state yang **tidak bisa disimpulkan** dari state lain. Subtotal, potongan, dan total semuanya bisa dihitung dari `barang` dan `promo`, sehingga menyimpannya di reducer berarti mengulang kesalahan nilai turunan dari bab tentang state. Reducer memegang fakta, dan komponennya menghitung kesimpulan.',
     ),
     p(
-      'Keuntungan yang sering menentukan adalah pengujian. Fungsi `reducer` adalah fungsi murni yang menerima keadaan dan aksi lalu mengembalikan keadaan baru, sehingga seluruh aturannya bisa diuji tanpa merender apa pun. Menguji bahwa menghapus barang terakhir juga mengosongkan promo cukup dua baris pemanggilan, tanpa peramban dan tanpa klik.',
+      'Keuntungan yang sering menentukan adalah pengujian. Fungsi `reducer` adalah fungsi murni yang menerima keadaan dan aksi lalu mengembalikan keadaan baru, sehingga seluruh aturannya bisa diuji tanpa merender apa pun. Menguji bahwa menghapus barang terakhir juga mengosongkan promo cukup dua baris pemanggilan, tanpa browser dan tanpa klik.',
     ),
     callout(
       'tip',
@@ -4022,7 +4022,7 @@ export const lessons: LessonDraft[] = [
       { caption: 'Reducer mengubah keadaan di tempat lalu mengembalikannya.' },
     ),
     p(
-      'React membandingkan dengan `Object.is`, dan karena objectnya sama persis ia melewati penggambaran ulang. Di reducer kesalahan ini sangat mudah terjadi sebab `k` terlihat seperti variabel biasa yang bebas diubah. Reducer wajib mengembalikan object **baru** untuk setiap perubahan, dan mengembalikan yang lama hanya kalau memang tidak ada yang berubah.',
+      'React membandingkan dengan `Object.is`, dan karena objectnya sama persis ia melewati re-render. Di reducer kesalahan ini sangat mudah terjadi sebab `k` terlihat seperti variabel biasa yang bebas diubah. Reducer wajib mengembalikan object **baru** untuk setiap perubahan, dan mengembalikan yang lama hanya kalau memang tidak ada yang berubah.',
     ),
     code(
       'text',
@@ -4086,7 +4086,7 @@ export const lessons: LessonDraft[] = [
         [
           'Efek samping berjalan dua kali di pengembangan',
           'Ada pemanggilan server di dalam reducer',
-          'Pindahkan ke penangan peristiwa atau efek',
+          'Pindahkan ke event handler atau efek',
         ],
         [
           'Aksi diabaikan tanpa tanda',
@@ -4121,7 +4121,7 @@ export const lessons: LessonDraft[] = [
         [
           'Menyimpan nilai turunan di dalam keadaan',
           'Supaya tidak dihitung ulang',
-          'Dua sumber kebenaran yang harus dijaga di setiap cabang reducer. Hitung saat render',
+          'Dua source of truth yang harus dijaga di setiap cabang reducer. Hitung saat render',
         ],
         [
           'Menaruh pemanggilan server di dalam reducer',
@@ -4146,7 +4146,7 @@ export const lessons: LessonDraft[] = [
     callout(
       'info',
       'Reducer bisa diuji tanpa merender apa pun',
-      'Karena ia hanya menerima keadaan dan aksi lalu mengembalikan keadaan baru, seluruh aturannya bisa diuji sebagai fungsi biasa. Menguji sepuluh kombinasi aksi memakan sepuluh baris dan berjalan dalam milidetik, tanpa peramban dan tanpa memalsukan apa pun. Ini keuntungan yang sering menentukan pada alur yang aturannya rumit.',
+      'Karena ia hanya menerima keadaan dan aksi lalu mengembalikan keadaan baru, seluruh aturannya bisa diuji sebagai fungsi biasa. Menguji sepuluh kombinasi aksi memakan sepuluh baris dan berjalan dalam milidetik, tanpa browser dan tanpa memalsukan apa pun. Ini keuntungan yang sering menentukan pada alur yang aturannya rumit.',
     ),
     references(
       {
@@ -4447,7 +4447,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Nilai tertunda tanpa penyimpanan hasil.' },
       ),
       p(
-        '`useDeferredValue` menunda **nilainya**, dan tidak menunda perhitungan yang memakainya. Kalau penyaringan berjalan langsung di badan komponen, ia tetap dijalankan pada setiap render termasuk render yang dipicu ketikan. Bungkus dengan `useMemo` yang dependensinya nilai tertunda, dan pada project dengan React Compiler ini biasanya ditangani otomatis.',
+        '`useDeferredValue` menunda **nilainya**, dan tidak menunda perhitungan yang memakainya. Kalau penyaringan berjalan langsung di isi komponen, ia tetap dijalankan pada setiap render termasuk render yang dipicu ketikan. Bungkus dengan `useMemo` yang dependensinya nilai tertunda, dan pada project dengan React Compiler ini biasanya ditangani otomatis.',
       ),
       code(
         'text',
@@ -4548,7 +4548,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir layak dipertimbangkan sebelum memakai kedua hook ini sama sekali. Kalau penyaringan di sisi klien memakan dua ratus milidetik, pertanyaannya bukan bagaimana menyembunyikannya melainkan kenapa sepuluh ribu baris harus berada di peramban. Penyaringan di server dengan paginasi hampir selalu menghasilkan pengalaman yang lebih baik, dan sekaligus mengurangi data yang dikirim.',
+        'Baris terakhir layak dipertimbangkan sebelum memakai kedua hook ini sama sekali. Kalau penyaringan di sisi klien memakan dua ratus milidetik, pertanyaannya bukan bagaimana menyembunyikannya melainkan kenapa sepuluh ribu baris harus berada di browser. Penyaringan di server dengan paginasi hampir selalu menghasilkan pengalaman yang lebih baik, dan sekaligus mengurangi data yang dikirim.',
       ),
       callout(
         'info',
@@ -4789,7 +4789,7 @@ export const lessons: LessonDraft[] = [
         'Tombol suka pada daftar komentar memanggil server lalu memperbarui angkanya. Di jaringan kantor terasa seketika. Di jaringan seluler, pengguna menekan tombol dan angkanya baru berubah setelah delapan ratus milidetik, sehingga sebagian menekan dua tiga kali karena mengira kliknya tidak terbaca.',
       ),
       p(
-        'Pembaruan optimistis menampilkan hasil yang diharapkan **sebelum** server menjawab, lalu mengembalikannya kalau ternyata gagal. `useOptimistic` mengurus pengembalian itu sendiri.',
+        'Optimistic update menampilkan hasil yang diharapkan **sebelum** server menjawab, lalu mengembalikannya kalau ternyata gagal. `useOptimistic` mengurus pengembalian itu sendiri.',
       ),
       code(
         'tsx',
@@ -4932,7 +4932,7 @@ export const lessons: LessonDraft[] = [
         // Nilai optimistis TIDAK kembali saat aksinya gagal,
         // sebab tidak ada aksi yang menandai akhirnya.
         `,
-        { caption: 'Perubahan optimistis dipakai tanpa aksi yang menyertainya.' },
+        { caption: 'Optimistic update dipakai tanpa aksi yang menyertainya.' },
       ),
       p(
         'Pengembalian otomatis bekerja karena React tahu kapan aksinya selesai. Tanpa aksi, tidak ada titik itu dan nilainya bertahan. Gejalanya berupa angka yang naik terus setiap kali diklik walaupun servernya menolak. Pastikan setiap pemanggilan optimistis berpasangan dengan aksi yang benar-benar berjalan sampai selesai.',
@@ -4958,7 +4958,7 @@ export const lessons: LessonDraft[] = [
           [
             'Nilai optimistis tidak pernah kembali',
             'Tidak ada aksi yang menandai akhirnya',
-            'Pasangkan setiap perubahan optimistis dengan aksi',
+            'Pasangkan setiap optimistic update dengan aksi',
           ],
           [
             'Pengguna melihat berhasil lalu ditarik kembali',
@@ -4976,7 +4976,7 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Menyimpan salinan state sendiri untuk pembaruan optimistis',
+            'Menyimpan salinan state sendiri untuk optimistic update',
             'Itu cara yang sudah dikuasai',
             'Kamu harus menulis pengembaliannya sendiri di setiap jalur gagal, dan satu jalur selalu terlewat. `useOptimistic` mengurusnya',
           ],
@@ -5190,7 +5190,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Komponen kolom formulir dipakai dua kali di satu halaman, dan keduanya memakai `id="email"` supaya labelnya terhubung. Akibatnya mengklik label kedua justru memfokuskan kolom pertama. Setelah diganti dengan angka acak, muncul masalah baru, yaitu peringatan ketidakcocokan hidrasi sebab id yang dihasilkan server berbeda dari yang dihasilkan klien.',
+        'Komponen kolom formulir dipakai dua kali di satu halaman, dan keduanya memakai `id="email"` supaya labelnya terhubung. Akibatnya mengklik label kedua justru memfokuskan kolom pertama. Setelah diganti dengan angka acak, muncul masalah baru, yaitu peringatan hydration mismatch sebab id yang dihasilkan server berbeda dari yang dihasilkan klien.',
       ),
       p(
         'Sub-bab ini membahas hook yang jarang dipakai dan menyelesaikan masalah yang tidak punya jalan keluar lain. `useId` adalah salah satunya.',
@@ -5301,7 +5301,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Nilai acak berbeda antara server dan klien.' },
       ),
       p(
-        'Ini ketidakcocokan hidrasi, dan akibatnya lebih besar dari sekadar peringatan. React bisa membuang seluruh HTML dari server lalu menggambar ulang dari nol di klien, sehingga keuntungan rendering di server hilang. `useId` menyelesaikannya sebab nilainya ditentukan dari posisi komponen di pohon, bukan dari sumber acak.',
+        'Ini hydration mismatch, dan akibatnya lebih besar dari sekadar peringatan. React bisa membuang seluruh HTML dari server lalu merender ulang dari nol di klien, sehingga keuntungan rendering di server hilang. `useId` menyelesaikannya sebab nilainya ditentukan dari posisi komponen di pohon, bukan dari sumber acak.',
       ),
       code(
         'text',
@@ -5316,7 +5316,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Id tetap pada komponen yang dipakai berulang.' },
       ),
       p(
-        'Tidak ada error sebab HTML tidak melarang id ganda, hanya perilakunya menjadi tidak terduga. Peramban menghubungkan label ke elemen pertama yang idnya cocok. Gejalanya khas dan mudah dikenali, yaitu mengklik label memfokuskan kolom yang salah. Pemeriksa aksesibilitas juga menandainya.',
+        'Tidak ada error sebab HTML tidak melarang id ganda, hanya perilakunya menjadi tidak terduga. Browser menghubungkan label ke elemen pertama yang idnya cocok. Gejalanya khas dan mudah dikenali, yaitu mengklik label memfokuskan kolom yang salah. Pemeriksa aksesibilitas juga menandainya.',
       ),
       code(
         'text',
@@ -5345,7 +5345,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Fungsi pembaca mengembalikan object baru setiap kali dipanggil.' },
       ),
       p(
-        'React memanggil fungsi pembaca berkali-kali dan membandingkan hasilnya dengan `Object.is` untuk tahu apakah perlu menggambar ulang. Object baru selalu berbeda, sehingga ia menyimpulkan nilainya berubah terus dan terbentuk putaran. Kembalikan nilai primitif, atau simpan objectnya di variabel di luar dan perbarui hanya saat nilainya benar-benar berubah.',
+        'React memanggil fungsi pembaca berkali-kali dan membandingkan hasilnya dengan `Object.is` untuk tahu apakah perlu merender ulang. Object baru selalu berbeda, sehingga ia menyimpulkan nilainya berubah terus dan terbentuk putaran. Kembalikan nilai primitif, atau simpan objectnya di variabel di luar dan perbarui hanya saat nilainya benar-benar berubah.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -5384,7 +5384,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `Math.random()` atau penghitung global untuk id',
             'Yang penting unik',
-            'Nilainya berbeda antara server dan klien, sehingga terjadi ketidakcocokan hidrasi',
+            'Nilainya berbeda antara server dan klien, sehingga terjadi hydration mismatch',
           ],
           [
             'Memakai `useId` sebagai kunci daftar',
@@ -5544,7 +5544,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Aturan pemilihan bentuk kembalian ini bersandar pada perbedaan destructuring dari Bab 1, yaitu **array berbasis posisi, objek berbasis nama.** Untuk dua nilai, array lebih enak karena pemanggil bebas menamainya, sehingga `const [buka, toggleBuka] = useToggle()` dan `const [gelap, toggleGelap] = useToggle()` sama sahnya, persis seperti `useState`. Begitu jumlahnya tiga atau lebih, kebebasan itu berubah jadi beban, sebab pemanggil harus mengingat urutannya, dan menukar dua posisi menghasilkan bug yang tidak terdeteksi tipe kalau tipenya kebetulan sama. Objek menghapus masalah itu karena namanya melekat pada nilainya, sekaligus membuat pemanggil bebas mengambil hanya yang ia butuhkan. Nama field-nya pun jadi dokumentasi, sebab `{ data, memuat, gagal }` sudah menjelaskan bentuk hasilnya tanpa membuka berkas hook-nya.',
+        'Aturan pemilihan bentuk kembalian ini bersandar pada perbedaan destructuring dari Bab 1, yaitu **array berbasis posisi, objek berbasis nama.** Untuk dua nilai, array lebih enak karena pemanggil bebas menamainya, sehingga `const [buka, toggleBuka] = useToggle()` dan `const [gelap, toggleGelap] = useToggle()` sama sahnya, persis seperti `useState`. Begitu jumlahnya tiga atau lebih, kebebasan itu berubah jadi beban, sebab pemanggil harus mengingat urutannya, dan menukar dua posisi menghasilkan bug yang tidak terdeteksi tipe kalau tipenya kebetulan sama. Objek menghapus masalah itu karena namanya melekat pada nilainya, sekaligus membuat pemanggil bebas mengambil hanya yang ia butuhkan. Nama field-nya pun jadi dokumentasi, sebab `{ data, memuat, gagal }` sudah menjelaskan bentuk hasilnya tanpa membuka file hook-nya.',
       ),
 
       h2('Contoh lengkap: `useMediaQuery`'),
@@ -5616,7 +5616,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Logika penyimpanan draf otomatis disalin di empat halaman, yaitu tunda sampai pengguna berhenti mengetik, simpan ke penyimpanan peramban, tangani kuota penuh, dan bersihkan draf yang lebih dari seminggu. Empat puluh baris di tiap tempat. Saat ditemukan bug pada penanganan kuota, tiga salinan diperbaiki dan yang keempat terlewat selama dua bulan.',
+        'Logika penyimpanan draf otomatis disalin di empat halaman, yaitu tunda sampai pengguna berhenti mengetik, simpan ke penyimpanan browser, tangani kuota penuh, dan bersihkan draf yang lebih dari seminggu. Empat puluh baris di tiap tempat. Saat ditemukan bug pada penanganan kuota, tiga salinan diperbaiki dan yang keempat terlewat selama dua bulan.',
       ),
       p(
         'Custom hook membagi logika seperti ini. Ia hanya fungsi biasa yang namanya diawali `use` dan boleh memanggil hook lain.',
@@ -5656,7 +5656,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/hook/useDraf.ts' },
       ),
       p(
-        'Empat puluh baris di empat tempat menjadi satu berkas dan satu baris pemanggilan. Yang lebih penting dari penghematan barisnya, kini ada **satu tempat** yang harus diperbaiki saat ada bug. Kasus kuota penuh yang tadinya terlewat di satu salinan kini mustahil terlewat, sebab hanya ada satu salinan.',
+        'Empat puluh baris di empat tempat menjadi satu file dan satu baris pemanggilan. Yang lebih penting dari penghematan barisnya, kini ada **satu tempat** yang harus diperbaiki saat ada bug. Kasus kuota penuh yang tadinya terlewat di satu salinan kini mustahil terlewat, sebab hanya ada satu salinan.',
       ),
       p(
         'Yang perlu ditegaskan, custom hook membagi **logika**, bukan state. Empat halaman yang memanggil `useDraf` masing-masing punya `nilai` dan `status` sendiri yang sepenuhnya terpisah. Ini sering disalahpahami, yaitu orang mengira memanggil hook yang sama berarti berbagi nilai yang sama. Untuk berbagi nilai antar-komponen, yang dibutuhkan konteks atau pustaka state.',
@@ -5673,7 +5673,7 @@ export const lessons: LessonDraft[] = [
 
         // Bandingkan dengan bentuk array yang sulit dibaca:
         const [nilai, setNilai, status, hapus] = useDraf('catatan-7', '');
-        //                       ^ urutan ketiga itu apa? harus buka berkasnya
+        //                       ^ urutan ketiga itu apa? harus buka file-nya
         `,
         { caption: 'Object memberi nama, array memaksa mengingat urutan.' },
       ),
@@ -5731,7 +5731,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Efek di dalam hook tidak membersihkan pekerjaan sebelumnya.' },
       ),
       p(
-        'Karena logikanya kini dipakai empat halaman, satu kebocoran menjadi empat kali lipat dampaknya. Ini justru alasan tambahan untuk menulisnya dengan benar sekali, sebab perbaikan di satu tempat menyembuhkan seluruh pemakainya. Fungsi pembersih dijalankan sebelum efek berikutnya dan saat komponen dilepas, seperti diukur di Sub-bab 7.4.',
+        'Karena logikanya kini dipakai empat halaman, satu kebocoran menjadi empat kali lipat dampaknya. Ini justru alasan tambahan untuk menulisnya dengan benar sekali, sebab perbaikan di satu tempat menyembuhkan seluruh pemakainya. Cleanup function dijalankan sebelum efek berikutnya dan saat komponen dilepas, seperti diukur di Sub-bab 7.4.',
       ),
       code(
         'text',
@@ -5764,7 +5764,7 @@ export const lessons: LessonDraft[] = [
           [
             'Timer atau langganan menumpuk',
             'Efek di dalam hook tidak punya pembersih',
-            'Kembalikan fungsi pembersih dari efeknya',
+            'Kembalikan cleanup function dari efeknya',
           ],
           [
             'Dua komponen tidak berbagi nilai',
@@ -6108,10 +6108,10 @@ export const lessons: LessonDraft[] = [
         'Efek kedua memuat tiga penjaga sekaligus, dan ketiganya diperlukan. `clearTimeout` membatalkan penundaan yang belum sempat berjalan. `kendali.abort()` menghentikan permintaan yang sudah melayang. Dan `idSaya !== idPermintaan.current` menangkap kasus permintaan yang terlanjur selesai tepat sebelum dibatalkan. Melewatkan salah satunya menyisakan satu kelas bug.',
       ),
       p(
-        'Penjaga id muncul **dua kali**, yaitu di jalur sukses dan di jalur gagal. Tanpa penjaga di jalur gagal, permintaan lama yang kehabisan waktu akan menimpa hasil permintaan baru yang sudah berhasil dengan pesan kesalahan. Ini bug yang hanya muncul pada urutan waktu tertentu dan sangat sulit direproduksi tanpa pembatas jaringan.',
+        'Penjaga id muncul **dua kali**, yaitu di jalur sukses dan di jalur gagal. Tanpa penjaga di jalur gagal, permintaan lama yang kehabisan waktu akan menimpa hasil permintaan baru yang sudah berhasil dengan pesan kesalahan. Ini bug yang hanya muncul pada urutan waktu tertentu dan sangat sulit direproduksi tanpa network throttling.',
       ),
       p(
-        'Pemakaian `useRef` untuk `idPermintaan` adalah pilihan yang tepat sebab nilainya **tidak ditampilkan**. Menyimpannya sebagai state akan memicu penggambaran ulang pada tiap ketikan tanpa satu pun manfaat. Ini penerapan langsung aturan dari Sub-bab 7.7, yaitu kalau nilainya tidak muncul di layar, tempatnya `ref`.',
+        'Pemakaian `useRef` untuk `idPermintaan` adalah pilihan yang tepat sebab nilainya **tidak ditampilkan**. Menyimpannya sebagai state akan memicu re-render pada tiap ketikan tanpa satu pun manfaat. Ini penerapan langsung aturan dari Sub-bab 7.7, yaitu kalau nilainya tidak muncul di layar, tempatnya `ref`.',
       ),
       callout(
         'tip',
@@ -6178,7 +6178,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Langganan global tidak dilepas saat komponen dilepas.' },
       ),
       p(
-        'Penangan pada `document` bertahan selama halamannya hidup, sehingga komponen yang sudah dilepas tetap menanggapinya. Selain perilaku yang salah, penangan itu memegang rujukan ke komponennya sehingga menahan seluruh isinya di memori. Ini kebocoran yang paling sering di aplikasi satu halaman, dan pencegahannya satu baris di fungsi pembersih.',
+        'Penangan pada `document` bertahan selama halamannya hidup, sehingga komponen yang sudah dilepas tetap menanggapinya. Selain perilaku yang salah, penangan itu memegang rujukan ke komponennya sehingga menahan seluruh isinya di memori. Ini kebocoran yang paling sering di aplikasi satu halaman, dan pencegahannya satu baris di cleanup function.',
       ),
       table(
         ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -6204,7 +6204,7 @@ export const lessons: LessonDraft[] = [
             'Kembalikan `removeEventListener` dari efeknya',
           ],
           [
-            'Halaman digambar ulang tiap ketikan tanpa perlu',
+            'Halaman di-render ulang tiap ketikan tanpa perlu',
             'Nilai internal disimpan sebagai state',
             'Simpan di `ref` kalau nilainya tidak ditampilkan',
           ],
@@ -6241,7 +6241,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menguji hanya di jaringan cepat',
             'Alurnya kan sama',
-            'Race condition, pembatalan, dan keadaan memuat semuanya hanya muncul saat lambat. Pakai pembatas jaringan',
+            'Race condition, pembatalan, dan keadaan memuat semuanya hanya muncul saat lambat. Pakai network throttling',
           ],
           [
             'Mengangkat menjadi custom hook sebelum menulisnya dengan tangan',

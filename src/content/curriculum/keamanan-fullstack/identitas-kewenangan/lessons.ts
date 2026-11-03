@@ -88,7 +88,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kenapa hash biasa tidak cukup'),
       p(
-        'Godaan pertama biasanya memakai SHA-256, karena namanya terdengar kuat dan memang benar kuat untuk tugas lain seperti memeriksa keutuhan berkas. Untuk password, justru kekuatannya yang salah tempat.',
+        'Godaan pertama biasanya memakai SHA-256, karena namanya terdengar kuat dan memang benar kuat untuk tugas lain seperti memeriksa keutuhan file. Untuk password, justru kekuatannya yang salah tempat.',
       ),
       table(
         [
@@ -307,12 +307,12 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bentuknya sama persis dengan versi Node, hanya namanya berbeda. `Hash::needsRehash` membaca parameter yang tertanam di string tersimpan lalu membandingkannya dengan isi `config/hashing.php`. Karena itu menaikkan keamanan seluruh pengguna cukup dilakukan dengan mengubah satu berkas konfigurasi, dan sisanya berjalan sendiri saat pengguna login berikutnya.',
+        'Bentuknya sama persis dengan versi Node, hanya namanya berbeda. `Hash::needsRehash` membaca parameter yang tertanam di string tersimpan lalu membandingkannya dengan isi `config/hashing.php`. Karena itu menaikkan keamanan seluruh pengguna cukup dilakukan dengan mengubah satu file konfigurasi, dan sisanya berjalan sendiri saat pengguna login berikutnya.',
       ),
 
       h2('Studi kasus di project nyata'),
       p(
-        'Menyimpan sandi adalah satu-satunya bagian aplikasi yang harus dirancang dengan asumsi bahwa basis datanya **akan** bocor. Bila asumsi itu tidak dipakai, pilihan algoritmanya hampir pasti salah.',
+        'Menyimpan password adalah satu-satunya bagian aplikasi yang harus dirancang dengan asumsi bahwa basis datanya **akan** bocor. Bila asumsi itu tidak dipakai, pilihan algoritmanya hampir pasti salah.',
       ),
       p(
         'Selisih antara pilihan yang salah dan yang benar bukan persentase melainkan kelipatan, dan itu bisa diukur.',
@@ -329,20 +329,20 @@ export const lessons: LessonDraft[] = [
         sha256 vs bcrypt cost=12 -> 479.027 kali lebih cepat.
 
         Artinya, bila basis datamu bocor dan penyerang mencoba daftar
-        sepuluh juta sandi yang paling umum:
+        sepuluh juta password yang paling umum:
           dengan sha256          : selesai dalam sekitar 4 detik
           dengan bcrypt cost=12  : butuh sekitar 23 hari
         `,
         { caption: 'Angkanya mesin-spesifik. Yang tidak berubah adalah urutan besarannya.' },
       ),
       p(
-        'Kecepatan adalah sifat yang diinginkan dari hash tujuan umum, dan persis itulah yang membuatnya salah untuk sandi. Algoritma sandi dirancang **lambat dengan sengaja**, dan biayanya bisa dinaikkan seiring perangkat keras menjadi lebih cepat.',
+        'Kecepatan adalah sifat yang diinginkan dari hash tujuan umum, dan persis itulah yang membuatnya salah untuk password. Algoritma password dirancang **lambat dengan sengaja**, dan biayanya bisa dinaikkan seiring perangkat keras menjadi lebih cepat.',
       ),
       p('Alasan kedua adalah garam, dan efeknya terlihat langsung.'),
       code(
         'text',
         `
-        Dua pengguna berbeda dengan sandi yang sama persis:
+        Dua pengguna berbeda dengan password yang sama persis:
 
           sha256("rahasia123") Ana  : bee5688aea66a47460b19c76f8f199c6b9585eb726f8322b1429793863609ca2
           sha256("rahasia123") Budi : bee5688aea66a47460b19c76f8f199c6b9585eb726f8322b1429793863609ca2
@@ -353,7 +353,7 @@ export const lessons: LessonDraft[] = [
                               ^ garam berbeda, hash berbeda
 
         Hash identik memberi tahu penyerang bahwa keduanya memakai
-        sandi yang sama, dan satu kali pecah membuka dua akun sekaligus.
+        password yang sama, dan satu kali pecah membuka dua akun sekaligus.
         `,
       ),
       p(
@@ -379,7 +379,7 @@ export const lessons: LessonDraft[] = [
         // Saat login berhasil, naikkan biayanya bila perlu.
         if (password_verify($sandi, $baris['sandi_hash'])) {
             if (password_needs_rehash($baris['sandi_hash'], PASSWORD_BCRYPT, ['cost' => 12])) {
-                // Ini satu-satunya momen sandi mentahnya ada di memori,
+                // Ini satu-satunya momen password mentahnya ada di memori,
                 // jadi satu-satunya momen ia bisa di-hash ulang tanpa
                 // mengganggu pengguna sama sekali.
                 simpanHash($baris['id'], password_hash($sandi, PASSWORD_BCRYPT, ['cost' => 12]));
@@ -394,7 +394,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Letak pemanggilannya yang menentukan, bukan fungsinya. Sandi mentah hanya ada di memori pada satu momen, yaitu tepat sesudah pengguna berhasil masuk, dan itulah satu-satunya kesempatan menaikkan biaya hash tanpa meminta apa pun dari pengguna. Melewatkan momen itu berarti akun lama tetap memakai biaya lama selamanya meski setelan barumu sudah lebih ketat.',
+        'Letak pemanggilannya yang menentukan, bukan fungsinya. Password mentah hanya ada di memori pada satu momen, yaitu tepat sesudah pengguna berhasil masuk, dan itulah satu-satunya kesempatan menaikkan biaya hash tanpa meminta apa pun dari pengguna. Melewatkan momen itu berarti akun lama tetap memakai biaya lama selamanya meski setelan barumu sudah lebih ketat.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -406,12 +406,12 @@ export const lessons: LessonDraft[] = [
         `
         1. Batas panjang bcrypt
 
-           bcrypt hanya memakai 72 BYTE pertama. Sandi yang lebih panjang
-           dipotong diam-diam, sehingga dua sandi yang 72 byte pertamanya
+           bcrypt hanya memakai 72 BYTE pertama. Password yang lebih panjang
+           dipotong diam-diam, sehingga dua password yang 72 byte pertamanya
            sama akan dianggap identik.
 
-           Tandanya: pengguna dengan pengelola sandi melaporkan bahwa
-           sandi yang salah pun diterima. Menutupnya: hash SHA-256 dulu
+           Tandanya: pengguna dengan password manager melaporkan bahwa
+           password yang salah pun diterima. Menutupnya: hash SHA-256 dulu
            menjadi panjang tetap, baru masukkan ke bcrypt — atau pakai
            argon2id yang tidak punya batas ini.
 
@@ -423,15 +423,15 @@ export const lessons: LessonDraft[] = [
            MySQL mode longgar memotong tanpa error sama sekali.
            Gejalanya: pendaftaran berhasil, login selalu salah.
 
-        3. Sandi dicatat di log
+        3. Password dicatat di log
 
            {"jalur":"/v1/daftar","body":{"surel":"...","sandi":"RahasiaSaya123!"}}
-           Hash-nya aman di basis data, dan sandi mentahnya ada di
-           berkas log yang dibaca lebih banyak orang.
+           Hash-nya aman di basis data, dan password mentahnya ada di
+           file log yang dibaca lebih banyak orang.
         `,
       ),
       p(
-        'Kesalahan berikutnya berupa aturan sandi yang justru memperlemah keamanannya, dan ini bertentangan dengan kebiasaan lama yang masih banyak diajarkan.',
+        'Kesalahan berikutnya berupa aturan password yang justru memperlemah keamanannya, dan ini bertentangan dengan kebiasaan lama yang masih banyak diajarkan.',
       ),
       code(
         'text',
@@ -440,7 +440,7 @@ export const lessons: LessonDraft[] = [
 
           - wajib huruf besar, angka, dan simbol
             -> menghasilkan "Password1!" berulang kali
-          - wajib ganti sandi tiap 90 hari
+          - wajib ganti password tiap 90 hari
             -> menghasilkan "Password1!", "Password2!", "Password3!"
           - batas maksimal 16 karakter
             -> melarang frasa panjang yang justru jauh lebih kuat
@@ -449,8 +449,8 @@ export const lessons: LessonDraft[] = [
           - minimal 8 karakter, tanpa aturan komposisi
           - izinkan sampai 64 karakter atau lebih
           - izinkan spasi dan seluruh karakter Unicode
-          - TOLAK sandi yang ada di daftar sandi bocor
-          - ganti sandi hanya bila ada indikasi kebocoran
+          - TOLAK password yang ada di daftar password bocor
+          - ganti password hanya bila ada indikasi kebocoran
         `,
         {
           caption:
@@ -458,7 +458,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Poin "tolak sandi yang ada di daftar bocor" adalah yang paling berpengaruh dari seluruh daftar itu, sebab serangan yang nyata hampir selalu memakai daftar sandi dari kebocoran sebelumnya, bukan menebak acak.',
+        'Poin "tolak password yang ada di daftar bocor" adalah yang paling berpengaruh dari seluruh daftar itu, sebab serangan yang nyata hampir selalu memakai daftar password dari kebocoran sebelumnya, bukan menebak acak.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -467,7 +467,7 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Menyimpan sandi dengan `sha256` atau `md5`',
+            'Menyimpan password dengan `sha256` atau `md5`',
             'Itu kan hash juga',
             'Diukur, sha256 479.027 kali lebih cepat dicoba daripada bcrypt cost=12. Cepat adalah kelemahannya',
           ],
@@ -483,11 +483,11 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Mewajibkan huruf besar, angka, dan simbol',
-            'Sandinya jadi lebih kuat',
-            'Menghasilkan pola yang mudah ditebak. Yang berpengaruh adalah panjang dan penolakan sandi bocor',
+            'Password-nya jadi lebih kuat',
+            'Menghasilkan pola yang mudah ditebak. Yang berpengaruh adalah panjang dan penolakan password bocor',
           ],
           [
-            'Memaksa ganti sandi berkala',
+            'Memaksa ganti password berkala',
             'Praktik keamanan yang umum',
             'Menghasilkan urutan yang mudah ditebak. Ganti hanya bila ada indikasi kebocoran',
           ],
@@ -499,7 +499,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Ada satu hal yang sering terlupa justru karena terlalu jelas. Sandi mentah tidak boleh pernah meninggalkan proses yang menerimanya, yang berarti tidak masuk ke log, tidak masuk ke pesan error, tidak masuk ke laporan kesalahan yang dikirim ke layanan pemantauan, dan tidak disimpan sementara di mana pun. Hash yang kuat tidak menolong sama sekali bila nilai aslinya tercatat di berkas lain.',
+        'Ada satu hal yang sering terlupa justru karena terlalu jelas. Password mentah tidak boleh pernah meninggalkan proses yang menerimanya, yang berarti tidak masuk ke log, tidak masuk ke pesan error, tidak masuk ke laporan kesalahan yang dikirim ke layanan pemantauan, dan tidak disimpan sementara di mana pun. Hash yang kuat tidak menolong sama sekali bila nilai aslinya tercatat di file lain.',
       ),
       references(
         {
@@ -522,7 +522,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           label: 'Hashing',
-          href: 'https://laravel.com/docs/12.x/hashing',
+          href: 'https://laravel.com/docs/13.x/hashing',
           source: 'Laravel',
           note: 'Driver argon2id, `needsRehash`, dan konfigurasi parameternya.',
         },
@@ -760,7 +760,7 @@ export const lessons: LessonDraft[] = [
              adalah biaya scrypt itu sendiri, bukan aturan apa pun)
 
         Terlihat kecil, dan 350 per sepuluh detik berarti 3.000 per menit.
-        Daftar seribu sandi terpopuler habis dalam 20 detik.
+        Daftar seribu password terpopuler habis dalam 20 detik.
 
           dengan 5 percobaan / 15 menit per akun:
             5 tebakan / 10 detik, sisanya 429
@@ -781,7 +781,7 @@ export const lessons: LessonDraft[] = [
                    100 percobaan / jam
 
         Keduanya diperlukan:
-          hanya per akun -> penyerang mencoba SATU sandi populer ke
+          hanya per akun -> penyerang mencoba SATU password populer ke
                             10.000 akun berbeda (credential stuffing)
           hanya per IP   -> penyerang memakai 10.000 IP berbeda untuk
                             menyerang SATU akun
@@ -792,18 +792,18 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Sumbu ketiga sering dilupakan meski paling efektif melawan serangan yang nyata, yaitu memeriksa apakah sandinya sudah pernah bocor.',
+        'Sumbu ketiga sering dilupakan meski paling efektif melawan serangan yang nyata, yaitu memeriksa apakah password-nya sudah pernah bocor.',
       ),
       code(
         'ts',
         `
-        // Serangan sungguhan hampir selalu memakai daftar sandi dari
+        // Serangan sungguhan hampir selalu memakai daftar password dari
         // kebocoran sebelumnya, bukan menebak acak. Karena itu menolak
-        // sandi yang ada di daftar itu lebih berpengaruh daripada
+        // password yang ada di daftar itu lebih berpengaruh daripada
         // aturan komposisi apa pun.
         //
         // Pola k-anonymity: kirim 5 karakter pertama hash SHA-1 saja,
-        // lalu cocokkan sisanya SECARA LOKAL. Sandi lengkapnya —
+        // lalu cocokkan sisanya SECARA LOKAL. Password lengkapnya —
         // bahkan hash lengkapnya — tidak pernah meninggalkan servermu.
 
         async function pernahBocor(sandi: string) {
@@ -835,7 +835,7 @@ export const lessons: LessonDraft[] = [
           budi@contoh.id -> {"status":404,"pesan":"Email tidak terdaftar"}
 
         Penyerang kini tahu ana@contoh.id TERDAFTAR tanpa menebak
-        satu sandi pun, lalu memusatkan seluruh percobaannya ke sana.
+        satu password pun, lalu memusatkan seluruh percobaannya ke sana.
 
         Pesan seragam:
           keduanya -> {"status":401,"pesan":"Email atau password salah"}
@@ -844,7 +844,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Menyeragamkan pesannya belum cukup, sebab ada saluran kedua yang tidak terlihat di badan respons, yaitu berapa lama server menjawab.',
+        'Menyeragamkan pesannya belum cukup, sebab ada saluran kedua yang tidak terlihat di response body, yaitu berapa lama server menjawab.',
       ),
       code(
         'text',
@@ -904,7 +904,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Saluran enumerasi terakhir ada di tempat yang sering tidak dianggap bagian dari login, yaitu pendaftaran dan setel ulang sandi.',
+        'Saluran enumerasi terakhir ada di tempat yang sering tidak dianggap bagian dari login, yaitu pendaftaran dan setel ulang password.',
       ),
       code(
         'text',
@@ -913,14 +913,14 @@ export const lessons: LessonDraft[] = [
           "Email sudah terdaftar"  -> enumerasi, persis seperti login
 
         Menutupnya: jawab dengan pesan yang sama untuk keduanya, lalu
-        kirim surel yang ISINYA berbeda. Yang terdaftar menerima
+        kirim email yang ISINYA berbeda. Yang terdaftar menerima
         "seseorang mencoba mendaftar dengan emailmu"; yang belum
-        menerima tautan pendaftaran.
+        menerima link pendaftaran.
 
-        Setel ulang sandi:
-          "Kami sudah mengirim tautan bila email itu terdaftar"
+        Setel ulang password:
+          "Kami sudah mengirim link bila email itu terdaftar"
           -> sama untuk kedua kasus, dan waktunya juga harus sama,
-             jadi pengiriman surelnya dilakukan di latar belakang.
+             jadi pengiriman email-nya dilakukan di latar belakang.
         `,
       ),
 
@@ -934,7 +934,7 @@ export const lessons: LessonDraft[] = [
           [
             'Membedakan "email tidak terdaftar" dan "password salah"',
             'Pengguna jadi tahu masalahnya',
-            'Diukur, itu memberi daftar email terdaftar tanpa menebak satu sandi pun',
+            'Diukur, itu memberi daftar email terdaftar tanpa menebak satu password pun',
           ],
           [
             'Menyeragamkan pesan lalu menganggap selesai',
@@ -949,12 +949,12 @@ export const lessons: LessonDraft[] = [
           [
             'Mengandalkan hash lambat sebagai pembatas',
             'Sudah lambat, cukup',
-            'Diukur, tetap 3.000 tebakan per menit. Daftar seribu sandi terpopuler habis dalam 20 detik',
+            'Diukur, tetap 3.000 tebakan per menit. Daftar seribu password terpopuler habis dalam 20 detik',
           ],
           [
             'Membatasi laju hanya per akun',
             'Yang diserang kan akunnya',
-            'Credential stuffing mencoba satu sandi ke ribuan akun berbeda. Batasi per IP juga',
+            'Credential stuffing mencoba satu password ke ribuan akun berbeda. Batasi per IP juga',
           ],
           [
             'Mengunci akun keras setelah beberapa kegagalan',
@@ -1283,7 +1283,7 @@ export const lessons: LessonDraft[] = [
         Yang terjadi antara "pengguna menekan keluar" dan "token kedaluwarsa":
 
           pengguna keluar         -> token masih sah
-          sandi diganti           -> token lama masih sah
+          password diganti        -> token lama masih sah
           peran diturunkan        -> token lama masih membawa peran lama
           akun dinonaktifkan      -> token masih sah
           token dicuri            -> tidak ada cara menghentikannya
@@ -1378,7 +1378,7 @@ export const lessons: LessonDraft[] = [
           Perlu perlindungan CSRF, dan diukur di bab batas aplikasi:
           SameSite=Lax sudah menutup form POST lintas situs.
 
-        Untuk aplikasi web yang dibuka di peramban, cookie HttpOnly
+        Untuk aplikasi web yang dibuka di browser, cookie HttpOnly
         hampir selalu pilihan yang lebih baik.
         `,
       ),
@@ -1756,15 +1756,15 @@ export const lessons: LessonDraft[] = [
         Yang WAJIB mencabut token:
           keluar dari perangkat ini      -> cabut satu keluarga
           keluar dari semua perangkat    -> cabut semua keluarga
-          sandi diubah                   -> cabut semua
-          surel diubah                   -> cabut semua
+          password diubah                -> cabut semua
+          email diubah                   -> cabut semua
           MFA diaktifkan atau dimatikan  -> cabut semua
           peran atau izin diturunkan     -> cabut semua
           akun dinonaktifkan             -> cabut semua
           pemakaian ulang terdeteksi     -> cabut keluarga itu
 
-        Yang paling sering terlewat: mengubah sandi TIDAK mencabut
-        sesi lain. Pengguna mengganti sandi justru karena curiga
+        Yang paling sering terlewat: mengubah password TIDAK mencabut
+        sesi lain. Pengguna mengganti password justru karena curiga
         akunnya diakses orang lain, dan orang itu tetap masuk.
         `,
       ),
@@ -1839,7 +1839,7 @@ export const lessons: LessonDraft[] = [
 
           - refresh token disimpan apa adanya di basis data
             -> basis data bocor = seluruh token langsung bisa dipakai.
-               Simpan hash-nya, persis seperti sandi.
+               Simpan hash-nya, persis seperti password.
 
           - token yang sudah kedaluwarsa tidak pernah dihapus
             -> tabelnya tumbuh selamanya dan pencariannya melambat
@@ -1873,9 +1873,9 @@ export const lessons: LessonDraft[] = [
             'Lima permintaan bersamaan merotasi lima kali, dan deteksi pemakaian ulang mengeluarkan penggunanya',
           ],
           [
-            'Tidak mencabut token saat sandi diubah',
-            'Sandinya kan sudah diganti',
-            'Pengguna mengganti sandi justru karena curiga. Penyusupnya tetap masuk dengan token lama',
+            'Tidak mencabut token saat password diubah',
+            'Password-nya kan sudah diganti',
+            'Pengguna mengganti password justru karena curiga. Penyusupnya tetap masuk dengan token lama',
           ],
           [
             'Menyimpan refresh token apa adanya',
@@ -1890,7 +1890,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Cara paling sederhana menguji apakah seluruh rangkaian ini benar adalah satu percobaan manual. Masuk di dua peramban berbeda, ubah sandi di salah satunya, lalu muat ulang halaman di peramban yang lain. Bila peramban kedua masih masuk, daftar pencabutan di sub-bab ini belum lengkap, dan itu adalah lubang yang akan dipakai persis pada saat seseorang paling membutuhkan perlindungannya.',
+        'Cara paling sederhana menguji apakah seluruh rangkaian ini benar adalah satu percobaan manual. Masuk di dua browser berbeda, ubah password di salah satunya, lalu muat ulang halaman di browser yang lain. Bila browser kedua masih masuk, daftar pencabutan di sub-bab ini belum lengkap, dan itu adalah lubang yang akan dipakai persis pada saat seseorang paling membutuhkan perlindungannya.',
       ),
       references(
         {
@@ -2116,7 +2116,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Faktor kedua menjawab satu kenyataan yang tidak bisa diperbaiki dengan hash sekuat apa pun, yaitu bahwa sandi pengguna bisa sudah bocor dari tempat lain. TOTP adalah bentuk yang paling banyak dipakai karena tidak memerlukan jaringan sama sekali saat dipakai.',
+        'Faktor kedua menjawab satu kenyataan yang tidak bisa diperbaiki dengan hash sekuat apa pun, yaitu bahwa password pengguna bisa sudah bocor dari tempat lain. TOTP adalah bentuk yang paling banyak dipakai karena tidak memerlukan jaringan sama sekali saat dipakai.',
       ),
       p(
         'Cara kerjanya lebih sederhana daripada kesannya, dan bisa ditulis sendiri dalam belasan baris.',
@@ -2182,8 +2182,8 @@ export const lessons: LessonDraft[] = [
         `
         Bukan hanya saat login. Yang juga perlu peneguhan ulang:
 
-          mengubah sandi
-          mengubah alamat surel
+          mengubah password
+          mengubah alamat email
           mematikan MFA itu sendiri
           menambah metode MFA baru
           menambah rekening tujuan penarikan dana
@@ -2214,7 +2214,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Dua baris komentar terakhir yang menanggung seluruh beban keamanannya. Peneguhan yang dicatat pada sesi berarti server yang menyimpan faktanya, sementara tanda dari klien hanyalah nilai yang dikirim peramban dan bisa ditulis siapa saja. Batas waktu terpisah juga perlu, sebab sesi berumur panjang tidak boleh membuat peneguhan yang dilakukan pagi tadi masih dianggap segar pada malam harinya.',
+        'Dua baris komentar terakhir yang menanggung seluruh beban keamanannya. Peneguhan yang dicatat pada sesi berarti server yang menyimpan faktanya, sementara tanda dari klien hanyalah nilai yang dikirim browser dan bisa ditulis siapa saja. Batas waktu terpisah juga perlu, sebab sesi berumur panjang tidak boleh membuat peneguhan yang dilakukan pagi tadi masih dianggap segar pada malam harinya.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -2235,7 +2235,7 @@ export const lessons: LessonDraft[] = [
 
         2. Rahasia salah disandikan
            Aplikasi autentikator memakai Base32, BUKAN Base64 maupun hex.
-           Salah sandi = rahasia berbeda = kode selalu salah.
+           Salah password = rahasia berbeda = kode selalu salah.
 
         3. Rahasia disimpan sesudah diubah
            Rahasia yang dipakai membuat QR harus SAMA PERSIS dengan
@@ -2283,7 +2283,7 @@ export const lessons: LessonDraft[] = [
                    diaktifkan, sekali pakai, disimpan sebagai HASH,
                    dan bisa dibuat ulang
 
-        Kode pemulihan diperlakukan persis seperti sandi:
+        Kode pemulihan diperlakukan persis seperti password:
           - dibuat acak kriptografis
           - disimpan sebagai hash, bukan apa adanya
           - ditandai terpakai di dalam transaksi yang sama
@@ -2315,7 +2315,7 @@ export const lessons: LessonDraft[] = [
           [
             'Meminta MFA hanya saat login',
             'Kan sudah diteguhkan',
-            'Sesi yang dicuri sesudah login bisa mengubah sandi dan mematikan MFA tanpa bertemu faktor kedua',
+            'Sesi yang dicuri sesudah login bisa mengubah password dan mematikan MFA tanpa bertemu faktor kedua',
           ],
           [
             'Mempercayai tanda `sudahMfa` dari klien',
@@ -2449,7 +2449,7 @@ export const lessons: LessonDraft[] = [
         'Langkah keempat adalah alasan alur ini disebut lebih aman daripada varian lama. Token tidak pernah muncul di address bar, sehingga ia tidak masuk riwayat browser, tidak tercatat di log server proxy, dan tidak ikut terkirim lewat header `Referer` ketika pengguna berpindah halaman.',
       ),
       p(
-        'Untuk melihat bedanya, ingat bagaimana alur Implicit bekerja. Token dikirim kembali di dalam alamat pengalihan, sehingga ia muncul di address bar. Dari sana ia ikut tersimpan di riwayat browser, ikut tercatat di log setiap proxy yang dilewati, dan ikut terkirim di header `Referer` ketika pengguna mengeklik tautan ke situs lain dari halaman itu.',
+        'Untuk melihat bedanya, ingat bagaimana alur Implicit bekerja. Token dikirim kembali di dalam alamat pengalihan, sehingga ia muncul di address bar. Dari sana ia ikut tersimpan di riwayat browser, ikut tercatat di log setiap proxy yang dilewati, dan ikut terkirim di header `Referer` ketika pengguna mengeklik link ke situs lain dari halaman itu.',
       ),
       p(
         'Pada Authorization Code, yang muncul di address bar hanyalah `code`, dan nilai itu berumur sangat pendek serta hanya bisa ditukar sekali. Bahkan bila kode itu bocor lewat salah satu jalur di atas, ia sudah terpakai lebih dulu oleh servermu, atau sudah kedaluwarsa, atau tidak bisa ditukar karena penyerang tidak memegang `code_verifier` milik sesi korban.',
@@ -2715,7 +2715,7 @@ export const lessons: LessonDraft[] = [
 
         invalid_client
           client_secret salah, atau dikirim di tempat yang salah
-          (badan permintaan versus header Authorization Basic).
+          (request body versus header Authorization Basic).
 
         access_denied
           Pengguna menolak di halaman izin. Ini BUKAN error sistem —
@@ -2741,12 +2741,12 @@ export const lessons: LessonDraft[] = [
         // Penyerang memancing korban menyelesaikan alur milik akunnya
         // sendiri. Korban masuk ke akun penyerang tanpa sadar.
 
-        // 3. Akun ditautkan hanya berdasarkan alamat surel
+        // 3. Akun ditautkan hanya berdasarkan alamat email
         const pengguna = await cariPenggunaLewatSurel(profil.email);   // BAHAYA
-        // Bila penyedia tidak memverifikasi surel, siapa pun bisa
-        // mendaftar dengan surel korban lalu masuk sebagai korban.
+        // Bila penyedia tidak memverifikasi email, siapa pun bisa
+        // mendaftar dengan email korban lalu masuk sebagai korban.
         // Periksa email_verified, dan tautkan lewat (penyedia, subject),
-        // bukan lewat surel.
+        // bukan lewat email.
 
         // 4. id_token dipercaya tanpa verifikasi tanda tangan
         const muatan = JSON.parse(atob(idToken.split('.')[1]));        // BAHAYA
@@ -2755,7 +2755,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kesalahan ketiga pantas ditegaskan karena ia terlihat sangat wajar. Menautkan akun lewat alamat surel terasa alami, dan ia menggantungkan keamanan akunmu pada apakah penyedia benar-benar memverifikasi surel itu. Penautan yang benar memakai pasangan penyedia dan subject, yaitu pengenal yang dijamin stabil dan unik oleh penyedia itu sendiri.',
+        'Kesalahan ketiga pantas ditegaskan karena ia terlihat sangat wajar. Menautkan akun lewat alamat email terasa alami, dan ia menggantungkan keamanan akunmu pada apakah penyedia benar-benar memverifikasi email itu. Penautan yang benar memakai pasangan penyedia dan subject, yaitu pengenal yang dijamin stabil dan unik oleh penyedia itu sendiri.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -2768,7 +2768,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai alur implicit',
             'Ada di banyak tutorial lama',
-            'Token muncul di URL, masuk ke riwayat peramban dan log. Sudah tidak direkomendasikan. Pakai code + PKCE',
+            'Token muncul di URL, masuk ke riwayat browser dan log. Sudah tidak direkomendasikan. Pakai code + PKCE',
           ],
           [
             'Mencocokkan `redirect_uri` dengan awalan',
@@ -2786,8 +2786,8 @@ export const lessons: LessonDraft[] = [
             'Diuji, dengan `plain` challenge sama dengan verifier. Siapa pun yang mencegat sudah memegang keduanya',
           ],
           [
-            'Menautkan akun lewat alamat surel',
-            'Surelnya kan unik',
+            'Menautkan akun lewat alamat email',
+            'Email-nya kan unik',
             'Bergantung pada apakah penyedia memverifikasinya. Tautkan lewat pasangan penyedia dan subject',
           ],
           [
@@ -2798,7 +2798,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Satu hal terakhir yang mudah terlewat adalah bahwa token penyedia yang kamu simpan adalah rahasia milik orang lain. Ia memberi akses ke data pengguna di layanan pihak ketiga, sehingga aturan yang sama dengan rahasia lain berlaku penuh, yaitu disimpan terenkripsi di sisi server, tidak pernah dikirim ke peramban, dan dicabut ketika pengguna memutuskan tautan akunnya.',
+        'Satu hal terakhir yang mudah terlewat adalah bahwa token penyedia yang kamu simpan adalah rahasia milik orang lain. Ia memberi akses ke data pengguna di layanan pihak ketiga, sehingga aturan yang sama dengan rahasia lain berlaku penuh, yaitu disimpan terenkripsi di sisi server, tidak pernah dikirim ke browser, dan dicabut ketika pengguna memutuskan link akunnya.',
       ),
       references(
         {
@@ -2839,7 +2839,7 @@ export const lessons: LessonDraft[] = [
         'Enam sub-bab sebelumnya berusaha mencegah penyerang masuk. Sub-bab ini menerima bahwa suatu saat ada yang berhasil, lalu bertanya berapa besar kerusakan yang bisa ia lakukan sesudah masuk. Jawabannya ditentukan satu hal, yaitu hak yang menempel pada identitas yang ia kuasai.',
       ),
       p(
-        'Kredensial bocor dengan hak sempit adalah insiden kecil yang bisa ditutup dalam sehari. Kredensial bocor dengan hak penuh adalah bencana yang menyentuh setiap tabel dan setiap berkas. Selisih di antara keduanya sepenuhnya ditentukan keputusan yang kamu ambil jauh sebelum insiden terjadi.',
+        'Kredensial bocor dengan hak sempit adalah insiden kecil yang bisa ditutup dalam sehari. Kredensial bocor dengan hak penuh adalah bencana yang menyentuh setiap tabel dan setiap file. Selisih di antara keduanya sepenuhnya ditentukan keputusan yang kamu ambil jauh sebelum insiden terjadi.',
       ),
 
       terms(
@@ -3013,7 +3013,7 @@ export const lessons: LessonDraft[] = [
         '**Pisahkan kredensial per lingkungan.** Kunci pengembangan tidak boleh bisa menyentuh data produksi.',
       ),
       p(
-        'Poin terakhir menutup satu kejadian yang berulang di banyak tim. Seseorang menjalankan skrip perbaikan data di komputernya, mengira ia terhubung ke basis data pengembangan, padahal berkas konfigurasinya masih menunjuk produksi. Kredensial yang terpisah membuat kesalahan itu berakhir sebagai error koneksi, bukan sebagai kehilangan data.',
+        'Poin terakhir menutup satu kejadian yang berulang di banyak tim. Seseorang menjalankan skrip perbaikan data di komputernya, mengira ia terhubung ke basis data pengembangan, padahal file konfigurasinya masih menunjuk produksi. Kredensial yang terpisah membuat kesalahan itu berakhir sebagai error koneksi, bukan sebagai kehilangan data.',
       ),
       callout(
         'tip',
@@ -3106,7 +3106,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir sering tidak dianggap penting sampai satu job yang mengirim surel ternyata juga punya hak menghapus tabel, hanya karena ia memakai kredensial yang sama dengan aplikasi.',
+        'Baris terakhir sering tidak dianggap penting sampai satu job yang mengirim email ternyata juga punya hak menghapus tabel, hanya karena ia memakai kredensial yang sama dengan aplikasi.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -3202,7 +3202,7 @@ export const lessons: LessonDraft[] = [
           [
             'Satu kredensial untuk aplikasi, job, dan laporan',
             'Lebih gampang dikelola',
-            'Job yang mengirim surel ikut punya hak menghapus tabel. Pisahkan per tugas',
+            'Job yang mengirim email ikut punya hak menghapus tabel. Pisahkan per tugas',
           ],
           [
             'Memakai kredensial berbeda di lokal dan produksi',

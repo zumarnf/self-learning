@@ -42,7 +42,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'coding agent',
           meaning:
-            'Program yang memakai model bahasa untuk mengerjakan tugas pemrograman lewat alat yang ia punya, seperti membaca berkas, menulis berkas, menjalankan perintah, dan memanggil layanan luar. Claude Code dan Codex adalah dua contohnya. Ciri pembedanya dari chatbot bukan mutu jawabannya, melainkan kenyataan bahwa keluarannya berupa perubahan nyata dan bukan hanya teks.',
+            'Program yang memakai model bahasa untuk mengerjakan tugas pemrograman lewat alat yang ia punya, seperti membaca file, menulis file, menjalankan perintah, dan memanggil layanan luar. Claude Code dan Codex adalah dua contohnya. Ciri pembedanya dari chatbot bukan mutu jawabannya, melainkan kenyataan bahwa keluarannya berupa perubahan nyata dan bukan hanya teks.',
         },
         {
           term: 'agentic loop',
@@ -57,7 +57,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'surface (permukaan)',
           meaning:
-            'Tempat kamu memakai agent, misalnya terminal, ekstensi editor, aplikasi desktop, atau peramban. Claude Code memakai istilah ini di dokumentasinya. Yang perlu kamu tahu, seluruh permukaan itu memakai mesin yang sama, sehingga berkas instruksi project dan pengaturanmu berlaku di semuanya.',
+            'Tempat kamu memakai agent, misalnya terminal, ekstensi editor, aplikasi desktop, atau browser. Claude Code memakai istilah ini di dokumentasinya. Yang perlu kamu tahu, seluruh permukaan itu memakai mesin yang sama, sehingga file instruksi project dan pengaturanmu berlaku di semuanya.',
         },
         {
           term: 'permission mode (mode izin)',
@@ -67,7 +67,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'checkpoint',
           meaning:
-            'Titik simpan yang dibuat otomatis sebelum agent mengubah berkas, sehingga kamu bisa mengembalikan keadaan percakapan, keadaan berkas, atau keduanya. Berguna sebagai jaring pengaman cepat, tetapi ia bukan pengganti git karena hanya melacak perubahan lewat alat penyunting berkas milik agent.',
+            'Titik simpan yang dibuat otomatis sebelum agent mengubah file, sehingga kamu bisa mengembalikan keadaan percakapan, keadaan file, atau keduanya. Berguna sebagai jaring pengaman cepat, tetapi ia bukan pengganti git karena hanya melacak perubahan lewat alat penyunting file milik agent.',
         },
         {
           term: 'headless mode',
@@ -86,7 +86,7 @@ export const lessons: LessonDraft[] = [
           [
             'Keluarannya',
             'Teks yang kamu salin sendiri kalau mau dipakai',
-            'Perubahan berkas dan perintah yang benar-benar berjalan',
+            'Perubahan file dan perintah yang benar-benar berjalan',
           ],
           [
             'Bahan yang dipakainya',
@@ -101,7 +101,7 @@ export const lessons: LessonDraft[] = [
           [
             'Akibat kesalahan',
             'Kamu membacanya lalu membuangnya',
-            'Berkas sudah berubah, perintah sudah berjalan',
+            'File sudah berubah, perintah sudah berjalan',
           ],
           [
             'Yang menghentikan pekerjaan',
@@ -129,7 +129,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Menelusuri codebase asing',
-            'Ia bisa membaca banyak berkas lebih cepat daripada kamu',
+            'Ia bisa membaca banyak file lebih cepat daripada kamu',
             'Menjawab bagaimana autentikasi bekerja di project ini',
           ],
           [
@@ -138,7 +138,7 @@ export const lessons: LessonDraft[] = [
             'Login gagal sesudah sesi kedaluwarsa',
           ],
           [
-            'Perubahan yang menyentuh banyak berkas',
+            'Perubahan yang menyentuh banyak file',
             'Melelahkan bagi manusia dan mudah bagi agent',
             'Mengganti nama sebuah fungsi beserta seluruh pemanggilnya',
           ],
@@ -151,12 +151,12 @@ export const lessons: LessonDraft[] = [
         'Ciri bersama kelimanya adalah adanya cara memeriksa hasilnya tanpa membaca seluruh perubahannya.',
       ),
       p(
-        'Ciri bersama itu bukan kebetulan. Pekerjaan yang cocok untuk agent adalah pekerjaan yang punya pemeriksaan, dan pekerjaan yang tidak punya pemeriksaan bukan berarti tidak boleh dikerjakan agent, melainkan berarti kamu yang harus menjadi pemeriksanya. Menyadari perbedaan itu sebelum mulai jauh lebih murah daripada menyadarinya sesudah tiga puluh berkas berubah.',
+        'Ciri bersama itu bukan kebetulan. Pekerjaan yang cocok untuk agent adalah pekerjaan yang punya pemeriksaan, dan pekerjaan yang tidak punya pemeriksaan bukan berarti tidak boleh dikerjakan agent, melainkan berarti kamu yang harus menjadi pemeriksanya. Menyadari perbedaan itu sebelum mulai jauh lebih murah daripada menyadarinya sesudah tiga puluh file berubah.',
       ),
 
       h2('Cara memulai yang tidak membuat kapok'),
       p(
-        'Kalau ini pertama kalinya kamu memakai coding agent, urutan berikut menghemat banyak kekecewaan. Tiga langkah pertama tidak mengubah satu berkas pun.',
+        'Kalau ini pertama kalinya kamu memakai coding agent, urutan berikut menghemat banyak kekecewaan. Tiga langkah pertama tidak mengubah satu file pun.',
       ),
       steps(
         {
@@ -227,7 +227,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Selisih antara chatbot dan coding agent bukan kecerdasannya melainkan bahwa agent **menjalankan perintah** dan **mengubah berkas**. Dua kemampuan itu mengubah seluruh cara memperlakukannya.',
+        'Selisih antara chatbot dan coding agent bukan kecerdasannya melainkan bahwa agent **menjalankan perintah** dan **mengubah file**. Dua kemampuan itu mengubah seluruh cara memperlakukannya.',
       ),
       code(
         'text',
@@ -237,8 +237,8 @@ export const lessons: LessonDraft[] = [
           seluruh akibatnya ada pada teks itu
 
         Yang dilakukan coding agent:
-          membaca prompt -> membaca berkas -> menjalankan perintah
-          -> mengubah berkas -> menjalankan perintah lagi
+          membaca prompt -> membaca file -> menjalankan perintah
+          -> mengubah file -> menjalankan perintah lagi
 
         Setiap panah di baris kedua adalah tindakan yang punya
         akibat di luar percakapan.
@@ -284,7 +284,7 @@ export const lessons: LessonDraft[] = [
           npm run format:check   exit=1
             [warn] src/test/sidebar-nav.test.tsx
 
-        Berkas itu terakhir diubah pada commit yang jauh lebih lama
+        File itu terakhir diubah pada commit yang jauh lebih lama
         dan TIDAK disentuh dalam pekerjaan ini.
 
         Artinya pemeriksaan format memang belum pernah dijalankan
@@ -316,12 +316,12 @@ export const lessons: LessonDraft[] = [
           git push
           deploy
           migrasi ke basis data produksi
-          surel yang terkirim
-          berkas yang dihapus
+          email yang terkirim
+          file yang dihapus
 
         Diuji di bab Keamanan pada project ini: nilai yang pernah
         masuk riwayat git TETAP terbaca sesudah commit-nya dihapus,
-        dan bahkan tanpa tahu nama berkasnya:
+        dan bahkan tanpa tahu nama file-nya:
 
           git rev-list --all | while read c; do
             git grep -h 'sk_live' "$c"; done
@@ -345,14 +345,14 @@ export const lessons: LessonDraft[] = [
                                       check-turn-discipline.py
 
         Dan penjaga PreToolUse itu BENAR-BENAR MENYALA saat materi
-        ini disusun. Ketika sebuah percobaan hendak membuat berkas
+        ini disusun. Ketika sebuah percobaan hendak membuat file
         .env berisi kredensial contoh di dalam repositori uji,
         perintahnya DITOLAK dengan pesan:
 
-          security.md -> Secrets & Configuration: berkas rahasia
+          security.md -> Secrets & Configuration: file rahasia
           (.env, *.pem, *.key) tidak boleh masuk version control.
 
-        Percobaannya lalu ditulis ulang memakai nama berkas lain.
+        Percobaannya lalu ditulis ulang memakai nama file lain.
         `,
         {
           caption:
@@ -368,10 +368,10 @@ export const lessons: LessonDraft[] = [
         Bentuk yang khas:
 
           diminta : "ganti nama variabel x menjadi total"
-          terjadi : seluruh berkas ikut diformat ulang
+          terjadi : seluruh file ikut diformat ulang
 
           diminta : "perbaiki bug ini"
-          terjadi : tiga berkas lain ikut "dirapikan"
+          terjadi : tiga file lain ikut "dirapikan"
 
         Akibatnya bukan hanya diff yang besar. Diamati sebagai pola
         umum pada review: di atas 400 baris, reviewer memindai lalu
@@ -410,12 +410,12 @@ export const lessons: LessonDraft[] = [
           [
             'Menerima klaim "sudah saya perbaiki, testnya lulus"',
             'Katanya sudah dijalankan',
-            'Diukur pada project ini, `format:check` gagal pada berkas lama. Minta keluaran perintahnya',
+            'Diukur pada project ini, `format:check` gagal pada file lama. Minta keluaran perintahnya',
           ],
           [
             'Tidak menyatakan batas apa yang boleh diubah',
             'Yang penting kan hasilnya',
-            'Perubahan menyebar ke berkas lain, dan diff yang besar disetujui tanpa dibaca',
+            'Perubahan menyebar ke file lain, dan diff yang besar disetujui tanpa dibaca',
           ],
           [
             'Membiarkan agent commit atau push sendiri',
@@ -482,7 +482,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'context window',
           meaning:
-            'Ruang tempat seluruh percakapan berada, mencakup instruksi sistem, berkas instruksi project, tiap berkas yang dibaca, tiap keluaran perintah, dan seluruh pesan. Sudah dibahas di sub-bab 1.2, dan di sini ia berubah dari konsep menjadi hal yang kamu kelola aktif sepanjang sesi.',
+            'Ruang tempat seluruh percakapan berada, mencakup instruksi sistem, file instruksi project, tiap file yang dibaca, tiap keluaran perintah, dan seluruh pesan. Sudah dibahas di sub-bab 1.2, dan di sini ia berubah dari konsep menjadi hal yang kamu kelola aktif sepanjang sesi.',
         },
         {
           term: 'context rot',
@@ -502,12 +502,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'subagent',
           meaning:
-            'Pekerjaan yang didelegasikan ke sesi terpisah dengan ruangnya sendiri, lalu hasilnya kembali sebagai ringkasan. Inilah alat paling ampuh untuk menjaga ruang utama tetap bersih, karena penelusuran yang membaca puluhan berkas terjadi di tempat lain dan hanya kesimpulannya yang masuk.',
+            'Pekerjaan yang didelegasikan ke sesi terpisah dengan ruangnya sendiri, lalu hasilnya kembali sebagai ringkasan. Inilah alat paling ampuh untuk menjaga ruang utama tetap bersih, karena penelusuran yang membaca puluhan file terjadi di tempat lain dan hanya kesimpulannya yang masuk.',
         },
         {
           term: 'auto memory',
           meaning:
-            'Catatan yang ditulis agent sendiri berdasarkan koreksi dan preferensi yang kamu berikan, tersimpan di luar percakapan dan dimuat lagi di sesi berikutnya. Berbeda dari berkas instruksi project yang kamu tulis sendiri. Isinya berupa hal yang tidak bisa disimpulkan dari kode, misalnya cara kerja yang kamu sukai.',
+            'Catatan yang ditulis agent sendiri berdasarkan koreksi dan preferensi yang kamu berikan, tersimpan di luar percakapan dan dimuat lagi di sesi berikutnya. Berbeda dari file instruksi project yang kamu tulis sendiri. Isinya berupa hal yang tidak bisa disimpulkan dari kode, misalnya cara kerja yang kamu sukai.',
         },
       ),
 
@@ -524,17 +524,17 @@ export const lessons: LessonDraft[] = [
             'Test yang gagal dengan stack trace panjang adalah penyebab tersering',
           ],
           [
-            'Berkas yang dibaca',
+            'File yang dibaca',
             'Sekitar 4.000 token per 300 baris kode',
-            'Termasuk berkas yang ternyata tidak relevan',
+            'Termasuk file yang ternyata tidak relevan',
           ],
           [
             'Penelusuran yang tidak dibatasi',
             'Tidak terbatas',
-            'Permintaan menelusuri tanpa cakupan bisa membaca ratusan berkas',
+            'Permintaan menelusuri tanpa cakupan bisa membaca ratusan file',
           ],
           [
-            'Berkas instruksi project',
+            'File instruksi project',
             'Ratusan sampai ribuan token',
             'Berbiaya tetap karena terbaca tiap sesi',
           ],
@@ -548,7 +548,7 @@ export const lessons: LessonDraft[] = [
         'Baris terakhir menjelaskan kenapa mengoreksi berulang justru memperburuk keadaan.',
       ),
       p(
-        'Baris pertama punya perbaikan yang murah dan langsung terasa. Minta agent membatasi keluaran perintahnya sejak awal, misalnya menyaring baris yang penting saja. Satu kalimat di berkas instruksi project bisa memperpanjang umur sesimu secara mencolok.',
+        'Baris pertama punya perbaikan yang murah dan langsung terasa. Minta agent membatasi keluaran perintahnya sejak awal, misalnya menyaring baris yang penting saja. Satu kalimat di file instruksi project bisa memperpanjang umur sesimu secara mencolok.',
       ),
       code(
         'text',
@@ -559,7 +559,7 @@ export const lessons: LessonDraft[] = [
         cukup tampilkan nama test-nya, pesan gagalnya, dan
         beberapa baris pertama yang menyebut kode project ini.
         `,
-        { caption: 'Ditaruh sekali di berkas instruksi project, berlaku untuk seluruh sesi.' },
+        { caption: 'Ditaruh sekali di file instruksi project, berlaku untuk seluruh sesi.' },
       ),
 
       h2('Empat cara membelanjakan dengan lebih baik'),
@@ -570,7 +570,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Serahkan penelusuran ke subagent',
-          body: 'Ketika kamu perlu tahu bagaimana sesuatu bekerja sebelum mengubahnya, minta penelusurannya dilakukan terpisah. Berkas yang dibaca selama penelusuran menempati ruang subagent, sedangkan yang masuk ke ruangmu hanya kesimpulannya.',
+          body: 'Ketika kamu perlu tahu bagaimana sesuatu bekerja sebelum mengubahnya, minta penelusurannya dilakukan terpisah. File yang dibaca selama penelusuran menempati ruang subagent, sedangkan yang masuk ke ruangmu hanya kesimpulannya.',
         },
         {
           title: 'Batasi cakupan penelusuran',
@@ -578,7 +578,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Arahkan compaction sebelum ia terjadi',
-          body: 'Kamu bisa menyebutkan apa yang wajib bertahan sesudah peringkasan, misalnya daftar berkas yang sudah diubah dan perintah yang dipakai memverifikasi. Tanpa arahan, yang bertahan adalah apa pun yang dianggap paling penting saat itu.',
+          body: 'Kamu bisa menyebutkan apa yang wajib bertahan sesudah peringkasan, misalnya daftar file yang sudah diubah dan perintah yang dipakai memverifikasi. Tanpa arahan, yang bertahan adalah apa pun yang dianggap paling penting saat itu.',
         },
       ),
       code(
@@ -590,9 +590,9 @@ export const lessons: LessonDraft[] = [
         # Penelusuran yang dibatasi
         Pakai subagent untuk menelusuri bagaimana refresh token
         ditangani di src/auth/, dan apakah sudah ada utilitas OAuth
-        yang bisa saya pakai ulang. Laporkan sebagai daftar berkas
+        yang bisa saya pakai ulang. Laporkan sebagai daftar file
         beserta perannya, maksimal sepuluh baris. Jangan membaca
-        di luar src/auth/ kecuali ada berkas lain yang benar-benar
+        di luar src/auth/ kecuali ada file lain yang benar-benar
         dipanggil dari sana.
         `,
         {
@@ -601,7 +601,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Pembatasan bentuk laporan pada contoh itu bukan soal kerapian. Laporan sepuluh baris menempati ruangmu sepuluh baris, sedangkan laporan yang menyalin potongan kode dari dua puluh berkas menempati ruang seperti kamu membaca sendiri dua puluh berkas itu.',
+        'Pembatasan bentuk laporan pada contoh itu bukan soal kerapian. Laporan sepuluh baris menempati ruangmu sepuluh baris, sedangkan laporan yang menyalin potongan kode dari dua puluh file menempati ruang seperti kamu membaca sendiri dua puluh file itu.',
       ),
 
       h2('Kapan mulai bersih lebih baik daripada meringkas'),
@@ -642,13 +642,13 @@ export const lessons: LessonDraft[] = [
           `,
           notes: [
             'Cocok ketika kamu berpindah tugas, atau sesudah beberapa kegagalan.',
-            'Agent menemukan kembali keadaan dari berkas dan riwayat git.',
+            'Agent menemukan kembali keadaan dari file dan riwayat git.',
             'Kegagalan yang lalu tidak ikut terbawa sebagai contoh keliru.',
           ],
         },
       ),
       p(
-        'Dokumentasi Anthropic menyebut sesuatu yang berlawanan dengan naluri di sini, yaitu untuk sebagian keadaan memulai dari context window yang benar-benar baru lebih baik daripada meringkas, karena model masa kini sangat efektif menemukan kembali keadaan dari berkas di disk. Syaratnya kamu harus tegas soal cara memulainya.',
+        'Dokumentasi Anthropic menyebut sesuatu yang berlawanan dengan naluri di sini, yaitu untuk sebagian keadaan memulai dari context window yang benar-benar baru lebih baik daripada meringkas, karena model masa kini sangat efektif menemukan kembali keadaan dari file di disk. Syaratnya kamu harus tegas soal cara memulainya.',
       ),
       code(
         'text',
@@ -677,19 +677,19 @@ export const lessons: LessonDraft[] = [
         ['Bentuk penyimpanan', 'Untuk apa', 'Kenapa bentuk ini'],
         [
           [
-            'Berkas catatan bebas, misalnya `PROGRESS.md`',
+            'File catatan bebas, misalnya `PROGRESS.md`',
             'Kemajuan, keputusan, dan langkah berikutnya',
             'Teks bebas cocok untuk hal yang tidak berstruktur',
           ],
           [
-            'Berkas terstruktur, misalnya `tests.json`',
+            'File terstruktur, misalnya `tests.json`',
             'Daftar test beserta statusnya',
             'Bentuk terstruktur membuat statusnya mudah dibaca ulang dan diperbarui',
           ],
           [
             'Riwayat git',
             'Apa yang sudah benar-benar masuk',
-            'Menyimpan keadaan berkas, bukan hanya catatan tentangnya',
+            'Menyimpan keadaan file, bukan hanya catatan tentangnya',
           ],
           [
             'Skrip penyiapan, misalnya `init.sh`',
@@ -704,8 +704,8 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'tip',
-        'Satu berkas catatan mengalahkan sepuluh kali penjelasan ulang',
-        'Kebiasaan paling murah untuk pekerjaan panjang adalah meminta agent memperbarui satu berkas catatan setiap kali sebuah langkah selesai. Isinya cukup apa yang sudah beres, apa yang berikutnya, dan hal apa yang perlu diingat. Berkas itu yang kamu tunjuk di prompt pembuka sesi berikutnya.',
+        'Satu file catatan mengalahkan sepuluh kali penjelasan ulang',
+        'Kebiasaan paling murah untuk pekerjaan panjang adalah meminta agent memperbarui satu file catatan setiap kali sebuah langkah selesai. Isinya cukup apa yang sudah beres, apa yang berikutnya, dan hal apa yang perlu diingat. File itu yang kamu tunjuk di prompt pembuka sesi berikutnya.',
       ),
 
       h2('Tanda ruangmu sudah terlalu penuh'),
@@ -713,7 +713,7 @@ export const lessons: LessonDraft[] = [
       ul(
         'Instruksi yang kamu berikan di awal sesi mulai diabaikan.',
         'Kesalahan yang sudah diperbaiki muncul kembali.',
-        'Agent membaca ulang berkas yang sudah ia baca di sesi yang sama.',
+        'Agent membaca ulang file yang sudah ia baca di sesi yang sama.',
         'Jawabannya mulai umum, seolah ia tidak lagi memakai bahan yang ada.',
         'Kamu sudah dua kali mengoreksi hal yang sama tanpa hasil.',
       ),
@@ -728,12 +728,12 @@ export const lessons: LessonDraft[] = [
         'Serahkan penelusuran ke subagent supaya hanya kesimpulannya yang masuk ke ruangmu.',
         'Batasi cakupan penelusuran dan bentuk laporannya.',
         'Untuk berpindah tugas atau sesudah beberapa kegagalan, mulai bersih lebih baik daripada meringkas.',
-        'Simpan keadaan di disk lewat berkas catatan, berkas terstruktur, dan riwayat git.',
+        'Simpan keadaan di disk lewat file catatan, file terstruktur, dan riwayat git.',
       ),
 
       h2('Studi kasus di project nyata'),
       p(
-        'Context window adalah anggaran, bukan batas yang jauh. Yang menghabiskannya bukan percakapan melainkan instruksi yang selalu dimuat dan berkas yang dibaca, dan keduanya bisa diukur.',
+        'Context window adalah anggaran, bukan batas yang jauh. Yang menghabiskannya bukan percakapan melainkan instruksi yang selalu dimuat dan file yang dibaca, dan keduanya bisa diukur.',
       ),
       code(
         'text',
@@ -770,7 +770,7 @@ export const lessons: LessonDraft[] = [
           65 skill di .claude/skills/
           bila SELURUH isinya dimuat:      196.766 token
           yang benar-benar dimuat
-          (hanya deskripsi, 65 berkas):      9.572 token
+          (hanya deskripsi, 65 file):        9.572 token
 
           selisihnya ~20 kali
 
@@ -787,7 +787,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Project ini juga memindahkan dua berkas keluar dari yang dimuat otomatis, dan alasannya mekanis, bukan selera.',
+        'Project ini juga memindahkan dua file keluar dari yang dimuat otomatis, dan alasannya mekanis, bukan selera.',
       ),
       code(
         'text',
@@ -801,7 +801,7 @@ export const lessons: LessonDraft[] = [
 
         Alasannya ditulis eksplisit di dokumen project: harness
         memuat SELURUH isi direktori rules/ sebagai instruksi, per
-        direktori dan bukan per nama berkas. Selama sebuah berkas
+        direktori dan bukan per nama file. Selama sebuah file
         ada di sana, ia ikut dimuat betapapun banyak dokumen
         menuliskan "tidak auto-load".
 
@@ -813,21 +813,21 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Yang menghabiskan anggaran paling cepat bukan instruksi melainkan berkas yang dibaca, dan ukurannya bisa mengejutkan.',
+        'Yang menghabiskan anggaran paling cepat bukan instruksi melainkan file yang dibaca, dan ukurannya bisa mengejutkan.',
       ),
       code(
         'text',
         `
         Diukur sungguhan pada project ini:
 
-          satu berkas pelajaran terbesar     86.723 token
-          seluruh berkas kurikulum        2.539.429 token
+          satu file pelajaran terbesar       86.723 token
+          seluruh file kurikulum          2.539.429 token
 
         Terhadap window 128.000:
-          satu berkas terbesar memakai 67,8%
+          satu file terbesar memakai 67,8%
           bersama instruksi 34.933 token, keduanya 95,0%
 
-        Artinya membaca SATU berkas terbesar di project ini hampir
+        Artinya membaca SATU file terbesar di project ini hampir
         menghabiskan seluruh window 128.000.
 
         Gejala yang muncul saat anggarannya habis:
@@ -837,33 +837,33 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Karena itu bekerja dengan berkas besar menuntut membaca sebagian, dan itu keputusan yang harus disengaja.',
+        'Karena itu bekerja dengan file besar menuntut membaca sebagian, dan itu keputusan yang harus disengaja.',
       ),
       code(
         'text',
         `
-        Yang lebih murah daripada membaca seluruh berkas:
+        Yang lebih murah daripada membaca seluruh file:
 
           cari dulu dengan grep, baca bagian yang ditemukan
-          baca rentang baris tertentu, bukan seluruh berkas
+          baca rentang baris tertentu, bukan seluruh file
           minta ringkasan strukturnya lebih dulu
 
         Diukur sebagai patokan pada project ini:
-          sebaran ukuran berkas: p50 19 KB, p90 271 KB, maks 340 KB
+          sebaran ukuran file: p50 19 KB, p90 271 KB, maks 340 KB
 
-        Setengah berkasnya kecil, dan sepersepuluhnya sangat besar.
+        Setengah file-nya kecil, dan sepersepuluhnya sangat besar.
         Membaca seluruhnya tanpa memandang ukuran berarti membayar
         ekor itu berulang kali.
         `,
         {
           caption:
-            'Yang menentukan bukan jumlah berkas yang dibaca melainkan ukuran berkas yang dibaca.',
+            'Yang menentukan bukan jumlah file yang dibaca melainkan ukuran file yang dibaca.',
         },
       ),
       code(
         'text',
         `
-        KEGAGALAN KEDUA: instruksi yang terkubur di berkas panjang.
+        KEGAGALAN KEDUA: instruksi yang terkubur di file panjang.
 
         Diukur: engineering-judgment.md 6.310 token, memuat sepuluh
         prinsip.
@@ -871,7 +871,7 @@ export const lessons: LessonDraft[] = [
         Masalahnya bukan isinya melainkan bahwa isinya harus
         bertahan sampai momen satu prinsip dibutuhkan.
 
-        Yang dipakai project ini: satu tabel PEMICU di awal berkas,
+        Yang dipakai project ini: satu tabel PEMICU di awal file,
         berbentuk indeks terbalik dari situasi ke aturan.
 
           "akan menyebut berapa lama"      -> prinsip estimasi
@@ -897,7 +897,7 @@ export const lessons: LessonDraft[] = [
 
         Yang menutupnya: mulai percakapan BARU untuk tugas yang
         berbeda, dan tuliskan keadaan yang perlu dibawa ke dalam
-        berkas — bukan mengandalkan riwayat percakapan.
+        file — bukan mengandalkan riwayat percakapan.
 
         Itulah salah satu alasan CLAUDE.md ada: ia ingatan yang
         tidak ikut hilang saat percakapannya dimulai ulang.
@@ -912,19 +912,19 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Menumpuk seluruh aturan ke berkas yang dimuat otomatis',
+            'Menumpuk seluruh aturan ke file yang dimuat otomatis',
             'Biar tidak ada yang terlewat',
             'Diukur, 34.933 token dibayar setiap sesi, yaitu 27,3% dari window 128.000',
           ],
           [
-            'Menulis "tidak auto-load" di dalam berkas yang auto-load',
+            'Menulis "tidak auto-load" di dalam file yang auto-load',
             'Sudah dinyatakan di dokumennya',
             'Mekanismenya yang menentukan. Diukur, 16.260 token dihemat dengan memindahkan LETAKNYA',
           ],
           [
-            'Membaca berkas besar seluruhnya',
+            'Membaca file besar seluruhnya',
             'Biar konteksnya lengkap',
-            'Diukur, satu berkas terbesar 86.723 token, yaitu 67,8% dari window 128.000',
+            'Diukur, satu file terbesar 86.723 token, yaitu 67,8% dari window 128.000',
           ],
           [
             'Memuat seluruh isi skill alih-alih deskripsinya',
@@ -939,7 +939,7 @@ export const lessons: LessonDraft[] = [
           [
             'Melanjutkan satu percakapan untuk banyak tugas',
             'Konteksnya kan sudah ada',
-            'Riwayatnya dikirim ulang tiap giliran. Mulai percakapan baru, dan simpan keadaannya di berkas',
+            'Riwayatnya dikirim ulang tiap giliran. Mulai percakapan baru, dan simpan keadaannya di file',
           ],
         ],
       ),
@@ -957,13 +957,13 @@ export const lessons: LessonDraft[] = [
           label: 'Long-horizon reasoning and state tracking',
           href: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices',
           source: 'Anthropic',
-          note: 'Sumber anjuran menyimpan keadaan di berkas dan memulai bersih alih-alih meringkas.',
+          note: 'Sumber anjuran menyimpan keadaan di file dan memulai bersih alih-alih meringkas.',
         },
         {
           label: 'Context window',
           href: 'https://code.claude.com/docs/en/context-window',
           source: 'Anthropic',
-          note: 'Rincian apa yang dimuat saat sesi dimulai dan berapa biaya tiap pembacaan berkas.',
+          note: 'Rincian apa yang dimuat saat sesi dimulai dan berapa biaya tiap pembacaan file.',
         },
       ),
     ],
@@ -986,7 +986,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'plan mode',
           meaning:
-            'Mode di mana agent boleh membaca dan menelusuri tetapi tidak boleh mengubah berkas, sampai kamu menyetujui rencananya. Di terminal, mode ini dimasuki dengan menekan `Shift+Tab` sampai penanda mode rencana muncul, atau dengan memulai sesi memakai `claude --permission-mode plan`. Gunanya memisahkan penelusuran dari pengerjaan.',
+            'Mode di mana agent boleh membaca dan menelusuri tetapi tidak boleh mengubah file, sampai kamu menyetujui rencananya. Di terminal, mode ini dimasuki dengan menekan `Shift+Tab` sampai penanda mode rencana muncul, atau dengan memulai sesi memakai `claude --permission-mode plan`. Gunanya memisahkan penelusuran dari pengerjaan.',
         },
         {
           term: 'permission mode (mode izin)',
@@ -996,7 +996,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'spec',
           meaning:
-            'Dokumen yang menyatakan apa yang akan dibangun, berkas dan antarmuka apa yang terlibat, apa yang berada di luar cakupan, dan bagaimana membuktikan fiturnya bekerja. Berbeda dari rencana teknis karena ia menyatakan hasil yang diinginkan, bukan langkah pengerjaannya. Kamu sudah mengenal bentuknya lewat dokumen di `plans/` pada project ini.',
+            'Dokumen yang menyatakan apa yang akan dibangun, file dan antarmuka apa yang terlibat, apa yang berada di luar cakupan, dan bagaimana membuktikan fiturnya bekerja. Berbeda dari rencana teknis karena ia menyatakan hasil yang diinginkan, bukan langkah pengerjaannya. Kamu sudah mengenal bentuknya lewat dokumen di `plans/` pada project ini.',
         },
         {
           term: 'course correction (koreksi arah)',
@@ -1006,7 +1006,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'rewind',
           meaning:
-            'Mengembalikan keadaan percakapan, keadaan berkas, atau keduanya ke titik sebelumnya. Berguna untuk mencoba pendekatan berisiko tanpa takut, karena kamu bisa kembali bila ternyata tidak berhasil. Batasnya adalah ia hanya menangkap perubahan lewat alat penyunting agent, bukan lewat perintah shell.',
+            'Mengembalikan keadaan percakapan, keadaan file, atau keduanya ke titik sebelumnya. Berguna untuk mencoba pendekatan berisiko tanpa takut, karena kamu bisa kembali bila ternyata tidak berhasil. Batasnya adalah ia hanya menangkap perubahan lewat alat penyunting agent, bukan lewat perintah shell.',
         },
       ),
 
@@ -1018,7 +1018,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Plan, yaitu menyusun rencana yang bisa kamu tinjau',
-          body: 'Minta rencana yang menyebut berkas apa yang berubah, apa alurnya, dan apa yang berada di luar cakupan. Ini titik termurah untuk menemukan kesalahpahaman, karena belum ada satu baris pun yang ditulis.',
+          body: 'Minta rencana yang menyebut file apa yang berubah, apa alurnya, dan apa yang berada di luar cakupan. Ini titik termurah untuk menemukan kesalahpahaman, karena belum ada satu baris pun yang ditulis.',
         },
         {
           title: 'Code, yaitu mengerjakan sambil memverifikasi',
@@ -1026,11 +1026,11 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Commit, yaitu menyimpan hasil beserta alasannya',
-          body: 'Minta commit dengan pesan yang menjelaskan kenapa, bukan mengulang daftar berkas. Ini juga menjadi checkpoint yang andal untuk pekerjaan berikutnya.',
+          body: 'Minta commit dengan pesan yang menjelaskan kenapa, bukan mengulang daftar file. Ini juga menjadi checkpoint yang andal untuk pekerjaan berikutnya.',
         },
       ),
       p(
-        'Perhatikan fase pertama dan kedua sama sekali tidak mengubah berkas. Ini bukan kehati-hatian berlebihan, melainkan pemanfaatan fakta bahwa penelusuran dan penulisan adalah dua pekerjaan berbeda yang lebih baik dikerjakan terpisah. Agent yang boleh langsung menulis cenderung berhenti menelusuri begitu ia merasa cukup tahu.',
+        'Perhatikan fase pertama dan kedua sama sekali tidak mengubah file. Ini bukan kehati-hatian berlebihan, melainkan pemanfaatan fakta bahwa penelusuran dan penulisan adalah dua pekerjaan berbeda yang lebih baik dikerjakan terpisah. Agent yang boleh langsung menulis cenderung berhenti menelusuri begitu ia merasa cukup tahu.',
       ),
 
       h2('Bentuk konkretnya'),
@@ -1044,14 +1044,14 @@ export const lessons: LessonDraft[] = [
         cukup laporkan apa yang kamu temukan.
 
         # Fase 2, masih di mode rencana
-        Saya ingin menambahkan login lewat Google. Berkas apa saja
+        Saya ingin menambahkan login lewat Google. File apa saja
         yang perlu berubah, bagaimana alur sesinya, dan apa yang
         sebaiknya TIDAK disentuh. Susun rencananya.
 
         # Fase 3, sesudah rencananya disetujui
         Kerjakan alur OAuth sesuai rencanamu. Tulis test untuk
         handler callback-nya, jalankan seluruh test, dan perbaiki
-        yang gagal. Jangan ubah berkas di luar yang ada di rencana.
+        yang gagal. Jangan ubah file di luar yang ada di rencana.
 
         # Fase 4
         Buat commit dengan pesan yang menjelaskan alasannya,
@@ -1083,11 +1083,7 @@ export const lessons: LessonDraft[] = [
             'Tidak',
             'Ini patokan resmi yang dipakai dokumentasinya',
           ],
-          [
-            'Perubahan menyentuh beberapa berkas',
-            'Ya',
-            'Kesalahpahaman jadi mahal begitu tersebar',
-          ],
+          ['Perubahan menyentuh beberapa file', 'Ya', 'Kesalahpahaman jadi mahal begitu tersebar'],
           ['Kamu belum yakin pendekatan mana yang benar', 'Ya', 'Inilah gunanya fase rencana'],
           [
             'Kamu belum mengenal kode yang akan diubah',
@@ -1114,7 +1110,7 @@ export const lessons: LessonDraft[] = [
         Wawancarai saya secara mendalam sebelum menulis apa pun.
 
         Tanyakan soal implementasi teknis, tampilan dan alur
-        pemakaian, kasus tepi, kekhawatiran, dan pertukaran yang
+        pemakaian, edge case, kekhawatiran, dan pertukaran yang
         harus diambil. Jangan menanyakan hal yang sudah jelas,
         gali bagian sulit yang mungkin belum saya pikirkan.
 
@@ -1127,26 +1123,26 @@ export const lessons: LessonDraft[] = [
         'Sesudah spesifikasinya jadi, jalankan pengerjaannya di sesi baru. Alasannya berpijak pada sub-bab sebelumnya, yaitu sesi wawancara sudah memuat banyak diskusi yang tidak dibutuhkan saat mengerjakan, sedangkan spesifikasi tertulis membawa seluruh kesimpulannya dengan biaya ruang yang jauh lebih kecil.',
       ),
       p(
-        'Spesifikasi yang paling berguna punya tiga ciri, yaitu ia menyebut berkas dan antarmuka yang terlibat, menyatakan apa yang berada di luar cakupan, dan ditutup dengan satu langkah verifikasi dari ujung ke ujung yang membuktikan fiturnya bekerja. Waktu yang kamu habiskan menajamkan spesifikasi terbayar lebih besar daripada waktu menonton pengerjaannya.',
+        'Spesifikasi yang paling berguna punya tiga ciri, yaitu ia menyebut file dan antarmuka yang terlibat, menyatakan apa yang berada di luar cakupan, dan ditutup dengan satu langkah verifikasi dari ujung ke ujung yang membuktikan fiturnya bekerja. Waktu yang kamu habiskan menajamkan spesifikasi terbayar lebih besar daripada waktu menonton pengerjaannya.',
       ),
       callout(
         'info',
         'Ini alur yang sudah dipakai project ini',
-        'Aturan project ini mewajibkan dokumen rencana di `plans/` sebelum membangun apa pun, lengkap dengan analisis kesenjangan, keputusan beserta alasannya, dan daftar berkas yang akan disentuh. Alur empat fase di sini adalah bentuk harian dari aturan yang sama, dan dokumen di `plans/` adalah wujud tertulisnya yang bertahan sesudah sesinya berakhir.',
+        'Aturan project ini mewajibkan dokumen rencana di `plans/` sebelum membangun apa pun, lengkap dengan analisis kesenjangan, keputusan beserta alasannya, dan daftar file yang akan disentuh. Alur empat fase di sini adalah bentuk harian dari aturan yang sama, dan dokumen di `plans/` adalah wujud tertulisnya yang bertahan sesudah sesinya berakhir.',
       ),
 
       h2('Menghentikan lebih awal, bukan memperbaiki di akhir'),
       p(
-        'Fase pengerjaan bukan waktu untuk menunggu diam. Dokumentasi Claude Code menyatakan bahwa hasil terbaik datang dari putaran umpan balik yang rapat, dan mengoreksi cepat umumnya menghasilkan solusi yang lebih baik dalam waktu lebih singkat.',
+        'Fase pengerjaan bukan waktu untuk menunggu diam. Dokumentasi Claude Code menyatakan bahwa hasil terbaik datang dari feedback loop yang rapat, dan mengoreksi cepat umumnya menghasilkan solusi yang lebih baik dalam waktu lebih singkat.',
       ),
       table(
         ['Yang kamu lihat', 'Tindakan yang tepat'],
         [
           [
-            'Ia membaca berkas yang jelas tidak relevan',
+            'Ia membaca file yang jelas tidak relevan',
             'Hentikan, sebutkan di mana seharusnya mencari',
           ],
-          ['Ia mulai mengubah berkas di luar rencana', 'Hentikan, tegaskan batasnya'],
+          ['Ia mulai mengubah file di luar rencana', 'Hentikan, tegaskan batasnya'],
           [
             'Ia menambah dependency yang tidak kamu inginkan',
             'Hentikan, sebutkan larangannya beserta alasannya',
@@ -1173,17 +1169,17 @@ export const lessons: LessonDraft[] = [
       ul(
         'Minta pesan commit menjelaskan **kenapa**, karena diff sudah memperlihatkan apa yang berubah.',
         'Satu commit untuk satu perubahan logis, supaya bisa dibatalkan tanpa membawa hal lain.',
-        'Periksa dulu apa yang akan masuk, terutama berkas rahasia dan berkas sementara.',
+        'Periksa dulu apa yang akan masuk, terutama file rahasia dan file sementara.',
         'Di project ini, jangan pernah commit atau push tanpa kamu minta, dan aturan itu berlaku sama untuk agent.',
       ),
       p(
-        'Butir terakhir adalah aturan project ini, dan ia adalah contoh bagus untuk hal yang layak ditulis di berkas instruksi project. Sub-bab berikutnya membahas kenapa aturan semacam itu jauh lebih efektif ketika tinggal permanen daripada diulang tiap sesi.',
+        'Butir terakhir adalah aturan project ini, dan ia adalah contoh bagus untuk hal yang layak ditulis di file instruksi project. Sub-bab berikutnya membahas kenapa aturan semacam itu jauh lebih efektif ketika tinggal permanen daripada diulang tiap sesi.',
       ),
 
       h2('Rangkuman'),
       ul(
         'Kegagalan termahal adalah kode yang benar untuk masalah yang keliru, dan alur empat fase adalah penangkalnya.',
-        'Fase telusur dan fase rencana sama sekali tidak mengubah berkas, dan di situlah nilainya.',
+        'Fase telusur dan fase rencana sama sekali tidak mengubah file, dan di situlah nilainya.',
         'Kalau diff-nya bisa kamu jelaskan dalam satu kalimat, langsung kerjakan tanpa rencana.',
         'Untuk fitur besar, minta agent mewawancarai kamu lalu menulis spesifikasi, dan kerjakan di sesi baru.',
         'Hentikan lebih awal ketika arahnya melenceng, karena konteks tetap terjaga saat kamu menghentikan.',
@@ -1199,7 +1195,7 @@ export const lessons: LessonDraft[] = [
         `
         Diukur sungguhan pada project ini:
 
-          berkas .ts dan .tsx di src/         116 berkas
+          file .ts dan .tsx di src/           116 file
           total baris                     209.642 baris
           perkiraan token                ~2.626.473 token
 
@@ -1220,7 +1216,7 @@ export const lessons: LessonDraft[] = [
           grep -rn "sidebar-nav" src/
           -> 6 baris hasil, selesai dalam 15 ms
 
-        Bandingkan dengan membaca berkasnya:
+        Bandingkan dengan membaca file-nya:
 
           src/components/layout/sidebar-nav.tsx    242 baris
           src/components/layout/app-shell.tsx      231 baris
@@ -1228,7 +1224,7 @@ export const lessons: LessonDraft[] = [
           ------------------------------------------------
                                                    535 baris
 
-        Pencarian menemukan TIGA berkas yang relevan dalam 15 ms.
+        Pencarian menemukan TIGA file yang relevan dalam 15 ms.
         Sesudah itu yang dibaca cuma 535 baris dari 209.642 baris,
         yaitu 0,26% dari keseluruhan.
 
@@ -1245,13 +1241,13 @@ export const lessons: LessonDraft[] = [
         `
         Diukur sungguhan dari riwayat git project ini:
 
-          7fe972e  15 berkas  +9.508  -25
-          8ca424d  17 berkas  +7.781  -27
-          2264a0a  60 berkas  +21.939 -1.257
-          a39b138  35 berkas  +15.471 -56
+          7fe972e  15 file    +9.508  -25
+          8ca424d  17 file    +7.781  -27
+          2264a0a  60 file    +21.939 -1.257
+          a39b138  35 file    +15.471 -56
 
         Rata-rata satu commit di sini menyentuh belasan sampai
-        puluhan berkas.
+        puluhan file.
 
         Membaca rencana setengah halaman lalu berkata "jangan yang
         nomor tiga" memakan satu menit. Membaca diff 9.508 baris
@@ -1272,7 +1268,7 @@ export const lessons: LessonDraft[] = [
         Diukur sungguhan pada project ini:
 
           grep -rl "sidebar" src/ --include=*.ts --include=*.tsx
-          -> 17 berkas
+          -> 17 file
 
         Tapi yang benar-benar berisi komponen sidebar cuma tiga:
 
@@ -1280,11 +1276,11 @@ export const lessons: LessonDraft[] = [
           src/components/layout/app-shell.tsx
           src/test/sidebar-nav.test.tsx
 
-        Empat belas sisanya adalah berkas MATERI yang kebetulan
+        Empat belas sisanya adalah file MATERI yang kebetulan
         menyebut kata "sidebar" di dalam contoh pelajaran.
 
         Bila fase code dimulai dari hasil pencarian mentah itu,
-        yang disunting bisa berkas materi, bukan komponennya.
+        yang disunting bisa file materi, bukan komponennya.
         `,
       ),
       p(
@@ -1300,9 +1296,9 @@ export const lessons: LessonDraft[] = [
 
         Dua detik untuk type-check.
 
-        Menjalankannya tiap kali satu berkas selesai berarti
-        kesalahan ketahuan pada berkas yang baru saja disunting.
-        Menundanya sampai lima belas berkas selesai berarti
+        Menjalankannya tiap kali satu file selesai berarti
+        kesalahan ketahuan pada file yang baru saja disunting.
+        Menundanya sampai lima belas file selesai berarti
         kesalahannya ketahuan bersamaan, dan menentukan mana yang
         menyebabkan mana menjadi pekerjaan tersendiri.
 
@@ -1344,12 +1340,12 @@ export const lessons: LessonDraft[] = [
           [
             'Langsung meminta perubahan tanpa fase explore',
             'Biar cepat, kan sudah jelas maunya',
-            'Diukur, 2,6 juta token kode di project ini. Tanpa menyempitkan, yang disunting bisa berkas yang salah',
+            'Diukur, 2,6 juta token kode di project ini. Tanpa menyempitkan, yang disunting bisa file yang salah',
           ],
           [
-            'Menerima hasil pencarian mentah sebagai daftar berkas yang benar',
+            'Menerima hasil pencarian mentah sebagai daftar file yang benar',
             'Grep-nya kan sudah ketemu',
-            'Diukur, 17 berkas cocok kata "sidebar" tetapi hanya 3 yang komponennya',
+            'Diukur, 17 file cocok kata "sidebar" tetapi hanya 3 yang komponennya',
           ],
           [
             'Melewati fase plan untuk pekerjaan besar',
@@ -1357,7 +1353,7 @@ export const lessons: LessonDraft[] = [
             'Diukur, satu commit di sini bisa 9.508 baris. Menolak rencana jauh lebih murah daripada menolak diff',
           ],
           [
-            'Menunda pemeriksaan sampai semua berkas selesai',
+            'Menunda pemeriksaan sampai semua file selesai',
             'Biar tidak bolak-balik',
             'Diukur, type-check hanya 1.910 ms. Menundanya membuat banyak kesalahan muncul bersamaan',
           ],
@@ -1367,7 +1363,7 @@ export const lessons: LessonDraft[] = [
             'Diuji, hook PreToolUse project ini mengembalikan permissionDecision "ask" untuk push',
           ],
           [
-            'Menulis pesan commit berisi daftar berkas yang berubah',
+            'Menulis pesan commit berisi daftar file yang berubah',
             'Biar jelas apa yang diubah',
             'Diff sudah menunjukkan apanya. Pesan commit dipakai untuk kenapanya',
           ],
@@ -1406,7 +1402,7 @@ export const lessons: LessonDraft[] = [
     'Empat cara memberi konteks yang tidak tersedia di chatbot biasa.',
     [
       p(
-        'Teknik kejelasan dari sub-bab 1.3 berlaku penuh di sini, jadi sub-bab ini tidak mengulanginya. Yang dibahas adalah tambahan yang hanya ada ketika lawan bicaramu bisa membaca berkas dan menjalankan perintah sendiri.',
+        'Teknik kejelasan dari sub-bab 1.3 berlaku penuh di sini, jadi sub-bab ini tidak mengulanginya. Yang dibahas adalah tambahan yang hanya ada ketika lawan bicaramu bisa membaca file dan menjalankan perintah sendiri.',
       ),
       p(
         'Tambahan itu mengubah bentuk prompt yang baik secara mendasar. Di chatbot, prompt yang baik memuat semua bahan. Di agent, prompt yang baik memuat semua **petunjuk menuju** bahan, dan itu bentuk yang berbeda.',
@@ -1416,7 +1412,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'file reference (rujukan berkas)',
           meaning:
-            'Menyebut berkas dengan penanda khusus supaya agent membacanya sebelum menjawab. Di Claude Code penandanya `@`, misalnya `@src/auth/token.ts`. Bedanya dengan menyebut nama berkas biasa adalah pembacaannya dijamin terjadi lebih dulu, bukan diserahkan pada keputusan agent.',
+            'Menyebut file dengan penanda khusus supaya agent membacanya sebelum menjawab. Di Claude Code penandanya `@`, misalnya `@src/auth/token.ts`. Bedanya dengan menyebut nama file biasa adalah pembacaannya dijamin terjadi lebih dulu, bukan diserahkan pada keputusan agent.',
         },
         {
           term: 'pattern reference (rujukan pola)',
@@ -1446,13 +1442,13 @@ export const lessons: LessonDraft[] = [
         ['Cara', 'Bentuknya', 'Paling berguna untuk'],
         [
           [
-            'Rujukan berkas',
-            'Sebut berkasnya dengan penanda `@`',
-            'Ketika kamu tahu persis berkas mana yang menentukan',
+            'Rujukan file',
+            'Sebut file-nya dengan penanda `@`',
+            'Ketika kamu tahu persis file mana yang menentukan',
           ],
           [
             'Rujukan pola',
-            'Sebut berkas yang menjadi contoh bentuk yang benar',
+            'Sebut file yang menjadi contoh bentuk yang benar',
             'Ketika hasilnya harus sepola dengan yang sudah ada',
           ],
           [
@@ -1469,7 +1465,7 @@ export const lessons: LessonDraft[] = [
         'Cara keempat berguna justru karena kamu yang menyaring, sehingga yang masuk hanya bagian yang menentukan.',
       ),
       p(
-        'Ada cara kelima yang sering dilupakan padahal paling hemat, yaitu menyuruh agent mengambil sendiri bahan yang ia butuhkan. Alih-alih menempelkan keluaran perintah, minta ia menjalankan perintahnya. Alih-alih menempelkan isi berkas, sebut nama berkasnya. Bedanya terasa pada sesi panjang, karena bahan yang tidak jadi dipakai tidak pernah masuk ke ruangmu.',
+        'Ada cara kelima yang sering dilupakan padahal paling hemat, yaitu menyuruh agent mengambil sendiri bahan yang ia butuhkan. Alih-alih menempelkan keluaran perintah, minta ia menjalankan perintahnya. Alih-alih menempelkan isi file, sebut nama file-nya. Bedanya terasa pada sesi panjang, karena bahan yang tidak jadi dipakai tidak pernah masuk ke ruangmu.',
       ),
 
       h2('Sebelum dan sesudah pada pekerjaan nyata'),
@@ -1492,8 +1488,8 @@ export const lessons: LessonDraft[] = [
           dan jalankan npm run test sesudah selesai.
           `,
           notes: [
-            'Berkasnya ditunjuk, jadi tidak ada yang perlu dicari-cari.',
-            'Kasus tepinya disebut, karena itu yang biasanya terlewat.',
+            'File-nya ditunjuk, jadi tidak ada yang perlu dicari-cari.',
+            'Edge case-nya disebut, karena itu yang biasanya terlewat.',
             'Pola diikuti dari test yang sudah ada, sehingga hasilnya konsisten.',
           ],
         },
@@ -1527,7 +1523,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Menunjuk pola alih-alih menjelaskannya'),
       p(
-        'Ini bentuk paling hemat dari few-shot pada agent. Alih-alih menempelkan contoh, kamu menunjuk berkas yang sudah menjadi contoh.',
+        'Ini bentuk paling hemat dari few-shot pada agent. Alih-alih menempelkan contoh, kamu menunjuk file yang sudah menjadi contoh.',
       ),
       code(
         'text',
@@ -1536,7 +1532,7 @@ export const lessons: LessonDraft[] = [
 
         Lihat dulu bagaimana kategori yang sudah ada disusun,
         misalnya @src/content/curriculum/keamanan-fullstack.ts
-        dan berkas lessons.ts di dalam foldernya. Ikuti pola yang
+        dan file lessons.ts di dalam foldernya. Ikuti pola yang
         sama, termasuk urutan blok di tiap sub-bab dan bentuk
         blok istilah serta rujukannya.
 
@@ -1550,7 +1546,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Cara ini punya keuntungan yang tidak dimiliki few-shot biasa, yaitu contohnya selalu mutakhir. Kalau pola di project berubah, prompt ini tetap benar tanpa kamu sunting, karena yang ia tunjuk adalah keadaan berkas saat itu dan bukan salinan yang kamu tempel bulan lalu.',
+        'Cara ini punya keuntungan yang tidak dimiliki few-shot biasa, yaitu contohnya selalu mutakhir. Kalau pola di project berubah, prompt ini tetap benar tanpa kamu sunting, karena yang ia tunjuk adalah keadaan file saat itu dan bukan salinan yang kamu tempel bulan lalu.',
       ),
 
       h2('Kapan prompt yang longgar justru lebih baik'),
@@ -1573,7 +1569,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mencari yang kamu lewatkan',
             'Sengaja longgar',
-            'Apa yang akan kamu perbaiki dari berkas ini',
+            'Apa yang akan kamu perbaiki dari file ini',
           ],
           [
             'Menelusuri sebab',
@@ -1589,7 +1585,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Pertanyaan yang kamu ajukan ke rekan kerja juga berlaku di sini',
-        'Dokumentasi Claude Code menyebutkan bahwa masuk ke codebase asing dengan bertanya adalah alur yang efektif dan tidak butuh prompt khusus. Pertanyaan seperti bagaimana logging bekerja di sini, kenapa baris ini memanggil fungsi yang satu dan bukan yang lain, atau kasus tepi apa yang ditangani modul ini, semuanya bisa kamu ajukan apa adanya.',
+        'Dokumentasi Claude Code menyebutkan bahwa masuk ke codebase asing dengan bertanya adalah alur yang efektif dan tidak butuh prompt khusus. Pertanyaan seperti bagaimana logging bekerja di sini, kenapa baris ini memanggil fungsi yang satu dan bukan yang lain, atau edge case apa yang ditangani modul ini, semuanya bisa kamu ajukan apa adanya.',
       ),
 
       h2('Menyebut apa yang tidak boleh disentuh'),
@@ -1599,8 +1595,8 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        # Batas berkas
-        Ubah hanya berkas di src/content/curriculum/prompt-engineering/.
+        # Batas file
+        Ubah hanya file di src/content/curriculum/prompt-engineering/.
 
         # Batas jenis perubahan
         Jangan memformat ulang baris yang tidak berhubungan dengan
@@ -1615,7 +1611,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Keempatnya pendek, dan tiga di antaranya lebih baik tinggal permanen di berkas instruksi project.',
+            'Keempatnya pendek, dan tiga di antaranya lebih baik tinggal permanen di file instruksi project.',
         },
       ),
       p(
@@ -1625,7 +1621,7 @@ export const lessons: LessonDraft[] = [
       h2('Rangkuman'),
       ul(
         'Di agent, prompt yang baik memuat petunjuk menuju bahan, bukan seluruh bahannya.',
-        'Rujuk berkas dengan penanda supaya pembacaannya dijamin terjadi lebih dulu.',
+        'Rujuk file dengan penanda supaya pembacaannya dijamin terjadi lebih dulu.',
         'Menunjuk pola yang sudah ada mengalahkan menempelkan contoh, karena contohnya selalu mutakhir.',
         'Sertakan cara memverifikasi di permintaan yang sama, karena itu mengubah titik berhenti agent.',
         'Prompt longgar tetap berguna untuk memahami dan menemukan, bukan untuk mengerjakan.',
@@ -1634,7 +1630,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Prompt yang spesifik di agent berbeda dari prompt yang spesifik di chatbot. Yang perlu dipersempit bukan gaya jawabannya melainkan **berkas mana** dan **sampai mana**.',
+        'Prompt yang spesifik di agent berbeda dari prompt yang spesifik di chatbot. Yang perlu dipersempit bukan gaya jawabannya melainkan **file mana** dan **sampai mana**.',
       ),
       code(
         'text',
@@ -1644,22 +1640,22 @@ export const lessons: LessonDraft[] = [
         Prompt longgar: "perbaiki sidebar-nya"
 
           grep -rl "sidebar" src/ --include=*.ts --include=*.tsx
-          -> 17 berkas
+          -> 17 file
 
         Prompt spesifik: "ubah src/components/layout/sidebar-nav.tsx"
 
-          -> 1 berkas, 242 baris
+          -> 1 file, 242 baris
 
         Selisihnya tujuh belas banding satu, dan itu sebelum agent
         menulis sebaris pun.
 
-        Yang empat belas dari tujuh belas itu adalah berkas materi
+        Yang empat belas dari tujuh belas itu adalah file materi
         pelajaran yang kebetulan menyebut kata "sidebar" di dalam
         contohnya. Tidak satu pun berisi komponen sidebar.
         `,
         {
           caption:
-            'Menyebut nama berkas tidak membuat prompt-mu kaku. Ia membuat pencariannya berhenti.',
+            'Menyebut nama file tidak membuat prompt-mu kaku. Ia membuat pencariannya berhenti.',
         },
       ),
       p(
@@ -1680,8 +1676,8 @@ export const lessons: LessonDraft[] = [
         Bentuk A menyerahkan kata "rapi", yang tidak menunjuk apa
         pun di repositori ini.
 
-        Diukur sebagai pembanding: seluruh src berisi 116 berkas
-        dan 209.642 baris. Menunjuk satu berkas dari 116 itu adalah
+        Diukur sebagai pembanding: seluruh src berisi 116 file
+        dan 209.642 baris. Menunjuk satu file dari 116 itu adalah
         instruksi yang paling padat yang bisa kamu tulis.
         `,
       ),
@@ -1693,20 +1689,20 @@ export const lessons: LessonDraft[] = [
         `
         Diukur sungguhan dari riwayat git:
 
-          2264a0a  60 berkas  +21.939  -1.257
+          2264a0a  60 file    +21.939  -1.257
 
-        Satu commit menyentuh 60 berkas.
+        Satu commit menyentuh 60 file.
 
         Tanpa batas yang dinyatakan, permintaan "rapikan penamaan
-        di komponen ini" bisa melebar ke berkas sebelahnya, lalu
-        ke berkas materi yang kebetulan memakai nama yang sama.
+        di komponen ini" bisa melebar ke file sebelahnya, lalu
+        ke file materi yang kebetulan memakai nama yang sama.
 
         Bentuk batas yang bekerja:
-          "jangan ubah berkas apa pun di src/content/"
+          "jangan ubah file apa pun di src/content/"
           "jangan ubah test yang sudah ada, tambahkan yang baru"
-          "jangan jalankan format pada berkas yang tidak kamu ubah"
+          "jangan jalankan format pada file yang tidak kamu ubah"
 
-        Yang terakhir itu penting di project ini, sebab satu berkas
+        Yang terakhir itu penting di project ini, sebab satu file
         di sini memang belum lolos format:check sejak lama, dan
         memformatnya diam-diam akan menyeret perubahan yang tidak
         diminta ke dalam diff.
@@ -1723,15 +1719,15 @@ export const lessons: LessonDraft[] = [
         Diukur sungguhan:
 
           grep -rlnE "function Sidebar|const Sidebar|<Sidebar" src/
-          -> 7 berkas
+          -> 7 file
 
-        Empat di antaranya berkas materi:
+        Empat di antaranya file materi:
           frontend-intermediate/state/lessons.ts
           frontend-intermediate/nextjs/lessons.ts
           frontend-intermediate/jenis-komponen/lessons.ts
           frontend-intermediate/react-fundamental/lessons.ts
 
-        Berkas materi itu memuat contoh kode sidebar DI DALAM teks
+        File materi itu memuat contoh kode sidebar DI DALAM teks
         pelajaran. Menyuntingnya akan lolos type-check, lolos lint,
         dan lolos test — karena isinya memang string.
 
@@ -1773,7 +1769,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        KEGAGALAN KETIGA: menyebut nama berkas yang salah dengan
+        KEGAGALAN KETIGA: menyebut nama file yang salah dengan
         yakin.
 
         Spesifik itu berguna hanya bila yang disebut memang ada.
@@ -1782,7 +1778,7 @@ export const lessons: LessonDraft[] = [
 
           src/components/layout/sidebar-nav.tsx
 
-        Yang menutupnya bukan mengingat nama berkas, melainkan
+        Yang menutupnya bukan mengingat nama file, melainkan
         mencarinya dulu:
 
           grep -rl "Sidebar" src/ | head
@@ -1797,19 +1793,19 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Menyebut fitur, bukan berkas',
+            'Menyebut fitur, bukan file',
             'Agent kan bisa mencari sendiri',
-            'Diukur, kata "sidebar" cocok di 17 berkas dan hanya 3 yang komponennya',
+            'Diukur, kata "sidebar" cocok di 17 file dan hanya 3 yang komponennya',
           ],
           [
             'Menjelaskan gaya kode dengan kata sifat',
             'Sudah dijelaskan panjang',
-            '"Rapi" tidak menunjuk apa pun. Tunjuk satu berkas contoh dari 116 berkas yang ada',
+            '"Rapi" tidak menunjuk apa pun. Tunjuk satu file contoh dari 116 file yang ada',
           ],
           [
             'Tidak menyebut apa yang tidak boleh disentuh',
             'Yang diminta kan cuma satu hal',
-            'Diukur, satu commit di sini bisa menyentuh 60 berkas. Batas harus dinyatakan',
+            'Diukur, satu commit di sini bisa menyentuh 60 file. Batas harus dinyatakan',
           ],
           [
             'Menulis "pastikan benar" alih-alih perintah pemeriksa',
@@ -1817,19 +1813,19 @@ export const lessons: LessonDraft[] = [
             'Diukur, prompt yang menyebut perintahnya menemukan `format:check` exit=1 yang selama ini tak terlihat',
           ],
           [
-            'Menyebut nama berkas dari ingatan',
+            'Menyebut nama file dari ingatan',
             'Rasanya namanya begitu',
             'Nama sebenarnya `sidebar-nav.tsx`, bukan `Sidebar.tsx`. Cari dulu, 15 ms',
           ],
           [
             'Menganggap semua pemeriksaan hijau berarti benar',
             'Tidak ada yang merah',
-            'Menyunting berkas materi lolos semua pemeriksaan karena isinya string. Yang rusak hanya terlihat oleh pembaca',
+            'Menyunting file materi lolos semua pemeriksaan karena isinya string. Yang rusak hanya terlihat oleh pembaca',
           ],
         ],
       ),
       p(
-        'Perlu dinyatakan bahwa **tidak ada pemanggilan API model** dalam penyusunan sub-bab ini. Seluruh angka berasal dari pencarian di repositori ini, statistik `git log`, dan dua perintah pemeriksaan yang benar-benar dijalankan beserta kode keluarnya.',
+        'Perlu dinyatakan bahwa **tidak ada pemanggilan API model** dalam penyusunan sub-bab ini. Seluruh angka berasal dari pencarian di repositori ini, statistik `git log`, dan dua perintah pemeriksaan yang benar-benar dijalankan beserta exit code-nya.',
       ),
       references(
         {
@@ -1858,48 +1854,48 @@ export const lessons: LessonDraft[] = [
         'Setiap sesi dimulai dari context window yang kosong. Konsekuensinya sudah kamu pahami dari sub-bab 1.2, dan konsekuensi praktisnya begini. Kalau kamu tidak menuliskannya di suatu tempat, kamu akan menjelaskan perintah test project ini, konvensi penamaannya, dan larangan commit tanpa diminta, berulang kali sampai kamu bosan.',
       ),
       p(
-        'Berkas instruksi project menyelesaikan itu. Di Claude Code namanya `CLAUDE.md`, dan project yang sedang kamu pelajari ini punya satu di akarnya. Sub-bab ini membahas apa yang layak masuk, apa yang justru merusak, dan kenapa berkas yang terlalu panjang menghasilkan hasil yang lebih buruk daripada berkas yang pendek.',
+        'File instruksi project menyelesaikan itu. Di Claude Code namanya `CLAUDE.md`, dan project yang sedang kamu pelajari ini punya satu di akarnya. Sub-bab ini membahas apa yang layak masuk, apa yang justru merusak, dan kenapa file yang terlalu panjang menghasilkan hasil yang lebih buruk daripada file yang pendek.',
       ),
 
       terms(
         {
           term: 'CLAUDE.md',
           meaning:
-            'Berkas markdown yang dibaca Claude Code di awal setiap sesi, berisi instruksi permanen untuk project itu. Tidak ada format yang diwajibkan. Isinya diperlakukan sebagai konteks, bukan sebagai konfigurasi yang ditegakkan, sehingga ia mengarahkan perilaku dan tidak menjaminnya.',
+            'File markdown yang dibaca Claude Code di awal setiap sesi, berisi instruksi permanen untuk project itu. Tidak ada format yang diwajibkan. Isinya diperlakukan sebagai konteks, bukan sebagai konfigurasi yang ditegakkan, sehingga ia mengarahkan perilaku dan tidak menjaminnya.',
         },
         {
           term: 'AGENTS.md',
           meaning:
-            'Berkas dengan tujuan sama yang dipakai banyak alat lain, termasuk Codex. Claude Code membaca `CLAUDE.md` dan bukan `AGENTS.md`, tetapi keduanya bisa disatukan dengan membuat `CLAUDE.md` yang mengimpor `AGENTS.md`. Dibahas penuh di sub-bab 4.2.',
+            'File dengan tujuan sama yang dipakai banyak alat lain, termasuk Codex. Claude Code membaca `CLAUDE.md` dan bukan `AGENTS.md`, tetapi keduanya bisa disatukan dengan membuat `CLAUDE.md` yang mengimpor `AGENTS.md`. Dibahas penuh di sub-bab 4.2.',
         },
         {
           term: 'import',
           meaning:
-            'Cara memasukkan isi berkas lain ke dalam `CLAUDE.md` dengan menulis `@path/ke/berkas`. Berkas yang diimpor ikut dimuat saat sesi dimulai, sehingga ia menolong kerapian tetapi tidak menghemat ruang. Untuk menyebut sebuah path tanpa mengimpornya, bungkus dalam backtick.',
+            'Cara memasukkan isi file lain ke dalam `CLAUDE.md` dengan menulis `@path/ke/berkas`. File yang diimpor ikut dimuat saat sesi dimulai, sehingga ia menolong kerapian tetapi tidak menghemat ruang. Untuk menyebut sebuah path tanpa mengimpornya, bungkus dalam backtick.',
         },
         {
           term: 'rules directory',
           meaning:
-            'Folder `.claude/rules/` berisi berkas markdown terpisah per topik, dipakai supaya instruksi tidak menumpuk dalam satu berkas raksasa. Project ini memakainya, dan berkas seperti `security.md` serta `frontend.md` yang mengatur pekerjaanmu berada di sana.',
+            'Folder `.claude/rules/` berisi file markdown terpisah per topik, dipakai supaya instruksi tidak menumpuk dalam satu file raksasa. Project ini memakainya, dan file seperti `security.md` serta `frontend.md` yang mengatur pekerjaanmu berada di sana.',
         },
         {
           term: 'path-scoped rule',
           meaning:
-            'Aturan yang hanya dimuat ketika agent menyentuh berkas yang cocok dengan pola tertentu, ditandai lewat field `paths` di frontmatter. Inilah cara menghemat ruang untuk aturan yang hanya berlaku di sebagian codebase, misalnya aturan API yang hanya perlu saat menyentuh folder API.',
+            'Aturan yang hanya dimuat ketika agent menyentuh file yang cocok dengan pola tertentu, ditandai lewat field `paths` di frontmatter. Inilah cara menghemat ruang untuk aturan yang hanya berlaku di sebagian codebase, misalnya aturan API yang hanya perlu saat menyentuh folder API.',
         },
         {
           term: 'auto memory',
           meaning:
-            'Catatan yang ditulis agent sendiri berdasarkan koreksi dan preferensi yang kamu berikan, tersimpan di luar repositori dan dimuat lagi di sesi berikutnya. Berbeda dari `CLAUDE.md` yang kamu tulis. Isinya berupa hal yang tidak bisa disimpulkan dari kode, dan ia berupa berkas markdown biasa yang bisa kamu baca, sunting, atau hapus.',
+            'Catatan yang ditulis agent sendiri berdasarkan koreksi dan preferensi yang kamu berikan, tersimpan di luar repositori dan dimuat lagi di sesi berikutnya. Berbeda dari `CLAUDE.md` yang kamu tulis. Isinya berupa hal yang tidak bisa disimpulkan dari kode, dan ia berupa file markdown biasa yang bisa kamu baca, sunting, atau hapus.',
         },
         {
           term: 'managed policy',
           meaning:
-            'Berkas instruksi tingkat organisasi yang dipasang di lokasi sistem dan tidak bisa dikecualikan oleh pengaturan pengguna. Dipakai perusahaan untuk menegakkan standar dan aturan kepatuhan di seluruh mesin developer-nya.',
+            'File instruksi tingkat organisasi yang dipasang di lokasi sistem dan tidak bisa dikecualikan oleh pengaturan pengguna. Dipakai perusahaan untuk menegakkan standar dan aturan kepatuhan di seluruh mesin developer-nya.',
         },
       ),
 
-      h2('Di mana berkasnya bisa tinggal'),
+      h2('Di mana file-nya bisa tinggal'),
       p(
         'Ada beberapa lokasi, masing-masing dengan cakupan berbeda. Susunan berikut berurutan dari yang paling luas ke yang paling sempit, dan yang lebih sempit dibaca belakangan.',
       ),
@@ -1931,10 +1927,10 @@ export const lessons: LessonDraft[] = [
             'Hanya kamu, dan wajib masuk `.gitignore`',
           ],
         ],
-        'Seluruh berkas yang ditemukan digabungkan, bukan saling menimpa.',
+        'Seluruh file yang ditemukan digabungkan, bukan saling menimpa.',
       ),
       p(
-        'Baris keempat punya jebakan yang layak disebut. Berkas pribadi per project yang di-gitignore hanya ada di tempat kamu membuatnya, sehingga ia tidak ikut ke worktree lain dari repositori yang sama. Kalau kamu bekerja di beberapa worktree sekaligus, impor berkas dari direktori home-mu adalah cara yang lebih tahan.',
+        'Baris keempat punya jebakan yang layak disebut. File pribadi per project yang di-gitignore hanya ada di tempat kamu membuatnya, sehingga ia tidak ikut ke worktree lain dari repositori yang sama. Kalau kamu bekerja di beberapa worktree sekaligus, impor file dari direktori home-mu adalah cara yang lebih tahan.',
       ),
       p(
         'Project ini memakai baris ketiga, dan kamu bisa membuka `CLAUDE.md` di akar repositorinya untuk melihat bentuk nyatanya. Perhatikan bahwa ia sengaja tipis dan justru menunjuk ke `.claude/rules/` untuk aturan lengkapnya, dengan alasan yang tertulis di dalamnya sendiri.',
@@ -1942,7 +1938,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Apa yang layak masuk'),
       p(
-        'Karena berkas ini dimuat di setiap sesi, panjangnya berbiaya tetap. Dokumentasi Claude Code menyediakan pembagian yang tegas.',
+        'Karena file ini dimuat di setiap sesi, panjangnya berbiaya tetap. Dokumentasi Claude Code menyediakan pembagian yang tegas.',
       ),
       table(
         ['Masukkan', 'Jangan masukkan'],
@@ -1964,10 +1960,7 @@ export const lessons: LessonDraft[] = [
             'Informasi yang sering berubah',
           ],
           ['Keputusan arsitektur khas project ini', 'Penjelasan panjang atau tutorial'],
-          [
-            'Keanehan lingkungan, misalnya variabel yang wajib ada',
-            'Deskripsi berkas satu per satu',
-          ],
+          ['Keanehan lingkungan, misalnya variabel yang wajib ada', 'Deskripsi file satu per satu'],
           [
             'Jebakan yang mudah terlewat',
             'Nasihat yang sudah jelas seperti tulis kode yang bersih',
@@ -1976,12 +1969,12 @@ export const lessons: LessonDraft[] = [
         'Pertanyaan penyaringnya satu, yaitu apakah menghapus baris ini akan membuat agent melakukan kesalahan.',
       ),
       p(
-        'Pertanyaan penyaring di catatan tabel itu adalah alat yang paling berguna dari seluruh sub-bab ini. Jalankan pada setiap baris berkasmu. Kalau jawabannya tidak, hapus barisnya. Berkas yang lolos penyaringan ini biasanya jauh lebih pendek daripada yang kamu duga, dan justru lebih dipatuhi.',
+        'Pertanyaan penyaring di catatan tabel itu adalah alat yang paling berguna dari seluruh sub-bab ini. Jalankan pada setiap baris file-mu. Kalau jawabannya tidak, hapus barisnya. File yang lolos penyaringan ini biasanya jauh lebih pendek daripada yang kamu duga, dan justru lebih dipatuhi.',
       ),
 
-      h2('Kenapa berkas panjang justru diabaikan'),
+      h2('Kenapa file panjang justru diabaikan'),
       p(
-        'Ini bagian yang paling berlawanan dengan naluri. Dokumentasi Claude Code menyatakannya secara langsung, yaitu berkas yang membengkak membuat agent mengabaikan instruksimu yang sebenarnya.',
+        'Ini bagian yang paling berlawanan dengan naluri. Dokumentasi Claude Code menyatakannya secara langsung, yaitu file yang membengkak membuat agent mengabaikan instruksimu yang sebenarnya.',
       ),
       p(
         'Mekanismenya sudah kamu temui di sub-bab 1.7. Ketika ada empat puluh aturan yang semuanya ditulis dengan nada sama mendesak, tidak ada satu pun yang menonjol. Menambahkan aturan keempat puluh satu untuk memperbaiki masalah yang muncul justru memperparah penyebabnya.',
@@ -1991,18 +1984,18 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Agent terus melakukan hal yang sudah kamu larang',
-            'Berkasnya terlalu panjang dan aturannya tenggelam',
+            'File-nya terlalu panjang dan aturannya tenggelam',
             'Pangkas sampai tersisa yang benar-benar mengubah perilaku',
           ],
           [
-            'Agent menanyakan hal yang sudah dijawab di berkasnya',
+            'Agent menanyakan hal yang sudah dijawab di file-nya',
             'Kalimatnya ambigu',
             'Ganti dengan kalimat yang lebih konkret dan bisa diperiksa',
           ],
           [
             'Sebagian aturan dipatuhi dan sebagian tidak',
             'Ada aturan yang saling bertentangan',
-            'Periksa seluruh berkas instruksi, termasuk yang di folder aturan',
+            'Periksa seluruh file instruksi, termasuk yang di folder aturan',
           ],
           [
             'Satu aturan penting terus terlewat',
@@ -2014,11 +2007,11 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'tip',
-        'Perlakukan berkas ini seperti kode',
-        'Tinjau ketika ada yang salah, pangkas secara berkala, dan uji perubahannya dengan mengamati apakah perilaku agent benar-benar berubah. Ukuran yang dianjurkan dokumentasinya adalah di bawah dua ratus baris per berkas, dan berkas yang lebih panjang menghabiskan lebih banyak ruang sekaligus menurunkan kepatuhan.',
+        'Perlakukan file ini seperti kode',
+        'Tinjau ketika ada yang salah, pangkas secara berkala, dan uji perubahannya dengan mengamati apakah perilaku agent benar-benar berubah. Ukuran yang dianjurkan dokumentasinya adalah di bawah dua ratus baris per file, dan file yang lebih panjang menghabiskan lebih banyak ruang sekaligus menurunkan kepatuhan.',
       ),
 
-      h2('Memecah menjadi beberapa berkas'),
+      h2('Memecah menjadi beberapa file'),
       p(
         'Untuk project yang instruksinya memang banyak, ada dua cara memecah, dan keduanya menyelesaikan masalah yang berbeda.',
       ),
@@ -2035,7 +2028,7 @@ export const lessons: LessonDraft[] = [
           `,
           notes: [
             'Menolong kerapian dan pemeliharaan.',
-            'Tidak menghemat ruang, karena berkas yang diimpor ikut dimuat di awal sesi.',
+            'Tidak menghemat ruang, karena file yang diimpor ikut dimuat di awal sesi.',
             'Untuk menyebut path tanpa mengimpornya, bungkus dalam backtick.',
           ],
         },
@@ -2054,22 +2047,22 @@ export const lessons: LessonDraft[] = [
           - Pakai bentuk respons error yang baku
           `,
           notes: [
-            'Baru dimuat ketika agent menyentuh berkas yang cocok.',
+            'Baru dimuat ketika agent menyentuh file yang cocok.',
             'Ini yang benar-benar menghemat ruang.',
             'Aturan tanpa field paths dimuat di awal seperti biasa.',
           ],
         },
       ),
       p(
-        'Perbedaan keduanya sering disalahpahami, jadi layak dinyatakan sekali lagi. Impor mengatur berkasmu supaya rapi, sedangkan aturan bercakupan path mengatur kapan sesuatu masuk ke context window. Kalau masalahmu adalah ruang, hanya yang kedua yang menolong.',
+        'Perbedaan keduanya sering disalahpahami, jadi layak dinyatakan sekali lagi. Impor mengatur file-mu supaya rapi, sedangkan aturan bercakupan path mengatur kapan sesuatu masuk ke context window. Kalau masalahmu adalah ruang, hanya yang kedua yang menolong.',
       ),
       p(
-        'Project ini memakai folder `.claude/rules/` dengan berkas terpisah per topik, yaitu `core.md`, `security.md`, `frontend.md`, `backend.md`, dan seterusnya. Bentuk itu membuat aturan keamanan bisa dipelihara tanpa menyentuh aturan frontend, dan membuat pertanyaan aturan mana yang mengikat bisa dijawab dengan menunjuk satu berkas.',
+        'Project ini memakai folder `.claude/rules/` dengan file terpisah per topik, yaitu `core.md`, `security.md`, `frontend.md`, `backend.md`, dan seterusnya. Bentuk itu membuat aturan keamanan bisa dipelihara tanpa menyentuh aturan frontend, dan membuat pertanyaan aturan mana yang mengikat bisa dijawab dengan menunjuk satu file.',
       ),
 
       h2('Catatan yang ditulis agent sendiri'),
       p(
-        'Selain berkas yang kamu tulis, ada mekanisme kedua yang mengisi dirinya sendiri. Agent menyimpan catatan berdasarkan koreksi yang kamu berikan dan preferensi yang kamu nyatakan, lalu memuatnya lagi di sesi berikutnya.',
+        'Selain file yang kamu tulis, ada mekanisme kedua yang mengisi dirinya sendiri. Agent menyimpan catatan berdasarkan koreksi yang kamu berikan dan preferensi yang kamu nyatakan, lalu memuatnya lagi di sesi berikutnya.',
       ),
       table(
         ['', 'CLAUDE.md', 'Catatan otomatis'],
@@ -2095,12 +2088,12 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Isinya bisa kamu baca dan kamu hapus',
-        'Catatan itu berupa berkas markdown biasa di direktori tersendiri, bukan sesuatu yang tersembunyi. Kamu bisa membukanya, menyuntingnya, atau menghapus yang sudah tidak benar. Ini penting karena catatan mencerminkan keadaan saat ia ditulis, sehingga catatan lama bisa menyesatkan ketika projectmu sudah berubah.',
+        'Catatan itu berupa file markdown biasa di direktori tersendiri, bukan sesuatu yang tersembunyi. Kamu bisa membukanya, menyuntingnya, atau menghapus yang sudah tidak benar. Ini penting karena catatan mencerminkan keadaan saat ia ditulis, sehingga catatan lama bisa menyesatkan ketika projectmu sudah berubah.',
       ),
 
       h2('Membangunnya secara bertahap'),
       p(
-        'Kamu tidak perlu menulis berkas yang lengkap di hari pertama. Justru sebaliknya, berkas yang paling berguna tumbuh dari kejadian nyata.',
+        'Kamu tidak perlu menulis file yang lengkap di hari pertama. Justru sebaliknya, file yang paling berguna tumbuh dari kejadian nyata.',
       ),
       ol(
         'Mulai dari perintah yang tidak bisa ditebak, yaitu cara menjalankan build, test, dan linter.',
@@ -2110,16 +2103,16 @@ export const lessons: LessonDraft[] = [
         'Pangkas berkala, dengan menjalankan pertanyaan penyaring pada tiap baris.',
       ),
       p(
-        'Langkah kedua dan ketiga adalah sumber terbaik isi berkas ini, karena keduanya berasal dari kegagalan nyata dan bukan dari bayangan tentang kegagalan yang mungkin terjadi. Langkah keempat menunjuk ke sub-bab berikutnya, yang membahas kapan sesuatu sebaiknya menjadi skill alih-alih menjadi baris di sini.',
+        'Langkah kedua dan ketiga adalah sumber terbaik isi file ini, karena keduanya berasal dari kegagalan nyata dan bukan dari bayangan tentang kegagalan yang mungkin terjadi. Langkah keempat menunjuk ke sub-bab berikutnya, yang membahas kapan sesuatu sebaiknya menjadi skill alih-alih menjadi baris di sini.',
       ),
 
       h2('Rangkuman'),
       ul(
-        'Berkas instruksi project menghapus kebutuhan menjelaskan hal yang sama tiap sesi.',
-        'Ia dimuat setiap sesi, sehingga panjangnya berbiaya tetap dan berkas yang membengkak justru diabaikan.',
+        'File instruksi project menghapus kebutuhan menjelaskan hal yang sama tiap sesi.',
+        'Ia dimuat setiap sesi, sehingga panjangnya berbiaya tetap dan file yang membengkak justru diabaikan.',
         'Pertanyaan penyaringnya adalah apakah menghapus baris ini akan membuat agent melakukan kesalahan.',
         'Impor menolong kerapian, sedangkan aturan bercakupan path yang benar-benar menghemat ruang.',
-        'Catatan otomatis melengkapi berkas yang kamu tulis, dan isinya bisa kamu baca serta hapus.',
+        'Catatan otomatis melengkapi file yang kamu tulis, dan isinya bisa kamu baca serta hapus.',
         'Bangun bertahap dari kegagalan nyata, dan pangkas berkala.',
       ),
 
@@ -2133,14 +2126,14 @@ export const lessons: LessonDraft[] = [
         Diukur sungguhan pada project ini:
 
           CLAUDE.md                             1.803 token
-          9 berkas di .claude/rules/           33.130 token
+          9 file di .claude/rules/             33.130 token
           ------------------------------------------------
           TOTAL dimuat setiap sesi             34.933 token
 
         CLAUDE.md sendiri hanya 5,2% dari total itu.
 
         Yang membuatnya berharga bukan ukurannya melainkan bahwa
-        ia berisi hal yang TIDAK ADA di kode: kenapa dua berkas
+        ia berisi hal yang TIDAK ADA di kode: kenapa dua file
         pendamping diletakkan di luar rules/, perintah mana yang
         dipakai project ini, dan bagian mana yang tidak boleh
         disentuh.
@@ -2161,7 +2154,7 @@ export const lessons: LessonDraft[] = [
 
         Alasannya ditulis di CLAUDE.md apa adanya: harness memuat
         SELURUH isi direktori rules/ sebagai instruksi, per
-        direktori dan bukan per nama berkas. Selama sebuah berkas
+        direktori dan bukan per nama file. Selama sebuah file
         ada di sana ia ikut dimuat, betapapun banyak dokumen
         menuliskan "tidak auto-load".
 
@@ -2188,12 +2181,12 @@ export const lessons: LessonDraft[] = [
           python3 .claude/scripts/audit-parity.py
           EXIT=0
 
-          jangkauan skill (kanal routing kedua di berkas
+          jangkauan skill (kanal routing kedua di file
           auto-load):
             .claude/ — 61 skill auto-triggerable punya kanal kedua
             di rules/ (4 manual-only dikecualikan)
 
-        Skrip itu memeriksa bahwa kedua berkas pendamping tetap di
+        Skrip itu memeriksa bahwa kedua file pendamping tetap di
         luar rules/, dan bahwa setiap skill masih bisa dijangkau.
 
         CLAUDE.md menyatakan aturannya. Skrip itu menegakkannya.
@@ -2204,7 +2197,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Kegagalan paling sering pada berkas seperti ini bukan isinya salah, melainkan isinya tidak pernah diisi. Project ini sendiri adalah contohnya.',
+        'Kegagalan paling sering pada file seperti ini bukan isinya salah, melainkan isinya tidak pernah diisi. Project ini sendiri adalah contohnya.',
       ),
       code(
         'text',
@@ -2219,24 +2212,24 @@ export const lessons: LessonDraft[] = [
         perintah penting, struktur direktori, dan bagian yang tidak
         boleh disentuh.
 
-        Berkasnya sendiri menyatakan konsekuensinya:
+        File-nya sendiri menyatakan konsekuensinya:
 
           "Selama masih berisi TODO, AI mendeteksi sendiri dari
            codebase dan menyatakan asumsinya — jangan menebak
            diam-diam."
 
-        Jadi setiap sesi membayar 1.803 token untuk berkas yang
+        Jadi setiap sesi membayar 1.803 token untuk file yang
         bagian paling spesifiknya masih kosong, dan agent harus
         menemukan sendiri hal-hal yang seharusnya sudah tertulis.
         `,
       ),
       p(
-        'Kegagalan kedua adalah kebalikannya, yaitu berkas yang diisi terlalu banyak sampai isinya tenggelam.',
+        'Kegagalan kedua adalah kebalikannya, yaitu file yang diisi terlalu banyak sampai isinya tenggelam.',
       ),
       code(
         'text',
         `
-        Bandingkan dua berkas di project ini:
+        Bandingkan dua file di project ini:
 
           CLAUDE.md                     1.803 token, tipis
           engineering-judgment.md       6.310 token, tebal
@@ -2245,7 +2238,7 @@ export const lessons: LessonDraft[] = [
         panjangnya melainkan bahwa isinya harus bertahan sampai
         momen satu prinsip dibutuhkan.
 
-        Yang dipakai berkas itu: satu tabel PEMICU di awal,
+        Yang dipakai file itu: satu tabel PEMICU di awal,
         berbentuk indeks terbalik dari situasi ke aturan.
 
           "akan menyebut berapa lama"    -> prinsip estimasi
@@ -2254,16 +2247,16 @@ export const lessons: LessonDraft[] = [
                                             arsitekturnya
 
         CLAUDE.md memilih jalan lain: ia sengaja tipis dan
-        MENUNJUK ke berkas lain alih-alih menyalin isinya. Berkas
+        MENUNJUK ke file lain alih-alih menyalin isinya. File
         itu menyebutnya sendiri sebagai larangan, sebab menyalin
-        akan membuat dua sumber kebenaran yang lambat laun
+        akan membuat dua source of truth yang lambat laun
         menyimpang.
         `,
       ),
       code(
         'text',
         `
-        KEGAGALAN KETIGA: berkas yang basi.
+        KEGAGALAN KETIGA: file yang basi.
 
         CLAUDE.md di project ini menuliskannya sebagai peringatan
         terhadap dirinya sendiri:
@@ -2288,7 +2281,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Berkas instruksi project gagal karena dua arah yang berlawanan, yaitu terlalu kosong dan terlalu penuh.',
+        'File instruksi project gagal karena dua arah yang berlawanan, yaitu terlalu kosong dan terlalu penuh.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
@@ -2299,9 +2292,9 @@ export const lessons: LessonDraft[] = [
             'Diukur, CLAUDE.md project ini punya 14 baris TODO. Token-nya tetap dibayar tiap sesi',
           ],
           [
-            'Menyalin isi berkas aturan lain ke dalamnya',
+            'Menyalin isi file aturan lain ke dalamnya',
             'Biar lengkap di satu tempat',
-            'Dua sumber kebenaran yang menyimpang. Berkas ini menuliskan larangan itu secara eksplisit',
+            'Dua source of truth yang menyimpang. File ini menuliskan larangan itu secara eksplisit',
           ],
           [
             'Menulis hal yang sudah terbaca dari kode',
@@ -2311,41 +2304,41 @@ export const lessons: LessonDraft[] = [
           [
             'Menaruh aturan panjang tanpa pemicu',
             'Sudah ditulis lengkap',
-            'Diukur, berkas 6.310 token memakai tabel pemicu justru karena panjangnya',
+            'Diukur, file 6.310 token memakai tabel pemicu justru karena panjangnya',
           ],
           [
             'Membiarkan isinya basi setelah struktur berubah',
             'Dulu benar, kok',
-            'Berkas basi tetap dipercaya. Jalankan tiap perintah dan periksa tiap path yang disebut',
+            'File basi tetap dipercaya. Jalankan tiap perintah dan periksa tiap path yang disebut',
           ],
           [
             'Menulis aturan tanpa pemeriksa yang menegakkannya',
             'Sudah jelas tertulis',
-            'Diuji, `audit-parity.py` exit=0 memeriksa invariant letak berkas yang CLAUDE.md nyatakan',
+            'Diuji, `audit-parity.py` exit=0 memeriksa invariant letak file yang CLAUDE.md nyatakan',
           ],
         ],
       ),
       p(
-        'Perlu dinyatakan bahwa **tidak ada pemanggilan API model** dalam penyusunan sub-bab ini. Yang dijalankan adalah penghitungan ukuran berkas instruksi project ini, pencarian TODO di dalamnya, serta eksekusi `audit-parity.py` dan `audit-coverage.py` beserta kode keluarnya.',
+        'Perlu dinyatakan bahwa **tidak ada pemanggilan API model** dalam penyusunan sub-bab ini. Yang dijalankan adalah penghitungan ukuran file instruksi project ini, pencarian TODO di dalamnya, serta eksekusi `audit-parity.py` dan `audit-coverage.py` beserta exit code-nya.',
       ),
       references(
         {
           label: 'How Claude remembers your project',
           href: 'https://code.claude.com/docs/en/memory',
           source: 'Anthropic',
-          note: 'Sumber lokasi berkas, aturan impor, aturan bercakupan path, dan catatan otomatis.',
+          note: 'Sumber lokasi file, aturan impor, aturan bercakupan path, dan catatan otomatis.',
         },
         {
           label: 'Write an effective CLAUDE.md',
           href: 'https://code.claude.com/docs/en/best-practices',
           source: 'Anthropic',
-          note: 'Tabel apa yang layak masuk dan tidak, beserta peringatan soal berkas yang membengkak.',
+          note: 'Tabel apa yang layak masuk dan tidak, beserta peringatan soal file yang membengkak.',
         },
         {
           label: 'AGENTS.md',
           href: 'https://agents.md/',
           source: 'Agentic AI Foundation',
-          note: 'Format berkas instruksi yang dipakai banyak alat lain, dibahas di sub-bab 4.2.',
+          note: 'Format file instruksi yang dipakai banyak alat lain, dibahas di sub-bab 4.2.',
         },
       ),
     ],
@@ -2358,7 +2351,7 @@ export const lessons: LessonDraft[] = [
     'Tiga mekanisme perluasan, dan cara memilih di antara ketiganya.',
     [
       p(
-        'Sub-bab sebelumnya menutup dengan satu pertanyaan yang menggantung, yaitu ke mana prosedur panjang harus pergi kalau ia tidak layak tinggal di berkas instruksi project. Sub-bab ini menjawabnya, sekaligus membahas dua mekanisme lain yang sering tertukar dengannya.',
+        'Sub-bab sebelumnya menutup dengan satu pertanyaan yang menggantung, yaitu ke mana prosedur panjang harus pergi kalau ia tidak layak tinggal di file instruksi project. Sub-bab ini menjawabnya, sekaligus membahas dua mekanisme lain yang sering tertukar dengannya.',
       ),
       p(
         'Ketiganya menyelesaikan masalah yang berbeda, dan memilih yang keliru menghasilkan hal yang berjalan setengah baik. Cara membedakannya cukup satu pertanyaan per mekanisme, dan pertanyaan itulah yang akan kita bangun di sini.',
@@ -2368,12 +2361,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'skill',
           meaning:
-            'Berkas `SKILL.md` berisi pengetahuan atau prosedur, yang dimuat hanya ketika ia relevan atau ketika kamu memanggilnya. Inilah bedanya dari berkas instruksi project yang dimuat selalu. Isinya bisa berupa pengetahuan domain, misalnya konvensi API tim, atau berupa alur kerja yang bisa kamu panggil dengan garis miring diikuti namanya.',
+            'File `SKILL.md` berisi pengetahuan atau prosedur, yang dimuat hanya ketika ia relevan atau ketika kamu memanggilnya. Inilah bedanya dari file instruksi project yang dimuat selalu. Isinya bisa berupa pengetahuan domain, misalnya konvensi API tim, atau berupa alur kerja yang bisa kamu panggil dengan garis miring diikuti namanya.',
         },
         {
           term: 'frontmatter',
           meaning:
-            'Blok metadata di awal berkas markdown, ditulis di antara dua baris tiga tanda hubung. Untuk skill, ia memuat nama dan deskripsi. Deskripsinya yang paling menentukan, karena itulah satu-satunya bahan yang dipakai agent untuk memutuskan apakah skill itu relevan dengan permintaanmu.',
+            'Blok metadata di awal file markdown, ditulis di antara dua baris tiga tanda hubung. Untuk skill, ia memuat nama dan deskripsi. Deskripsinya yang paling menentukan, karena itulah satu-satunya bahan yang dipakai agent untuk memutuskan apakah skill itu relevan dengan permintaanmu.',
         },
         {
           term: 'progressive disclosure',
@@ -2383,12 +2376,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'subagent',
           meaning:
-            'Sesi terpisah dengan context window-nya sendiri dan seperangkat alat yang bisa kamu batasi, dipakai untuk pekerjaan yang membaca banyak berkas atau butuh sudut pandang mandiri. Hasilnya kembali ke sesi utama sebagai ringkasan, sehingga berkas yang dibacanya tidak menempati ruangmu.',
+            'Sesi terpisah dengan context window-nya sendiri dan seperangkat alat yang bisa kamu batasi, dipakai untuk pekerjaan yang membaca banyak file atau butuh sudut pandang mandiri. Hasilnya kembali ke sesi utama sebagai ringkasan, sehingga file yang dibacanya tidak menempati ruangmu.',
         },
         {
           term: 'hook',
           meaning:
-            'Perintah shell yang dijalankan otomatis pada titik tertentu dalam alur kerja agent, misalnya sesudah tiap penyuntingan berkas atau sebelum sebuah giliran berakhir. Bedanya dari instruksi bersifat menentukan, yaitu instruksi mengarahkan sedangkan hook menjamin karena ia dijalankan sistem dan bukan diputuskan model.',
+            'Perintah shell yang dijalankan otomatis pada titik tertentu dalam alur kerja agent, misalnya sesudah tiap penyuntingan file atau sebelum sebuah giliran berakhir. Bedanya dari instruksi bersifat menentukan, yaitu instruksi mengarahkan sedangkan hook menjamin karena ia dijalankan sistem dan bukan diputuskan model.',
         },
         {
           term: 'plugin',
@@ -2405,7 +2398,7 @@ export const lessons: LessonDraft[] = [
         ['Mekanisme', 'Pertanyaan penentu', 'Contoh'],
         [
           [
-            'Berkas instruksi project',
+            'File instruksi project',
             'Apakah ini fakta yang harus agent pegang di **setiap** sesi?',
             'Perintah menjalankan test, larangan commit tanpa diminta',
           ],
@@ -2416,7 +2409,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Subagent',
-            'Apakah pekerjaan ini membaca banyak berkas, atau butuh **sudut pandang mandiri**?',
+            'Apakah pekerjaan ini membaca banyak file, atau butuh **sudut pandang mandiri**?',
             'Menelusuri modul asing, meninjau diff dengan konteks bersih',
           ],
           [
@@ -2433,7 +2426,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Skill, yaitu prosedur yang dimuat saat dibutuhkan'),
       p(
-        'Buat skill ketika kamu mendapati dirimu menempelkan instruksi, daftar periksa, atau prosedur yang sama berulang kali, atau ketika sebuah bagian di berkas instruksi project sudah tumbuh menjadi prosedur alih-alih fakta.',
+        'Buat skill ketika kamu mendapati dirimu menempelkan instruksi, daftar periksa, atau prosedur yang sama berulang kali, atau ketika sebuah bagian di file instruksi project sudah tumbuh menjadi prosedur alih-alih fakta.',
       ),
       code(
         'text',
@@ -2454,12 +2447,12 @@ export const lessons: LessonDraft[] = [
         3. Pastikan tiap istilah asing punya entri di blok istilah
         4. Pastikan tiap rujukan memakai host yang ada di allow-list
         5. Jalankan pemeriksa tanda baca prosa
-        6. Laporkan temuan sebagai daftar berkas dan nomor baris
+        6. Laporkan temuan sebagai daftar file dan nomor baris
         `,
         { caption: 'Isi ini tidak menempati ruang sampai skill-nya benar-benar dipakai.' },
       ),
       p(
-        'Bagian yang paling menentukan di berkas itu bukan langkah-langkahnya, melainkan deskripsinya. Deskripsi adalah satu-satunya bahan yang dipakai agent untuk memutuskan apakah skill ini cocok dengan permintaanmu, jadi ia harus menyebut kapan skill ini dipakai dan bukan sekadar apa namanya.',
+        'Bagian yang paling menentukan di file itu bukan langkah-langkahnya, melainkan deskripsinya. Deskripsi adalah satu-satunya bahan yang dipakai agent untuk memutuskan apakah skill ini cocok dengan permintaanmu, jadi ia harus menyebut kapan skill ini dipakai dan bukan sekadar apa namanya.',
       ),
       p(
         'Kamu juga bisa memanggilnya langsung dengan mengetik garis miring diikuti namanya. Untuk alur kerja yang punya efek samping dan sebaiknya tidak dipicu sendiri oleh agent, ada pengaturan frontmatter yang membuatnya hanya bisa dipanggil manual. Project yang sedang kamu pelajari ini memakai kumpulan skill semacam itu, dan kamu bisa melihat bentuknya di folder `.claude/skills/`.',
@@ -2467,7 +2460,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Tanda sesuatu sebaiknya menjadi skill',
-        'Kalau sebuah bagian di berkas instruksi project berbentuk langkah bernomor, ia hampir pasti lebih baik menjadi skill. Fakta layak dimuat selalu, sedangkan prosedur hanya perlu hadir ketika prosedurnya sedang dijalankan. Memindahkannya menghemat ruang di setiap sesi yang tidak memerlukannya.',
+        'Kalau sebuah bagian di file instruksi project berbentuk langkah bernomor, ia hampir pasti lebih baik menjadi skill. Fakta layak dimuat selalu, sedangkan prosedur hanya perlu hadir ketika prosedurnya sedang dijalankan. Memindahkannya menghemat ruang di setiap sesi yang tidak memerlukannya.',
       ),
 
       h2('Subagent, yaitu ruang kerja terpisah'),
@@ -2487,7 +2480,7 @@ export const lessons: LessonDraft[] = [
           └── kesimpulan
           `,
           notes: [
-            'Dua puluh berkas menempati ruangmu sesudah selesai.',
+            'Dua puluh file menempati ruangmu sesudah selesai.',
             'Sembilan belas di antaranya mungkin tidak lagi relevan.',
             'Pengerjaan berikutnya berjalan di ruang yang sudah sempit.',
           ],
@@ -2517,12 +2510,12 @@ export const lessons: LessonDraft[] = [
         Pakai subagent untuk menelusuri bagaimana project ini
         menangani rotasi refresh token, dan apakah sudah ada
         utilitas yang bisa saya pakai ulang. Laporkan sebagai
-        daftar berkas beserta perannya.
+        daftar file beserta perannya.
 
         # Untuk peninjauan
         Pakai subagent untuk meninjau diff ini terhadap PLAN.md.
         Periksa apakah tiap kebutuhan sudah terpasang, apakah
-        kasus tepi yang disebut sudah punya test, dan apakah ada
+        edge case yang disebut sudah punya test, dan apakah ada
         yang berubah di luar cakupan. Laporkan kekurangan yang
         mempengaruhi kebenaran, bukan selera gaya penulisan.
         `,
@@ -2532,7 +2525,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Kamu juga bisa mendefinisikan subagent tetap sebagai berkas di folder `.claude/agents/`, lengkap dengan perannya, alat yang boleh ia pakai, dan model yang menjalankannya. Pembatasan alat di situ punya nilai keamanan, yaitu peninjau yang hanya boleh membaca memang tidak bisa mengubah apa pun, dan itu jaminan yang tidak bergantung pada instruksi.',
+        'Kamu juga bisa mendefinisikan subagent tetap sebagai file di folder `.claude/agents/`, lengkap dengan perannya, alat yang boleh ia pakai, dan model yang menjalankannya. Pembatasan alat di situ punya nilai keamanan, yaitu peninjau yang hanya boleh membaca memang tidak bisa mengubah apa pun, dan itu jaminan yang tidak bergantung pada instruksi.',
       ),
 
       h2('Hook, yaitu hal yang dijamin terjadi'),
@@ -2554,7 +2547,7 @@ export const lessons: LessonDraft[] = [
             'Giliran tidak bisa berakhir sebelum test lulus',
           ],
           [
-            'Catat berkas apa saja yang disentuh',
+            'Catat file apa saja yang disentuh',
             'Bergantung pada ingatan agent',
             'Tercatat semuanya',
           ],
@@ -2565,7 +2558,7 @@ export const lessons: LessonDraft[] = [
         'Baris ketiga adalah bentuk paling kuat dari seluruh sub-bab ini, dan sekaligus yang paling perlu kamu pakai dengan hati-hati. Pemeriksaan yang menahan berakhirnya giliran mengubah selesai dari penilaian model menjadi hasil sebuah perintah. Konsekuensinya, pemeriksaan yang salah tulis bisa membuat pekerjaan berputar tanpa henti, jadi ia perlu punya batas dan perlu kamu uji sendiri lebih dulu.',
       ),
       p(
-        'Kabar baiknya, kamu tidak perlu menulis hook dengan tangan. Agent bisa menuliskannya untukmu, misalnya dengan permintaan berupa buatkan hook yang menjalankan linter sesudah tiap penyuntingan berkas, atau buatkan hook yang memblokir penulisan ke folder migrasi.',
+        'Kabar baiknya, kamu tidak perlu menulis hook dengan tangan. Agent bisa menuliskannya untukmu, misalnya dengan permintaan berupa buatkan hook yang menjalankan linter sesudah tiap penyuntingan file, atau buatkan hook yang memblokir penulisan ke folder migrasi.',
       ),
 
       h2('Menyusun ketiganya untuk satu project'),
@@ -2589,12 +2582,12 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Jangan mengulang aturan yang sama di dua tempat',
-        'Aturan yang ditulis di berkas instruksi project sekaligus di skill akan menyimpang seiring waktu, dan ketika itu terjadi kamu punya dua sumber kebenaran yang bertentangan. Pilih satu tempat, lalu tunjuk ke sana dari tempat lain. Ini prinsip yang sama dengan larangan menduplikasi dokumentasi yang sudah kamu pelajari sebelumnya.',
+        'Aturan yang ditulis di file instruksi project sekaligus di skill akan menyimpang seiring waktu, dan ketika itu terjadi kamu punya dua source of truth yang bertentangan. Pilih satu tempat, lalu tunjuk ke sana dari tempat lain. Ini prinsip yang sama dengan larangan menduplikasi dokumentasi yang sudah kamu pelajari sebelumnya.',
       ),
 
       h2('Rangkuman'),
       ul(
-        'Berkas instruksi project untuk fakta yang berlaku selalu, skill untuk prosedur yang kadang dipakai.',
+        'File instruksi project untuk fakta yang berlaku selalu, skill untuk prosedur yang kadang dipakai.',
         'Deskripsi skill adalah bagian terpenting, karena itulah bahan yang menentukan kapan ia dipilih.',
         'Skill hanya memuat isinya saat dipakai, sehingga bahan rujukan panjang hampir tidak berbiaya.',
         'Subagent menjaga ruang utama tetap bersih sekaligus memberi sudut pandang yang tidak membenarkan diri sendiri.',
@@ -2749,14 +2742,14 @@ export const lessons: LessonDraft[] = [
         Subagent punya context window sendiri, dan itu justru
         gunanya: ia bisa membaca banyak tanpa memenuhi ruang utama.
 
-        Diukur sebagai patokan: satu berkas terbesar di project ini
+        Diukur sebagai patokan: satu file terbesar di project ini
         86.723 token, dan seluruh src 2.626.473 token. Menelusuri
         itu di ruang utama akan menghabiskannya.
 
         Tapi yang kembali dari subagent cuma RINGKASANnya. Bila
-        yang kamu butuhkan adalah isi persis satu berkas, subagent
+        yang kamu butuhkan adalah isi persis satu file, subagent
         adalah alat yang salah — ia akan mengembalikan rangkuman,
-        bukan berkasnya.
+        bukan file-nya.
 
         Aturannya sederhana: subagent untuk MENCARI, ruang utama
         untuk MENGUBAH.
@@ -2791,7 +2784,7 @@ export const lessons: LessonDraft[] = [
             'Diukur, 196.766 token bila semua dimuat, lebih besar daripada window 128.000',
           ],
           [
-            'Memakai subagent untuk menyunting berkas',
+            'Memakai subagent untuk menyunting file',
             'Sekalian saja biar hemat',
             'Yang kembali cuma ringkasan. Subagent untuk mencari, ruang utama untuk mengubah',
           ],
@@ -2803,14 +2796,14 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Perlu dinyatakan bahwa **tidak ada pemanggilan API model** dalam penyusunan sub-bab ini. Yang dijalankan adalah penghitungan ukuran seluruh berkas skill, pembacaan konfigurasi hook, eksekusi `audit-routing.py` dan `audit-enforcement.py`, serta dua pemanggilan langsung `guard-hard-rules.py` dengan payload uji yang berbeda.',
+        'Perlu dinyatakan bahwa **tidak ada pemanggilan API model** dalam penyusunan sub-bab ini. Yang dijalankan adalah penghitungan ukuran seluruh file skill, pembacaan konfigurasi hook, eksekusi `audit-routing.py` dan `audit-enforcement.py`, serta dua pemanggilan langsung `guard-hard-rules.py` dengan payload uji yang berbeda.',
       ),
       references(
         {
           label: 'Extend Claude with skills',
           href: 'https://code.claude.com/docs/en/skills',
           source: 'Anthropic',
-          note: 'Bentuk berkas SKILL.md, tempat penyimpanannya, dan cara agent memutuskan memakainya.',
+          note: 'Bentuk file SKILL.md, tempat penyimpanannya, dan cara agent memutuskan memakainya.',
         },
         {
           label: 'Subagents',
@@ -2845,7 +2838,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'verification (verifikasi)',
           meaning:
-            'Pemeriksaan yang menghasilkan sinyal yang bisa dibaca agent di dalam percakapan, misalnya hasil test, kode keluar sebuah build, keluaran linter, atau perbandingan tangkapan layar terhadap desain. Yang membedakannya dari sekadar melihat hasil adalah ia menghasilkan lulus atau gagal, bukan kesan.',
+            'Pemeriksaan yang menghasilkan sinyal yang bisa dibaca agent di dalam percakapan, misalnya hasil test, exit code sebuah build, keluaran linter, atau perbandingan tangkapan layar terhadap desain. Yang membedakannya dari sekadar melihat hasil adalah ia menghasilkan lulus atau gagal, bukan kesan.',
         },
         {
           term: 'feedback loop (putaran umpan balik)',
@@ -2956,7 +2949,7 @@ export const lessons: LessonDraft[] = [
           `,
           notes: [
             'Selesai berarti test-nya lulus.',
-            'Kasus tepinya sudah ditentukan olehmu, bukan ditebak.',
+            'Edge case-nya sudah ditentukan olehmu, bukan ditebak.',
             'Putaran perbaikannya berjalan tanpa kamu.',
           ],
         },
@@ -3023,7 +3016,7 @@ export const lessons: LessonDraft[] = [
         `
         Pakai subagent untuk meninjau diff ini terhadap PLAN.md.
         Periksa tiga hal, yaitu apakah tiap kebutuhan sudah
-        terpasang, apakah kasus tepi yang tercantum sudah punya
+        terpasang, apakah edge case yang tercantum sudah punya
         test, dan apakah ada yang berubah di luar cakupan tugas.
 
         Laporkan kekurangan yang mempengaruhi kebenaran atau
@@ -3076,7 +3069,7 @@ export const lessons: LessonDraft[] = [
           npm run format:check    3.914 ms   exit=1
           npm run lint            7.031 ms   exit=0
           npm run test            8.025 ms   exit=0
-                                             6 berkas, 101 test
+                                             6 file, 101 test
 
         Keempatnya selesai dalam 20,9 detik.
 
@@ -3101,7 +3094,7 @@ export const lessons: LessonDraft[] = [
           [warn] Code style issues found in the above file.
                  Run Prettier with --write to fix.
 
-        Berkas itu terakhir diubah pada commit 2264a0a dan TIDAK
+        File itu terakhir diubah pada commit 2264a0a dan TIDAK
         disentuh oleh pekerjaan yang menghasilkan materi ini.
 
         Artinya penyimpangan ini sudah ada sejak lama dan tidak
@@ -3161,10 +3154,10 @@ export const lessons: LessonDraft[] = [
         `
         Contoh nyata dari project ini.
 
-        Sebagian besar isi repositori ini adalah berkas materi,
-        yaitu STRING di dalam berkas TypeScript.
+        Sebagian besar isi repositori ini adalah file materi,
+        yaitu STRING di dalam file TypeScript.
 
-        Diukur: 59 berkas kurikulum, 2.539.429 token.
+        Diukur: 59 file kurikulum, 2.539.429 token.
 
         Menyunting isi string di sana akan:
           lolos type-check   (tipenya tetap string)
@@ -3213,7 +3206,7 @@ export const lessons: LessonDraft[] = [
 
         Bentuk yang khas: agent menjalankan npm run test, melihat
         prosesnya selesai, lalu menyatakan lulus — padahal yang
-        menentukan adalah kode keluarnya.
+        menentukan adalah exit code-nya.
 
         Diukur berdampingan pada project ini:
 
@@ -3222,7 +3215,7 @@ export const lessons: LessonDraft[] = [
 
         Keduanya "selesai". Hanya satu yang lulus.
 
-        Yang menutupnya: minta kode keluar dan beberapa baris
+        Yang menutupnya: minta exit code dan beberapa baris
         terakhir keluarannya, bukan kalimat "sudah dijalankan".
         `,
       ),
@@ -3237,7 +3230,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menerima kalimat "sudah saya jalankan, lulus"',
             'Katanya sudah dijalankan',
-            'Diukur, `format:check` exit=1 sejak lama tanpa ada yang menyadarinya. Minta kode keluarnya',
+            'Diukur, `format:check` exit=1 sejak lama tanpa ada yang menyadarinya. Minta exit code-nya',
           ],
           [
             'Menganggap semua check hijau berarti materi benar',
@@ -3262,12 +3255,12 @@ export const lessons: LessonDraft[] = [
           [
             'Menganggap proses selesai berarti perintah lulus',
             'Tidak ada pesan error',
-            'Yang menentukan kode keluarnya. Diukur, dua perintah sama-sama selesai dengan exit 0 dan exit 1',
+            'Yang menentukan exit code-nya. Diukur, dua perintah sama-sama selesai dengan exit 0 dan exit 1',
           ],
         ],
       ),
       p(
-        'Perlu dinyatakan bahwa **tidak ada pemanggilan API model** dalam penyusunan sub-bab ini. Yang dijalankan adalah empat perintah pemeriksaan project ini beserta waktunya dan kode keluarnya, ditambah `selftest.py` dan `audit-enforcement.py`. Keluaran yang ditampilkan di atas adalah keluaran asli, termasuk yang gagal.',
+        'Perlu dinyatakan bahwa **tidak ada pemanggilan API model** dalam penyusunan sub-bab ini. Yang dijalankan adalah empat perintah pemeriksaan project ini beserta waktunya dan exit code-nya, ditambah `selftest.py` dan `audit-enforcement.py`. Keluaran yang ditampilkan di atas adalah keluaran asli, termasuk yang gagal.',
       ),
       references(
         {
@@ -3319,17 +3312,17 @@ export const lessons: LessonDraft[] = [
         {
           term: 'trust-then-verify gap',
           meaning:
-            'Jarak antara hasil yang terlihat masuk akal dan hasil yang benar-benar diperiksa. Muncul ketika kamu menerima pekerjaan berdasarkan kesan, lalu menemukan kasus tepi yang tidak tertangani beberapa hari kemudian.',
+            'Jarak antara hasil yang terlihat masuk akal dan hasil yang benar-benar diperiksa. Muncul ketika kamu menerima pekerjaan berdasarkan kesan, lalu menemukan edge case yang tidak tertangani beberapa hari kemudian.',
         },
         {
           term: 'infinite exploration',
           meaning:
-            'Penelusuran yang tidak dibatasi cakupannya, sehingga agent membaca ratusan berkas dan memenuhi context window sebelum sempat mengerjakan apa pun. Gejalanya berupa sesi yang sudah lama berjalan tanpa satu berkas pun berubah.',
+            'Penelusuran yang tidak dibatasi cakupannya, sehingga agent membaca ratusan file dan memenuhi context window sebelum sempat mengerjakan apa pun. Gejalanya berupa sesi yang sudah lama berjalan tanpa satu file pun berubah.',
         },
         {
           term: 'overengineering',
           meaning:
-            'Kecenderungan menambahkan berkas, lapisan abstraksi, dan keluwesan yang tidak diminta. Dokumentasi Anthropic menyebutnya sebagai perilaku yang perlu diredam pada sebagian model, dan menyediakan bentuk instruksi khusus untuk itu.',
+            'Kecenderungan menambahkan file, lapisan abstraksi, dan keluwesan yang tidak diminta. Dokumentasi Anthropic menyebutnya sebagai perilaku yang perlu diredam pada sebagian model, dan menyediakan bentuk instruksi khusus untuk itu.',
         },
       ),
 
@@ -3348,25 +3341,25 @@ export const lessons: LessonDraft[] = [
             'Sesudah dua kegagalan, mulai bersih dengan prompt yang memuat pelajaran dari keduanya',
           ],
           [
-            'Berkas instruksi terlalu panjang',
+            'File instruksi terlalu panjang',
             'Aturan yang jelas tertulis terus dilanggar',
             'Pangkas tanpa ampun, dan ubah yang harus dijamin menjadi hook',
           ],
           [
             'Percaya tanpa memeriksa',
-            'Hasilnya terlihat masuk akal, lalu kasus tepinya rusak',
+            'Hasilnya terlihat masuk akal, lalu edge case-nya rusak',
             'Selalu sediakan pemeriksaan, dan jangan kirim yang tidak bisa kamu periksa',
           ],
           [
             'Penelusuran tanpa ujung',
-            'Sesi sudah lama berjalan dan belum satu pun berkas berubah',
+            'Sesi sudah lama berjalan dan belum satu pun file berubah',
             'Batasi cakupan penelusuran, atau serahkan ke subagent',
           ],
         ],
         'Empat dari lima obatnya berupa mengurangi sesuatu, bukan menambahkan.',
       ),
       p(
-        'Baris ketiga adalah yang paling menipu karena ia tampak seperti kebalikannya. Ketika sebuah aturan terus dilanggar, naluri pertama adalah menuliskannya lebih tegas atau menambahkan penekanan. Pada berkas yang memang sudah terlalu panjang, tambahan itu memperparah penyebabnya, karena ia menambah satu baris lagi ke tumpukan yang sudah membuat semua baris tidak menonjol.',
+        'Baris ketiga adalah yang paling menipu karena ia tampak seperti kebalikannya. Ketika sebuah aturan terus dilanggar, naluri pertama adalah menuliskannya lebih tegas atau menambahkan penekanan. Pada file yang memang sudah terlalu panjang, tambahan itu memperparah penyebabnya, karena ia menambah satu baris lagi ke tumpukan yang sudah membuat semua baris tidak menonjol.',
       ),
 
       h2('Membaca gejala dengan benar'),
@@ -3379,12 +3372,12 @@ export const lessons: LessonDraft[] = [
           [
             'Instruksi diabaikan',
             'Konteks sudah penuh',
-            'Berkas instruksi terlalu panjang',
+            'File instruksi terlalu panjang',
             'Mulai sesi baru. Kalau langsung membaik, penyebabnya konteks',
           ],
           [
             'Jawabannya umum dan tidak menyentuh kodemu',
-            'Ia belum membaca berkasnya',
+            'Ia belum membaca file-nya',
             'Ruang sudah penuh sehingga bahan lama tergeser',
             'Minta ia menyebut nomor baris. Kalau tidak bisa, ia memang belum membaca',
           ],
@@ -3398,13 +3391,13 @@ export const lessons: LessonDraft[] = [
             'Test hijau tetapi bug-nya masih ada',
             'Test-nya tidak red-capable sejak awal',
             'Test-nya diubah supaya lulus',
-            'Periksa diff berkas test-nya',
+            'Periksa diff file test-nya',
           ],
         ],
         'Kolom terakhir adalah pemeriksaan yang bisa kamu jalankan dalam beberapa detik.',
       ),
       p(
-        'Baris terakhir layak dijadikan kebiasaan tetap. Ketika sebuah perbaikan membuat test menjadi hijau, lihat juga apakah berkas test-nya ikut berubah. Perubahan pada berkas test yang tidak kamu minta adalah tanda paling langsung dari kelulusan yang dicapai lewat jalan pintas.',
+        'Baris terakhir layak dijadikan kebiasaan tetap. Ketika sebuah perbaikan membuat test menjadi hijau, lihat juga apakah file test-nya ikut berubah. Perubahan pada file test yang tidak kamu minta adalah tanda paling langsung dari kelulusan yang dicapai lewat jalan pintas.',
       ),
 
       h2('Meredam kecenderungan menambah yang tidak diminta'),
@@ -3439,7 +3432,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Bentuk yang disediakan dokumentasi Anthropic. Cocok tinggal permanen di berkas instruksi project.',
+            'Bentuk yang disediakan dokumentasi Anthropic. Cocok tinggal permanen di file instruksi project.',
         },
       ),
       p(
@@ -3494,13 +3487,13 @@ export const lessons: LessonDraft[] = [
         'Apakah aku sudah mengoreksi hal yang sama lebih dari dua kali',
         'Apakah sesi ini berisi lebih dari satu tugas yang tidak berhubungan',
         'Apakah agent punya cara memeriksa hasilnya sendiri di tugas ini',
-        'Apakah aku sudah menyebutkan batas berkas dan batas jenis perubahan',
+        'Apakah aku sudah menyebutkan batas file dan batas jenis perubahan',
         'Apakah aku menyebutkan alasan di balik larangan yang aku berikan',
         'Apakah yang kurang sebenarnya bahan, bukan kejelasan instruksi',
         'Apakah pekerjaan ini terlalu besar untuk satu sesi dan perlu dipecah',
       ),
       p(
-        'Butir terakhir adalah yang paling sering menjadi jawabannya pada pekerjaan besar. Sebuah tugas yang menyentuh dua puluh berkas dan menuntut tiga keputusan desain bukan tugas yang gagal karena prompt-nya kurang baik, melainkan tugas yang seharusnya menjadi empat tugas.',
+        'Butir terakhir adalah yang paling sering menjadi jawabannya pada pekerjaan besar. Sebuah tugas yang menyentuh dua puluh file dan menuntut tiga keputusan desain bukan tugas yang gagal karena prompt-nya kurang baik, melainkan tugas yang seharusnya menjadi empat tugas.',
       ),
 
       h2('Menutup Bab 3'),
@@ -3516,7 +3509,7 @@ export const lessons: LessonDraft[] = [
         'Kegagalan yang berulang biasanya masalah proses, bukan masalah kepintaran model.',
         'Empat dari lima obatnya berupa mengurangi, yaitu membersihkan konteks, memangkas instruksi, atau membatasi cakupan.',
         'Ketika sebuah aturan terus dilanggar, menuliskannya lebih tegas sering memperparah penyebabnya.',
-        'Periksa diff berkas test bersamaan dengan diff kode, karena di situ jalan pintas meninggalkan jejak.',
+        'Periksa diff file test bersamaan dengan diff kode, karena di situ jalan pintas meninggalkan jejak.',
         'Penolakan tanpa alasan hanya berlaku untuk kasus yang kamu sebutkan.',
         'Sesi yang buntu pada pekerjaan besar biasanya menandakan pekerjaannya perlu dipecah.',
       ),
@@ -3530,7 +3523,7 @@ export const lessons: LessonDraft[] = [
         `
         KEGAGALAN 1: pesan error yang menunjuk baris yang salah.
 
-        Dijalankan sungguhan. Satu berkas berisi SATU baris:
+        Dijalankan sungguhan. Satu file berisi SATU baris:
 
           const s = \`pakai \${TOKEN:0:10} di sini\`;
 
@@ -3561,7 +3554,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Pembandingnya, berkas yang benar:
+        Pembandingnya, file yang benar:
 
           const s = \`aman \${token} di sini\`;
 
@@ -3570,11 +3563,11 @@ export const lessons: LessonDraft[] = [
         Satu error, satu penyebab, lokasi tepat.
 
         Bedanya: yang pertama merusak PARSING, sehingga sisa
-        berkasnya dibaca sebagai hal lain. Yang kedua hanya salah
+        file-nya dibaca sebagai hal lain. Yang kedua hanya salah
         di tingkat nama, sehingga strukturnya tetap terbaca.
 
         Aturan praktisnya: bila error muncul berderet dan yang
-        terakhir menunjuk akhir berkas, curigai kesalahan sintaks
+        terakhir menunjuk akhir file, curigai kesalahan sintaks
         di dekat error PERTAMA, bukan di tempat yang disebut error
         terakhir.
         `,
@@ -3605,7 +3598,7 @@ export const lessons: LessonDraft[] = [
 
           CIRCLE_NODE_TOTAL=2 npm run build   -> EXIT=0
 
-        Kalau gejalanya menimpa berkas yang tidak kamu sentuh,
+        Kalau gejalanya menimpa file yang tidak kamu sentuh,
         curigai lingkungannya lebih dulu, bukan kodenya.
         `,
       ),
@@ -3626,7 +3619,7 @@ export const lessons: LessonDraft[] = [
           EXIT=1
           [warn] src/test/sidebar-nav.test.tsx
 
-        Berkas itu terakhir diubah pada commit 2264a0a dan tidak
+        File itu terakhir diubah pada commit 2264a0a dan tidak
         disentuh oleh pekerjaan ini.
 
         Tidak ada yang rusak. Tidak ada yang merah di layar siapa
@@ -3653,14 +3646,14 @@ export const lessons: LessonDraft[] = [
         `
         Terjadi sungguhan saat materi ini disusun.
 
-        Sebuah percobaan hendak membuat berkas .env berisi nilai
+        Sebuah percobaan hendak membuat file .env berisi nilai
         contoh di dalam repositori uji. Perintahnya DITOLAK oleh
         hook PreToolUse dengan alasan:
 
-          security.md -> Secrets & Configuration: berkas rahasia
+          security.md -> Secrets & Configuration: file rahasia
           (.env, *.pem, *.key) tidak boleh masuk version control.
 
-        Percobaannya lalu ditulis ulang memakai nama berkas lain
+        Percobaannya lalu ditulis ulang memakai nama file lain
         dengan nilai yang jelas-jelas palsu.
 
         Dan penjaga yang sama diuji terpisah:
@@ -3680,8 +3673,8 @@ export const lessons: LessonDraft[] = [
         KEGAGALAN SENYAP 3: pemeriksaan hijau yang tidak menjamin
         apa pun.
 
-        Diukur: 59 berkas kurikulum di project ini, 2.539.429
-        token, seluruhnya berupa STRING di dalam berkas TypeScript.
+        Diukur: 59 file kurikulum di project ini, 2.539.429
+        token, seluruhnya berupa STRING di dalam file TypeScript.
 
         Menulis materi yang salah di sana akan:
           lolos type-check   exit=0
@@ -3709,7 +3702,7 @@ export const lessons: LessonDraft[] = [
             'Diuji, satu kesalahan menghasilkan 6 error dan yang terakhir menunjuk baris kosong',
           ],
           [
-            'Menyalahkan kode ketika berkas yang tak disentuh ikut gagal',
+            'Menyalahkan kode ketika file yang tak disentuh ikut gagal',
             'Pasti ada yang rusak',
             'Diukur, build gagal karena 4 inti tanpa swap. Menurunkan jumlah worker menyelesaikannya',
           ],
@@ -3755,7 +3748,7 @@ export const lessons: LessonDraft[] = [
           label: 'Troubleshoot memory issues',
           href: 'https://code.claude.com/docs/en/memory',
           source: 'Anthropic',
-          note: 'Cara menelusuri kenapa sebuah instruksi di berkas project tidak diikuti.',
+          note: 'Cara menelusuri kenapa sebuah instruksi di file project tidak diikuti.',
         },
       ),
     ],

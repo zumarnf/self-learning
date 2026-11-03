@@ -348,12 +348,17 @@ describe('bank soal — gaya bahasa (memori prosa-tanda-baca-minim & istilah-ing
 
   it('tidak memakai calque yang sudah diputuskan diganti bahasa Inggris', () => {
     // Keputusannya tercatat di plans/revisi-soal-taman-bermain/planning.md §3.3, lengkap dengan
-    // hitungan pemakaiannya di kurikulum.
+    // hitungan pemakaiannya di kurikulum. Empat baris terakhir menyusul keputusan user 2026-10-09
+    // di plans/sapuan-istilah-menyeluruh, supaya soal memakai istilah yang sama dengan materi.
     const calque: [RegExp, string][] = [
       [/\bperulangan\b/i, 'pakai `loop`'],
       [/\b(cincin|penanda) fokus\b/i, 'pakai `focus ring`'],
       [/\bber-?kunci\b/i, 'tulis "objek dengan `key` berupa …"'],
       [/\bwadah\w*/i, 'pakai `container`'],
+      [/\bberkas/i, 'pakai `file`'],
+      [/\bperamban/i, 'pakai `browser`'],
+      [/\bgalat/i, 'pakai `error`'],
+      [/\btautan\b/i, 'pakai `link`'],
     ];
     const langgar: string[] = [];
     for (const e of BANK) {

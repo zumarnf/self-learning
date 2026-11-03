@@ -23,12 +23,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'environment (lingkungan)',
           meaning:
-            'Satu tempat lengkap tempat aplikasimu berjalan, mencakup mesinnya, variabel konfigurasinya, basis datanya, dan siapa yang boleh mengaksesnya. Kata ini sering disingkat `env` di nama berkas dan variabel. Yang membuatnya penting, kode yang sama persis bisa berperilaku berbeda di dua lingkungan hanya karena konfigurasinya berbeda, dan itulah sumber sebagian besar kejutan saat rilis.',
+            'Satu tempat lengkap tempat aplikasimu berjalan, mencakup mesinnya, variabel konfigurasinya, basis datanya, dan siapa yang boleh mengaksesnya. Kata ini sering disingkat `env` di nama file dan variabel. Yang membuatnya penting, kode yang sama persis bisa berperilaku berbeda di dua lingkungan hanya karena konfigurasinya berbeda, dan itulah sumber sebagian besar kejutan saat rilis.',
         },
         {
           term: 'development (dev)',
           meaning:
-            'Lingkungan di komputermu sendiri saat menulis kode. Datanya palsu, error boleh tampil lengkap di layar, dan proses dimulai ulang setiap kali berkas berubah. Dibaca "difelopmen". Ciri khasnya kecepatan umpan balik lebih penting daripada kemiripan dengan produksi.',
+            'Lingkungan di komputermu sendiri saat menulis kode. Datanya palsu, error boleh tampil lengkap di layar, dan proses dimulai ulang setiap kali file berubah. Dibaca "difelopmen". Ciri khasnya kecepatan umpan balik lebih penting daripada kemiripan dengan produksi.',
         },
         {
           term: 'staging',
@@ -86,7 +86,7 @@ export const lessons: LessonDraft[] = [
       ul(
         '**Versi database** — fungsi yang ada di Postgres 17 tidak ada di 14.',
         '**Versi runtime** — Node 22 di laptop, Node 18 di server.',
-        "**Sistem berkas** — macOS tidak membedakan huruf besar-kecil, Linux membedakan. `import Button from './button'` jalan di laptop, gagal di server.",
+        "**File system** — macOS tidak membedakan huruf besar-kecil, Linux membedakan. `import Button from './button'` jalan di laptop, gagal di server.",
         '**Zona waktu** — laptop di Asia/Jakarta, server di UTC.',
         '**Variabel environment** — yang ada di lokal belum tentu ada di server.',
       ),
@@ -106,7 +106,7 @@ export const lessons: LessonDraft[] = [
         { filename: '.nvmrc' },
       ),
       p(
-        'Dua berkas ini menutup butir "versi runtime" dari daftar di atas, dan keduanya perlu karena bekerja pada **pihak yang berbeda**. `engines` di `package.json` dibaca oleh npm dan sebagian besar penyedia hosting: kalau versi Node di sana tidak memenuhi rentangnya, pemasangan memberi peringatan atau gagal. `.nvmrc` dibaca oleh `nvm` di laptopmu — `nvm use` tanpa argumen langsung berpindah ke versi yang tertulis.',
+        'Dua file ini menutup butir "versi runtime" dari daftar di atas, dan keduanya perlu karena bekerja pada **pihak yang berbeda**. `engines` di `package.json` dibaca oleh npm dan sebagian besar penyedia hosting: kalau versi Node di sana tidak memenuhi rentangnya, pemasangan memberi peringatan atau gagal. `.nvmrc` dibaca oleh `nvm` di laptopmu — `nvm use` tanpa argumen langsung berpindah ke versi yang tertulis.',
       ),
       p(
         'Perhatikan rentangnya ditulis `">=22 <23"`, bukan `">=22"`. Batas atas itu disengaja: Node 23 mungkin membawa perubahan yang memutus, dan kamu ingin **memutuskan sadar** untuk naik, bukan ikut terbawa saat penyedia hosting memperbarui bawaannya. Ini pola yang sama seperti mengunci versi mayor dependency.',
@@ -167,7 +167,7 @@ export const lessons: LessonDraft[] = [
             'Nyata, tidak bisa dibuat ulang',
           ],
           [
-            'Surel keluar',
+            'Email keluar',
             'Ditangkap Mailpit atau ditulis ke log',
             'Hanya ke alamat internal',
             'Ke pengguna sungguhan',
@@ -183,7 +183,7 @@ export const lessons: LessonDraft[] = [
             'Sumber daya',
             'Satu proses di laptop',
             'Kecil, mirip bentuknya',
-            'Beberapa instance, ada penyeimbang',
+            'Beberapa instance, ada load balancer',
           ],
           ['Siapa yang terdampak saat rusak', 'Kamu sendiri', 'Tim', 'Seluruh pengguna'],
         ],
@@ -206,7 +206,7 @@ export const lessons: LessonDraft[] = [
           versi basis data
           HAK pengguna basis data
           zona waktu proses
-          berkas migrasi yang sudah diterapkan
+          file migrasi yang sudah diterapkan
         `,
         {
           caption:
@@ -259,7 +259,7 @@ export const lessons: LessonDraft[] = [
 
            Error: Cannot find module './Header'
            -> macOS dan Windows tidak membedakan huruf besar kecil,
-              Linux membedakan. Berkasnya bernama header.tsx.
+              Linux membedakan. File-nya bernama header.tsx.
 
            error: relation "Pengguna" does not exist
            -> nama tabel berkapital ditulis tanpa tanda kutip.
@@ -292,10 +292,10 @@ export const lessons: LessonDraft[] = [
             -> kolom dihapus, tidak ada cadangan menit itu
 
           pengujian notifikasi dengan SMTP produksi
-            -> ribuan surel terkirim ke alamat sungguhan.
-               Surel yang sudah terkirim tidak bisa ditarik kembali
+            -> ribuan email terkirim ke alamat sungguhan.
+               Email yang sudah terkirim tidak bisa ditarik kembali
 
-        Ketiganya berawal dari satu hal yang sama: satu berkas .env
+        Ketiganya berawal dari satu hal yang sama: satu file .env
         yang berisi kredensial produksi ada di mesin pengembangan.
         `,
       ),
@@ -326,7 +326,7 @@ export const lessons: LessonDraft[] = [
             'Diukur, mesin memakai Node v26.5.0 sementara image memakai v22.23.2 di atas Alpine, bukan Mint',
           ],
           [
-            'Menganggap nama berkas tidak peka huruf besar kecil',
+            'Menganggap nama file tidak peka huruf besar kecil',
             'Di laptop kan jalan',
             "Linux membedakannya. `Cannot find module './Header'` hanya muncul setelah di-deploy",
           ],
@@ -388,7 +388,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'build time (waktu build)',
           meaning:
-            'Saat kode sumber diubah menjadi artefak siap jalan, sebelum aplikasi melayani satu permintaan pun. Yang terjadi di sini antara lain kompilasi TypeScript, penggabungan berkas, dan pembuatan halaman statis. Nilai yang dibaca pada tahap ini ikut tertanam ke dalam hasilnya dan tidak bisa diubah lagi tanpa membangun ulang.',
+            'Saat kode sumber diubah menjadi artefak siap jalan, sebelum aplikasi melayani satu permintaan pun. Yang terjadi di sini antara lain kompilasi TypeScript, penggabungan file, dan pembuatan halaman statis. Nilai yang dibaca pada tahap ini ikut tertanam ke dalam hasilnya dan tidak bisa diubah lagi tanpa membangun ulang.',
         },
         {
           term: 'runtime (waktu jalan)',
@@ -398,7 +398,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'artifact (artefak)',
           meaning:
-            'Hasil dari proses build yang siap dipindahkan dan dijalankan, misalnya folder `.next/`, berkas `.jar`, atau image container. Yang penting dari artefak, ia dibangun sekali lalu dipromosikan ke beberapa lingkungan. Membangun ulang per lingkungan berarti yang diuji di staging bukan benda yang sama dengan yang dirilis ke produksi.',
+            'Hasil dari proses build yang siap dipindahkan dan dijalankan, misalnya folder `.next/`, file `.jar`, atau image container. Yang penting dari artefak, ia dibangun sekali lalu dipromosikan ke beberapa lingkungan. Membangun ulang per lingkungan berarti yang diuji di staging bukan benda yang sama dengan yang dirilis ke produksi.',
         },
         {
           term: 'build-release-run',
@@ -408,7 +408,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'bundler',
           meaning:
-            'Program yang menggabungkan banyak berkas sumber beserta dependensinya menjadi sedikit berkas yang efisien dikirim ke peramban. Contohnya Turbopack, Vite, dan webpack. Dibaca "bandler".',
+            'Program yang menggabungkan banyak file sumber beserta dependensinya menjadi sedikit file yang efisien dikirim ke browser. Contohnya Turbopack, Vite, dan webpack. Dibaca "bandler".',
         },
         {
           term: 'tree shaking',
@@ -423,7 +423,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'NODE_ENV',
           meaning:
-            'Variabel lingkungan konvensional di ekosistem Node.js yang bernilai `development`, `production`, atau `test`. Banyak pustaka mengubah perilakunya berdasarkan nilai ini, misalnya React membuang pemeriksaan pengembangan saat bernilai `production`. Jebakannya, menyetel nilai ini lebih awal dari yang kamu kira bisa membuat pemasangan dependensi melewatkan `devDependencies` yang masih dibutuhkan proses build.',
+            'Environment variable konvensional di ekosistem Node.js yang bernilai `development`, `production`, atau `test`. Banyak pustaka mengubah perilakunya berdasarkan nilai ini, misalnya React membuang pemeriksaan pengembangan saat bernilai `production`. Jebakannya, menyetel nilai ini lebih awal dari yang kamu kira bisa membuat pemasangan dependensi melewatkan `devDependencies` yang masih dibutuhkan proses build.',
         },
       ),
 
@@ -453,7 +453,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Komentar di dalamnya menjelaskan mengapa ini kelas bug tersendiri: **mengubah environment produksi tidak menolong**. Biasanya variabel yang salah cukup diperbaiki lalu aplikasi di-restart. Di sini tidak — nilainya sudah tersalin ke dalam berkas JavaScript saat build, dan berkas itulah yang diunduh browser. Satu-satunya perbaikan adalah **membangun ulang**.',
+        'Komentar di dalamnya menjelaskan mengapa ini kelas bug tersendiri: **mengubah environment produksi tidak menolong**. Biasanya variabel yang salah cukup diperbaiki lalu aplikasi di-restart. Di sini tidak — nilainya sudah tersalin ke dalam file JavaScript saat build, dan file itulah yang diunduh browser. Satu-satunya perbaikan adalah **membangun ulang**.',
       ),
       p(
         'Gejalanya juga menyesatkan. Aplikasi produksi berjalan mulus, tidak ada error di log servermu — hanya saja setiap permintaan dari browser menembak API staging. Data yang muncul terlihat wajar karena staging biasanya punya data serupa, sehingga masalahnya bisa berhari-hari tidak disadari sampai ada yang menyadari perubahannya tidak pernah tersimpan di produksi.',
@@ -474,7 +474,7 @@ export const lessons: LessonDraft[] = [
           ['`NEXT_PUBLIC_*` di Client Component', '`process.env.*` di Server Component'],
           ['Halaman statis dari `generateStaticParams`', 'Route Handler dan Server Action'],
           ['Ukuran dan isi bundle', 'Data yang di-`fetch` per permintaan'],
-          ['Berkas font yang di-`next/font/local`', 'Koneksi database'],
+          ['File font yang di-`next/font/local`', 'Koneksi database'],
         ],
       ),
 
@@ -499,12 +499,12 @@ export const lessons: LessonDraft[] = [
         'Pola ini memindahkan konfigurasi dari **build time ke runtime**: Server Component membaca `process.env` saat permintaan datang, lalu mengopernya sebagai prop. Karena pembacaannya terjadi di server pada setiap permintaan, mengubah nilainya cukup dengan mengubah environment lalu restart — tanpa build ulang, dan artefak yang sama bisa dipakai untuk staging maupun produksi.',
       ),
       p(
-        'Peringatan berikutnya menandai batas yang tetap berlaku, yaitu nilainya **tetap publik**. Props dari Server Component ke Client Component dikirim ke browser lewat payload RSC, sehingga terlihat meski tidak dirender di layar. Jadi pola ini menyelesaikan masalah *build-time versus runtime*, **bukan** masalah kerahasiaan. Pakai hanya untuk hal yang memang boleh diketahui pengguna, misalnya URL API, bendera fitur, dan nama lingkungan.',
+        'Peringatan berikutnya menandai batas yang tetap berlaku, yaitu nilainya **tetap publik**. Props dari Server Component ke Client Component dikirim ke browser lewat payload RSC, sehingga terlihat meski tidak dirender di layar. Jadi pola ini menyelesaikan masalah *build-time versus runtime*, **bukan** masalah kerahasiaan. Pakai hanya untuk hal yang memang boleh diketahui pengguna, misalnya URL API, feature flag, dan nama lingkungan.',
       ),
       callout(
         'warning',
         'Apa pun yang dioper ke Client Component ikut ke browser',
-        'Pola di atas memindahkan konfigurasi ke runtime, tapi nilainya tetap **publik** — ia terkirim lewat payload RSC. Jangan pakai untuk rahasia; pakai hanya untuk hal yang memang boleh diketahui pengguna, seperti URL API atau bendera fitur.',
+        'Pola di atas memindahkan konfigurasi ke runtime, tapi nilainya tetap **publik** — ia terkirim lewat payload RSC. Jangan pakai untuk rahasia; pakai hanya untuk hal yang memang boleh diketahui pengguna, seperti URL API atau feature flag.',
       ),
 
       h2('Urutan yang benar'),
@@ -557,22 +557,22 @@ export const lessons: LessonDraft[] = [
         `
         Diperiksa sungguhan pada keluaran build project ini:
 
-          berkas JavaScript klien : 30 berkas, 1.823,4 KB
+          file JavaScript klien : 30 file, 1.823,4 KB
           chunk terbesar          : 653,4 KB
-          halaman HTML dihasilkan : 506 berkas, 108,1 MB
+          halaman HTML dihasilkan : 506 file, 108,1 MB
           halaman terbesar        : 487,8 KB
 
         Dan pertanyaan yang menentukan:
-          string materi di .next/static (KLIEN)  : 0 berkas
-          string materi di .next/server (SERVER) : 1.250 berkas
+          string materi di .next/static (KLIEN)  : 0 file
+          string materi di .next/server (SERVER) : 1.250 file
         `,
         {
           caption:
-            'Isi kurikulum yang ratusan megabyte itu tidak pernah diunduh peramban. Ia dirender di server saat build.',
+            'Isi kurikulum yang ratusan megabyte itu tidak pernah diunduh browser. Ia dirender di server saat build.',
         },
       ),
       p(
-        'Dua baris terakhir itu adalah seluruh inti Server Component. Data yang dipakai merender halaman berada di sisi build dan sisi server, sementara yang dikirim ke peramban hanya hasil rendernya beserta JavaScript yang memang perlu berjalan di sana.',
+        'Dua baris terakhir itu adalah seluruh inti Server Component. Data yang dipakai merender halaman berada di sisi build dan sisi server, sementara yang dikirim ke browser hanya hasil rendernya beserta JavaScript yang memang perlu berjalan di sana.',
       ),
       p(
         'Variabel environment mengikuti batas yang sama, dan ini yang paling sering menjadi sumber kebingungan.',
@@ -581,12 +581,12 @@ export const lessons: LessonDraft[] = [
         'ts',
         `
         // DITANAM SAAT BUILD. Mengubah nilainya menuntut build ulang,
-        // dan nilainya ikut terkirim ke peramban.
+        // dan nilainya ikut terkirim ke browser.
         const publik = process.env.NEXT_PUBLIC_SITE_URL;
 
         // DIBACA SAAT RUNTIME, di proses server. Mengubahnya cukup
         // restart, tanpa build ulang, dan nilainya tidak pernah
-        // sampai ke peramban.
+        // sampai ke browser.
         export async function GET() {
           const kunci = process.env.STRIPE_SECRET_KEY;
           // ...
@@ -599,7 +599,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Akibat praktisnya jelas. Nilai yang perlu bisa diubah tanpa rilis, misalnya saklar fitur atau ambang pembatasan laju, harus dibaca **di dalam** fungsi yang berjalan per permintaan, bukan di tingkat modul.',
+        'Akibat praktisnya jelas. Nilai yang perlu bisa diubah tanpa rilis, misalnya feature flag atau ambang pembatasan laju, harus dibaca **di dalam** fungsi yang berjalan per permintaan, bukan di tingkat modul.',
       ),
       code(
         'text',
@@ -630,7 +630,7 @@ export const lessons: LessonDraft[] = [
         1. Sudah diubah di dasbor hosting, halamannya tetap lama
 
            Nilai NEXT_PUBLIC_ ditanam ke bundel saat build. Mengubahnya
-           di dasbor tidak mengubah berkas yang sudah dibangun.
+           di dasbor tidak mengubah file yang sudah dibangun.
            Yang diperlukan: build ulang, bukan restart.
 
         2. undefined di klien, terisi di server
@@ -639,7 +639,7 @@ export const lessons: LessonDraft[] = [
            -> undefined
 
            Variabel tanpa awalan NEXT_PUBLIC_ memang TIDAK dikirim ke
-           peramban. Ini perilaku yang benar, bukan bug.
+           browser. Ini perilaku yang benar, bukan bug.
 
         3. Build gagal karena variabel belum ada
 
@@ -695,7 +695,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memberi awalan `NEXT_PUBLIC_` supaya nilainya terbaca di komponen',
             'Biar tidak `undefined` lagi',
-            'Awalan itu mengirimkannya ke peramban. Pindahkan pekerjaannya ke server, bukan nilainya ke klien',
+            'Awalan itu mengirimkannya ke browser. Pindahkan pekerjaannya ke server, bukan nilainya ke klien',
           ],
           [
             'Memberi kredensial produksi ke lingkungan build',
@@ -703,7 +703,7 @@ export const lessons: LessonDraft[] = [
             'Halaman itu seharusnya tidak dirender saat build. Perbaiki rendernya, jangan perluas paparan rahasianya',
           ],
           [
-            'Membaca saklar fitur di tingkat modul',
+            'Membaca feature flag di tingkat modul',
             'Sekali baca, hemat',
             'Nilainya membeku pada saat build untuk halaman statis. Baca di dalam fungsi yang berjalan per permintaan',
           ],
@@ -715,12 +715,12 @@ export const lessons: LessonDraft[] = [
           [
             'Menganggap isi basis data ikut ke bundel klien',
             'Datanya kan dipakai merender',
-            'Diperiksa, 0 berkas di `.next/static` memuat isi materi sementara 1.250 berkas di `.next/server` memuatnya',
+            'Diperiksa, 0 file di `.next/static` memuat isi materi sementara 1.250 file di `.next/server` memuatnya',
           ],
         ],
       ),
       p(
-        'Cara memeriksanya tidak memerlukan alat khusus dan pantas dijadikan kebiasaan. Setelah build, jalankan `grep -r "kata-yang-dicari" .next/static` untuk kata yang seharusnya tidak pernah sampai ke peramban. Bila kata itu muncul, ia ada di bundel klien, dan tidak ada konfigurasi apa pun yang akan menyembunyikannya dari pengunjung.',
+        'Cara memeriksanya tidak memerlukan alat khusus dan pantas dijadikan kebiasaan. Setelah build, jalankan `grep -r "kata-yang-dicari" .next/static` untuk kata yang seharusnya tidak pernah sampai ke browser. Bila kata itu muncul, ia ada di bundel klien, dan tidak ada konfigurasi apa pun yang akan menyembunyikannya dari pengunjung.',
       ),
       references(
         {
@@ -770,17 +770,17 @@ export const lessons: LessonDraft[] = [
         {
           term: 'secret (rahasia)',
           meaning:
-            'Nilai yang memberi akses kepada pemegangnya, misalnya kata sandi basis data, kunci API, atau kunci penanda tangan token. Yang membedakannya dari konfigurasi biasa, membocorkannya sama dengan memberikan akses itu sendiri, sehingga ia tidak boleh masuk kode sumber, riwayat git, log, atau bundel peramban.',
+            'Nilai yang memberi akses kepada pemegangnya, misalnya password basis data, kunci API, atau signing key untuk token. Yang membedakannya dari konfigurasi biasa, membocorkannya sama dengan memberikan akses itu sendiri, sehingga ia tidak boleh masuk kode sumber, riwayat git, log, atau bundel browser.',
         },
         {
           term: '.env',
           meaning:
-            'Berkas teks berisi pasangan `NAMA=nilai` yang dimuat ke variabel lingkungan saat pengembangan lokal. Berkas ini wajib masuk `.gitignore`. Nilai yang pernah ikut ter-commit terhitung bocor meski commit-nya kemudian dihapus, sebab ia tetap terbaca di riwayat, sehingga yang benar adalah menggantinya, bukan menghapus riwayatnya.',
+            'File teks berisi pasangan `NAMA=nilai` yang dimuat ke environment variable saat pengembangan lokal. File ini wajib masuk `.gitignore`. Nilai yang pernah ikut ter-commit terhitung bocor meski commit-nya kemudian dihapus, sebab ia tetap terbaca di riwayat, sehingga yang benar adalah menggantinya, bukan menghapus riwayatnya.',
         },
         {
           term: '.env.example',
           meaning:
-            'Salinan `.env` yang hanya memuat nama variabelnya dengan nilai kosong atau contoh. Berkas inilah yang ikut masuk version control, supaya orang lain tahu variabel apa saja yang dibutuhkan tanpa ikut menerima nilainya.',
+            'Salinan `.env` yang hanya memuat nama variabelnya dengan nilai kosong atau contoh. File inilah yang ikut masuk version control, supaya orang lain tahu variabel apa saja yang dibutuhkan tanpa ikut menerima nilainya.',
         },
         {
           term: 'secrets manager',
@@ -795,7 +795,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'prefix publik',
           meaning:
-            'Awalan nama yang menandai sebuah variabel boleh ikut terkirim ke peramban, misalnya `NEXT_PUBLIC_` di Next.js dan `VITE_` di Vite. Nilai di balik awalan itu terbaca siapa pun yang membuka bundel, jadi menaruh rahasia di sana sama dengan menerbitkannya.',
+            'Awalan nama yang menandai sebuah variabel boleh ikut terkirim ke browser, misalnya `NEXT_PUBLIC_` di Next.js dan `VITE_` di Vite. Nilai di balik awalan itu terbaca siapa pun yang membuka bundel, jadi menaruh rahasia di sana sama dengan menerbitkannya.',
         },
         {
           term: 'fail fast',
@@ -809,13 +809,13 @@ export const lessons: LessonDraft[] = [
         ['Cara', 'Penilaian'],
         [
           ['Hardcode di source', '**Tidak pernah**'],
-          ['Berkas `.env` di server', 'Bisa diterima kalau izin berkasnya ketat'],
+          ['File `.env` di server', 'Bisa diterima kalau izin file-nya ketat'],
           ['Environment dari platform', 'Baik — disuntikkan saat deploy'],
           ['Secrets manager', '**Terbaik** — audit, rotasi, akses terkontrol'],
         ],
       ),
 
-      h2('Berkas `.env` di server'),
+      h2('File `.env` di server'),
       code(
         'bash',
         `
@@ -830,13 +830,13 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        '`chmod 600` memberi izin baca-tulis **hanya kepada pemiliknya**, dan `chown app:app` memastikan pemiliknya adalah user yang menjalankan aplikasi. Keduanya perlu bersama: izin ketat pada berkas yang pemiliknya salah tetap tidak bisa dibaca aplikasimu, dan pemilik yang benar dengan izin longgar bisa dibaca setiap user lain di server itu — termasuk proses milik aplikasi lain yang menumpang di mesin yang sama.',
+        '`chmod 600` memberi izin baca-tulis **hanya kepada pemiliknya**, dan `chown app:app` memastikan pemiliknya adalah user yang menjalankan aplikasi. Keduanya perlu bersama: izin ketat pada file yang pemiliknya salah tetap tidak bisa dibaca aplikasimu, dan pemilik yang benar dengan izin longgar bisa dibaca setiap user lain di server itu — termasuk proses milik aplikasi lain yang menumpang di mesin yang sama.',
       ),
       p(
-        'Perintah `curl` di bawahnya menguji hal yang **tidak bisa** dijawab izin berkas, yaitu apakah `.env` terjangkau lewat web. Berkas itu berada di akar project, satu tingkat di atas `public/`, jadi document root yang salah membuatnya bisa diunduh siapa pun, terlepas dari `chmod` apa pun yang kamu pasang. Ini kesalahan yang tidak bergejala, sebab aplikasinya berjalan normal, semua halaman terbuka, tidak ada satu pun error di log.',
+        'Perintah `curl` di bawahnya menguji hal yang **tidak bisa** dijawab izin file, yaitu apakah `.env` terjangkau lewat web. File itu berada di akar project, satu tingkat di atas `public/`, jadi document root yang salah membuatnya bisa diunduh siapa pun, terlepas dari `chmod` apa pun yang kamu pasang. Ini kesalahan yang tidak bergejala, sebab aplikasinya berjalan normal, semua halaman terbuka, tidak ada satu pun error di log.',
       ),
       p(
-        'Komentar terakhir menyebut tindakan yang tepat kalau hasilnya `200`, dan ia sengaja tegas: **rotasi seluruh rahasia**. Memperbaiki document root saja tidak cukup — pemindai otomatis menyisir internet mencari `/.env` terus-menerus, jadi berkas yang pernah terbuka harus dianggap sudah terbaca. Ini prinsip yang sama seperti rahasia yang pernah ter-commit ke git.',
+        'Komentar terakhir menyebut tindakan yang tepat kalau hasilnya `200`, dan ia sengaja tegas: **rotasi seluruh rahasia**. Memperbaiki document root saja tidak cukup — pemindai otomatis menyisir internet mencari `/.env` terus-menerus, jadi file yang pernah terbuka harus dianggap sudah terbaca. Ini prinsip yang sama seperti rahasia yang pernah ter-commit ke git.',
       ),
       callout(
         'danger',
@@ -854,12 +854,12 @@ export const lessons: LessonDraft[] = [
         # Fly.io
         fly secrets set DATABASE_URL="postgresql://..."
 
-        # Docker Compose — dari berkas di luar repo
+        # Docker Compose — dari file di luar repo
         docker compose --env-file /etc/app/.env up -d
         `,
       ),
       p(
-        'Ketiganya punya sifat yang sama dan itulah nilainya: rahasianya **disuntikkan saat deploy** oleh platform, bukan disimpan sebagai berkas di dalam project. Tidak ada `.env` yang bisa salah izin, tidak ada berkas yang bisa ikut ter-commit, dan tidak ada yang bisa diunduh lewat web.',
+        'Ketiganya punya sifat yang sama dan itulah nilainya: rahasianya **disuntikkan saat deploy** oleh platform, bukan disimpan sebagai file di dalam project. Tidak ada `.env` yang bisa salah izin, tidak ada file yang bisa ikut ter-commit, dan tidak ada yang bisa diunduh lewat web.',
       ),
       p(
         'Perhatikan dua perintah pertama menyimpan nilainya di sisi penyedia, sehingga sekali disimpan ia tidak bisa dibaca kembali lewat CLI dan hanya bisa diganti. Itu perilaku yang benar, tetapi berarti kamu tetap butuh tempat lain untuk menyimpan salinannya bagi tim. Perhatikan pula baris Docker Compose menunjuk `/etc/app/.env` yang berada **di luar direktori project**, sehingga ia tidak mungkin ikut ter-commit maupun terjangkau document root.',
@@ -910,7 +910,7 @@ export const lessons: LessonDraft[] = [
         'Perulangan `hasil.error.issues` mencetak **setiap** masalah beserta nama variabelnya, bukan berhenti di yang pertama. Orang yang menyiapkan lingkungan baru langsung melihat daftar lengkap apa yang kurang, bukan memperbaiki satu lalu menjalankan lagi untuk menemukan yang berikutnya.',
       ),
       p(
-        '`process.exit(1)` yang menutupnya, dan kode keluar bukan-nol itulah yang membuat sistem deploy tahu prosesnya gagal. Peringatan berikutnya menjelaskan kenapa itu justru hasil yang baik: aplikasi yang **menolak menyala** membuat deploy dibatalkan dan versi lama tetap melayani pengguna. Aplikasi yang menyala dengan `JWT_SECRET` bernilai `undefined` akan menandatangani token yang tidak sah — dan baru ketahuan saat pengguna pertama mencoba masuk, dengan penyebab yang letaknya jauh di belakang.',
+        '`process.exit(1)` yang menutupnya, dan exit code bukan-nol itulah yang membuat sistem deploy tahu prosesnya gagal. Peringatan berikutnya menjelaskan kenapa itu justru hasil yang baik: aplikasi yang **menolak menyala** membuat deploy dibatalkan dan versi lama tetap melayani pengguna. Aplikasi yang menyala dengan `JWT_SECRET` bernilai `undefined` akan menandatangani token yang tidak sah — dan baru ketahuan saat pengguna pertama mencoba masuk, dengan penyebab yang letaknya jauh di belakang.',
       ),
       callout(
         'tip',
@@ -926,7 +926,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: '2. Deploy aplikasi yang menerima keduanya',
-          body: 'Untuk kunci penandatangan: verifikasi dengan kunci lama **dan** baru; tanda tangani dengan yang baru.',
+          body: 'Untuk signing key: verifikasi dengan kunci lama **dan** baru; tanda tangani dengan yang baru.',
         },
         {
           title: '3. Tunggu sampai semua yang lama kedaluwarsa',
@@ -1020,9 +1020,9 @@ export const lessons: LessonDraft[] = [
         ['Tempat', 'Kapan masuk akal', 'Yang harus diwaspadai'],
         [
           [
-            'Berkas `.env` di server',
+            'File `.env` di server',
             'Satu VPS, tim kecil',
-            'Wajib di luar direktori yang dilayani web, wajib git-ignored, izin berkas `600`',
+            'Wajib di luar direktori yang dilayani web, wajib git-ignored, izin file `600`',
           ],
           [
             'Variabel yang disuntik platform',
@@ -1042,7 +1042,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir bukan nasihat berlebihan. Isi sebuah image bisa dibaca tanpa menjalankannya, dan lapisan yang sudah dibuat tetap ada di riwayat image meski berkasnya dihapus pada lapisan berikutnya.',
+        'Baris terakhir bukan nasihat berlebihan. Isi sebuah image bisa dibaca tanpa menjalankannya, dan lapisan yang sudah dibuat tetap ada di riwayat image meski file-nya dihapus pada lapisan berikutnya.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -1086,7 +1086,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Diuji sungguhan dengan git. Berkas konfigurasi berisi kredensial
+        Diuji sungguhan dengan git. File konfigurasi berisi kredensial
         di-commit, lalu dikeluarkan dari repo pada commit berikutnya.
 
           git status sesudah dihapus : (bersih)
@@ -1110,7 +1110,7 @@ export const lessons: LessonDraft[] = [
           - laporan kesalahan ke layanan pemantauan
           - variabel ber-awalan publik yang berisi rahasia
           - argumen perintah (terlihat di ps aux oleh pengguna lain)
-          - berkas .env yang ikut ter-COPY ke dalam image
+          - file .env yang ikut ter-COPY ke dalam image
 
         Yang terakhir ditutup dengan satu baris .dockerignore, dan
         diukur di bab Docker: konteks build turun dari 33,01 MB
@@ -1126,7 +1126,7 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Membaca `process.env` tersebar di banyak berkas',
+            'Membaca `process.env` tersebar di banyak file',
             'Praktis, langsung di tempat pakainya',
             'Variabel yang hilang baru ketahuan saat permintaan pertama, sebagai error yang tidak menyebut namanya',
           ],
@@ -1158,26 +1158,26 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Satu kebiasaan menutup sebagian besar baris di tabel itu sekaligus, yaitu memperlakukan `.env.example` sebagai dokumen yang wajib benar. Berkas itu memuat setiap nama variabel yang dibaca aplikasi, beserta satu baris penjelasan dan nilai contoh yang jelas-jelas palsu. Ketika berkas itu selalu diperbarui bersama kodenya, orang yang menyiapkan lingkungan baru tidak perlu menebak, dan variabel yang lupa dipasang ketahuan sebelum dijalankan, bukan sesudah.',
+        'Satu kebiasaan menutup sebagian besar baris di tabel itu sekaligus, yaitu memperlakukan `.env.example` sebagai dokumen yang wajib benar. File itu memuat setiap nama variabel yang dibaca aplikasi, beserta satu baris penjelasan dan nilai contoh yang jelas-jelas palsu. Ketika file itu selalu diperbarui bersama kodenya, orang yang menyiapkan lingkungan baru tidak perlu menebak, dan variabel yang lupa dipasang ketahuan sebelum dijalankan, bukan sesudah.',
       ),
       references(
         {
           label: 'Config — Store config in the environment',
           href: 'https://12factor.net/config',
           source: 'Twelve-Factor App',
-          note: 'Dasar pemisahan konfigurasi dari kode, termasuk kenapa berkas konfigurasi per-lingkungan bermasalah',
+          note: 'Dasar pemisahan konfigurasi dari kode, termasuk kenapa file konfigurasi per-lingkungan bermasalah',
         },
         {
           label: 'Environment Variables',
           href: 'https://nextjs.org/docs/app/guides/environment-variables',
           source: 'Next.js Docs',
-          note: 'Urutan pemuatan berkas `.env` dan batas tegas antara variabel server dan variabel publik',
+          note: 'Urutan pemuatan file `.env` dan batas tegas antara variabel server dan variabel publik',
         },
         {
           label: 'Using secrets in GitHub Actions',
           href: 'https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets',
           source: 'GitHub Docs',
-          note: 'Cara rahasia diserahkan ke pipeline tanpa ikut tertulis di berkas workflow',
+          note: 'Cara rahasia diserahkan ke pipeline tanpa ikut tertulis di file workflow',
         },
         {
           label: 'Environment Variables',
@@ -1229,17 +1229,17 @@ export const lessons: LessonDraft[] = [
         {
           term: 'TLS',
           meaning:
-            'Singkatan *Transport Layer Security*, protokol yang mengenkripsi lalu lintas antara peramban dan server. Nama lamanya SSL, dan istilah itu masih sering dipakai meski versinya sudah tidak dianjurkan. TLS yang membuat alamat berawalan `https`.',
+            'Singkatan *Transport Layer Security*, protokol yang mengenkripsi lalu lintas antara browser dan server. Nama lamanya SSL, dan istilah itu masih sering dipakai meski versinya sudah tidak dianjurkan. TLS yang membuat alamat berawalan `https`.',
         },
         {
           term: 'sertifikat',
           meaning:
-            'Berkas yang mengikat sebuah nama domain ke kunci kriptografi, ditandatangani pihak yang dipercaya peramban. Berumur pendek dan perlu diperbarui otomatis. Sertifikat kedaluwarsa menghasilkan peringatan besar di peramban yang menghentikan hampir semua pengunjung.',
+            'File yang mengikat sebuah nama domain ke kunci kriptografi, ditandatangani pihak yang dipercaya browser. Berumur pendek dan perlu diperbarui otomatis. Sertifikat kedaluwarsa menghasilkan peringatan besar di browser yang menghentikan hampir semua pengunjung.',
         },
         {
           term: 'HSTS',
           meaning:
-            'Singkatan *HTTP Strict Transport Security*, header yang memberi tahu peramban agar selalu memakai `https` untuk domain ini sampai batas waktu tertentu. Menutup celah pada kunjungan pertama yang masih memakai `http`. Perlu kehati-hatian, sebab nilainya tersimpan di peramban pengunjung dan tidak bisa kamu tarik kembali begitu saja.',
+            'Singkatan *HTTP Strict Transport Security*, header yang memberi tahu browser agar selalu memakai `https` untuk domain ini sampai batas waktu tertentu. Menutup celah pada kunjungan pertama yang masih memakai `http`. Perlu kehati-hatian, sebab nilainya tersimpan di browser pengunjung dan tidak bisa kamu tarik kembali begitu saja.',
         },
       ),
 
@@ -1548,11 +1548,11 @@ export const lessons: LessonDraft[] = [
           - sertifikat diperbarui, prosesnya tidak pernah di-reload,
             sehingga yang disajikan tetap yang lama
           - HSTS dipasang dengan max-age panjang SEBELUM TLS-nya benar,
-            sehingga peramban menolak turun ke http untuk memperbaikinya
+            sehingga browser menolak turun ke http untuk memperbaikinya
         `,
       ),
       p(
-        'Poin terakhir pantas ditegaskan karena akibatnya sulit dibatalkan. HSTS disimpan peramban pengunjung, jadi memasangnya terlalu cepat berarti pengunjung yang sudah menerimanya tidak bisa mengakses situsmu sama sekali sampai TLS-nya benar. Uji dengan `max-age` kecil lebih dulu.',
+        'Poin terakhir pantas ditegaskan karena akibatnya sulit dibatalkan. HSTS disimpan browser pengunjung, jadi memasangnya terlalu cepat berarti pengunjung yang sudah menerimanya tidak bisa mengakses situsmu sama sekali sampai TLS-nya benar. Uji dengan `max-age` kecil lebih dulu.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -1585,7 +1585,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memasang HSTS panjang sebelum TLS benar-benar siap',
             'Katanya harus dipasang',
-            'Peramban menyimpannya. Pengunjung tidak bisa turun ke http untuk memperbaikinya. Uji dengan nilai kecil dulu',
+            'Browser menyimpannya. Pengunjung tidak bisa turun ke http untuk memperbaikinya. Uji dengan nilai kecil dulu',
           ],
           [
             'Memeriksa DNS hanya lewat resolver sendiri',
@@ -1633,14 +1633,14 @@ export const lessons: LessonDraft[] = [
     'Lapisan di depan aplikasi, dan apa yang ia ambil alih.',
     [
       p(
-        'Aplikasi Node atau PHP-FPM jarang menghadap internet langsung. Di depannya ada reverse proxy yang mengambil alih TLS, kompresi, berkas statis, dan pembatasan laju — hal-hal yang tidak perlu dikerjakan aplikasimu.',
+        'Aplikasi Node atau PHP-FPM jarang menghadap internet langsung. Di depannya ada reverse proxy yang mengambil alih TLS, kompresi, file statis, dan pembatasan laju — hal-hal yang tidak perlu dikerjakan aplikasimu.',
       ),
 
       terms(
         {
           term: 'reverse proxy',
           meaning:
-            'Server yang berdiri di depan aplikasimu, menerima permintaan dari internet lalu meneruskannya ke proses aplikasi di belakang. Disebut *reverse* karena kebalikan dari proxy biasa yang mewakili klien. Contohnya Nginx dan Apache. Yang ia kerjakan antara lain menghentikan TLS, menyajikan berkas statis, membatasi laju, dan membagi beban.',
+            'Server yang berdiri di depan aplikasimu, menerima permintaan dari internet lalu meneruskannya ke proses aplikasi di belakang. Disebut *reverse* karena kebalikan dari proxy biasa yang mewakili klien. Contohnya Nginx dan Apache. Yang ia kerjakan antara lain menghentikan TLS, menyajikan file statis, membatasi laju, dan membagi beban.',
         },
         {
           term: 'upstream',
@@ -1684,7 +1684,7 @@ export const lessons: LessonDraft[] = [
         ['Tugas', 'Kenapa di proxy'],
         [
           ['Terminasi TLS', 'Satu tempat mengelola sertifikat'],
-          ['Berkas statis', 'Jauh lebih cepat daripada lewat aplikasi'],
+          ['File statis', 'Jauh lebih cepat daripada lewat aplikasi'],
           ['Kompresi', 'Tidak membebani proses aplikasi'],
           ['Rate limit lapisan pertama', 'Menahan sebelum mencapai aplikasi'],
           ['Batas ukuran body', 'Menolak permintaan raksasa lebih awal'],
@@ -1737,10 +1737,10 @@ export const lessons: LessonDraft[] = [
         'Empat baris `proxy_set_header` bertanda WAJIB adalah bagian yang paling sering terlewat, dan komentarnya menjelaskan akibatnya: tanpa keduanya, aplikasi melihat **semua** permintaan datang dari `127.0.0.1`. Rate limit per IP jadi menghitung seluruh dunia sebagai satu pemanggil, dan log servermu tidak lagi bisa menjawab siapa yang melakukan apa.',
       ),
       p(
-        '`X-Forwarded-Proto $scheme` menutup masalah yang berbeda: proxy menerima HTTPS lalu meneruskannya ke aplikasi lewat HTTP biasa. Tanpa header itu, aplikasi mengira koneksinya tidak aman — sehingga cookie bertanda `Secure` tidak dikirim, dan tautan yang dibangkitkan Laravel atau Next.js memakai skema `http://`.',
+        '`X-Forwarded-Proto $scheme` menutup masalah yang berbeda: proxy menerima HTTPS lalu meneruskannya ke aplikasi lewat HTTP biasa. Tanpa header itu, aplikasi mengira koneksinya tidak aman — sehingga cookie bertanda `Secure` tidak dikirim, dan link yang dibangkitkan Laravel atau Next.js memakai skema `http://`.',
       ),
       p(
-        'Blok `location /_next/static/` menyajikan aset langsung dari Nginx, tanpa menyentuh proses aplikasi sama sekali. `expires 1y` bersama `immutable` aman di sini justru karena Next.js menyisipkan hash isi ke dalam nama berkasnya — berkas dengan nama itu tidak akan pernah berubah isinya, jadi browser boleh menyimpannya selamanya tanpa pernah bertanya lagi.',
+        'Blok `location /_next/static/` menyajikan aset langsung dari Nginx, tanpa menyentuh proses aplikasi sama sekali. `expires 1y` bersama `immutable` aman di sini justru karena Next.js menyisipkan hash isi ke dalam nama file-nya — file dengan nama itu tidak akan pernah berubah isinya, jadi browser boleh menyimpannya selamanya tanpa pernah bertanya lagi.',
       ),
       p(
         "Peringatan berikutnya menutup sisi aplikasinya, dan ia harus dibaca berpasangan dengan header di atas. Karena `X-Forwarded-For` bisa **dipalsukan siapa pun**, aplikasi tidak boleh mempercayai seluruh rantainya. `app.set('trust proxy', 1)` berarti hanya satu proxy terdekat yang dipercaya; dengan `true`, penyerang cukup mengirim IP acak di setiap permintaan untuk melewati rate limit sepenuhnya.",
@@ -1849,7 +1849,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Reverse proxy adalah satu-satunya komponen yang melihat setiap permintaan sebelum aplikasimu melihatnya. Karena itu ia tempat yang tepat untuk TLS, kompresi, pembatasan ukuran badan, dan pengalihan, dan sekaligus sumber satu kelas bug yang sangat khas.',
+        'Reverse proxy adalah satu-satunya komponen yang melihat setiap permintaan sebelum aplikasimu melihatnya. Karena itu ia tempat yang tepat untuk TLS, kompresi, pembatasan ukuran body, dan pengalihan, dan sekaligus sumber satu kelas bug yang sangat khas.',
       ),
       p(
         'Bug itu berawal dari kenyataan sederhana, yaitu aplikasi di belakang proxy tidak lagi melihat pengunjung aslinya.',
@@ -1887,10 +1887,10 @@ export const lessons: LessonDraft[] = [
             -> pengguna login, halaman berikutnya 401, sesinya tidak
                pernah bertahan, dan TIDAK ADA error di log aplikasi
           - pengalihan dibuat ke http://
-            -> peramban dialihkan ke http, proxy mengalihkannya kembali
+            -> browser dialihkan ke http, proxy mengalihkannya kembali
                ke https, dan terjadi perulangan
-          - URL absolut di surel memakai http://
-            -> tautan setel-ulang sandi mengarah ke http
+          - URL absolut di email memakai http://
+            -> link setel-ulang password mengarah ke http
         `,
       ),
       p('Perbaikannya adalah mempercayai header teruskan, dan di sinilah sisi keamanannya masuk.'),
@@ -1935,7 +1935,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        1. 413 yang badannya HTML, bukan JSON
+        1. 413 yang body-nya HTML, bukan JSON
 
            Yang menolak adalah proxy, bukan aplikasimu.
            Bawaan nginx: client_max_body_size 1m
@@ -1943,7 +1943,7 @@ export const lessons: LessonDraft[] = [
            Yang dilihat kode klien (diukur di bab Fondasi backend):
              SyntaxError: Unexpected token '<', "<!doctype "... is not valid JSON
 
-           Pesannya menyebut JSON, penyebabnya ukuran berkas.
+           Pesannya menyebut JSON, penyebabnya ukuran file.
 
         2. 502 Bad Gateway
 
@@ -1999,7 +1999,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Penyeimbang beban menambahkan satu kelas masalah lagi, yaitu keadaan yang disimpan di memori satu instance.',
+        'Load balancer menambahkan satu kelas masalah lagi, yaitu keadaan yang disimpan di memori satu instance.',
       ),
       code(
         'text',
@@ -2012,7 +2012,7 @@ export const lessons: LessonDraft[] = [
           - pembatasan laju tidak berfungsi seperti seharusnya
             -> hitungannya per instance, jadi batas sebenarnya berlipat
                sebanyak jumlah instance
-          - berkas yang baru diunggah kadang tidak ditemukan
+          - file yang baru diunggah kadang tidak ditemukan
             -> disimpan di disk lokal satu instance. Pakai object storage
           - job berkala berjalan beberapa kali
             -> setiap instance menjalankan penjadwalnya sendiri

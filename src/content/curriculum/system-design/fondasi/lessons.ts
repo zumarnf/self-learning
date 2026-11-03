@@ -94,7 +94,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Aplikasi yang jalan dan aplikasi yang tetap jalan'),
       p(
-        'Bayangkan aplikasi blog yang kamu bangun sepanjang kurikulum ini sudah dirilis. Satu server virtual kecil menjalankan Express, PostgreSQL berada di server yang sama, berkas gambar disimpan di disk lokal, dan Nginx berdiri di depan sebagai reverse proxy seperti yang dibahas di sub-bab [reverse proxy](/kelas/deployment/fondasi-deployment/reverse-proxy).',
+        'Bayangkan aplikasi blog yang kamu bangun sepanjang kurikulum ini sudah dirilis. Satu server virtual kecil menjalankan Express, PostgreSQL berada di server yang sama, file gambar disimpan di disk lokal, dan Nginx berdiri di depan sebagai reverse proxy seperti yang dibahas di sub-bab [reverse proxy](/kelas/deployment/fondasi-deployment/reverse-proxy).',
       ),
       p(
         'Dengan lima puluh pembaca per hari, susunan ini sempurna. Ia murah, mudah dipahami, mudah di-debug, dan tidak punya satu pun bagian yang tidak kamu mengerti. Tidak ada alasan membuatnya lebih rumit.',
@@ -133,10 +133,10 @@ export const lessons: LessonDraft[] = [
             'Jutaan per hari',
             'Database sebagai satu-satunya penulis',
             'Semua tulisan tetap harus melewati satu mesin',
-            'Replika baca, lalu sharding sebagai jalan terakhir',
+            'Read replica, lalu sharding sebagai jalan terakhir',
           ],
           [
-            'Berkas gambar ikut membesar',
+            'File gambar ikut membesar',
             'Disk lokal dan bandwidth server',
             'Gambar jauh lebih besar daripada HTML dan JSON',
             'Object storage dan CDN',
@@ -186,7 +186,7 @@ export const lessons: LessonDraft[] = [
           [
             '**Ketersediaan**',
             'Berapa besar bagian waktu sistem benar-benar melayani?',
-            'Persen, ditulis sebagai angka sembilan',
+            'Persen, misalnya 99,9 persen',
             'Sub-bab 1.6',
           ],
         ],
@@ -208,7 +208,7 @@ export const lessons: LessonDraft[] = [
             'Data bisa basi, dan ada satu lagi bagian yang bisa rusak',
           ],
           [
-            'Replika baca',
+            'Read replica',
             'Kapasitas baca bertambah',
             'Replika bisa tertinggal, sehingga pengguna bisa tidak melihat tulisannya sendiri',
           ],
@@ -256,12 +256,12 @@ export const lessons: LessonDraft[] = [
       ol(
         'Satu server menjalankan semuanya, dengan index yang benar dan query yang sudah diperiksa',
         'Database dipisahkan ke mesinnya sendiri, sehingga keduanya tidak berebut memori',
-        'Mesin dinaikkan kelasnya, karena ini langkah termurah yang tidak menyentuh kode sama sekali',
+        'Mesin diperbesar, karena ini langkah termurah yang tidak menyentuh kode sama sekali',
         'Aset statis dan gambar dipindahkan ke object storage dan CDN',
         'Cache dipasang untuk data yang sering dibaca dan jarang berubah',
         'Beberapa mesin aplikasi dijalankan di belakang load balancer',
         'Pekerjaan berat dipindahkan ke antrean dan worker',
-        'Replika baca ditambahkan ketika bacanya jauh lebih banyak daripada tulisnya',
+        'Read replica ditambahkan ketika bacanya jauh lebih banyak daripada tulisnya',
         'Sharding dilakukan hanya ketika tulisnya sendiri sudah tidak muat di satu mesin',
       ),
       p(
@@ -341,7 +341,7 @@ export const lessons: LessonDraft[] = [
 
         Halaman itu TIDAK lambat. Yang diukur berikutnya:
           CPU 4, swap 0, memori tersisa ~1,1 GB
-          Next menjalankan 3 worker, ditambah basis data, peramban,
+          Next menjalankan 3 worker, ditambah basis data, browser,
           dan editor yang sudah berjalan
           load average saat gagal: 12,84 pada mesin 4 CPU
 
@@ -373,7 +373,7 @@ export const lessons: LessonDraft[] = [
             satu proses menampung lebih dari yang muat
 
           Error: EMFILE: too many open files
-            batas deskriptor berkas per proses terlampaui
+            batas deskriptor file per proses terlampaui
 
         YANG TIDAK BERUPA ERROR, dan justru lebih sering:
 
@@ -567,7 +567,7 @@ export const lessons: LessonDraft[] = [
         'Kebutuhan fungsional ditulis pendek dan konkret. Tiga sampai lima butir sudah cukup untuk sebuah desain awal, karena tujuannya menyepakati inti, bukan mencatat setiap tombol.',
       ),
       p(
-        'Ambil contoh layanan pemendek alamat, yang akan dipakai lagi sebagai studi kasus di sub-bab [studi kasus pemendek URL](/kelas/system-design/keandalan-studi-kasus/studi-kasus-pemendek-url).',
+        'Ambil contoh layanan URL shortener, yang akan dipakai lagi sebagai studi kasus di sub-bab [studi kasus URL shortener](/kelas/system-design/keandalan-studi-kasus/studi-kasus-pemendek-url).',
       ),
       code(
         'text',
@@ -616,7 +616,7 @@ export const lessons: LessonDraft[] = [
           [
             'Konsistensi',
             'Apakah pembaca harus langsung melihat tulisan terbaru?',
-            'Menentukan boleh tidaknya memakai replika baca dan cache',
+            'Menentukan boleh tidaknya memakai read replica dan cache',
           ],
           [
             'Durabilitas',
@@ -631,7 +631,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris konsistensi layak diperhatikan tersendiri karena ia paling sering dijawab dengan refleks. Refleksnya adalah menjawab "tentu harus langsung terlihat", padahal jawaban itu menutup pintu bagi cache dan replika baca sekaligus, dan keduanya adalah dua cara termurah menambah kapasitas.',
+        'Baris konsistensi layak diperhatikan tersendiri karena ia paling sering dijawab dengan refleks. Refleksnya adalah menjawab "tentu harus langsung terlihat", padahal jawaban itu menutup pintu bagi cache dan read replica sekaligus, dan keduanya adalah dua cara termurah menambah kapasitas.',
       ),
       p(
         'Yang benar adalah menjawabnya **per data, bukan per sistem**. Saldo dompet harus konsisten kuat karena kesalahan di situ berarti uang. Jumlah pembaca sebuah tulisan sama sekali tidak perlu, karena tidak ada yang dirugikan bila angkanya tertinggal sepuluh detik.',
@@ -709,7 +709,7 @@ export const lessons: LessonDraft[] = [
           [
             '100:1 atau lebih',
             'Blog, berita, katalog produk',
-            'Cache dan CDN memberi hasil terbesar, replika baca sangat efektif',
+            'Cache dan CDN memberi hasil terbesar, read replica sangat efektif',
           ],
           ['10:1', 'Media sosial, forum', 'Cache tetap berguna, susunan linimasa perlu dipikirkan'],
           [
@@ -818,7 +818,7 @@ export const lessons: LessonDraft[] = [
         "Rata-rata di bawah 200 ms"      -> menyembunyikan ekor
         "p95 di bawah 200 ms"            -> bisa diuji
         "p99 di bawah 500 ms untuk
-         pencarian, diukur dari peramban
+         pencarian, diukur dari browser
          pengguna di Indonesia"          -> bisa diuji DAN bisa dirancang
 
         Kenapa bentuk terakhir penting, dihitung dari angka yang diukur:
@@ -891,7 +891,7 @@ export const lessons: LessonDraft[] = [
         Pertanyaannya bukan "berapa data sekarang" melainkan
         "berapa dalam tiga tahun".
 
-        Dihitung untuk satu contoh pemendek alamat:
+        Dihitung untuk satu contoh URL shortener:
           per baris ~283 byte (kode 7 + url 200 + id 8 + waktu 8 + overhead 60)
 
            1 tahun @ 100 juta/hari ->  10,3 TB
@@ -964,7 +964,7 @@ export const lessons: LessonDraft[] = [
           label: 'PostgreSQL: Transaction Isolation',
           href: 'https://www.postgresql.org/docs/current/transaction-iso.html',
           source: 'PostgreSQL',
-          note: 'Bentuk konkret konsistensi kuat pada satu database tunggal.',
+          note: 'Bentuk konkret strong consistency pada satu database tunggal.',
         },
         {
           label: 'Consistency in Cassandra',
@@ -982,7 +982,7 @@ export const lessons: LessonDraft[] = [
     'Urutan kerja yang mencegah desain berhenti di gambar atau tersesat di detail.',
     [
       p(
-        'Dua daftar kebutuhan di sub-bab sebelumnya adalah bahan bakunya. Sub-bab ini membahas urutan mengolahnya. Tanpa urutan, percakapan desain punya dua cara gagal yang sama seringnya. Cara pertama, ia berhenti pada gambar kotak dan panah yang terlihat rapi tetapi tidak menjawab satu pun pertanyaan sulit. Cara kedua, ia langsung menyelam ke satu detail kecil dan tidak pernah muncul lagi, sehingga bagian sistem yang lain tidak pernah dibahas.',
+        'Dua daftar kebutuhan di sub-bab sebelumnya adalah bahan bakunya. Sub-bab ini membahas urutan mengolahnya. Tanpa urutan, percakapan desain punya dua cara gagal yang sama seringnya. Cara pertama, ia berhenti pada gambar kotak dan panah yang terlihat rapi tetapi tidak menjawab satu pun pertanyaan sulit. Cara kedua, ia langsung melakukan deep dive pada satu detail kecil dan tidak pernah muncul lagi, sehingga bagian sistem yang lain tidak pernah dibahas.',
       ),
       p(
         'Empat langkah berikut membagi perhatian secara sengaja. Langkah pertama dan terakhir sengaja pendek, sedangkan dua langkah di tengah mendapat porsi terbesar. Pembagian itu bukan selera, melainkan cerminan tempat kesalahan biasanya lahir.',
@@ -1002,12 +1002,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'deep dive',
           meaning:
-            'Membahas satu komponen secara rinci, termasuk struktur datanya, alur kegagalannya, dan pilihan yang ditolak. Menyelam dilakukan pada dua atau tiga komponen saja, yaitu yang paling sulit atau paling menentukan, bukan pada semuanya.',
+            'Membahas satu komponen secara rinci, termasuk struktur datanya, alur kegagalannya, dan pilihan yang ditolak. Dibaca "dip daiv". Deep dive dilakukan pada dua atau tiga komponen saja, yaitu yang paling sulit atau paling menentukan, bukan pada semuanya.',
         },
         {
           term: 'API contract',
           meaning:
-            'Kesepakatan tentang bentuk permintaan dan respons sebuah endpoint, yaitu method, alamat, parameter, bentuk badan, dan kode status. Sudah dibahas tuntas di bab [desain API](/kelas/backend-intermediate/desain-api), dan di sini ia dipakai sebagai alat komunikasi antar-komponen, bukan sebagai tujuan.',
+            'Kesepakatan tentang bentuk permintaan dan respons sebuah endpoint, yaitu method, alamat, parameter, bentuk body, dan kode status. Sudah dibahas tuntas di bab [desain API](/kelas/backend-intermediate/desain-api), dan di sini ia dipakai sebagai alat komunikasi antar-komponen, bukan sebagai tujuan.',
         },
         {
           term: 'data model',
@@ -1038,10 +1038,10 @@ export const lessons: LessonDraft[] = [
             'Satu diagram berlabel, beberapa endpoint inti, skema entitas utama',
           ],
           [
-            '3. Menyelam',
+            '3. Deep dive',
             'Membahas dua sampai tiga komponen tersulit secara rinci',
             'Sekitar 35 persen',
-            'Perbandingan pilihan, keputusan beserta alasannya, penanganan kasus tepi',
+            'Perbandingan pilihan, keputusan beserta alasannya, penanganan edge case',
           ],
           [
             '4. Tutup',
@@ -1096,7 +1096,7 @@ export const lessons: LessonDraft[] = [
           |
           | TCP
           v
-        PostgreSQL (leader)  --replikasi-->  PostgreSQL (replika baca)
+        PostgreSQL (leader)  --replikasi-->  PostgreSQL (read replica)
         `,
         {
           caption:
@@ -1139,10 +1139,10 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Sebelum melanjutkan ke langkah tiga, berhenti sejenak dan pastikan arah ini disepakati. Menyelam ke komponen yang ternyata tidak dibutuhkan adalah cara paling rapi membuang waktu.',
+        'Sebelum melanjutkan ke langkah tiga, berhenti sejenak dan pastikan arah ini disepakati. Deep dive ke komponen yang ternyata tidak dibutuhkan adalah cara paling rapi membuang waktu.',
       ),
 
-      h2('Langkah tiga, menyelam pada yang benar'),
+      h2('Langkah tiga, deep dive pada bagian yang tepat'),
       p(
         'Langkah tiga adalah bagian yang paling menentukan mutu sebuah desain, dan langkah tiga pula yang paling sering salah sasaran. Pilih komponen yang memenuhi salah satu dari tiga sifat berikut.',
       ),
@@ -1152,10 +1152,10 @@ export const lessons: LessonDraft[] = [
         '**Paling khas**, yaitu bagian yang membuat sistem ini berbeda dari contoh buku teks',
       ),
       p(
-        'Sebaliknya, jangan menyelam pada bagian yang jawabannya sudah standar. Cara memasang Nginx di depan tiga server aplikasi bukan bahan yang layak menghabiskan sepertiga waktu desain, karena tidak ada keputusan berarti yang diambil di situ.',
+        'Sebaliknya, jangan melakukan deep dive pada bagian yang jawabannya sudah standar. Cara memasang Nginx di depan tiga server aplikasi bukan bahan yang layak menghabiskan sepertiga waktu desain, karena tidak ada keputusan berarti yang diambil di situ.',
       ),
       p(
-        'Bentuk menyelam yang baik selalu punya empat bagian, dan bagian keduanya yang paling sering hilang.',
+        'Deep dive yang baik selalu punya empat bagian, dan bagian keduanya yang paling sering hilang.',
       ),
       steps(
         {
@@ -1235,7 +1235,7 @@ export const lessons: LessonDraft[] = [
           ['2', 'Panah tanpa label', 'Pembaca menebak mana yang sinkron', 'Beri label tiap panah'],
           [
             '3',
-            'Menyelam pada semua komponen',
+            'Deep dive pada semua komponen',
             'Semuanya dangkal, tidak ada yang tuntas',
             'Pilih dua sampai tiga saja',
           ],
@@ -1302,7 +1302,7 @@ export const lessons: LessonDraft[] = [
 
         Angka-angka itu langsung memutuskan beberapa hal:
           34.722 QPS baca  -> satu basis data tidak cukup; butuh cache
-                              atau replika baca
+                              atau read replica
           103,3 TB         -> satu mesin tidak cukup; butuh sharding
           1.157 QPS tulis  -> masih mungkin satu primary
         `,
@@ -1376,7 +1376,7 @@ export const lessons: LessonDraft[] = [
         'text',
         `
         Estimasi kasar memang KASAR. Yang dicari bukan angka yang
-        tepat melainkan URUTAN BESARANNYA.
+        tepat melainkan ORDE BESARANNYA.
 
           "sekitar 1.000 QPS"     -> satu mesin mungkin cukup
           "sekitar 100.000 QPS"   -> jelas tidak cukup
@@ -1434,7 +1434,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menghitung estimasi sampai ke digit terakhir',
             'Biar akurat',
-            'Yang dicari urutan besarannya. 1.157 melawan 1.200 QPS tidak mengubah satu pun keputusan',
+            'Yang dicari orde besarannya. 1.157 melawan 1.200 QPS tidak mengubah satu pun keputusan',
           ],
           [
             'Tidak menulis asumsi di sebelah angkanya',
@@ -1481,18 +1481,28 @@ export const lessons: LessonDraft[] = [
 
   written(
     'estimasi-kasar',
-    'Estimasi di Balik Amplop',
-    21,
+    'Estimasi Kasar',
+    22,
     'Mengubah jumlah pengguna menjadi QPS, penyimpanan, bandwidth, dan jumlah mesin.',
     [
       p(
         'Ini sub-bab yang paling praktis di seluruh kategori. Isinya aritmetika sederhana yang bisa dikerjakan tanpa kalkulator, dan hasilnya menentukan hampir semua keputusan sesudahnya. Tanpa angka, setiap komponen terlihat sama-sama perlu. Dengan angka, sebagian besar komponen ternyata belum perlu.',
       ),
       p(
-        'Namanya estimasi di balik amplop karena secara harfiah bisa dikerjakan di balik amplop surat. Targetnya bukan ketepatan, melainkan **urutan besaran**. Meleset dua kali lipat itu bagus sekali. Meleset sepuluh kali lipat masih berguna. Yang berbahaya adalah tidak menghitung sama sekali, karena tebakan tanpa perhitungan bisa meleset seribu kali lipat tanpa ada yang menyadarinya.',
+        'Di buku dan wawancara system design, cara ini disebut **back-of-the-envelope estimation**. Namanya diambil dari kebiasaan menulis hitungan singkat di balik amplop bekas, karena hitungannya memang cukup kecil untuk kertas seadanya. Sehari-hari kita cukup menyebutnya estimasi kasar. Targetnya bukan ketepatan, melainkan **orde besaran**, yaitu apakah angkanya puluhan, ribuan, atau jutaan. Meleset dua kali lipat itu bagus sekali. Meleset sepuluh kali lipat masih berguna. Yang berbahaya adalah tidak menghitung sama sekali, karena tebakan tanpa perhitungan bisa meleset seribu kali lipat tanpa ada yang menyadarinya.',
       ),
 
       terms(
+        {
+          term: 'back-of-the-envelope estimation (estimasi kasar)',
+          meaning:
+            'Perkiraan cepat memakai angka bulat dan beberapa asumsi yang ditulis terbuka, untuk mengetahui kira-kira seberapa besar kebutuhan sebuah sistem. Dibaca "bek-of-de-envelop estimeisyen". Namanya diambil dari kebiasaan menulis hitungan singkat di balik amplop bekas. Istilah ini sering muncul di buku dan wawancara system design, jadi kenali nama Inggrisnya walaupun sehari-hari cukup disebut estimasi kasar.',
+        },
+        {
+          term: 'order of magnitude (orde besaran)',
+          meaning:
+            'Tingkatan besar sebuah angka bila dihitung dalam kelipatan sepuluh. Dibaca "order of magnitud". Seratus dan dua ratus berada di orde yang sama, sedangkan seratus dan sepuluh ribu berbeda dua orde. Pada estimasi kasar yang dijaga adalah ordenya. Hasil 1.157 QPS dan 1.200 QPS dianggap sama, tetapi 1.000 QPS dan 100.000 QPS menuntut rancangan yang sama sekali berbeda.',
+        },
         {
           term: 'QPS (queries per second)',
           meaning:
@@ -1588,7 +1598,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan hasilnya, dan perhatikan betapa kecilnya. Seratus empat puluh permintaan baca per detik adalah beban yang dilayani **satu** server Express sederhana dengan santai, dan tulisannya kurang dari satu per detik. Aplikasi dengan dua ratus ribu pengguna aktif harian ini tidak membutuhkan sharding, tidak membutuhkan antrean, dan kemungkinan besar belum membutuhkan replika baca.',
+        'Perhatikan hasilnya, dan perhatikan betapa kecilnya. Seratus empat puluh permintaan baca per detik adalah beban yang dilayani **satu** server Express sederhana dengan santai, dan tulisannya kurang dari satu per detik. Aplikasi dengan dua ratus ribu pengguna aktif harian ini tidak membutuhkan sharding, tidak membutuhkan antrean, dan kemungkinan besar belum membutuhkan read replica.',
       ),
       p(
         'Perhitungan lima baris tadi baru saja menghemat berbulan-bulan pekerjaan yang tidak perlu. Itulah gunanya estimasi.',
@@ -1651,7 +1661,7 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'warning',
-        'Berkas media mengubah semuanya',
+        'File media mengubah semuanya',
         'Teks itu kecil dan media itu besar. Satu foto berukuran 500 KB setara dengan lima ratus komentar. Kalau tiap pengguna mengunggah satu foto per hari, kebutuhan penyimpanannya melonjak ratusan kali lipat dan jawabannya berpindah dari database ke object storage serta CDN. Selalu hitung media secara terpisah dari teks.',
       ),
 
@@ -1779,7 +1789,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Estimasi di balik amplop bukan menebak melainkan menghitung dari beberapa angka yang diketahui, dengan asumsi yang ditulis terbuka. Yang dicari bukan ketepatan melainkan urutan besarannya.',
+        'Estimasi kasar bukan menebak melainkan menghitung dari beberapa angka yang diketahui, dengan asumsi yang ditulis terbuka. Yang dicari bukan ketepatan melainkan orde besarannya.',
       ),
       code(
         'text',
@@ -1802,7 +1812,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Dihitung sungguhan untuk satu contoh pemendek alamat:
+        Dihitung sungguhan untuk satu contoh URL shortener:
 
           per baris:
               7 byte  kode pendek
@@ -1868,13 +1878,13 @@ export const lessons: LessonDraft[] = [
 
         Untuk PostgreSQL dengan I/O sungguhan, angkanya jauh lebih
         kecil. Yang penting bukan angkanya melainkan bahwa keduanya
-        berada di urutan besaran yang berbeda.
+        berada di orde besaran yang berbeda.
         `,
       ),
 
       h2('Saat error-nya muncul'),
       p(
-        'Kesalahan estimasi jarang berupa angka yang meleset sedikit. Yang merusak adalah meleset satu urutan besaran, dan penyebabnya biasanya satu dari beberapa pola.',
+        'Kesalahan estimasi jarang berupa angka yang meleset sedikit. Yang merusak adalah meleset satu orde besaran, dan penyebabnya biasanya satu dari beberapa pola.',
       ),
       code(
         'text',
@@ -1960,7 +1970,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menghitung sampai digit terakhir',
             'Biar akurat',
-            'Yang dicari urutan besarannya. Ketelitian di bawah itu tidak mengubah satu pun keputusan',
+            'Yang dicari orde besarannya. Ketelitian di bawah itu tidak mengubah satu pun keputusan',
           ],
           [
             'Tidak menulis asumsinya',
@@ -2058,7 +2068,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Tabel angkanya'),
       p(
-        'Angka di bawah adalah urutan besaran yang lazim dipakai di industri. Nilai persisnya berbeda antar perangkat keras, dan itu tidak mengapa karena yang dipakai adalah perbandingannya.',
+        'Angka di bawah adalah orde besaran yang lazim dipakai di industri. Nilai persisnya berbeda antar perangkat keras, dan itu tidak mengapa karena yang dipakai adalah perbandingannya.',
       ),
       table(
         ['Operasi', 'Waktu', 'Setara dengan'],
@@ -2213,7 +2223,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Angka latensi yang beredar di internet berasal dari perangkat keras tahun tertentu dan berubah seiring waktu. Yang tidak berubah adalah **urutan besarannya**, dan itu bisa diukur sendiri dalam belasan menit.',
+        'Angka latensi yang beredar di internet berasal dari perangkat keras tahun tertentu dan berubah seiring waktu. Yang tidak berubah adalah **orde besarannya**, dan itu bisa diukur sendiri dalam belasan menit.',
       ),
       code(
         'text',
@@ -2362,12 +2372,12 @@ export const lessons: LessonDraft[] = [
 
         Bila satu permintaan halaman memanggil 10 layanan dan
         masing-masing p99-nya 1%, peluang SETIDAKNYA SATU di antaranya
-        kena ekor adalah:
+        terkena tail latency adalah:
 
           1 - 0,99^10 = 9,6%
 
         Artinya hampir 1 dari 10 permintaan halaman akan merasakan
-        latensi ekor, meski tiap layanannya hanya 1%. Inilah kenapa
+        tail latency, meski tiap layanannya hanya 1%. Inilah kenapa
         mengurangi JUMLAH panggilan sering lebih berpengaruh daripada
         mempercepat masing-masing.
         `,
@@ -2388,7 +2398,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mengukur tanpa pemanasan',
             'Kodenya kan sama',
-            'Pengukuran pertama menyertakan kompilasi JIT dan cache dingin. Bisa puluhan kali lebih lambat',
+            'Pengukuran pertama menyertakan kompilasi JIT dan cold cache. Bisa puluhan kali lebih lambat',
           ],
           [
             'Memakai rata-rata',
@@ -2446,7 +2456,7 @@ export const lessons: LessonDraft[] = [
 
   written(
     'ketersediaan-dan-sla',
-    'Ketersediaan dan Angka Sembilan',
+    'Ketersediaan dan SLA',
     19,
     'Menerjemahkan persen menjadi menit, dan menghitung ketersediaan rantai layanan.',
     [
@@ -2464,9 +2474,9 @@ export const lessons: LessonDraft[] = [
             'Bagian waktu ketika sistem benar-benar melayani permintaan dengan benar, dinyatakan dalam persen. Dibaca "aveilabiliti". Perhatikan frasa "dengan benar", karena sistem yang menjawab dengan kode 500 pada setiap permintaan tetap dihitung sebagai tidak tersedia sekalipun prosesnya hidup.',
         },
         {
-          term: 'nines (angka sembilan)',
+          term: 'nines',
           meaning:
-            'Cara menyebut tingkat ketersediaan dengan menghitung digit sembilan. Dua sembilan berarti 99 persen, tiga sembilan berarti 99,9 persen, empat sembilan berarti 99,99 persen. Setiap tambahan satu sembilan mengurangi waktu mati menjadi sepersepuluhnya, dan biasanya melipatgandakan biayanya.',
+            'Cara menyebut tingkat ketersediaan dengan menghitung digit sembilan. Dibaca "nains". Dua sembilan berarti 99 persen, tiga sembilan berarti 99,9 persen, empat sembilan berarti 99,99 persen. Setiap tambahan satu sembilan mengurangi waktu mati menjadi sepersepuluhnya, dan biasanya melipatgandakan biayanya.',
         },
         {
           term: 'downtime',
@@ -2514,7 +2524,7 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'tip',
-        'Pilih angka sembilan yang bisa dibayar, bukan yang terdengar bagus',
+        'Pilih target ketersediaan yang sanggup dibayar, bukan yang terdengar bagus',
         'Bagi sebagian besar aplikasi, 99,9 persen adalah target yang jujur dan bisa dicapai dengan susunan yang wajar. Naik ke 99,99 persen biasanya berarti melipatgandakan seluruh critical path dan menyiapkan pemulihan otomatis, dan pertanyaan yang sebenarnya adalah apakah tiga puluh sembilan menit tambahan per bulan itu bernilai sebesar biayanya.',
       ),
 
@@ -2601,7 +2611,7 @@ export const lessons: LessonDraft[] = [
         'Dua server di rak yang sama akan mati bersamaan ketika listrik raknya padam. Tiga replika yang menerima versi cacat yang sama akan rusak bersamaan dalam hitungan menit. Sertifikat yang kedaluwarsa mematikan seluruh armada sekaligus. Pada kasus seperti itu, perhitungan di atas sama sekali tidak berlaku, dan redundansi hanya membuatmu merasa aman tanpa benar-benar aman.',
       ),
 
-      h2('Tidak semua bagian butuh angka sembilan yang sama'),
+      h2('Tidak semua bagian butuh target ketersediaan yang sama'),
       p(
         'Menetapkan satu target ketersediaan untuk seluruh sistem adalah cara cepat membuat biayanya membengkak. Yang benar adalah menetapkannya per fungsi, sesuai akibat kalau fungsi itu mati.',
       ),
@@ -2740,7 +2750,7 @@ export const lessons: LessonDraft[] = [
 
         Pertanyaan yang menentukan artinya:
           - diukur dari mana? dari dalam pusat data, atau dari
-            peramban pengguna?
+            browser pengguna?
           - apa yang dihitung "mati"? hanya 5xx, atau termasuk
             permintaan yang lebih lambat dari 3 detik?
           - dihitung per permintaan, atau per menit?
@@ -3164,7 +3174,7 @@ export const lessons: LessonDraft[] = [
         `
         PILIHAN YANG DIPERTIMBANGKAN
 
-        A. Menambah replika baca
+        A. Menambah read replica
            + tidak mengubah kode aplikasi
            - read-after-write menjadi tidak terjamin
            Diukur: saat beban tulis besar, replika tertinggal 11 MB

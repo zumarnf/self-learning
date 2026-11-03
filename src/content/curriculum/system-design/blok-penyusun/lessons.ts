@@ -51,7 +51,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'object storage',
           meaning:
-            'Layanan penyimpanan berkas yang diakses lewat HTTP, bukan lewat sistem berkas. Contohnya S3 dan padanannya. Dibaca "objek storij". Bedanya dengan disk lokal, object storage tidak terikat pada satu mesin, sehingga berkas tetap ada ketika servernya diganti dan bisa dilayani banyak mesin sekaligus.',
+            'Layanan penyimpanan file yang diakses lewat HTTP, bukan lewat file system. Contohnya S3 dan padanannya. Dibaca "objek storij". Bedanya dengan disk lokal, object storage tidak terikat pada satu mesin, sehingga file tetap ada ketika servernya diganti dan bisa dilayani banyak mesin sekaligus.',
         },
         {
           term: 'scaling trigger',
@@ -61,7 +61,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'critical path',
           meaning:
-            'Rangkaian komponen yang harus hidup agar sebuah permintaan bisa dilayani. Semakin pendek critical path sebuah fungsi, semakin tinggi ketersediaan yang bisa dicapainya, sesuai perkalian di sub-bab [ketersediaan dan angka sembilan](/kelas/system-design/fondasi-sistem/ketersediaan-dan-sla).',
+            'Rangkaian komponen yang harus hidup agar sebuah permintaan bisa dilayani. Semakin pendek critical path sebuah fungsi, semakin tinggi ketersediaan yang bisa dicapainya, sesuai perkalian di sub-bab [ketersediaan dan SLA](/kelas/system-design/fondasi-sistem/ketersediaan-dan-sla).',
         },
       ),
 
@@ -100,7 +100,7 @@ export const lessons: LessonDraft[] = [
         'Selama database berada di mesin yang sama, masalah N+1 query terasa ringan. Begitu ia dipisah, seratus query kecil berubah menjadi seratus perjalanan jaringan. Kalau kamu belum memeriksanya, sub-bab [masalah N+1](/kelas/backend-intermediate/laravel-intermediate/n-plus-one) adalah tempat yang tepat sebelum melangkah lebih jauh.',
       ),
 
-      h2('Langkah dua, naikkan kelas mesinnya'),
+      h2('Langkah dua, perbesar mesinnya'),
       p(
         'Sebelum menambah mesin, perbesar dulu mesin yang ada. Langkah ini sering dilewati karena terdengar tidak keren, padahal ia adalah satu-satunya langkah penskalaan yang **tidak menyentuh kode sama sekali** dan tidak menambah satu pun bagian baru yang bisa rusak.',
       ),
@@ -112,17 +112,17 @@ export const lessons: LessonDraft[] = [
         [
           ['Nol perubahan kode', 'Ada langit-langitnya'],
           ['Nol kerumitan tambahan', 'Harga naik lebih cepat daripada kapasitas'],
-          ['Konsistensi kuat tetap gratis', 'Tetap satu titik kegagalan'],
+          ['Strong consistency tetap gratis', 'Tetap satu titik kegagalan'],
           ['Bisa dilakukan hari ini juga', 'Biasanya perlu restart'],
         ],
       ),
 
-      h2('Langkah tiga, pindahkan berkas ke object storage dan CDN'),
+      h2('Langkah tiga, pindahkan file ke object storage dan CDN'),
       p(
-        'Berkas media adalah beban yang paling salah tempat bila disimpan di disk server aplikasi. Ia besar, ia jarang berubah, dan ia tidak butuh logika apa pun untuk disajikan. Ketiga sifat itu membuatnya sempurna untuk dipindahkan.',
+        'File media adalah beban yang paling salah tempat bila disimpan di disk server aplikasi. Ia besar, ia jarang berubah, dan ia tidak butuh logika apa pun untuk disajikan. Ketiga sifat itu membuatnya sempurna untuk dipindahkan.',
       ),
       p(
-        'Memindahkannya menyelesaikan tiga masalah sekaligus. Bandwidth server aplikasi menjadi lega, disk tidak lagi menjadi alasan servernya tidak bisa diganti, dan pengguna di daerah jauh mendapat berkas dari tempat yang lebih dekat.',
+        'Memindahkannya menyelesaikan tiga masalah sekaligus. Bandwidth server aplikasi menjadi lega, disk tidak lagi menjadi alasan servernya tidak bisa diganti, dan pengguna di daerah jauh mendapat file dari tempat yang lebih dekat.',
       ),
       p(
         'Perhitungan bandwidth di sub-bab [estimasi kasar](/kelas/system-design/fondasi-sistem/estimasi-kasar) adalah cara tercepat mengetahui apakah langkah ini mendesak. Begitu bandwidth keluar melewati beberapa ratus megabit per detik, langkah ini bukan lagi pilihan.',
@@ -155,12 +155,12 @@ export const lessons: LessonDraft[] = [
         'Manfaat yang kurang terlihat namun sama pentingnya adalah **peredam lonjakan**. Ketika sepuluh ribu unggahan datang bersamaan, antrean menampungnya dan worker mengerjakannya sesuai kecepatannya sendiri. Tanpa antrean, sepuluh ribu unggahan itu akan mencoba dikerjakan serentak dan menjatuhkan seluruh sistem.',
       ),
 
-      h2('Langkah tujuh, tambahkan replika baca'),
+      h2('Langkah tujuh, tambahkan read replica'),
       p(
-        'Ketika cache sudah dipasang dan bacanya masih terlalu banyak, replika baca adalah langkah berikutnya. Semua penulisan tetap menuju satu mesin utama, sedangkan pembacaan bisa dibagi ke beberapa salinan.',
+        'Ketika cache sudah dipasang dan bacanya masih terlalu banyak, read replica adalah langkah berikutnya. Semua penulisan tetap menuju satu mesin utama, sedangkan pembacaan bisa dibagi ke beberapa salinan.',
       ),
       p(
-        'Harga yang dibayar adalah replication lag, yaitu replika bisa tertinggal beberapa milidetik sampai beberapa detik dari mesin utama. Akibatnya nyata dan sering mengejutkan, yaitu pengguna yang baru saja menulis komentar bisa tidak melihat komentarnya sendiri ketika halaman dimuat ulang. Cara menanganinya dibahas di sub-bab [replikasi dan replika baca](/kelas/system-design/skala-data/replikasi).',
+        'Harga yang dibayar adalah replication lag, yaitu replika bisa tertinggal beberapa milidetik sampai beberapa detik dari mesin utama. Akibatnya nyata dan sering mengejutkan, yaitu pengguna yang baru saja menulis komentar bisa tidak melihat komentarnya sendiri ketika halaman dimuat ulang. Cara menanganinya dibahas di sub-bab [replikasi dan read replica](/kelas/system-design/skala-data/replikasi).',
       ),
 
       h2('Langkah delapan, sharding'),
@@ -217,7 +217,7 @@ export const lessons: LessonDraft[] = [
             'Ada pekerjaan lama di jalur permintaan',
             'Hasil tidak seketika, harus idempoten',
           ],
-          ['7', 'Replika baca', 'Baca masih berat meski sudah di-cache', 'Replication lag'],
+          ['7', 'Read replica', 'Baca masih berat meski sudah di-cache', 'Replication lag'],
           ['8', 'Sharding', 'Tulis tidak muat di satu mesin', 'Join dan transaksi lintas shard'],
         ],
       ),
@@ -244,7 +244,7 @@ export const lessons: LessonDraft[] = [
           +--> Aplikasi 2 --+---> Cache (Redis)
           +--> Aplikasi 3 --+---> Antrean --> Worker --> layanan luar
                             |
-                            +---> Database leader ---replikasi---> Replika baca
+                            +---> Database leader ---replikasi---> Read replica
         `,
         {
           caption:
@@ -269,12 +269,12 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Satu instance kehabisan memori atau CPU',
-            'Beberapa instance + penyeimbang beban',
+            'Beberapa instance + load balancer',
             'Sesi tidak boleh di memori',
           ],
           [
             'Baca jauh lebih banyak daripada tulis',
-            'Replika baca',
+            'Read replica',
             'Read-after-write tidak terjamin',
           ],
           [
@@ -356,7 +356,7 @@ export const lessons: LessonDraft[] = [
             -> sesi disimpan di memori proses. Separuh permintaan
                mendarat di instance yang tidak tahu apa-apa
 
-          "Berkas yang baru diunggah kadang tidak ditemukan"
+          "File yang baru diunggah kadang tidak ditemukan"
             -> tersimpan di disk instance A, diminta lewat instance B
 
           "Job berkala berjalan dua kali"
@@ -371,7 +371,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kelas kedua muncul saat penyeimbang beban ditambahkan, dan gejalanya membingungkan karena log aplikasinya bersih.',
+        'Kelas kedua muncul saat load balancer ditambahkan, dan gejalanya membingungkan karena log aplikasinya bersih.',
       ),
       code(
         'text',
@@ -403,7 +403,7 @@ export const lessons: LessonDraft[] = [
            5 komponen @ 99,9% -> sistem 99,5010%   ( 43,7 jam/tahun)
           10 komponen @ 99,9% -> sistem 99,0045%   ( 87,2 jam/tahun)
 
-        Menambah cache, antrean, dan penyeimbang beban berarti
+        Menambah cache, antrean, dan load balancer berarti
         menambah tiga tempat yang bisa mati. Bila tidak dirancang
         agar kegagalannya tidak menjatuhkan seluruhnya, sistem yang
         "lebih tangguh" justru lebih sering mati daripada satu server.
@@ -432,7 +432,7 @@ export const lessons: LessonDraft[] = [
             'Diukur, satu perubahan query mengubah 468,9 ms menjadi 0,068 ms tanpa satu pun komponen baru',
           ],
           [
-            'Menambah replika baca tanpa memikirkan read-after-write',
+            'Menambah read replica tanpa memikirkan read-after-write',
             'Baca kan jauh lebih banyak',
             'Diukur, saat beban tulis besar 8 dari 8 pembacaan sesudah penulisan tidak menemukan datanya',
           ],
@@ -588,7 +588,7 @@ export const lessons: LessonDraft[] = [
 
       h2('CDN, memindahkan konten mendekati pengguna'),
       p(
-        'Dua angka menjelaskan seluruh nilai CDN. Round trip antar benua sekitar 150 milidetik, sedangkan perjalanan ke kota terdekat sekitar 10 milidetik. Untuk halaman yang memuat tiga puluh berkas, selisih itu berarti perbedaan beberapa detik.',
+        'Dua angka menjelaskan seluruh nilai CDN. Round trip antar benua sekitar 150 milidetik, sedangkan perjalanan ke kota terdekat sekitar 10 milidetik. Untuk halaman yang memuat tiga puluh file, selisih itu berarti perbedaan beberapa detik.',
       ),
       p('Ada dua bentuk CDN, dan yang kedua jauh lebih umum.'),
       table(
@@ -597,7 +597,7 @@ export const lessons: LessonDraft[] = [
           [
             'Push',
             'Kamu mengunggah konten ke CDN lebih dulu',
-            'Berkas yang jumlahnya sedikit dan hampir tidak pernah berubah',
+            'File yang jumlahnya sedikit dan hampir tidak pernah berubah',
           ],
           [
             'Pull',
@@ -607,7 +607,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Bentuk pull menang karena tidak butuh pengaturan apa pun selain menunjuk originnya. Permintaan pertama untuk sebuah berkas akan lambat karena edge harus mengambilnya dulu, dan seluruh permintaan sesudahnya menjadi cepat.',
+        'Bentuk pull menang karena tidak butuh pengaturan apa pun selain menunjuk originnya. Permintaan pertama untuk sebuah file akan lambat karena edge harus mengambilnya dulu, dan seluruh permintaan sesudahnya menjadi cepat.',
       ),
 
       h2('Apa yang boleh dan tidak boleh masuk CDN'),
@@ -617,9 +617,9 @@ export const lessons: LessonDraft[] = [
           [
             'CSS, JavaScript, font',
             'Ya, sangat lama',
-            'Pakai nama berkas yang mengandung sidik jari isi',
+            'Pakai nama file yang mengandung sidik jari isi',
           ],
-          ['Gambar produk dan avatar', 'Ya, lama', 'Ubah nama berkasnya ketika gambarnya diganti'],
+          ['Gambar produk dan avatar', 'Ya, lama', 'Ubah nama file-nya ketika gambarnya diganti'],
           ['Halaman pemasaran', 'Ya, menengah', 'Isinya sama untuk semua pengunjung'],
           ['Respons API yang publik', 'Ya, pendek', 'Kendalikan lewat `Cache-Control`'],
           [
@@ -659,7 +659,7 @@ export const lessons: LessonDraft[] = [
             Cache-Control: public, max-age=31536000, immutable
           `,
           notes: [
-            'Simpan satu tahun karena nama berkasnya berubah bila isinya berubah',
+            'Simpan satu tahun karena nama file-nya berubah bila isinya berubah',
             '`immutable` memberi tahu browser agar tidak perlu memeriksa ulang sama sekali',
             'Tidak pernah perlu invalidasi manual',
           ],
@@ -691,10 +691,10 @@ export const lessons: LessonDraft[] = [
         ['Cara', 'Bagaimana', 'Kelebihan', 'Kekurangan'],
         [
           [
-            'Nama berkas bersidik jari',
-            'Ubah nama berkasnya, misalnya `main-4f8a2c9b.js`',
+            'Nama file bersidik jari',
+            'Ubah nama file-nya, misalnya `main-4f8a2c9b.js`',
             'Berlaku seketika di semua tempat, dan versi lama tetap bisa diakses',
-            'Hanya bisa untuk berkas yang dirujuk dari HTML',
+            'Hanya bisa untuk file yang dirujuk dari HTML',
           ],
           [
             'Invalidasi lewat API',
@@ -705,7 +705,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Cara pertama lebih disukai karena ia menghilangkan seluruh kelas masalahnya, bukan menanganinya. Alat build modern melakukannya secara otomatis, dan itulah yang terjadi ketika Next.js menghasilkan berkas di folder `_next/static` seperti yang dibahas di sub-bab [optimasi Next.js](/kelas/frontend-intermediate/nextjs/optimasi-next).',
+        'Cara pertama lebih disukai karena ia menghilangkan seluruh kelas masalahnya, bukan menanganinya. Alat build modern melakukannya secara otomatis, dan itulah yang terjadi ketika Next.js menghasilkan file di folder `_next/static` seperti yang dibahas di sub-bab [optimasi Next.js](/kelas/frontend-intermediate/nextjs/optimasi-next).',
       ),
 
       h2('Menakar apakah CDN sudah bekerja'),
@@ -761,7 +761,7 @@ export const lessons: LessonDraft[] = [
                           ^^^ TTL: berapa detik jawaban ini boleh disimpan
 
         Dua alamat A untuk satu nama adalah bentuk paling sederhana
-        membagi lalu lintas. Peramban memilih salah satunya, dan bila
+        membagi lalu lintas. Browser memilih salah satunya, dan bila
         yang dipilih tidak menjawab, ia mencoba yang lain.
         `,
       ),
@@ -862,7 +862,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Pada CDN, kegagalan yang paling berbahaya bukan berkas yang tidak tampil melainkan salinan yang disajikan kepada orang yang salah.',
+        'Pada CDN, kegagalan yang paling berbahaya bukan file yang tidak tampil melainkan salinan yang disajikan kepada orang yang salah.',
       ),
       code(
         'text',
@@ -888,24 +888,24 @@ export const lessons: LessonDraft[] = [
 
         1. Lupa Vary: Origin pada respons CORS
            Salinan untuk satu origin disajikan ke origin lain, dan
-           peramban menolaknya. Gejalanya: gagal untuk sebagian
+           browser menolaknya. Gejalanya: gagal untuk sebagian
            pengguna, berhasil untuk yang lain, berubah-ubah.
 
         2. Cache tidak pernah kena
            - URL mengandung ?utm_source=... yang selalu berbeda
            - Set-Cookie ada di respons; banyak CDN menolak menyimpannya
-           - Vary: User-Agent, yang berarti satu salinan per peramban
+           - Vary: User-Agent, yang berarti satu salinan per browser
 
            Periksa dengan menjalankan curl DUA KALI:
              curl -sI <url> | grep -iE 'cf-cache-status|age'
            Yang kedua seharusnya HIT.
 
         3. HTML di-cache terlalu lama
-           Diperiksa pada build ini, nama berkas statis memuat
+           Diperiksa pada build ini, nama file statis memuat
            penanda isi:
              .next/static/chunks/0a9thuh7-d55c.js
            Jadi aset statis boleh di-cache setahun. HTML TIDAK,
-           sebab ia yang memuat nama berkas statis yang baru.
+           sebab ia yang memuat nama file statis yang baru.
         `,
       ),
 
@@ -939,7 +939,7 @@ export const lessons: LessonDraft[] = [
           [
             'Meng-cache HTML dengan `max-age` panjang',
             'Biar cepat',
-            'HTML memuat nama berkas statis yang baru. HTML basi membuat rilis tidak pernah sampai',
+            'HTML memuat nama file statis yang baru. HTML basi membuat rilis tidak pernah sampai',
           ],
           [
             'Menganggap CDN mempercepat server',
@@ -1012,7 +1012,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'upstream',
           meaning:
-            'Sebutan untuk server tujuan di belakang proxy. Dibaca "apstrim". Dalam berkas konfigurasi Nginx, daftar server tujuan ditulis dalam blok bernama `upstream`, dan istilah ini dipakai luas di luar Nginx juga.',
+            'Sebutan untuk server tujuan di belakang proxy. Dibaca "apstrim". Dalam file konfigurasi Nginx, daftar server tujuan ditulis dalam blok bernama `upstream`, dan istilah ini dipakai luas di luar Nginx juga.',
         },
         {
           term: 'L4 dan L7',
@@ -1150,7 +1150,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Beberapa baris layak dijelaskan karena keduanya sering ditulis tanpa dipahami. Baris `keepalive 64` menahan sambungan ke upstream agar tetap terbuka, sehingga tidak ada jabat tangan TCP baru pada setiap permintaan. Tanpa dua baris `proxy_http_version` dan `Connection ""` di bawahnya, pengaturan keepalive itu tidak berlaku sama sekali, dan itu kesalahan yang sangat umum.',
+        'Beberapa baris layak dijelaskan karena keduanya sering ditulis tanpa dipahami. Baris `keepalive 64` menahan sambungan ke upstream agar tetap terbuka, sehingga tidak ada handshake TCP baru pada setiap permintaan. Tanpa dua baris `proxy_http_version` dan `Connection ""` di bawahnya, pengaturan keepalive itu tidak berlaku sama sekali, dan itu kesalahan yang sangat umum.',
       ),
       p(
         'Empat header `X-` meneruskan informasi yang hilang begitu ada perantara. Tanpa `X-Forwarded-For`, aplikasi akan melihat alamat IP load balancer pada setiap permintaan, sehingga rate limiter per IP di sub-bab [rate limit login](/kelas/backend-basic/auth-dasar/rate-limit-login) akan menghitung seluruh dunia sebagai satu pengguna. Tanpa `X-Forwarded-Proto`, aplikasi tidak tahu permintaan aslinya HTTPS, sehingga cookie dengan flag `Secure` bisa ditolak sendiri oleh aplikasinya.',
@@ -1158,7 +1158,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Header X-Forwarded-For hanya boleh dipercaya dari proxy milikmu sendiri',
-        'Header itu bisa dikirim siapa saja. Kalau aplikasimu langsung mempercayai nilainya, penyerang tinggal memalsukannya untuk melewati rate limiter per IP. Aturannya, aplikasi hanya boleh membaca header itu ketika permintaannya datang dari alamat proxy yang kamu kenal, dan kerangka kerja modern menyediakan pengaturan khusus untuk ini, misalnya `trust proxy` di Express.',
+        'Header itu bisa dikirim siapa saja. Kalau aplikasimu langsung mempercayai nilainya, penyerang tinggal memalsukannya untuk melewati rate limiter per IP. Aturannya, aplikasi hanya boleh membaca header itu ketika permintaannya datang dari alamat proxy yang kamu kenal, dan framework modern menyediakan pengaturan khusus untuk ini, misalnya `trust proxy` di Express.',
       ),
 
       h2('Health check, bagian yang paling menentukan'),
@@ -1302,7 +1302,7 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Load balancer terkelola',
-            'Penyedia awan menjalankan dan mereplikasinya untukmu',
+            'Cloud provider menjalankan dan mereplikasinya untukmu',
             'Hampir selalu, karena masalahnya berpindah ke penyedia',
           ],
           [
@@ -1323,7 +1323,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Strategi penyeimbang beban terdengar seperti detail konfigurasi sampai backend-nya tidak sama cepat, dan di produksi mereka **tidak pernah** sama cepat.',
+        'Strategi load balancer terdengar seperti detail konfigurasi sampai backend-nya tidak sama cepat, dan di produksi mereka **tidak pernah** sama cepat.',
       ),
       code(
         'text',
@@ -1385,12 +1385,12 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir pantas dibaca sebagai peringatan. Sesi yang menempel membuat penyeimbang beban menyelesaikan gejala dari masalah yang sebenarnya ada di aplikasi, yaitu keadaan yang disimpan di memori proses.',
+        'Baris terakhir pantas dibaca sebagai peringatan. Sesi yang menempel membuat load balancer menyelesaikan gejala dari masalah yang sebenarnya ada di aplikasi, yaitu keadaan yang disimpan di memori proses.',
       ),
 
       h2('Saat error-nya muncul'),
       p(
-        'Kegagalan penyeimbang beban jarang berupa penyeimbangnya yang salah. Lebih sering ia berupa aplikasi yang tidak siap berada di belakangnya.',
+        'Kegagalan load balancer jarang berupa pengaturan load balancer-nya yang salah. Lebih sering ia berupa aplikasi yang tidak siap berada di belakangnya.',
       ),
       code(
         'text',
@@ -1427,14 +1427,14 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kelas kedua berupa pesan status dari penyeimbang beban itu sendiri, dan ketiganya menunjuk penyebab yang berbeda.',
+        'Kelas kedua berupa pesan status dari load balancer itu sendiri, dan ketiganya menunjuk penyebab yang berbeda.',
       ),
       code(
         'text',
         `
           502 Bad Gateway
-            Penyeimbang hidup, backend tidak menjawab. Hampir tidak
-            pernah masalah konfigurasi penyeimbangnya. Periksa apakah
+            Load balancer hidup, backend tidak menjawab. Hampir tidak
+            pernah masalah konfigurasi load balancer-nya. Periksa apakah
             prosesnya berjalan dan mendengarkan di port yang benar.
 
           503 Service Unavailable
@@ -1443,7 +1443,7 @@ export const lessons: LessonDraft[] = [
             pendek sehingga instance baru dibunuh sebelum siap.
 
           504 Gateway Timeout
-            Backend menjawab, terlalu lambat. Batas waktu penyeimbang
+            Backend menjawab, terlalu lambat. Batas waktu load balancer
             lebih pendek daripada waktu proses.
         `,
       ),
@@ -1456,7 +1456,7 @@ export const lessons: LessonDraft[] = [
         Healthcheck memeriksa basis data. Basis data tersendat 30 detik.
 
           -> SEMUA instance dinyatakan tidak sehat
-          -> penyeimbang beban tidak punya backend untuk dipilih
+          -> load balancer tidak punya backend untuk dipilih
           -> 503 untuk semua orang
           -> instance direstart bersamaan
           -> saat menyala, semuanya membuka koneksi baru sekaligus
@@ -1476,7 +1476,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Penyeimbang beban memindahkan sebagian tanggung jawab keluar dari aplikasi, dan kesalahannya hampir selalu berupa lupa bahwa perpindahan itu terjadi.',
+        'Load balancer memindahkan sebagian tanggung jawab keluar dari aplikasi, dan kesalahannya hampir selalu berupa lupa bahwa perpindahan itu terjadi.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
@@ -1514,7 +1514,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Perhitungan yang paling berguna dari sub-bab ini adalah kolom "dilayani" pada pengukuran di awal. Penyeimbang beban yang melihat keadaan sesungguhnya mengarahkan lalu lintas menjauhi backend yang bermasalah **tanpa ada yang memberitahunya**, dan itu adalah bentuk pemulihan otomatis yang paling murah yang bisa dipasang sebuah sistem. Round robin tidak punya kemampuan itu sama sekali, dan pada hari satu backend melambat, ia akan terus mengirim sepertiga lalu lintas ke sana.',
+        'Perhitungan yang paling berguna dari sub-bab ini adalah kolom "dilayani" pada pengukuran di awal. Load balancer yang melihat keadaan sesungguhnya mengarahkan lalu lintas menjauhi backend yang bermasalah **tanpa ada yang memberitahunya**, dan itu adalah bentuk pemulihan otomatis yang paling murah yang bisa dipasang sebuah sistem. Round robin tidak punya kemampuan itu sama sekali, dan pada hari satu backend melambat, ia akan terus mengirim sepertiga lalu lintas ke sana.',
       ),
       references(
         {
@@ -1547,7 +1547,7 @@ export const lessons: LessonDraft[] = [
 
   written(
     'server-stateless',
-    'Server Stateless dan Nasib Sesi',
+    'Server Stateless dan Tempat Menyimpan Sesi',
     19,
     'Syarat yang harus dipenuhi sebelum mesin aplikasi boleh lebih dari satu.',
     [
@@ -1582,7 +1582,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'ephemeral process',
           meaning:
-            'Proses yang dianggap bisa dimatikan kapan saja tanpa kehilangan apa pun yang penting. Dibaca "efemeral". Ini salah satu prinsip pada dua belas faktor, dan ia adalah syarat agar penskalaan otomatis, rilis bergilir, dan pemulihan otomatis bisa bekerja.',
+            'Proses yang dianggap bisa dimatikan kapan saja tanpa kehilangan apa pun yang penting. Dibaca "efemeral". Ini salah satu prinsip pada dua belas faktor, dan ia adalah syarat agar autoscaling, rilis bergilir, dan pemulihan otomatis bisa bekerja.',
         },
         {
           term: 'sticky',
@@ -1599,7 +1599,7 @@ export const lessons: LessonDraft[] = [
         ['Yang disimpan di memori', 'Gejalanya saat ada 3 mesin', 'Harus pindah ke'],
         [
           ['Sesi login', 'Pengguna keluar sendiri secara acak', 'Redis atau tabel sesi'],
-          ['Berkas unggahan di disk lokal', 'Gambar kadang ada kadang tidak', 'Object storage'],
+          ['File unggahan di disk lokal', 'Gambar kadang ada kadang tidak', 'Object storage'],
           ['Cache dalam variabel `Map`', 'Data lama muncul di satu mesin saja', 'Redis'],
           [
             'Hitungan rate limiter',
@@ -1754,7 +1754,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Bagian `finally` pada potongan itu bukan kerapian belaka. Tanpa pemeriksaan token, sebuah proses yang lambat bisa menghapus kunci yang sudah kedaluwarsa dan sudah diambil proses lain, dan pekerjaannya kembali berjalan ganda. Bahkan dengan pemeriksaan itu, kunci terdistribusi tetap punya kasus tepi ketika prosesnya tersendat lebih lama daripada masa berlaku kuncinya, dan itulah alasan cara pertama lebih disukai bila memungkinkan.',
+        'Bagian `finally` pada potongan itu bukan kerapian belaka. Tanpa pemeriksaan token, sebuah proses yang lambat bisa menghapus kunci yang sudah kedaluwarsa dan sudah diambil proses lain, dan pekerjaannya kembali berjalan ganda. Bahkan dengan pemeriksaan itu, kunci terdistribusi tetap punya edge case ketika prosesnya tersendat lebih lama daripada masa berlaku kuncinya, dan itulah alasan cara pertama lebih disukai bila memungkinkan.',
       ),
 
       h2('WebSocket dan sambungan yang melekat'),
@@ -1783,7 +1783,7 @@ export const lessons: LessonDraft[] = [
       ol(
         'Jalankan dua salinan aplikasi di komputermu pada port berbeda, lalu pakai aplikasinya bergantian lewat keduanya',
         'Login lewat salinan pertama, lalu muat halaman dari salinan kedua, dan pastikan kamu masih dikenali',
-        'Unggah berkas lewat salinan pertama, lalu ambil berkasnya lewat salinan kedua',
+        'Unggah file lewat salinan pertama, lalu ambil file-nya lewat salinan kedua',
         'Cari seluruh `setInterval` dan `setTimeout` berulang di kode, lalu putuskan siapa yang boleh menjalankannya',
         'Cari variabel di lingkup modul yang menampung data, misalnya `const cache = new Map()`',
         'Pastikan rate limiter memakai penyimpanan bersama, bukan hitungan di memori',
@@ -1822,7 +1822,7 @@ export const lessons: LessonDraft[] = [
           "Pengguna keluar sendiri secara acak"
             -> sesi di memori proses
 
-          "Berkas yang baru diunggah kadang tidak ditemukan"
+          "File yang baru diunggah kadang tidak ditemukan"
             -> tersimpan di disk instance A, diminta lewat instance B
 
           "Job berkala berjalan dua kali"
@@ -1864,7 +1864,7 @@ export const lessons: LessonDraft[] = [
         "token kedaluwarsa", bila sesinya bertanda tangan di cookie:
 
           pengguna keluar     -> token masih sah
-          sandi diganti       -> token lama masih sah
+          password diganti    -> token lama masih sah
           peran diturunkan    -> token lama membawa peran lama
           akun dinonaktifkan  -> token masih sah
 
@@ -1926,7 +1926,7 @@ export const lessons: LessonDraft[] = [
             -> pesan yang dikirim ke pengguna harus melewati
                instance TEMPAT IA TERHUBUNG, bukan instance mana pun
 
-          berkas sementara saat mengolah unggahan
+          file sementara saat mengolah unggahan
             -> hilang bila permintaan lanjutan mendarat di tempat lain
 
           nilai yang dihitung sekali di tingkat modul
@@ -1988,7 +1988,7 @@ export const lessons: LessonDraft[] = [
             'Pengguna keluar secara acak begitu instance-nya dua. Pindahkan ke penyimpanan bersama',
           ],
           [
-            'Menyimpan berkas unggahan di disk lokal',
+            'Menyimpan file unggahan di disk lokal',
             'Disknya kan ada',
             'Permintaan berikutnya bisa mendarat di instance lain. Pakai object storage',
           ],
@@ -2015,7 +2015,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Ada satu ujian yang menjawab apakah aplikasimu benar-benar tanpa keadaan, dan ia bisa dijalankan di laptop. Nyalakan dua instance di port berbeda, taruh penyeimbang beban sederhana di depannya, lalu pakai aplikasinya seperti biasa. Bila kamu keluar sendiri, kehilangan berkas, atau melihat data yang berbeda-beda tergantung muat ulang, kamu baru saja menemukan keadaan yang tersimpan di tempat yang salah, dan menemukannya hari ini jauh lebih murah daripada menemukannya pada hari lalu lintas naik.',
+        'Ada satu ujian yang menjawab apakah aplikasimu benar-benar tanpa keadaan, dan ia bisa dijalankan di laptop. Nyalakan dua instance di port berbeda, taruh load balancer sederhana di depannya, lalu pakai aplikasinya seperti biasa. Bila kamu keluar sendiri, kehilangan file, atau melihat data yang berbeda-beda tergantung muat ulang, kamu baru saja menemukan keadaan yang tersimpan di tempat yang salah, dan menemukannya hari ini jauh lebih murah daripada menemukannya pada hari lalu lintas naik.',
       ),
       references(
         {
@@ -2477,7 +2477,7 @@ export const lessons: LessonDraft[] = [
       table(
         ['Lapisan', 'Siapa yang melihatnya', 'Cocok untuk'],
         [
-          ['Peramban', 'Satu pengunjung', 'Aset statis, hasil yang hanya berarti bagi dia'],
+          ['Browser', 'Satu pengunjung', 'Aset statis, hasil yang hanya berarti bagi dia'],
           ['CDN', 'Semua pengunjung', 'Isi yang sama untuk semua orang'],
           ['Memori proses', 'Satu instance', 'Konfigurasi, daftar kecil yang jarang berubah'],
           ['Cache bersama', 'Semua instance', 'Hasil mahal yang sama untuk banyak orang'],
@@ -2704,7 +2704,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'cache penetration',
           meaning:
-            'Permintaan berulang untuk data yang **tidak ada**, sehingga cache selalu kosong dan setiap permintaan diteruskan ke database. Dibaca "penetreisyen". Bisa terjadi secara wajar karena tautan rusak, dan bisa juga dipakai dengan sengaja untuk membebani sistem.',
+            'Permintaan berulang untuk data yang **tidak ada**, sehingga cache selalu kosong dan setiap permintaan diteruskan ke database. Dibaca "penetreisyen". Bisa terjadi secara wajar karena link rusak, dan bisa juga dipakai dengan sengaja untuk membebani sistem.',
         },
         {
           term: 'cold cache',
@@ -2745,7 +2745,7 @@ export const lessons: LessonDraft[] = [
       p(
         'Yang membuatnya berbahaya adalah polanya berulang. Setelah database berhasil menjawab, cache terisi lagi dan tenang selama lima menit, lalu kejadian yang sama terulang. Grafik bebannya menjadi bergerigi tajam, dan penyebabnya sering dicari di tempat yang salah.',
       ),
-      h2('Menutupnya dengan kunci pengisian'),
+      h2('Menutupnya dengan locking'),
       p(
         'Gagasannya sederhana, yaitu izinkan hanya satu permintaan yang pergi ke database, dan biarkan sisanya menunggu sebentar lalu membaca cache lagi.',
       ),
@@ -2861,7 +2861,7 @@ export const lessons: LessonDraft[] = [
             'Invalidasi harus menghapus semua salinannya',
           ],
           [
-            'Replika baca pada cache',
+            'Read replica pada cache',
             'Beberapa salinan simpul yang sama melayani baca',
             'Perlu dukungan dari pemasangan Redis-nya',
           ],
@@ -3004,7 +3004,7 @@ export const lessons: LessonDraft[] = [
           [
             'Cache stampede',
             'Beban database bergerigi dengan jarak sebesar TTL',
-            'Kunci pengisian, atau penyegaran lebih awal',
+            'Locking, atau penyegaran lebih awal',
           ],
           [
             'Hot key',
@@ -3045,7 +3045,7 @@ export const lessons: LessonDraft[] = [
           tanpa penggabungan : 50 perhitungan
           dengan penggabungan:  1 perhitungan
 
-          waktu dinding      : 122 ms melawan 121 ms
+          wall-clock time    : 122 ms melawan 121 ms
 
         Perhatikan baris terakhir. Yang dihemat BUKAN latensi,
         melainkan BEBAN. Lima puluh perhitungan berat yang berjalan
@@ -3249,7 +3249,7 @@ export const lessons: LessonDraft[] = [
           label: 'Redis: SET',
           href: 'https://redis.io/docs/latest/commands/set/',
           source: 'Redis',
-          note: 'Opsi `NX` dan `PX` yang menjadi dasar kunci pengisian pada sub-bab ini.',
+          note: 'Opsi `NX` dan `PX` yang menjadi dasar locking pada sub-bab ini.',
         },
         {
           label: 'Redis: Scripting with Lua',
@@ -3274,7 +3274,7 @@ export const lessons: LessonDraft[] = [
   ),
   written(
     'antrean-pesan',
-    'Message Queue dan Pekerjaan Latar',
+    'Message Queue dan Background Job',
     21,
     'Memisahkan menjawab dari mengerjakan, dan menerima bahwa pekerjaan bisa berjalan dua kali.',
     [
@@ -3759,9 +3759,9 @@ export const lessons: LessonDraft[] = [
 
         2. Satu jenis pekerjaan memblokir yang lain
 
-           Ekspor laporan 10 menit dan pengiriman surel 200 ms
+           Ekspor laporan 10 menit dan pengiriman email 200 ms
            berada di antrean yang sama. Seribu ekspor masuk, dan
-           tidak ada surel yang terkirim selama berjam-jam.
+           tidak ada email yang terkirim selama berjam-jam.
 
            Menutupnya: antrean TERPISAH per jenis pekerjaan, dengan
            pekerja yang terpisah pula.
@@ -3853,7 +3853,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai satu antrean untuk semua jenis pekerjaan',
             'Lebih sederhana',
-            'Seribu ekspor 10 menit memblokir surel 200 ms selama berjam-jam. Pisahkan per jenis',
+            'Seribu ekspor 10 menit memblokir email 200 ms selama berjam-jam. Pisahkan per jenis',
           ],
           [
             'Mengulang tanpa batas dan tanpa backoff',
@@ -3907,7 +3907,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           label: 'Laravel: Queues',
-          href: 'https://laravel.com/docs/12.x/queues',
+          href: 'https://laravel.com/docs/13.x/queues',
           source: 'Laravel',
           note: 'Padanan seluruh pola di sub-bab ini pada sisi Laravel.',
         },
@@ -3952,7 +3952,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'virtual node (vnode)',
           meaning:
-            'Menempatkan satu simpul fisik pada banyak titik di cincin, bukan satu titik. Disebut juga vnode. Tujuannya membuat pembagian menjadi merata, karena dengan sedikit titik saja pembagiannya bisa sangat timpang secara kebetulan.',
+            'Menempatkan satu simpul fisik pada banyak titik di ring, bukan satu titik. Disebut juga vnode. Tujuannya membuat pembagian menjadi merata, karena dengan sedikit titik saja pembagiannya bisa sangat timpang secara kebetulan.',
         },
         {
           term: 'rebalancing',
@@ -3998,7 +3998,7 @@ export const lessons: LessonDraft[] = [
         'Menambah satu simpul terasa seperti tindakan yang menambah kapasitas. Dengan modulo, tindakan itu justru membuang tiga perempat isi cache pada saat yang sama, sehingga beban database melonjak berkali-kali lipat tepat ketika kamu menambah kapasitas karena sedang kewalahan. Ini contoh khas perbaikan yang memperburuk keadaan.',
       ),
 
-      h2('Gagasan cincinnya'),
+      h2('Gagasan hash ring'),
       p(
         'Consistent hashing mengganti pembagian dengan penempatan. Bayangkan seluruh kemungkinan nilai hash disusun melingkar, dari nol sampai nilai maksimum, lalu nilai maksimum bertemu kembali dengan nol.',
       ),
@@ -4010,7 +4010,7 @@ export const lessons: LessonDraft[] = [
               S3 ------ + ------ S1
              /                     \\
             |                       |
-            |         cincin        |
+            |          ring         |
             |                       |
              \\                     /
               ------- S2 ----------
@@ -4021,11 +4021,11 @@ export const lessons: LessonDraft[] = [
       ),
       steps(
         {
-          title: 'Tempatkan simpul di cincin',
+          title: 'Tempatkan simpul di ring',
           body: 'Hitung hash dari nama tiap simpul, misalnya `cache-1`, lalu tempatkan pada posisi hasil hash itu.',
         },
         {
-          title: 'Tempatkan kunci di cincin',
+          title: 'Tempatkan kunci di ring',
           body: 'Hitung hash dari kunci dengan fungsi yang sama, lalu bayangkan ia berada pada posisi itu.',
         },
         {
@@ -4056,7 +4056,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kenapa virtual node dibutuhkan'),
       p(
-        'Dengan hanya beberapa simpul, penempatan mereka di cincin bisa sangat tidak merata secara kebetulan.',
+        'Dengan hanya beberapa simpul, penempatan mereka di ring bisa sangat tidak merata secara kebetulan.',
       ),
       code(
         'text',
@@ -4124,8 +4124,7 @@ export const lessons: LessonDraft[] = [
         }
         `,
         {
-          caption:
-            'Baris terakhir adalah bagian "melingkar" yang membuat cincinnya benar-benar cincin.',
+          caption: 'Baris terakhir adalah bagian yang membuat ring-nya benar-benar melingkar.',
         },
       ),
       p(
@@ -4176,14 +4175,14 @@ export const lessons: LessonDraft[] = [
             'Redis Cluster',
             'Memakai 16.384 hash slot yang dibagikan ke simpul, gagasan yang sama dengan virtual node',
           ],
-          ['Cassandra dan DynamoDB', 'Cincin token untuk menentukan simpul pemilik sebuah partisi'],
+          ['Cassandra dan DynamoDB', 'Token ring untuk menentukan simpul pemilik sebuah partisi'],
           ['Kelompok Memcached', 'Library klien memilih simpul dengan hash ring'],
           ['CDN', 'Memilih server edge yang menyimpan sebuah objek'],
           ['Nginx', 'Direktif `hash ... consistent` pada blok upstream'],
         ],
       ),
       p(
-        'Baris pertama layak dicatat. Redis Cluster tidak menempatkan simpul langsung di cincin, melainkan membagi rentang menjadi 16.384 potongan tetap yang disebut hash slot, lalu membagikan potongan itu ke simpul. Hasilnya setara, dengan kelebihan tambahan bahwa perpindahan bisa dilakukan per potongan secara terkendali, dan itu jauh lebih mudah dioperasikan.',
+        'Baris pertama layak dicatat. Redis Cluster tidak menempatkan simpul langsung di ring, melainkan membagi rentang menjadi 16.384 potongan tetap yang disebut hash slot, lalu membagikan potongan itu ke simpul. Hasilnya setara, dengan kelebihan tambahan bahwa perpindahan bisa dilakukan per potongan secara terkendali, dan itu jauh lebih mudah dioperasikan.',
       ),
       code(
         'text',
@@ -4270,12 +4269,11 @@ export const lessons: LessonDraft[] = [
         paling sedikit.
         `,
         {
-          caption:
-            'Inilah seluruh alasan simpul virtual ada: membeli kembali kerataan yang hilang.',
+          caption: 'Inilah seluruh alasan virtual node ada: membeli kembali kerataan yang hilang.',
         },
       ),
       p(
-        'Jadi pertukarannya bisa dinyatakan dengan tepat. Modulo membeli sebaran yang rata dengan harga redistribusi besar-besaran saat jumlah server berubah, dan consistent hashing membeli kestabilan dengan harga sebaran yang kurang rata, yang lalu diperbaiki dengan menambah simpul virtual.',
+        'Jadi pertukarannya bisa dinyatakan dengan tepat. Modulo membeli sebaran yang rata dengan harga redistribusi besar-besaran saat jumlah server berubah, dan consistent hashing membeli kestabilan dengan harga sebaran yang kurang rata, yang lalu diperbaiki dengan menambah virtual node.',
       ),
       code(
         'ts',
@@ -4313,7 +4311,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        1. Simpul virtualnya terlalu sedikit
+        1. Virtual node-nya terlalu sedikit
 
            Diukur: dengan 1 vnode, simpangannya 49,8%. Satu server
            menerima hampir dua kali lipat yang lain, dan ia yang akan
@@ -4325,13 +4323,13 @@ export const lessons: LessonDraft[] = [
         2. Fungsi hash-nya tidak menyebar rata
 
            Memakai hash sederhana seperti menjumlahkan kode karakter
-           membuat kunci yang mirip mendarat berdekatan, dan cincinnya
+           membuat kunci yang mirip mendarat berdekatan, dan ring-nya
            menggumpal.
 
         3. Daftar simpulnya BERBEDA antar klien
 
            Klien A tahu ada 5 server, klien B masih tahu 4.
-           Keduanya menghitung cincin yang berbeda, dan menaruh kunci
+           Keduanya menghitung ring yang berbeda, dan menaruh kunci
            yang sama di tempat yang berbeda.
 
            Gejalanya: cache miss yang tidak masuk akal, dan data yang
@@ -4354,8 +4352,8 @@ export const lessons: LessonDraft[] = [
         mengetahuinya pada detik yang sama.
 
           detik 0  : simpul baru menyala
-          detik 0-30: sebagian klien memakai cincin LAMA,
-                      sebagian memakai cincin BARU
+          detik 0-30: sebagian klien memakai ring LAMA,
+                      sebagian memakai ring BARU
 
         Selama jendela itu, kunci yang sama bisa ditulis ke satu
         simpul dan dibaca dari simpul lain.
@@ -4410,7 +4408,7 @@ export const lessons: LessonDraft[] = [
             'Diukur, 80,2% kunci pindah saat satu server ditambah. Untuk cache itu berarti pemadaman',
           ],
           [
-            'Memakai consistent hashing tanpa simpul virtual',
+            'Memakai consistent hashing tanpa virtual node',
             'Kan sudah konsisten',
             'Diukur, simpangannya 49,8%. Satu server menerima hampir dua kali lipat yang lain',
           ],
@@ -4437,7 +4435,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Angka yang paling pantas diingat dari sub-bab ini adalah pasangan 80,2% dan 7,8%. Yang pertama adalah berapa banyak kunci yang berpindah bila kamu memakai modulo, dan yang kedua adalah seberapa tidak rata sebaran consistent hashing dengan dua ratus simpul virtual. Keduanya bukan angka yang satu lebih baik dari yang lain, melainkan dua harga yang berbeda, dan yang menentukan pilihannya adalah apakah jumlah servermu akan berubah.',
+        'Angka yang paling pantas diingat dari sub-bab ini adalah pasangan 80,2% dan 7,8%. Yang pertama adalah berapa banyak kunci yang berpindah bila kamu memakai modulo, dan yang kedua adalah seberapa tidak rata sebaran consistent hashing dengan dua ratus virtual node. Keduanya bukan angka yang satu lebih baik dari yang lain, melainkan dua harga yang berbeda, dan yang menentukan pilihannya adalah apakah jumlah servermu akan berubah.',
       ),
       references(
         {
@@ -4450,7 +4448,7 @@ export const lessons: LessonDraft[] = [
           label: 'Cassandra: Dynamo-style architecture',
           href: 'https://cassandra.apache.org/doc/stable/cassandra/architecture/dynamo.html',
           source: 'Apache Cassandra',
-          note: 'Cincin token dan virtual node pada basis data terdistribusi nyata.',
+          note: 'Token ring dan virtual node pada basis data terdistribusi nyata.',
         },
         {
           label: 'Nginx: ngx_http_upstream_module hash',
@@ -4462,7 +4460,7 @@ export const lessons: LessonDraft[] = [
           label: 'Node.js: Crypto',
           href: 'https://nodejs.org/api/crypto.html',
           source: 'Node.js',
-          note: 'Fungsi hash yang dipakai pada contoh penerapan cincin di sub-bab ini.',
+          note: 'Fungsi hash yang dipakai pada contoh penerapan ring di sub-bab ini.',
         },
       ),
     ],

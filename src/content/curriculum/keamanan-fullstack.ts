@@ -217,7 +217,7 @@ const dataRahasiaJejak = defineChapter({
   objectives: [
     'Memasang validasi skema di setiap gerbang, termasuk webhook dan respons pihak ketiga',
     'Memutus rantai SQL injection di tiga tempat yang berbeda',
-    'Menerima unggahan berkas tanpa pernah memberi jalan eksekusi',
+    'Menerima unggahan file tanpa pernah memberi jalan eksekusi',
     'Memisahkan rahasia dari konfigurasi publik, dan merancang rotasi yang bisa dijalankan',
     'Mencatat peristiwa keamanan sehingga sebuah insiden bisa dijawab',
   ],
@@ -225,7 +225,7 @@ const dataRahasiaJejak = defineChapter({
     { category: 'backend-basic', chapter: 'database-sql-dasar' },
     { category: 'backend-intermediate', chapter: 'keamanan-backend' },
   ],
-  stackVersions: ['OWASP ASVS 5', 'Zod 4', 'Prisma 6', 'Laravel 12'],
+  stackVersions: ['OWASP ASVS 5', 'Zod 4', 'Prisma 6', 'Laravel 13'],
   // Yang BENAR-BENAR dieksekusi untuk bab ini (Node 26.5.0, zod 4.4.3, Chrome 149, git):
   //   - zod: empat nilai berbahaya LOLOS pemeriksaan bentuk, lalu DITOLAK setelah
   //     aturan tambahan dipasang; .strict() melaporkan unrecognized_keys sementara
@@ -275,15 +275,15 @@ const dataRahasiaJejak = defineChapter({
     ),
     q(
       'kf3-q3',
-      'Berkas diunggah dengan nama `foto.png` dan header `Content-Type: image/png`. Apa yang menentukan jenisnya sesungguhnya?',
+      'File diunggah dengan nama `foto.png` dan header `Content-Type: image/png`. Apa yang menentukan jenisnya sesungguhnya?',
       [
-        'Ekstensi pada nama berkasnya',
-        'Isi berkas itu sendiri, yaitu magic byte di awalnya, karena nama dan header sepenuhnya dikendalikan pengirim',
+        'Ekstensi pada nama file-nya',
+        'Isi file itu sendiri, yaitu magic byte di awalnya, karena nama dan header sepenuhnya dikendalikan pengirim',
         'Header `Content-Length`',
-        'Ukuran berkasnya',
+        'Ukuran file-nya',
       ],
       1,
-      'Nama dan header hanyalah teks di dalam permintaan HTTP, jadi keduanya berada di luar trust boundary. Membaca beberapa byte pertama isi berkas adalah satu-satunya pemeriksaan yang benar-benar memeriksa berkasnya.',
+      'Nama dan header hanyalah teks di dalam permintaan HTTP, jadi keduanya berada di luar trust boundary. Membaca beberapa byte pertama isi file adalah satu-satunya pemeriksaan yang benar-benar memeriksa file-nya.',
     ),
     q(
       'kf3-q4',
@@ -314,6 +314,7 @@ const dataRahasiaJejak = defineChapter({
 
 export const keamananFullstack = defineCategory({
   slug: 'keamanan-fullstack',
+  track: 'fullstack',
   order: 5,
   title: 'Keamanan Fullstack',
   tagline: 'Dari kolom input sampai baris data',

@@ -517,10 +517,12 @@ export const exercises: Exercise[] = [
         'Bungkus query rekap dengan `Cache::remember`.',
         'Pakai key `"rekap-catatan"` dan masa berlaku 300 detik.',
         'Tulis query-nya DI DALAM closure yang diberikan ke `Cache::remember`.',
+        'Simpan hasilnya sebagai array dengan `->toArray()`, bukan sebagai koleksi model.',
       ],
       pitfalls: [
         'Tulis masa berlakunya. `Cache::rememberForever` menyimpan selamanya, dan data yang tidak pernah kedaluwarsa suatu saat pasti salah tanpa ada yang tahu sejak kapan.',
         'Query-nya harus ditulis di dalam closure, bukan dijalankan lebih dulu lalu hasilnya diberikan. Kalau dijalankan lebih dulu, database tetap dipanggil setiap kali halaman dibuka, dan cache-nya kehilangan seluruh gunanya.',
+        'Mulai Laravel 13, cache menolak membuka kembali objek PHP. Koleksi hasil `->get()` yang disimpan apa adanya berhasil pada permintaan pertama, lalu gagal dengan status 500 pada permintaan kedua saat dibaca dari cache. Diuji di Laravel 13.35.0.',
       ],
       terms: [
         {
@@ -544,6 +546,7 @@ export const exercises: Exercise[] = [
       'Memakai `Cache::remember` dengan key `rekap-catatan`.',
       'Menulis masa berlaku, bukan `rememberForever`.',
       'Query ditulis di dalam closure.',
+      'Yang disimpan ke cache berupa array lewat `->toArray()`.',
     ],
     starter: `
       public function rekap()
@@ -555,6 +558,7 @@ export const exercises: Exercise[] = [
       '`Cache::remember` menerima tiga hal, yaitu key, masa berlaku, dan closure yang menghasilkan datanya.',
       'Closure hanya dijalankan kalau cache-nya belum ada atau sudah kedaluwarsa.',
       'Bentuknya `Cache::remember("rekap-catatan", 300, function () { ... });`.',
+      'Akhiri query di dalam closure dengan `->get()->toArray()` supaya yang tersimpan berupa data biasa.',
     ],
     solution: {
       code: `
@@ -565,7 +569,8 @@ export const exercises: Exercise[] = [
                 return Catatan::query()
                     ->selectRaw('status, count(*) as jumlah')
                     ->groupBy('status')
-                    ->get();
+                    ->get()
+                    ->toArray();
             });
         }
       `,
@@ -573,11 +578,11 @@ export const exercises: Exercise[] = [
         '`Cache::remember("rekap-catatan", 300, ...)` mencari data dengan key `rekap-catatan` di cache.',
         'Kalau data itu ada dan umurnya belum 300 detik, data langsung dikembalikan tanpa menyentuh database.',
         'Kalau belum ada atau sudah kedaluwarsa, closure dijalankan untuk menghitung rekapnya.',
-        'Hasil closure disimpan ke cache selama 300 detik, lalu dikembalikan.',
+        'Hasil closure diubah menjadi array dengan `->toArray()`, disimpan ke cache selama 300 detik, lalu dikembalikan.',
         'Selama 5 menit berikutnya, semua pembukaan dashboard memakai hasil yang tersimpan itu.',
       ],
       explanation:
-        'Query-nya berada di dalam closure, dan itu bukan soal gaya penulisan. Closure hanya dijalankan saat cache-nya kosong. Kalau query ditulis di luar lalu hasilnya diberikan, database tetap dipanggil setiap request, dan cache hanya menyimpan sesuatu yang sudah terlanjur dihitung.',
+        'Query-nya berada di dalam closure, dan itu bukan soal gaya penulisan. Closure hanya dijalankan saat cache-nya kosong. Kalau query ditulis di luar lalu hasilnya diberikan, database tetap dipanggil setiap request, dan cache hanya menyimpan sesuatu yang sudah terlanjur dihitung. Bagian `->toArray()` juga bukan hiasan. Laravel 13 menolak membuka objek dari cache, sehingga koleksi model yang disimpan apa adanya hanya bekerja pada permintaan pertama.',
     },
     alternativeSolutions: [
       `
@@ -586,11 +591,24 @@ export const exercises: Exercise[] = [
             return Cache::remember('rekap-catatan', now()->addMinutes(5), fn () => Catatan::query()
                 ->selectRaw('status, count(*) as jumlah')
                 ->groupBy('status')
-                ->get());
+                ->get()
+                ->toArray());
         }
       `,
     ],
     rejectedSolutions: [
+      {
+        code: `
+          public function rekap()
+          {
+              return Cache::remember('rekap-catatan', 300, function () {
+                  return Catatan::query()->selectRaw('status, count(*) as jumlah')->groupBy('status')->get();
+              });
+          }
+        `,
+        reason:
+          'Koleksi model disimpan apa adanya. Di Laravel 13 permintaan pertama berhasil, tetapi permintaan kedua membaca `__PHP_Incomplete_Class` dari cache dan gagal dengan status 500.',
+      },
       {
         code: `
           public function rekap()
@@ -636,6 +654,12 @@ export const exercises: Exercise[] = [
         'Query ditulis di dalam closure `Cache::remember`',
         'Query harus ditulis DI DALAM closure. Kalau dijalankan lebih dulu, database tetap dipanggil setiap request dan cache-nya kehilangan seluruh gunanya.',
         ['Cache::remember\\s*\\(', 'function\\s*\\(\\s*\\)|fn\\s*\\(\\s*\\)', 'Catatan::'],
+      ),
+      wajibStruktur(
+        'simpan-array',
+        'Yang disimpan ke cache berupa array lewat `->toArray()`',
+        'Laravel 13 menolak membuka objek dari cache. Koleksi model yang disimpan apa adanya hanya bekerja pada permintaan pertama, lalu gagal dengan status 500.',
+        '->toArray\\s*\\(\\s*\\)',
       ),
     ]),
   }),

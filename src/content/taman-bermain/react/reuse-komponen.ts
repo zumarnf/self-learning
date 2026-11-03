@@ -58,7 +58,7 @@ export const exercises: Exercise[] = [
       },
       pitfalls: [
         '`Button` adalah **named export**, karena ditulis `export function Button`. Cara import-nya memakai kurung kurawal. Salah bentuk import adalah kesalahan paling sering di langkah ini, dan pesan error-nya menunjuk ke tempat yang salah.',
-        'Kirim fungsinya dengan `onClick={simpan}`, bukan `onClick={simpan()}`. Yang kedua memanggil `simpan` saat halaman digambar, sehingga aksinya jalan tanpa ada yang mengklik.',
+        'Kirim fungsinya dengan `onClick={simpan}`, bukan `onClick={simpan()}`. Yang kedua memanggil `simpan` saat komponen dirender, sehingga aksinya jalan tanpa ada yang mengklik.',
         'Jangan membuat `<button>` baru sendiri. Tombol buatan sendiri tampilannya akan menyimpang dari tombol lain di aplikasi.',
       ],
       terms: [
@@ -136,7 +136,7 @@ export const exercises: Exercise[] = [
         'Teks "Simpan produk" di antara tag pembuka dan penutup menjadi `children`, lalu `Button` menampilkannya di dalam tombol.',
       ],
       explanation:
-        '`onClick={simpan}` mengirim fungsinya, sedangkan `onClick={simpan()}` memanggilnya saat halaman digambar lalu mengirim hasilnya. Yang kedua menjalankan aksi tanpa ada yang mengklik apa pun, dan bug itu sulit terlihat karena keduanya hanya berbeda dua karakter.',
+        '`onClick={simpan}` mengirim fungsinya, sedangkan `onClick={simpan()}` memanggilnya saat komponen dirender lalu mengirim hasilnya. Yang kedua menjalankan aksi tanpa ada yang mengklik apa pun, dan bug itu sulit terlihat karena keduanya hanya berbeda dua karakter.',
     },
     alternativeSolutions: [
       `
@@ -242,7 +242,7 @@ export const exercises: Exercise[] = [
       wajibStruktur(
         'prop-onclick',
         'Mengirim `onClick` yang memanggil `simpan`',
-        'Belum ada `onClick` yang menunjuk fungsi `simpan`. Ingat, `onClick={simpan}` mengirim fungsinya, sedangkan `onClick={simpan()}` memanggilnya saat halaman digambar.',
+        'Belum ada `onClick` yang menunjuk fungsi `simpan`. Ingat, `onClick={simpan}` mengirim fungsinya, sedangkan `onClick={simpan()}` memanggilnya saat komponen dirender.',
         'onClick\\s*=\\s*\\{\\s*(simpan|\\(\\)\\s*=>\\s*simpan\\s*\\(\\s*\\))\\s*\\}',
       ),
       wajibStruktur(
@@ -531,7 +531,7 @@ export const exercises: Exercise[] = [
         'Sekarang komponen yang sama bisa dipakai untuk apa saja, misalnya `<KartuStatistik judul="Pelanggan" nilai={320} />`.',
       ],
       explanation:
-        'Nilai bawaan ditulis di tempat destructuring, bukan lewat `satuan || "item"` di dalam badan fungsi. Bedanya terasa ketika pemanggil sengaja mengirim string kosong. Bentuk `||` akan menimpanya menjadi `"item"`, sedangkan nilai bawaan hanya berlaku kalau propnya benar-benar `undefined`.',
+        'Nilai bawaan ditulis di tempat destructuring, bukan lewat `satuan || "item"` di dalam isi fungsi. Bedanya terasa ketika pemanggil sengaja mengirim string kosong. Bentuk `||` akan menimpanya menjadi `"item"`, sedangkan nilai bawaan hanya berlaku kalau propnya benar-benar `undefined`.',
     },
     alternativeSolutions: [
       `

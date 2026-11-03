@@ -21,37 +21,37 @@ export const lessons: LessonDraft[] = [
     'modul-es',
     'Modul ES: `import` & `export`',
     17,
-    'Memecah kode ke banyak berkas tanpa membuat kekacauan variabel global.',
+    'Memecah kode ke banyak file tanpa membuat kekacauan variabel global.',
     [
       p(
-        'Begitu sebuah berkas melewati beberapa ratus baris, ia berhenti bisa dibaca. Modul memecahnya menjadi bagian-bagian yang punya batas jelas: tiap berkas menyatakan apa yang ia **berikan** ke luar, dan apa yang ia **butuh** dari luar.',
+        'Begitu sebuah file melewati beberapa ratus baris, ia berhenti bisa dibaca. Modul memecahnya menjadi bagian-bagian yang punya batas jelas: tiap file menyatakan apa yang ia **berikan** ke luar, dan apa yang ia **butuh** dari luar.',
       ),
 
       terms(
         {
           term: 'modul',
           meaning:
-            'Dari *module*, artinya **bagian yang berdiri sendiri**. Satu berkas kode yang punya batas jelas terhadap dunia luar: ia menyatakan secara eksplisit apa yang **diberikan** keluar lewat `export`, dan apa yang **dibutuhkan** dari luar lewat `import`. Yang terpenting, batas ini ditegakkan oleh bahasanya sendiri — apa pun yang tidak kamu ekspor benar-benar tidak bisa disentuh berkas lain, bukan sekadar "sebaiknya jangan disentuh".',
+            'Dari *module*, artinya **bagian yang berdiri sendiri**. Satu file kode yang punya batas jelas terhadap dunia luar: ia menyatakan secara eksplisit apa yang **diberikan** keluar lewat `export`, dan apa yang **dibutuhkan** dari luar lewat `import`. Yang terpenting, batas ini ditegakkan oleh bahasanya sendiri — apa pun yang tidak kamu ekspor benar-benar tidak bisa disentuh file lain, bukan sekadar "sebaiknya jangan disentuh".',
         },
         {
           term: 'export',
           meaning:
-            'Dibaca "eks-port", artinya **mengekspor** atau mengeluarkan. Menandai sesuatu di dalam sebuah berkas agar boleh dipakai berkas lain. Bisa ditulis langsung di depan deklarasinya (`export const PAJAK = 0.11`) atau dikumpulkan di akhir berkas (`export { format }`) — keduanya sama saja, pilih yang membuat berkasnya lebih mudah dibaca.',
+            'Dibaca "eks-port", artinya **mengekspor** atau mengeluarkan. Menandai sesuatu di dalam sebuah file agar boleh dipakai file lain. Bisa ditulis langsung di depan deklarasinya (`export const PAJAK = 0.11`) atau dikumpulkan di akhir file (`export { format }`) — keduanya sama saja, pilih yang membuat file-nya lebih mudah dibaca.',
         },
         {
           term: 'import',
           meaning:
-            'Dibaca "im-port", artinya **mengimpor** atau memasukkan. Mengambil sesuatu yang sudah diekspor berkas lain untuk dipakai di berkas ini. Semua `import` selalu dievaluasi lebih dulu sebelum baris mana pun dijalankan, jadi urutan penulisannya di bagian atas berkas tidak memengaruhi apa pun selain kerapian.',
+            'Dibaca "im-port", artinya **mengimpor** atau memasukkan. Mengambil sesuatu yang sudah diekspor file lain untuk dipakai di file ini. Semua `import` selalu dievaluasi lebih dulu sebelum baris mana pun dijalankan, jadi urutan penulisannya di bagian atas file tidak memengaruhi apa pun selain kerapian.',
         },
         {
           term: 'named export',
           meaning:
-            'Terjemahannya **ekspor bernama**. Ini bentuk ekspor yang paling umum. Sebuah berkas boleh punya sebanyak apa pun, dan saat diimpor namanya **harus sama persis** serta ditulis di dalam kurung kurawal seperti `import { hitungTotal } from "./harga.js"`. Justru keharusan nama yang sama itulah kelebihannya, sebab autocomplete editor bekerja, pencarian di seluruh project menemukan semuanya, dan rename otomatis tidak melewatkan satu pun.',
+            'Terjemahannya **ekspor bernama**. Ini bentuk ekspor yang paling umum. Sebuah file boleh punya sebanyak apa pun, dan saat diimpor namanya **harus sama persis** serta ditulis di dalam kurung kurawal seperti `import { hitungTotal } from "./harga.js"`. Justru keharusan nama yang sama itulah kelebihannya, sebab autocomplete editor bekerja, pencarian di seluruh project menemukan semuanya, dan rename otomatis tidak melewatkan satu pun.',
         },
         {
           term: 'default export',
           meaning:
-            'Terjemahannya **ekspor utama**. Satu berkas hanya boleh punya maksimal satu, dan saat diimpor ia ditulis **tanpa** kurung kurawal dengan nama yang **bebas** kamu tentukan. Kebebasan itu terdengar enak, tapi justru menjadi kelemahannya: berkas yang sama bisa diimpor dengan tiga nama berbeda di tiga tempat, dan tidak ada alat yang bisa merapikannya kembali. Pengecualian yang wajar adalah berkas halaman di Next.js, yang memang mewajibkannya.',
+            'Terjemahannya **ekspor utama**. Satu file hanya boleh punya maksimal satu, dan saat diimpor ia ditulis **tanpa** kurung kurawal dengan nama yang **bebas** kamu tentukan. Kebebasan itu terdengar enak, tapi justru menjadi kelemahannya: file yang sama bisa diimpor dengan tiga nama berbeda di tiga tempat, dan tidak ada alat yang bisa merapikannya kembali. Pengecualian yang wajar adalah file halaman di Next.js, yang memang mewajibkannya.',
         },
         {
           term: 'ESM',
@@ -66,32 +66,32 @@ export const lessons: LessonDraft[] = [
         {
           term: 'bundler',
           meaning:
-            'Dibaca "ban-dler", dari *bundle* yang berarti **bendel** atau ikatan. Alat yang menelusuri seluruh rantai `import` di project-mu lalu menggabungkan ratusan berkas menjadi beberapa berkas saja yang siap dikirim ke browser. Alasannya praktis: mengunduh 300 berkas kecil jauh lebih lambat daripada mengunduh tiga berkas besar. Vite dan Next.js memakainya di balik layar tanpa perlu kamu setel.',
+            'Dibaca "ban-dler", dari *bundle* yang berarti **bendel** atau ikatan. Alat yang menelusuri seluruh rantai `import` di project-mu lalu menggabungkan ratusan file menjadi beberapa file saja yang siap dikirim ke browser. Alasannya praktis: mengunduh 300 file kecil jauh lebih lambat daripada mengunduh tiga file besar. Vite dan Next.js memakainya di balik layar tanpa perlu kamu setel.',
         },
         {
           term: 'tree-shaking',
           meaning:
-            'Harfiahnya **mengguncang pohon**, seperti memanen buah dengan mengguncang batangnya sampai yang tidak melekat berjatuhan. Kemampuan bundler membuang kode yang **tidak pernah diimpor siapa pun**, sehingga berkas akhir yang diunduh pengunjung jadi lebih kecil. Ini hanya mungkin pada ESM, karena `import` bisa dianalisis sebelum program dijalankan — sementara `require()` bisa muncul di mana saja, bahkan di dalam `if`.',
+            'Harfiahnya **mengguncang pohon**, seperti memanen buah dengan mengguncang batangnya sampai yang tidak melekat berjatuhan. Kemampuan bundler membuang kode yang **tidak pernah diimpor siapa pun**, sehingga file akhir yang diunduh pengunjung jadi lebih kecil. Ini hanya mungkin pada ESM, karena `import` bisa dianalisis sebelum program dijalankan — sementara `require()` bisa muncul di mana saja, bahkan di dalam `if`.',
         },
         {
           term: 'code splitting',
           meaning:
-            'Terjemahannya **pemecahan kode**. Memisahkan bagian-bagian aplikasi ke berkas terpisah supaya masing-masing baru diunduh **ketika benar-benar dibutuhkan**, bukan sekaligus di awal. Caranya lewat `import()` dinamis. Website yang sedang kamu baca ini memakainya untuk editor playground: berkasnya besar, jadi ia baru diambil saat kamu benar-benar membuka sub-bab yang punya playground.',
+            'Terjemahannya **pemecahan kode**. Memisahkan bagian-bagian aplikasi ke file terpisah supaya masing-masing baru diunduh **ketika benar-benar dibutuhkan**, bukan sekaligus di awal. Caranya lewat `import()` dinamis. Website yang sedang kamu baca ini memakainya untuk editor playground: file-nya besar, jadi ia baru diambil saat kamu benar-benar membuka sub-bab yang punya playground.',
         },
         {
           term: 'node_modules',
           meaning:
-            'Folder tempat seluruh paket pihak ketiga dipasang oleh npm. Aturan pencariannya begini. Impor yang dimulai dengan `./` atau `../` dicari relatif terhadap berkasmu, sementara impor **tanpa** keduanya seperti `from "react"` dicari di folder ini. Folder ini tidak pernah ikut disimpan ke Git karena isinya bisa dibangun ulang kapan saja dari `package.json`.',
+            'Folder tempat seluruh paket pihak ketiga dipasang oleh npm. Aturan pencariannya begini. Impor yang dimulai dengan `./` atau `../` dicari relatif terhadap file-mu, sementara impor **tanpa** keduanya seperti `from "react"` dicari di folder ini. Folder ini tidak pernah ikut disimpan ke Git karena isinya bisa dibangun ulang kapan saja dari `package.json`.',
         },
         {
           term: 'alias',
           meaning:
-            'Artinya **nama pengganti**. Jalan pintas penulisan alamat berkas yang disetel di konfigurasi project. Di project ini `@/` berarti folder `src/`, sehingga `@/lib/util` menunjuk berkas yang sama dengan `src/lib/util`. Manfaatnya terasa saat berkasmu dalam-dalam: `@/lib/util` jauh lebih tahan pindah folder daripada `../../../lib/util`.',
+            'Artinya **nama pengganti**. Jalan pintas penulisan alamat file yang disetel di konfigurasi project. Di project ini `@/` berarti folder `src/`, sehingga `@/lib/util` menunjuk file yang sama dengan `src/lib/util`. Manfaatnya terasa saat file-mu dalam-dalam: `@/lib/util` jauh lebih tahan pindah folder daripada `../../../lib/util`.',
         },
         {
           term: 'impor melingkar',
           meaning:
-            'Terjemahan dari *circular import*. Keadaan ketika berkas A mengimpor B, sementara B juga mengimpor A — langsung maupun lewat perantara. Akibatnya salah satu berkas bisa membaca nilai yang **belum sempat terisi**, menghasilkan `undefined` yang sangat sulit dilacak karena kodenya sendiri terlihat benar. Berkas indeks yang dipakai berlebihan adalah salah satu penyebab paling umumnya.',
+            'Terjemahan dari *circular import*. Keadaan ketika file A mengimpor B, sementara B juga mengimpor A — langsung maupun lewat perantara. Akibatnya salah satu file bisa membaca nilai yang **belum sempat terisi**, menghasilkan `undefined` yang sangat sulit dilacak karena kodenya sendiri terlihat benar. File indeks yang dipakai berlebihan adalah salah satu penyebab paling umumnya.',
         },
       ),
 
@@ -105,7 +105,7 @@ export const lessons: LessonDraft[] = [
           return harga * (1 + PAJAK);
         }
 
-        // Boleh juga dikumpulkan di akhir berkas
+        // Boleh juga dikumpulkan di akhir file
         const rahasiaInternal = 'tidak diekspor';
         function format(n) { return \`Rp\${n}\`; }
 
@@ -114,7 +114,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/lib/harga.js' },
       ),
       p(
-        'Berkas ini memperlihatkan dua cara menulis named export yang hasilnya identik. Cara pertama menempelkan kata `export` langsung di depan deklarasi, seperti pada `PAJAK` dan `hitungTotal`. Cara kedua mendeklarasikan dulu secara biasa lalu mengumpulkannya di akhir berkas dengan `export { format }`, dan itu berguna ketika kamu ingin daftar "apa saja yang keluar dari berkas ini" terbaca di satu tempat. Yang paling penting justru baris yang **tidak** punya `export`, sebab `rahasiaInternal` dan fungsi `format` sebelum dikumpulkan hanya hidup di dalam berkas ini. Perhatikan juga `hitungTotal` memakai `PAJAK` tanpa mengimpornya, karena keduanya berada di berkas yang sama, sebab impor hanya diperlukan untuk melewati batas antar-berkas.',
+        'File ini memperlihatkan dua cara menulis named export yang hasilnya identik. Cara pertama menempelkan kata `export` langsung di depan deklarasi, seperti pada `PAJAK` dan `hitungTotal`. Cara kedua mendeklarasikan dulu secara biasa lalu mengumpulkannya di akhir file dengan `export { format }`, dan itu berguna ketika kamu ingin daftar "apa saja yang keluar dari file ini" terbaca di satu tempat. Yang paling penting justru baris yang **tidak** punya `export`, sebab `rahasiaInternal` dan fungsi `format` sebelum dikumpulkan hanya hidup di dalam file ini. Perhatikan juga `hitungTotal` memakai `PAJAK` tanpa mengimpornya, karena keduanya berada di file yang sama, sebab impor hanya diperlukan untuk melewati batas antar-file.',
       ),
       code(
         'js',
@@ -127,7 +127,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/app.js' },
       ),
       p(
-        'Apa pun yang tidak di-`export` **tidak bisa** disentuh dari luar berkas. Itu batas yang dijaga bahasa, bukan sekadar kesepakatan.',
+        'Apa pun yang tidak di-`export` **tidak bisa** disentuh dari luar file. Itu batas yang dijaga bahasa, bukan sekadar kesepakatan.',
       ),
 
       h2('Default export'),
@@ -146,12 +146,12 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Dua baris impor itu **sama-sama sah dan sama-sama menghasilkan fungsi yang sama**, dan di situlah letak masalahnya. Named export mengharuskan namanya cocok karena yang kamu minta adalah sesuatu yang bernama tertentu; default export tidak punya nama sama sekali di berkas asalnya, sehingga penamaannya sepenuhnya diserahkan ke pengimpor. Akibat praktisnya baru terasa di project yang sudah besar. Berkas yang sama bisa diimpor sebagai `Tombol` di satu tempat, `Button` di tempat lain, dan `ApaPun` di tempat ketiga, dan tidak ada alat yang bisa merapikannya, karena tidak ada satu nama pun yang bisa dijadikan patokan. Perhatikan juga tanda kurung kurawal sebagai pembeda visual, sebab `{ nama }` berarti named sedangkan tanpa kurawal berarti default. Keduanya boleh dipakai bersamaan dalam satu baris seperti `import Tombol, { UkuranTombol } from './Tombol.js'`.",
+        "Dua baris impor itu **sama-sama sah dan sama-sama menghasilkan fungsi yang sama**, dan di situlah letak masalahnya. Named export mengharuskan namanya cocok karena yang kamu minta adalah sesuatu yang bernama tertentu; default export tidak punya nama sama sekali di file asalnya, sehingga penamaannya sepenuhnya diserahkan ke pengimpor. Akibat praktisnya baru terasa di project yang sudah besar. File yang sama bisa diimpor sebagai `Tombol` di satu tempat, `Button` di tempat lain, dan `ApaPun` di tempat ketiga, dan tidak ada alat yang bisa merapikannya, karena tidak ada satu nama pun yang bisa dijadikan patokan. Perhatikan juga tanda kurung kurawal sebagai pembeda visual, sebab `{ nama }` berarti named sedangkan tanpa kurawal berarti default. Keduanya boleh dipakai bersamaan dalam satu baris seperti `import Tombol, { UkuranTombol } from './Tombol.js'`.",
       ),
       table(
         ['', 'Named', 'Default'],
         [
-          ['Jumlah per berkas', 'Banyak', 'Maksimal satu'],
+          ['Jumlah per file', 'Banyak', 'Maksimal satu'],
           ['Sintaks impor', '`{ nama }`', 'tanpa kurawal'],
           ['Nama saat impor', 'Harus sama (kecuali `as`)', 'Bebas'],
           ['Autocomplete editor', 'Bekerja', 'Sering meleset'],
@@ -161,10 +161,10 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Pilih named export sebagai default',
-        'Nama yang konsisten membuat pencarian, autocomplete, dan rename otomatis bekerja. Default export membuat berkas yang sama diimpor dengan tiga nama berbeda di tiga tempat, dan tidak ada alat yang bisa merapikannya. Pengecualian yang wajar: berkas yang memang hanya berisi satu hal, seperti komponen halaman di Next.js — yang bahkan mewajibkannya.',
+        'Nama yang konsisten membuat pencarian, autocomplete, dan rename otomatis bekerja. Default export membuat file yang sama diimpor dengan tiga nama berbeda di tiga tempat, dan tidak ada alat yang bisa merapikannya. Pengecualian yang wajar: file yang memang hanya berisi satu hal, seperti komponen halaman di Next.js — yang bahkan mewajibkannya.',
       ),
 
-      h2('Re-export dan berkas indeks'),
+      h2('Re-export dan file indeks'),
       code(
         'js',
         `
@@ -178,11 +178,11 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        "Berkas ini tidak mendefinisikan apa pun, sebab ia hanya **meneruskan**. `export { Tombol } from './Tombol.js'` adalah bentuk singkat dari mengimpor lalu mengekspor ulang, dan bedanya `Tombol` tidak pernah menjadi variabel yang bisa dipakai di dalam berkas indeks itu sendiri. Gunanya membuat pemakai cukup menulis `import { Tombol, Kartu } from '@/components'` dalam satu baris, alih-alih menelusuri jalur tiap berkas satu per satu. Baris ketiga memakai `export *`, yang meneruskan **semua** named export dari berkas tujuan sekaligus. Itu praktis, tetapi juga membuat isi berkas indeks tidak lagi bisa dibaca sebagai daftar, sehingga kamu harus membuka berkas lain untuk tahu apa saja yang sebenarnya keluar dari sini. Perlu dicatat `export *` tidak pernah meneruskan default export, jadi itu harus ditulis sendiri bila dibutuhkan.",
+        "File ini tidak mendefinisikan apa pun, sebab ia hanya **meneruskan**. `export { Tombol } from './Tombol.js'` adalah bentuk singkat dari mengimpor lalu mengekspor ulang, dan bedanya `Tombol` tidak pernah menjadi variabel yang bisa dipakai di dalam file indeks itu sendiri. Gunanya membuat pemakai cukup menulis `import { Tombol, Kartu } from '@/components'` dalam satu baris, alih-alih menelusuri jalur tiap file satu per satu. Baris ketiga memakai `export *`, yang meneruskan **semua** named export dari file tujuan sekaligus. Itu praktis, tetapi juga membuat isi file indeks tidak lagi bisa dibaca sebagai daftar, sehingga kamu harus membuka file lain untuk tahu apa saja yang sebenarnya keluar dari sini. Perlu dicatat `export *` tidak pernah meneruskan default export, jadi itu harus ditulis sendiri bila dibutuhkan.",
       ),
       callout(
         'warning',
-        'Berkas indeks tidak gratis',
+        'File indeks tidak gratis',
         'Ia merapikan impor, tapi bisa menarik seluruh isi folder ke dalam bundle meski kamu hanya memakai satu komponen, dan mempermudah terjadinya impor melingkar. Pakai untuk kelompok yang memang selalu dipakai bersama, bukan untuk setiap folder.',
       ),
 
@@ -215,7 +215,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kedua gaya menghasilkan hal yang sama, tetapi berbeda pada **kapan** modulnya dimuat, dan dari perbedaan itulah seluruh baris di tabel di bawah berasal. `require()` adalah pemanggilan fungsi biasa yang berjalan saat barisnya tercapai, sehingga ia boleh ditaruh di dalam `if` atau di tengah fungsi, tapi isinya baru diketahui ketika program sudah berjalan. `import` bukan fungsi melainkan bagian dari bahasa, dan seluruh daftar impor sebuah berkas dianalisis **sebelum** satu baris pun dijalankan. Kemampuan menganalisis lebih awal itulah yang memungkinkan *tree-shaking*, sebab bundler bisa memastikan `format` tidak pernah dipakai siapa pun lalu membuangnya dari hasil akhir, sesuatu yang mustahil dipastikan bila modul bisa dipanggil kapan saja lewat `require`. Kalau kamu memang butuh memuat modul secara kondisional dengan ESM, jalurnya adalah `import()` berbentuk fungsi yang menghasilkan Promise.',
+        'Kedua gaya menghasilkan hal yang sama, tetapi berbeda pada **kapan** modulnya dimuat, dan dari perbedaan itulah seluruh baris di tabel di bawah berasal. `require()` adalah pemanggilan fungsi biasa yang berjalan saat barisnya tercapai, sehingga ia boleh ditaruh di dalam `if` atau di tengah fungsi, tapi isinya baru diketahui ketika program sudah berjalan. `import` bukan fungsi melainkan bagian dari bahasa, dan seluruh daftar impor sebuah file dianalisis **sebelum** satu baris pun dijalankan. Kemampuan menganalisis lebih awal itulah yang memungkinkan *tree-shaking*, sebab bundler bisa memastikan `format` tidak pernah dipakai siapa pun lalu membuangnya dari hasil akhir, sesuatu yang mustahil dipastikan bila modul bisa dipanggil kapan saja lewat `require`. Kalau kamu memang butuh memuat modul secara kondisional dengan ESM, jalurnya adalah `import()` berbentuk fungsi yang menghasilkan Promise.',
       ),
       table(
         ['', 'CommonJS', 'ESM'],
@@ -230,7 +230,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Cara Node menentukan yang mana',
-        'Node memakai ESM kalau `package.json` berisi `"type": "module"`, atau berkasnya berekstensi `.mjs`. Tanpa itu, ia memakai CommonJS. Project ini memakai `"type": "module"`.',
+        'Node memakai ESM kalau `package.json` berisi `"type": "module"`, atau file-nya berekstensi `.mjs`. Tanpa itu, ia memakai CommonJS. Project ini memakai `"type": "module"`.',
       ),
 
       h2('Dynamic import'),
@@ -254,10 +254,10 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Project yang sudah berjalan beberapa bulan biasanya punya puluhan berkas, dan di situ muncul dua masalah yang tidak terasa saat berkasnya baru lima. Pertama, baris impor di bagian atas berkas menjadi panjang dan berantakan karena tiap fungsi diambil dari berkasnya masing-masing. Kedua, halaman menjadi berat karena semua kode ikut diunduh pembaca walaupun sebagian besar tidak pernah ia buka.',
+        'Project yang sudah berjalan beberapa bulan biasanya punya puluhan file, dan di situ muncul dua masalah yang tidak terasa saat file-nya baru lima. Pertama, baris impor di bagian atas file menjadi panjang dan berantakan karena tiap fungsi diambil dari file-nya masing-masing. Kedua, halaman menjadi berat karena semua kode ikut diunduh pembaca walaupun sebagian besar tidak pernah ia buka.',
       ),
       p(
-        'Dua masalah itu punya jawaban yang berbeda, dan keduanya bagian dari materi sub-bab ini. Yang pertama diselesaikan berkas indeks, dan yang kedua diselesaikan dynamic import.',
+        'Dua masalah itu punya jawaban yang berbeda, dan keduanya bagian dari materi sub-bab ini. Yang pertama diselesaikan file indeks, dan yang kedua diselesaikan dynamic import.',
       ),
       code(
         'js',
@@ -270,19 +270,19 @@ export const lessons: LessonDraft[] = [
         export async function ambilProduk(id) { /* ... */ }
         export async function cariProduk(kata) { /* ... */ }
 
-        // src/api/index.js  <- berkas indeks, sering disebut barrel
+        // src/api/index.js  <- file indeks, sering disebut barrel
         export { ambilPesanan, batalkanPesanan } from './pesanan.js';
         export { ambilProduk, cariProduk } from './produk.js';
         `,
         { filename: 'Tiga berkas, satu pintu masuk' },
       ),
       p(
-        "Dengan berkas indeks itu, pemakainya cukup menulis satu baris impor, yaitu `import { ambilPesanan, cariProduk } from './api/index.js'`. Keuntungan yang lebih besar baru terasa nanti. Kalau suatu hari `pesanan.js` dipecah menjadi dua berkas karena isinya terlalu banyak, kamu cukup memperbarui `index.js` dan tidak ada satu pun berkas pemakai yang perlu diubah. Berkas indeks berperan sebagai lapisan pemisah antara struktur folder di dalam dan cara memakainya dari luar.",
+        "Dengan file indeks itu, pemakainya cukup menulis satu baris impor, yaitu `import { ambilPesanan, cariProduk } from './api/index.js'`. Keuntungan yang lebih besar baru terasa nanti. Kalau suatu hari `pesanan.js` dipecah menjadi dua file karena isinya terlalu banyak, kamu cukup memperbarui `index.js` dan tidak ada satu pun file pemakai yang perlu diubah. File indeks berperan sebagai lapisan pemisah antara struktur folder di dalam dan cara memakainya dari luar.",
       ),
       callout(
         'warning',
-        'Berkas indeks punya harga yang perlu diketahui',
-        'Karena satu impor menarik seluruh isi indeks, alat pembangun harus bekerja lebih keras untuk membuang yang tidak dipakai, dan pada project besar ini bisa memperlambat build. Pakai berkas indeks untuk sekumpulan berkas yang memang biasa dipakai bersama, bukan untuk seluruh folder secara membabi buta.',
+        'File indeks punya harga yang perlu diketahui',
+        'Karena satu impor menarik seluruh isi indeks, build tool harus bekerja lebih keras untuk membuang yang tidak dipakai, dan pada project besar ini bisa memperlambat build. Pakai file indeks untuk sekumpulan file yang memang biasa dipakai bersama, bukan untuk seluruh folder secara membabi buta.',
       ),
       code(
         'js',
@@ -294,7 +294,7 @@ export const lessons: LessonDraft[] = [
         async function bukaTabLaporan() {
           tampilkanSkeleton();
 
-          // Dynamic import: berkasnya baru diunduh saat baris ini dijalankan.
+          // Dynamic import: file-nya baru diunduh saat baris ini dijalankan.
           const { gambarGrafik } = await import('./grafik-berat.js');
 
           gambarGrafik(document.querySelector('#grafik'), await ambilDataLaporan());
@@ -303,7 +303,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/tab-laporan.js' },
       ),
       p(
-        'Perbedaan `import` di bagian atas berkas dan `import()` di dalam fungsi bukan sekadar gaya penulisan. Bentuk pertama adalah pernyataan yang diproses alat pembangun sebelum kode dijalankan, sehingga isinya selalu ikut dalam berkas yang diunduh pembaca. Bentuk kedua adalah pemanggilan sungguhan yang mengembalikan janji, dan alat pembangun memisahkan berkas itu menjadi potongan tersendiri yang baru diunduh saat dibutuhkan.',
+        'Perbedaan `import` di bagian atas file dan `import()` di dalam fungsi bukan sekadar gaya penulisan. Bentuk pertama adalah pernyataan yang diproses build tool sebelum kode dijalankan, sehingga isinya selalu ikut dalam file yang diunduh pembaca. Bentuk kedua adalah pemanggilan sungguhan yang mengembalikan janji, dan build tool memisahkan file itu menjadi potongan tersendiri yang baru diunduh saat dibutuhkan.',
       ),
       p(
         'Perhatikan `tampilkanSkeleton()` dipanggil sebelum `await import(...)`, dan itu bukan hiasan. Mengunduh potongan baru butuh waktu, dan tanpa tanda apa pun pengguna akan mengira tab-nya rusak. Ini keadaan memuat yang menjadi salah satu dari empat keadaan wajib tiap tampilan, dan pembahasan penuhnya ada di kategori Frontend Intermediate.',
@@ -322,10 +322,10 @@ export const lessons: LessonDraft[] = [
         SyntaxError: The requested module './src/util.js' does not
         provide an export named 'hitungTotal'
         `,
-        { caption: 'Nama yang diimpor tidak ada di berkas tujuannya.' },
+        { caption: 'Nama yang diimpor tidak ada di file tujuannya.' },
       ),
       p(
-        'Pesan ini sangat informatif, dan ia menyebut kedua sisinya sekaligus. Tiga penyebab yang paling sering adalah salah ketik nama, berkas tujuan memakai `export default` sedangkan kamu mengimpornya dengan kurung kurawal, dan fungsi yang lupa diberi kata `export` di depannya. Perhatikan ini `SyntaxError`, sehingga ia terdeteksi saat berkasnya dibaca dan bukan saat fungsinya dipanggil, jadi seluruh berkas gagal berjalan bukan hanya bagian ini.',
+        'Pesan ini sangat informatif, dan ia menyebut kedua sisinya sekaligus. Tiga penyebab yang paling sering adalah salah ketik nama, file tujuan memakai `export default` sedangkan kamu mengimpornya dengan kurung kurawal, dan fungsi yang lupa diberi kata `export` di depannya. Perhatikan ini `SyntaxError`, sehingga ia terdeteksi saat file-nya dibaca dan bukan saat fungsinya dipanggil, jadi seluruh file gagal berjalan bukan hanya bagian ini.',
       ),
       code(
         'text',
@@ -337,7 +337,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Ekstensi `.js` tidak ditulis.' },
       ),
       p(
-        'Node.js mewajibkan ekstensi berkas ditulis lengkap pada impor relatif, dan itu berbeda dari kebiasaan yang mungkin kamu lihat di project berbasis alat pembangun seperti Vite atau Next.js. Kabar baiknya Node.js menebakkan jawabannya sendiri di baris terakhir. Kalau kamu berpindah antara project yang memakai alat pembangun dan skrip Node.js polos, inilah perbedaan yang paling sering menyandung.',
+        'Node.js mewajibkan ekstensi file ditulis lengkap pada impor relatif, dan itu berbeda dari kebiasaan yang mungkin kamu lihat di project berbasis build tool seperti Vite atau Next.js. Kabar baiknya Node.js menebakkan jawabannya sendiri di baris terakhir. Kalau kamu berpindah antara project yang memakai build tool dan skrip Node.js polos, inilah perbedaan yang paling sering menyandung.',
       ),
       code(
         'text',
@@ -347,10 +347,10 @@ export const lessons: LessonDraft[] = [
 
         ReferenceError: Cannot access 'dariA' before initialization
         `,
-        { caption: 'Dua berkas saling mengimpor, dan salah satunya membaca terlalu awal.' },
+        { caption: 'Dua file saling mengimpor, dan salah satunya membaca terlalu awal.' },
       ),
       p(
-        'Ini gejala impor melingkar, yaitu `a.js` mengimpor `b.js` sementara `b.js` mengimpor `a.js`. JavaScript menanganinya tanpa melempar error saat memuat, tapi salah satu berkas pasti dijalankan lebih dulu, dan berkas kedua akan melihat nilai dari berkas pertama yang belum sempat diisi. Perbaikan yang benar bukan menambal urutannya melainkan memindahkan bagian yang dibutuhkan keduanya ke berkas ketiga yang tidak mengimpor keduanya.',
+        'Ini gejala impor melingkar, yaitu `a.js` mengimpor `b.js` sementara `b.js` mengimpor `a.js`. JavaScript menanganinya tanpa melempar error saat memuat, tapi salah satu file pasti dijalankan lebih dulu, dan file kedua akan melihat nilai dari file pertama yang belum sempat diisi. Perbaikan yang benar bukan menambal urutannya melainkan memindahkan bagian yang dibutuhkan keduanya ke file ketiga yang tidak mengimpor keduanya.',
       ),
       table(
         ['Pesan error', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -362,23 +362,23 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '`ERR_MODULE_NOT_FOUND`',
-            'Jalur berkasnya salah, atau ekstensi `.js` tidak ditulis',
+            'Jalur file-nya salah, atau ekstensi `.js` tidak ditulis',
             'Tulis ekstensinya lengkap, dan periksa jumlah `../` pada jalurnya',
           ],
           [
             "`Cannot access 'x' before initialization` saat memuat",
-            'Impor melingkar antara dua berkas',
-            'Pindahkan bagian bersama ke berkas ketiga',
+            'Impor melingkar antara dua file',
+            'Pindahkan bagian bersama ke file ketiga',
           ],
           [
             '`Cannot use import statement outside a module`',
-            'Berkasnya tidak diperlakukan sebagai module',
+            'File-nya tidak diperlakukan sebagai module',
             'Tambahkan `"type": "module"` di `package.json`, atau `type="module"` pada tag skrip',
           ],
           [
             'Halaman kosong tanpa satu pun error di console',
             'Tag skrip menunjuk jalur yang salah sehingga server mengirim halaman error',
-            'Buka tab Network di DevTools dan periksa status permintaan berkas skripnya',
+            'Buka tab Network di DevTools dan periksa status permintaan file skripnya',
           ],
         ],
       ),
@@ -391,22 +391,22 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Memakai `export default` untuk semua berkas',
+            'Memakai `export default` untuk semua file',
             'Bentuknya lebih pendek dan tidak perlu kurung kurawal',
-            'Nama saat diimpor bebas, sehingga satu fungsi bisa dipanggil dengan tiga nama berbeda di tiga berkas. Ekspor bernama membuat pencarian nama di seluruh project menjadi mungkin',
+            'Nama saat diimpor bebas, sehingga satu fungsi bisa dipanggil dengan tiga nama berbeda di tiga file. Ekspor bernama membuat pencarian nama di seluruh project menjadi mungkin',
           ],
           [
-            'Menjalankan kode di badan modul, bukan di dalam fungsi',
-            'Berkasnya toh hanya dimuat sekali',
-            'Kode itu berjalan begitu berkasnya diimpor siapa pun, termasuk oleh test. Modul sebaiknya hanya mendefinisikan, dan yang menjalankan adalah pemanggilnya',
+            'Menjalankan kode di isi modul, bukan di dalam fungsi',
+            'File-nya toh hanya dimuat sekali',
+            'Kode itu berjalan begitu file-nya diimpor siapa pun, termasuk oleh test. Modul sebaiknya hanya mendefinisikan, dan yang menjalankan adalah pemanggilnya',
           ],
           [
-            'Mengimpor berkas hanya untuk efek sampingnya',
+            'Mengimpor file hanya untuk efek sampingnya',
             "Bentuk `import './setup.js'` memang sah",
-            'Urutannya menjadi penting dan tidak terlihat dari kode. Alat pembangun juga bisa membuangnya karena tidak ada yang dipakai',
+            'Urutannya menjadi penting dan tidak terlihat dari kode. Build tool juga bisa membuangnya karena tidak ada yang dipakai',
           ],
           [
-            'Membuat berkas indeks untuk setiap folder',
+            'Membuat file indeks untuk setiap folder',
             'Terlihat rapi dan seragam',
             'Menambah jalur impor tak langsung yang harus ditelusuri, dan mempermudah lahirnya impor melingkar. Buat indeks hanya untuk folder yang memang punya batas jelas',
           ],
@@ -423,19 +423,19 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris kedua adalah yang paling sering menyulitkan saat kamu mulai menulis test. Kalau `src/api/pesanan.js` langsung memanggil server di badan modulnya, maka setiap test yang kebetulan mengimpor berkas itu ikut memanggil server. Aturan praktisnya, badan modul hanya berisi `import`, `export`, deklarasi fungsi, dan konstanta. Segala yang benar-benar melakukan sesuatu ditaruh di dalam fungsi dan dipanggil dari satu titik masuk yang jelas.',
+        'Baris kedua adalah yang paling sering menyulitkan saat kamu mulai menulis test. Kalau `src/api/pesanan.js` langsung memanggil server di isi modulnya, maka setiap test yang kebetulan mengimpor file itu ikut memanggil server. Aturan praktisnya, isi modul hanya berisi `import`, `export`, deklarasi fungsi, dan konstanta. Segala yang benar-benar melakukan sesuatu ditaruh di dalam fungsi dan dipanggil dari satu titik masuk yang jelas.',
       ),
       callout(
         'tip',
         'Cara cepat memilih antara ekspor bernama dan `default`',
-        'Pakai ekspor bernama sebagai kebiasaan. Pakai `export default` hanya kalau berkas itu memang berisi satu hal utama yang jelas, misalnya satu komponen React per berkas. Beberapa project bahkan melarang `export default` lewat aturan lint, dan alasannya persis yang disebut di baris pertama tabel.',
+        'Pakai ekspor bernama sebagai kebiasaan. Pakai `export default` hanya kalau file itu memang berisi satu hal utama yang jelas, misalnya satu komponen React per file. Beberapa project bahkan melarang `export default` lewat aturan lint, dan alasannya persis yang disebut di baris pertama tabel.',
       ),
       divider,
       h2('Rangkuman'),
       ul(
         'Yang tidak di-`export` tidak bisa disentuh dari luar — batasnya dijaga bahasa.',
-        'Named export sebagai default; default export hanya untuk berkas satu-isi.',
-        'Berkas indeks merapikan impor tapi bisa menggemukkan bundle.',
+        'Named export sebagai default; default export hanya untuk file satu-isi.',
+        'File indeks merapikan impor tapi bisa menggemukkan bundle.',
         'ESM adalah standar; CommonJS masih hidup di Node lama.',
         '`import()` dinamis memuat kode saat dibutuhkan — dasar dari code splitting.',
       ),
@@ -444,7 +444,7 @@ export const lessons: LessonDraft[] = [
           label: 'JavaScript modules',
           href: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules',
           source: 'MDN',
-          note: 'Panduan resmi modul ES dari awal, termasuk kenapa berkas module butuh server lokal.',
+          note: 'Panduan resmi modul ES dari awal, termasuk kenapa file module butuh server lokal.',
         },
         {
           label: 'import',
@@ -456,13 +456,13 @@ export const lessons: LessonDraft[] = [
           label: 'export',
           href: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export',
           source: 'MDN',
-          note: 'Termasuk sintaks re-export yang dipakai berkas indeks.',
+          note: 'Termasuk sintaks re-export yang dipakai file indeks.',
         },
         {
           label: 'Modules: ECMAScript modules',
           href: 'https://nodejs.org/api/esm.html',
           source: 'Node.js',
-          note: 'Aturan resmi Node menentukan sebuah berkas dibaca sebagai ESM atau CommonJS.',
+          note: 'Aturan resmi Node menentukan sebuah file dibaca sebagai ESM atau CommonJS.',
         },
         {
           label: 'Modules: CommonJS modules',
@@ -481,7 +481,7 @@ export const lessons: LessonDraft[] = [
     'Menangani kegagalan dengan sengaja — bukan menyembunyikannya sampai jadi kerusakan diam-diam.',
     [
       p(
-        'Kode yang berjalan mulus adalah kasus yang paling jarang terjadi di produksi. Jaringan putus, input aneh, berkas tidak ada, server balas 500. Bab ini soal bersikap terhadap kegagalan dengan sadar.',
+        'Kode yang berjalan mulus adalah kasus yang paling jarang terjadi di produksi. Jaringan putus, input aneh, file tidak ada, server balas 500. Bab ini soal bersikap terhadap kegagalan dengan sadar.',
       ),
 
       terms(
@@ -606,7 +606,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Selalu lempar objek `Error`, bukan string',
-        '`throw "gagal"` memang sah secara sintaks, tapi hasilnya tidak punya `stack`, tidak punya `name`, dan tidak bisa dibedakan jenisnya. Saat kamu menelusuri bug jam sebelas malam, jejak tumpukan itu satu-satunya petunjuk yang kamu punya.',
+        '`throw "gagal"` memang sah secara sintaks, tapi hasilnya tidak punya `stack`, tidak punya `name`, dan tidak bisa dibedakan jenisnya. Saat kamu menelusuri bug jam sebelas malam, stack trace itu satu-satunya petunjuk yang kamu punya.',
       ),
 
       h2('Error kustom'),
@@ -714,7 +714,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Jangan pernah menampilkan pesan error mentah ke pengguna',
-        'Stack trace dan pesan internal membocorkan struktur sistem, jalur berkas, dan kadang nama tabel — informasi berharga bagi penyerang. Detail tetap di log server; pengguna dapat pesan yang bisa ditindaklanjuti.',
+        'Stack trace dan pesan internal membocorkan struktur sistem, jalur file, dan kadang nama tabel — informasi berharga bagi penyerang. Detail tetap di log server; pengguna dapat pesan yang bisa ditindaklanjuti.',
       ),
 
       h2('Error pada kode asinkron'),
@@ -835,7 +835,7 @@ export const lessons: LessonDraft[] = [
         'Komentar di dalam `catch` menandai satu hal yang mengejutkan hampir semua orang saat pertama kali memakai `fetch`, yaitu status 404 dan 500 **tidak** melempar error. `fetch` hanya melempar kalau permintaannya tidak sampai sama sekali, misalnya karena tidak ada internet atau nama domainnya tidak ditemukan. Respons 500 tetap dianggap berhasil sampai di tujuan, dan karena itu pemeriksaan `respons.ok` harus ditulis sendiri. Ini penyebab bug yang sangat sering, yaitu aplikasi menampilkan data kosong alih-alih pesan error.',
       ),
       p(
-        'Urutan pemeriksaannya juga disengaja. Status 422 diperiksa lebih dulu dan dipisahkan dari `!respons.ok` yang umum, sebab hanya untuk kasus itulah badan responsnya berisi keterangan kolom mana yang salah. Kalau urutannya dibalik, `!respons.ok` akan menangkap 422 lebih dulu dan keterangan kolomnya hilang.',
+        'Urutan pemeriksaannya juga disengaja. Status 422 diperiksa lebih dulu dan dipisahkan dari `!respons.ok` yang umum, sebab hanya untuk kasus itulah response body-nya berisi keterangan kolom mana yang salah. Kalau urutannya dibalik, `!respons.ok` akan menangkap 422 lebih dulu dan keterangan kolomnya hilang.',
       ),
       code(
         'js',
@@ -985,7 +985,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menampilkan `e.message` mentah ke pengguna',
             'Pesan itu paling menjelaskan apa yang terjadi',
-            'Pesan teknis bisa memuat nama tabel, jalur berkas, atau detail internal lain. Tampilkan pesan yang ramah, dan simpan detailnya di log',
+            'Pesan teknis bisa memuat nama tabel, jalur file, atau detail internal lain. Tampilkan pesan yang ramah, dan simpan detailnya di log',
           ],
         ],
       ),
@@ -1000,7 +1000,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Rangkuman'),
       ul(
-        'Selalu `throw new Error(...)`, jangan string — jejak tumpukan itu berharga.',
+        'Selalu `throw new Error(...)`, jangan string — stack trace itu berharga.',
         'Error kustom membuat pemanggil bisa membedakan jenis kegagalan tanpa mencocokkan teks.',
         '`catch` kosong mengubah kegagalan berisik jadi kerusakan data diam-diam.',
         'Tangkap yang bisa kamu tangani; lempar ulang sisanya.',
@@ -1076,7 +1076,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'source map',
           meaning:
-            'Terjemahannya **peta sumber**. Berkas pemetaan yang menghubungkan kode hasil bundling, yang sudah digabung, dipendekkan, dan hampir tidak terbaca manusia, kembali ke kode aslimu. Berkat berkas ini, yang tampil di DevTools tetaplah kode yang kamu tulis, lengkap dengan nama variabel dan nomor baris yang benar.',
+            'Terjemahannya **peta sumber**. File pemetaan yang menghubungkan kode hasil bundling, yang sudah digabung, dipendekkan, dan hampir tidak terbaca manusia, kembali ke kode aslimu. Berkat file ini, yang tampil di DevTools tetaplah kode yang kamu tulis, lengkap dengan nama variabel dan nomor baris yang benar.',
         },
         {
           term: 'call stack',
@@ -1137,7 +1137,7 @@ export const lessons: LessonDraft[] = [
         console.count('render');          // menghitung berapa kali baris ini dilewati
 
         console.warn('deprecated');
-        console.error('gagal');           // keduanya menampilkan jejak tumpukan
+        console.error('gagal');           // keduanya menampilkan stack trace
         `,
       ),
       p(
@@ -1156,7 +1156,7 @@ export const lessons: LessonDraft[] = [
       steps(
         {
           title: 'Buka Sources (Chrome) atau Debugger (Firefox)',
-          body: 'Cari berkasmu di panel kiri. Untuk kode yang sudah di-bundle, aktifkan source map supaya yang tampil adalah kode aslimu.',
+          body: 'Cari file-mu di panel kiri. Untuk kode yang sudah di-bundle, aktifkan source map supaya yang tampil adalah kode aslimu.',
         },
         {
           title: 'Klik nomor barisnya',
@@ -1189,7 +1189,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Kata `debugger` adalah breakpoint yang ditulis **di dalam kode**, bukan diklik di panel. Ia berperilaku persis seperti breakpoint biasa, sebab eksekusi berhenti tepat sebelum baris berikutnya dijalankan, dan seluruh panel Scope maupun Call Stack tersedia. Keunggulannya muncul pada kode yang sulit ditemukan di panel Sources, misalnya fungsi di dalam berkas yang sudah di-bundle, atau kode yang dijalankan lewat `eval` sebuah library. Sifat pentingnya ada di komentar, yaitu baris ini **tidak melakukan apa-apa bila DevTools sedang tertutup**, sehingga ia tidak akan menghentikan aplikasi pengguna. Meski begitu, ia tetap tidak boleh ikut ter-commit, bukan karena berbahaya melainkan karena akan menghentikan browser rekan setimmu yang kebetulan sedang membuka DevTools untuk urusan lain.',
+        'Kata `debugger` adalah breakpoint yang ditulis **di dalam kode**, bukan diklik di panel. Ia berperilaku persis seperti breakpoint biasa, sebab eksekusi berhenti tepat sebelum baris berikutnya dijalankan, dan seluruh panel Scope maupun Call Stack tersedia. Keunggulannya muncul pada kode yang sulit ditemukan di panel Sources, misalnya fungsi di dalam file yang sudah di-bundle, atau kode yang dijalankan lewat `eval` sebuah library. Sifat pentingnya ada di komentar, yaitu baris ini **tidak melakukan apa-apa bila DevTools sedang tertutup**, sehingga ia tidak akan menghentikan aplikasi pengguna. Meski begitu, ia tetap tidak boleh ikut ter-commit, bukan karena berbahaya melainkan karena akan menghentikan browser rekan setimmu yang kebetulan sedang membuka DevTools untuk urusan lain.',
       ),
       callout(
         'info',
@@ -1197,7 +1197,7 @@ export const lessons: LessonDraft[] = [
         'Klik kanan pada nomor baris → Add conditional breakpoint. Isi misalnya `item.id === 42`. Loop yang berjalan seribu kali jadi hanya berhenti pada iterasi yang benar-benar kamu selidiki.',
       ),
 
-      h2('Membaca jejak tumpukan'),
+      h2('Membaca stack trace'),
       code(
         'text',
         `
@@ -1208,7 +1208,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Jejak tumpukan terlihat menakutkan padahal susunannya sangat teratur, dan arah membacanya adalah **dari atas ke bawah, dari yang terbaru ke yang terlama**. Angka di ujung tiap baris, misalnya `profil.js:12:26`, berarti berkas `profil.js` baris 12 karakter ke-26. Kolom itu sering diabaikan padahal ia menunjuk titik yang tepat ketika satu baris memuat beberapa pemanggilan sekaligus. Baris teratas hampir selalu tempat kamu harus mulai, karena di situlah kerusakan benar-benar terjadi. Baris di bawahnya menjawab pertanyaan yang berbeda, bukan "apa yang rusak" melainkan **"kenapa fungsi ini sampai dijalankan"**, dan itu yang kamu butuhkan ketika penyebab sebenarnya adalah data cacat yang dioper dari beberapa lapis di atas. Satu catatan praktis, pada kode yang sudah di-bundle nama berkas dan nomor barisnya akan terlihat asing kecuali *source map* aktif.',
+        'Stack trace terlihat menakutkan padahal susunannya sangat teratur, dan arah membacanya adalah **dari atas ke bawah, dari yang terbaru ke yang terlama**. Angka di ujung tiap baris, misalnya `profil.js:12:26`, berarti file `profil.js` baris 12 karakter ke-26. Kolom itu sering diabaikan padahal ia menunjuk titik yang tepat ketika satu baris memuat beberapa pemanggilan sekaligus. Baris teratas hampir selalu tempat kamu harus mulai, karena di situlah kerusakan benar-benar terjadi. Baris di bawahnya menjawab pertanyaan yang berbeda, bukan "apa yang rusak" melainkan **"kenapa fungsi ini sampai dijalankan"**, dan itu yang kamu butuhkan ketika penyebab sebenarnya adalah data cacat yang dioper dari beberapa lapis di atas. Satu catatan praktis, pada kode yang sudah di-bundle nama file dan nomor barisnya akan terlihat asing kecuali *source map* aktif.',
       ),
       ol(
         '**Baris pertama** menyebut jenis dan pesannya. "reading \'nama\'" berarti sesuatu di sebelah kiri `.nama` bernilai `undefined`.',
@@ -1236,7 +1236,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Kedua contoh memperlihatkan pola yang sama, yaitu mode ketat **tidak menambah aturan baru** melainkan hanya mengubah kegagalan yang tadinya diam menjadi kegagalan yang berisik. Kasus pertama adalah yang paling sering menyelamatkan orang. Tanpa `'use strict'`, menulis `namaSalahKetik = 'Zum'` tanpa `const`/`let` tidak dianggap salah, sebab JavaScript diam-diam membuat variabel **global** baru, sehingga salah ketik satu huruf menghasilkan variabel berbeda yang isinya tidak pernah terbaca oleh kode yang membutuhkannya, dan tidak ada satu pun pesan yang muncul. Kasus kedua serupa, sebab menulis ke object yang sudah dibekukan `Object.freeze` tidak berpengaruh apa-apa, dan tanpa strict kamu tidak akan pernah tahu perubahanmu tidak tersimpan. Kabar baiknya, seperti disebut di atas, semua berkas yang memakai `import`/`export` sudah otomatis berada dalam mode ini, jadi di project modern kamu praktis tidak perlu menuliskannya sendiri.",
+        "Kedua contoh memperlihatkan pola yang sama, yaitu mode ketat **tidak menambah aturan baru** melainkan hanya mengubah kegagalan yang tadinya diam menjadi kegagalan yang berisik. Kasus pertama adalah yang paling sering menyelamatkan orang. Tanpa `'use strict'`, menulis `namaSalahKetik = 'Zum'` tanpa `const`/`let` tidak dianggap salah, sebab JavaScript diam-diam membuat variabel **global** baru, sehingga salah ketik satu huruf menghasilkan variabel berbeda yang isinya tidak pernah terbaca oleh kode yang membutuhkannya, dan tidak ada satu pun pesan yang muncul. Kasus kedua serupa, sebab menulis ke object yang sudah dibekukan `Object.freeze` tidak berpengaruh apa-apa, dan tanpa strict kamu tidak akan pernah tahu perubahanmu tidak tersimpan. Kabar baiknya, seperti disebut di atas, semua file yang memakai `import`/`export` sudah otomatis berada dalam mode ini, jadi di project modern kamu praktis tidak perlu menuliskannya sendiri.",
       ),
       table(
         ['Tanpa strict', 'Dengan strict'],
@@ -1352,10 +1352,10 @@ export const lessons: LessonDraft[] = [
             at bundle.min.js:1:51902
             at bundle.min.js:1:2044
         `,
-        { caption: 'Jejak tumpukan menunjuk ke berkas hasil build, bukan ke kode sumbermu.' },
+        { caption: 'Stack trace menunjuk ke file hasil build, bukan ke kode sumbermu.' },
       ),
       p(
-        'Baris `bundle.min.js:1:48213` berarti seluruh kodemu digabung menjadi satu berkas satu baris, dan angka 48213 adalah kolom ke sekian ribu. Tidak ada gunanya membuka berkas itu. Yang perlu dinyalakan adalah source map, yaitu berkas pendamping yang memetakan posisi di berkas hasil build kembali ke berkas sumbermu. Sebagian besar alat pembangun menyalakannya secara bawaan di mode pengembangan, jadi kalau kamu melihat jejak seperti ini saat mengembangkan, periksa apakah kamu tidak sengaja menjalankan versi produksi.',
+        'Baris `bundle.min.js:1:48213` berarti seluruh kodemu digabung menjadi satu file satu baris, dan angka 48213 adalah kolom ke sekian ribu. Tidak ada gunanya membuka file itu. Yang perlu dinyalakan adalah source map, yaitu file pendamping yang memetakan posisi di file hasil build kembali ke file sumbermu. Sebagian besar build tool menyalakannya secara bawaan di mode pengembangan, jadi kalau kamu melihat jejak seperti ini saat mengembangkan, periksa apakah kamu tidak sengaja menjalankan versi produksi.',
       ),
       code(
         'text',
@@ -1386,7 +1386,7 @@ export const lessons: LessonDraft[] = [
         ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
         [
           [
-            'Jejak tumpukan menunjuk `bundle.min.js`',
+            'Stack trace menunjuk `bundle.min.js`',
             'Source map tidak aktif, atau kamu menjalankan versi produksi',
             'Nyalakan source map di konfigurasi build, dan pastikan menjalankan mode pengembangan',
           ],
@@ -1402,12 +1402,12 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Breakpoint tidak pernah tercapai',
-            'Berkas yang dibuka di panel Sources bukan berkas yang benar-benar dijalankan',
-            'Cari berkasnya lewat Ctrl+P di DevTools, atau sisipkan `debugger` langsung di kodenya',
+            'File yang dibuka di panel Sources bukan file yang benar-benar dijalankan',
+            'Cari file-nya lewat Ctrl+P di DevTools, atau sisipkan `debugger` langsung di kodenya',
           ],
           [
             'Perubahan kode tidak terasa saat dimuat ulang',
-            'Berkas lama masih tersimpan di cache peramban',
+            'File lama masih tersimpan di cache browser',
             'Muat ulang paksa, atau centang Disable cache selama DevTools terbuka',
           ],
         ],
@@ -1441,7 +1441,7 @@ export const lessons: LessonDraft[] = [
             'Setelah sepuluh cetakan, tidak ada yang tahu angka mana milik apa. Pakai `console.log({ nilai })` supaya namanya ikut',
           ],
           [
-            'Membaca jejak tumpukan dari baris paling bawah',
+            'Membaca stack trace dari baris paling bawah',
             'Baris bawah terasa seperti kesimpulan',
             'Baris teratas adalah tempat error benar-benar terjadi. Baris di bawahnya hanya menceritakan siapa yang memanggil siapa',
           ],
@@ -1466,7 +1466,7 @@ export const lessons: LessonDraft[] = [
         '`console.log({ x })` mencetak nama beserta nilainya.',
         '`console.table` untuk array of object; `console.time` untuk mengukur.',
         'Breakpoint memperlihatkan seluruh keadaan, bukan satu nilai.',
-        'Jejak tumpukan dibaca dari atas: jenis → lokasi → rantai pemanggil.',
+        'Stack trace dibaca dari atas: jenis → lokasi → rantai pemanggil.',
         'Modul ES otomatis `"use strict"` — salah ketik jadi error, bukan variabel global baru.',
         'Reproduksi → persempit → hipotesis → ubah satu hal → tulis test.',
       ),
@@ -1562,7 +1562,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'jalur tidak bahagia',
           meaning:
-            'Terjemahan dari *unhappy path*, kadang disebut juga *sad path*. Jalur ketika sesuatu tidak berjalan sebagaimana diharapkan: input kosong, daftar kosong, id yang tidak ditemukan, angka nol sebagai pembagi. Pasangannya adalah *happy path*, jalur ketika semua berjalan lancar. Kenyataannya, jalur bahagia justru bagian yang paling jarang rusak — jadi di sanalah pengujian paling sedikit memberi manfaat.',
+            'Terjemahan dari *unhappy path*, kadang disebut juga *sad path*. Jalur ketika sesuatu tidak berjalan sebagaimana diharapkan: input kosong, daftar kosong, id yang tidak ditemukan, angka nol sebagai pembagi. Pasangannya adalah *happy path*, jalur ketika semua berjalan lancar. Kenyataannya, happy path justru bagian yang paling jarang rusak — jadi di sanalah pengujian paling sedikit memberi manfaat.',
         },
         {
           term: 't',
@@ -1647,7 +1647,7 @@ export const lessons: LessonDraft[] = [
         'Lima fungsi ini memakai kembali hampir seluruh isi bab, jadi telusuri satu per satu. `buatTugas` adalah **batas masuk** sistem, sebab ia membersihkan judul dengan `trim()`, menolak yang kosong dengan `throw`, dan hanya mengembalikan object bila keduanya lolos. Karena itu setiap fungsi lain boleh mempercayai bahwa `judul` pasti bersih tanpa perlu memeriksanya lagi. `tambah` memakai spread `[...daftar, tugas]` alih-alih `push`, `hapus` memakai `filter` yang menyisakan semua yang **bukan** id itu, sedangkan `toggleSelesai` dan `ubahJudul` memakai `map`, yang menjaga panjang dan urutan daftar tetap sama.',
       ),
       p(
-        'Baris `toggleSelesai` layak dibaca pelan karena ia menumpuk dua gagasan sekaligus dalam bentuk `t.id === id ? { ...t, selesai: !t.selesai } : t`. Ternary di situ berarti "kalau ini tugas yang dicari, hasilkan **salinan** dengan nilai `selesai` yang dibalik, dan kalau bukan, kembalikan object aslinya apa adanya". Menyalin hanya yang berubah dan membiarkan sisanya utuh itu penting, sebab di React nanti, object yang alamatnya tidak berubah adalah tanda bahwa baris itu tidak perlu digambar ulang. Perhatikan juga `{ ...t, selesai: ... }` menempatkan property yang ditimpa **setelah** spread sesuai aturan "yang belakangan menang", sedangkan membaliknya justru membuat nilai lama yang menang dan tombolnya seolah tidak berfungsi.',
+        'Baris `toggleSelesai` layak dibaca pelan karena ia menumpuk dua gagasan sekaligus dalam bentuk `t.id === id ? { ...t, selesai: !t.selesai } : t`. Ternary di situ berarti "kalau ini tugas yang dicari, hasilkan **salinan** dengan nilai `selesai` yang dibalik, dan kalau bukan, kembalikan object aslinya apa adanya". Menyalin hanya yang berubah dan membiarkan sisanya utuh itu penting, sebab di React nanti, object yang alamatnya tidak berubah adalah tanda bahwa baris itu tidak perlu di-render ulang. Perhatikan juga `{ ...t, selesai: ... }` menempatkan property yang ditimpa **setelah** spread sesuai aturan "yang belakangan menang", sedangkan membaliknya justru membuat nilai lama yang menang dan tombolnya seolah tidak berfungsi.',
       ),
       callout(
         'info',
@@ -1725,7 +1725,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/main.js' },
       ),
       p(
-        "Pola `daftar = tambah(daftar, ...)` yang berulang di sini adalah harga yang dibayar karena semua fungsinya murni, sebab tidak ada yang mengubah `daftar` di tempat, jadi hasilnya harus ditugaskan kembali. Itu sebabnya `daftar` dideklarasikan `let` alih-alih `const`, dan itu satu-satunya variabel yang berubah di seluruh berkas ini. Perhatikan baris ketiga, sebab `'  Baca bab 2  '` dikirim dengan spasi di kedua ujungnya, dan `console.log` di bawahnya membuktikan judulnya tersimpan sudah bersih. Pembersihan itu terjadi di dalam `buatTugas` dan bukan di sini, persis seperti yang dijanjikan kontrak data di langkah pertama. Baris `toggleSelesai(daftar, daftar[0].id)` menandai satu tugas selesai, sehingga `saring(..., FILTER.AKTIF)` menyisakan `2` dan `ringkasan` melaporkan `persen: 33` sebagai hasil pembulatan `1/3 × 100`.",
+        "Pola `daftar = tambah(daftar, ...)` yang berulang di sini adalah harga yang dibayar karena semua fungsinya murni, sebab tidak ada yang mengubah `daftar` di tempat, jadi hasilnya harus ditugaskan kembali. Itu sebabnya `daftar` dideklarasikan `let` alih-alih `const`, dan itu satu-satunya variabel yang berubah di seluruh file ini. Perhatikan baris ketiga, sebab `'  Baca bab 2  '` dikirim dengan spasi di kedua ujungnya, dan `console.log` di bawahnya membuktikan judulnya tersimpan sudah bersih. Pembersihan itu terjadi di dalam `buatTugas` dan bukan di sini, persis seperti yang dijanjikan kontrak data di langkah pertama. Baris `toggleSelesai(daftar, daftar[0].id)` menandai satu tugas selesai, sehingga `saring(..., FILTER.AKTIF)` menyisakan `2` dan `ringkasan` melaporkan `persen: 33` sebagai hasil pembulatan `1/3 × 100`.",
       ),
 
       h2('5. Uji jalur yang tidak bahagia'),
@@ -1909,15 +1909,20 @@ console.log(ringkasan(daftar));
         'Fungsi `rekam` hanya berisi satu baris yang menyimpan, dan itu terlihat terlalu sederhana untuk sebuah fitur urungkan. Ia memang sesederhana itu, **karena** `tambah`, `tandaiSemua`, dan `hapusSelesai` tidak pernah mengubah array lama. Setiap perubahan menghasilkan array baru, sehingga rujukan lama yang tersimpan di `riwayat` tetap menunjuk susunan yang lama apa adanya. Kalau salah satu fungsi memakai `push` atau `splice`, isi `riwayat` ikut berubah dan fitur urungkan mengembalikan keadaan yang sama dengan sekarang.',
       ),
       p(
-        'Baris `if (riwayat.length > 20) riwayat.shift()` adalah pembatas yang mudah dilupakan. Tanpa itu, setiap perubahan menambah satu salinan susunan ke memori, dan pada sesi panjang berisi ribuan perubahan, tab peramban menjadi berat. Angka 20 dipilih karena pengguna hampir tidak pernah membatalkan lebih dari beberapa langkah, dan angka itu layak ditulis sebagai konstanta bernama kalau nanti perlu diubah.',
+        'Baris `if (riwayat.length > 20) riwayat.shift()` adalah pembatas yang mudah dilupakan. Tanpa itu, setiap perubahan menambah satu salinan susunan ke memori, dan pada sesi panjang berisi ribuan perubahan, tab browser menjadi berat. Angka 20 dipilih karena pengguna hampir tidak pernah membatalkan lebih dari beberapa langkah, dan angka itu layak ditulis sebagai konstanta bernama kalau nanti perlu diubah.',
       ),
       p(
-        'Perhatikan `daftar` dan `riwayat` dideklarasikan di dalam `buatToko` dan tidak pernah dikembalikan. Keduanya hanya bisa disentuh lewat empat fungsi yang disediakan, dan itu membuat mustahil ada bagian lain aplikasi yang mengubahnya diam-diam. Ini closure yang dipakai untuk membungkus keadaan, persis pola yang dibahas di Sub-bab 1.13, dan ia jauh lebih aman daripada menaruh `daftar` sebagai variabel di badan modul.',
+        'Perhatikan `daftar` dan `riwayat` dideklarasikan di dalam `buatToko` dan tidak pernah dikembalikan. Keduanya hanya bisa disentuh lewat empat fungsi yang disediakan, dan itu membuat mustahil ada bagian lain aplikasi yang mengubahnya diam-diam. Ini closure yang dipakai untuk membungkus keadaan, persis pola yang dibahas di Sub-bab 1.13, dan ia jauh lebih aman daripada menaruh `daftar` sebagai variabel di isi modul.',
+      ),
+      callout(
+        'warning',
+        'Ada satu bug yang sengaja dibiarkan di kode ini',
+        'Bandingkan object yang dibuat `tambah` dengan kontrak `Tugas` yang ditulis dengan JSDoc di `todo.js` sub-bab ini. Satu field wajib tidak ikut dibuat, dan tidak ada yang mengeluh karena belum ada kode yang membacanya. Bug ini dibiarkan supaya kamu bisa melihat TypeScript menemukannya di studi kasus sub-bab 6.8. Kalau kamu memakai `buatToko` di project sendiri sebelum sampai di sana, tambahkan `dibuatPada: new Date().toISOString()` pada object di dalam `tambah`.',
       ),
       callout(
         'tip',
         'Pola ini yang akan kamu kenali lagi di React',
-        'Menyimpan keadaan di satu tempat, mengubahnya hanya lewat fungsi tertentu, dan selalu menghasilkan nilai baru bukan mengubah yang lama adalah persis cara kerja `useState` dan `useReducer`. Kalau bagian ini masuk sekarang, Bab 6 dan Bab 7 akan terasa seperti nama baru untuk hal yang sudah kamu pahami.',
+        'Menyimpan keadaan di satu tempat, mengubahnya hanya lewat fungsi tertentu, dan selalu menghasilkan nilai baru bukan mengubah yang lama adalah persis cara kerja `useState` dan `useReducer`. Kalau bagian ini masuk sekarang, Bab 4 dan Bab 7 Frontend Intermediate akan terasa seperti nama baru untuk hal yang sudah kamu pahami.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -1935,7 +1940,7 @@ console.log(ringkasan(daftar));
         { caption: 'Dijalankan di halaman yang tidak memakai HTTPS.' },
       ),
       p(
-        'Peramban sengaja hanya menyediakan sebagian API pada konteks yang dianggap aman, yaitu HTTPS dan `localhost`. Kalau kamu membuka halaman lewat alamat IP di jaringan lokal seperti `http://192.168.1.5:3000`, `crypto.randomUUID` tidak tersedia dan pemanggilannya gagal. Perbaikan yang benar bukan membuat pembuat id sendiri, melainkan menguji lewat `localhost` atau memasang sertifikat untuk pengembangan.',
+        'Browser sengaja hanya menyediakan sebagian API pada konteks yang dianggap aman, yaitu HTTPS dan `localhost`. Kalau kamu membuka halaman lewat alamat IP di jaringan lokal seperti `http://192.168.1.5:3000`, `crypto.randomUUID` tidak tersedia dan pemanggilannya gagal. Perbaikan yang benar bukan membuat pembuat id sendiri, melainkan menguji lewat `localhost` atau memasang sertifikat untuk pengembangan.',
       ),
       code(
         'text',
@@ -2012,7 +2017,7 @@ console.log(ringkasan(daftar));
             'Data dan tampilan jadi terikat, dan mengubah bahasa atau format berarti mengubah datanya. Simpan nilai mentah, dan format saat menampilkan',
           ],
           [
-            'Menaruh `daftar` sebagai variabel di badan modul',
+            'Menaruh `daftar` sebagai variabel di isi modul',
             'Lebih pendek daripada membuat fungsi pembungkus',
             'Seluruh aplikasi berbagi satu daftar, dan test saling mempengaruhi. Bungkus dengan fungsi pembuat seperti `buatToko`',
           ],
@@ -2027,19 +2032,19 @@ console.log(ringkasan(daftar));
             'Daftar kosong, judul kosong, dan judul yang sangat panjang adalah tiga kasus yang paling sering merusak tampilan. Ujilah ketiganya',
           ],
           [
-            'Menyimpan seluruh daftar ke penyimpanan peramban pada tiap ketikan',
+            'Menyimpan seluruh daftar ke penyimpanan browser pada tiap ketikan',
             'Supaya tidak pernah ada yang hilang',
             'Menulis ke penyimpanan itu sinkron dan menahan tampilan. Simpan setelah pengguna berhenti mengetik, memakai debounce dari Sub-bab 1.13',
           ],
         ],
       ),
       p(
-        'Baris pertama adalah kesalahan yang akan kamu temui lagi persis dalam bentuk yang sama di React, di sana bernama memakai indeks sebagai `key`. Akarnya satu, yaitu indeks menggambarkan posisi bukan identitas, sedangkan posisi berubah setiap kali ada yang disisipkan atau dihapus. Biasakan sejak sekarang memberi id sungguhan pada tiap data, dan `crypto.randomUUID()` sudah cukup untuk keperluan di sisi peramban.',
+        'Baris pertama adalah kesalahan yang akan kamu temui lagi persis dalam bentuk yang sama di React, di sana bernama memakai indeks sebagai `key`. Akarnya satu, yaitu indeks menggambarkan posisi bukan identitas, sedangkan posisi berubah setiap kali ada yang disisipkan atau dihapus. Biasakan sejak sekarang memberi id sungguhan pada tiap data, dan `crypto.randomUUID()` sudah cukup untuk keperluan di sisi browser.',
       ),
       callout(
         'warning',
         'Judul tugas berasal dari pengguna, jadi ia tidak boleh dipercaya',
-        'Menaruh judul ke halaman lewat `innerHTML` membuat siapa pun bisa menyisipkan tag yang ikut dijalankan peramban. Pakai `textContent` untuk teks dari pengguna. Aturan ini berlaku untuk seluruh data yang tidak kamu tulis sendiri, dan pembahasan lengkapnya ada di Bab 6 serta di Kategori Keamanan Fullstack.',
+        'Menaruh judul ke halaman lewat `innerHTML` membuat siapa pun bisa menyisipkan tag yang ikut dijalankan browser. Pakai `textContent` untuk teks dari pengguna. Aturan ini berlaku untuk seluruh data yang tidak kamu tulis sendiri, dan pembahasan lengkapnya ada di Bab 4 serta di Kategori Keamanan Fullstack.',
       ),
       divider,
       h2('Rangkuman'),
@@ -2079,7 +2084,7 @@ console.log(ringkasan(daftar));
           label: 'JSDoc @typedef',
           href: 'https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html',
           source: 'TypeScript',
-          note: 'Daftar penanda JSDoc yang dipahami editor untuk memberi tipe pada berkas JavaScript biasa.',
+          note: 'Daftar penanda JSDoc yang dipahami editor untuk memberi tipe pada file JavaScript biasa.',
         },
       ),
     ],

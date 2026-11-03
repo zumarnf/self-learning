@@ -72,7 +72,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'referensi',
           meaning:
-            'Alamat menuju sebuah array atau object di dalam memori, jadi bukan isinya melainkan penunjuk ke tempat isinya berada. React memutuskan perlu-tidaknya menggambar ulang layar dengan membandingkan **referensi**, bukan isi. Karena `push` mengubah isi tanpa mengubah alamat, React tidak melihat perubahan apa pun dan layar tidak diperbarui, dan inilah alasan teknis di balik seluruh anjuran "jangan bermutasi" di sub-bab ini.',
+            'Alamat menuju sebuah array atau object di dalam memori, jadi bukan isinya melainkan penunjuk ke tempat isinya berada. React memutuskan perlu-tidaknya merender ulang tampilan dengan membandingkan **referensi**, bukan isi. Karena `push` mengubah isi tanpa mengubah alamat, React tidak melihat perubahan apa pun dan layar tidak diperbarui, dan inilah alasan teknis di balik seluruh anjuran "jangan bermutasi" di sub-bab ini.',
         },
         {
           term: 'to-prefixed',
@@ -229,7 +229,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Di sini nilai awalnya `{}` dan bukan `0`, dan itulah satu-satunya alasan hasil akhirnya berupa object alih-alih angka. Bentuk nilai awal selalu menentukan bentuk hasil akhir `reduce`. Baris `hasil[item.kategori] ??= []` berarti "kalau kunci ini belum ada, isi dulu dengan array kosong". Tanpa baris itu, `push` pada kategori yang baru pertama kali muncul akan gagal karena mencoba memanggil `push` pada `undefined`. Baris `return hasil` yang diberi huruf besar juga bukan basa-basi. Karena badan fungsinya memakai kurung kurawal, JavaScript tidak mengembalikan apa pun secara otomatis, sehingga lupa menulisnya membuat `hasil` bernilai `undefined` pada putaran kedua, dan pesan errornya menunjuk ke baris `??=`, jauh dari sumber masalah sebenarnya.',
+        'Di sini nilai awalnya `{}` dan bukan `0`, dan itulah satu-satunya alasan hasil akhirnya berupa object alih-alih angka. Bentuk nilai awal selalu menentukan bentuk hasil akhir `reduce`. Baris `hasil[item.kategori] ??= []` berarti "kalau kunci ini belum ada, isi dulu dengan array kosong". Tanpa baris itu, `push` pada kategori yang baru pertama kali muncul akan gagal karena mencoba memanggil `push` pada `undefined`. Baris `return hasil` yang diberi huruf besar juga bukan basa-basi. Karena isi fungsinya memakai kurung kurawal, JavaScript tidak mengembalikan apa pun secara otomatis, sehingga lupa menulisnya membuat `hasil` bernilai `undefined` pada putaran kedua, dan pesan errornya menunjuk ke baris `??=`, jauh dari sumber masalah sebenarnya.',
       ),
       callout(
         'tip',
@@ -361,10 +361,10 @@ export const lessons: LessonDraft[] = [
         'Urutan lima tahap itu bukan selera melainkan keharusan, dan alasannya efisiensi sekaligus kebenaran. `filter` sengaja dijalankan paling awal supaya empat tahap sesudahnya bekerja pada data yang lebih sedikit, dan yang lebih penting supaya pesanan batal tidak pernah ikut terhitung. Kalau `map` dijalankan lebih dulu, kamu menghitung total untuk pesanan yang tidak akan pernah dibayar, dan itu pekerjaan yang terbuang.',
       ),
       p(
-        'Perhatikan bentuk `({ ...p, total: ... })` di tahap dua, dan khususnya tanda kurung yang membungkus kurung kurawal. Tanpa tanda kurung itu, JavaScript membaca `{` sebagai awal badan fungsi bukan awal object, dan fungsinya mengembalikan `undefined`. Ini kesalahan yang hampir semua orang buat sekali. Pola tiga titik di dalamnya juga penting, sebab ia menyalin seluruh field lama lalu menambah satu field baru, sehingga array `lunas` yang asli tidak berubah sama sekali.',
+        'Perhatikan bentuk `({ ...p, total: ... })` di tahap dua, dan khususnya tanda kurung yang membungkus kurung kurawal. Tanpa tanda kurung itu, JavaScript membaca `{` sebagai awal isi fungsi bukan awal object, dan fungsinya mengembalikan `undefined`. Ini kesalahan yang hampir semua orang buat sekali. Pola tiga titik di dalamnya juga penting, sebab ia menyalin seluruh field lama lalu menambah satu field baru, sehingga array `lunas` yang asli tidak berubah sama sekali.',
       ),
       p(
-        'Tahap empat memakai `reduce` dengan `{}` sebagai nilai awal, dan inilah bentuk `reduce` yang paling sering dipakai di luar penjumlahan. Yang dikumpulkan bukan angka melainkan object, dan `(peta[p.produk] ?? 0)` menangani kasus produk yang baru pertama kali muncul. Tanda `??` dipakai bukan `||` karena keduanya berbeda saat nilainya nol, dan omzet nol adalah nilai yang sah. Jangan lupa `return peta` di akhir, sebab fungsi panah dengan kurung kurawal tidak mengembalikan apa pun kalau tidak diminta.',
+        'Tahap empat memakai `reduce` dengan `{}` sebagai nilai awal, dan inilah bentuk `reduce` yang paling sering dipakai di luar penjumlahan. Yang dikumpulkan bukan angka melainkan object, dan `(peta[p.produk] ?? 0)` menangani kasus produk yang baru pertama kali muncul. Tanda `??` dipakai bukan `||` karena keduanya berbeda saat nilainya nol, dan omzet nol adalah nilai yang sah. Jangan lupa `return peta` di akhir, sebab arrow function dengan kurung kurawal tidak mengembalikan apa pun kalau tidak diminta.',
       ),
       p(
         'Tahap lima memperlihatkan pola bolak-balik yang sangat sering dipakai, yaitu object diubah menjadi array dengan `Object.entries`, diolah dengan method array, lalu dipotong dengan `slice`. `Object.entries` menghasilkan array berisi pasangan, dan `([produk, total]) =>` di dalam `map` membongkar tiap pasangan itu langsung di parameter. Comparator `(a, b) => b.total - a.total` mengurutkan dari besar ke kecil, dan urutannya terbalik dari yang biasa karena `b` ditulis lebih dulu.',
@@ -478,12 +478,12 @@ export const lessons: LessonDraft[] = [
           [
             'Menulis `map((p) => { p.total = ... })` tanpa `return`',
             'Kurung kurawal terasa lebih rapi untuk beberapa baris',
-            'Fungsi panah berkurung kurawal tidak mengembalikan apa pun tanpa `return`, jadi hasilnya array berisi `undefined`. Ia juga mengubah object aslinya',
+            'Arrow function berkurung kurawal tidak mengembalikan apa pun tanpa `return`, jadi hasilnya array berisi `undefined`. Ia juga mengubah object aslinya',
           ],
           [
             'Menulis `map((p) => { ...p, total: 1 })`',
             'Bentuknya sama dengan yang biasa dipakai di dalam object',
-            'Kurung kurawalnya dibaca sebagai badan fungsi, bukan object. Bungkus dengan tanda kurung menjadi `({ ...p, total: 1 })`',
+            'Kurung kurawalnya dibaca sebagai isi fungsi, bukan object. Bungkus dengan tanda kurung menjadi `({ ...p, total: 1 })`',
           ],
           [
             'Memakai `filter` untuk mencari satu elemen',
@@ -503,7 +503,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris kedua dan ketiga bersama-sama adalah kesalahan paling sering di seluruh sub-bab ini, dan keduanya berasal dari satu aturan sintaks yang sama. Fungsi panah tanpa kurung kurawal mengembalikan nilai ekspresinya secara otomatis, sedangkan fungsi panah dengan kurung kurawal membutuhkan `return` yang ditulis sendiri. Kalau `map` mengembalikan array berisi `undefined`, tersangka pertamanya selalu `return` yang hilang.',
+        'Baris kedua dan ketiga bersama-sama adalah kesalahan paling sering di seluruh sub-bab ini, dan keduanya berasal dari satu aturan sintaks yang sama. Arrow function tanpa kurung kurawal mengembalikan nilai ekspresinya secara otomatis, sedangkan arrow function dengan kurung kurawal membutuhkan `return` yang ditulis sendiri. Kalau `map` mengembalikan array berisi `undefined`, tersangka pertamanya selalu `return` yang hilang.',
       ),
       callout(
         'warning',
@@ -760,7 +760,7 @@ export const lessons: LessonDraft[] = [
         `
         const dasar = { nama: 'Zum', level: 1 };
 
-        const salinan = { ...dasar };              // salinan dangkal
+        const salinan = { ...dasar };              // shallow copy
         const diubah = { ...dasar, level: 2 };     // yang belakangan menang
         const gabung = { ...dasar, ...{ kota: 'Bandung' } };
 
@@ -993,7 +993,7 @@ export const lessons: LessonDraft[] = [
           label: 'Object.entries()',
           href: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries',
           source: 'MDN',
-          note: 'Pasangan `Object.keys()` dan `Object.values()` ada di halaman yang sama tautannya.',
+          note: 'Pasangan `Object.keys()` dan `Object.values()` ada di halaman yang sama link-nya.',
         },
         {
           label: 'Object.hasOwn()',
@@ -1221,7 +1221,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Ada satu tugas yang muncul di hampir semua project yang punya login, yaitu mengirim data pengguna ke browser tanpa ikut mengirim hal yang tidak boleh dilihat. Baris pengguna di database berisi hash kata sandi, id peran internal, dan mungkin catatan admin. Semua itu tidak boleh ikut terkirim, dan menghapusnya satu per satu dengan `delete` mudah terlewat begitu ada kolom baru ditambahkan.',
+        'Ada satu tugas yang muncul di hampir semua project yang punya login, yaitu mengirim data pengguna ke browser tanpa ikut mengirim hal yang tidak boleh dilihat. Baris pengguna di database berisi hash password, id peran internal, dan mungkin catatan admin. Semua itu tidak boleh ikut terkirim, dan menghapusnya satu per satu dengan `delete` mudah terlewat begitu ada kolom baru ditambahkan.',
       ),
       code(
         'js',
@@ -1306,7 +1306,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Rest ditaruh bukan di posisi terakhir.' },
       ),
       p(
-        'Ini `SyntaxError` dan bukan `TypeError`, dan bedanya penting. `SyntaxError` berarti berkasnya bahkan tidak dijalankan sama sekali, sehingga seluruh halaman atau seluruh skrip mati bukan hanya bagian ini. Alasan aturannya masuk akal kalau dipikirkan sebentar, sebab rest berarti kumpulkan sisanya, dan tidak ada yang bisa disebut sisa kalau masih ada yang datang sesudahnya. Untuk mengambil elemen terakhir, pakai `daftar.at(-1)`.',
+        'Ini `SyntaxError` dan bukan `TypeError`, dan bedanya penting. `SyntaxError` berarti file-nya bahkan tidak dijalankan sama sekali, sehingga seluruh halaman atau seluruh skrip mati bukan hanya bagian ini. Alasan aturannya masuk akal kalau dipikirkan sebentar, sebab rest berarti kumpulkan sisanya, dan tidak ada yang bisa disebut sisa kalau masih ada yang datang sesudahnya. Untuk mengambil elemen terakhir, pakai `daftar.at(-1)`.',
       ),
       code(
         'text',
@@ -1835,7 +1835,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Jangan menyusun HTML dengan menggabung teks',
-        'Template literal sangat nyaman untuk menyusun potongan HTML, dan di situlah bahayanya. Kalau nilai yang disisipkan berasal dari pengguna, ia bisa berisi tag yang ikut dijalankan browser, dan itu celah keamanan bernama XSS. Untuk teks yang berasal dari pengguna, isi lewat `textContent` bukan lewat `innerHTML`. Pembahasan lengkapnya ada di Bab 6 dan di Kategori Keamanan Fullstack.',
+        'Template literal sangat nyaman untuk menyusun potongan HTML, dan di situlah bahayanya. Kalau nilai yang disisipkan berasal dari pengguna, ia bisa berisi tag yang ikut dijalankan browser, dan itu celah keamanan bernama XSS. Untuk teks yang berasal dari pengguna, isi lewat `textContent` bukan lewat `innerHTML`. Pembahasan lengkapnya ada di Bab 4 dan di Kategori Keamanan Fullstack.',
       ),
       divider,
       h2('Rangkuman'),

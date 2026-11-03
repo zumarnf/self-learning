@@ -25,7 +25,7 @@ export const lessons: LessonDraft[] = [
     'OOP sebagai alat, bukan kewajiban: masalah apa yang ia pecahkan, dan kapan fungsi biasa lebih tepat.',
     [
       p(
-        'OOP lahir dari satu masalah yang nyata: ketika sebuah program tumbuh, **data dan perilaku yang mengurusnya tercecer di tempat berbeda**. Ada objek `pengguna` di satu berkas, dan lima fungsi yang mengubahnya di tiga berkas lain. Tidak ada yang menjaga aturan bahwa saldo tidak boleh negatif, karena siapa pun bisa menyentuhnya.',
+        'OOP lahir dari satu masalah yang nyata: ketika sebuah program tumbuh, **data dan perilaku yang mengurusnya tercecer di tempat berbeda**. Ada objek `pengguna` di satu file, dan lima fungsi yang mengubahnya di tiga file lain. Tidak ada yang menjaga aturan bahwa saldo tidak boleh negatif, karena siapa pun bisa menyentuhnya.',
       ),
       p(
         'OOP menjawabnya dengan mengikat data dan perilakunya jadi satu, lalu membatasi siapa boleh menyentuh apa.',
@@ -75,7 +75,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'tree-shaking',
           meaning:
-            'Kemampuan bundler membuang kode yang tidak pernah diimpor siapa pun agar berkas akhirnya lebih kecil. Disebut di sini karena berkaitan langsung dengan pilihan gaya: fungsi lepas yang diekspor satu per satu bisa dibuang sebagian, sementara sebuah class ikut terbawa utuh meski hanya satu method-nya yang dipakai.',
+            'Kemampuan bundler membuang kode yang tidak pernah diimpor siapa pun agar file akhirnya lebih kecil. Disebut di sini karena berkaitan langsung dengan pilihan gaya: fungsi lepas yang diekspor satu per satu bisa dibuang sebagian, sementara sebuah class ikut terbawa utuh meski hanya satu method-nya yang dipakai.',
         },
       ),
 
@@ -266,7 +266,7 @@ export const lessons: LessonDraft[] = [
         ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
         [
           [
-            'Menambah satu fitur memaksa menyunting lima berkas',
+            'Menambah satu fitur memaksa menyunting lima file',
             'Pengetahuan tentang satu hal tersebar di banyak tempat',
             'Kumpulkan data dan perilakunya ke satu object atau satu kelas',
           ],
@@ -283,7 +283,7 @@ export const lessons: LessonDraft[] = [
           [
             'Dua bagian aplikasi menampilkan aturan yang berbeda untuk hal yang sama',
             'Aturannya disalin, bukan dipakai bersama',
-            'Satu sumber kebenaran, lalu keduanya membaca dari sana',
+            'Satu source of truth, lalu keduanya membaca dari sana',
           ],
           [
             'Sulit menulis test karena harus menyiapkan banyak hal',
@@ -352,7 +352,7 @@ export const lessons: LessonDraft[] = [
           label: 'Object-oriented programming',
           href: 'https://developer.mozilla.org/en-US/docs/Glossary/Object-oriented_programming',
           source: 'MDN',
-          note: 'Definisi ringkas paradigmanya beserta tautan ke tiap pilar yang dibahas di sub-bab ini.',
+          note: 'Definisi ringkas paradigmanya beserta link ke tiap pilar yang dibahas di sub-bab ini.',
         },
         {
           label: 'Encapsulation',
@@ -563,7 +563,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Aplikasi yang kamu kerjakan memanggil dua API berbeda, yaitu API internal milik tim sendiri dan API pihak ketiga untuk ongkos kirim. Keduanya butuh alamat dasar yang berbeda, token yang berbeda, dan batas waktu yang berbeda. Menulis dua berkas terpisah yang isinya hampir sama jelas mubazir, dan menaruh keduanya di satu berkas dengan sekumpulan `if` justru mengulang masalah sub-bab sebelumnya.',
+        'Aplikasi yang kamu kerjakan memanggil dua API berbeda, yaitu API internal milik tim sendiri dan API pihak ketiga untuk ongkos kirim. Keduanya butuh alamat dasar yang berbeda, token yang berbeda, dan batas waktu yang berbeda. Menulis dua file terpisah yang isinya hampir sama jelas mubazir, dan menaruh keduanya di satu file dengan sekumpulan `if` justru mengulang masalah sub-bab sebelumnya.',
       ),
       p(
         'Yang dibutuhkan adalah satu cetakan yang bisa dipakai membuat dua klien dengan pengaturan berbeda. Ada dua cara membuat cetakan itu, dan keduanya sah. Perbandingan di bawah memperlihatkan kapan masing-masing lebih cocok.',
@@ -646,7 +646,7 @@ export const lessons: LessonDraft[] = [
         'Untuk kasus ini, di mana klien yang dibuat hanya dua atau tiga sepanjang umur aplikasi, penghematan memori tidak berarti apa-apa dan factory lebih unggul karena tokennya benar-benar tertutup. Kalau yang dibuat adalah ribuan object kecil, misalnya satu object per baris tabel, kelas menang telak. Ukuran itulah yang memutuskan, bukan selera.',
       ),
       p(
-        'Perhatikan `AbortSignal.timeout(batasMs)` di kedua sisi. Tanpa batas waktu, satu permintaan yang menggantung akan menahan indikator memuat selamanya, dan pengguna tidak punya cara tahu apakah ia harus menunggu atau mencoba lagi. Batas waktu bukan penyempurnaan melainkan bagian dari perilaku yang benar, dan pembahasan penuhnya ada di Bab 6.',
+        'Perhatikan `AbortSignal.timeout(batasMs)` di kedua sisi. Tanpa batas waktu, satu permintaan yang menggantung akan menahan indikator memuat selamanya, dan pengguna tidak punya cara tahu apakah ia harus menunggu atau mencoba lagi. Batas waktu bukan penyempurnaan melainkan bagian dari perilaku yang benar, dan pembahasan penuhnya ada di Bab 3.',
       ),
       callout(
         'tip',
@@ -680,10 +680,10 @@ export const lessons: LessonDraft[] = [
 
         TypeError: buat is not a constructor
         `,
-        { caption: '`new` dipakai pada fungsi panah.' },
+        { caption: '`new` dipakai pada arrow function.' },
       ),
       p(
-        'Fungsi panah tidak bisa dipakai dengan `new`, dan itu keputusan desain bukan kelalaian. Fungsi panah dirancang sebagai fungsi ringkas tanpa `this` sendiri, sehingga ia juga tidak punya perilaku constructor. Kalau kamu menulis factory dengan fungsi panah, panggil tanpa `new`, sebab factory memang mengembalikan objectnya sendiri.',
+        'Arrow function tidak bisa dipakai dengan `new`, dan itu keputusan desain bukan kelalaian. Arrow function dirancang sebagai fungsi ringkas tanpa `this` sendiri, sehingga ia juga tidak punya perilaku constructor. Kalau kamu menulis factory dengan arrow function, panggil tanpa `new`, sebab factory memang mengembalikan objectnya sendiri.',
       ),
       code(
         'text',
@@ -712,7 +712,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '`X is not a constructor`',
-            '`new` dipakai pada fungsi panah atau pada nilai yang bukan fungsi',
+            '`new` dipakai pada arrow function atau pada nilai yang bukan fungsi',
             'Panggil tanpa `new`, atau ubah ke `function` bila memang perlu jadi constructor',
           ],
           [
@@ -753,7 +753,7 @@ export const lessons: LessonDraft[] = [
           [
             'Melakukan pekerjaan berat di dalam constructor',
             'Sekalian saja supaya objectnya langsung siap',
-            'Constructor yang memanggil jaringan atau membaca berkas membuat object itu mustahil dibuat di test. Pisahkan pembuatan dari penyiapan',
+            'Constructor yang memanggil jaringan atau membaca file membuat object itu mustahil dibuat di test. Pisahkan pembuatan dari penyiapan',
           ],
           [
             'Menyimpan token atau kunci rahasia sebagai properti biasa',
@@ -773,12 +773,12 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris pertama adalah kesalahan yang paling sering luput karena ia tidak melempar apa pun. Kalau kamu menulis `const bawaan = []` di badan modul lalu memakainya sebagai nilai awal untuk setiap object yang dibuat, ketiga object itu menunjuk array yang sama. Menambah satu item ke keranjang pengguna pertama akan terlihat juga di keranjang pengguna kedua. Ini akibat langsung dari perbedaan primitif dan reference di Sub-bab 1.3, muncul kembali dalam bentuk yang lebih berbahaya.',
+        'Baris pertama adalah kesalahan yang paling sering luput karena ia tidak melempar apa pun. Kalau kamu menulis `const bawaan = []` di isi modul lalu memakainya sebagai nilai awal untuk setiap object yang dibuat, ketiga object itu menunjuk array yang sama. Menambah satu item ke keranjang pengguna pertama akan terlihat juga di keranjang pengguna kedua. Ini akibat langsung dari perbedaan primitif dan reference di Sub-bab 1.3, muncul kembali dalam bentuk yang lebih berbahaya.',
       ),
       callout(
         'warning',
         'Rahasia di sisi klien tetap bukan rahasia',
-        'Field berawalan pagar dan closure mencegah kode lain di halaman yang sama membacanya, dan itu berguna untuk kerapian. Keduanya tidak melindungi apa pun dari pengguna, sebab siapa pun bisa membuka DevTools dan membaca seluruh berkas. Token yang benar-benar rahasia tidak pernah boleh sampai ke peramban, dan aturan itu dibahas di Kategori Keamanan Fullstack.',
+        'Field berawalan pagar dan closure mencegah kode lain di halaman yang sama membacanya, dan itu berguna untuk kerapian. Keduanya tidak melindungi apa pun dari pengguna, sebab siapa pun bisa membuka DevTools dan membaca seluruh file. Token yang benar-benar rahasia tidak pernah boleh sampai ke browser, dan aturan itu dibahas di Kategori Keamanan Fullstack.',
       ),
       divider,
       h2('Rangkuman'),
@@ -830,7 +830,7 @@ export const lessons: LessonDraft[] = [
     'Mekanisme pewarisan asli JavaScript — yang berada di balik setiap `class`.',
     [
       p(
-        'JavaScript **tidak punya** inheritance berbasis class seperti Java. Yang ia punya adalah objek yang menunjuk objek lain. Kalau sebuah property tidak ada di objek itu sendiri, JavaScript menelusuri tautan itu ke atas. Itulah seluruh mekanismenya.',
+        'JavaScript **tidak punya** inheritance berbasis class seperti Java. Yang ia punya adalah objek yang menunjuk objek lain. Kalau sebuah property tidak ada di objek itu sendiri, JavaScript menelusuri link itu ke atas. Itulah seluruh mekanismenya.',
       ),
 
       terms(
@@ -842,12 +842,12 @@ export const lessons: LessonDraft[] = [
         {
           term: '[[Prototype]]',
           meaning:
-            'Ditulis dengan kurung siku ganda karena begitulah spesifikasi ECMAScript menandai **slot internal** — sesuatu yang benar-benar ada di dalam mesin JavaScript tapi tidak bisa kamu tulis langsung dalam kode. Isinya adalah tautan dari sebuah object ke prototype-nya. Untuk membacanya dari kode, pakai `Object.getPrototypeOf(obj)`.',
+            'Ditulis dengan kurung siku ganda karena begitulah spesifikasi ECMAScript menandai **slot internal** — sesuatu yang benar-benar ada di dalam mesin JavaScript tapi tidak bisa kamu tulis langsung dalam kode. Isinya adalah link dari sebuah object ke prototype-nya. Untuk membacanya dari kode, pakai `Object.getPrototypeOf(obj)`.',
         },
         {
           term: '__proto__',
           meaning:
-            'Dibaca "dander-proto" (dua garis bawah di kiri dan kanan). Cara **lama** membaca dan menulis tautan `[[Prototype]]` sebuah object. Masih bekerja demi kompatibilitas, tapi sudah *deprecated* — pakailah `Object.getPrototypeOf()` dan `Object.setPrototypeOf()`. Jangan tertukar dengan `prototype`: `__proto__` ada pada **object**, sedangkan `prototype` ada pada **fungsi**.',
+            'Dibaca "dander-proto" (dua garis bawah di kiri dan kanan). Cara **lama** membaca dan menulis link `[[Prototype]]` sebuah object. Masih bekerja demi kompatibilitas, tapi sudah *deprecated* — pakailah `Object.getPrototypeOf()` dan `Object.setPrototypeOf()`. Jangan tertukar dengan `prototype`: `__proto__` ada pada **object**, sedangkan `prototype` ada pada **fungsi**.',
         },
         {
           term: 'prototype chain',
@@ -876,7 +876,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
 
-      h2('Tautan `[[Prototype]]`'),
+      h2('Link `[[Prototype]]`'),
       code(
         'js',
         `
@@ -894,12 +894,12 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        '`Object.create(hewan)` membuat objek `kucing` baru yang `[[Prototype]]`-nya langsung diarahkan ke `hewan`. Ia bukan menyalin isi `hewan` ke `kucing`, melainkan menyambungkan sebuah tautan ke sana. Saat `kucing.bernapas()` dipanggil, JavaScript mencari `bernapas` di `kucing` sendiri dulu (tidak ada), lalu naik ke `hewan` lewat tautan itu (ketemu). Itulah pencarian rantai prototype yang dijelaskan di kotak istilah, sehingga hanya method `mengeong` yang benar-benar "milik sendiri" `kucing`, sedangkan `bernapas` sepenuhnya dipinjam dari `hewan`.',
+        '`Object.create(hewan)` membuat objek `kucing` baru yang `[[Prototype]]`-nya langsung diarahkan ke `hewan`. Ia bukan menyalin isi `hewan` ke `kucing`, melainkan menyambungkan sebuah link ke sana. Saat `kucing.bernapas()` dipanggil, JavaScript mencari `bernapas` di `kucing` sendiri dulu (tidak ada), lalu naik ke `hewan` lewat link itu (ketemu). Itulah pencarian rantai prototype yang dijelaskan di kotak istilah, sehingga hanya method `mengeong` yang benar-benar "milik sendiri" `kucing`, sedangkan `bernapas` sepenuhnya dipinjam dari `hewan`.',
       ),
       callout(
         'info',
         '`__proto__` vs `prototype`',
-        'Dua nama yang membingungkan. `__proto__` (kini lebih baik: `Object.getPrototypeOf`) adalah **tautan pada sebuah objek** ke prototype-nya. `prototype` adalah **property pada sebuah fungsi**, yang akan dipakai sebagai prototype objek yang dibuat dengan `new`. Keduanya bukan hal yang sama.',
+        'Dua nama yang membingungkan. `__proto__` (kini lebih baik: `Object.getPrototypeOf`) adalah **link pada sebuah objek** ke prototype-nya. `prototype` adalah **property pada sebuah fungsi**, yang akan dipakai sebagai prototype objek yang dibuat dengan `new`. Keduanya bukan hal yang sama.',
       ),
 
       h2('Rantainya'),
@@ -1102,7 +1102,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Kelas dipakai sebelum baris deklarasinya dijalankan.' },
       ),
       p(
-        'Berbeda dari `function` yang bisa dipanggil dari baris mana pun di berkas yang sama, deklarasi `class` punya Temporal Dead Zone persis seperti `let` dan `const`. Ini sengaja, sebab kelas bisa `extends` kelas lain dan urutan pembuatannya harus pasti. Perbaikannya menaruh deklarasi kelas di atas pemakaiannya, dan itu memang kebiasaan yang lebih baik untuk dibaca juga.',
+        'Berbeda dari `function` yang bisa dipanggil dari baris mana pun di file yang sama, deklarasi `class` punya Temporal Dead Zone persis seperti `let` dan `const`. Ini sengaja, sebab kelas bisa `extends` kelas lain dan urutan pembuatannya harus pasti. Perbaikannya menaruh deklarasi kelas di atas pemakaiannya, dan itu memang kebiasaan yang lebih baik untuk dibaca juga.',
       ),
       code(
         'text',
@@ -1202,7 +1202,7 @@ export const lessons: LessonDraft[] = [
       h2('Rangkuman'),
       ul(
         'Pencarian property naik rantai prototype dan berhenti pada kecocokan pertama.',
-        '`__proto__` adalah tautan objek; `prototype` adalah property fungsi. Berbeda.',
+        '`__proto__` adalah link objek; `prototype` adalah property fungsi. Berbeda.',
         '`Object.hasOwn()` membedakan milik sendiri dari warisan.',
         'Jangan pernah menambah apa pun ke prototype bawaan.',
         '`class` tidak menggantikan prototype — ia dibangun di atasnya.',
@@ -1218,7 +1218,7 @@ export const lessons: LessonDraft[] = [
           label: 'Object.getPrototypeOf()',
           href: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getPrototypeOf',
           source: 'MDN',
-          note: 'Cara resmi membaca tautan `[[Prototype]]`, pengganti `__proto__` yang sudah usang.',
+          note: 'Cara resmi membaca link `[[Prototype]]`, pengganti `__proto__` yang sudah usang.',
         },
         {
           label: 'Object.prototype.__proto__',
@@ -1286,7 +1286,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'default binding',
           meaning:
-            'Terjemahannya **pengikatan bawaan**, yaitu yang berlaku kalau tidak ada satu pun aturan lain yang cocok — misalnya pada pemanggilan telanjang `sapa()`. Di dalam modul ES yang otomatis mode ketat, hasilnya adalah `undefined`, sehingga menyentuh property darinya melempar `TypeError`. Di mode longgar lama, ia justru menjadi `window`, dan diam-diam mencemari lingkup global.',
+            'Terjemahannya **pengikatan bawaan**, yaitu yang berlaku kalau tidak ada satu pun aturan lain yang cocok — misalnya pada pemanggilan tanpa objek di depannya `sapa()`. Di dalam modul ES yang otomatis mode ketat, hasilnya adalah `undefined`, sehingga menyentuh property darinya melempar `TypeError`. Di mode longgar lama, ia justru menjadi `window`, dan diam-diam mencemari lingkup global.',
         },
         {
           term: 'kehilangan this',
@@ -1384,7 +1384,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kuncinya ada di kata **scope tempat ia ditulis**, bukan tempat ia dipanggil. Pada `mulaiSalah`, `function () { this.detik++ }` adalah fungsi biasa yang dipanggil `setInterval` sebagai pemanggilan telanjang, persis pola `sapa()` yang gagal di atas, sehingga default binding berlaku dan `this` bukan `timer`. Pada `mulaiBenar`, arrow function `() => { this.detik++ }` sama sekali tidak punya `this` miliknya sendiri, melainkan meminjam `this` dari method `mulaiBenar` yang membungkusnya. Di situ `this` memang `timer`, karena `mulaiBenar` sendiri dipanggil sebagai `timer.mulaiBenar()`.',
+        'Kuncinya ada di kata **scope tempat ia ditulis**, bukan tempat ia dipanggil. Pada `mulaiSalah`, `function () { this.detik++ }` adalah fungsi biasa yang dipanggil `setInterval` sebagai pemanggilan tanpa objek di depannya, persis pola `sapa()` yang gagal di atas, sehingga default binding berlaku dan `this` bukan `timer`. Pada `mulaiBenar`, arrow function `() => { this.detik++ }` sama sekali tidak punya `this` miliknya sendiri, melainkan meminjam `this` dari method `mulaiBenar` yang membungkusnya. Di situ `this` memang `timer`, karena `mulaiBenar` sendiri dipanggil sebagai `timer.mulaiBenar()`.',
       ),
       callout(
         'danger',
@@ -1424,7 +1424,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Kamu membuat komponen penghitung keranjang yang tombol tambahnya dipasang lewat `addEventListener`. Kodenya terlihat benar, kelasnya rapi, method-nya jelas. Begitu tombolnya diklik, muncul error yang menyebut `Cannot read properties of undefined`, padahal object-nya jelas ada dan barusan dipakai di baris sebelumnya. Inilah `this` yang lepas dari objectnya, dan ia salah satu kebingungan terbesar saat pertama kali memakai kelas di peramban.',
+        'Kamu membuat komponen penghitung keranjang yang tombol tambahnya dipasang lewat `addEventListener`. Kodenya terlihat benar, kelasnya rapi, method-nya jelas. Begitu tombolnya diklik, muncul error yang menyebut `Cannot read properties of undefined`, padahal object-nya jelas ada dan barusan dipakai di baris sebelumnya. Inilah `this` yang lepas dari objectnya, dan ia salah satu kebingungan terbesar saat pertama kali memakai kelas di browser.',
       ),
       code(
         'js',
@@ -1437,7 +1437,7 @@ export const lessons: LessonDraft[] = [
             this.render();
           }
 
-          tambahAman = () => {             // field kelas berupa fungsi panah
+          tambahAman = () => {             // field kelas berupa arrow function
             this.jumlah += 1;
             this.render();
           };
@@ -1455,10 +1455,10 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/keranjang.js' },
       ),
       p(
-        'Empat baris `addEventListener` di bawah adalah inti seluruh sub-bab ini. Baris pertama gagal karena `k.tambahRusak` hanya mengambil **fungsinya**, bukan hubungannya dengan `k`. Fungsi itu lalu dipanggil peramban tanpa object pemilik, sehingga `this` menjadi `undefined` di dalam module yang berjalan mode strict. Tiga baris sesudahnya sama-sama berhasil, dan ketiganya menyelesaikan masalah yang sama dengan cara berbeda.',
+        'Empat baris `addEventListener` di bawah adalah inti seluruh sub-bab ini. Baris pertama gagal karena `k.tambahRusak` hanya mengambil **fungsinya**, bukan hubungannya dengan `k`. Fungsi itu lalu dipanggil browser tanpa object pemilik, sehingga `this` menjadi `undefined` di dalam module yang berjalan mode strict. Tiga baris sesudahnya sama-sama berhasil, dan ketiganya menyelesaikan masalah yang sama dengan cara berbeda.',
       ),
       p(
-        'Bentuk `tambahAman = () => { ... }` adalah field kelas berisi fungsi panah, dan ia bekerja karena fungsi panah tidak punya `this` sendiri melainkan memakai `this` dari tempat ia ditulis, yaitu dari dalam constructor tiap instance. Bentuk pembungkus `() => k.tambahRusak()` bekerja karena yang diberikan ke peramban adalah fungsi baru yang di dalamnya pemanggilan tetap memakai titik. Bentuk `.bind(k)` menghasilkan fungsi baru yang `this`-nya dikunci selamanya ke `k`.',
+        'Bentuk `tambahAman = () => { ... }` adalah field kelas berisi arrow function, dan ia bekerja karena arrow function tidak punya `this` sendiri melainkan memakai `this` dari tempat ia ditulis, yaitu dari dalam constructor tiap instance. Bentuk pembungkus `() => k.tambahRusak()` bekerja karena yang diberikan ke browser adalah fungsi baru yang di dalamnya pemanggilan tetap memakai titik. Bentuk `.bind(k)` menghasilkan fungsi baru yang `this`-nya dikunci selamanya ke `k`.',
       ),
       p(
         'Ketiganya benar, dan pilihannya punya konsekuensi. Field panah dibuat ulang untuk tiap instance sehingga ia tidak dibagi lewat prototype, dan untuk ribuan object itu berarti ribuan fungsi. Bentuk pembungkus paling fleksibel tapi menciptakan fungsi baru tiap kali dipasang, sehingga melepasnya dengan `removeEventListener` butuh menyimpan rujukannya. Bentuk `bind` juga menghasilkan fungsi baru, jadi berlaku catatan yang sama.',
@@ -1483,12 +1483,12 @@ export const lessons: LessonDraft[] = [
         { caption: '`removeEventListener` hanya bekerja pada fungsi yang sama persis.' },
       ),
       p(
-        "Kalau kamu menulis `tombol.removeEventListener('click', () => this.tambah())`, tidak ada yang terlepas dan juga tidak ada error. Fungsi panah yang baru saja kamu tulis adalah fungsi yang berbeda dari yang dipasang, dan peramban membandingkan rujukan bukan isi. Ini penyebab kebocoran listener yang sangat sering di aplikasi satu halaman, dan gejalanya berupa handler yang berjalan dua atau tiga kali setelah pengguna bolak-balik antar-halaman.",
+        "Kalau kamu menulis `tombol.removeEventListener('click', () => this.tambah())`, tidak ada yang terlepas dan juga tidak ada error. Arrow function yang baru saja kamu tulis adalah fungsi yang berbeda dari yang dipasang, dan browser membandingkan rujukan bukan isi. Ini penyebab kebocoran listener yang sangat sering di aplikasi satu halaman, dan gejalanya berupa handler yang berjalan dua atau tiga kali setelah pengguna bolak-balik antar-halaman.",
       ),
       callout(
         'tip',
         'Aturan satu kalimat untuk `this`',
-        'Untuk `function` dan method biasa, `this` ditentukan oleh **apa yang ada di kiri titik saat dipanggil**. Untuk fungsi panah, `this` ditentukan oleh **tempat ia ditulis** dan tidak pernah berubah. Hampir seluruh kebingungan soal `this` selesai begitu dua kalimat itu bisa dipakai untuk membaca kode.',
+        'Untuk `function` dan method biasa, `this` ditentukan oleh **apa yang ada di kiri titik saat dipanggil**. Untuk arrow function, `this` ditentukan oleh **tempat ia ditulis** dan tidak pernah berubah. Hampir seluruh kebingungan soal `this` selesai begitu dua kalimat itu bisa dipakai untuk membaca kode.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -1539,7 +1539,7 @@ export const lessons: LessonDraft[] = [
         { caption: '`function` biasa di dalam method punya `this` sendiri.' },
       ),
       p(
-        'Ini bentuk yang paling membingungkan karena fungsinya jelas ditulis di dalam method. Yang menentukan tetap cara memanggilnya, dan `forEach` memanggil fungsi itu tanpa pemilik. Perbaikannya mengganti `function (n)` menjadi `(n) =>`, sebab fungsi panah memakai `this` dari tempat ia ditulis, yaitu dari method `jalan`. Inilah alasan paling praktis kenapa fungsi panah begitu banyak dipakai di dalam kelas.',
+        'Ini bentuk yang paling membingungkan karena fungsinya jelas ditulis di dalam method. Yang menentukan tetap cara memanggilnya, dan `forEach` memanggil fungsi itu tanpa pemilik. Perbaikannya mengganti `function (n)` menjadi `(n) =>`, sebab arrow function memakai `this` dari tempat ia ditulis, yaitu dari method `jalan`. Inilah alasan paling praktis kenapa arrow function begitu banyak dipakai di dalam kelas.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -1557,7 +1557,7 @@ export const lessons: LessonDraft[] = [
           [
             '`this` bernilai `undefined` di dalam `forEach`',
             '`function` biasa punya `this` sendiri yang ditentukan pemanggilnya',
-            'Ganti menjadi fungsi panah',
+            'Ganti menjadi arrow function',
           ],
           [
             '`removeEventListener` tidak melepas apa pun',
@@ -1582,17 +1582,17 @@ export const lessons: LessonDraft[] = [
           [
             'Memberikan `obj.method` langsung sebagai callback',
             'Method itu jelas milik `obj`, jadi seharusnya ingat pemiliknya',
-            'Yang diambil hanya fungsinya, tanpa hubungan ke `obj`. Bungkus menjadi fungsi panah',
+            'Yang diambil hanya fungsinya, tanpa hubungan ke `obj`. Bungkus menjadi arrow function',
           ],
           [
-            'Memakai fungsi panah sebagai method di object literal',
+            'Memakai arrow function sebagai method di object literal',
             'Bentuknya lebih pendek dan konsisten',
-            'Fungsi panah memakai `this` dari luar object itu, jadi `this` tidak menunjuk object-nya. Untuk method object literal, pakai bentuk singkat `method() {}`',
+            'Arrow function memakai `this` dari luar object itu, jadi `this` tidak menunjuk object-nya. Untuk method object literal, pakai bentuk singkat `method() {}`',
           ],
           [
             'Menulis `const self = this` lalu memakai `self` di mana-mana',
             'Cara ini beredar luas dan memang bekerja',
-            'Itu solusi era sebelum fungsi panah ada. Sekarang fungsi panah menyelesaikan hal yang sama tanpa variabel tambahan',
+            'Itu solusi era sebelum arrow function ada. Sekarang arrow function menyelesaikan hal yang sama tanpa variabel tambahan',
           ],
           [
             'Memakai field panah untuk semua method di kelas',
@@ -1605,19 +1605,19 @@ export const lessons: LessonDraft[] = [
             'Tiap `bind` menghasilkan fungsi baru, jadi memasang dan melepas tidak akan cocok. Bind sekali di constructor lalu simpan hasilnya',
           ],
           [
-            'Mengira `this` di dalam fungsi panah bisa diubah dengan `call` atau `apply`',
+            'Mengira `this` di dalam arrow function bisa diubah dengan `call` atau `apply`',
             'Keduanya memang mengubah `this`',
-            'Fungsi panah tidak punya `this` sendiri, jadi `call` dan `apply` tidak berpengaruh padanya',
+            'Arrow function tidak punya `this` sendiri, jadi `call` dan `apply` tidak berpengaruh padanya',
           ],
         ],
       ),
       p(
-        'Baris kedua sering luput karena bentuknya terlihat rapi. Kalau kamu menulis object literal berisi `sapa: () => this.nama`, `this` di situ adalah `this` dari berkas modulnya, yaitu `undefined`. Bentuk yang benar untuk method di object literal adalah `sapa() { return this.nama; }`, dan bentuk singkat itu memang tersedia justru untuk keperluan ini.',
+        'Baris kedua sering luput karena bentuknya terlihat rapi. Kalau kamu menulis object literal berisi `sapa: () => this.nama`, `this` di situ adalah `this` dari file modulnya, yaitu `undefined`. Bentuk yang benar untuk method di object literal adalah `sapa() { return this.nama; }`, dan bentuk singkat itu memang tersedia justru untuk keperluan ini.',
       ),
       callout(
         'info',
         'Di React kamu jarang bertemu masalah ini',
-        'Komponen React modern ditulis sebagai fungsi, bukan kelas, sehingga `this` tidak dipakai sama sekali. Materi ini tetap penting karena kamu akan menemuinya di kode lama, di library, dan di kode peramban seperti `addEventListener`. Memahami `this` juga membuat kamu paham kenapa React memilih meninggalkannya.',
+        'Komponen React modern ditulis sebagai fungsi, bukan kelas, sehingga `this` tidak dipakai sama sekali. Materi ini tetap penting karena kamu akan menemuinya di kode lama, di library, dan di kode browser seperti `addEventListener`. Memahami `this` juga membuat kamu paham kenapa React memilih meninggalkannya.',
       ),
       divider,
       h2('Rangkuman'),
@@ -1657,7 +1657,7 @@ export const lessons: LessonDraft[] = [
           label: 'Strict mode',
           href: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode',
           source: 'MDN',
-          note: 'Alasan `this` menjadi `undefined` alih-alih `globalThis` pada pemanggilan telanjang.',
+          note: 'Alasan `this` menjadi `undefined` alih-alih `globalThis` pada pemanggilan tanpa objek di depannya.',
         },
       ),
     ],
@@ -1692,7 +1692,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'instance field',
           meaning:
-            'Terjemahannya **medan milik instance**. Property yang ditulis langsung di badan class tanpa `static`, misalnya `peran = "anggota"`. Setiap instance mendapat **salinannya sendiri**, dan pengisiannya terjadi **sebelum** badan constructor dijalankan — urutan yang penting diingat saat constructor-mu bergantung padanya.',
+            'Terjemahannya **medan milik instance**. Property yang ditulis langsung di isi class tanpa `static`, misalnya `peran = "anggota"`. Setiap instance mendapat **salinannya sendiri**, dan pengisiannya terjadi **sebelum** isi constructor dijalankan — urutan yang penting diingat saat constructor-mu bergantung padanya.',
         },
         {
           term: 'static',
@@ -1702,7 +1702,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'method',
           meaning:
-            'Fungsi yang ditulis di dalam badan class. Berbeda dari instance field, **method ditaruh di prototype dan dibagi bersama** oleh seluruh instance — hanya ada satu salinannya di memori, berapa pun banyak objek yang kamu buat. Inilah yang dibuktikan `Object.hasOwn(u, "sapa")` yang bernilai `false`.',
+            'Fungsi yang ditulis di dalam isi class. Berbeda dari instance field, **method ditaruh di prototype dan dibagi bersama** oleh seluruh instance — hanya ada satu salinannya di memori, berapa pun banyak objek yang kamu buat. Inilah yang dibuktikan `Object.hasOwn(u, "sapa")` yang bernilai `false`.',
         },
         {
           term: 'factory method',
@@ -1721,7 +1721,7 @@ export const lessons: LessonDraft[] = [
         'js',
         `
         class Pengguna {
-          // Instance field — dijalankan sebelum badan constructor
+          // Instance field — dijalankan sebelum isi constructor
           peran = 'anggota';
 
           // Static field — milik class, bukan instance
@@ -1752,7 +1752,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan urutannya: `peran = \'anggota\'` (instance field) dan `static jumlahDibuat = 0` (static field) dijalankan **sebelum** badan `constructor`, sehingga saat baris `Pengguna.jumlahDibuat++` di dalamnya berjalan, `jumlahDibuat` sudah pasti bernilai `0`, bukan `undefined`. `u.peran` bekerja karena instance field disalin ke tiap objek baru, sementara `u.sapa()` bekerja lewat pencarian rantai prototype dari sub-bab sebelumnya — method tidak pernah disalin ke `u`, hanya "dipinjam" dari `Pengguna.prototype`.',
+        'Perhatikan urutannya: `peran = \'anggota\'` (instance field) dan `static jumlahDibuat = 0` (static field) dijalankan **sebelum** isi `constructor`, sehingga saat baris `Pengguna.jumlahDibuat++` di dalamnya berjalan, `jumlahDibuat` sudah pasti bernilai `0`, bukan `undefined`. `u.peran` bekerja karena instance field disalin ke tiap objek baru, sementara `u.sapa()` bekerja lewat pencarian rantai prototype dari sub-bab sebelumnya — method tidak pernah disalin ke `u`, hanya "dipinjam" dari `Pengguna.prototype`.',
       ),
 
       h2('Membuktikan ia tetap prototype'),
@@ -1788,13 +1788,13 @@ export const lessons: LessonDraft[] = [
         new Awal();               // ReferenceError
         class Awal {}
 
-        // 3. Badannya SELALU mode strict, meski berkas tidak
+        // 3. Badannya SELALU mode strict, meski file tidak
 
         // 4. Method class tidak enumerable — tidak muncul di for...in
         `,
       ),
       p(
-        'Keempat perbedaan ini bukan sekadar aturan sintaks yang harus dihafal, sebab masing-masing adalah pengaman yang sengaja ditambahkan supaya class lebih sulit dipakai keliru. Poin 1 mencegah bug lama constructor function yang lupa `new` dan gagal diam-diam (dibahas di Sub-bab 2.2), karena sekarang error-nya selalu meledak jelas dengan pesan yang menyebut sebabnya. Poin 2 berarti kamu tidak bisa memanggil sebuah class sebelum baris deklarasinya tercapai, berbeda dari `function` biasa yang tetap bisa dipanggil sebelum deklarasinya karena di-*hoist* penuh. Poin 3 menutup celah bug mode longgar, seperti `this` yang diam-diam menjadi `window` sebagaimana dibahas di sub-bab sebelumnya, sehingga badan class selalu berperilaku ketat apa pun mode berkas tempat ia ditulis.',
+        'Keempat perbedaan ini bukan sekadar aturan sintaks yang harus dihafal, sebab masing-masing adalah pengaman yang sengaja ditambahkan supaya class lebih sulit dipakai keliru. Poin 1 mencegah bug lama constructor function yang lupa `new` dan gagal diam-diam (dibahas di Sub-bab 2.2), karena sekarang error-nya selalu meledak jelas dengan pesan yang menyebut sebabnya. Poin 2 berarti kamu tidak bisa memanggil sebuah class sebelum baris deklarasinya tercapai, berbeda dari `function` biasa yang tetap bisa dipanggil sebelum deklarasinya karena di-*hoist* penuh. Poin 3 menutup celah bug mode longgar, seperti `this` yang diam-diam menjadi `window` sebagaimana dibahas di sub-bab sebelumnya, sehingga isi class selalu berperilaku ketat apa pun mode file tempat ia ditulis.',
       ),
 
       h2('Class expression'),
@@ -1820,7 +1820,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Sepanjang Bab 1 kamu sudah bertemu dua kali dengan masalah uang, yaitu pecahan yang menyimpan selisih dan format rupiah yang harus sama di seluruh aplikasi. Selama uang disimpan sebagai angka biasa, kedua masalah itu akan terus muncul, sebab tidak ada yang mencegah siapa pun menulis `total = harga * 0.11` di berkas mana pun. Kelas menyelesaikannya dengan cara yang berbeda, yaitu membuat uang menjadi jenis nilai tersendiri yang punya aturannya sendiri.',
+        'Sepanjang Bab 1 kamu sudah bertemu dua kali dengan masalah uang, yaitu pecahan yang menyimpan selisih dan format rupiah yang harus sama di seluruh aplikasi. Selama uang disimpan sebagai angka biasa, kedua masalah itu akan terus muncul, sebab tidak ada yang mencegah siapa pun menulis `total = harga * 0.11` di file mana pun. Kelas menyelesaikannya dengan cara yang berbeda, yaitu membuat uang menjadi jenis nilai tersendiri yang punya aturannya sendiri.',
       ),
       code(
         'js',
@@ -1886,7 +1886,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Empat kegagalan berikut adalah yang paling sering ditemui saat kelas mulai dipakai lintas berkas dan lintas jaringan.',
+        'Empat kegagalan berikut adalah yang paling sering ditemui saat kelas mulai dipakai lintas file dan lintas jaringan.',
       ),
       code(
         'text',
@@ -2047,7 +2047,7 @@ export const lessons: LessonDraft[] = [
           label: 'Public class fields',
           href: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Public_class_fields',
           source: 'MDN',
-          note: 'Menjelaskan urutan eksekusi field terhadap badan constructor — sumber kejutan yang sering terjadi.',
+          note: 'Menjelaskan urutan eksekusi field terhadap isi constructor — sumber kejutan yang sering terjadi.',
         },
         {
           label: 'static',
@@ -2242,7 +2242,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Aplikasi dompet digital menyimpan saldo pengguna. Aturannya dua, yaitu saldo tidak boleh negatif dan setiap perubahan harus tercatat. Selama saldo hanya berupa properti biasa, dua aturan itu bergantung pada disiplin setiap orang yang menyentuhnya. Cukup satu berkas yang menulis `dompet.saldo -= jumlah` tanpa memeriksa, dan aplikasi punya pengguna dengan saldo minus yang tidak pernah tercatat asalnya.',
+        'Aplikasi dompet digital menyimpan saldo pengguna. Aturannya dua, yaitu saldo tidak boleh negatif dan setiap perubahan harus tercatat. Selama saldo hanya berupa properti biasa, dua aturan itu bergantung pada disiplin setiap orang yang menyentuhnya. Cukup satu file yang menulis `dompet.saldo -= jumlah` tanpa memeriksa, dan aplikasi punya pengguna dengan saldo minus yang tidak pernah tercatat asalnya.',
       ),
       p(
         'Enkapsulasi menyelesaikan ini bukan dengan menyembunyikan demi kerapian, melainkan dengan membuat pelanggaran aturan menjadi **mustahil ditulis**, bukan sekadar dilarang.',
@@ -2309,7 +2309,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Field privat dipakai di kelas yang tidak mendeklarasikannya.' },
       ),
       p(
-        'Ini `SyntaxError`, jadi seluruh berkas gagal dimuat. Field privat bukan properti biasa yang bisa dijangkau dari mana pun, melainkan bagian dari kelas tempat ia ditulis. Kalau kamu perlu membacanya dari kelas lain, itu tanda bahwa nilainya bukan urusan privat kelas itu, atau kedua kelas itu sebenarnya satu tanggung jawab yang dipisah terlalu jauh.',
+        'Ini `SyntaxError`, jadi seluruh file gagal dimuat. Field privat bukan properti biasa yang bisa dijangkau dari mana pun, melainkan bagian dari kelas tempat ia ditulis. Kalau kamu perlu membacanya dari kelas lain, itu tanda bahwa nilainya bukan urusan privat kelas itu, atau kedua kelas itu sebenarnya satu tanggung jawab yang dipisah terlalu jauh.',
       ),
       code(
         'text',
@@ -2405,7 +2405,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menyimpan data mentah dan data turunan sekaligus sebagai field',
             'Supaya tidak dihitung ulang',
-            'Dua sumber kebenaran yang harus dijaga tetap sinkron, dan itu selalu gagal. Simpan yang mentah, hitung turunannya di getter',
+            'Dua source of truth yang harus dijaga tetap sinkron, dan itu selalu gagal. Simpan yang mentah, hitung turunannya di getter',
           ],
         ],
       ),
@@ -2608,12 +2608,12 @@ export const lessons: LessonDraft[] = [
         const e = new ValidasiError('email', 'Format tidak valid');
         e instanceof ValidasiError;   // true
         e instanceof Error;           // true
-        e.stack;                      // jejak tumpukan tetap ada
+        e.stack;                      // stack trace tetap ada
         `,
         { caption: 'Ini pemakaian inheritance yang hampir selalu tepat: memperluas Error.' },
       ),
       p(
-        'Bandingkan dengan `Pinguin2` di atas, karena `ValidasiError extends Error` justru kasus inheritance yang **tepat**. `ValidasiError` benar-benar "adalah sebuah" `Error`, sebab ia tidak membatalkan atau mengganti kemampuan apa pun milik `Error` dan hanya menambah `field` untuk menyebut input mana yang bermasalah. `super(pesan)` meneruskan pesan errornya ke constructor `Error` bawaan, yang salah satu tugasnya mengisi `e.stack`, yaitu jejak tumpukan pemanggilan yang berguna saat debugging. Itulah sebabnya `e.stack` tetap ada di `ValidasiError`, karena ia mewarisi tanggung jawab itu utuh dari `Error` tanpa perlu membuatnya sendiri dari nol.',
+        'Bandingkan dengan `Pinguin2` di atas, karena `ValidasiError extends Error` justru kasus inheritance yang **tepat**. `ValidasiError` benar-benar "adalah sebuah" `Error`, sebab ia tidak membatalkan atau mengganti kemampuan apa pun milik `Error` dan hanya menambah `field` untuk menyebut input mana yang bermasalah. `super(pesan)` meneruskan pesan errornya ke constructor `Error` bawaan, yang salah satu tugasnya mengisi `e.stack`, yaitu stack trace pemanggilan yang berguna saat debugging. Itulah sebabnya `e.stack` tetap ada di `ValidasiError`, karena ia mewarisi tanggung jawab itu utuh dari `Error` tanpa perlu membuatnya sendiri dari nol.',
       ),
 
       divider,
@@ -2692,7 +2692,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/notifikasi/jenis.js' },
       ),
       p(
-        'Yang membuat pembagian ini bekerja adalah letak alurnya. Method `kirim` berisi seluruh urutan yang sama untuk semua jenis, yaitu memeriksa langganan, mencoba, menunggu dengan jeda yang membesar, lalu menyerah. Turunan tidak pernah menulis ulang `kirim`, dan itu justru intinya. Kalau nanti aturan percobaan ulang berubah, satu berkas yang disunting dan ketiga jenis ikut berubah.',
+        'Yang membuat pembagian ini bekerja adalah letak alurnya. Method `kirim` berisi seluruh urutan yang sama untuk semua jenis, yaitu memeriksa langganan, mencoba, menunggu dengan jeda yang membesar, lalu menyerah. Turunan tidak pernah menulis ulang `kirim`, dan itu justru intinya. Kalau nanti aturan percobaan ulang berubah, satu file yang disunting dan ketiga jenis ikut berubah.',
       ),
       p(
         'Pemeriksaan `new.target === Notifikasi` di constructor mencegah kelas dasar dibuat langsung. Tanpa itu, `new Notifikasi({ penerima })` menghasilkan object yang `kirimSekali`-nya selalu melempar, dan kegagalannya baru muncul jauh kemudian. `new.target` bernilai kelas yang benar-benar dipanggil dengan `new`, sehingga ia bernilai `NotifEmail` saat turunan yang dibuat.',
@@ -2812,7 +2812,7 @@ export const lessons: LessonDraft[] = [
           [
             'Membuat rantai pewarisan tiga tingkat atau lebih',
             'Tiap tingkat menambah kekhususan yang masuk akal',
-            'Untuk membaca satu method, pembaca harus membuka empat berkas. Ratakan menjadi satu tingkat, dan pindahkan sisanya ke komposisi',
+            'Untuk membaca satu method, pembaca harus membuka empat file. Ratakan menjadi satu tingkat, dan pindahkan sisanya ke komposisi',
           ],
           [
             'Menulis ulang method induk lalu lupa memanggil `super.method()`',
@@ -3241,9 +3241,9 @@ export const lessons: LessonDraft[] = [
             'Polimorfisme bekerja karena namanya sama. `kirimEmail` dan `kirimWa` memaksa pemanggil tahu jenisnya, sedangkan `kirim` tidak',
           ],
           [
-            'Menaruh seluruh kelas turunan di satu berkas raksasa',
+            'Menaruh seluruh kelas turunan di satu file raksasa',
             'Semuanya berkaitan jadi enak dibaca bersama',
-            'Berkas itu tumbuh tiap ada jenis baru, dan menjadi titik bentrok saat beberapa orang bekerja bersamaan. Satu jenis satu berkas',
+            'File itu tumbuh tiap ada jenis baru, dan menjadi titik bentrok saat beberapa orang bekerja bersamaan. Satu jenis satu file',
           ],
           [
             'Menambahkan method baru ke kelas dasar tanpa memberi bawaan',
@@ -3321,7 +3321,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'konstanta bersama',
           meaning:
-            'Nilai tetap yang berlaku untuk seluruh golongan, bukan untuk satu objek — misalnya `NOL_MUTLAK`. Menaruhnya sebagai `static` membuatnya punya rumah yang jelas dan mudah ditemukan, alih-alih berkeliaran sebagai variabel lepas di suatu berkas.',
+            'Nilai tetap yang berlaku untuk seluruh golongan, bukan untuk satu objek — misalnya `NOL_MUTLAK`. Menaruhnya sebagai `static` membuatnya punya rumah yang jelas dan mudah ditemukan, alih-alih berkeliaran sebagai variabel lepas di suatu file.',
         },
         {
           term: 'comparator',
@@ -3511,7 +3511,7 @@ export const lessons: LessonDraft[] = [
         "Bagian `static #kunci = Symbol('uang')` adalah cara menutup constructor supaya benar-benar hanya bisa dipanggil dari dalam kelas ini. Nilai `Symbol` selalu unik dan tidak bisa ditebak, sehingga kode di luar tidak punya cara memberikan kunci yang benar. Ini teknik yang layak dipakai kalau memang penting semua pembuatan lewat pintu bernama, dan bisa dilewati kalau kesepakatan tim sudah cukup.",
       ),
       p(
-        '`dariBarisDb` menunjukkan gunanya yang paling sering dilupakan, yaitu menyembunyikan bentuk data luar. Nama kolom `harga_sen` hanya disebut di satu tempat, sehingga kalau nanti kolomnya diganti nama, satu berkas yang disunting. Tanpa method itu, nama kolom database akan tersebar ke seluruh berkas yang membaca baris.',
+        '`dariBarisDb` menunjukkan gunanya yang paling sering dilupakan, yaitu menyembunyikan bentuk data luar. Nama kolom `harga_sen` hanya disebut di satu tempat, sehingga kalau nanti kolomnya diganti nama, satu file yang disunting. Tanpa method itu, nama kolom database akan tersebar ke seluruh file yang membaca baris.',
       ),
       callout(
         'tip',
@@ -3552,7 +3552,7 @@ export const lessons: LessonDraft[] = [
         { caption: '`this` di dalam method statis juga bisa lepas.' },
       ),
       p(
-        'Di dalam method statis, `this` menunjuk kelasnya, dan itu berguna karena membuat method statis ikut bekerja untuk kelas turunan. Tapi ia tetap tunduk pada aturan `this` dari Sub-bab 2.4, yaitu ia lepas begitu methodnya dipisahkan dari kelasnya. Kalau kamu perlu memberikan method statis sebagai callback, bungkus dengan fungsi panah.',
+        'Di dalam method statis, `this` menunjuk kelasnya, dan itu berguna karena membuat method statis ikut bekerja untuk kelas turunan. Tapi ia tetap tunduk pada aturan `this` dari Sub-bab 2.4, yaitu ia lepas begitu methodnya dipisahkan dari kelasnya. Kalau kamu perlu memberikan method statis sebagai callback, bungkus dengan arrow function.',
       ),
       code(
         'text',
@@ -3577,7 +3577,7 @@ export const lessons: LessonDraft[] = [
           [
             '`Cannot read properties of undefined` di dalam method statis',
             '`this` lepas karena methodnya dipisahkan dari kelasnya',
-            'Bungkus dengan fungsi panah, atau sebut nama kelasnya langsung',
+            'Bungkus dengan arrow function, atau sebut nama kelasnya langsung',
           ],
           [
             'Pesan error menyebut nilai yang terlihat benar',
@@ -3607,7 +3607,7 @@ export const lessons: LessonDraft[] = [
           [
             'Membuat kelas yang isinya hanya method statis',
             'Terlihat lebih rapi daripada sekumpulan fungsi lepas',
-            'Itu modul yang ditulis dengan cara lebih panjang. Ekspor fungsinya langsung dari berkas, dan alat pembangun bisa membuang yang tidak dipakai',
+            'Itu modul yang ditulis dengan cara lebih panjang. Ekspor fungsinya langsung dari file, dan build tool bisa membuang yang tidak dipakai',
           ],
           [
             'Menyimpan keadaan yang berubah di field statis',
@@ -3637,7 +3637,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris kedua adalah yang paling berbahaya karena akibatnya baru terasa saat aplikasi sudah besar. Field statis yang berubah nilainya adalah variabel global yang disamarkan sebagai bagian kelas. Ia dibagi seluruh aplikasi, tidak ada yang tahu siapa mengubahnya kapan, dan di lingkungan test ia bertahan antar-berkas sehingga urutan test menentukan hasilnya. Kalau sebuah nilai harus dibagi, buat satu instance yang jelas pemiliknya dan berikan lewat parameter.',
+        'Baris kedua adalah yang paling berbahaya karena akibatnya baru terasa saat aplikasi sudah besar. Field statis yang berubah nilainya adalah variabel global yang disamarkan sebagai bagian kelas. Ia dibagi seluruh aplikasi, tidak ada yang tahu siapa mengubahnya kapan, dan di lingkungan test ia bertahan antar-file sehingga urutan test menentukan hasilnya. Kalau sebuah nilai harus dibagi, buat satu instance yang jelas pemiliknya dan berikan lewat parameter.',
       ),
       callout(
         'info',
@@ -4165,7 +4165,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'mock global',
           meaning:
-            'Praktik mengganti fungsi bawaan seperti `fetch` dengan versi palsu selama pengujian. Bisa dilakukan, tapi rapuh: ia memengaruhi seluruh berkas test, mudah bocor antar-test, dan menyembunyikan bahwa rancangannya sebenarnya terlalu terikat. Dependency Inversion menghapus kebutuhan ini sepenuhnya.',
+            'Praktik mengganti fungsi bawaan seperti `fetch` dengan versi palsu selama pengujian. Bisa dilakukan, tapi rapuh: ia memengaruhi seluruh file test, mudah bocor antar-test, dan menyembunyikan bahwa rancangannya sebenarnya terlalu terikat. Dependency Inversion menghapus kebutuhan ini sepenuhnya.',
         },
         {
           term: 'abstraksi prematur',
@@ -4283,14 +4283,14 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "`LayananPengguna` mengambil sendiri `fetch` dari dalam method `simpan()`, sehingga kalau kamu ingin mengujinya tanpa jaringan sungguhan, satu-satunya cara adalah menambal (*mock*) `fetch` global yang memengaruhi seluruh berkas test. `LayananPengguna2` membalik arah kebergantungan itu, karena `#repo` **diserahkan dari luar** lewat constructor alih-alih diambil sendiri dari dalam. Di produksi ia menerima `repoAPI` yang sungguhan memanggil jaringan, sedangkan di test ia menerima objek sederhana `{ simpan: async () => 'ok' }` yang sama sekali tidak menyentuh jaringan. Class-nya sendiri tidak tahu dan tidak peduli mana yang sedang dipakai, dan itulah **Dependency Inversion**, yaitu bagian penting bergantung pada kemampuan yang diserahkan dari luar alih-alih implementasi konkret yang ia ambil sendiri.",
+        "`LayananPengguna` mengambil sendiri `fetch` dari dalam method `simpan()`, sehingga kalau kamu ingin mengujinya tanpa jaringan sungguhan, satu-satunya cara adalah menambal (*mock*) `fetch` global yang memengaruhi seluruh file test. `LayananPengguna2` membalik arah kebergantungan itu, karena `#repo` **diserahkan dari luar** lewat constructor alih-alih diambil sendiri dari dalam. Di produksi ia menerima `repoAPI` yang sungguhan memanggil jaringan, sedangkan di test ia menerima objek sederhana `{ simpan: async () => 'ok' }` yang sama sekali tidak menyentuh jaringan. Class-nya sendiri tidak tahu dan tidak peduli mana yang sedang dipakai, dan itulah **Dependency Inversion**, yaitu bagian penting bergantung pada kemampuan yang diserahkan dari luar alih-alih implementasi konkret yang ia ambil sendiri.",
       ),
 
       h2('Kapan SOLID justru berlebihan'),
       callout(
         'warning',
         'Prinsip adalah obat, bukan vitamin',
-        'Menerapkan kelimanya pada skrip 50 baris menghasilkan lima berkas dan satu lapisan abstraksi untuk pemanggil yang belum ada. `code-style.md` melarang itu terang-terangan: **jangan membangun abstraksi untuk pemanggil yang belum eksis.** Terapkan saat rasa sakitnya sudah terasa — biasanya pada perubahan kedua atau ketiga di tempat yang sama.',
+        'Menerapkan kelimanya pada skrip 50 baris menghasilkan lima file dan satu lapisan abstraksi untuk pemanggil yang belum ada. `code-style.md` melarang itu terang-terangan: **jangan membangun abstraksi untuk pemanggil yang belum eksis.** Terapkan saat rasa sakitnya sudah terasa — biasanya pada perubahan kedua atau ketiga di tempat yang sama.',
       ),
 
       divider,
@@ -4329,7 +4329,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/pesanan.js — sebelum' },
       ),
       p(
-        'Fungsi ini melanggar dua prinsip sekaligus, dan keduanya bisa dilihat langsung dari kodenya. Ia punya lebih dari satu alasan untuk berubah, yaitu aturan diskon berubah, skema database berubah, atau penyedia email berganti. Itu pelanggaran tanggung jawab tunggal. Ia juga menyebut `kirimEmailSendgrid` secara langsung di baris impor, sehingga ia terikat pada satu penyedia tertentu. Itu pelanggaran pembalikan ketergantungan.',
+        'Fungsi ini melanggar dua prinsip sekaligus, dan keduanya bisa dilihat langsung dari kodenya. Ia punya lebih dari satu alasan untuk berubah, yaitu aturan diskon berubah, skema database berubah, atau penyedia email berganti. Itu pelanggaran tanggung jawab tunggal. Ia juga menyebut `kirimEmailSendgrid` secara langsung di baris impor, sehingga ia terikat pada satu penyedia tertentu. Itu pelanggaran dependency inversion.',
       ),
       code(
         'js',
@@ -4365,7 +4365,7 @@ export const lessons: LessonDraft[] = [
         'Perubahan pertama memisahkan `hitungTotal` menjadi fungsi murni. Ia menerima dua nilai dan mengembalikan satu angka, tanpa menyentuh apa pun di luar. Menguji seluruh aturan diskon kini cukup memanggilnya dengan berbagai masukan, tanpa database dan tanpa email. Ini persis alasan pemisahan fungsi murni yang dibahas di Bab 1, muncul kembali sebagai keputusan arsitektur.',
       ),
       p(
-        'Perubahan kedua mengubah arah ketergantungan. `buatLayananPesanan` tidak lagi menyebut Sendgrid, PostgreSQL, atau penyedia analitik mana pun. Ia hanya tahu bahwa ia diberi sesuatu yang punya `simpan`, sesuatu yang punya `kirim`, dan sesuatu yang punya `catat`. Mengganti penyedia email berarti memberikan object lain saat merakit, dan satu baris pun di berkas ini tidak berubah.',
+        'Perubahan kedua mengubah arah ketergantungan. `buatLayananPesanan` tidak lagi menyebut Sendgrid, PostgreSQL, atau penyedia analitik mana pun. Ia hanya tahu bahwa ia diberi sesuatu yang punya `simpan`, sesuatu yang punya `kirim`, dan sesuatu yang punya `catat`. Mengganti penyedia email berarti memberikan object lain saat merakit, dan satu baris pun di file ini tidak berubah.',
       ),
       code(
         'js',
@@ -4413,7 +4413,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Test untuk perhitungan total ikut memanggil penyedia email sungguhan.' },
       ),
       p(
-        'Jejak tumpukan ini adalah bukti pelanggaran yang paling langsung. Test yang niatnya memeriksa satu perhitungan ternyata menyentuh jaringan, dan itu hanya mungkin kalau perhitungannya tidak bisa dipanggil tanpa segala hal lain di sekitarnya. Kalau kamu perlu memasang variabel lingkungan supaya test perhitungan bisa jalan, itu tanda pemisahan tanggung jawabnya belum ada.',
+        'Stack trace ini adalah bukti pelanggaran yang paling langsung. Test yang niatnya memeriksa satu perhitungan ternyata menyentuh jaringan, dan itu hanya mungkin kalau perhitungannya tidak bisa dipanggil tanpa segala hal lain di sekitarnya. Kalau kamu perlu memasang environment variable supaya test perhitungan bisa jalan, itu tanda pemisahan tanggung jawabnya belum ada.',
       ),
       code(
         'text',
@@ -4427,12 +4427,12 @@ export const lessons: LessonDraft[] = [
         { caption: 'Satu bagian lupa diberikan saat perakitan.' },
       ),
       p(
-        'Ini kelemahan nyata dari pembalikan ketergantungan, yaitu kesalahan berpindah dari waktu impor ke waktu perakitan. Ada dua cara menutupnya. Yang paling sederhana adalah memeriksa di awal fungsi pembuat dan melempar pesan yang menyebut bagian mana yang kurang. Yang lebih kuat adalah memakai TypeScript, sehingga bagian yang kurang menjadi error sebelum kode dijalankan.',
+        'Ini kelemahan nyata dari dependency inversion, yaitu kesalahan berpindah dari waktu impor ke waktu perakitan. Ada dua cara menutupnya. Yang paling sederhana adalah memeriksa di awal fungsi pembuat dan melempar pesan yang menyebut bagian mana yang kurang. Yang lebih kuat adalah memakai TypeScript, sehingga bagian yang kurang menjadi error sebelum kode dijalankan.',
       ),
       code(
         'text',
         `
-        // Mengganti penyedia email seharusnya satu berkas.
+        // Mengganti penyedia email seharusnya satu file.
         $ grep -rl "kirimEmailSendgrid" src/
 
         src/pesanan.js
@@ -4441,10 +4441,10 @@ export const lessons: LessonDraft[] = [
         src/pengingat.js
         src/laporan-bulanan.js
         `,
-        { caption: 'Satu penyedia disebut langsung di lima berkas.' },
+        { caption: 'Satu penyedia disebut langsung di lima file.' },
       ),
       p(
-        'Perintah `grep` di atas adalah cara termurah mengukur seberapa terikat kodemu pada satu hal. Kalau nama penyedia muncul di lima berkas, mengganti penyedia berarti menyunting lima berkas dan menguji lima alur. Kalau ia hanya muncul di satu berkas perakitan, penggantiannya satu baris. Angka dari `grep` ini layak dipakai sebagai ukuran sebelum dan sesudah refactor.',
+        'Perintah `grep` di atas adalah cara termurah mengukur seberapa terikat kodemu pada satu hal. Kalau nama penyedia muncul di lima file, mengganti penyedia berarti menyunting lima file dan menguji lima alur. Kalau ia hanya muncul di satu file perakitan, penggantiannya satu baris. Angka dari `grep` ini layak dipakai sebagai ukuran sebelum dan sesudah refactor.',
       ),
       table(
         ['Gejala', 'Prinsip yang dilanggar', 'Perbaikannya'],
@@ -4455,13 +4455,13 @@ export const lessons: LessonDraft[] = [
             'Pisahkan perhitungannya menjadi fungsi murni',
           ],
           [
-            'Satu berkas berubah karena tiga alasan yang tidak berhubungan',
+            'Satu file berubah karena tiga alasan yang tidak berhubungan',
             'Tanggung jawab tunggal',
             'Pecah berdasarkan alasan berubahnya, bukan berdasarkan ukuran',
           ],
           [
-            'Nama penyedia muncul di banyak berkas',
-            'Pembalikan ketergantungan',
+            'Nama penyedia muncul di banyak file',
+            'Dependency inversion',
             'Terima lewat parameter, dan pilih penyedianya di satu titik perakitan',
           ],
           [
@@ -4505,9 +4505,9 @@ export const lessons: LessonDraft[] = [
             'Kelimanya adalah alat untuk mengurangi biaya perubahan. Kalau penerapannya justru menambah biaya membaca, ia sedang dipakai di tempat yang salah',
           ],
           [
-            'Menaruh seluruh perakitan di berkas yang mengimpor hampir semuanya',
+            'Menaruh seluruh perakitan di file yang mengimpor hampir semuanya',
             'Memang harus ada satu tempat yang tahu semuanya',
-            'Itu benar, tapi berkas itu harus hanya merakit dan tidak berisi logika. Begitu ia mulai memutuskan sesuatu, ia menjadi titik pusat yang selalu bentrok',
+            'Itu benar, tapi file itu harus hanya merakit dan tidak berisi logika. Begitu ia mulai memutuskan sesuatu, ia menjadi titik pusat yang selalu bentrok',
           ],
           [
             'Menyalin struktur berlapis dari project besar ke project kecil',
@@ -4517,7 +4517,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris keempat adalah cara paling sehat membaca seluruh sub-bab ini. Kelima prinsip itu bukan tujuan melainkan alat untuk membuat perubahan berikutnya lebih murah. Ukurannya konkret, yaitu berapa banyak berkas yang harus disunting untuk satu permintaan yang wajar, dan apakah satu bagian bisa diuji tanpa menyalakan seluruh aplikasi. Kalau kedua jawabannya sudah baik, kodenya sudah cukup baik tanpa perlu ditambah lapisan.',
+        'Baris keempat adalah cara paling sehat membaca seluruh sub-bab ini. Kelima prinsip itu bukan tujuan melainkan alat untuk membuat perubahan berikutnya lebih murah. Ukurannya konkret, yaitu berapa banyak file yang harus disunting untuk satu permintaan yang wajar, dan apakah satu bagian bisa diuji tanpa menyalakan seluruh aplikasi. Kalau kedua jawabannya sudah baik, kodenya sudah cukup baik tanpa perlu ditambah lapisan.',
       ),
       callout(
         'tip',
@@ -4863,7 +4863,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/todo/penyimpan.js' },
       ),
       p(
-        'Tiga berkas ini memakai hampir seluruh materi bab. `Tugas` adalah value object dari Sub-bab 2.5 lengkap dengan enkapsulasi dari Sub-bab 2.6, dan aturan judulnya dijaga di constructor sehingga tidak mungkin ada tugas berjudul kosong di mana pun. `DaftarTugas` menyimpan koleksinya dan setiap methodnya mengembalikan daftar baru, sehingga fitur urungkan dari Bab 1 tetap mungkin. Dua kelas penyimpan punya bentuk yang sama persis, dan itu polimorfisme dari Sub-bab 2.8 tanpa satu pun `extends`.',
+        'Tiga file ini memakai hampir seluruh materi bab. `Tugas` adalah value object dari Sub-bab 2.5 lengkap dengan enkapsulasi dari Sub-bab 2.6, dan aturan judulnya dijaga di constructor sehingga tidak mungkin ada tugas berjudul kosong di mana pun. `DaftarTugas` menyimpan koleksinya dan setiap methodnya mengembalikan daftar baru, sehingga fitur urungkan dari Bab 1 tetap mungkin. Dua kelas penyimpan punya bentuk yang sama persis, dan itu polimorfisme dari Sub-bab 2.8 tanpa satu pun `extends`.',
       ),
       p(
         'Method `dengan` pada `Tugas` layak diperhatikan. Ia membuat tugas baru dari gabungan isi lama dan perubahan, dan ia memakai `toJSON()` untuk membaca isinya sendiri karena `#selesai` privat. Pola ini menghindari lahirnya sekumpulan method seperti `tandaiSelesai`, `ubahJudul`, dan `tambahLabel` yang isinya hampir sama. Yang tetap dijaga adalah seluruh perubahan lewat constructor, sehingga aturan judul berlaku juga saat diubah bukan hanya saat dibuat.',
@@ -4916,10 +4916,10 @@ export const lessons: LessonDraft[] = [
         QuotaExceededError: Failed to execute 'setItem' on 'Storage':
         Setting the value of 'todo' exceeded the quota.
         `,
-        { caption: 'Penyimpanan peramban penuh.' },
+        { caption: 'Penyimpanan browser penuh.' },
       ),
       p(
-        'Batas penyimpanan peramban umumnya sekitar lima megabyte per asal, dan ia dibagi seluruh data yang disimpan halaman itu. Untuk daftar tugas biasa ini tidak akan tercapai, tapi ia sangat mungkin tercapai kalau kamu menyimpan riwayat urungkan atau menyertakan lampiran. Method `simpan` yang benar-benar siap produksi perlu menangkap error ini dan memberi tahu pengguna, bukan gagal diam-diam.',
+        'Batas penyimpanan browser umumnya sekitar lima megabyte per asal, dan ia dibagi seluruh data yang disimpan halaman itu. Untuk daftar tugas biasa ini tidak akan tercapai, tapi ia sangat mungkin tercapai kalau kamu menyimpan riwayat urungkan atau menyertakan lampiran. Method `simpan` yang benar-benar siap produksi perlu menangkap error ini dan memberi tahu pengguna, bukan gagal diam-diam.',
       ),
       code(
         'text',
@@ -4948,7 +4948,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '`QuotaExceededError`',
-            'Penyimpanan peramban penuh',
+            'Penyimpanan browser penuh',
             'Tangkap errornya, beri tahu pengguna, dan pertimbangkan memangkas data lama',
           ],
           [
@@ -4959,7 +4959,7 @@ export const lessons: LessonDraft[] = [
           [
             'Dua bagian halaman menampilkan jumlah tugas yang berbeda',
             'Keduanya memegang daftar hasil pembaruan yang berbeda',
-            'Satu sumber kebenaran, dan keduanya membaca dari sana',
+            'Satu source of truth, dan keduanya membaca dari sana',
           ],
         ],
       ),
@@ -4994,12 +4994,12 @@ export const lessons: LessonDraft[] = [
           [
             'Menyimpan hasil penyaringan sebagai field',
             'Supaya tidak dihitung ulang tiap render',
-            'Ia jadi sumber kebenaran kedua yang harus dijaga sinkron. Hitung di getter, dan optimalkan hanya kalau pengukuran membuktikan perlunya',
+            'Ia jadi source of truth kedua yang harus dijaga sinkron. Hitung di getter, dan optimalkan hanya kalau pengukuran membuktikan perlunya',
           ],
           [
             'Menaruh pemanggilan penyimpanan di dalam `DaftarTugas`',
             'Supaya setiap perubahan otomatis tersimpan',
-            'Logikanya jadi tidak bisa diuji tanpa penyimpanan, dan pemindahan ke server nanti akan menyentuh berkas yang salah. Biarkan lapisan luar yang memutuskan kapan menyimpan',
+            'Logikanya jadi tidak bisa diuji tanpa penyimpanan, dan pemindahan ke server nanti akan menyentuh file yang salah. Biarkan lapisan luar yang memutuskan kapan menyimpan',
           ],
         ],
       ),
@@ -5008,8 +5008,8 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'info',
-        'Bentuk ini akan langsung berguna di Bab 6 dan 7',
-        'Daftar yang tidak diubah di tempat, satu sumber kebenaran, dan perubahan yang selalu menghasilkan nilai baru adalah persis yang dibutuhkan `useState`. Kalau kamu membawa `DaftarTugas` ini ke React, yang perlu ditambahkan hanya satu baris `setDaftar(daftar.tambah(...))`, dan seluruh logikanya tetap bisa diuji tanpa merender apa pun.',
+        'Bentuk ini akan langsung berguna di Frontend Intermediate Bab 4 dan 7',
+        'Daftar yang tidak diubah di tempat, satu source of truth, dan perubahan yang selalu menghasilkan nilai baru adalah persis yang dibutuhkan `useState`. Kalau kamu membawa `DaftarTugas` ini ke React, yang perlu ditambahkan hanya satu baris `setDaftar(daftar.tambah(...))`, dan seluruh logikanya tetap bisa diuji tanpa merender apa pun.',
       ),
       divider,
       h2('Rangkuman'),

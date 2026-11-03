@@ -5,18 +5,23 @@ import {
   categoryLessonCount,
   categoryMinutes,
   getCurriculum,
+  getTracks,
   type NavChapter,
 } from '@/lib/curriculum/queries';
+import type { Track, TrackSlug } from '@/lib/curriculum/types';
 
 export const metadata: Metadata = {
   title: 'Roadmap',
   description:
-    'Delapan tahap berurutan dari JavaScript dari nol sampai bekerja bersama coding agent.',
+    'Urutan tahap tiap jalur belajar, Fullstack Developer dan QA Engineer, beserta posisimu di dalamnya.',
 };
+
+export type RoadmapTrack = Pick<Track, 'slug' | 'title' | 'tagline'>;
 
 /** Everything the roadmap displays — deliberately without any lesson content. */
 export type RoadmapCategory = {
   slug: string;
+  track: TrackSlug;
   order: number;
   title: string;
   lessonCount: number;
@@ -29,6 +34,7 @@ export type RoadmapCategory = {
 export default function RoadmapPage() {
   const categories: RoadmapCategory[] = getCurriculum().map((category) => ({
     slug: category.slug,
+    track: category.track,
     order: category.order,
     title: category.title,
     lessonCount: categoryLessonCount(category),
@@ -44,5 +50,11 @@ export default function RoadmapPage() {
     })),
   }));
 
-  return <RoadmapClient categories={categories} />;
+  const tracks: RoadmapTrack[] = getTracks().map((track) => ({
+    slug: track.slug,
+    title: track.title,
+    tagline: track.tagline,
+  }));
+
+  return <RoadmapClient tracks={tracks} categories={categories} />;
 }

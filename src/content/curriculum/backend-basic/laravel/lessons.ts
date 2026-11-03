@@ -13,9 +13,9 @@ import {
 import { type LessonDraft, written } from '@/lib/curriculum/authoring';
 
 /**
- * Backend Basic — Chapter 4, all fourteen lessons.
+ * Backend Basic — Chapter 5, all fourteen lessons.
  *
- * Laravel 12 on PHP 8.3+. The chapter is written for a reader who has just finished Express, so
+ * Laravel 13 on PHP 8.3+. The chapter is written for a reader who has just finished Express, so
  * every concept is anchored to its Express counterpart — the point is not that Laravel is better
  * or worse, but that the same problems are solved by convention here and by assembly there.
  *
@@ -43,7 +43,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'declare(strict_types=1)',
           meaning:
-            'Baris **wajib** di setiap berkas PHP yang kamu buat. Tanpanya, PHP diam-diam mengubah tipe: fungsi yang meminta `int` menerima string `"5 catatan"` dan mengubahnya jadi `5`. Konversi diam adalah sumber bug halus dan, di jalur keamanan, sumber celah.',
+            'Baris **wajib** di setiap file PHP yang kamu buat. Tanpanya, PHP diam-diam mengubah tipe: fungsi yang meminta `int` menerima string `"5 catatan"` dan mengubahnya jadi `5`. Konversi diam adalah sumber bug halus dan, di jalur keamanan, sumber celah.',
         },
         {
           term: '$ pada variabel',
@@ -93,7 +93,7 @@ export const lessons: LessonDraft[] = [
         `
         <?php
 
-        declare(strict_types=1);   // WAJIB di setiap berkas — lihat catatan di bawah
+        declare(strict_types=1);   // WAJIB di setiap file — lihat catatan di bawah
 
         // Variabel selalu berawalan $
         $nama = 'Ana';
@@ -110,7 +110,7 @@ export const lessons: LessonDraft[] = [
         $daftar = ['a', 'b', 'c'];
         $peta = ['nama' => 'Ana', 'umur' => 25];
 
-        // Fungsi panah
+        // Arrow function
         $ganda = fn(int $n): int => $n * 2;
 
         // Null-safe dan null-coalescing — sama seperti ?. dan ?? di JS
@@ -126,7 +126,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         '`declare(strict_types=1)` bukan opsional',
-        'Tanpa baris itu, PHP diam-diam mengubah tipe: fungsi yang meminta `int` akan menerima string `"5 catatan"` dan mengubahnya jadi `5`. Konversi diam adalah sumber bug halus dan, di jalur keamanan, sumber celah. Tulis baris itu di **setiap** berkas PHP yang kamu buat.',
+        'Tanpa baris itu, PHP diam-diam mengubah tipe: fungsi yang meminta `int` akan menerima string `"5 catatan"` dan mengubahnya jadi `5`. Konversi diam adalah sumber bug halus dan, di jalur keamanan, sumber celah. Tulis baris itu di **setiap** file PHP yang kamu buat.',
       ),
 
       h2('Tipe'),
@@ -216,7 +216,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Ketiganya dipasang dengan `--dev` karena hanya dibutuhkan saat mengembangkan, bukan saat aplikasi berjalan di server — setara `devDependencies` di npm. Perhatikan perintah menjalankannya berawalan `./vendor/bin/`: Composer memasang berkas yang bisa dieksekusi ke folder itu, sama seperti `node_modules/.bin` di ekosistem Node.',
+        'Ketiganya dipasang dengan `--dev` karena hanya dibutuhkan saat mengembangkan, bukan saat aplikasi berjalan di server — setara `devDependencies` di npm. Perhatikan perintah menjalankannya berawalan `./vendor/bin/`: Composer memasang file yang bisa dieksekusi ke folder itu, sama seperti `node_modules/.bin` di ekosistem Node.',
       ),
       p(
         'Opsi `--level=8` pada PHPStan menentukan seberapa ketat pemeriksaannya. Levelnya bertingkat dari 0 sampai 9, dan level 8 adalah titik di mana **nilai `null` yang tidak diperiksa** mulai dianggap kesalahan — inilah yang membuatnya sebanding dengan `strictNullChecks` di TypeScript. Untuk project yang sudah berjalan, mulailah dari level rendah lalu naikkan bertahap; menyalakan level 8 sekaligus pada kode lama biasanya menghasilkan ribuan temuan yang membuat orang menyerah.',
@@ -228,7 +228,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Satu baris di puncak berkas PHP menentukan apakah kesalahan tipe akan berteriak atau berlalu diam-diam, dan bedanya jauh lebih besar daripada yang terlihat. Berikut fungsi yang sama persis, dijalankan dengan dan tanpa baris itu.',
+        'Satu baris di puncak file PHP menentukan apakah kesalahan tipe akan berteriak atau berlalu diam-diam, dan bedanya jauh lebih besar daripada yang terlihat. Berikut fungsi yang sama persis, dijalankan dengan dan tanpa baris itu.',
       ),
       code(
         'php',
@@ -285,12 +285,12 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan. Nilai 22527 memang tidak menyertakan E_DEPRECATED.' },
       ),
       p(
-        'Jadi pada mesin pengembangan dengan setelan bawaan, dan di produksi yang biasanya mematikan tampilan error sepenuhnya, pemotongan itu **sama sekali tidak meninggalkan jejak**. Menuliskan `declare(strict_types=1)` di setiap berkas memindahkannya dari kategori "hilang diam-diam" ke kategori "gagal keras dan langsung terlihat".',
+        'Jadi pada mesin pengembangan dengan setelan bawaan, dan di produksi yang biasanya mematikan tampilan error sepenuhnya, pemotongan itu **sama sekali tidak meninggalkan jejak**. Menuliskan `declare(strict_types=1)` di setiap file memindahkannya dari kategori "hilang diam-diam" ke kategori "gagal keras dan langsung terlihat".',
       ),
       callout(
         'warning',
-        'Satu berkas, satu deklarasi — tidak menular',
-        '`declare(strict_types=1)` hanya berlaku pada berkas tempat ia ditulis, dan yang diaturnya adalah **pemanggilan yang terjadi di berkas itu**. Menuliskannya di satu berkas tidak membuat berkas lain ikut ketat, dan memanggil fungsi ketat dari berkas longgar tetap memakai aturan longgar. Karena itu ia ditulis di **setiap** berkas, tanpa kecuali, dan itu pekerjaan yang layak diserahkan ke aturan linter alih-alih ingatan.',
+        'Satu file, satu deklarasi — tidak menular',
+        '`declare(strict_types=1)` hanya berlaku pada file tempat ia ditulis, dan yang diaturnya adalah **pemanggilan yang terjadi di file itu**. Menuliskannya di satu file tidak membuat file lain ikut ketat, dan memanggil fungsi ketat dari file longgar tetap memakai aturan longgar. Karena itu ia ditulis di **setiap** file, tanpa kecuali, dan itu pekerjaan yang layak diserahkan ke aturan linter alih-alih ingatan.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -381,9 +381,9 @@ export const lessons: LessonDraft[] = [
             'Diuji sungguhan, `89000.5` dipotong jadi `89000` dan `true` jadi `1`, tanpa jejak apa pun di setelan bawaan',
           ],
           [
-            'Menulis `strict_types` hanya di berkas utama',
+            'Menulis `strict_types` hanya di file utama',
             'Satu kali cukup',
-            'Ia hanya berlaku di berkas tempat ia ditulis. Tulis di setiap berkas, dan tegakkan lewat linter',
+            'Ia hanya berlaku di file tempat ia ditulis. Tulis di setiap file, dan tegakkan lewat linter',
           ],
           [
             'Memakai `from()` untuk nilai dari pengguna',
@@ -431,7 +431,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           label: 'Laravel Pint',
-          href: 'https://laravel.com/docs/12.x/pint',
+          href: 'https://laravel.com/docs/13.x/pint',
           source: 'Laravel',
           note: 'Formatter resmi Laravel — padanan Prettier di ekosistem PHP.',
         },
@@ -464,7 +464,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'autoload',
           meaning:
-            'Mekanisme yang memuat berkas kelas secara otomatis saat kelasnya dipakai, berdasarkan nama dan namespace-nya. Ia yang membuat PHP modern tidak lagi penuh `require` di setiap berkas — dan `composer dump-autoload` yang membangun ulang petanya.',
+            'Mekanisme yang memuat file kelas secara otomatis saat kelasnya dipakai, berdasarkan nama dan namespace-nya. Ia yang membuat PHP modern tidak lagi penuh `require` di setiap file — dan `composer dump-autoload` yang membangun ulang petanya.',
         },
         {
           term: 'APP_KEY',
@@ -474,7 +474,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'artisan',
           meaning:
-            'Perkakas baris perintah Laravel. Hampir semua pekerjaan berulang punya perintahnya — membuat controller, menjalankan migrasi, membersihkan cache. Dibahas tuntas di sub-bab 4.13.',
+            'Perkakas baris perintah Laravel. Hampir semua pekerjaan berulang punya perintahnya — membuat controller, menjalankan migrasi, membersihkan cache. Dibahas tuntas di sub-bab 5.13.',
         },
         {
           term: 'public/',
@@ -484,7 +484,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'routes/web.php vs api.php',
           meaning:
-            'Dua berkas rute dengan perilaku berbeda. `web.php` memakai **sesi dan perlindungan CSRF**; `api.php` **stateless** dan tidak punya keduanya. Salah menaruh rute berarti salah model keamanan.',
+            'Dua file rute dengan perilaku berbeda. `web.php` memakai **sesi dan perlindungan CSRF**; `api.php` **stateless** dan tidak punya keduanya. Salah menaruh rute berarti salah model keamanan.',
         },
         {
           term: 'app/Services/',
@@ -508,7 +508,7 @@ export const lessons: LessonDraft[] = [
         'Dua perintah pertama gampang tertukar, dan bedanya sama seperti `npm ci` versus `npm install`. `composer install` memasang **persis** apa yang tertulis di `composer.lock` — inilah yang dipakai di CI dan produksi, karena ia menjamin server menjalankan versi yang sudah teruji. `composer update` mengabaikan lockfile, mencari versi terbaru yang masih cocok dengan rentang di `composer.json`, lalu **menulis ulang lockfile**. Jalankan `update` hanya saat kamu memang berniat memperbarui, dan jangan pernah di server.',
       ),
       p(
-        '`composer dump-autoload` tidak punya padanan di npm dan sering membingungkan. PHP tidak punya `import`, sehingga kelas ditemukan lewat **peta autoload** yang disusun Composer dari struktur folder. Kalau kamu membuat kelas baru secara manual alih-alih lewat `php artisan make:`, lalu PHP mengeluh kelasnya tidak ditemukan padahal berkasnya jelas ada, perintah inilah jawabannya.',
+        '`composer dump-autoload` tidak punya padanan di npm dan sering membingungkan. PHP tidak punya `import`, sehingga kelas ditemukan lewat **peta autoload** yang disusun Composer dari struktur folder. Kalau kamu membuat kelas baru secara manual alih-alih lewat `php artisan make:`, lalu PHP mengeluh kelasnya tidak ditemukan padahal file-nya jelas ada, perintah inilah jawabannya.',
       ),
       table(
         ['npm', 'Composer'],
@@ -538,7 +538,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Dua baris di tengah adalah langkah yang paling sering terlewat dan menghasilkan error yang membingungkan. `cp .env.example .env` membuat berkas konfigurasi lokal — ingat dari Bab 3.12, hanya `.env.example` yang ikut di repositori, jadi berkas `.env`-nya memang belum ada setelah `create-project`. Lalu `key:generate` mengisi `APP_KEY` dengan kunci acak; kunci itu dipakai Laravel untuk mengenkripsi cookie dan sesi, dan tanpanya aplikasi menolak berjalan dengan pesan "No application encryption key has been specified".',
+        'Dua baris di tengah adalah langkah yang paling sering terlewat dan menghasilkan error yang membingungkan. `cp .env.example .env` membuat file konfigurasi lokal — ingat dari Bab 4.12, hanya `.env.example` yang ikut di repositori, jadi file `.env`-nya memang belum ada setelah `create-project`. Lalu `key:generate` mengisi `APP_KEY` dengan kunci acak; kunci itu dipakai Laravel untuk mengenkripsi cookie dan sesi, dan tanpanya aplikasi menolak berjalan dengan pesan "No application encryption key has been specified".',
       ),
       p(
         'Karena `APP_KEY` menentukan enkripsi, ia adalah **rahasia**: setiap lingkungan punya kuncinya sendiri, dan menggantinya di produksi akan membuat seluruh sesi serta cookie terenkripsi yang ada menjadi tidak bisa dibaca. `php artisan serve` sendiri hanyalah server pengembangan bawaan PHP — cukup untuk belajar, tetapi produksi memakai Nginx atau Apache dengan konfigurasi yang dibahas di bawah.',
@@ -569,20 +569,20 @@ export const lessons: LessonDraft[] = [
         ├── factories/             pembuat data uji
         └── seeders/               pengisi data awal
 
-        config/                    berkas konfigurasi
+        config/                    file konfigurasi
         storage/                   log, cache, unggahan
         tests/                     Feature/ dan Unit/
         public/                    SATU-SATUNYA folder yang terbuka ke web
         `,
       ),
       p(
-        'Bandingkan susunan ini dengan struktur Express di sub-bab 3.9, karena `Controllers/`, `Middleware/`, dan `Models/` punya padanan langsung. Bedanya, Laravel sudah **menyediakan** foldernya sejak awal beserta perintah `make:` untuk mengisinya, sementara di Express kamu yang menyusun sendiri. Perhatikan keterangan pada `app/Services/` di daftar istilah, bahwa folder itu **tidak** dibuat Laravel. Lapisan aturan bisnis tetap keputusanmu, dan tanpanya logika cenderung menumpuk di controller.',
+        'Bandingkan susunan ini dengan struktur Express di sub-bab 4.9, karena `Controllers/`, `Middleware/`, dan `Models/` punya padanan langsung. Bedanya, Laravel sudah **menyediakan** foldernya sejak awal beserta perintah `make:` untuk mengisinya, sementara di Express kamu yang menyusun sendiri. Perhatikan keterangan pada `app/Services/` di daftar istilah, bahwa folder itu **tidak** dibuat Laravel. Lapisan aturan bisnis tetap keputusanmu, dan tanpanya logika cenderung menumpuk di controller.',
       ),
       p(
-        'Pembagian `routes/web.php` dan `routes/api.php` adalah keputusan keamanan, bukan kerapian. Rute di `web.php` mendapat sesi dan perlindungan CSRF — model dari sub-bab 5.3. Rute di `api.php` bersifat stateless dan **tidak** punya keduanya, karena API berbasis token memang tidak butuh mesin CSRF. Menaruh rute di berkas yang salah berarti memakai model keamanan yang salah: endpoint API di `web.php` akan menolak permintaan tanpa token CSRF, sedangkan form web di `api.php` kehilangan perlindungannya.',
+        'Pembagian `routes/web.php` dan `routes/api.php` adalah keputusan keamanan, bukan kerapian. Rute di `web.php` mendapat sesi dan perlindungan CSRF — model dari sub-bab 6.3. Rute di `api.php` bersifat stateless dan **tidak** punya keduanya, karena API berbasis token memang tidak butuh mesin CSRF. Menaruh rute di file yang salah berarti memakai model keamanan yang salah: endpoint API di `web.php` akan menolak permintaan tanpa token CSRF, sedangkan form web di `api.php` kehilangan perlindungannya.',
       ),
       p(
-        'Baris terakhir yang bertanda "SATU-SATUNYA" adalah hal terpenting di seluruh diagram ini. Berkas `.env` berisi seluruh rahasiamu berada di **akar** project, satu tingkat di atas `public/`. Karena itu document root server web wajib menunjuk ke `public/`; kalau ia menunjuk ke akar project, siapa pun bisa mengunduh `https://situs.com/.env` dan mendapat kredensial databasemu.',
+        'Baris terakhir yang bertanda "SATU-SATUNYA" adalah hal terpenting di seluruh diagram ini. File `.env` berisi seluruh rahasiamu berada di **akar** project, satu tingkat di atas `public/`. Karena itu document root server web wajib menunjuk ke `public/`; kalau ia menunjuk ke akar project, siapa pun bisa mengunduh `https://situs.com/.env` dan mendapat kredensial databasemu.',
       ),
       callout(
         'danger',
@@ -592,7 +592,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Padanan dengan struktur Express'),
       table(
-        ['Express (Bab 3.8)', 'Laravel'],
+        ['Express (Bab 4.8)', 'Laravel'],
         [
           ['`routes/`', '`routes/api.php`'],
           ['`controllers/`', '`app/Http/Controllers/`'],
@@ -607,9 +607,9 @@ export const lessons: LessonDraft[] = [
         'Perbedaan terbesarnya: di Express kamu **menyusun** struktur itu sendiri; di Laravel ia sudah ada dan diharapkan diikuti. Keduanya menyelesaikan masalah yang sama dengan cara berbeda.',
       ),
 
-      h2('Berkas yang perlu kamu kenali sejak awal'),
+      h2('File yang perlu kamu kenali sejak awal'),
       table(
-        ['Berkas', 'Isinya'],
+        ['File', 'Isinya'],
         [
           ['`.env`', 'Rahasia & konfigurasi — **di-gitignore**'],
           ['`config/app.php`', 'Nama aplikasi, zona waktu, debug'],
@@ -651,7 +651,7 @@ export const lessons: LessonDraft[] = [
             DIMUAT
             hasil: dari App\\Layanan\\Pesanan
 
-        Kelas yang berkasnya tidak ada:
+        Kelas yang file-nya tidak ada:
 
           new App\\Layanan\\TidakAda();
             Error: Class "App\\Layanan\\TidakAda" not found
@@ -673,14 +673,14 @@ export const lessons: LessonDraft[] = [
             'Linux peka huruf besar kecil; macOS dan Windows biasanya tidak, jadi ia lolos di laptop dan gagal di server',
           ],
           [
-            'Nama berkas beda dari nama kelas',
-            'Kelas `Pesanan` di berkas `pesanan.php`',
-            'Nama berkas harus sama persis dengan nama kelasnya',
+            'Nama file beda dari nama kelas',
+            'Kelas `Pesanan` di file `pesanan.php`',
+            'Nama file harus sama persis dengan nama kelasnya',
           ],
           [
             'Namespace tidak cocok dengan letaknya',
             '`namespace App\\Service;` di `src/Layanan/`',
-            'Buka berkasnya, bandingkan baris `namespace` dengan jalurnya',
+            'Buka file-nya, bandingkan baris `namespace` dengan jalurnya',
           ],
           [
             'Pemetaan di `composer.json` belum diperbarui',
@@ -690,12 +690,12 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris pertama itu penyebab bug yang paling melelahkan dari keempatnya, yaitu kode yang berjalan sempurna di laptop dan gagal di server. Sistem berkas Linux membedakan `Layanan` dari `layanan`, sedangkan macOS dan Windows pada setelan bawaan tidak. Jadi kesalahan huruf besar kecil tidak pernah muncul selama pengembangan dan baru muncul pada deploy pertama.',
+        'Baris pertama itu penyebab bug yang paling melelahkan dari keempatnya, yaitu kode yang berjalan sempurna di laptop dan gagal di server. File system Linux membedakan `Layanan` dari `layanan`, sedangkan macOS dan Windows pada setelan bawaan tidak. Jadi kesalahan huruf besar kecil tidak pernah muncul selama pengembangan dan baru muncul pada deploy pertama.',
       ),
       callout(
         'warning',
         'Contoh Laravel dan Composer di bab ini TIDAK dijalankan',
-        'Composer dan Laravel tidak terpasang di project ini, dan aturan project melarang menambah dependency tanpa persetujuan lebih dulu (`core.md`, Dependency Version Gate). Seluruh potongan yang memakai API Laravel disusun mengikuti dokumentasi resminya. Yang **dijalankan sungguhan** adalah PHP 8.3.6 yang memang terpasang, dan setiap keluaran yang diberi keterangan "dijalankan sungguhan" di bab ini berasal dari sana — termasuk autoloading di atas, service container lewat Reflection, dan pelolosan karakter yang mendasari Blade.',
+        'Composer dan Laravel tidak terpasang di project ini, dan aturan project melarang menambah dependency tanpa persetujuan lebih dulu (`core.md`, Dependency Version Gate). Seluruh potongan yang memakai API Laravel disusun mengikuti dokumentasi resminya. Yang **dijalankan sungguhan** adalah PHP 8.3.6 yang memang terpasang, dan setiap keluaran yang diberi keterangan "dijalankan sungguhan" di bab ini berasal dari sana — termasuk autoloading di atas, service container lewat Reflection, dan escaping yang mendasari Blade.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -718,7 +718,7 @@ export const lessons: LessonDraft[] = [
           Your lock file does not contain a compatible set of packages.
 
           Penyebab: composer.lock tidak ikut ke repo, atau seseorang menjalankan
-          composer update alih-alih composer install. Berkas lock itu yang
+          composer update alih-alih composer install. File lock itu yang
           menjamin setiap mesin memasang versi yang SAMA PERSIS.
 
         KEGAGALAN 3 — jalan saat dikembangkan, gagal setelah deploy
@@ -744,7 +744,7 @@ export const lessons: LessonDraft[] = [
           composer update    -> HANYA saat kamu memang berniat menaikkan versi,
                                 sengaja, dan hasilnya direview seperti perubahan kode.
 
-        composer.lock WAJIB ikut ke repo. Tanpa berkas itu, tidak ada satu pun
+        composer.lock WAJIB ikut ke repo. Tanpa file itu, tidak ada satu pun
         jaminan bahwa yang berjalan di produksi sama dengan yang kamu uji.
         `,
       ),
@@ -780,9 +780,9 @@ export const lessons: LessonDraft[] = [
             'Diuji sungguhan, PSR-4 menerjemahkan namespace jadi jalur satu lawan satu. Linux peka huruf',
           ],
           [
-            'Menaruh beberapa kelas dalam satu berkas',
+            'Menaruh beberapa kelas dalam satu file',
             'Berhubungan erat, kan',
-            'Autoloader mencari satu berkas per kelas. Kelas kedua tidak akan pernah ditemukan',
+            'Autoloader mencari satu file per kelas. Kelas kedua tidak akan pernah ditemukan',
           ],
           [
             'Menambah paket tanpa memeriksa apa yang ikut terbawa',
@@ -792,7 +792,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir pantas ditegaskan karena biayanya tidak terlihat di `composer.json`. Sebuah paket kecil bisa membawa puluhan dependency lain, dan setiap satunya adalah kode yang dijalankan server dengan hak akses penuh aplikasimu, termasuk ke basis data dan ke berkas rahasia. Sebelum menambahkan paket, periksa kapan terakhir dirawat, berapa banyak yang memakainya, dan berapa banyak yang ikut terbawa. Untuk pekerjaan yang bisa diselesaikan dua puluh baris kode sendiri, dua puluh baris itu sering pilihan yang lebih murah.',
+        'Baris terakhir pantas ditegaskan karena biayanya tidak terlihat di `composer.json`. Sebuah paket kecil bisa membawa puluhan dependency lain, dan setiap satunya adalah kode yang dijalankan server dengan hak akses penuh aplikasimu, termasuk ke basis data dan ke file rahasia. Sebelum menambahkan paket, periksa kapan terakhir dirawat, berapa banyak yang memakainya, dan berapa banyak yang ikut terbawa. Untuk pekerjaan yang bisa diselesaikan dua puluh baris kode sendiri, dua puluh baris itu sering pilihan yang lebih murah.',
       ),
       references(
         {
@@ -805,19 +805,19 @@ export const lessons: LessonDraft[] = [
           label: 'Composer — Autoloading',
           href: 'https://getcomposer.org/doc/04-schema.md#autoload',
           source: 'Composer',
-          note: 'Mekanisme yang menggantikan `require` manual di setiap berkas.',
+          note: 'Mekanisme yang menggantikan `require` manual di setiap file.',
         },
         {
           label: 'Laravel — Directory Structure',
-          href: 'https://laravel.com/docs/12.x/structure',
+          href: 'https://laravel.com/docs/13.x/structure',
           source: 'Laravel',
           note: 'Peran setiap folder, termasuk kenapa hanya `public/` yang terbuka ke web.',
         },
         {
           label: 'Laravel — Installation & Configuration',
-          href: 'https://laravel.com/docs/12.x/configuration',
+          href: 'https://laravel.com/docs/13.x/configuration',
           source: 'Laravel',
-          note: 'Hubungan `.env` dengan berkas di `config/`, dan peran `APP_KEY`.',
+          note: 'Hubungan `.env` dengan file di `config/`, dan peran `APP_KEY`.',
         },
       ),
     ],
@@ -838,12 +838,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'public/index.php',
           meaning:
-            'Titik masuk **satu-satunya**. Setiap permintaan ke aplikasi Laravel, ke alamat mana pun, melewati berkas ini. Ini yang disebut *front controller* — kebalikan dari PHP era lama, di mana setiap URL adalah berkas berbeda.',
+            'Titik masuk **satu-satunya**. Setiap permintaan ke aplikasi Laravel, ke alamat mana pun, melewati file ini. Ini yang disebut *front controller* — kebalikan dari PHP era lama, di mana setiap URL adalah file berbeda.',
         },
         {
           term: 'bootstrap/app.php',
           meaning:
-            'Tempat aplikasi dirakit — pendaftaran middleware, penanganan error, dan konfigurasi rute. Sejak Laravel 11 semuanya terpusat di sini, menggantikan beberapa berkas terpisah di versi lama.',
+            'Tempat aplikasi dirakit — pendaftaran middleware, penanganan error, dan konfigurasi rute. Sejak Laravel 11 semuanya terpusat di sini, menggantikan beberapa file terpisah di versi lama.',
         },
         {
           term: 'service container',
@@ -974,7 +974,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        '`bind` mengajarkan container satu aturan, yaitu setiap kali ada yang meminta antarmuka `PengirimEmail`, berikan `PengirimEmailSmtp`. Karena kelas-kelas lain hanya menyebut **antarmukanya**, mengganti penyedia email nanti cukup mengubah satu baris di sini tanpa ada berkas lain yang menyebut nama implementasinya. Ini juga yang membuat pengujian mudah, sebab satu `bind` ke versi tiruan sudah membuat seluruh aplikasi memakai yang tiruan.',
+        '`bind` mengajarkan container satu aturan, yaitu setiap kali ada yang meminta antarmuka `PengirimEmail`, berikan `PengirimEmailSmtp`. Karena kelas-kelas lain hanya menyebut **antarmukanya**, mengganti penyedia email nanti cukup mengubah satu baris di sini tanpa ada file lain yang menyebut nama implementasinya. Ini juga yang membuat pengujian mudah, sebab satu `bind` ke versi tiruan sudah membuat seluruh aplikasi memakai yang tiruan.',
       ),
       p(
         'Beda `bind` dan `singleton` ada pada berapa kali objeknya dibuat. `bind` membuat instans **baru** setiap kali diminta; `singleton` membuatnya sekali lalu memakai ulang untuk sisa permintaan itu. Pakai `singleton` ketika objeknya mahal dibuat atau memang harus tunggal — seperti `KlienPembayaran` yang membaca konfigurasi dan mungkin memegang koneksi. Perhatikan pula ia dibuat lewat closure, sehingga kunci dari `config(...)` baru dibaca ketika objeknya benar-benar dibutuhkan, bukan di setiap permintaan yang tidak menyentuh pembayaran sama sekali.',
@@ -1001,11 +1001,11 @@ export const lessons: LessonDraft[] = [
           code: `
           final class LayananCatatan
           {
-              public function daftar(): Collection
+              public function daftar(): array
               {
                   return Cache::remember(
                       'catatan', 60,
-                      fn () => Catatan::all(),
+                      fn () => Catatan::all()->toArray(),
                   );
               }
           }
@@ -1022,11 +1022,11 @@ export const lessons: LessonDraft[] = [
                   private readonly Repository $cache,
               ) {}
 
-              public function daftar(): Collection
+              public function daftar(): array
               {
                   return $this->cache->remember(
                       'catatan', 60,
-                      fn () => Catatan::all(),
+                      fn () => Catatan::all()->toArray(),
                   );
               }
           }
@@ -1036,6 +1036,9 @@ export const lessons: LessonDraft[] = [
       ),
       p(
         'Untuk controller dan kode sederhana, facade wajar. Untuk service yang memuat aturan bisnis dan perlu diuji, injeksi lewat konstruktor lebih baik.',
+      ),
+      p(
+        'Perhatikan juga `->toArray()` di kedua sisi. Mulai Laravel 13, cache secara bawaan menolak membuka kembali objek PHP, termasuk model Eloquent, sehingga yang disimpan harus data biasa seperti array. Alasan dan bukti lengkapnya dibahas di sub-bab caching pada bab Laravel Lanjutan.',
       ),
       h2('Studi kasus di project nyata'),
       p(
@@ -1117,12 +1120,12 @@ export const lessons: LessonDraft[] = [
 
         $c->bind(PengirimSurel::class, fn() => $palsu);
 
-          surel yang "terkirim" saat test: budi@contoh.id
+          email yang "terkirim" saat test: budi@contoh.id
         `,
         { caption: 'Dijalankan sungguhan. Satu baris bind menukar seluruh implementasi.' },
       ),
       p(
-        'Perhatikan bahwa `LayananPesanan` sama sekali tidak disentuh. Kelas itu tidak tahu dan tidak perlu tahu bahwa surelnya sekarang palsu, sebab yang diketahuinya hanya sebuah interface. Bandingkan dengan bentuk yang menulis `new SurelSMTP()` langsung di dalamnya, yang membuat pengujian mustahil tanpa benar-benar mengirim surel.',
+        'Perhatikan bahwa `LayananPesanan` sama sekali tidak disentuh. Kelas itu tidak tahu dan tidak perlu tahu bahwa email-nya sekarang palsu, sebab yang diketahuinya hanya sebuah interface. Bandingkan dengan bentuk yang menulis `new SurelSMTP()` langsung di dalamnya, yang membuat pengujian mustahil tanpa benar-benar mengirim email.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -1148,14 +1151,14 @@ export const lessons: LessonDraft[] = [
            Container tidak bisa menebak nilai string atau int. Beri nilai bawaan,
            atau daftarkan pembuatnya sendiri lewat bind.
 
-        3. Ketergantungan melingkar
+        3. Circular dependency
 
            Container mencoba membuat A, yang butuh B, yang butuh A, dan seterusnya
            sampai tumpukan pemanggilannya habis.
         `,
       ),
       p(
-        'Kegagalan ketiga punya bentuk yang sama dengan lingkaran ketergantungan modul yang sudah diukur di bab Express, dan akarnya juga sama, yaitu arah ketergantungan yang tidak dijaga. Bedanya hanya bahwa di sini ia ditemukan container saat menyusun objek, bukan oleh sistem modul saat memuat berkas.',
+        'Kegagalan ketiga punya bentuk yang sama dengan lingkaran ketergantungan modul yang sudah diukur di bab Express, dan akarnya juga sama, yaitu arah ketergantungan yang tidak dijaga. Bedanya hanya bahwa di sini ia ditemukan container saat menyusun objek, bukan oleh sistem modul saat memuat file.',
       ),
       p(
         'Ada satu bentuk pemakaian container yang menghasilkan kode yang sulit diuji, dan bentuk itu justru yang paling mudah ditulis.',
@@ -1169,7 +1172,7 @@ export const lessons: LessonDraft[] = [
             public function buat(array $data): Pesanan
             {
                 // Ketergantungannya TERSEMBUNYI. Membaca tanda tangan kelas ini
-                // tidak memberi tahu bahwa ia butuh pengirim surel.
+                // tidak memberi tahu bahwa ia butuh pengirim email.
                 $surel = app(PengirimSurel::class);
                 $surel->kirim($data['email'], 'Pesanan diterima');
                 // ...
@@ -1209,7 +1212,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menulis `new` untuk dependensi di dalam kelas',
             'Paling langsung',
-            'Implementasinya jadi tidak bisa ditukar. Test tidak punya cara mencegah surel sungguhan terkirim',
+            'Implementasinya jadi tidak bisa ditukar. Test tidak punya cara mencegah email sungguhan terkirim',
           ],
           [
             'Mengetikkan kelas konkret, bukan interface',
@@ -1234,30 +1237,30 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris kelima punya akibat yang terukur dan sering tidak disadari. Service provider dijalankan sebagai bagian dari penyalaan aplikasi pada **setiap** permintaan, jadi membuka koneksi, membaca berkas, atau memanggil layanan luar di dalamnya menambahkan biaya itu ke seluruh permintaan, termasuk yang sama sekali tidak menyentuh bagian tersebut. Yang benar adalah mendaftarkan **cara membuatnya** lewat closure, sehingga pekerjaannya baru terjadi ketika benda itu benar-benar diminta.',
+        'Baris kelima punya akibat yang terukur dan sering tidak disadari. Service provider dijalankan sebagai bagian dari penyalaan aplikasi pada **setiap** permintaan, jadi membuka koneksi, membaca file, atau memanggil layanan luar di dalamnya menambahkan biaya itu ke seluruh permintaan, termasuk yang sama sekali tidak menyentuh bagian tersebut. Yang benar adalah mendaftarkan **cara membuatnya** lewat closure, sehingga pekerjaannya baru terjadi ketika benda itu benar-benar diminta.',
       ),
       references(
         {
           label: 'Request Lifecycle',
-          href: 'https://laravel.com/docs/12.x/lifecycle',
+          href: 'https://laravel.com/docs/13.x/lifecycle',
           source: 'Laravel',
           note: 'Perjalanan permintaan dari `public/index.php` sampai respons.',
         },
         {
           label: 'Service Container',
-          href: 'https://laravel.com/docs/12.x/container',
+          href: 'https://laravel.com/docs/13.x/container',
           source: 'Laravel',
           note: 'Cara container menyelesaikan ketergantungan dari tipe di konstruktor.',
         },
         {
           label: 'Service Providers',
-          href: 'https://laravel.com/docs/12.x/providers',
+          href: 'https://laravel.com/docs/13.x/providers',
           source: 'Laravel',
           note: 'Beda `register()` dan `boot()`, serta kenapa urutannya penting.',
         },
         {
           label: 'Facades — dan kapan tidak memakainya',
-          href: 'https://laravel.com/docs/12.x/facades',
+          href: 'https://laravel.com/docs/13.x/facades',
           source: 'Laravel',
           note: 'Termasuk bagian resmi "Facades Vs. Dependency Injection".',
         },
@@ -1392,7 +1395,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Binding mengambil datanya, TIDAK memeriksa kewenangannya',
-        'Laravel akan dengan senang hati memberikan catatan milik siapa pun kepada siapa pun yang tahu id-nya. Ini bentuk IDOR yang paling sering muncul di aplikasi Laravel — karena kodenya terlihat bersih dan tidak ada yang tampak salah. Otorisasi tetap harus ditambahkan sendiri, lewat Policy (sub-bab 5.6) atau scope query.',
+        'Laravel akan dengan senang hati memberikan catatan milik siapa pun kepada siapa pun yang tahu id-nya. Ini bentuk IDOR yang paling sering muncul di aplikasi Laravel — karena kodenya terlihat bersih dan tidak ada yang tampak salah. Otorisasi tetap harus ditambahkan sendiri, lewat Policy (sub-bab 6.6) atau scope query.',
       ),
       code(
         'php',
@@ -1410,7 +1413,7 @@ export const lessons: LessonDraft[] = [
         "Satu baris `$this->authorize('view', $catatan)` inilah yang menutup celahnya. Ia menjalankan method `view` pada Policy sumber daya tersebut dan **melempar `403`** kalau ditolak, sehingga baris di bawahnya tidak pernah tercapai. Perhatikan argumen keduanya berupa objek `$catatan`, bukan id — itulah yang membedakannya dari pemeriksaan izin biasa: Policy memutuskan berdasarkan **objek ini**, sehingga ia bisa membandingkan `penulis_id`-nya dengan pengguna yang sedang masuk.",
       ),
       p(
-        'Jadikan pemanggilan ini refleks: setiap method controller yang menerima model dari route binding butuh satu baris `authorize` sebelum menyentuh datanya. Untuk data privat, pertimbangkan Policy yang membuatnya tampak tidak ada — di sub-bab 5.7 alasannya sudah dibahas, `403` sudah membocorkan bahwa barisnya memang ada.',
+        'Jadikan pemanggilan ini refleks: setiap method controller yang menerima model dari route binding butuh satu baris `authorize` sebelum menyentuh datanya. Untuk data privat, pertimbangkan Policy yang membuatnya tampak tidak ada — di sub-bab 6.7 alasannya sudah dibahas, `403` sudah membocorkan bahwa barisnya memang ada.',
       ),
 
       h2('Binding dengan kolom lain'),
@@ -1448,10 +1451,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Grup rute adalah padanan `app.use(\'/api\', middleware, router)` di Express: penjagaan dipasang **sekali** untuk sekelompok rute, bukan diulang di setiap baris. Blok pertama membungkus semua rute di dalamnya dengan `auth:sanctum`, sehingga rute baru yang ditambahkan ke dalam grup itu otomatis ikut terlindungi — inilah bentuk konkret prinsip "default tolak" dari sub-bab 5.1. Rute yang ditulis di luar grup adalah rute yang **sengaja** dibuka.',
+        'Grup rute adalah padanan `app.use(\'/api\', middleware, router)` di Express: penjagaan dipasang **sekali** untuk sekelompok rute, bukan diulang di setiap baris. Blok pertama membungkus semua rute di dalamnya dengan `auth:sanctum`, sehingga rute baru yang ditambahkan ke dalam grup itu otomatis ikut terlindungi — inilah bentuk konkret prinsip "default tolak" dari sub-bab 6.1. Rute yang ditulis di luar grup adalah rute yang **sengaja** dibuka.',
       ),
       p(
-        'Blok kedua menumpuk tiga setelan sekaligus. `prefix(\'admin\')` menambahkan `/admin` di depan setiap alamat di dalamnya, sementara array middleware-nya menerapkan dua lapisan berurutan. `auth:sanctum` menjawab "siapa kamu", lalu `can:kelola-pengguna` menjawab "boleh tidak kamu di sini", mengikuti pemisahan autentikasi dan otorisasi yang sama seperti di sub-bab 5.6. Urutannya penting, sebab memeriksa izin sebelum identitas dipastikan tidak ada artinya.',
+        'Blok kedua menumpuk tiga setelan sekaligus. `prefix(\'admin\')` menambahkan `/admin` di depan setiap alamat di dalamnya, sementara array middleware-nya menerapkan dua lapisan berurutan. `auth:sanctum` menjawab "siapa kamu", lalu `can:kelola-pengguna` menjawab "boleh tidak kamu di sini", mengikuti pemisahan autentikasi dan otorisasi yang sama seperti di sub-bab 6.6. Urutannya penting, sebab memeriksa izin sebelum identitas dipastikan tidak ada artinya.',
       ),
 
       h2('Memeriksa rute yang benar-benar terdaftar'),
@@ -1463,7 +1466,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perintah ini menjawab pertanyaan yang tidak bisa dijawab dengan membaca berkas rute, yaitu **apa yang benar-benar terdaftar**. Karena `apiResource` membuat lima rute dari satu baris dan grup menyuntikkan middleware dari tempat lain, susunan akhirnya tidak terlihat utuh di satu berkas mana pun. Keluarannya menampilkan method, alamat, controller, dan yang paling berguna, daftar middleware yang benar-benar melekat pada setiap rute.',
+        'Perintah ini menjawab pertanyaan yang tidak bisa dijawab dengan membaca file rute, yaitu **apa yang benar-benar terdaftar**. Karena `apiResource` membuat lima rute dari satu baris dan grup menyuntikkan middleware dari tempat lain, susunan akhirnya tidak terlihat utuh di satu file mana pun. Keluarannya menampilkan method, alamat, controller, dan yang paling berguna, daftar middleware yang benar-benar melekat pada setiap rute.',
       ),
       p(
         'Jadikan kolom middleware itu alat audit rutin: setiap baris yang seharusnya terlindungi tetapi kolomnya kosong adalah endpoint terbuka, dan inilah cara tercepat menemukan rute yang lupa dimasukkan ke dalam grup `auth`. Opsi `--path=catatan` menyaring keluarannya saat daftarnya sudah terlalu panjang untuk dibaca sekaligus.',
@@ -1578,7 +1581,7 @@ export const lessons: LessonDraft[] = [
 
         2. Target class [PesananController] does not exist.
 
-           Namespace-nya tidak cocok, atau berkasnya tidak ada di tempat yang
+           Namespace-nya tidak cocok, atau file-nya tidak ada di tempat yang
            sesuai PSR-4. Ini kelanjutan langsung dari kegagalan autoload
            yang sudah diuraikan di sub-bab Composer.
 
@@ -1607,7 +1610,7 @@ export const lessons: LessonDraft[] = [
         //
         // 1. throttle DI BELAKANG auth berarti pembatasan lajunya hanya berlaku
         //    untuk yang SUDAH login. Endpoint login sendiri butuh throttle
-        //    yang berjalan SEBELUM autentikasi — kalau tidak, penebakan sandi
+        //    yang berjalan SEBELUM autentikasi — kalau tidak, penebakan password
         //    tidak pernah terbatasi sama sekali.
         //
         // 2. Middleware yang menjawab sendiri menghentikan rantai. Yang di
@@ -1617,7 +1620,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Diukur di bab auth: tanpa backoff, 24 jam cukup untuk ratusan ribu tebakan.' },
       ),
       p(
-        'Catatan tentang `throttle` di atas layak ditegaskan karena akibatnya besar dan penyebabnya sepele. Pembatasan laju yang dipasang di belakang autentikasi hanya membatasi pengguna yang sudah masuk, sedangkan yang perlu dibatasi justru penyerang yang **belum** masuk dan sedang menebak sandi.',
+        'Catatan tentang `throttle` di atas layak ditegaskan karena akibatnya besar dan penyebabnya sepele. Pembatasan laju yang dipasang di belakang autentikasi hanya membatasi pengguna yang sudah masuk, sedangkan yang perlu dibatasi justru penyerang yang **belum** masuk dan sedang menebak password.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -1645,7 +1648,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memasang `throttle` di belakang `auth`',
             'Urutannya terasa wajar',
-            'Pembatasan lajunya tidak berlaku untuk yang belum login, yaitu justru penyerang yang menebak sandi',
+            'Pembatasan lajunya tidak berlaku untuk yang belum login, yaitu justru penyerang yang menebak password',
           ],
           [
             'Menulis logika di dalam closure rute',
@@ -1665,19 +1668,19 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Routing',
-          href: 'https://laravel.com/docs/12.x/routing',
+          href: 'https://laravel.com/docs/13.x/routing',
           source: 'Laravel',
           note: 'Bentuk rute, grup, prefiks, dan beda `api.php` dari `web.php`.',
         },
         {
           label: 'Route Model Binding',
-          href: 'https://laravel.com/docs/12.x/routing#route-model-binding',
+          href: 'https://laravel.com/docs/13.x/routing#route-model-binding',
           source: 'Laravel',
           note: 'Termasuk custom key dan `scopeBindings()` untuk binding bersarang.',
         },
         {
           label: 'Controllers — Resource Controllers',
-          href: 'https://laravel.com/docs/12.x/controllers#resource-controllers',
+          href: 'https://laravel.com/docs/13.x/controllers#resource-controllers',
           source: 'Laravel',
           note: 'Lima rute yang dihasilkan `apiResource` beserta nama metodenya.',
         },
@@ -1818,13 +1821,13 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Perhatikan `index` memakai `where('penulis_id', ...)` sedangkan empat method lain memakai `$this->authorize(...)`. Perbedaan itu bukan ketidakkonsistenan melainkan keharusan, dan alasannya sama seperti di sub-bab 5.6: Policy bekerja **per objek**, dan endpoint daftar tidak memanggilnya untuk setiap baris. Untuk daftar, penjagaannya harus ada di query. Perhatikan pula batas paginasinya ditulis `min((int) ..., 100)` — batas atas dari sisi server, supaya `?per_page=999999` tidak memaksa seluruh tabel masuk ke memori.",
+        "Perhatikan `index` memakai `where('penulis_id', ...)` sedangkan empat method lain memakai `$this->authorize(...)`. Perbedaan itu bukan ketidakkonsistenan melainkan keharusan, dan alasannya sama seperti di sub-bab 6.6: Policy bekerja **per objek**, dan endpoint daftar tidak memanggilnya untuk setiap baris. Untuk daftar, penjagaannya harus ada di query. Perhatikan pula batas paginasinya ditulis `min((int) ..., 100)` — batas atas dari sisi server, supaya `?per_page=999999` tidak memaksa seluruh tabel masuk ke memori.",
       ),
       p(
         'Pada `store`, dua hal menutup celah mass assignment sekaligus. `$request->validated()` mengembalikan **hanya** field yang lolos aturan Form Request, bukan seluruh isi body — jadi `{"penulis_id":999}` yang diselipkan penyerang tidak akan ikut. Dan `$request->user()->catatan()->create(...)` membuat catatan **lewat relasi** penggunanya, sehingga `penulis_id` diisi Laravel dari pengguna yang terautentikasi dan tidak mungkin ditentukan klien. Bandingkan dengan `Catatan::create($request->validated())` yang tampak lebih sederhana tetapi menyerahkan kepemilikan kepada isi body.',
       ),
       p(
-        'Tiga method terakhir memperlihatkan pola yang harus kamu ulangi di setiap sumber daya: `authorize` **sebelum** menyentuh datanya, dengan nama aksi yang cocok dengan method di Policy (`view`, `update`, `delete`). Menghapus satu baris `authorize` cukup untuk membuka IDOR, karena route model binding sudah terlanjur menyerahkan objeknya. Perhatikan pula status yang dikembalikan mengikuti kontrak dari Bab 3: `201` beserta header `Location` untuk pembuatan, dan `noContent()` yang berarti `204` tanpa body untuk penghapusan.',
+        'Tiga method terakhir memperlihatkan pola yang harus kamu ulangi di setiap sumber daya: `authorize` **sebelum** menyentuh datanya, dengan nama aksi yang cocok dengan method di Policy (`view`, `update`, `delete`). Menghapus satu baris `authorize` cukup untuk membuka IDOR, karena route model binding sudah terlanjur menyerahkan objeknya. Perhatikan pula status yang dikembalikan mengikuti kontrak dari Bab 4: `201` beserta header `Location` untuk pembuatan, dan `noContent()` yang berarti `204` tanpa body untuk penghapusan.',
       ),
 
       h2('Tujuh method baku'),
@@ -1884,11 +1887,11 @@ export const lessons: LessonDraft[] = [
         'Enam komentar di kolom kiri sebenarnya enam tanggung jawab yang berbeda, dan hanya satu di antaranya, yaitu menyusun respons, yang benar-benar urusan controller. Sisanya adalah aturan bisnis yang terkurung di dalam method HTTP. Begitu perhitungan diskon dan pengurangan stok berada di sana, kamu tidak bisa memakainya lagi dari perintah artisan, dari job antrean, atau dari impor CSV, tanpa memalsukan sebuah objek `Request`.',
       ),
       p(
-        'Kolom kanan memindahkan semuanya ke `LayananPesanan`, dan perhatikan bagaimana service itu **masuk lewat parameter method**, bukan dibuat dengan `new`. Laravel membaca tipenya dan menyuntikkan instansnya dari service container — mekanisme yang sama seperti injeksi konstruktor tadi, dan itulah yang membuat service-nya bisa diganti versi tiruan saat menguji. Perhatikan pula service menerima `$request->user()` dan `$request->validated()`, bukan objek `$request` itu sendiri: dengan begitu service tetap tidak mengenal HTTP, sesuai batas yang sama seperti di sub-bab 3.9.',
+        'Kolom kanan memindahkan semuanya ke `LayananPesanan`, dan perhatikan bagaimana service itu **masuk lewat parameter method**, bukan dibuat dengan `new`. Laravel membaca tipenya dan menyuntikkan instansnya dari service container — mekanisme yang sama seperti injeksi konstruktor tadi, dan itulah yang membuat service-nya bisa diganti versi tiruan saat menguji. Perhatikan pula service menerima `$request->user()` dan `$request->validated()`, bukan objek `$request` itu sendiri: dengan begitu service tetap tidak mengenal HTTP, sesuai batas yang sama seperti di sub-bab 4.9.',
       ),
       callout(
         'tip',
-        'Aturan yang sama dengan Bab 3.8',
+        'Aturan yang sama dengan Bab 4.8',
         'Controller bicara HTTP: membaca permintaan, memanggil service, menyusun respons. Ia tidak memuat aturan bisnis, dan service tidak boleh menyebut `Request` maupun `Response`. Batasnya identik dengan yang kamu terapkan di Express — hanya namanya yang berbeda.',
       ),
 
@@ -1919,7 +1922,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Controller adalah tempat yang paling cepat membesar di aplikasi Laravel, dan penyebabnya bukan kemalasan melainkan bahwa setiap tambahan terasa kecil. Satu validasi, satu pemeriksaan izin, satu perhitungan, satu pengiriman surel, dan setelah setahun sebuah method berisi dua ratus baris yang tidak bisa diuji tanpa menyalakan seluruh aplikasi.',
+        'Controller adalah tempat yang paling cepat membesar di aplikasi Laravel, dan penyebabnya bukan kemalasan melainkan bahwa setiap tambahan terasa kecil. Satu validasi, satu pemeriksaan izin, satu perhitungan, satu pengiriman email, dan setelah setahun sebuah method berisi dua ratus baris yang tidak bisa diuji tanpa menyalakan seluruh aplikasi.',
       ),
       code(
         'php',
@@ -1955,11 +1958,11 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Untuk menguji satu aturan diskon di sini, dibutuhkan HTTP, basis data, dan pengirim surel sekaligus.',
+            'Untuk menguji satu aturan diskon di sini, dibutuhkan HTTP, basis data, dan pengirim email sekaligus.',
         },
       ),
       p(
-        'Aturan diskonnya sendiri hanya dua baris dan sepenuhnya bisa dihitung tanpa apa pun. Yang membuatnya tidak terjangkau test bukan kerumitannya melainkan **tempatnya**. Selama ia tinggal di dalam method controller, mengujinya berarti mengirim permintaan HTTP sungguhan, menyiapkan basis data berisi produk, dan mencegah surelnya benar-benar terkirim.',
+        'Aturan diskonnya sendiri hanya dua baris dan sepenuhnya bisa dihitung tanpa apa pun. Yang membuatnya tidak terjangkau test bukan kerumitannya melainkan **tempatnya**. Selama ia tinggal di dalam method controller, mengujinya berarti mengirim permintaan HTTP sungguhan, menyiapkan basis data berisi produk, dan mencegah email-nya benar-benar terkirim.',
       ),
       p(
         'Pemisahannya tidak dimulai dari membuat banyak kelas melainkan dari memindahkan **satu hal** ke tempat yang tidak bergantung pada apa pun.',
@@ -2051,7 +2054,7 @@ export const lessons: LessonDraft[] = [
 
         3. Undefined array key "jumlah"
 
-           Field tidak ada di badan permintaan, dan validasinya tidak
+           Field tidak ada di request body, dan validasinya tidak
            mewajibkannya. Muncul sebagai 500, padahal seharusnya 422.
 
         4. Maximum function nesting level reached / memori habis
@@ -2147,25 +2150,25 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Controllers',
-          href: 'https://laravel.com/docs/12.x/controllers',
+          href: 'https://laravel.com/docs/13.x/controllers',
           source: 'Laravel',
           note: 'Resource controller, single action controller, dan injeksi lewat metode.',
         },
         {
           label: 'Eloquent — Pagination',
-          href: 'https://laravel.com/docs/12.x/pagination',
+          href: 'https://laravel.com/docs/13.x/pagination',
           source: 'Laravel',
           note: 'Bentuk `paginate()` beserta metadata yang ia sertakan di respons.',
         },
         {
           label: 'HTTP Responses',
-          href: 'https://laravel.com/docs/12.x/responses',
+          href: 'https://laravel.com/docs/13.x/responses',
           source: 'Laravel',
           note: 'Mengatur status code dan header, termasuk `Location` untuk `201`.',
         },
         {
           label: 'URL Generation — route()',
-          href: 'https://laravel.com/docs/12.x/urls#urls-for-named-routes',
+          href: 'https://laravel.com/docs/13.x/urls#urls-for-named-routes',
           source: 'Laravel',
           note: 'Menyusun URL dari nama rute alih-alih merangkai string.',
         },
@@ -2256,7 +2259,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Blade adalah HTML biasa dengan tambahan dua bentuk, yaitu `{{ }}` untuk menampilkan nilai dan direktif berawalan `@` untuk logika. `@extends` dan `@section` bekerja berpasangan, sehingga berkas ini mengisi bagian bernama `konten` di dalam kerangka `layouts.app` dan header serta footer tidak perlu ditulis ulang di setiap halaman. Perhatikan komentar Blade ditulis `{{-- --}}` alih-alih `<!-- -->`, dan bedanya komentar Blade dihapus saat render serta **tidak** ikut terkirim ke browser, sehingga catatan internalmu tidak bisa dibaca lewat view-source.',
+        'Blade adalah HTML biasa dengan tambahan dua bentuk, yaitu `{{ }}` untuk menampilkan nilai dan direktif berawalan `@` untuk logika. `@extends` dan `@section` bekerja berpasangan, sehingga file ini mengisi bagian bernama `konten` di dalam kerangka `layouts.app` dan header serta footer tidak perlu ditulis ulang di setiap halaman. Perhatikan komentar Blade ditulis `{{-- --}}` alih-alih `<!-- -->`, dan bedanya komentar Blade dihapus saat render serta **tidak** ikut terkirim ke browser, sehingga catatan internalmu tidak bisa dibaca lewat view-source.',
       ),
       p(
         'Yang paling penting untuk dipahami sekarang: `{{ $judul }}` **otomatis meng-escape** isinya. Kalau judulnya berisi `<script>`, yang tampil di halaman adalah teks `<script>` itu sendiri, bukan skrip yang berjalan. Perilaku bawaan inilah yang membuat Blade aman dari XSS selama kamu memakainya apa adanya — dan itu pula yang membuat bentuk `{!! !!}` di bawah begitu berbahaya, karena ia sengaja mematikannya.',
@@ -2342,23 +2345,23 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Baris kedua adalah serangan yang paling langsung, yaitu skrip yang mengirim cookie pengguna ke server penyerang. Di kolom `{{ }}`, tanda kurung sudutnya berubah menjadi `&lt;` dan `&gt;` sehingga peramban menampilkannya sebagai **teks**, bukan menjalankannya. Di kolom `{!! !!}`, ia tiba sebagai markup dan dijalankan.',
+        'Baris kedua adalah serangan yang paling langsung, yaitu skrip yang mengirim cookie pengguna ke server penyerang. Di kolom `{{ }}`, tanda kurung sudutnya berubah menjadi `&lt;` dan `&gt;` sehingga browser menampilkannya sebagai **teks**, bukan menjalankannya. Di kolom `{!! !!}`, ia tiba sebagai markup dan dijalankan.',
       ),
       p(
-        'Baris ketiga lebih halus dan sering luput dari perhatian, sebab ia tidak mengandung satu pun tanda kurung sudut. Ketika nilai itu masuk ke dalam sebuah atribut, misalnya `<input value="...">`, tanda kutipnya **menutup atribut lebih awal** dan sisanya menjadi atribut baru berisi penangan peristiwa. Itu alasan `ENT_QUOTES` penting, sebab tanpanya tanda kutip ganda tidak ikut dilolosi.',
+        'Baris ketiga lebih halus dan sering luput dari perhatian, sebab ia tidak mengandung satu pun tanda kurung sudut. Ketika nilai itu masuk ke dalam sebuah atribut, misalnya `<input value="...">`, tanda kutipnya **menutup atribut lebih awal** dan sisanya menjadi atribut baru berisi event handler. Itu alasan `ENT_QUOTES` penting, sebab tanpanya tanda kutip ganda tidak ikut dilolosi.',
       ),
       p(
-        'Baris terakhir menunjukkan bahwa pelolosan itu tidak merusak teks biasa. Nama toko yang memuat tanda kutip dan ampersand tetap **tampil** persis seperti aslinya di peramban, sebab yang berubah hanya bentuk penyimpanannya di dalam HTML, bukan yang dilihat pembaca.',
+        'Baris terakhir menunjukkan bahwa pelolosan itu tidak merusak teks biasa. Nama toko yang memuat tanda kutip dan ampersand tetap **tampil** persis seperti aslinya di browser, sebab yang berubah hanya bentuk penyimpanannya di dalam HTML, bukan yang dilihat pembaca.',
       ),
       callout(
         'danger',
         'Aturan yang tidak punya pengecualian praktis',
-        'Jangan pernah memasukkan data yang berasal dari pengguna ke dalam `{!! !!}`. Kalau memang butuh HTML dari pengguna, misalnya isi artikel dari editor teks kaya, bersihkan dulu dengan pustaka sanitasi yang memakai daftar tag yang diizinkan, lalu simpan hasil bersihnya. Menyaring sendiri dengan mencari kata `<script>` selalu bisa dilewati, sebab bentuk serangannya jauh lebih banyak daripada yang bisa didaftar siapa pun.',
+        'Jangan pernah memasukkan data yang berasal dari pengguna ke dalam `{!! !!}`. Kalau memang butuh HTML dari pengguna, misalnya isi artikel dari editor rich text, bersihkan dulu dengan pustaka sanitasi yang memakai daftar tag yang diizinkan, lalu simpan hasil bersihnya. Menyaring sendiri dengan mencari kata `<script>` selalu bisa dilewati, sebab bentuk serangannya jauh lebih banyak daripada yang bisa didaftar siapa pun.',
       ),
 
       h2('Saat error-nya muncul'),
       p(
-        'Ada satu hal yang **tidak** ditutup oleh pelolosan karakter, dan ia sering dikira sudah aman karena memakai `{{ }}`.',
+        'Ada satu hal yang **tidak** ditutup oleh escaping, dan ia sering dikira sudah aman karena memakai `{{ }}`.',
       ),
       code(
         'text',
@@ -2375,7 +2378,7 @@ export const lessons: LessonDraft[] = [
         href-nya TETAP javascript:. Mengekliknya menjalankan kode itu.
         `,
         {
-          caption: 'Dijalankan sungguhan. Pelolosan karakter tidak pernah dimaksudkan menutup ini.',
+          caption: 'Dijalankan sungguhan. Escaping tidak pernah dimaksudkan menutup ini.',
         },
       ),
       p(
@@ -2391,7 +2394,7 @@ export const lessons: LessonDraft[] = [
             if ($url === null || $url === '') return '#';
             $skema = parse_url($url, PHP_URL_SCHEME);
 
-            // Tautan relatif (tanpa skema) diperbolehkan; selain itu, daftar tertutup.
+            // Link relatif (tanpa skema) diperbolehkan; selain itu, daftar tertutup.
             if ($skema === null) return $url;
             return in_array(strtolower($skema), ['http', 'https', 'mailto'], true) ? $url : '#';
         }
@@ -2459,7 +2462,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `{!! !!}` supaya HTML-nya tampil',
             'Datanya kan dari admin sendiri',
-            'Diuji sungguhan, skrip di dalamnya dijalankan peramban. Akun admin pun bisa diambil alih',
+            'Diuji sungguhan, skrip di dalamnya dijalankan browser. Akun admin pun bisa diambil alih',
           ],
           [
             'Menyaring `<script>` sendiri sebelum menampilkan',
@@ -2489,24 +2492,24 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris pertama pantas ditegaskan karena alasannya terdengar meyakinkan. Anggapan "datanya dari admin sendiri" mengasumsikan akun admin tidak pernah bisa diambil alih, padahal justru akun itu yang paling menarik bagi penyerang. Dan sebuah XSS yang tersimpan di dalam konten yang ditulis admin akan berjalan di peramban **setiap pengunjung**, bukan hanya di peramban admin, sehingga satu akun yang dibobol menjadi seluruh pengunjung yang terpapar.',
+        'Baris pertama pantas ditegaskan karena alasannya terdengar meyakinkan. Anggapan "datanya dari admin sendiri" mengasumsikan akun admin tidak pernah bisa diambil alih, padahal justru akun itu yang paling menarik bagi penyerang. Dan sebuah XSS yang tersimpan di dalam konten yang ditulis admin akan berjalan di browser **setiap pengunjung**, bukan hanya di browser admin, sehingga satu akun yang dibobol menjadi seluruh pengunjung yang terpapar.',
       ),
       references(
         {
           label: 'Blade Templates',
-          href: 'https://laravel.com/docs/12.x/blade',
+          href: 'https://laravel.com/docs/13.x/blade',
           source: 'Laravel',
           note: 'Sintaks lengkap, termasuk beda `{{ }}` dan `{!! !!}`.',
         },
         {
           label: 'Blade Components',
-          href: 'https://laravel.com/docs/12.x/blade#components',
+          href: 'https://laravel.com/docs/13.x/blade#components',
           source: 'Laravel',
           note: 'Komponen dengan props dan `$slot` — padanan `children` di React.',
         },
         {
           label: 'CSRF Protection',
-          href: 'https://laravel.com/docs/12.x/csrf',
+          href: 'https://laravel.com/docs/13.x/csrf',
           source: 'Laravel',
           note: 'Direktif `@csrf` dan kenapa ia hanya relevan di rute `web.php`.',
         },
@@ -2544,7 +2547,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'batch',
           meaning:
-            'Sekumpulan migration yang dijalankan bersamaan dalam satu `php artisan migrate`. `migrate:rollback` membatalkan **satu batch terakhir** dan bukan satu berkas, dan itu sering mengejutkan kalau tidak diketahui.',
+            'Sekumpulan migration yang dijalankan bersamaan dalam satu `php artisan migrate`. `migrate:rollback` membatalkan **satu batch terakhir** dan bukan satu file, dan itu sering mengejutkan kalau tidak diketahui.',
         },
         {
           term: 'Schema Builder',
@@ -2554,7 +2557,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'foreignId + constrained',
           meaning:
-            'Satu baris yang membuat kolom foreign key, **constraint**-nya, **dan index**-nya sekaligus. Ini yang menutup jebakan Bab 2: PostgreSQL tidak membuat index foreign key otomatis, dan Laravel melakukannya untukmu di sini.',
+            'Satu baris yang membuat kolom foreign key, **constraint**-nya, **dan index**-nya sekaligus. Ini yang menutup jebakan Bab 3: PostgreSQL tidak membuat index foreign key otomatis, dan Laravel melakukannya untukmu di sini.',
         },
         {
           term: 'timestamps()',
@@ -2564,7 +2567,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'softDeletes()',
           meaning:
-            'Menambahkan kolom `deleted_at` untuk soft delete. Ingat biayanya dari Bab 2: setiap query harus menyaringnya (Eloquent melakukannya otomatis), dan constraint `UNIQUE` tetap berlaku pada baris yang "terhapus".',
+            'Menambahkan kolom `deleted_at` untuk soft delete. Ingat biayanya dari Bab 3: setiap query harus menyaringnya (Eloquent melakukannya otomatis), dan constraint `UNIQUE` tetap berlaku pada baris yang "terhapus".',
         },
         {
           term: 'migrate:fresh',
@@ -2643,15 +2646,15 @@ export const lessons: LessonDraft[] = [
         'Setiap migration punya dua method yang berpasangan, yaitu `up()` yang menerapkan perubahan dan `down()` yang membatalkannya. Pasangan itulah yang membuat `migrate:rollback` mungkin, dan `down()` yang ditulis asal-asalan berarti kamu tidak punya jalan mundur. Perhatikan `dropIfExists` dipakai alih-alih `drop`, sebab rollback yang dijalankan dua kali tidak akan meledak karena tabelnya sudah tidak ada.',
       ),
       p(
-        "Rangkaian `foreignId(...)->constrained('users')->cascadeOnDelete()` mengerjakan tiga hal dalam satu baris, yaitu membuat kolom `unsignedBigInteger`, memasang foreign key ke tabel `users`, **dan membuat index-nya**. Baris terakhir itu yang paling berharga karena ia menutup jebakan dari sub-bab 2.9, sebab foreign key tanpa index membuat setiap `JOIN` dan setiap penghapusan induk memindai seluruh tabel. Perhatikan `cascadeOnDelete()` adalah keputusan sadar dan bukan bawaan, sebab untuk data yang tidak boleh ikut hilang bersama induknya, `restrictOnDelete()` yang tepat.",
+        "Rangkaian `foreignId(...)->constrained('users')->cascadeOnDelete()` mengerjakan tiga hal dalam satu baris, yaitu membuat kolom `unsignedBigInteger`, memasang foreign key ke tabel `users`, **dan membuat index-nya**. Baris terakhir itu yang paling berharga karena ia menutup jebakan dari sub-bab 3.9, sebab foreign key tanpa index membuat setiap `JOIN` dan setiap penghapusan induk memindai seluruh tabel. Perhatikan `cascadeOnDelete()` adalah keputusan sadar dan bukan bawaan, sebab untuk data yang tidak boleh ikut hilang bersama induknya, `restrictOnDelete()` yang tepat.",
       ),
       p(
-        "Dua baris di bawahnya adalah singkatan yang akan kamu lihat di hampir setiap migration Laravel. `timestamps()` membuat `created_at` dan `updated_at`, yang diisi Eloquent otomatis. `softDeletes()` membuat kolom `deleted_at` — pola soft delete dari sub-bab 2.6, lengkap dengan penyaringannya yang nanti dikerjakan trait `SoftDeletes` di model. Dan `index(['penulis_id', 'created_at'])` adalah composite index yang urutan kolomnya sengaja mengikuti query \"catatan milik saya, terbaru dulu\".",
+        "Dua baris di bawahnya adalah singkatan yang akan kamu lihat di hampir setiap migration Laravel. `timestamps()` membuat `created_at` dan `updated_at`, yang diisi Eloquent otomatis. `softDeletes()` membuat kolom `deleted_at` — pola soft delete dari sub-bab 3.6, lengkap dengan penyaringannya yang nanti dikerjakan trait `SoftDeletes` di model. Dan `index(['penulis_id', 'created_at'])` adalah composite index yang urutan kolomnya sengaja mengikuti query \"catatan milik saya, terbaru dulu\".",
       ),
       callout(
         'tip',
         '`constrained()` sekaligus membuat index',
-        'Ini menutup jebakan dari sub-bab 2.9: foreign key tanpa index membuat setiap `JOIN` dan setiap penghapusan induk memindai seluruh tabel. Laravel melakukannya otomatis — tapi hanya kalau kamu memakai `foreignId()->constrained()`, bukan `unsignedBigInteger()` biasa.',
+        'Ini menutup jebakan dari sub-bab 3.9: foreign key tanpa index membuat setiap `JOIN` dan setiap penghapusan induk memindai seluruh tabel. Laravel melakukannya otomatis — tapi hanya kalau kamu memakai `foreignId()->constrained()`, bukan `unsignedBigInteger()` biasa.',
       ),
 
       h2('Tipe kolom yang sering dipakai'),
@@ -2674,10 +2677,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Daftar ini adalah lapisan tipis di atas tipe SQL dari sub-bab 2.2, jadi pertimbangannya sama persis. `decimal('harga', 12, 2)` untuk uang — komentarnya sengaja ditulis besar, karena `float` akan menghasilkan `0.1 + 0.2 ≠ 0.3` yang menumpuk diam-diam sampai laporan keuangan tidak cocok. `string('judul', 200)` menghasilkan `VARCHAR(200)`, dan batas panjangnya berfungsi sebagai validasi tambahan di lapisan yang tidak bisa dilewati.",
+        "Daftar ini adalah lapisan tipis di atas tipe SQL dari sub-bab 3.2, jadi pertimbangannya sama persis. `decimal('harga', 12, 2)` untuk uang — komentarnya sengaja ditulis besar, karena `float` akan menghasilkan `0.1 + 0.2 ≠ 0.3` yang menumpuk diam-diam sampai laporan keuangan tidak cocok. `string('judul', 200)` menghasilkan `VARCHAR(200)`, dan batas panjangnya berfungsi sebagai validasi tambahan di lapisan yang tidak bisa dilewati.",
       ),
       p(
-        "Dua baris terakhir membuat index, dan `unique('email')` layak diperhatikan tersendiri: ia bukan sekadar index, melainkan **jaminan** bahwa dua baris tidak bisa punya email sama — jaminan yang bertahan bahkan ketika dua pendaftaran tiba bersamaan dan pemeriksaan di kode saling menyela. Itu jenis aturan yang tidak bisa ditegakkan `if` mana pun, dan pelanggarannya muncul sebagai kode error `23505` yang ditangani pada sub-bab 5.9.",
+        "Dua baris terakhir membuat index, dan `unique('email')` layak diperhatikan tersendiri: ia bukan sekadar index, melainkan **jaminan** bahwa dua baris tidak bisa punya email sama — jaminan yang bertahan bahkan ketika dua pendaftaran tiba bersamaan dan pemeriksaan di kode saling menyela. Itu jenis aturan yang tidak bisa ditegakkan `if` mana pun, dan pelanggarannya muncul sebagai kode error `23505` yang ditangani pada sub-bab 6.9.",
       ),
 
       h2('Mengubah tabel yang sudah ada'),
@@ -2929,19 +2932,19 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Database: Migrations',
-          href: 'https://laravel.com/docs/12.x/migrations',
+          href: 'https://laravel.com/docs/13.x/migrations',
           source: 'Laravel',
           note: 'Bentuk `up()`/`down()`, perilaku batch, dan seluruh perintah artisan-nya.',
         },
         {
           label: 'Schema Builder — column types',
-          href: 'https://laravel.com/docs/12.x/migrations#creating-columns',
+          href: 'https://laravel.com/docs/13.x/migrations#creating-columns',
           source: 'Laravel',
           note: 'Setiap tipe kolom beserta padanannya di database yang berbeda.',
         },
         {
           label: 'Foreign Key Constraints',
-          href: 'https://laravel.com/docs/12.x/migrations#foreign-key-constraints',
+          href: 'https://laravel.com/docs/13.x/migrations#foreign-key-constraints',
           source: 'Laravel',
           note: '`foreignId()->constrained()` yang membuat constraint dan index sekaligus.',
         },
@@ -2965,7 +2968,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'ORM',
           meaning:
-            'Singkatan *Object-Relational Mapping* — lapisan yang memetakan baris tabel menjadi objek. Ia menyembunyikan query, **tapi tidak pernah menyembunyikan biayanya**. Itu sebabnya SQL diajarkan lebih dulu di Bab 2.',
+            'Singkatan *Object-Relational Mapping* — lapisan yang memetakan baris tabel menjadi objek. Ia menyembunyikan query, **tapi tidak pernah menyembunyikan biayanya**. Itu sebabnya SQL diajarkan lebih dulu di Bab 3.',
         },
         {
           term: 'Eloquent',
@@ -3052,13 +3055,13 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Sebuah model Eloquent mewakili **satu tabel**, dan hampir semua isinya berupa deklarasi, bukan kode yang berjalan. `$table` hanya perlu ditulis ketika nama tabelnya menyimpang dari tebakan Laravel — biasanya bentuk jamak bahasa Inggris dari nama kelas, yang jelas tidak berlaku untuk "catatan". `use SoftDeletes` adalah trait yang menyalakan pola soft delete: `delete()` akan mengisi `deleted_at` alih-alih menghapus baris, dan **setiap query dari model ini otomatis menyaring** yang sudah terhapus. Bandingkan dengan sub-bab 2.6, di mana `WHERE dihapus_pada IS NULL` harus kamu tulis di setiap query dan satu yang terlupa berarti data terhapus muncul kembali.',
+        'Sebuah model Eloquent mewakili **satu tabel**, dan hampir semua isinya berupa deklarasi, bukan kode yang berjalan. `$table` hanya perlu ditulis ketika nama tabelnya menyimpang dari tebakan Laravel — biasanya bentuk jamak bahasa Inggris dari nama kelas, yang jelas tidak berlaku untuk "catatan". `use SoftDeletes` adalah trait yang menyalakan pola soft delete: `delete()` akan mengisi `deleted_at` alih-alih menghapus baris, dan **setiap query dari model ini otomatis menyaring** yang sudah terhapus. Bandingkan dengan sub-bab 3.6, di mana `WHERE dihapus_pada IS NULL` harus kamu tulis di setiap query dan satu yang terlupa berarti data terhapus muncul kembali.',
       ),
       p(
         '`$fillable` dan `$hidden` menjaga dua arah yang berlawanan. `$fillable` mengatur apa yang boleh **masuk** dari input — allow-list yang menutup mass assignment, dibahas tepat di bawah. `$hidden` mengatur apa yang tidak boleh **keluar** ke JSON, jaring pengaman yang membuat `return $catatan` sekalipun tidak membocorkan kolom internal. Keduanya bekerja pada kolom yang berbeda dan tidak saling menggantikan.',
       ),
       p(
-        "Method `casts()` menerjemahkan nilai mentah database menjadi tipe PHP yang benar. Tanpa `'diarsipkan' => 'boolean'`, MySQL mengembalikan `0` atau `1` dan pemeriksaan `if ($catatan->diarsipkan)` akan bernilai benar untuk keduanya — persis jebakan string `'false'` dari sub-bab 3.7. `'datetime'` mengubah string menjadi objek `Carbon` yang bisa diformat dan dibandingkan, dan `StatusArtikel::class` mengubah string menjadi enum, sehingga nilai status yang tidak dikenal langsung melempar alih-alih diam-diam beredar.",
+        "Method `casts()` menerjemahkan nilai mentah database menjadi tipe PHP yang benar. Tanpa `'diarsipkan' => 'boolean'`, MySQL mengembalikan `0` atau `1` dan pemeriksaan `if ($catatan->diarsipkan)` akan bernilai benar untuk keduanya — persis jebakan string `'false'` dari sub-bab 4.7. `'datetime'` mengubah string menjadi objek `Carbon` yang bisa diformat dan dibandingkan, dan `StatusArtikel::class` mengubah string menjadi enum, sehingga nilai status yang tidak dikenal langsung melempar alih-alih diam-diam beredar.",
       ),
 
       h2('Mass assignment — celah yang paling sering terbuka'),
@@ -3174,7 +3177,7 @@ export const lessons: LessonDraft[] = [
         'Perhatikan `$query` di baris pertama **belum** menjalankan apa pun, sesuai sifat query builder tadi bahwa tidak ada perjalanan ke database sampai method terminal dipanggil. Itulah yang membuat `toSql()` mungkin, sebab ia meminta Eloquent menuliskan SQL yang **akan** dijalankan tanpa menjalankannya. Keluarannya memakai placeholder `?` untuk setiap nilai, dan itu bukti langsung bahwa Eloquent memakai prepared statement sehingga query yang kamu susun lewatnya aman dari SQL injection secara bawaan.',
       ),
       p(
-        'Karena `toSql()` menyembunyikan nilainya, `toRawSql()` ada untuk saat kamu perlu menyalin query itu apa adanya ke `psql` atau ke `EXPLAIN ANALYZE` dari sub-bab 2.3. Biasakan memeriksa keluarannya — terutama saat relasi terlibat, karena satu baris Eloquent yang terlihat sederhana bisa berubah menjadi puluhan query, dan itulah masalah N+1 di sub-bab berikutnya. Perhatikan `dd()` berarti *dump and die*: ia mencetak lalu **menghentikan** eksekusi, jadi ia alat penelusuran sementara yang tidak boleh tertinggal di kode yang dikirim.',
+        'Karena `toSql()` menyembunyikan nilainya, `toRawSql()` ada untuk saat kamu perlu menyalin query itu apa adanya ke `psql` atau ke `EXPLAIN ANALYZE` dari sub-bab 3.3. Biasakan memeriksa keluarannya — terutama saat relasi terlibat, karena satu baris Eloquent yang terlihat sederhana bisa berubah menjadi puluhan query, dan itulah masalah N+1 di sub-bab berikutnya. Perhatikan `dd()` berarti *dump and die*: ia mencetak lalu **menghentikan** eksekusi, jadi ia alat penelusuran sementara yang tidak boleh tertinggal di kode yang dikirim.',
       ),
       callout(
         'tip',
@@ -3387,19 +3390,19 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Eloquent: Getting Started',
-          href: 'https://laravel.com/docs/12.x/eloquent',
+          href: 'https://laravel.com/docs/13.x/eloquent',
           source: 'Laravel',
           note: 'Model, operasi dasar, dan konvensi penamaan tabel.',
         },
         {
           label: 'Mass Assignment',
-          href: 'https://laravel.com/docs/12.x/eloquent#mass-assignment',
+          href: 'https://laravel.com/docs/13.x/eloquent#mass-assignment',
           source: 'Laravel',
           note: 'Peran `$fillable` dan `$guarded`, langsung dari dokumentasi resminya.',
         },
         {
           label: 'Eloquent: Mutators & Casting',
-          href: 'https://laravel.com/docs/12.x/eloquent-mutators',
+          href: 'https://laravel.com/docs/13.x/eloquent-mutators',
           source: 'Laravel',
           note: 'Cast tipe kolom, termasuk cast ke enum PHP.',
         },
@@ -3501,10 +3504,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan relasi 1-N ditulis **dua kali**, dari dua sisi yang berlawanan: `hasMany` di `User` dan `belongsTo` di `Catatan`. Keduanya menggambarkan hubungan yang sama, dan yang menentukan pilihan katanya adalah letak foreign key — `penulis_id` ada di tabel `catatan`, jadi `Catatan` yang "milik" (`belongsTo`) dan `User` yang "punya banyak" (`hasMany`). Ini persis pemahaman dari sub-bab 2.8, hanya dinyatakan dalam bentuk method.',
+        'Perhatikan relasi 1-N ditulis **dua kali**, dari dua sisi yang berlawanan: `hasMany` di `User` dan `belongsTo` di `Catatan`. Keduanya menggambarkan hubungan yang sama, dan yang menentukan pilihan katanya adalah letak foreign key — `penulis_id` ada di tabel `catatan`, jadi `Catatan` yang "milik" (`belongsTo`) dan `User` yang "punya banyak" (`hasMany`). Ini persis pemahaman dari sub-bab 3.8, hanya dinyatakan dalam bentuk method.',
       ),
       p(
-        "Argumen kedua `'penulis_id'` ditulis eksplisit karena Laravel secara bawaan menebak nama foreign key dari nama relasinya. Untuk relasi bernama `penulis` ia akan mencari kolom `penulis_id` yang kebetulan cocok, tetapi menuliskannya tetap lebih jujur ketika nama kolom tidak mengikuti nama modelnya. Perhatikan `komentar()` tidak menyebutnya sama sekali, karena `catatan_id` memang persis tebakan bawaan. Dan `belongsToMany` menyebut nama tabel pivot `catatan_tag`, yaitu tabel penghubung dari sub-bab 2.8 yang hanya berisi sepasang rujukan.",
+        "Argumen kedua `'penulis_id'` ditulis eksplisit karena Laravel secara bawaan menebak nama foreign key dari nama relasinya. Untuk relasi bernama `penulis` ia akan mencari kolom `penulis_id` yang kebetulan cocok, tetapi menuliskannya tetap lebih jujur ketika nama kolom tidak mengikuti nama modelnya. Perhatikan `komentar()` tidak menyebutnya sama sekali, karena `catatan_id` memang persis tebakan bawaan. Dan `belongsToMany` menyebut nama tabel pivot `catatan_tag`, yaitu tabel penghubung dari sub-bab 3.8 yang hanya berisi sepasang rujukan.",
       ),
       table(
         ['Relasi', 'Method', 'Foreign key ada di'],
@@ -3665,7 +3668,7 @@ export const lessons: LessonDraft[] = [
         "Keempatnya **menyaring baris induk berdasarkan relasinya**, bukan memuat relasi itu — jadi jangan tertukar dengan `with()` di bagian sebelumnya. `has('komentar')` hanya mengembalikan catatan yang punya setidaknya satu komentar, dan `has('komentar', '>', 5)` menambahkan syarat jumlahnya. Di balik layar keduanya menjadi subquery `EXISTS`, sehingga penyaringannya dikerjakan database dan bukan dengan memuat semua catatan lalu membuangnya di PHP.",
       ),
       p(
-        '`whereHas` menambahkan syarat **di dalam** relasinya lewat closure: yang dicari adalah catatan yang punya komentar dari pengguna 42, dan komentarnya sendiri tidak ikut dimuat. Perhatikan pasangannya di baris terakhir — `doesntHave` adalah kebalikan dari `has`, dan ia yang menjawab pertanyaan seperti "artikel mana yang belum dikomentari" tanpa perlu `LEFT JOIN` beserta pemeriksaan `IS NULL` dari sub-bab 2.5.',
+        '`whereHas` menambahkan syarat **di dalam** relasinya lewat closure: yang dicari adalah catatan yang punya komentar dari pengguna 42, dan komentarnya sendiri tidak ikut dimuat. Perhatikan pasangannya di baris terakhir — `doesntHave` adalah kebalikan dari `has`, dan ia yang menjawab pertanyaan seperti "artikel mana yang belum dikomentari" tanpa perlu `LEFT JOIN` beserta pemeriksaan `IS NULL` dari sub-bab 3.5.',
       ),
       h2('Studi kasus di project nyata'),
       p(
@@ -3859,25 +3862,25 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Eloquent: Relationships',
-          href: 'https://laravel.com/docs/12.x/eloquent-relationships',
+          href: 'https://laravel.com/docs/13.x/eloquent-relationships',
           source: 'Laravel',
           note: 'Setiap jenis relasi beserta letak foreign key-nya masing-masing.',
         },
         {
           label: 'Eager Loading',
-          href: 'https://laravel.com/docs/12.x/eloquent-relationships#eager-loading',
+          href: 'https://laravel.com/docs/13.x/eloquent-relationships#eager-loading',
           source: 'Laravel',
           note: 'Obat N+1, termasuk eager loading bersarang dan bersyarat.',
         },
         {
           label: 'Preventing Lazy Loading',
-          href: 'https://laravel.com/docs/12.x/eloquent-relationships#preventing-lazy-loading',
+          href: 'https://laravel.com/docs/13.x/eloquent-relationships#preventing-lazy-loading',
           source: 'Laravel',
           note: 'Setelan yang mengubah N+1 dari masalah tak terlihat jadi error saat pengembangan.',
         },
         {
           label: 'Querying Relationship Existence',
-          href: 'https://laravel.com/docs/12.x/eloquent-relationships#querying-relationship-existence',
+          href: 'https://laravel.com/docs/13.x/eloquent-relationships#querying-relationship-existence',
           source: 'Laravel',
           note: '`has`, `whereHas`, dan `doesntHave` beserta SQL yang dihasilkannya.',
         },
@@ -3988,7 +3991,7 @@ export const lessons: LessonDraft[] = [
         "Baris `'penulis_id' => User::factory()` adalah bagian yang paling menghemat waktu. Ia tidak berisi angka melainkan factory lain, dan artinya: kalau pemanggil tidak menyebutkan penulisnya, buatkan satu `User` baru sekalian. Dengan begitu `Catatan::factory()->create()` cukup satu baris dan tetap menghasilkan data yang memenuhi foreign key.",
       ),
       p(
-        'Dua method di bawahnya adalah **state**, yaitu variasi bernama dari definisi dasarnya. Alih-alih menulis `create([\'diarsipkan\' => true])` berulang kali di banyak berkas tes, kamu menulis `->diarsipkan()` yang terbaca sebagai kalimat. Nilainya bukan sekadar ringkas, sebab ketika bentuk data "diarsipkan" nanti berubah, misalnya butuh mengisi `diarsipkan_pada` juga, perubahannya cukup di satu tempat ini.',
+        'Dua method di bawahnya adalah **state**, yaitu variasi bernama dari definisi dasarnya. Alih-alih menulis `create([\'diarsipkan\' => true])` berulang kali di banyak file tes, kamu menulis `->diarsipkan()` yang terbaca sebagai kalimat. Nilainya bukan sekadar ringkas, sebab ketika bentuk data "diarsipkan" nanti berubah, misalnya butuh mengisi `diarsipkan_pada` juga, perubahannya cukup di satu tempat ini.',
       ),
 
       h2('Memakainya'),
@@ -4147,7 +4150,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Perlu ditegaskan bahwa `insert()` melewati banyak hal yang biasanya dikerjakan Eloquent, mulai dari `created_at` otomatis sampai event model dan observer. Untuk seeder itu justru diinginkan, sebab kamu memang tidak ingin seratus ribu surel pemberitahuan terkirim. Untuk kode aplikasi sungguhan, pelewatan itu sering menjadi bug.',
+        'Perlu ditegaskan bahwa `insert()` melewati banyak hal yang biasanya dikerjakan Eloquent, mulai dari `created_at` otomatis sampai event model dan observer. Untuk seeder itu justru diinginkan, sebab kamu memang tidak ingin seratus ribu email pemberitahuan terkirim. Untuk kode aplikasi sungguhan, pelewatan itu sering menjadi bug.',
       ),
       p(
         'Nilai kedua dari factory adalah membuat **kasus yang tidak nyaman** bisa diuji, dan bagian ini yang paling sering tidak dipakai.',
@@ -4242,7 +4245,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Perintah migrate:fresh menghapus SELURUH tabel sebelum membangunnya kembali.' },
       ),
       p(
-        'Penjaga itu terlihat berlebihan sampai hari ia menyelamatkan sesuatu. Yang membuat kecelakaan seperti ini mungkin bukan kecerobohan besar melainkan hal-hal kecil, yaitu terminal yang masih terhubung ke server lain, berkas `.env` yang tertukar, atau perintah yang disalin dari catatan. Pemeriksaan satu baris di dalam seeder tidak bergantung pada satu pun dari itu.',
+        'Penjaga itu terlihat berlebihan sampai hari ia menyelamatkan sesuatu. Yang membuat kecelakaan seperti ini mungkin bukan kecerobohan besar melainkan hal-hal kecil, yaitu terminal yang masih terhubung ke server lain, file `.env` yang tertukar, atau perintah yang disalin dari catatan. Pemeriksaan satu baris di dalam seeder tidak bergantung pada satu pun dari itu.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -4290,19 +4293,19 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Eloquent: Factories',
-          href: 'https://laravel.com/docs/12.x/eloquent-factories',
+          href: 'https://laravel.com/docs/13.x/eloquent-factories',
           source: 'Laravel',
           note: 'Bentuk `definition()`, state, dan pembuatan relasi lewat `has()`.',
         },
         {
           label: 'Database: Seeding',
-          href: 'https://laravel.com/docs/12.x/seeding',
+          href: 'https://laravel.com/docs/13.x/seeding',
           source: 'Laravel',
           note: 'Menjalankan seeder, dan pemakaiannya bersama `migrate:fresh --seed`.',
         },
         {
           label: 'Testing: Getting Started',
-          href: 'https://laravel.com/docs/12.x/testing',
+          href: 'https://laravel.com/docs/13.x/testing',
           source: 'Laravel',
           note: '`actingAs`, `getJson`, dan assertion yang dipakai contoh tes IDOR di atas.',
         },
@@ -4326,7 +4329,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Form Request',
           meaning:
-            'Kelas yang memuat **aturan validasi dan otorisasi** untuk satu jenis permintaan. Ia padanan skema Zod dari Bab 3 — bedanya, Laravel menjalankannya otomatis sebelum controller, jadi tidak ada middleware yang perlu dipasang.',
+            'Kelas yang memuat **aturan validasi dan otorisasi** untuk satu jenis permintaan. Ia padanan skema Zod dari Bab 4 — bedanya, Laravel menjalankannya otomatis sebelum controller, jadi tidak ada middleware yang perlu dipasang.',
         },
         {
           term: 'authorize()',
@@ -4445,7 +4448,7 @@ export const lessons: LessonDraft[] = [
         'Aturan `exists:tag,id` menutup kelas bug yang tidak tertangkap pemeriksaan tipe: id `999` berbentuk integer yang sah tetapi menunjuk baris yang tidak ada, dan tanpa aturan ini kegagalannya baru muncul sebagai pelanggaran foreign key jauh di dalam. `Rule::enum(StatusArtikel::class)` lebih baik daripada menuliskan `in:draf,terbit` karena daftar nilainya hidup di **satu tempat** — menambah status baru cukup di enum-nya.',
       ),
       p(
-        'Method `prepareForValidation()` berjalan **sebelum** aturan diterapkan, dan itulah tempat yang benar untuk normalisasi. `trim()` di sana memastikan judul berisi tiga spasi ditolak oleh `min:1`, bukan tersimpan sebagai judul kosong — urutan yang sama seperti `.trim()` sebelum `.min(1)` pada skema Zod di sub-bab 3.13. Sementara `messages()` mengganti pesan bawaan berbahasa Inggris dengan kalimat yang layak ditampilkan ke pengguna, per field dan per aturan.',
+        'Method `prepareForValidation()` berjalan **sebelum** aturan diterapkan, dan itulah tempat yang benar untuk normalisasi. `trim()` di sana memastikan judul berisi tiga spasi ditolak oleh `min:1`, bukan tersimpan sebagai judul kosong — urutan yang sama seperti `.trim()` sebelum `.min(1)` pada skema Zod di sub-bab 4.13. Sementara `messages()` mengganti pesan bawaan berbahasa Inggris dengan kalimat yang layak ditampilkan ke pengguna, per field dan per aturan.',
       ),
 
       h2('Memakainya'),
@@ -4464,10 +4467,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan tidak ada satu pun pemanggilan validasi di dalam method ini — yang ada hanyalah **tipe** `SimpanCatatanRequest` pada parameternya. Laravel melihat tipe itu, membangun objeknya lewat service container, lalu menjalankan `authorize()` dan `rules()` **sebelum** badan method dijalankan. Jadi kalau baris pertama tercapai, kamu sudah dijamin dua hal sekaligus: peminta berhak, dan datanya sah.',
+        'Perhatikan tidak ada satu pun pemanggilan validasi di dalam method ini — yang ada hanyalah **tipe** `SimpanCatatanRequest` pada parameternya. Laravel melihat tipe itu, membangun objeknya lewat service container, lalu menjalankan `authorize()` dan `rules()` **sebelum** isi method dijalankan. Jadi kalau baris pertama tercapai, kamu sudah dijamin dua hal sekaligus: peminta berhak, dan datanya sah.',
       ),
       p(
-        'Bandingkan dengan Express di sub-bab 3.13, yang memasang `validasiBody(Skema)` sebagai middleware terpisah di daftar rute. Keduanya menjalankan disiplin yang sama; bedanya, Laravel menempelkannya pada tipe parameter sehingga tidak mungkin ada handler yang lupa dipasangi validasinya. Perhatikan `$request->validated()` yang dioper ke `create()` — inilah yang membuat rangkaiannya aman, dan mengganti satu kata itu menjadi `all()` cukup untuk membuka mass assignment.',
+        'Bandingkan dengan Express di sub-bab 4.13, yang memasang `validasiBody(Skema)` sebagai middleware terpisah di daftar rute. Keduanya menjalankan disiplin yang sama; bedanya, Laravel menempelkannya pada tipe parameter sehingga tidak mungkin ada handler yang lupa dipasangi validasinya. Perhatikan `$request->validated()` yang dioper ke `create()` — inilah yang membuat rangkaiannya aman, dan mengganti satu kata itu menjadi `all()` cukup untuk membuka mass assignment.',
       ),
       callout(
         'danger',
@@ -4495,7 +4498,7 @@ export const lessons: LessonDraft[] = [
         'Beberapa di antaranya menyentuh database dan itu perlu disadari. `unique:users,email` menjalankan query untuk memastikan emailnya belum dipakai — berguna karena ia menghasilkan pesan `422` yang ramah alih-alih error `23505` yang mentah, tetapi ia **bukan** pengganti batasan `UNIQUE` di tabel: dua pendaftaran yang tiba bersamaan bisa sama-sama lolos pemeriksaan ini, dan hanya batasan di database yang menangkapnya.',
       ),
       p(
-        'Baris terakhir menutup jebakan klasik pada formulir edit. Tanpa `->ignore(...)`, aturan `unique` akan menolak permintaan seorang pengguna yang menyimpan profilnya **tanpa mengubah emailnya** — karena email itu memang sudah ada di tabel, yaitu miliknya sendiri. `ignore` mengecualikan baris tersebut dari pemeriksaan. Perhatikan pula `after:mulai` pada `selesai`: aturan yang membandingkan **dua field**, padanan `.refine()` dari sub-bab 3.13. Dan `mimes:pdf,jpg` memeriksa jenis berkas dari isinya, bukan dari ekstensi nama yang dikirim klien.',
+        'Baris terakhir menutup jebakan klasik pada formulir edit. Tanpa `->ignore(...)`, aturan `unique` akan menolak permintaan seorang pengguna yang menyimpan profilnya **tanpa mengubah emailnya** — karena email itu memang sudah ada di tabel, yaitu miliknya sendiri. `ignore` mengecualikan baris tersebut dari pemeriksaan. Perhatikan pula `after:mulai` pada `selesai`: aturan yang membandingkan **dua field**, padanan `.refine()` dari sub-bab 4.13. Dan `mimes:pdf,jpg` memeriksa jenis file dari isinya, bukan dari ekstensi nama yang dikirim klien.',
       ),
       callout(
         'tip',
@@ -4582,7 +4585,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Issues untuk satu badan permintaan yang salah di tujuh tempat:
+        Issues untuk satu request body yang salah di tujuh tempat:
 
           ["email"]              Invalid email address
           ["alamat","jalan"]     Too small: expected string to have >=1 characters
@@ -4609,7 +4612,7 @@ export const lessons: LessonDraft[] = [
         'text',
         `
         Permintaan yang MENGHARAPKAN JSON (header Accept: application/json):
-          -> 422 dengan badan { "message": "...", "errors": { "jumlah": ["..."] } }
+          -> 422 dengan body { "message": "...", "errors": { "jumlah": ["..."] } }
 
         Permintaan dari formulir HTML biasa:
           -> 302 kembali ke halaman sebelumnya, dengan error di session
@@ -4660,7 +4663,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Ini bentuk Laravel dari aturan yang sama di bab Express: pakai hasil parsing, bukan badan mentah.',
+            'Ini bentuk Laravel dari aturan yang sama di bab Express: pakai hasil parsing, bukan isi mentah.',
         },
       ),
       p(
@@ -4748,19 +4751,19 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Validation — Form Request Validation',
-          href: 'https://laravel.com/docs/12.x/validation#form-request-validation',
+          href: 'https://laravel.com/docs/13.x/validation#form-request-validation',
           source: 'Laravel',
           note: 'Bentuk `authorize()`, `rules()`, dan urutan keduanya dijalankan.',
         },
         {
           label: 'Available Validation Rules',
-          href: 'https://laravel.com/docs/12.x/validation#available-validation-rules',
+          href: 'https://laravel.com/docs/13.x/validation#available-validation-rules',
           source: 'Laravel',
           note: 'Daftar lengkap aturan, termasuk `exists`, `unique`, dan `Rule::enum`.',
         },
         {
           label: 'Password Validation Rule',
-          href: 'https://laravel.com/docs/12.x/validation#validating-passwords',
+          href: 'https://laravel.com/docs/13.x/validation#validating-passwords',
           source: 'Laravel',
           note: '`uncompromised()` yang memeriksa kebocoran lewat k-anonymity.',
         },
@@ -4818,7 +4821,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'wrap',
           meaning:
-            'Pembungkus `"data"` di sekeliling respons. Laravel memasangnya secara default — dan itu sesuai anjuran Bab 1: jangan mengirim array telanjang, karena menambahkan metadata nanti jadi perubahan yang memutus klien.',
+            'Pembungkus `"data"` di sekeliling respons. Laravel memasangnya secara default — dan itu sesuai anjuran Bab 2: jangan mengirim array telanjang, karena menambahkan metadata nanti jadi perubahan yang memutus klien.',
         },
         {
           term: 'penamaan field API',
@@ -4904,7 +4907,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Resource adalah **allow-list untuk data yang keluar**, kebalikan dari `$fillable` yang mengatur data masuk. Karena setiap field disebut satu per satu di `toArray()`, kolom baru yang ditambahkan ke tabel bulan depan **tidak** otomatis ikut terkirim — tepat masalah yang ditunjukkan JSON mentah di atas. Ini padanan langsung dari "sebutkan kolomnya, jangan `SELECT *`" di sub-bab 3.10, hanya diterapkan di lapisan respons.',
+        'Resource adalah **allow-list untuk data yang keluar**, kebalikan dari `$fillable` yang mengatur data masuk. Karena setiap field disebut satu per satu di `toArray()`, kolom baru yang ditambahkan ke tabel bulan depan **tidak** otomatis ikut terkirim — tepat masalah yang ditunjukkan JSON mentah di atas. Ini padanan langsung dari "sebutkan kolomnya, jangan `SELECT *`" di sub-bab 4.10, hanya diterapkan di lapisan respons.',
       ),
       p(
         "`whenLoaded('penulis')` adalah baris yang paling mudah diremehkan. Menulis `new PenggunaResource($this->penulis)` akan **memicu satu query per item** kalau relasinya belum di-eager-load — N+1 yang lahir di lapisan respons, jauh dari controller tempat orang mencarinya. `whenLoaded` hanya menyertakan field itu kalau relasinya memang sudah dimuat, dan diam kalau belum. `whenCounted` melakukan hal setara untuk `withCount`.",
@@ -4945,7 +4948,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan hasilnya dibungkus kunci `data`, bukan array telanjang di tingkat teratas. Itu bawaan Laravel, dan ia yang membuat penambahan `links` serta `meta` mungkin tanpa memutus klien — bandingkan dengan respons berbentuk array polos, yang tidak punya tempat untuk metadata sama sekali. Bentuk `{ data, meta }` ini sama seperti kontrak yang dipakai di Bab 3.',
+        'Perhatikan hasilnya dibungkus kunci `data`, bukan array telanjang di tingkat teratas. Itu bawaan Laravel, dan ia yang membuat penambahan `links` serta `meta` mungkin tanpa memutus klien — bandingkan dengan respons berbentuk array polos, yang tidak punya tempat untuk metadata sama sekali. Bentuk `{ data, meta }` ini sama seperti kontrak yang dipakai di Bab 4.',
       ),
       p(
         "Blok `links` dan `meta` muncul **otomatis** hanya ketika yang dioper ke `collection()` adalah hasil `paginate()`. Perhatikan pula `Catatan::with('penulis')` pada contoh terakhir: eager loading harus dipasang di sini, karena `whenLoaded` di Resource sengaja tidak memuat apa pun sendiri. Keduanya bekerja berpasangan — controller yang memutuskan relasi apa yang dimuat, Resource yang memutuskan apa yang ditampilkan.",
@@ -4984,7 +4987,7 @@ export const lessons: LessonDraft[] = [
         '`additional()` menyisipkan kunci tambahan **di samping** `data` dan bukan di dalamnya, sehingga bentuk `data` yang sudah menjadi kontrak dengan klien tidak berubah. Ini tempat yang tepat untuk hal yang menerangkan responsnya alih-alih isinya, misalnya nomor versi API, penanda apakah datanya berasal dari cache, atau id permintaan untuk penelusuran. Perhatikan yang tidak boleh ditaruh di sini adalah data sumber daya itu sendiri, sebab begitu klien harus membaca `meta` untuk mendapat isi, kontraknya jadi kabur.',
       ),
 
-      h2('Kaitannya dengan Bab 3.9'),
+      h2('Kaitannya dengan Bab 4.9'),
       p(
         'Resource menyelesaikan masalah yang sama dengan aturan "jangan kirim hasil `SELECT *`" di Express — hanya dengan cara yang lebih terstruktur. Prinsipnya identik: **bentuk respons adalah kontrak yang kamu putuskan sadar**, bukan cerminan otomatis dari struktur tabel.',
       ),
@@ -5096,7 +5099,7 @@ export const lessons: LessonDraft[] = [
         KEBOCORAN 3 — error yang membawa struktur internal
 
           Diukur di bab Express: respons 500 yang menyertakan err.stack
-          membocorkan jalur berkas dan struktur folder server.
+          membocorkan jalur file dan struktur folder server.
         `,
       ),
       p(
@@ -5183,19 +5186,19 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Eloquent: API Resources',
-          href: 'https://laravel.com/docs/12.x/eloquent-resources',
+          href: 'https://laravel.com/docs/13.x/eloquent-resources',
           source: 'Laravel',
           note: '`toArray()`, collection, `whenLoaded`, dan `when` — seluruh API-nya.',
         },
         {
           label: 'Conditional Relationships — whenLoaded',
-          href: 'https://laravel.com/docs/12.x/eloquent-resources#conditional-relationships',
+          href: 'https://laravel.com/docs/13.x/eloquent-resources#conditional-relationships',
           source: 'Laravel',
           note: 'Cara menyertakan relasi tanpa memicu N+1 dari lapisan respons.',
         },
         {
           label: 'Eloquent Serialization — $hidden',
-          href: 'https://laravel.com/docs/12.x/eloquent-serialization',
+          href: 'https://laravel.com/docs/13.x/eloquent-serialization',
           source: 'Laravel',
           note: 'Perbandingan langsung dengan pendekatan blocklist yang digantikan Resource.',
         },
@@ -5219,17 +5222,17 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Artisan',
           meaning:
-            'Perkakas baris perintah Laravel. Hampir setiap pekerjaan berulang punya perintahnya — membuat berkas, menjalankan migrasi, membersihkan cache. Menjalankan `php artisan` tanpa argumen menampilkan seluruh daftarnya.',
+            'Perkakas baris perintah Laravel. Hampir setiap pekerjaan berulang punya perintahnya — membuat file, menjalankan migrasi, membersihkan cache. Menjalankan `php artisan` tanpa argumen menampilkan seluruh daftarnya.',
         },
         {
           term: 'make:*',
           meaning:
-            'Keluarga perintah yang menghasilkan kerangka berkas di tempat yang benar dengan namespace yang benar. Nilainya bukan menghemat ketikan melainkan **menegakkan konvensi** — berkas selalu berakhir di folder yang diharapkan framework.',
+            'Keluarga perintah yang menghasilkan kerangka file di tempat yang benar dengan namespace yang benar. Nilainya bukan menghemat ketikan melainkan **menegakkan konvensi** — file selalu berakhir di folder yang diharapkan framework.',
         },
         {
           term: '-mfs',
           meaning:
-            'Gabungan flag pada `make:model`: **m**igration, **f**actory, **s**eeder sekaligus. Satu perintah menghasilkan empat berkas yang memang hampir selalu dibutuhkan bersamaan.',
+            'Gabungan flag pada `make:model`: **m**igration, **f**actory, **s**eeder sekaligus. Satu perintah menghasilkan empat file yang memang hampir selalu dibutuhkan bersamaan.',
         },
         {
           term: 'route:list',
@@ -5249,7 +5252,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'config:cache',
           meaning:
-            'Menggabungkan seluruh berkas `config/` menjadi satu berkas cache — mempercepat boot di produksi. **Jebakannya**: setelah di-cache, `env()` di luar berkas config mengembalikan `null`. Karena itu `env()` hanya boleh dipanggil di dalam `config/`.',
+            'Menggabungkan seluruh file `config/` menjadi satu file cache — mempercepat boot di produksi. **Jebakannya**: setelah di-cache, `env()` di luar file config mengembalikan `null`. Karena itu `env()` hanya boleh dipanggil di dalam `config/`.',
         },
         {
           term: 'perintah kustom',
@@ -5273,7 +5276,7 @@ export const lessons: LessonDraft[] = [
         php artisan migrate:fresh --seed
         php artisan db:seed
 
-        # Membuat berkas
+        # Membuat file
         php artisan make:model Catatan -mfs
         php artisan make:controller CatatanController --api --model=Catatan
         php artisan make:request SimpanCatatanRequest
@@ -5287,7 +5290,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perintah `make:` bukan sekadar penghemat ketikan, sebab ia menempatkan berkas di folder yang benar dengan namespace yang benar sehingga autoload Composer langsung menemukannya tanpa `dump-autoload`. Perhatikan opsi-opsinya. `-mfs` pada `make:model` sekaligus membuat migration, factory, dan seeder. `--api` pada `make:controller` menghasilkan lima method tanpa `create` dan `edit` yang hanya berguna untuk formulir HTML. Dan `--model=Catatan` mengisi type-hint route model binding-nya sejak awal.',
+        'Perintah `make:` bukan sekadar penghemat ketikan, sebab ia menempatkan file di folder yang benar dengan namespace yang benar sehingga autoload Composer langsung menemukannya tanpa `dump-autoload`. Perhatikan opsi-opsinya. `-mfs` pada `make:model` sekaligus membuat migration, factory, dan seeder. `--api` pada `make:controller` menghasilkan lima method tanpa `create` dan `edit` yang hanya berguna untuk formulir HTML. Dan `--model=Catatan` mengisi type-hint route model binding-nya sejak awal.',
       ),
       p(
         'Dua perintah diagnosis di akhir jarang disebut tetapi sangat menolong. `php artisan about` merangkum versi PHP dan Laravel, driver database, driver cache, serta apakah konfigurasi sedang di-cache — jawaban cepat untuk "kenapa perilakunya berbeda di sini". `config:show database` menampilkan konfigurasi yang **benar-benar berlaku** setelah semua lapisan digabung, bukan apa yang kamu kira tertulis di `.env`.',
@@ -5345,7 +5348,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Ketiga perintah `:cache` memampatkan hal yang jarang berubah menjadi satu berkas siap pakai, sehingga Laravel tidak perlu membaca puluhan berkas konfigurasi dan berkas rute di **setiap** permintaan. Bedanya nyata di produksi, dan itulah sebabnya ketiganya masuk ke langkah deploy. Sebaliknya, jangan menjalankannya saat mengembangkan: hasil cache tidak ikut berubah ketika kamu menyunting konfigurasi atau rute, dan kamu akan menghabiskan waktu bingung mengapa perubahanmu tidak berpengaruh.',
+        'Ketiga perintah `:cache` memampatkan hal yang jarang berubah menjadi satu file siap pakai, sehingga Laravel tidak perlu membaca puluhan file konfigurasi dan file rute di **setiap** permintaan. Bedanya nyata di produksi, dan itulah sebabnya ketiganya masuk ke langkah deploy. Sebaliknya, jangan menjalankannya saat mengembangkan: hasil cache tidak ikut berubah ketika kamu menyunting konfigurasi atau rute, dan kamu akan menghabiskan waktu bingung mengapa perubahanmu tidak berpengaruh.',
       ),
       p(
         '`optimize:clear` adalah tombol pembatalnya — ia membersihkan semua cache di atas sekaligus. Jadikan perintah ini refleks pertama saat perubahanmu "tidak muncul", dan perhatikan konsekuensi terpenting dari `config:cache` dijelaskan di peringatan berikut: setelah cache aktif, fungsi `env()` di luar folder `config/` mengembalikan `null`.',
@@ -5353,7 +5356,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Setelah `config:cache`, `env()` mengembalikan `null`',
-        "Ini jebakan Laravel yang paling sering menjatuhkan deploy. Begitu konfigurasi di-cache, fungsi `env()` **hanya** boleh dipanggil dari dalam berkas `config/*.php`. Memanggilnya di controller, model, atau service akan mengembalikan `null` di produksi — padahal bekerja sempurna di lokal. Selalu pakai `config('nama.kunci')` di luar folder config.",
+        "Ini jebakan Laravel yang paling sering menjatuhkan deploy. Begitu konfigurasi di-cache, fungsi `env()` **hanya** boleh dipanggil dari dalam file `config/*.php`. Memanggilnya di controller, model, atau service akan mengembalikan `null` di produksi — padahal bekerja sempurna di lokal. Selalu pakai `config('nama.kunci')` di luar folder config.",
       ),
       code(
         'php',
@@ -5371,10 +5374,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Aturannya bisa diringkas satu kalimat, yaitu `env()` **hanya** boleh muncul di dalam berkas `config/*.php` dan di mana pun selain itu pakai `config('...')`. Alasannya ada pada cara `config:cache` bekerja, sebab ia mengevaluasi seluruh berkas config sekali lalu menyimpan hasilnya, dan setelah itu berkas `.env` tidak dibaca lagi. Fungsi `config()` membaca dari hasil cache tersebut sehingga tetap benar, sedangkan `env()` mencari berkas yang tidak lagi dibaca dan mengembalikan `null`.",
+        "Aturannya bisa diringkas satu kalimat, yaitu `env()` **hanya** boleh muncul di dalam file `config/*.php` dan di mana pun selain itu pakai `config('...')`. Alasannya ada pada cara `config:cache` bekerja, sebab ia mengevaluasi seluruh file config sekali lalu menyimpan hasilnya, dan setelah itu file `.env` tidak dibaca lagi. Fungsi `config()` membaca dari hasil cache tersebut sehingga tetap benar, sedangkan `env()` mencari file yang tidak lagi dibaca dan mengembalikan `null`.",
       ),
       p(
-        'Yang membuat ini menjatuhkan begitu banyak deploy adalah kodenya bekerja **sempurna di lokal**, karena di sana cache tidak menyala. Gejalanya baru muncul di produksi, sebagai koneksi yang gagal atau kunci API yang kosong — jauh dari baris yang menyebabkannya. Perhatikan pola berkas config di atas sekaligus memberi keuntungan lain: nama variabel lingkungan hanya disebut di satu tempat, jadi menggantinya nanti tidak perlu menyisir seluruh kode.',
+        'Yang membuat ini menjatuhkan begitu banyak deploy adalah kodenya bekerja **sempurna di lokal**, karena di sana cache tidak menyala. Gejalanya baru muncul di produksi, sebagai koneksi yang gagal atau kunci API yang kosong — jauh dari baris yang menyebabkannya. Perhatikan pola file config di atas sekaligus memberi keuntungan lain: nama environment variable hanya disebut di satu tempat, jadi menggantinya nanti tidak perlu menyisir seluruh kode.',
       ),
 
       h2('Membuat perintah sendiri'),
@@ -5407,7 +5410,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Artisan dan Tinker paling berguna bukan untuk membuat berkas melainkan untuk **menjawab pertanyaan tentang aplikasi yang sedang berjalan**. Tiga perintah berikut menjawab tiga pertanyaan yang paling sering muncul saat menelusuri masalah.',
+        'Artisan dan Tinker paling berguna bukan untuk membuat file melainkan untuk **menjawab pertanyaan tentang aplikasi yang sedang berjalan**. Tiga perintah berikut menjawab tiga pertanyaan yang paling sering muncul saat menelusuri masalah.',
       ),
       code(
         'text',
@@ -5445,7 +5448,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Baris kedua memuat jebakan yang layak diketahui sebelum ditemui. Begitu `config:cache` dijalankan, Laravel **berhenti membaca berkas `.env` sama sekali** dan hanya memakai nilai yang sudah tersimpan di cache. Jadi memanggil `env()` di luar berkas konfigurasi akan mengembalikan `null` di produksi, meski variabelnya jelas ada. Aturan yang menutupnya, `env()` hanya boleh dipanggil di dalam berkas `config/`, dan seluruh kode lain membaca lewat `config()`.',
+        'Baris kedua memuat jebakan yang layak diketahui sebelum ditemui. Begitu `config:cache` dijalankan, Laravel **berhenti membaca file `.env` sama sekali** dan hanya memakai nilai yang sudah tersimpan di cache. Jadi memanggil `env()` di luar file konfigurasi akan mengembalikan `null` di produksi, meski variabelnya jelas ada. Aturan yang menutupnya, `env()` hanya boleh dipanggil di dalam file `config/`, dan seluruh kode lain membaca lewat `config()`.',
       ),
       p(
         'Tinker sendiri paling berharga untuk memeriksa hal yang sulit dilihat dari luar, terutama **query yang sebenarnya dijalankan**.',
@@ -5549,7 +5552,7 @@ export const lessons: LessonDraft[] = [
             'Diukur di bab database, `UPDATE` tanpa `WHERE` menyentuh 5000 baris. Hitung dulu dengan syarat yang sama',
           ],
           [
-            'Memanggil `env()` di luar berkas `config/`',
+            'Memanggil `env()` di luar file `config/`',
             'Nilainya kan dari `.env`',
             'Setelah `config:cache`, `.env` tidak dibaca lagi dan hasilnya `null` di produksi. Pakai `config()`',
           ],
@@ -5576,25 +5579,25 @@ export const lessons: LessonDraft[] = [
       references(
         {
           label: 'Artisan Console',
-          href: 'https://laravel.com/docs/12.x/artisan',
+          href: 'https://laravel.com/docs/13.x/artisan',
           source: 'Laravel',
           note: 'Seluruh perintah bawaan beserta cara membuat perintah sendiri.',
         },
         {
           label: 'Tinker',
-          href: 'https://laravel.com/docs/12.x/artisan#tinker',
+          href: 'https://laravel.com/docs/13.x/artisan#tinker',
           source: 'Laravel',
           note: 'REPL dengan aplikasi termuat, beserta batasan yang perlu diketahui.',
         },
         {
           label: 'Configuration — Caching & env()',
-          href: 'https://laravel.com/docs/12.x/configuration#configuration-caching',
+          href: 'https://laravel.com/docs/13.x/configuration#configuration-caching',
           source: 'Laravel',
           note: 'Peringatan resmi bahwa `env()` mengembalikan `null` setelah `config:cache`.',
         },
         {
           label: 'Task Scheduling',
-          href: 'https://laravel.com/docs/12.x/scheduling',
+          href: 'https://laravel.com/docs/13.x/scheduling',
           source: 'Laravel',
           note: 'Menjadwalkan perintah kustom seperti contoh pembersih catatan di atas.',
         },
@@ -5606,7 +5609,7 @@ export const lessons: LessonDraft[] = [
     'praktik-crud-laravel',
     'Praktik: REST API CRUD "catatan" dengan Laravel',
     21,
-    'API yang sama dengan Bab 3.14, dibangun dengan Laravel.',
+    'API yang sama dengan Bab 4.14, dibangun dengan Laravel.',
     [
       p(
         'Bangun API yang **spesifikasinya identik** dengan yang kamu buat di Express. Membangun hal yang sama dua kali dengan alat berbeda adalah cara tercepat melihat mana yang merupakan prinsip dan mana yang sekadar kebiasaan framework.',
@@ -5616,7 +5619,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'membangun hal yang sama dua kali',
           meaning:
-            'Metode belajar latihan ini. Spesifikasinya **identik** dengan Bab 3.14 di Express. Membangunnya lagi dengan alat berbeda adalah cara tercepat melihat mana yang **prinsip** dan mana yang sekadar kebiasaan framework.',
+            'Metode belajar latihan ini. Spesifikasinya **identik** dengan Bab 4.14 di Express. Membangunnya lagi dengan alat berbeda adalah cara tercepat melihat mana yang **prinsip** dan mana yang sekadar kebiasaan framework.',
         },
         {
           term: 'Sanctum',
@@ -5626,7 +5629,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'install:api',
           meaning:
-            'Perintah yang menyiapkan seluruh berkas API sekaligus — `routes/api.php`, migration token Sanctum, dan pendaftarannya. Sejak Laravel 11, berkas rute API tidak lagi ada secara default sampai perintah ini dijalankan.',
+            'Perintah yang menyiapkan seluruh file API sekaligus — `routes/api.php`, migration token Sanctum, dan pendaftarannya. Sejak Laravel 11, file rute API tidak lagi ada secara default sampai perintah ini dijalankan.',
         },
         {
           term: 'Policy',
@@ -5675,7 +5678,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Judulnya berbunyi "sama persis", dan itu disengaja: spesifikasi ini identik dengan praktik Express di sub-bab 3.14. Membangun hal yang sama dua kali dengan stack berbeda memperlihatkan mana yang benar-benar prinsip dan mana yang sekadar cara sebuah framework menuliskannya. Status kodenya sama, aturan kepemilikannya sama, dan alasan `404` dipilih untuk catatan milik orang lain juga sama — yang berbeda hanya nama alat yang mengerjakannya.',
+        'Judulnya berbunyi "sama persis", dan itu disengaja: spesifikasi ini identik dengan praktik Express di sub-bab 4.14. Membangun hal yang sama dua kali dengan stack berbeda memperlihatkan mana yang benar-benar prinsip dan mana yang sekadar cara sebuah framework menuliskannya. Status kodenya sama, aturan kepemilikannya sama, dan alasan `404` dipilih untuk catatan milik orang lain juga sama — yang berbeda hanya nama alat yang mengerjakannya.',
       ),
 
       h2('Menyiapkan'),
@@ -5696,10 +5699,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        '`php artisan install:api` adalah langkah yang mudah terlewat pada Laravel 11 ke atas: berkas `routes/api.php` **tidak ada** secara bawaan, dan perintah inilah yang membuatnya sekaligus mendaftarkan migration token Sanctum. Tanpa itu, rute API yang kamu tulis tidak akan pernah terdaftar dan `route:list` tidak menampilkannya.',
+        '`php artisan install:api` adalah langkah yang mudah terlewat pada Laravel 11 ke atas: file `routes/api.php` **tidak ada** secara bawaan, dan perintah inilah yang membuatnya sekaligus mendaftarkan migration token Sanctum. Tanpa itu, rute API yang kamu tulis tidak akan pernah terdaftar dan `route:list` tidak menampilkannya.',
       ),
       p(
-        'Lima perintah `make:` di bawahnya menyiapkan seluruh lapisan sekaligus, dan urutannya mencerminkan aliran satu permintaan: rute → controller → Form Request → Policy → Resource. Perhatikan `--model=Catatan` muncul dua kali; pada controller ia mengisi type-hint route model binding, dan pada policy ia menghasilkan kerangka method yang sudah menerima `User` dan `Catatan`. Jalankan semuanya sekarang supaya berkasnya siap, lalu isi satu per satu di bagian berikut.',
+        'Lima perintah `make:` di bawahnya menyiapkan seluruh lapisan sekaligus, dan urutannya mencerminkan aliran satu permintaan: rute → controller → Form Request → Policy → Resource. Perhatikan `--model=Catatan` muncul dua kali; pada controller ia mengisi type-hint route model binding, dan pada policy ia menghasilkan kerangka method yang sudah menerima `User` dan `Catatan`. Jalankan semuanya sekarang supaya file-nya siap, lalu isi satu per satu di bagian berikut.',
       ),
 
       h2('Policy — inti otorisasinya'),
@@ -5736,7 +5739,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'app/Policies/CatatanPolicy.php' },
       ),
       p(
-        'Ketiga method berisi perbandingan yang sama persis, dan itu wajar karena aturan kepemilikannya memang satu, yaitu `penulis_id` harus sama dengan id pengguna yang meminta. Nilainya bukan pada kerumitan melainkan pada **letaknya**, sebab aturan itu tertulis di satu berkas, bukan tersebar sebagai `if` di lima method controller yang masing-masing bisa salah tulis. Ketika nanti admin boleh melihat semuanya, satu method `before()` di kelas ini mengubah perilaku seluruh aplikasi.',
+        'Ketiga method berisi perbandingan yang sama persis, dan itu wajar karena aturan kepemilikannya memang satu, yaitu `penulis_id` harus sama dengan id pengguna yang meminta. Nilainya bukan pada kerumitan melainkan pada **letaknya**, sebab aturan itu tertulis di satu file, bukan tersebar sebagai `if` di lima method controller yang masing-masing bisa salah tulis. Ketika nanti admin boleh melihat semuanya, satu method `before()` di kelas ini mengubah perilaku seluruh aplikasi.',
       ),
       p(
         'Perhatikan nama method-nya, yaitu `view`, `update`, dan `delete`, cocok dengan argumen pertama `$this->authorize(...)` di controller. Pencocokan itu berdasarkan nama, jadi salah ketik `updated` alih-alih `update` akan membuat Laravel mengeluh policy-nya tidak ada, bukan diam-diam meloloskan. Laravel 11 ke atas juga menemukan kelas ini otomatis dari konvensi penamaannya (`Catatan` → `CatatanPolicy`), sehingga tidak ada pendaftaran manual yang perlu ditulis.',
@@ -5800,7 +5803,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Method `index` merangkum hampir seluruh bab ini dalam satu rangkaian. `where('penulis_id', ...)` menjaga kepemilikan di lapisan data — bukan Policy, karena Policy bekerja per objek dan endpoint daftar tidak memanggilnya per baris. `with('penulis:id,name')` mencegah N+1 sekaligus membatasi kolom yang diambil, dengan `id` yang wajib ikut. `withCount('komentar')` mengambil jumlahnya lewat subquery tanpa memuat satu komentar pun. Dan `orderByDesc('id')` setelah `latest('created_at')` adalah pemecah seri dari sub-bab 2.4, yang mencegah item muncul dua kali antar halaman.",
+        "Method `index` merangkum hampir seluruh bab ini dalam satu rangkaian. `where('penulis_id', ...)` menjaga kepemilikan di lapisan data — bukan Policy, karena Policy bekerja per objek dan endpoint daftar tidak memanggilnya per baris. `with('penulis:id,name')` mencegah N+1 sekaligus membatasi kolom yang diambil, dengan `id` yang wajib ikut. `withCount('komentar')` mengambil jumlahnya lewat subquery tanpa memuat satu komentar pun. Dan `orderByDesc('id')` setelah `latest('created_at')` adalah pemecah seri dari sub-bab 3.4, yang mencegah item muncul dua kali antar halaman.",
       ),
       p(
         'Perhatikan pembagian tugas antara `index` dan tiga method di bawahnya. Yang pertama memakai **scope query**, sisanya memakai `$this->authorize(...)` karena route model binding sudah terlanjur mengambil objeknya, dan tanpa baris itu komentar "Tanpa baris ini: IDOR" pada `show` berlaku harfiah. Perhatikan juga `$catatan->load(\'penulis:id,name\')` di `show`, sebab `load` adalah versi `with` untuk model yang **sudah** diambil, dan tanpa itu `whenLoaded` di Resource akan diam sehingga field penulisnya hilang dari respons.',
@@ -5820,7 +5823,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Tiga baris ini menghasilkan lima endpoint yang seluruhnya terjaga. `auth:sanctum` menolak permintaan tanpa token yang sah, dan `throttle:100,1` membatasi seratus permintaan per menit per pemanggil — padanan `express-rate-limit` dari Bab 3, hanya sudah tersedia bawaan. Perhatikan keduanya dipasang pada **grup**, sehingga endpoint baru yang ditambahkan ke dalamnya otomatis ikut terlindungi: bentuk konkret prinsip "default tolak" dari sub-bab 5.1.',
+        'Tiga baris ini menghasilkan lima endpoint yang seluruhnya terjaga. `auth:sanctum` menolak permintaan tanpa token yang sah, dan `throttle:100,1` membatasi seratus permintaan per menit per pemanggil — padanan `express-rate-limit` dari Bab 4, hanya sudah tersedia bawaan. Perhatikan keduanya dipasang pada **grup**, sehingga endpoint baru yang ditambahkan ke dalamnya otomatis ikut terlindungi: bentuk konkret prinsip "default tolak" dari sub-bab 6.1.',
       ),
       p(
         'Setelah menulis ini, jalankan `php artisan route:list --path=catatan` dan periksa kolom middleware-nya. Kelima baris harus menampilkan `auth:sanctum` dan `throttle`; baris yang kolomnya kosong berarti rutenya jatuh di luar grup dan terbuka untuk siapa saja.',
@@ -5895,7 +5898,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Membandingkan dengan versi Express'),
       table(
-        ['Kebutuhan', 'Express (Bab 3)', 'Laravel'],
+        ['Kebutuhan', 'Express (Bab 4)', 'Laravel'],
         [
           ['Validasi', 'Zod + middleware buatan sendiri', 'Form Request'],
           ['Otorisasi', 'Cek manual di service + scope query', 'Policy + scope query'],
@@ -5914,7 +5917,7 @@ export const lessons: LessonDraft[] = [
       checklist(
         'bb4-praktik',
         'Checklist praktik bab ini',
-        'Setiap berkas PHP diawali `declare(strict_types=1)`',
+        'Setiap file PHP diawali `declare(strict_types=1)`',
         'Setiap method controller yang menerima model memanggil `$this->authorize(...)`',
         "Query daftar di-scope dengan `where('penulis_id', $request->user()->id)`",
         '`$fillable` didaftarkan eksplisit; tidak ada `$guarded = []` di mana pun',
@@ -6034,7 +6037,7 @@ export const lessons: LessonDraft[] = [
                         'total' => Diskon::total($produk->harga, $data['jumlah']),
                     ]);
                 });
-                // Pengiriman surel SENGAJA di luar transaksi: memanggil layanan
+                // Pengiriman email SENGAJA di luar transaksi: memanggil layanan
                 // luar di dalamnya menahan kunci selama menunggu jaringan.
             }
         }
@@ -6047,7 +6050,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Yang memisahkan CRUD siap pakai dari CRUD latihan adalah jalur yang tidak nyaman, dan seluruhnya bisa diuji dalam satu berkas perintah.',
+        'Yang memisahkan CRUD siap pakai dari CRUD latihan adalah jalur yang tidak nyaman, dan seluruhnya bisa diuji dalam satu file perintah.',
       ),
       code(
         'text',
@@ -6162,24 +6165,24 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris pertama pantas menjadi penutup kategori ini. Sebuah endpoint dinyatakan selesai bukan ketika ia mengembalikan data yang benar, melainkan ketika setiap jalur kegagalannya sudah dijalankan sekali dan menghasilkan status serta pesan yang memang dirancang. Berkas `uji-crud.sh` di atas menutup seluruhnya dalam beberapa detik, dan ia tetap berguna berbulan-bulan kemudian ketika seseorang mengubah sesuatu dan ingin tahu apakah ada yang rusak.',
+        'Baris pertama pantas menjadi penutup kategori ini. Sebuah endpoint dinyatakan selesai bukan ketika ia mengembalikan data yang benar, melainkan ketika setiap jalur kegagalannya sudah dijalankan sekali dan menghasilkan status serta pesan yang memang dirancang. File `uji-crud.sh` di atas menutup seluruhnya dalam beberapa detik, dan ia tetap berguna berbulan-bulan kemudian ketika seseorang mengubah sesuatu dan ingin tahu apakah ada yang rusak.',
       ),
       references(
         {
           label: 'Laravel Sanctum',
-          href: 'https://laravel.com/docs/12.x/sanctum',
+          href: 'https://laravel.com/docs/13.x/sanctum',
           source: 'Laravel',
           note: 'Autentikasi token untuk API, beserta perintah `install:api`.',
         },
         {
           label: 'Authorization — Policies',
-          href: 'https://laravel.com/docs/12.x/authorization#creating-policies',
+          href: 'https://laravel.com/docs/13.x/authorization#creating-policies',
           source: 'Laravel',
           note: 'Nama metode policy dan bagaimana Laravel memetakannya ke aksi.',
         },
         {
           label: 'HTTP Tests',
-          href: 'https://laravel.com/docs/12.x/http-tests',
+          href: 'https://laravel.com/docs/13.x/http-tests',
           source: 'Laravel',
           note: 'Assertion yang dipakai membuktikan otorisasi menolak pengguna lain.',
         },

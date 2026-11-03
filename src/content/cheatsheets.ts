@@ -7,9 +7,16 @@ import type { CodeLang } from '@/lib/content/types';
  * and forget again — syntax, a flag, an argument order. Explanations belong in the curriculum.
  *
  * Versions follow the curriculum, not the newest release (`node:22-alpine`, `actions/checkout@v4`,
- * Next.js 16, Laravel 11/12, PostgreSQL 16.15, Zod 4). A sheet that disagrees with the lesson it
- * summarises leaves the reader unsure which one is right. Every row was checked against the tool
- * itself where this machine has it; see plans/cheatsheet-perluasan/planning.md for which ones.
+ * Next.js 16, Laravel 11/12, PostgreSQL 16.15, Zod 4, Playwright 1.64.0, Cypress 16.1.1). A sheet
+ * that disagrees with the lesson it summarises leaves the reader unsure which one is right. Every
+ * row was checked against the tool itself where this machine has it; see
+ * plans/cheatsheet-perluasan/planning.md for which ones, and plans/kategori-qa-automation/ for the
+ * Playwright and Cypress sheets, whose CI rows deliberately follow QA Automation chapter 5
+ * (`checkout@v7`, `upload-artifact@v7`) rather than the CI/CD sheet's `@v4`.
+ *
+ * The two Spreadsheet sheets follow plans/kategori-spreadsheet/: every formula row was computed in
+ * LibreOffice Calc 25.8.7 and 24.2.7 (kasus/buat-cs.py, keluaran/cs-*), and every shortcut and menu
+ * row is copied from a lesson table that was already checked against the official documentation.
  *
  * Kept as one file on purpose: architecture-design/fondasi cites `src/content/cheatsheets.ts` as
  * part of this repository's own dependency graph, and `glossary.ts` sets the same precedent.
@@ -22,6 +29,8 @@ export const CHEATSHEET_GROUPS = [
   'Keamanan',
   'Deployment & operasional',
   'Arsitektur & AI',
+  'Testing & QA',
+  'Spreadsheet',
 ] as const;
 
 export type CheatsheetGroup = (typeof CHEATSHEET_GROUPS)[number];
@@ -94,7 +103,7 @@ export const cheatsheets: Cheatsheet[] = [
           { code: 'Object.keys(o)', note: 'Daftar key' },
           { code: 'Object.fromEntries(pasangan)', note: 'Kebalikan dari `entries`' },
           { code: '{ ...a, ...b }', note: 'Gabung dangkal, isi `b` menimpa `a`' },
-          { code: 'structuredClone(o)', note: 'Salinan dalam, termasuk Date dan Map' },
+          { code: 'structuredClone(o)', note: 'Deep copy, termasuk Date dan Map' },
           {
             code: "o?.a?.b ?? 'bawaan'",
             note: 'Akses aman plus nilai bawaan saat `null` atau `undefined`',
@@ -185,7 +194,7 @@ export const cheatsheets: Cheatsheet[] = [
         lang: 'js',
         rows: [
           { code: 'export function hitung() {}', note: 'Named export' },
-          { code: 'export default Kartu', note: 'Satu default export per berkas' },
+          { code: 'export default Kartu', note: 'Satu default export per file' },
           {
             code: "import Kartu, { hitung } from './kartu.js'",
             note: 'Default dan named sekaligus',
@@ -197,7 +206,7 @@ export const cheatsheets: Cheatsheet[] = [
           },
           {
             code: "import data from './data.json' with { type: 'json' }",
-            note: 'Impor berkas JSON sebagai modul',
+            note: 'Impor file JSON sebagai modul',
           },
         ],
       },
@@ -413,6 +422,27 @@ export const cheatsheets: Cheatsheet[] = [
       'Tipe yang paling sering ditulis, cara mempersempitnya, dan pola untuk React. Semua tipe hilang saat build, jadi tidak ada di JavaScript hasilnya.',
     sections: [
       {
+        title: 'Menjalankan dan memeriksa',
+        lang: 'bash',
+        rows: [
+          {
+            code: 'npm install --save-dev --save-exact typescript@6.0.3',
+            note: 'Versi yang sama persis di semua komputer tim',
+          },
+          {
+            code: 'node app.ts',
+            note: 'Node 22.18 ke atas menjalankan `.ts` langsung, tanpa memeriksa tipe',
+          },
+          { code: 'npx tsc', note: 'Memeriksa seluruh project sesuai `tsconfig.json`' },
+          { code: 'npx tsc --watch', note: 'Memeriksa ulang setiap kali file disimpan' },
+          { code: 'npx tsc --showConfig', note: 'Pengaturan yang benar-benar berlaku' },
+          {
+            code: 'npx tsc -p tsconfig.build.json',
+            note: 'Build ke `.js` dengan konfigurasi tersendiri, untuk browser',
+          },
+        ],
+      },
+      {
         title: 'Tipe dasar',
         lang: 'ts',
         rows: [
@@ -467,6 +497,14 @@ export const cheatsheets: Cheatsheet[] = [
             code: "document.getElementById('app')!",
             note: 'Anggap pasti bukan `null`. Hindari kalau bisa dicek',
           },
+          {
+            code: 'function isTugas(x: unknown): x is Tugas {}',
+            note: 'Type guard yang bisa dipakai ulang untuk data dari luar',
+          },
+          {
+            code: 'const belumDitangani: never = aksi',
+            note: 'Pengaman di `default`, menunjuk union yang belum ditangani',
+          },
         ],
       },
       {
@@ -508,6 +546,25 @@ export const cheatsheets: Cheatsheet[] = [
           },
           { code: 'useState<User | null>(null)', note: 'Sebut tipenya kalau nilai awal `null`' },
           { code: 'useRef<HTMLInputElement>(null)', note: 'Ref ke elemen DOM' },
+        ],
+      },
+      {
+        title: 'Modul dan migrasi',
+        lang: 'ts',
+        rows: [
+          {
+            code: "import type { Tugas } from './todo.ts'",
+            note: 'Impor tipe saja, dibuang saat program berjalan',
+          },
+          { code: '// @ts-check', note: 'Baris pertama file `.js`, minta file itu diperiksa' },
+          {
+            code: '/** @param {string} judul */',
+            note: 'Tipe parameter di file JavaScript lewat JSDoc',
+          },
+          {
+            code: '// @ts-expect-error menunggu modul pembayaran',
+            note: 'Bungkam satu error, dan melapor saat error-nya sudah hilang',
+          },
         ],
       },
     ],
@@ -629,10 +686,10 @@ export const cheatsheets: Cheatsheet[] = [
     slug: 'nextjs',
     title: 'Next.js App Router',
     group: 'Frontend',
-    summary: 'App Router pada Next.js 16. Nama berkas di folder `app` menentukan perilakunya.',
+    summary: 'App Router pada Next.js 16. Nama file di folder `app` menentukan perilakunya.',
     sections: [
       {
-        title: 'Berkas khusus',
+        title: 'File khusus',
         lang: 'text',
         rows: [
           { code: 'app/page.tsx', note: 'Halaman untuk URL `/`' },
@@ -685,13 +742,13 @@ export const cheatsheets: Cheatsheet[] = [
         title: 'Client & server',
         lang: 'tsx',
         rows: [
-          { code: "'use client'", note: 'Baris pertama berkas yang butuh state atau event' },
+          { code: "'use client'", note: 'Baris pertama file yang butuh state atau event' },
           { code: "'use server'", note: 'Menandai Server Function yang bisa dipanggil dari form' },
           {
             code: "revalidatePath('/produk')",
             note: 'Buang cache halaman setelah datanya berubah',
           },
-          { code: "import 'server-only'", note: 'Build gagal kalau berkas ini terimpor ke klien' },
+          { code: "import 'server-only'", note: 'Build gagal kalau file ini terimpor ke klien' },
           {
             code: "import { useRouter } from 'next/navigation'",
             note: 'Di App Router, bukan dari `next/router`',
@@ -969,7 +1026,7 @@ export const cheatsheets: Cheatsheet[] = [
           { code: 'curl -L http://contoh.id', note: 'Ikuti redirect' },
           {
             code: 'curl -o berkas.zip https://contoh.id/berkas.zip',
-            note: 'Simpan hasilnya ke berkas',
+            note: 'Simpan hasilnya ke file',
           },
         ],
       },
@@ -1049,7 +1106,7 @@ export const cheatsheets: Cheatsheet[] = [
         rows: [
           {
             code: 'node --watch app.js',
-            note: 'Restart otomatis saat berkas berubah, tanpa nodemon',
+            note: 'Restart otomatis saat file berubah, tanpa nodemon',
           },
           { code: 'node --env-file=.env app.js', note: 'Muat `.env` tanpa dotenv' },
           { code: 'node --test', note: 'Jalankan test dengan test runner bawaan' },
@@ -1338,7 +1395,7 @@ export const cheatsheets: Cheatsheet[] = [
             code: 'Strict-Transport-Security: max-age=63072000; includeSubDomains',
             note: 'Paksa HTTPS selama dua tahun',
           },
-          { code: 'X-Content-Type-Options: nosniff', note: 'Browser tidak menebak jenis berkas' },
+          { code: 'X-Content-Type-Options: nosniff', note: 'Browser tidak menebak jenis file' },
           {
             code: 'Referrer-Policy: strict-origin-when-cross-origin',
             note: 'Path lengkap tidak bocor ke situs lain',
@@ -1387,7 +1444,7 @@ export const cheatsheets: Cheatsheet[] = [
         lang: 'bash',
         rows: [
           { code: 'git status', note: 'Selalu cek sebelum melakukan apa pun' },
-          { code: 'git add <file>', note: 'Per berkas, bukan `git add .`' },
+          { code: 'git add <file>', note: 'Per file, bukan `git add .`' },
           { code: 'git diff --staged', note: 'Lihat persis apa yang akan di-commit' },
           {
             code: 'git commit -m "feat: tambah filter produk"',
@@ -1427,7 +1484,7 @@ export const cheatsheets: Cheatsheet[] = [
         lang: 'bash',
         rows: [
           { code: 'git restore <file>', note: 'Buang perubahan yang belum di-stage' },
-          { code: 'git restore --staged <file>', note: 'Batalkan stage, isi berkas tetap' },
+          { code: 'git restore --staged <file>', note: 'Batalkan stage, isi file tetap' },
           { code: 'git commit --amend', note: 'Perbaiki commit terakhir yang belum di-push' },
           {
             code: 'git reset --soft HEAD~1',
@@ -1533,7 +1590,7 @@ export const cheatsheets: Cheatsheet[] = [
         lang: 'yaml',
         rows: [
           { code: 'ports: ["3000:3000"]', note: 'Buka port host ke container' },
-          { code: 'env_file: .env', note: 'Muat variabel lingkungan dari berkas' },
+          { code: 'env_file: .env', note: 'Muat environment variable dari file' },
           {
             code: 'depends_on: { db: { condition: service_healthy } }',
             note: 'Tunggu database sehat dulu',
@@ -1621,7 +1678,7 @@ export const cheatsheets: Cheatsheet[] = [
           },
           {
             code: 'env: { NODE_ENV: production }',
-            note: 'Variabel lingkungan untuk semua langkah',
+            note: 'Environment variable untuk semua langkah',
           },
         ],
       },
@@ -1635,7 +1692,7 @@ export const cheatsheets: Cheatsheet[] = [
       'Perintah di server Linux, dari SSH sampai pm2 dan nginx. Alamat `203.0.113.10` hanyalah contoh, ganti dengan alamat servermu.',
     sections: [
       {
-        title: 'SSH & berkas',
+        title: 'SSH & file',
         lang: 'bash',
         rows: [
           { code: 'ssh deploy@203.0.113.10', note: 'Masuk ke server sebagai user `deploy`' },
@@ -1644,7 +1701,7 @@ export const cheatsheets: Cheatsheet[] = [
             note: 'Buat pasangan kunci SSH',
           },
           { code: 'ssh-copy-id deploy@203.0.113.10', note: 'Pasang kunci publik di server' },
-          { code: 'scp .env deploy@203.0.113.10:/srv/app/', note: 'Salin satu berkas ke server' },
+          { code: 'scp .env deploy@203.0.113.10:/srv/app/', note: 'Salin satu file ke server' },
           {
             code: 'rsync -az --delete dist/ deploy@203.0.113.10:/srv/app/dist/',
             note: 'Samakan isi folder, hanya yang berubah yang dikirim',
@@ -1657,7 +1714,7 @@ export const cheatsheets: Cheatsheet[] = [
         rows: [
           {
             code: 'pm2 start ecosystem.config.js --env production',
-            note: 'Jalankan aplikasi dari berkas konfigurasi',
+            note: 'Jalankan aplikasi dari file konfigurasi',
           },
           { code: 'pm2 reload api', note: 'Restart tanpa downtime' },
           { code: 'pm2 logs api --lines 50', note: 'Lima puluh baris log terakhir' },
@@ -1830,7 +1887,7 @@ export const cheatsheets: Cheatsheet[] = [
         rows: [
           {
             code: 'docs/adr/0007-kolom-penghitung.md',
-            note: 'Satu berkas untuk setiap keputusan, bernomor urut',
+            note: 'Satu file untuk setiap keputusan, bernomor urut',
           },
           { code: '# ADR 0007: Judul keputusan', note: 'Judul berupa keputusan, bukan topik' },
           {
@@ -1869,7 +1926,7 @@ export const cheatsheets: Cheatsheet[] = [
           { code: 'src/pesanan/index.ts', note: 'Satu pintu masuk resmi untuk setiap modul' },
           {
             code: "import { buatPesanan } from '@/pesanan'",
-            note: 'Impor lewat pintu masuk, bukan berkas di dalamnya',
+            note: 'Impor lewat pintu masuk, bukan file di dalamnya',
           },
           {
             code: "export type { Pesanan } from './tipe'",
@@ -1925,11 +1982,11 @@ export const cheatsheets: Cheatsheet[] = [
           { code: '/compact', note: 'Ringkas percakapan supaya context lega' },
           { code: 'Shift+Tab', note: 'Ganti mode izin, termasuk plan mode' },
           { code: 'Esc', note: 'Hentikan Claude di tengah jalan' },
-          { code: '@src/app/page.tsx', note: 'Sertakan berkas ke dalam prompt' },
+          { code: '@src/app/page.tsx', note: 'Sertakan file ke dalam prompt' },
         ],
       },
       {
-        title: 'Berkas konfigurasi',
+        title: 'File konfigurasi',
         lang: 'text',
         rows: [
           { code: 'CLAUDE.md', note: 'Instruksi project, dibaca di awal setiap sesi' },
@@ -1958,6 +2015,915 @@ export const cheatsheets: Cheatsheet[] = [
             code: 'AGENTS.md',
             note: 'Instruksi project yang dibaca Codex dan banyak alat lain',
           },
+        ],
+      },
+    ],
+  },
+  /* ============================================================ Testing & QA */
+  {
+    slug: 'playwright',
+    title: 'Playwright',
+    group: 'Testing & QA',
+    summary:
+      'Perintah dan API yang dipakai di QA Automation, untuk Playwright 1.64.0 dengan TypeScript. Locator mengikuti teks yang dilihat pengguna, dan setiap assertion yang membaca halaman diawali `await`.',
+    sections: [
+      {
+        title: 'Menjalankan',
+        lang: 'bash',
+        rows: [
+          { code: 'npx playwright test', note: 'Semua test sesuai `playwright.config.ts`' },
+          { code: 'npx playwright test tests/daftar.spec.ts', note: 'Satu file saja' },
+          { code: 'npx playwright test -g "umur 17"', note: 'Test yang namanya cocok dengan pola' },
+          { code: 'npx playwright test --grep @regresi', note: 'Test yang berlabel tag itu' },
+          { code: 'npx playwright test --headed', note: 'Tampilkan browser selama test berjalan' },
+          {
+            code: 'npx playwright test --ui',
+            note: 'Mode interaktif untuk menulis dan menelusuri test',
+          },
+          {
+            code: 'npx playwright test --last-failed',
+            note: 'Hanya test yang gagal di putaran terakhir',
+          },
+          {
+            code: 'npx playwright test --repeat-each=5',
+            note: 'Ulangi setiap test, cara membuktikan flaky test',
+          },
+          {
+            code: 'npx playwright test --workers=1',
+            note: 'Satu proses, test berjalan satu per satu',
+          },
+          { code: 'npx playwright test --no-deps', note: 'Lewati setup project' },
+          {
+            code: 'CI=true npx playwright test',
+            note: 'Tirukan pengaturan CI di komputer sendiri',
+          },
+        ],
+      },
+      {
+        title: 'Laporan dan trace',
+        lang: 'bash',
+        rows: [
+          { code: 'npx playwright show-report', note: 'Buka laporan HTML terakhir' },
+          {
+            code: 'npx playwright show-report laporan-playwright.zip',
+            note: 'Buka laporan dari artifact CI tanpa diekstrak',
+          },
+          {
+            code: 'npx playwright show-trace trace.zip',
+            note: 'Buka rekaman satu test di Trace Viewer',
+          },
+          {
+            code: 'npx playwright test --trace=retain-on-first-failure',
+            note: 'Simpan rekaman percobaan pertama yang gagal, untuk menyelidiki flaky test',
+          },
+          { code: 'npx playwright test --reporter=dot', note: 'Satu karakter per percobaan test' },
+          {
+            code: 'npx playwright test -u',
+            note: 'Perbarui baseline screenshot yang berubah, setelah diff-nya diperiksa',
+          },
+        ],
+      },
+      {
+        title: 'Locator dan aksi',
+        lang: 'ts',
+        rows: [
+          {
+            code: "page.getByRole('button', { name: 'Daftar' })",
+            note: 'Elemen lewat peran dan accessible name',
+          },
+          { code: "page.getByLabel('Email')", note: 'Kolom lewat teks label' },
+          { code: "page.getByPlaceholder('Cari judul buku')", note: 'Kolom lewat placeholder' },
+          { code: "page.getByText('Pesan sekarang')", note: 'Elemen lewat teksnya' },
+          {
+            code: "page.locator('section').filter({ has: page.getByRole('heading', { name: 'Masuk' }) })",
+            note: 'Persempit ke satu bagian halaman, obat strict mode violation',
+          },
+          {
+            code: "page.getByRole('listitem').filter({ hasText: 'Atlas Nusantara' })",
+            note: 'Baris yang memuat teks tertentu',
+          },
+          { code: "await page.goto('/')", note: 'Buka halaman relatif terhadap `baseURL`' },
+          { code: "await locator.fill('Rina')", note: 'Isi kolom setelah kolomnya siap' },
+          { code: 'await locator.click()', note: 'Klik setelah elemen terlihat, diam, dan aktif' },
+        ],
+      },
+      {
+        title: 'Assertion',
+        lang: 'ts',
+        rows: [
+          {
+            code: "await expect(locator).toHaveText('Masuk sebagai Ayu')",
+            note: 'Teks persis, diulang sampai cocok atau 5 detik habis',
+          },
+          { code: "await expect(locator).toContainText('Stok habis')", note: 'Memuat teks itu' },
+          {
+            code: 'await expect(locator).toHaveCount(0)',
+            note: 'Jumlah elemen. Nol berarti tidak ada',
+          },
+          {
+            code: "await expect(input).toHaveJSProperty('validationMessage', pesan)",
+            note: 'Pesan validasi bawaan browser',
+          },
+          { code: "await expect(page).toHaveTitle('Kedai Buku')", note: 'Judul halaman' },
+          {
+            code: "await expect(katalog).toHaveScreenshot('katalog.png')",
+            note: 'Bandingkan dengan baseline di folder `-snapshots`',
+          },
+          {
+            code: 'expect(res.status(), await res.text()).toBe(201)',
+            note: 'Jawaban server ikut tercetak saat gagal',
+          },
+          {
+            code: 'expect(data).toMatchObject({ ongkir: 0 })',
+            note: 'Hanya property yang disebut yang diperiksa',
+          },
+          { code: 'expect.any(Number)', note: 'Cocok dengan angka apa pun di dalam `toEqual`' },
+        ],
+      },
+      {
+        title: 'Struktur test',
+        lang: 'ts',
+        rows: [
+          {
+            code: "test.describe('di layar ponsel', () => {})",
+            note: 'Kelompok test di satu file',
+          },
+          {
+            code: "test.fail(true, 'B4, belum diperbaiki sampai 1.5.1')",
+            note: 'Bug yang ditunda. Jadi merah begitu bug-nya diperbaiki',
+          },
+          {
+            code: "test('R-02', { tag: '@regresi' }, async ({ request }) => {})",
+            note: 'Tag untuk `--grep`',
+          },
+          {
+            code: 'test.extend<{ kedai: KedaiBuku }>({ kedai: async ({ page }, use) => {} })',
+            note: 'Fixture sendiri. Kode sesudah `await use()` menjadi teardown',
+          },
+          {
+            code: "await page.route('**/api/buku', (route) => route.fulfill({ json: [] }))",
+            note: 'Jawaban palsu untuk permintaan halaman',
+          },
+          { code: "await request.get('/api/versi')", note: 'Panggil API tanpa browser' },
+          {
+            code: "page.on('pageerror', (err) => galat.push(err.message))",
+            note: 'Kumpulkan error yang dilempar aplikasi',
+          },
+          {
+            code: "await page.addInitScript((t) => sessionStorage.setItem('token', t), token)",
+            note: 'Isi sessionStorage sebelum halaman dimuat, karena storageState tidak menyimpannya',
+          },
+        ],
+      },
+      {
+        title: 'Konfigurasi untuk CI',
+        lang: 'ts',
+        rows: [
+          { code: 'retries: process.env.CI ? 2 : 0', note: 'Retry hanya di CI' },
+          {
+            code: 'workers: process.env.CI ? 1 : undefined',
+            note: 'Satu worker di CI, data bersama tidak bentrok',
+          },
+          { code: 'forbidOnly: !!process.env.CI', note: 'Tolak `test.only` yang tertinggal' },
+          {
+            code: 'failOnFlakyTests: !!process.env.CI',
+            note: 'Flaky test menggagalkan putaran CI',
+          },
+          {
+            code: 'ignoreSnapshots: !process.env.CI',
+            note: 'Screenshot hanya dibandingkan di lingkungan tempat baseline dibuat',
+          },
+          {
+            code: "trace: process.env.CI ? 'on-first-retry' : 'retain-on-failure'",
+            note: 'Rekaman yang disimpan di CI dan di komputer sendiri',
+          },
+          {
+            code: "webServer: { command: 'node kedai.mjs --ulang', cwd: 'aplikasi', url, reuseExistingServer: !process.env.CI }",
+            note: 'Aplikasi baru untuk setiap putaran CI',
+          },
+          {
+            code: "reporter: [['dot'], ['github'], ['html', { open: 'never' }]]",
+            note: 'Log pendek, annotation, dan laporan HTML sekaligus',
+          },
+        ],
+      },
+      {
+        title: 'GitHub Actions',
+        lang: 'yaml',
+        rows: [
+          {
+            code: 'container:\n  image: mcr.microsoft.com/playwright:v1.64.0-noble\n  options: --user 1001',
+            note: 'Job di image resmi. Tag-nya harus sama dengan versi Playwright',
+          },
+          { code: '- run: npm ci', note: 'Pasang dependency persis sesuai lockfile' },
+          { code: '- run: npm run e2e', note: 'Jalankan suite, `CI` sudah bernilai `true`' },
+          {
+            code: '- uses: actions/upload-artifact@v7\n  if: ${{ !cancelled() }}\n  with: { name: laporan-playwright, path: playwright-report/ }',
+            note: 'Unggah laporan walaupun test gagal',
+          },
+          { code: 'retention-days: 14', note: 'Masa simpan artifact sebelum dihapus' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'cypress',
+    title: 'Cypress',
+    group: 'Testing & QA',
+    summary:
+      'Perintah dan API Cypress 16.1.1 dengan TypeScript. Command diantrekan tanpa `await`, query dan `.should` diulang, sedangkan `.then` dijalankan sekali.',
+    sections: [
+      {
+        title: 'Memasang dan menjalankan',
+        lang: 'bash',
+        rows: [
+          {
+            code: 'npm install --save-dev --save-exact cypress@16.1.1 typescript@6.0.3',
+            note: 'Versi persis. Binary sekitar 250 MB ikut diunduh',
+          },
+          {
+            code: 'npm install-scripts approve cypress',
+            note: 'Setujui install script, diblokir npm 12 kalau belum',
+          },
+          { code: 'npx cypress install', note: 'Pasang binary kalau belum terunduh' },
+          { code: 'npx cypress verify', note: 'Pastikan binary bisa berjalan' },
+          { code: 'npx cypress info', note: 'Browser yang ditemukan Cypress' },
+          { code: 'npx cypress run', note: 'Semua spec, tanpa layar' },
+          {
+            code: 'npx cypress run --spec cypress/e2e/daftar.cy.ts',
+            note: 'Spec tertentu. Beberapa spec dipisah dengan koma',
+          },
+          { code: 'npx cypress run --browser chrome', note: 'Pilih browser untuk satu putaran' },
+          { code: 'npx cypress open', note: 'Mode interaktif dengan command log' },
+          {
+            code: 'npx tsc -p cypress --noEmit',
+            note: 'Periksa tipe, karena Cypress tidak memeriksanya',
+          },
+        ],
+      },
+      {
+        title: 'Konfigurasi',
+        lang: 'ts',
+        rows: [
+          {
+            code: "defaultBrowser: 'chrome'",
+            note: 'Hindari Electron bawaan yang sudah deprecated',
+          },
+          {
+            code: "e2e: { baseUrl: 'http://localhost:3000' }",
+            note: 'Dasar alamat untuk `cy.visit`',
+          },
+          { code: 'supportFile: false', note: 'Matikan file pendukung yang dicari secara bawaan' },
+          {
+            code: "setupNodeEvents(on) { on('task', { catat(pesan: string) { console.log(pesan); return null } }) }",
+            note: 'Daftarkan task yang berjalan di Node',
+          },
+          {
+            code: '"types": ["cypress", "node"]',
+            note: 'Di `cypress/tsconfig.json`. Butuh `@types/node` terpasang',
+          },
+        ],
+      },
+      {
+        title: 'Query dan aksi',
+        lang: 'ts',
+        rows: [
+          { code: "cy.visit('/')", note: 'Buka halaman relatif terhadap `baseUrl`' },
+          { code: "cy.get('#pesan-daftar')", note: 'Elemen lewat selector CSS' },
+          {
+            code: "cy.contains('label', 'Email').find('input')",
+            note: 'Kolom di dalam label bertuliskan Email',
+          },
+          {
+            code: "cy.contains('section', 'Daftar akun').within(() => {})",
+            note: 'Batasi pencarian ke satu bagian halaman',
+          },
+          { code: ".type('Rina')", note: 'Ketik ke kolom' },
+          { code: '.click()', note: 'Klik elemen' },
+          {
+            code: "cy.contains('#katalog li', 'Resep Masakan Rumahan').as('resep')",
+            note: 'Beri nama untuk dipakai lagi',
+          },
+          { code: "cy.get('@resep')", note: 'Pakai alias. Query-nya dijalankan ulang' },
+          { code: ".invoke('text')", note: 'Ambil hasil method elemen. Ikut diulang karena query' },
+        ],
+      },
+      {
+        title: 'Assertion dan retry',
+        lang: 'ts',
+        rows: [
+          {
+            code: ".should('have.text', 'Masuk sebagai Ayu')",
+            note: 'Teks persis, diulang sampai 4 detik',
+          },
+          { code: ".should('contain.text', 'Stok habis')", note: 'Memuat teks itu' },
+          { code: ".should('have.length', 1)", note: 'Jumlah elemen' },
+          { code: ".should('not.exist')", note: 'Elemen tidak ada' },
+          {
+            code: '.should((el) => { expect(el.text()).to.match(pola) })',
+            note: 'Callback `.should` ikut diulang',
+          },
+          { code: '.then((el) => {})', note: 'Dijalankan sekali, tidak diulang' },
+          {
+            code: "it.skip('...', () => {})",
+            note: 'Bug yang ditunda. Mocha tidak punya `it.fail`',
+          },
+        ],
+      },
+      {
+        title: 'Jaringan, sesi, dan Node',
+        lang: 'ts',
+        rows: [
+          {
+            code: "cy.intercept('GET', '/api/buku', { body: [] })",
+            note: 'Jawaban palsu untuk halaman',
+          },
+          {
+            code: "cy.intercept('POST', '/api/pesanan').as('pesanan')",
+            note: 'Awasi permintaan lewat alias',
+          },
+          { code: "cy.get('@pesanan.all')", note: 'Semua permintaan yang tertangkap alias itu' },
+          {
+            code: "cy.wait('@pesanan')",
+            note: 'Tunggu sampai permintaan itu terjadi, pengganti jeda tetap',
+          },
+          {
+            code: "cy.request({ method: 'POST', url: '/api/pesanan', failOnStatusCode: false })",
+            note: 'Status 4xx tidak langsung menggagalkan test',
+          },
+          {
+            code: "cy.session('ayu', () => {})",
+            note: 'Login sekali, sessionStorage ikut disimpan. Panggil `cy.visit` sesudahnya',
+          },
+          { code: "cy.task('catat', 'pesan')", note: 'Jalankan fungsi Node dari test' },
+          {
+            code: "cy.window().its('sessionStorage')",
+            note: 'Baca `window` aplikasi secara langsung',
+          },
+        ],
+      },
+    ],
+  },
+
+  /* ============================================================= Spreadsheet */
+  {
+    slug: 'spreadsheet-rumus',
+    title: 'Rumus Spreadsheet',
+    group: 'Spreadsheet',
+    summary:
+      'Fungsi yang paling sering dicari ulang, dengan nama fungsi Inggris dan pemisah titik koma. Contoh merujuk tabel Jual di `A1:F11` dari Spreadsheet Mahir, dan setiap hasil dihitung di LibreOffice Calc 25.8.7 dan 24.2.7. Nilai logika tampil BENAR dan SALAH di locale Indonesia.',
+    sections: [
+      {
+        title: 'Hitung dan bulatkan',
+        lang: 'text',
+        rows: [
+          { code: '=SUM(F2:F11)', note: 'Jumlah, hasil 394000' },
+          { code: '=AVERAGE(F2:F11)', note: 'Rata-rata, hasil 39400' },
+          { code: '=COUNT(F2:F11)', note: 'Banyaknya sel berisi angka, hasil 10' },
+          { code: '=COUNTA(B2:B11)', note: 'Banyaknya sel tidak kosong, termasuk teks, hasil 10' },
+          { code: '=COUNTBLANK(F2:F12)', note: 'Banyaknya sel kosong, hasil 1' },
+          { code: '=MAX(F2:F11)', note: 'Nilai terbesar, hasil 90000' },
+          { code: '=MIN(F2:F11)', note: 'Nilai terkecil, hasil 15000' },
+          {
+            code: '=SUBTOTAL(9;F2:F11)',
+            note: 'Jumlah yang mengabaikan baris tersaring filter. Kode 109 ikut mengabaikan baris yang disembunyikan',
+          },
+          {
+            code: '=SUMPRODUCT((B2:B11="Bandung")*(D2:D11="Kopi")*F2:F11)',
+            note: 'Jumlah dengan beberapa syarat sekaligus, hasil 153000',
+          },
+          {
+            code: '=ROUND(F2/7;0)',
+            note: 'Bulatkan ke bilangan bulat terdekat, 7714,2857 menjadi 7714',
+          },
+          { code: '=ROUND(F2/7;-2)', note: 'Digit negatif membulatkan ke ratusan, hasil 7700' },
+          { code: '=ROUNDUP(F2/7;0)', note: 'Selalu ke atas, hasil 7715' },
+          { code: '=ROUNDDOWN(F2/7;0)', note: 'Selalu ke bawah, hasil 7714' },
+          { code: '=INT(F2/7)', note: 'Buang bagian desimal ke arah bawah, hasil 7714' },
+          { code: '=MOD(E2;2)', note: 'Sisa bagi, 3 dibagi 2 bersisa 1' },
+        ],
+      },
+      {
+        title: 'Logika dan menangani error',
+        lang: 'text',
+        rows: [
+          {
+            code: '=IF(F2>=50000;"besar";"kecil")',
+            note: 'Dua kemungkinan. F2 berisi 54000, hasil besar',
+          },
+          {
+            code: '=IF(AND(B2="Bandung";F2>=50000);"ya";"tidak")',
+            note: 'Semua syarat harus benar, hasil ya',
+          },
+          {
+            code: '=OR(B2="Bogor";B2="Depok")',
+            note: 'Cukup satu syarat benar. B2 berisi Bandung, hasil SALAH',
+          },
+          { code: '=NOT(ISBLANK(A2))', note: 'Kebalikan nilai logika, hasil BENAR' },
+          {
+            code: '=IFS(F4>=50000;"besar";F4>=20000;"sedang";TRUE();"kecil")',
+            note: 'Syarat diperiksa berurutan, `TRUE()` di akhir menangkap sisanya. F4 berisi 15000, hasil kecil',
+          },
+          {
+            code: '=SWITCH(B2;"Bandung";"BDG";"Bogor";"BGR";"lain")',
+            note: 'Cocokkan satu nilai dengan daftar, nilai terakhir untuk sisanya, hasil BDG',
+          },
+          {
+            code: '=IFERROR(F2/0;0)',
+            note: 'Ganti error apa pun, hasil 0. Bisa ikut menyembunyikan salah ketik',
+          },
+          {
+            code: '=IFNA(VLOOKUP("KP-09";Produk!A2:C4;3;FALSE());"tidak ada")',
+            note: 'Hanya mengganti `#N/A`, hasil tidak ada',
+          },
+          {
+            code: '=ISNUMBER(F2)',
+            note: 'Apakah isinya angka, hasil BENAR. `=ISNUMBER("22000")` memberi SALAH',
+          },
+          { code: '=ISTEXT(B2)', note: 'Apakah isinya teks, hasil BENAR' },
+        ],
+      },
+      {
+        title: 'Rekap bersyarat',
+        lang: 'text',
+        rows: [
+          { code: '=COUNTIF(B2:B11;"Bandung")', note: 'Banyaknya baris yang cocok, hasil 4' },
+          {
+            code: '=COUNTIFS(B2:B11;"Bandung";F2:F11;">=30000")',
+            note: 'Semua pasangan syarat harus terpenuhi, hasil 3',
+          },
+          {
+            code: '=SUMIF(B2:B11;"Bogor";F2:F11)',
+            note: 'Urutan range syarat, syarat, range jumlah. Hasil 112000',
+          },
+          {
+            code: '=SUMIFS(F2:F11;B2:B11;"Bogor";D2:D11;"Teh")',
+            note: 'Range jumlah di depan, lalu pasangan range dan syarat. Hasil 48000',
+          },
+          {
+            code: '=AVERAGEIFS(F2:F11;B2:B11;"Bandung")',
+            note: 'Rata-rata bersyarat, hasil 38250',
+          },
+          { code: '=MAXIFS(F2:F11;B2:B11;"Depok")', note: 'Terbesar bersyarat, hasil 90000' },
+          { code: '=MINIFS(F2:F11;B2:B11;"Depok")', note: 'Terkecil bersyarat, hasil 15000' },
+          {
+            code: '=COUNTIF(C2:C11;"Kopi*")',
+            note: 'Bintang berarti teks apa pun sesudahnya, hasil 2',
+          },
+          { code: '=COUNTIF(B2:B11;"<>Bandung")', note: 'Tidak sama dengan, hasil 6' },
+          {
+            code: '=SUMIFS(F2:F11;A2:A11;">="&DATE(2026;8;3))',
+            note: 'Operator disambung dengan tanggal memakai `&`, hasil 157000',
+          },
+        ],
+      },
+      {
+        title: 'Teks',
+        lang: 'text',
+        rows: [
+          { code: '=LEFT("BDG-20260801-001";3)', note: 'Ambil dari kiri, hasil BDG' },
+          {
+            code: '=RIGHT("BDG-20260801-001";3)',
+            note: 'Ambil dari kanan, hasil 001 sebagai teks',
+          },
+          {
+            code: '=MID("BDG-20260801-001";5;8)',
+            note: 'Delapan karakter mulai karakter kelima, hasil 20260801',
+          },
+          { code: '=LEN("Kopi susu")', note: 'Banyaknya karakter, spasi ikut dihitung. Hasil 9' },
+          {
+            code: '=FIND("-";"BDG-20260801-001")',
+            note: 'Posisi teks, peka huruf besar kecil. Hasil 4',
+          },
+          {
+            code: '=SEARCH("susu";"Kopi Susu")',
+            note: 'Seperti FIND tetapi tidak peka huruf besar kecil. Hasil 6',
+          },
+          {
+            code: '=FIND("susu";"Kopi Susu")',
+            note: 'Hasil `#VALUE!` karena huruf S di teks itu besar',
+          },
+          {
+            code: '=TRIM("  kopi   susu  ")',
+            note: 'Buang spasi di tepi dan spasi ganda, hasil kopi susu',
+          },
+          {
+            code: '=TRIM(SUBSTITUTE(A5;UNICHAR(160);" "))',
+            note: 'Spasi tak terlihat kode 160 tidak dibuang TRIM, jadi ganti dulu dengan spasi biasa',
+          },
+          {
+            code: '=CLEAN("Kopi"&CHAR(10)&"susu")',
+            note: 'Buang karakter tak tercetak seperti baris baru, hasil Kopisusu',
+          },
+          {
+            code: '=SUBSTITUTE("Rp 15.000";"Rp ";"")',
+            note: 'Ganti teks, hasil 15.000 yang masih berupa teks',
+          },
+          {
+            code: '=VALUE(SUBSTITUTE("Rp 15.000";"Rp ";""))',
+            note: 'Ubah teks angka menjadi angka, hasil 15000 di locale Indonesia',
+          },
+          {
+            code: '=PROPER("budi santoso")',
+            note: 'Huruf besar di awal setiap kata, hasil Budi Santoso',
+          },
+          { code: '=UPPER("bdg")', note: 'Huruf besar semua, hasil BDG' },
+          { code: '=LOWER("BDG")', note: 'Huruf kecil semua, hasil bdg' },
+          { code: '=B2&" "&C2', note: 'Sambung dengan spasi, hasil Bandung Kopi susu' },
+          { code: '=CONCAT(B2;"-";C2)', note: 'Sambung beberapa nilai, hasil Bandung-Kopi susu' },
+          {
+            code: '=TEXTJOIN(", ";TRUE();B2:B4)',
+            note: 'Sambung dengan pemisah, `TRUE()` melewati sel kosong. Hasil Bandung, Bogor, Depok',
+          },
+          {
+            code: '=TEXT(F2;"#.##0")',
+            note: 'Angka menjadi teks berformat, hasil 54.000. Kode format mengikuti locale',
+          },
+          { code: '=TEXT(A2;"DD/MM/YYYY")', note: 'Tanggal menjadi teks, hasil 01/08/2026' },
+        ],
+      },
+      {
+        title: 'Tanggal',
+        lang: 'text',
+        rows: [
+          {
+            code: '=DATE(2026;8;17)',
+            note: 'Tanggal dari tahun, bulan, dan hari, hasil 17/08/2026',
+          },
+          { code: '=YEAR(A2)', note: 'Tahun, hasil 2026' },
+          { code: '=MONTH(A2)', note: 'Bulan, hasil 8' },
+          { code: '=DAY(A2)', note: 'Hari dalam bulan, hasil 1' },
+          {
+            code: '=WEEKDAY(A2;2)',
+            note: 'Senin 1 sampai Minggu 7. 1 Agustus 2026 hari Sabtu, hasil 6',
+          },
+          { code: '=TEXT(A2;"DDDD")', note: 'Nama hari menurut locale, hasil Sabtu' },
+          {
+            code: '=EDATE(A2;1)',
+            note: 'Satu bulan sesudahnya, hasil 01/09/2026 bila diformat tanggal',
+          },
+          {
+            code: '=EOMONTH(A2;0)',
+            note: 'Akhir bulan yang sama, hasil 31/08/2026 bila diformat tanggal',
+          },
+          { code: '=DATE(2026;8;31)-A2', note: 'Selisih hari, hasil 30' },
+          { code: '=DATEDIF(A2;DATE(2026;12;31);"m")', note: 'Selisih bulan penuh, hasil 4' },
+          {
+            code: '=NETWORKDAYS(A2;EOMONTH(A2;0))',
+            note: 'Hari kerja Senin sampai Jumat, Agustus 2026 berisi 21',
+          },
+          { code: '=WORKDAY(A2;5)', note: 'Lima hari kerja sesudah 1 Agustus, hasil 07/08/2026' },
+          { code: '=TODAY()', note: 'Tanggal hari ini, berubah setiap kali sheet dihitung ulang' },
+          { code: '=NOW()', note: 'Tanggal dan jam sekarang, juga berubah setiap dihitung ulang' },
+        ],
+      },
+      {
+        title: 'Lookup dan pivot',
+        lang: 'text',
+        rows: [
+          {
+            code: '=VLOOKUP("KP-02";Produk!A2:C4;3;FALSE())',
+            note: 'Kecocokan persis, kolom ketiga dari kiri range. Hasil 15000',
+          },
+          {
+            code: '=VLOOKUP("KP-09";Produk!A2:C4;3;FALSE())',
+            note: 'Hasil `#N/A` bila kode tidak ditemukan',
+          },
+          {
+            code: '=VLOOKUP(150000;Diskon!A2:B4;2)',
+            note: 'Tanpa argumen keempat berarti approximate match. Kolom pertama urut naik, hasil 5 persen',
+          },
+          {
+            code: '=MATCH("Mocha";Produk!B2:B4;0)',
+            note: 'Posisi di dalam range, 0 untuk kecocokan persis. Hasil 3',
+          },
+          {
+            code: '=INDEX(Produk!C2:C4;MATCH("Mocha";Produk!B2:B4;0))',
+            note: 'Ambil harga berdasarkan nama menu, hasil 23000. Berjalan di semua versi',
+          },
+          {
+            code: '=INDEX(Produk!A2:A4;MATCH(23000;Produk!C2:C4;0))',
+            note: 'Lookup ke kiri yang tidak bisa dilakukan VLOOKUP, hasil KP-03',
+          },
+          {
+            code: '=INDEX(F2:F11;MATCH(1;(B2:B11="Depok")*(C2:C11="Teh tarik");0))',
+            note: 'Lookup dua syarat, hasil 24000. Di LibreOffice cukup Enter biasa',
+          },
+          {
+            code: '=XLOOKUP("Mocha";Produk!B2:B4;Produk!C2:C4;"tidak ada")',
+            note: 'Hasil 23000. Belum ada di Excel 2019 dan LibreOffice 24.2',
+          },
+          {
+            code: '=XLOOKUP("Latte";Produk!B2:B4;Produk!C2:C4;"tidak ada")',
+            note: 'Argumen keempat menggantikan `#N/A`, hasil tidak ada',
+          },
+          {
+            code: '=XMATCH("Mocha";Produk!B2:B4)',
+            note: 'Hasil 3. Tidak tercantum di daftar fungsi Google Sheets',
+          },
+          {
+            code: '=GETPIVOTDATA("Total";H1;"Cabang";"Bandung")',
+            note: 'Ambil angka pivot di H1 berdasarkan nama item, hasil 153000',
+          },
+        ],
+      },
+      {
+        title: 'Dynamic array',
+        lang: 'text',
+        rows: [
+          {
+            code: '=FILTER(C2:C11;B2:B11="Bandung")',
+            note: 'Baris yang memenuhi syarat, empat menu Bandung. LibreOffice 25.8 sebagai array formula',
+          },
+          {
+            code: '=FILTER(C2:C11;B2:B11="Cianjur";"tidak ada")',
+            note: 'Argumen ketiga untuk hasil kosong. Tanpa itu LibreOffice memberi `Err:533`',
+          },
+          {
+            code: '=SORT(UNIQUE(B2:B11))',
+            note: 'Daftar cabang unik terurut, Bandung, Bogor, Depok',
+          },
+          {
+            code: '=SORT(A2:F11;6;-1)',
+            note: 'Urutkan tabel menurut kolom keenam dari besar, baris pertama Depok 90000',
+          },
+          {
+            code: '=SORTBY(C2:C11;F2:F11;-1)',
+            note: 'Urutkan menu menurut kolom lain. Tidak tercantum di daftar fungsi Google Sheets',
+          },
+          { code: '=UNIQUE(C2:C11)', note: 'Enam menu tanpa pengulangan' },
+          { code: '=SEQUENCE(5)', note: 'Angka 1 sampai 5 ke bawah' },
+          {
+            code: '=TAKE(SORT(F2:F11;1;-1);3)',
+            note: 'Tiga total terbesar, 90000, 54000, 48000. Tidak tercantum di daftar fungsi Google',
+          },
+          { code: '=CHOOSECOLS(A2:F11;3;6)', note: 'Ambil kolom ketiga dan keenam saja' },
+          {
+            code: '=TEXTSPLIT("BDG-20260801-001";"-")',
+            note: 'Pecah teks menurut pemisah, tiga sel. Google Sheets memakai SPLIT',
+          },
+          {
+            code: '=LET(total;SUMIFS(F2:F11;B2:B11;"Bandung");jumlah;COUNTIFS(B2:B11;"Bandung");total/jumlah)',
+            note: 'Beri nama nilai di dalam rumus, hasil 38250',
+          },
+          {
+            code: '=SUMIFS(F2:F11;B2:B11;SORT(UNIQUE(B2:B11)))',
+            note: 'Rekap per cabang yang menyusun dirinya, 153000, 112000, 129000',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'spreadsheet-kerja',
+    title: 'Kerja Spreadsheet',
+    group: 'Spreadsheet',
+    summary:
+      'Operator, referensi, kode format, nilai error, shortcut, dan letak menu di Excel, Google Sheets, dan LibreOffice Calc. Kode format ditulis untuk locale Indonesia, yang memakai titik untuk ribuan dan koma untuk desimal.',
+    sections: [
+      {
+        title: 'Operator dan urutan hitung',
+        lang: 'text',
+        rows: [
+          { code: '=2+3*4', note: 'Kali dikerjakan sebelum tambah, hasil 14' },
+          { code: '=(2+3)*4', note: 'Tanda kurung dikerjakan lebih dulu, hasil 20' },
+          { code: '=7^2', note: 'Pangkat, hasil 49' },
+          { code: '=-3^2', note: 'Tanda negatif dikerjakan sebelum pangkat, hasil 9' },
+          { code: '=50%*18000', note: 'Persen berarti dibagi 100, hasil 9000' },
+          { code: '=100*(1+10%)', note: 'Menaikkan 10 persen, hasil 110' },
+          {
+            code: '=100+10%',
+            note: 'Nilainya 100,1, bukan 110. LibreOffice menampilkannya `10010,00%`',
+          },
+          { code: '=B2&" "&C2', note: 'Penyambung teks' },
+          { code: '=B2=B5', note: 'Sama dengan, hasil BENAR karena keduanya Bandung' },
+          { code: '=B2<>"Bogor"', note: 'Tidak sama dengan, hasil BENAR' },
+          {
+            code: '>  <  >=  <=',
+            note: 'Lebih besar, lebih kecil, lebih besar atau sama, lebih kecil atau sama',
+          },
+        ],
+      },
+      {
+        title: 'Referensi',
+        lang: 'text',
+        rows: [
+          { code: 'A1', note: 'Relatif. Kolom dan baris bergeser saat rumus disalin' },
+          { code: '$A$1', note: 'Absolut. Tidak bergeser sama sekali' },
+          { code: 'A$1', note: 'Baris dikunci, kolom bergeser' },
+          { code: '$A1', note: 'Kolom dikunci, baris bergeser' },
+          {
+            code: 'F4',
+            note: 'Saat mengedit rumus, ganti bentuk alamat di bawah kursor. Ada di ketiga aplikasi',
+          },
+          {
+            code: '=SUM(Jual!F2:F11)',
+            note: 'Range di sheet lain, hasil 394000. Sintaks bawaan LibreOffice menulis `$Jual.F2:F11`',
+          },
+          { code: "='Data Jual'!A1", note: 'Nama sheet berspasi diapit tanda petik tunggal' },
+          { code: '=SUM(F:F)', note: 'Seluruh kolom F, hasil 394000' },
+          {
+            code: '=SUM(TotalPenjualan)',
+            note: 'Named range. Tidak ikut membesar saat baris diketik di bawahnya',
+          },
+        ],
+      },
+      {
+        title: 'Kode format angka',
+        lang: 'text',
+        rows: [
+          { code: '#.##0', note: '54000 tampil 54.000' },
+          { code: '#.##0,00', note: '54000 tampil 54.000,00' },
+          {
+            code: '"Rp "#.##0',
+            note: '54000 tampil Rp 54.000. Teks di antara tanda petik ganda ikut tampil',
+          },
+          { code: '0%', note: 'Nilai 0,5 tampil `50%`' },
+          { code: '0000', note: 'Angka 7 tampil 0007, nilainya tetap 7' },
+          {
+            code: '#.##0;[RED]-#.##0',
+            note: 'Bagian setelah titik koma untuk angka negatif, -15000 tampil -15.000',
+          },
+          { code: 'DD/MM/YYYY', note: 'Tanggal tampil 01/08/2026' },
+          { code: 'DD MMMM YYYY', note: 'Tanggal tampil 01 Agustus 2026' },
+          { code: 'DDDD', note: 'Nama hari, tampil Sabtu' },
+          { code: 'HH:MM', note: '26 jam 30 menit tampil 02:30, karena jam lewat 24 dibuang' },
+          { code: '[HH]:MM', note: '26 jam 30 menit tampil 26:30, untuk total jam kerja' },
+        ],
+      },
+      {
+        title: 'Nilai error',
+        lang: 'text',
+        rows: [
+          { code: '#DIV/0!', note: 'Pembagian dengan nol atau sel kosong' },
+          { code: '#N/A', note: 'Nilai yang dicari lookup tidak ditemukan' },
+          {
+            code: '#NAME?',
+            note: 'Nama fungsi atau range tidak dikenal, atau fungsi belum ada di versi itu',
+          },
+          { code: '#REF!', note: 'Referensi tidak sah, misalnya sel yang dirujuk sudah dihapus' },
+          { code: '#VALUE!', note: 'Jenis data salah, misalnya teks ikut dihitung' },
+          { code: '#NUM!', note: 'Angka tidak sah atau terlalu besar, misalnya `=10^400`' },
+          { code: '#NULL!', note: 'Spasi di antara dua range yang tidak beririsan' },
+          {
+            code: '#SPILL!',
+            note: 'Excel, hasil array tidak bisa ditumpahkan, misalnya sel tujuannya tidak kosong',
+          },
+          { code: 'Err:502', note: 'LibreOffice, argumen tidak sah, misalnya `=SQRT(-1)`' },
+          { code: 'Err:504', note: 'LibreOffice, misalnya `AND` dipakai sebagai syarat FILTER' },
+          {
+            code: 'Err:522',
+            note: 'LibreOffice, referensi sirkular, rumus merujuk dirinya sendiri',
+          },
+          { code: 'Err:533', note: 'LibreOffice, FILTER tanpa hasil dan tanpa argumen ketiga' },
+        ],
+      },
+      {
+        title: 'Shortcut yang sama di ketiga aplikasi',
+        lang: 'text',
+        rows: [
+          { code: 'Ctrl+Home', note: 'Ke sel A1' },
+          { code: 'Ctrl+End', note: 'Ke sel terakhir yang berisi data' },
+          { code: 'Ctrl+Space', note: 'Pilih satu kolom penuh' },
+          { code: 'Shift+Space', note: 'Pilih satu baris penuh' },
+          { code: 'Ctrl+D', note: 'Fill down, salin isi sel di atas ke bawah' },
+          { code: 'Ctrl+;', note: 'Isi tanggal hari ini' },
+          { code: 'Ctrl+Shift+;', note: 'Isi jam sekarang' },
+          { code: 'Ctrl+Z dan Ctrl+Y', note: 'Undo dan redo' },
+        ],
+      },
+      {
+        title: 'Shortcut yang berbeda',
+        lang: 'text',
+        rows: [
+          {
+            code: 'Ctrl+Panah',
+            note: 'Ke tepi blok data di Excel dan LibreOffice. Tidak tercantum di halaman Google',
+          },
+          {
+            code: 'Ctrl+A',
+            note: 'Pilih seluruh sheet di Excel dan Google. LibreOffice memakai `Ctrl+Shift+Space`',
+          },
+          {
+            code: 'Ctrl+PageDown',
+            note: 'Sheet berikutnya di Excel dan LibreOffice. Google memakai `Alt+Panah Bawah`',
+          },
+          { code: 'F2', note: 'Edit isi sel aktif di Excel dan LibreOffice' },
+          {
+            code: 'Ctrl+Enter',
+            note: 'Excel dan Google mengisi semua sel terpilih. LibreOffice membuat baris baru di sel',
+          },
+          {
+            code: 'Alt+Enter',
+            note: 'Baris baru di sel di Excel. LibreOffice justru mengisi semua sel terpilih',
+          },
+          { code: 'Ctrl+E', note: 'Flash Fill di Excel. LibreOffice meratakan teks ke tengah' },
+          { code: 'Ctrl+1', note: 'Buka Format Cells di Excel dan LibreOffice' },
+          {
+            code: 'Ctrl+Shift+Enter',
+            note: 'LibreOffice, masukkan array formula. Google menambahkan `ARRAYFORMULA(`',
+          },
+          { code: 'Ctrl+Shift+L', note: 'Nyalakan filter di Excel, AutoFilter di LibreOffice' },
+          { code: 'Ctrl+H', note: 'Find and Replace di Excel dan LibreOffice' },
+          { code: 'F12', note: 'Group baris atau kolom di LibreOffice' },
+          { code: 'Alt+F5', note: 'Refresh PivotTable di Excel' },
+          { code: 'Alt+F1', note: 'Buat grafik langsung di Excel, belum tentu jenis terbaik' },
+        ],
+      },
+      {
+        title: 'Menu Excel',
+        lang: 'text',
+        rows: [
+          { code: 'Data > Sort', note: 'Sort, centang My data has headers' },
+          { code: 'Data > Filter', note: 'Tombol filter di baris judul' },
+          { code: 'Data > Remove Duplicates', note: 'Buang duplikat, kemunculan pertama disimpan' },
+          { code: 'Data > Data Validation', note: 'Validasi, misalnya Allow List untuk dropdown' },
+          {
+            code: 'Home > Conditional Formatting > New Rule',
+            note: 'Conditional formatting dengan rumus',
+          },
+          { code: 'View > Freeze Panes', note: 'Tahan baris judul saat menggulir' },
+          { code: 'Review > Protect Sheet', note: 'Kunci sel, bukan fitur keamanan' },
+          { code: 'Home > Find & Select > Replace', note: 'Find and Replace' },
+          { code: 'Insert > PivotTable', note: 'Buat pivot table' },
+          { code: 'Insert > Recommended Charts', note: 'Buat grafik dari data terpilih' },
+          {
+            code: 'Page Layout > Print Titles',
+            note: 'Ulangi baris judul di setiap halaman cetak',
+          },
+          { code: 'Page Layout > Print Area > Set Print Area', note: 'Batasi range yang dicetak' },
+          {
+            code: 'File > Info > Version History',
+            note: 'Versi lama file di Excel untuk Microsoft 365',
+          },
+        ],
+      },
+      {
+        title: 'Menu Google Sheets',
+        lang: 'text',
+        rows: [
+          {
+            code: 'Data > Sort range > Advanced range sorting options',
+            note: 'Sort, centang Data has header row',
+          },
+          { code: 'Data > Create a filter', note: 'Tombol filter di baris judul' },
+          {
+            code: 'Data > Data cleanup > Remove duplicates',
+            note: 'Buang duplikat, huruf besar kecil dianggap sama',
+          },
+          { code: 'Data > Data validation', note: 'Validasi, misalnya Dropdown from a range' },
+          {
+            code: 'Format > Conditional formatting',
+            note: 'Pilih Custom formula is untuk aturan dengan rumus',
+          },
+          { code: 'View > Freeze', note: 'Tahan baris judul. Juga dipakai untuk judul cetak' },
+          { code: 'Data > Protect sheets and ranges', note: 'Proteksi range atau sheet' },
+          { code: 'Edit > Find and replace', note: 'Find and Replace' },
+          {
+            code: 'Insert > Pivot table',
+            note: 'Buat pivot table, diperbarui sendiri saat data berubah',
+          },
+          { code: 'Insert > Chart', note: 'Buat grafik, lalu atur di Chart editor' },
+          {
+            code: 'File > Print > Headers & footers',
+            note: 'Pilih Repeat frozen rows untuk judul di setiap halaman',
+          },
+        ],
+      },
+      {
+        title: 'Menu LibreOffice Calc',
+        lang: 'text',
+        rows: [
+          { code: 'Data > Sort', note: 'Tab Sort Criteria, centang Range contains columns labels' },
+          { code: 'Data > AutoFilter', note: 'Tombol filter di baris judul' },
+          {
+            code: 'Data > More Filters > Standard Filter',
+            note: 'Pilih Options, No duplications untuk membuang duplikat',
+          },
+          { code: 'Data > Validity', note: 'Validasi, centang Show selection list untuk dropdown' },
+          {
+            code: 'Format > Conditional > Condition',
+            note: 'Pilih Formula is untuk aturan dengan rumus',
+          },
+          {
+            code: 'View > Freeze Rows and Columns',
+            note: 'Tahan baris judul, tidak ikut tercetak',
+          },
+          { code: 'Tools > Protect Sheet', note: 'Kunci sel, bukan fitur keamanan' },
+          {
+            code: 'Tools > Detective > Mark Invalid Data',
+            note: 'Tandai isi yang melanggar validasi',
+          },
+          { code: 'Edit > Find & Replace', note: 'Find and Replace' },
+          { code: 'Insert > Pivot Table', note: 'Buat pivot table' },
+          { code: 'Data > Pivot Table > Refresh', note: 'Hitung ulang pivot setelah data berubah' },
+          { code: 'Insert > Chart', note: 'Buat grafik lewat Chart Wizard' },
+          {
+            code: 'Format > Print Ranges > Edit',
+            note: 'Isi Rows to repeat untuk judul di setiap halaman',
+          },
+          { code: 'File > Export As > Export as PDF', note: 'Ekspor ke PDF' },
+          { code: 'Edit > Track Changes > Record', note: 'Rekam siapa mengubah apa' },
         ],
       },
     ],

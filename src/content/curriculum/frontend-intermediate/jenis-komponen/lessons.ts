@@ -241,7 +241,7 @@ export const lessons: LessonDraft[] = [
         'Prop `onBatalkan` dibuat opsional, dan itu keputusan yang layak diperhatikan. Halaman cetak tidak punya aksi apa pun, dan memaksanya mengirim fungsi kosong hanya untuk memenuhi kontrak adalah tanda kontraknya terlalu ketat. Dengan menjadikannya opsional, kolom aksinya tidak dirender sama sekali saat tidak diperlukan.',
       ),
       p(
-        'Perlu jujur disebut bahwa pemisahan ini punya biaya, yaitu ada satu lapisan tambahan dan satu berkas tambahan. Untuk komponen yang hanya dipakai di satu tempat dan tidak pernah diuji terpisah, biaya itu tidak terbayar. Pisahkan saat ada tanda yang nyata, yaitu ada pemakai kedua, atau tampilannya perlu diuji tanpa datanya.',
+        'Perlu jujur disebut bahwa pemisahan ini punya biaya, yaitu ada satu lapisan tambahan dan satu file tambahan. Untuk komponen yang hanya dipakai di satu tempat dan tidak pernah diuji terpisah, biaya itu tidak terbayar. Pisahkan saat ada tanda yang nyata, yaitu ada pemakai kedua, atau tampilannya perlu diuji tanpa datanya.',
       ),
       callout(
         'tip',
@@ -267,7 +267,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Lapisan tampilan masih mengambil datanya sendiri.' },
       ),
       p(
-        'Tidak ada error, dan seluruh manfaat pemisahannya hilang. Tandanya jelas, yaitu kalau kamu tidak bisa merender komponen tampilan hanya dengan memberikan props, ia belum benar-benar terpisah. Uji cepatnya, coba tulis satu pemanggilan komponen itu di berkas terpisah tanpa penyedia apa pun. Kalau gagal, ada ketergantungan yang belum diangkat.',
+        'Tidak ada error, dan seluruh manfaat pemisahannya hilang. Tandanya jelas, yaitu kalau kamu tidak bisa merender komponen tampilan hanya dengan memberikan props, ia belum benar-benar terpisah. Uji cepatnya, coba tulis satu pemanggilan komponen itu di file terpisah tanpa penyedia apa pun. Kalau gagal, ada ketergantungan yang belum diangkat.',
       ),
       code(
         'text',
@@ -353,7 +353,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memisahkan setiap komponen menjadi dua lapisan',
             'Katanya itu praktik yang baik',
-            'Untuk komponen yang dipakai sekali dan tidak diuji terpisah, ia hanya menambah berkas dan lapisan tanpa manfaat',
+            'Untuk komponen yang dipakai sekali dan tidak diuji terpisah, ia hanya menambah file dan lapisan tanpa manfaat',
           ],
           [
             'Membaca konteks di dalam komponen tampilan',
@@ -453,12 +453,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'bundle',
           meaning:
-            'Berkas JavaScript yang harus diunduh dan dijalankan browser. Angka "nol JavaScript" pada Server Component itu harfiah: kodenya tidak pernah ikut, jadi ia tidak menambah waktu unduh, waktu parse, maupun waktu eksekusi di perangkat pengguna.',
+            'File JavaScript yang harus diunduh dan dijalankan browser. Angka "nol JavaScript" pada Server Component itu harfiah: kodenya tidak pernah ikut, jadi ia tidak menambah waktu unduh, waktu parse, maupun waktu eksekusi di perangkat pengguna.',
         },
         {
           term: 'notFound()',
           meaning:
-            'Fungsi Next.js yang menghentikan render dan menampilkan halaman 404. Dipanggil langsung di badan Server Component — tidak perlu state error, tidak perlu `if` bercabang yang mengembalikan JSX berbeda.',
+            'Fungsi Next.js yang menghentikan render dan menampilkan halaman 404. Dipanggil langsung di isi Server Component — tidak perlu state error, tidak perlu `if` bercabang yang mengembalikan JSX berbeda.',
         },
         {
           term: 'children sebagai jalan keluar',
@@ -609,7 +609,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Halaman detail produk dipindahkan ke App Router. Bundel JavaScript yang dikirim ke pengguna turun dari 340 kilobyte menjadi 90 kilobyte hanya karena tiga komponen tidak lagi ikut terkirim. Ketiganya adalah pemformat tanggal, penyorot kode, dan pengurai markdown, yang seluruhnya hanya menghasilkan HTML dan tidak pernah menanggapi klik apa pun.',
+        'Halaman detail produk dipindahkan ke App Router. Bundel JavaScript yang dikirim ke pengguna turun dari 340 kilobyte menjadi 90 kilobyte hanya karena tiga komponen tidak lagi ikut terkirim. Ketiganya adalah pemformat tanggal, syntax highlighter, dan pengurai markdown, yang seluruhnya hanya menghasilkan HTML dan tidak pernah menanggapi klik apa pun.',
       ),
       p(
         'Yang menentukan sebuah komponen boleh tetap di server bukan seberapa rumit ia melainkan **apakah ia butuh berinteraksi dengan pengguna**. Tabel di bawah adalah cara memutuskannya tanpa menebak.',
@@ -617,10 +617,10 @@ export const lessons: LessonDraft[] = [
       table(
         ['Kalau komponen butuh ini', 'Ia harus Client Component', 'Alasannya'],
         [
-          ['`useState` atau `useReducer`', '**Ya**', 'State hidup di peramban'],
+          ['`useState` atau `useReducer`', '**Ya**', 'State hidup di browser'],
           ['`useEffect`', '**Ya**', 'Efek berjalan setelah dipasang di DOM'],
-          ['`onClick`, `onChange`, penangan apa pun', '**Ya**', 'Peristiwa terjadi di peramban'],
-          ['API peramban: `window`, `localStorage`', '**Ya**', 'Tidak ada di server'],
+          ['`onClick`, `onChange`, penangan apa pun', '**Ya**', 'Peristiwa terjadi di browser'],
+          ['API browser: `window`, `localStorage`', '**Ya**', 'Tidak ada di server'],
           [
             'Membaca database langsung',
             'Tidak, justru harus server',
@@ -639,7 +639,7 @@ export const lessons: LessonDraft[] = [
         import { uraiMarkdown } from 'pustaka-markdown-berat';
 
         export default async function HalamanProduk({ params }: { params: { id: string } }) {
-          // Membaca database LANGSUNG. Kredensialnya tidak pernah ke peramban.
+          // Membaca database LANGSUNG. Kredensialnya tidak pernah ke browser.
           const produk = await db.produk.findUnique({ where: { id: params.id } });
           if (!produk) notFound();
 
@@ -650,7 +650,7 @@ export const lessons: LessonDraft[] = [
               {/* Diurai di server. Yang dikirim hanya HTML hasilnya. */}
               <div dangerouslySetInnerHTML={{ __html: uraiMarkdown(produk.deskripsi) }} />
 
-              {/* Hanya BAGIAN INI yang butuh JavaScript di peramban. */}
+              {/* Hanya BAGIAN INI yang butuh JavaScript di browser. */}
               <TombolKeranjang produkId={produk.id} hargaSen={produk.hargaSen} />
             </article>
           );
@@ -686,17 +686,17 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/app/produk/[id]/TombolKeranjang.tsx' },
       ),
       p(
-        'Pola yang terbentuk di sini disebut mendorong klien ke bawah, yaitu batas `use client` diletakkan sedekat mungkin dengan bagian yang benar-benar interaktif. Kalau `use client` ditaruh di halaman, seluruh isinya termasuk pustaka markdown ikut terkirim ke peramban. Dengan menaruhnya hanya di tombol, yang terkirim hanya tombolnya.',
+        'Pola yang terbentuk di sini disebut mendorong klien ke bawah, yaitu batas `use client` diletakkan sedekat mungkin dengan bagian yang benar-benar interaktif. Kalau `use client` ditaruh di halaman, seluruh isinya termasuk pustaka markdown ikut terkirim ke browser. Dengan menaruhnya hanya di tombol, yang terkirim hanya tombolnya.',
       ),
       p(
-        'Perhatikan pustaka markdown diimpor di Server Component, dan itu yang membuat penghematan 250 kilobyte pada cerita di awal. Pustaka yang hanya dipakai untuk menghasilkan HTML tidak punya alasan berada di peramban. Ini keputusan yang tidak mungkin diambil tanpa pemisahan server dan klien, dan itulah manfaat terbesarnya.',
+        'Perhatikan pustaka markdown diimpor di Server Component, dan itu yang membuat penghematan 250 kilobyte pada cerita di awal. Pustaka yang hanya dipakai untuk menghasilkan HTML tidak punya alasan berada di browser. Ini keputusan yang tidak mungkin diambil tanpa pemisahan server dan klien, dan itulah manfaat terbesarnya.',
       ),
       p(
-        'Bagian `db.produk.findUnique` yang dipanggil langsung di komponen adalah hal yang mustahil sebelumnya. Karena kodenya tidak pernah sampai ke peramban, kredensial database dan seluruh kueri tetap di server. Yang perlu diingat, ini juga berarti kesalahan menaruh kode server di Client Component menjadi kebocoran yang nyata, dan itu dibahas di bagian error.',
+        'Bagian `db.produk.findUnique` yang dipanggil langsung di komponen adalah hal yang mustahil sebelumnya. Karena kodenya tidak pernah sampai ke browser, kredensial database dan seluruh kueri tetap di server. Yang perlu diingat, ini juga berarti kesalahan menaruh kode server di Client Component menjadi kebocoran yang nyata, dan itu dibahas di bagian error.',
       ),
       callout(
         'danger',
-        'Props yang dikirim ke Client Component ikut ke peramban',
+        'Props yang dikirim ke Client Component ikut ke browser',
         'Seluruh props yang kamu berikan ke Client Component diserialisasi dan dikirim ke browser, dan bisa dilihat siapa pun di tab Network. Jangan pernah mengoper object utuh dari database yang memuat field internal seperti harga modal, catatan admin, atau token. Pilih field yang memang perlu, dan kirim hanya itu.',
       ),
 
@@ -718,7 +718,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Hook dipakai di Server Component.' },
       ),
       p(
-        'Pesannya menyebut perbaikannya secara langsung, dan justru di situ jebakannya. Menambahkan `use client` di puncak berkas memang menghilangkan errornya, dan sekaligus memindahkan seluruh isi berkas itu beserta seluruh yang diimpornya ke peramban. Sebelum menambahkannya, tanyakan apakah bagian yang butuh state itu bisa dipisah menjadi komponen kecil tersendiri.',
+        'Pesannya menyebut perbaikannya secara langsung, dan justru di situ jebakannya. Menambahkan `use client` di puncak file memang menghilangkan errornya, dan sekaligus memindahkan seluruh isi file itu beserta seluruh yang diimpornya ke browser. Sebelum menambahkannya, tanyakan apakah bagian yang butuh state itu bisa dipisah menjadi komponen kecil tersendiri.',
       ),
       code(
         'text',
@@ -733,7 +733,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Kode khusus server diimpor dari Client Component.' },
       ),
       p(
-        'Error ini adalah penjaga yang sangat berharga, sebab tanpanya kredensial database bisa ikut terkirim ke peramban. Ia muncul kalau modul yang diimpor menandai dirinya dengan paket `server-only`. Kalau modulmu sendiri berisi rahasia, tambahkan impor itu supaya kesalahan seperti ini tertangkap saat membangun, bukan ditemukan lewat pemeriksaan bundel.',
+        'Error ini adalah penjaga yang sangat berharga, sebab tanpanya kredensial database bisa ikut terkirim ke browser. Ia muncul kalau modul yang diimpor menandai dirinya dengan paket `server-only`. Kalau modulmu sendiri berisi rahasia, tambahkan impor itu supaya kesalahan seperti ini tertangkap saat membangun, bukan ditemukan lewat pemeriksaan bundel.',
       ),
       code(
         'text',
@@ -744,7 +744,7 @@ export const lessons: LessonDraft[] = [
         Error: Functions cannot be passed directly to Client Components
         unless you explicitly expose it by marking it with "use server".
         `,
-        { caption: 'Fungsi tidak bisa diserialisasi untuk dikirim ke peramban.' },
+        { caption: 'Fungsi tidak bisa diserialisasi untuk dikirim ke browser.' },
       ),
       p(
         'Props yang dikirim dari Server ke Client Component harus bisa diserialisasi, sehingga fungsi, kelas, `Date` pada sebagian kasus, dan `Symbol` semuanya ditolak. Ada dua jalan keluar. Kalau fungsinya memang harus berjalan di server, tandai dengan `use server` sehingga ia menjadi Server Action. Kalau logikanya milik klien, pindahkan fungsinya ke dalam Client Component itu sendiri.',
@@ -759,7 +759,7 @@ export const lessons: LessonDraft[] = [
 
         ReferenceError: window is not defined
         `,
-        { caption: 'API peramban dipakai di kode yang berjalan di server.' },
+        { caption: 'API browser dipakai di kode yang berjalan di server.' },
       ),
       p(
         'Ini error yang sama dengan yang dibahas di Bab 1 Frontend Basic tentang perbedaan runtime, muncul kembali dalam konteks baru. Server tidak punya `window`, `document`, maupun `localStorage`. Perbaikannya memindahkan pembacaan itu ke Client Component, dan lebih tepat lagi ke dalam `useEffect` sebab ukuran jendela baru bisa diketahui setelah komponennya terpasang.',
@@ -784,7 +784,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '`window is not defined`',
-            'API peramban dipakai di server',
+            'API browser dipakai di server',
             'Pindahkan ke Client Component, di dalam `useEffect`',
           ],
           [
@@ -805,10 +805,10 @@ export const lessons: LessonDraft[] = [
           [
             'Menambahkan `use client` di puncak halaman untuk menghilangkan error',
             'Errornya langsung hilang',
-            'Seluruh isi berkas beserta yang diimpornya ikut ke peramban. Pisahkan bagian interaktifnya saja',
+            'Seluruh isi file beserta yang diimpornya ikut ke browser. Pisahkan bagian interaktifnya saja',
           ],
           [
-            'Menaruh `use client` di berkas layout',
+            'Menaruh `use client` di file layout',
             'Supaya seluruh anaknya bisa interaktif',
             'Seluruh pohon di bawahnya menjadi Client Component. Ini cara tercepat membuat bundel membengkak',
           ],
@@ -839,8 +839,8 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'tip',
-        'Cara memeriksa apa yang benar-benar terkirim ke peramban',
-        'Buka tab Network, saring berkas JavaScript, lalu cari nama pustaka yang kamu curigai. Kalau pustaka pengurai markdown muncul di sana, ia ikut terkirim padahal seharusnya tidak. Next.js juga menyediakan penganalisis bundel yang menampilkan ukuran tiap modul, dan itu cara paling cepat menemukan `use client` yang terlalu tinggi.',
+        'Cara memeriksa apa yang benar-benar terkirim ke browser',
+        'Buka tab Network, saring file JavaScript, lalu cari nama pustaka yang kamu curigai. Kalau pustaka pengurai markdown muncul di sana, ia ikut terkirim padahal seharusnya tidak. Next.js juga menyediakan bundle analyzer yang menampilkan ukuran tiap modul, dan itu cara paling cepat menemukan `use client` yang terlalu tinggi.',
       ),
       references(
         {
@@ -865,7 +865,7 @@ export const lessons: LessonDraft[] = [
           label: 'notFound()',
           href: 'https://nextjs.org/docs/app/api-reference/functions/not-found',
           source: 'Next.js',
-          note: 'Menghentikan render dan menampilkan 404 langsung dari badan Server Component.',
+          note: 'Menghentikan render dan menampilkan 404 langsung dari isi Server Component.',
         },
       ),
     ],
@@ -989,7 +989,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Kedua versi menampilkan artikel yang sama dengan tombol suka yang sama, tapi **jumlah JavaScript yang diunduh pembaca berbeda jauh**. Kuncinya ada pada kalimat di rujukan, yaitu `"use client"` menandai **batas modul** dan bukan satu komponen. Menaruhnya di atas `Artikel` berarti seluruh berkas itu beserta semua yang ia impor ikut dikirim ke browser, termasuk isi artikel yang tidak pernah interaktif. Versi kanan memindahkan direktifnya ke berkas terpisah yang hanya berisi tombolnya, sehingga `Artikel` tetap dirender di server dan yang menyeberang ke browser hanya beberapa baris. Perhatikan `Artikel` tetap **merender** `<TombolSuka />`, sebab sesuai aturan arah tadi server boleh merender klien. Aturan praktisnya, turunkan `"use client"` sedekat mungkin ke daun, dan letakkan pada berkas terkecil yang benar-benar membutuhkannya.',
+        'Kedua versi menampilkan artikel yang sama dengan tombol suka yang sama, tapi **jumlah JavaScript yang diunduh pembaca berbeda jauh**. Kuncinya ada pada kalimat di rujukan, yaitu `"use client"` menandai **batas modul** dan bukan satu komponen. Menaruhnya di atas `Artikel` berarti seluruh file itu beserta semua yang ia impor ikut dikirim ke browser, termasuk isi artikel yang tidak pernah interaktif. Versi kanan memindahkan direktifnya ke file terpisah yang hanya berisi tombolnya, sehingga `Artikel` tetap dirender di server dan yang menyeberang ke browser hanya beberapa baris. Perhatikan `Artikel` tetap **merender** `<TombolSuka />`, sebab sesuai aturan arah tadi server boleh merender klien. Aturan praktisnya, turunkan `"use client"` sedekat mungkin ke daun, dan letakkan pada file terkecil yang benar-benar membutuhkannya.',
       ),
 
       h2('Daftar pemicu yang benar-benar butuh `"use client"`'),
@@ -1026,7 +1026,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Tes ini tidak menguji perilaku aplikasi sama sekali, melainkan menguji **struktur impor**, dan itu justru yang membuatnya tepat di sini. Kebocoran bundle tidak punya gejala yang bisa diamati dari luar, sebab halaman tetap benar dan tidak ada error, hanya berkas yang diunduh membengkak. Yang bisa dideteksi hanyalah polanya di kode sumber, jadi tesnya membaca daftar berkas berdirektif `"use client"` lalu memeriksa apakah ada yang mengimpor modul terlarang. `expect(pelanggar).toEqual([])` sengaja membandingkan dengan array kosong alih-alih memeriksa panjangnya, sehingga pesan gagalnya langsung **menyebutkan berkas mana** yang melanggar dan bukan sekadar "diharapkan 0 dapat 3". Ini contoh kecil dari prinsip yang berlaku umum, bahwa aturan yang hanya dijaga kedisiplinan akan dilanggar suatu hari.',
+        'Tes ini tidak menguji perilaku aplikasi sama sekali, melainkan menguji **struktur impor**, dan itu justru yang membuatnya tepat di sini. Kebocoran bundle tidak punya gejala yang bisa diamati dari luar, sebab halaman tetap benar dan tidak ada error, hanya file yang diunduh membengkak. Yang bisa dideteksi hanyalah polanya di kode sumber, jadi tesnya membaca daftar file berdirektif `"use client"` lalu memeriksa apakah ada yang mengimpor modul terlarang. `expect(pelanggar).toEqual([])` sengaja membandingkan dengan array kosong alih-alih memeriksa panjangnya, sehingga pesan gagalnya langsung **menyebutkan file mana** yang melanggar dan bukan sekadar "diharapkan 0 dapat 3". Ini contoh kecil dari prinsip yang berlaku umum, bahwa aturan yang hanya dijaga kedisiplinan akan dilanggar suatu hari.',
       ),
       callout(
         'tip',
@@ -1041,7 +1041,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Halaman dasbor punya bilah samping yang bisa dibuka tutup, dan di dalamnya ada daftar menu yang datanya diambil dari database. Karena bilah sampingnya butuh state, seseorang menambahkan `use client` di berkasnya. Bundel halaman itu naik 180 kilobyte, sebab seluruh komponen di dalamnya termasuk daftar menu ikut terkirim ke peramban beserta pustaka ikon yang dipakainya.',
+        'Halaman dasbor punya bilah samping yang bisa dibuka tutup, dan di dalamnya ada daftar menu yang datanya diambil dari database. Karena bilah sampingnya butuh state, seseorang menambahkan `use client` di file-nya. Bundel halaman itu naik 180 kilobyte, sebab seluruh komponen di dalamnya termasuk daftar menu ikut terkirim ke browser beserta pustaka ikon yang dipakainya.',
       ),
       p(
         'Yang perlu dipahami, `use client` bukan penanda satu komponen melainkan **penanda batas**. Seluruh yang berada di bawahnya dalam pohon impor ikut menjadi kode klien.',
@@ -1057,8 +1057,8 @@ export const lessons: LessonDraft[] = [
                ├─ IkonPanah.tsx          <- ikut
                └─ pustaka-ikon           <- ikut, seluruh pustakanya
 
-        Menambahkan 'use client' di satu berkas menarik SELURUH pohon impornya
-        ke peramban, termasuk pustaka pihak ketiga.
+        Menambahkan 'use client' di satu file menarik SELURUH pohon impornya
+        ke browser, termasuk pustaka pihak ketiga.
         `,
         { caption: 'Batas menular ke bawah lewat impor, bukan lewat posisi di JSX.' },
       ),
@@ -1068,7 +1068,7 @@ export const lessons: LessonDraft[] = [
       code(
         'tsx',
         `
-        // SEBELUM: seluruh isi bilah samping ikut ke peramban.
+        // SEBELUM: seluruh isi bilah samping ikut ke browser.
         'use client';
         import { DaftarMenu } from './DaftarMenu';   // ikut jadi Client
 
@@ -1114,14 +1114,14 @@ export const lessons: LessonDraft[] = [
         { filename: 'Sesudah' },
       ),
       p(
-        'Perbedaannya satu, yaitu `DaftarMenu` tidak lagi diimpor oleh `Sidebar` melainkan dikirim sebagai `children` dari Server Component. Karena elemennya dibuat di server, yang sampai ke peramban hanya hasil penggambarannya, bukan kodenya. Pustaka ikon yang dipakainya juga tidak ikut. Ini pola yang paling penting di seluruh sub-bab ini, dan namanya menyisipkan server ke dalam klien.',
+        'Perbedaannya satu, yaitu `DaftarMenu` tidak lagi diimpor oleh `Sidebar` melainkan dikirim sebagai `children` dari Server Component. Karena elemennya dibuat di server, yang sampai ke browser hanya hasil render-nya, bukan kodenya. Pustaka ikon yang dipakainya juga tidak ikut. Ini pola yang paling penting di seluruh sub-bab ini, dan namanya menyisipkan server ke dalam klien.',
       ),
       p(
         'Perlu ditegaskan `Sidebar` tetap Client Component dan tetap punya state. Yang berubah hanya dari mana isinya berasal. Ini juga berarti `children` yang diterimanya sudah berupa elemen jadi yang tidak bisa ia sentuh isinya, dan itu memang batas yang benar. Client Component tidak perlu tahu apa pun tentang isi yang ia bungkus.',
       ),
       callout(
         'info',
-        'Satu berkas bisa punya banyak batas, dan itu justru dianjurkan',
+        'Satu file bisa punya banyak batas, dan itu justru dianjurkan',
         'Tidak ada aturan yang membatasi jumlah Client Component dalam satu halaman. Yang dianjurkan justru banyak batas kecil di dekat bagian interaktifnya, bukan satu batas besar di atas. Halaman dengan lima tombol interaktif lebih baik punya lima Client Component kecil daripada satu Client Component yang membungkus seluruh halaman.',
       ),
 
@@ -1162,13 +1162,13 @@ export const lessons: LessonDraft[] = [
         'use client';
         import { format } from 'pustaka-tanggal-berat';   // 90 KB
 
-        // Tidak ada error. Pustaka 90 KB ikut ke peramban
+        // Tidak ada error. Pustaka 90 KB ikut ke browser
         // untuk memformat satu tanggal.
         `,
         { caption: 'Pustaka berat ikut terbawa lewat impor di Client Component.' },
       ),
       p(
-        'Tidak ada error dan tidak ada peringatan, dan satu-satunya cara menemukannya adalah memeriksa bundel. Kalau pemformatannya tidak bergantung pada interaksi, lakukan di Server Component lalu kirim hasilnya sebagai teks. Kalau memang harus di klien, misalnya karena bergantung pada zona waktu pengguna, cari pustaka yang lebih ringan atau pakai `Intl` bawaan peramban.',
+        'Tidak ada error dan tidak ada peringatan, dan satu-satunya cara menemukannya adalah memeriksa bundel. Kalau pemformatannya tidak bergantung pada interaksi, lakukan di Server Component lalu kirim hasilnya sebagai teks. Kalau memang harus di klien, misalnya karena bergantung pada zona waktu pengguna, cari pustaka yang lebih ringan atau pakai `Intl` bawaan browser.',
       ),
       code(
         'text',
@@ -1199,7 +1199,7 @@ export const lessons: LessonDraft[] = [
             'Turunkan batasnya ke komponen interaktif terkecil',
           ],
           [
-            'Pustaka berat ikut ke peramban',
+            'Pustaka berat ikut ke browser',
             'Diimpor dari Client Component',
             'Pindahkan pemakaiannya ke server, atau cari yang lebih ringan',
           ],
@@ -1226,11 +1226,11 @@ export const lessons: LessonDraft[] = [
           [
             'Menaruh `use client` di layout atau halaman',
             'Supaya seluruh isinya bisa interaktif',
-            'Seluruh pohon di bawahnya ikut ke peramban. Ini cara tercepat membuat bundel membengkak',
+            'Seluruh pohon di bawahnya ikut ke browser. Ini cara tercepat membuat bundel membengkak',
           ],
           [
             'Mengira `use client` menandai satu komponen',
-            'Ia ditulis di satu berkas',
+            'Ia ditulis di satu file',
             'Ia menandai batas. Seluruh yang diimpor dari sana ikut menjadi klien',
           ],
           [
@@ -1241,11 +1241,11 @@ export const lessons: LessonDraft[] = [
           [
             'Mengimpor pustaka berat di Client Component',
             'Ia dibutuhkan komponen itu',
-            'Seluruh pustakanya ikut ke peramban. Periksa apakah pemakaiannya bisa dipindah ke server',
+            'Seluruh pustakanya ikut ke browser. Periksa apakah pemakaiannya bisa dipindah ke server',
           ],
           [
             'Membuat satu Client Component besar untuk seluruh bagian interaktif',
-            'Lebih rapi dalam satu berkas',
+            'Lebih rapi dalam satu file',
             'Bagian yang tidak interaktif di dalamnya ikut terkirim. Banyak batas kecil lebih baik',
           ],
           [
@@ -1261,7 +1261,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Cara menemukan batas yang terlalu tinggi',
-        'Cari seluruh berkas yang memuat `use client` dengan `grep -rln "use client" src/`, lalu periksa apakah ada yang berupa layout atau halaman. Kalau ada, hampir pasti batasnya bisa diturunkan. Berkas `use client` yang sehat biasanya berupa komponen kecil dengan satu tanggung jawab interaktif.',
+        'Cari seluruh file yang memuat `use client` dengan `grep -rln "use client" src/`, lalu periksa apakah ada yang berupa layout atau halaman. Kalau ada, hampir pasti batasnya bisa diturunkan. File `use client` yang sehat biasanya berupa komponen kecil dengan satu tanggung jawab interaktif.',
       ),
       references(
         {
@@ -1499,7 +1499,7 @@ export const lessons: LessonDraft[] = [
         'Komponen `Tab` menerima array berisi label dan isi. Setelah dipakai di enam tempat, permintaan mulai datang. Satu tab butuh lencana angka di sebelah labelnya. Satu tab butuh ikon. Satu tab butuh dinonaktifkan dengan alasan yang ditampilkan saat kursor diarahkan. Tiap permintaan menambah field baru di array, dan setelah setahun bentuk arraynya punya sebelas field yang tidak pernah dipakai bersamaan.',
       ),
       p(
-        'Komponen majemuk membalik arah keputusannya, yaitu alih-alih komponen menebak seluruh kemungkinan isi label, pemakainya yang menyusunnya.',
+        'Compound component membalik arah keputusannya, yaitu alih-alih komponen menebak seluruh kemungkinan isi label, pemakainya yang menyusunnya.',
       ),
       compare(
         {
@@ -1524,7 +1524,7 @@ export const lessons: LessonDraft[] = [
           notes: ['Tiap kebutuhan baru menambah field yang tidak pernah berkurang'],
         },
         {
-          title: 'Komponen majemuk',
+          title: 'Compound component',
           lang: 'tsx',
           code: `
           <Tab nilaiAwal="ringkasan">
@@ -1613,14 +1613,14 @@ export const lessons: LessonDraft[] = [
         'Fungsi `pakaiKonteksTab` dengan pesan yang menyebut induknya adalah bagian yang paling menolong saat komponennya dipakai salah. Tanpa itu, memakai `Tab.Panel` di luar `Tab` menghasilkan `Cannot read properties of null`, yaitu pesan yang tidak memberi petunjuk apa pun. Dengan itu, pesannya langsung menyebut apa yang harus diperbaiki.',
       ),
       p(
-        'Pembungkusan nilai konteks dengan `useMemo` diperlukan karena object literal baru dibuat pada tiap render. Tanpa itu, seluruh pembaca konteks digambar ulang setiap kali `Tab` digambar ulang, bahkan kalau `aktif` tidak berubah. Pada project yang mengaktifkan React Compiler, ini biasanya ditangani otomatis, dan menuliskannya tetap aman.',
+        'Pembungkusan nilai konteks dengan `useMemo` diperlukan karena object literal baru dibuat pada tiap render. Tanpa itu, seluruh pembaca konteks di-render ulang setiap kali `Tab` di-render ulang, bahkan kalau `aktif` tidak berubah. Pada project yang mengaktifkan React Compiler, ini biasanya ditangani otomatis, dan menuliskannya tetap aman.',
       ),
       p(
         'Menempelkan bagian sebagai properti fungsi, yaitu `Tab.Daftar` dan seterusnya, membuat hubungannya terlihat di tempat pemakaian tanpa perlu mengimpor lima nama. Ini bukan keharusan teknis melainkan pilihan yang membuat kode pemanggil lebih terbaca, dan sekaligus mencegah `Panel` dipakai sendirian tanpa sengaja.',
       ),
       callout(
         'warning',
-        'Komponen majemuk menukar kesederhanaan dengan keluwesan',
+        'Compound component menukar kesederhanaan dengan keluwesan',
         'Versi array lebih pendek di tempat pemakaian dan lebih mudah dibuat dari data. Versi majemuk lebih panjang dan jauh lebih luwes. Untuk tab yang bentuknya selalu sama di tiga tempat, versi array justru lebih tepat. Pilih majemuk saat pemakaiannya memang beragam, atau saat labelnya perlu memuat elemen.',
       ),
 
@@ -1639,7 +1639,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Diuji sungguhan. Pesan buatan sendiri jauh lebih menolong.' },
       ),
       p(
-        "Bandingkan dengan pesan bawaan yang akan muncul tanpa penjaga itu, yaitu `Cannot read properties of null (reading 'aktif')`. Pesan bawaan menyebut properti yang gagal dibaca dan sama sekali tidak menyebut penyebabnya. Menulis penjaga satu baris di fungsi pembaca konteks mengubah pengalaman debugging secara nyata, dan itu berlaku untuk seluruh komponen majemuk.",
+        "Bandingkan dengan pesan bawaan yang akan muncul tanpa penjaga itu, yaitu `Cannot read properties of null (reading 'aktif')`. Pesan bawaan menyebut properti yang gagal dibaca dan sama sekali tidak menyebut penyebabnya. Menulis penjaga satu baris di fungsi pembaca konteks mengubah pengalaman debugging secara nyata, dan itu berlaku untuk seluruh compound component.",
       ),
       code(
         'text',
@@ -1648,9 +1648,9 @@ export const lessons: LessonDraft[] = [
         <Konteks.Provider value={nilai}>
 
         // Object baru tiap render. Seluruh pembaca konteks
-        // digambar ulang walaupun 'aktif' tidak berubah.
+        // di-render ulang walaupun 'aktif' tidak berubah.
         `,
-        { caption: 'Tidak ada error, dan penggambaran ulang menyebar tanpa perlu.' },
+        { caption: 'Tidak ada error, dan re-render menyebar tanpa perlu.' },
       ),
       p(
         'Konteks membandingkan nilainya dengan `Object.is`, dan object literal baru selalu berbeda dari yang lama. Untuk `Tab` dengan tiga panel, dampaknya kecil. Untuk konteks yang dibaca puluhan komponen, ini penyebab kelambatan yang sulit ditelusuri sebab tidak ada satu pun tanda. Bungkus dengan `useMemo`, atau andalkan React Compiler kalau project-mu mengaktifkannya.',
@@ -1670,7 +1670,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Konteks menembus, dan struktur ARIA tidak ikut.' },
       ),
       p(
-        'Ini kelebihan sekaligus jebakan komponen majemuk. Konteks bekerja pada kedalaman berapa pun, sehingga pemakai bebas membungkus bagian-bagiannya. Yang tidak ikut bebas adalah struktur ARIA, sebab `role="tab"` menuntut induk langsung berperan `tablist`. Membungkus tombol dengan `div` biasa memutus hubungan itu, dan pembaca layar tidak lagi mengenalinya sebagai kelompok tab.',
+        'Ini kelebihan sekaligus jebakan compound component. Konteks bekerja pada kedalaman berapa pun, sehingga pemakai bebas membungkus bagian-bagiannya. Yang tidak ikut bebas adalah struktur ARIA, sebab `role="tab"` menuntut induk langsung berperan `tablist`. Membungkus tombol dengan `div` biasa memutus hubungan itu, dan pembaca layar tidak lagi mengenalinya sebagai kelompok tab.',
       ),
       code(
         'text',
@@ -1695,7 +1695,7 @@ export const lessons: LessonDraft[] = [
             'Tulis penjaga di fungsi pembaca konteks, dengan pesan yang menyebut induknya',
           ],
           [
-            'Seluruh pembaca konteks digambar ulang tanpa perlu',
+            'Seluruh pembaca konteks di-render ulang tanpa perlu',
             'Nilai konteks berupa object literal baru tiap render',
             'Bungkus dengan `useMemo`',
           ],
@@ -1719,13 +1719,13 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Komponen majemuk adalah pola yang sangat luwes dan sangat mudah dipakai di tempat yang tidak membutuhkannya.',
+        'Compound component adalah pola yang sangat luwes dan sangat mudah dipakai di tempat yang tidak membutuhkannya.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Memakai komponen majemuk untuk bentuk yang selalu sama',
+            'Memakai compound component untuk bentuk yang selalu sama',
             'Katanya lebih luwes',
             'Pemakainya menulis sepuluh baris untuk hal yang bisa satu prop. Untuk bentuk tetap, konfigurasi lebih tepat',
           ],
@@ -1737,7 +1737,7 @@ export const lessons: LessonDraft[] = [
           [
             'Melupakan `useMemo` pada nilai konteks',
             'Objectnya kecil',
-            'Seluruh pembaca digambar ulang tiap render induknya, walaupun nilainya tidak berubah',
+            'Seluruh pembaca di-render ulang tiap render induknya, walaupun nilainya tidak berubah',
           ],
           [
             'Memakai `cloneElement` untuk menyuntikkan props ke anak',
@@ -1940,7 +1940,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Aplikasi punya empat tempat yang menampilkan daftar dengan pemilihan baris, yaitu daftar pesanan, daftar produk, daftar pengguna, dan daftar berkas. Logika pemilihannya sama persis di keempatnya, yaitu simpan kumpulan id yang terpilih, sediakan pilih satu, pilih semua, dan bersihkan. Tampilannya berbeda jauh. Menyalin logikanya empat kali berarti empat tempat yang harus diperbaiki setiap kali ada bug.',
+        'Aplikasi punya empat tempat yang menampilkan daftar dengan pemilihan baris, yaitu daftar pesanan, daftar produk, daftar pengguna, dan daftar file. Logika pemilihannya sama persis di keempatnya, yaitu simpan kumpulan id yang terpilih, sediakan pilih satu, pilih semua, dan bersihkan. Tampilannya berbeda jauh. Menyalin logikanya empat kali berarti empat tempat yang harus diperbaiki setiap kali ada bug.',
       ),
       p(
         'Render props menyelesaikan itu dengan membagi **logikanya**, bukan tampilannya. Bentuk yang dipakai hari ini biasanya `children` berupa fungsi.',
@@ -2079,7 +2079,7 @@ export const lessons: LessonDraft[] = [
 
         // Tidak ada error. Tampilan tidak berubah sama sekali.
         `,
-        { caption: '`Set` yang sama dikembalikan, sehingga React melewati penggambaran.' },
+        { caption: '`Set` yang sama dikembalikan, sehingga React melewati re-render.' },
       ),
       p(
         'Method `add` pada `Set` mengubah objectnya dan mengembalikan `Set` yang sama. Karena rujukannya identik, React menyimpulkan tidak ada perubahan. Hal yang sama berlaku untuk `delete`, `clear`, dan untuk `Map` dengan `set` dan `delete`. Selalu buat salinan baru dengan `new Set(lama)` atau `new Map(lama)` lebih dulu.',
@@ -2110,7 +2110,7 @@ export const lessons: LessonDraft[] = [
         </Pemilih>
 
         // Fungsi children baru dibuat tiap render.
-        // Berat dianggap menerima prop baru dan digambar ulang terus.
+        // Berat dianggap menerima prop baru dan di-render ulang terus.
         `,
         { caption: 'Fungsi baru tiap render membuat pengoptimalan anak tidak berlaku.' },
       ),
@@ -2136,7 +2136,7 @@ export const lessons: LessonDraft[] = [
             'Beri nama berbeda, atau pindah ke custom hook',
           ],
           [
-            'Komponen anak digambar ulang terus',
+            'Komponen anak di-render ulang terus',
             'Fungsi `children` baru tiap render',
             'Andalkan React Compiler, atau pindah ke custom hook',
           ],
@@ -2168,7 +2168,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mengubah `Set` atau `Map` di dalam updater',
             'Methodnya terlihat mengembalikan nilai baru',
-            '`add` dan `set` mengembalikan object yang sama. React melewati penggambaran',
+            '`add` dan `set` mengembalikan object yang sama. React melewati re-render',
           ],
           [
             'Memberikan seluruh state internal lewat argumen',
@@ -2427,13 +2427,13 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/auth/Penjaga.tsx' },
       ),
       p(
-        'Perbedaan yang menentukan bukan jumlah baris melainkan **di mana keputusannya terlihat**. Pada versi HOC, fakta bahwa halaman ini butuh izin tersembunyi di baris ekspor paling bawah berkas, dan seseorang yang membaca komponennya dari atas tidak akan tahu. Pada versi komponen, ia tertulis di dalam JSX tempat ia berlaku.',
+        'Perbedaan yang menentukan bukan jumlah baris melainkan **di mana keputusannya terlihat**. Pada versi HOC, fakta bahwa halaman ini butuh izin tersembunyi di baris ekspor paling bawah file, dan seseorang yang membaca komponennya dari atas tidak akan tahu. Pada versi komponen, ia tertulis di dalam JSX tempat ia berlaku.',
       ),
       p(
-        'Keuntungan lain yang sering menentukan adalah tipe. HOC yang generik menuntut manipulasi tipe yang rumit supaya props aslinya tetap terbaca, dan tiga HOC bertumpuk sering membuat penyimpulan tipenya menyerah. Komponen penjaga tidak punya masalah itu sebab ia tidak menyentuh tipe apa pun milik anaknya.',
+        'Keuntungan lain yang sering menentukan adalah tipe. HOC yang generik menuntut manipulasi tipe yang rumit supaya props aslinya tetap terbaca, dan tiga HOC bertumpuk sering membuat type inference-nya menyerah. Komponen penjaga tidak punya masalah itu sebab ia tidak menyentuh tipe apa pun milik anaknya.',
       ),
       p(
-        'Perlu disebut bahwa HOC belum mati sepenuhnya. Ia masih tepat untuk hal yang benar-benar harus membungkus komponen dari luar tanpa mengubah kodenya, misalnya pembungkus pelacakan galat dari pustaka pihak ketiga, atau `memo` dan `forwardRef` yang memang berbentuk HOC. Yang sudah digantikan adalah pemakaiannya untuk berbagi logika, dan penggantinya custom hook.',
+        'Perlu disebut bahwa HOC belum mati sepenuhnya. Ia masih tepat untuk hal yang benar-benar harus membungkus komponen dari luar tanpa mengubah kodenya, misalnya pembungkus pelacakan error dari pustaka pihak ketiga, atau `memo` dan `forwardRef` yang memang berbentuk HOC. Yang sudah digantikan adalah pemakaiannya untuk berbagi logika, dan penggantinya custom hook.',
       ),
       callout(
         'warning',
@@ -2567,7 +2567,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menumpuk beberapa HOC',
             'Tiap satu menyelesaikan satu kebutuhan',
-            'Jejak error dan pohon komponen jadi penuh lapisan tak dikenal, dan penyimpulan tipe sering menyerah',
+            'Jejak error dan pohon komponen jadi penuh lapisan tak dikenal, dan type inference sering menyerah',
           ],
           [
             'Menambahkan props baru di dalam HOC tanpa menuliskannya di tipe',
@@ -2843,7 +2843,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/hook/usePencarian.ts' },
       ),
       p(
-        'Fungsi pembersih yang mengembalikan `clearTimeout` dan `kendali.abort()` adalah bagian yang paling menentukan. Ia berjalan pada dua keadaan, yaitu saat `kata` berubah sehingga permintaan lama dibatalkan, dan saat komponennya dilepas sehingga tidak ada permintaan yang menggantung. Ini gabungan debounce dari Bab 1 Frontend Basic dan pembatalan dari Bab 3, dikemas menjadi satu.',
+        'Cleanup function yang mengembalikan `clearTimeout` dan `kendali.abort()` adalah bagian yang paling menentukan. Ia berjalan pada dua keadaan, yaitu saat `kata` berubah sehingga permintaan lama dibatalkan, dan saat komponennya dilepas sehingga tidak ada permintaan yang menggantung. Ini gabungan debounce dari Bab 1 Frontend Basic dan pembatalan dari Bab 3, dikemas menjadi satu.',
       ),
       p(
         'Penjaga `idSaya !== idPermintaan.current` muncul dua kali, yaitu di jalur sukses dan di jalur gagal. Keduanya diperlukan. Tanpa penjaga di jalur gagal, permintaan lama yang kehabisan waktu akan menimpa hasil permintaan baru yang sudah berhasil dengan pesan kesalahan. Ini bug yang sudah dibahas di Bab 5 Frontend Basic dan muncul kembali di sini.',
@@ -2905,7 +2905,7 @@ export const lessons: LessonDraft[] = [
         useEffect(() => {
           const timer = setTimeout(cari, 400);
         }, [kata]);
-        // tanpa fungsi pembersih
+        // tanpa cleanup function
 
         // Pengguna mengetik 10 huruf. 10 timer berjalan.
         // Sepuluh permintaan dikirim, dan yang terakhir sampai belum tentu yang terbaru.
@@ -2913,7 +2913,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Efek tidak membersihkan pekerjaan dari putaran sebelumnya.' },
       ),
       p(
-        'Tidak ada error, dan gejalanya berupa hasil pencarian yang kadang menampilkan kata yang lama. Fungsi pembersih dijalankan sebelum efek berikutnya, dan itu tempat yang tepat untuk membatalkan timer dan permintaan. Ini pola yang berlaku untuk seluruh efek yang memulai sesuatu, yaitu timer, langganan, dan permintaan jaringan.',
+        'Tidak ada error, dan gejalanya berupa hasil pencarian yang kadang menampilkan kata yang lama. Cleanup function dijalankan sebelum efek berikutnya, dan itu tempat yang tepat untuk membatalkan timer dan permintaan. Ini pola yang berlaku untuk seluruh efek yang memulai sesuatu, yaitu timer, langganan, dan permintaan jaringan.',
       ),
       code(
         'text',
@@ -2926,7 +2926,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Argumen berupa fungsi yang dibuat ulang tiap render.' },
       ),
       p(
-        'Fungsi panah yang ditulis langsung di pemanggilan adalah object baru pada tiap render, sehingga dependensi `cari` selalu berubah dan efeknya berjalan lagi. Gejalanya berupa permintaan yang mengalir terus di tab Network. Perbaikannya mendefinisikan fungsinya di luar komponen kalau ia tidak bergantung pada apa pun, atau membungkusnya dengan `useCallback`. Pada project dengan React Compiler, ini biasanya ditangani otomatis.',
+        'Arrow function yang ditulis langsung di pemanggilan adalah object baru pada tiap render, sehingga dependensi `cari` selalu berubah dan efeknya berjalan lagi. Gejalanya berupa permintaan yang mengalir terus di tab Network. Perbaikannya mendefinisikan fungsinya di luar komponen kalau ia tidak bergantung pada apa pun, atau membungkusnya dengan `useCallback`. Pada project dengan React Compiler, ini biasanya ditangani otomatis.',
       ),
       code(
         'text',
@@ -2955,7 +2955,7 @@ export const lessons: LessonDraft[] = [
           [
             'Hasil pencarian menampilkan kata yang lama',
             'Efek tidak membersihkan timer dan permintaan lama',
-            'Kembalikan fungsi pembersih dari efeknya',
+            'Kembalikan cleanup function dari efeknya',
           ],
           [
             'Permintaan mengalir terus tanpa henti',
@@ -3008,7 +3008,7 @@ export const lessons: LessonDraft[] = [
             'Menjadi ratusan baris dan sulit diuji. Pecah per tanggung jawab yang memang berbeda',
           ],
           [
-            'Melupakan fungsi pembersih pada efek di dalam hook',
+            'Melupakan cleanup function pada efek di dalam hook',
             'Komponennya jarang dilepas',
             'Di aplikasi satu halaman, komponen dilepas setiap kali pengguna berpindah. Timer dan permintaan menumpuk',
           ],
@@ -3320,7 +3320,7 @@ export const lessons: LessonDraft[] = [
           onUbah?.(baru);
         }
 
-        // Pada mode terkendali, ada DUA sumber kebenaran yang bisa berbeda.
+        // Pada mode terkendali, ada DUA source of truth yang bisa berbeda.
         `,
         { caption: 'State internal tetap disetel walaupun sedang terkendali.' },
       ),
@@ -3399,7 +3399,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Hanya menyediakan mode terkendali',
-            'Satu sumber kebenaran, lebih bersih',
+            'Satu source of truth, lebih bersih',
             'Pemakai yang hanya butuh kolom biasa terpaksa membuat state dan penangan. Untuk komponen yang dipakai luas, ini beban yang nyata',
           ],
           [
@@ -3410,7 +3410,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menyetel state internal pada kedua mode',
             'Supaya seragam',
-            'Dua sumber kebenaran yang bisa berbeda saat pemanggil menolak perubahan',
+            'Dua source of truth yang bisa berbeda saat pemanggil menolak perubahan',
           ],
           [
             'Membiarkan mode berubah di tengah hidup komponen',
@@ -3510,13 +3510,13 @@ export const lessons: LessonDraft[] = [
         {
           term: 'button vs a',
           meaning:
-            'Garis pemisahnya soal **perilaku**, bukan tampilan. Menjalankan aksi di halaman ini → `<button>`. Pindah ke alamat lain → `<a href>`, karena hanya `<a>` yang bisa dibuka di tab baru, disalin alamatnya, dan dibaca sebagai tautan.',
+            'Garis pemisahnya soal **perilaku**, bukan tampilan. Menjalankan aksi di halaman ini → `<button>`. Pindah ke alamat lain → `<a href>`, karena hanya `<a>` yang bisa dibuka di tab baru, disalin alamatnya, dan dibaca sebagai link.',
         },
       ),
 
       h2('Masalah yang ia selesaikan'),
       p(
-        'Tombol yang menavigasi seharusnya berupa `<a>`, bukan `<button>` — karena hanya `<a>` yang bisa dibuka di tab baru, disalin alamatnya, dan dibaca screen reader sebagai tautan. Tapi kamu tetap ingin tampilan tombolmu. Tanpa `as`, kamu terpaksa menduplikasi seluruh style ke komponen kedua.',
+        'Tombol yang menavigasi seharusnya berupa `<a>`, bukan `<button>` — karena hanya `<a>` yang bisa dibuka di tab baru, disalin alamatnya, dan dibaca screen reader sebagai link. Tapi kamu tetap ingin tampilan tombolmu. Tanpa `as`, kamu terpaksa menduplikasi seluruh style ke komponen kedua.',
       ),
       code(
         'tsx',
@@ -3655,10 +3655,10 @@ export const lessons: LessonDraft[] = [
         "Pesan error seperti ini adalah harga yang dibayar untuk tipe polimorfik. Ia panjang karena menampilkan seluruh tipe hasil gabungan, dan cara membacanya selalu sama, yaitu **baca baris paling bawah lebih dulu**. Di sana tertulis `Property 'href' does not exist`, dan itu seluruh informasinya. Kebiasaan membaca dari bawah membuat sebagian besar pesan TypeScript yang panjang menjadi mudah.",
       ),
       p(
-        "Baris `const Elemen = as ?? 'div'` memakai variabel berhuruf kapital, dan itu wajib. JSX membedakan komponen dari tag HTML lewat huruf pertamanya, seperti dibahas di Bab 6 Frontend Basic. Menulis `const elemen = as ?? 'div'` lalu `<elemen />` akan menghasilkan tag HTML bernama `elemen`, dan tidak ada satu pun error.",
+        "Baris `const Elemen = as ?? 'div'` memakai variabel berhuruf kapital, dan itu wajib. JSX membedakan komponen dari tag HTML lewat huruf pertamanya, seperti dibahas di Bab 9 Frontend Basic. Menulis `const elemen = as ?? 'div'` lalu `<elemen />` akan menghasilkan tag HTML bernama `elemen`, dan tidak ada satu pun error.",
       ),
       p(
-        'Perlu jujur disebut bahwa pola ini punya biaya nyata. Tipe generiknya rumit, pesan errornya panjang, penyimpulan tipe kadang gagal pada kasus yang bersarang, dan pelengkapan otomatis di editor bisa melambat pada berkas besar. Pakai untuk komponen tata letak dasar yang memang dipakai puluhan kali dengan elemen berbeda-beda, dan jangan untuk komponen yang elemennya selalu sama.',
+        'Perlu jujur disebut bahwa pola ini punya biaya nyata. Tipe generiknya rumit, pesan errornya panjang, type inference kadang gagal pada kasus yang bersarang, dan autocomplete di editor bisa melambat pada file besar. Pakai untuk komponen tata letak dasar yang memang dipakai puluhan kali dengan elemen berbeda-beda, dan jangan untuk komponen yang elemennya selalu sama.',
       ),
       callout(
         'tip',
@@ -3682,7 +3682,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Diuji sungguhan. Atribut tidak sah untuk elemen yang dipilih.' },
       ),
       p(
-        'Ini justru pesan yang diinginkan, sebab ia menangkap kesalahan yang tanpa tipe polimorfik akan lolos. Atribut `href` pada `div` tidak melakukan apa pun, dan tanpa penolakan ini seseorang bisa mengira ia membuat tautan padahal tidak. Baca baris terakhirnya, dan perbaikannya biasanya mengganti `as` menjadi elemen yang tepat.',
+        'Ini justru pesan yang diinginkan, sebab ia menangkap kesalahan yang tanpa tipe polimorfik akan lolos. Atribut `href` pada `div` tidak melakukan apa pun, dan tanpa penolakan ini seseorang bisa mengira ia membuat link padahal tidak. Baca baris terakhirnya, dan perbaikannya biasanya mengganti `as` menjadi elemen yang tepat.',
       ),
       code(
         'text',
@@ -3695,7 +3695,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Variabel berhuruf kecil dianggap nama tag HTML.' },
       ),
       p(
-        'Ini kesalahan satu huruf yang tidak menghasilkan error sama sekali. JSX mengirimkan nama berhuruf kecil sebagai nama tag apa adanya, dan peramban menerima tag apa pun tanpa protes. Gejalanya berupa elemen asing di DOM yang tidak punya gaya dan tidak punya perilaku. Selalu tampung ke variabel berhuruf kapital.',
+        'Ini kesalahan satu huruf yang tidak menghasilkan error sama sekali. JSX mengirimkan nama berhuruf kecil sebagai nama tag apa adanya, dan browser menerima tag apa pun tanpa protes. Gejalanya berupa elemen asing di DOM yang tidak punya gaya dan tidak punya perilaku. Selalu tampung ke variabel berhuruf kapital.',
       ),
       code(
         'text',
@@ -3705,7 +3705,7 @@ export const lessons: LessonDraft[] = [
         // Tipe props komponen kustom kadang tidak tersimpulkan.
         // Editor tidak melengkapi, dan salah ketik lolos.
         `,
-        { caption: 'Penyimpulan tipe gagal pada komponen kustom yang generik.' },
+        { caption: 'Type inference gagal pada komponen kustom yang generik.' },
       ),
       p(
         'Tipe polimorfik bekerja baik untuk elemen HTML dan bisa menyerah pada komponen kustom yang sendirinya generik. Gejalanya bukan error melainkan hilangnya bantuan, yaitu editor berhenti melengkapi dan salah ketik tidak lagi ditolak. Kalau itu terjadi, sebutkan tipenya secara manual dengan `<Kotak<typeof Tautan> ... />`, atau buat pembungkus khusus untuk komponen itu.',
@@ -3738,7 +3738,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Editor berhenti melengkapi props',
-            'Penyimpulan tipe gagal pada komponen kustom generik',
+            'Type inference gagal pada komponen kustom generik',
             'Sebutkan tipenya manual, atau buat pembungkus khusus',
           ],
           [
@@ -3812,7 +3812,7 @@ export const lessons: LessonDraft[] = [
           label: '<a>: The Anchor element',
           href: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a',
           source: 'MDN Web Docs',
-          note: 'Kenapa perpindahan alamat harus memakai tautan, bukan tombol yang memanggil router.',
+          note: 'Kenapa perpindahan alamat harus memakai link, bukan tombol yang memanggil router.',
         },
         {
           label: 'Common components — props bawaan tiap elemen',
@@ -4046,7 +4046,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Diukur sungguhan. Error boundary hanya menangkap error saat render.' },
       ),
       p(
-        'Baris kedua adalah batas yang paling sering disalahpahami. Error boundary menangkap error yang terjadi **selama render**, di dalam lifecycle, dan di dalam constructor. Ia **tidak** menangkap error dari penangan peristiwa, dari kode asinkron, dari `setTimeout`, maupun dari rendering di server. Untuk keempatnya, `try` biasa yang kamu tulis sendiri adalah satu-satunya jalan.',
+        'Baris kedua adalah batas yang paling sering disalahpahami. Error boundary menangkap error yang terjadi **selama render**, di dalam lifecycle, dan di dalam constructor. Ia **tidak** menangkap error dari event handler, dari kode asinkron, dari `setTimeout`, maupun dari rendering di server. Untuk keempatnya, `try` biasa yang kamu tulis sendiri adalah satu-satunya jalan.',
       ),
       code(
         'tsx',
@@ -4103,18 +4103,18 @@ export const lessons: LessonDraft[] = [
         { caption: 'Letak batasnya yang menentukan seberapa besar kerusakannya.' },
       ),
       p(
-        'Menaruh satu batas per widget adalah keputusan yang paling menentukan. Satu batas di akar aplikasi memang menangkap segalanya, dan hasilnya seluruh halaman diganti pesan galat. Batas per bagian membuat kerusakan berhenti di bagian itu, dan lima widget lain tetap berguna. Aturan praktisnya, taruh batas di tiap tempat yang kegagalannya masih menyisakan halaman yang berguna.',
+        'Menaruh satu batas per widget adalah keputusan yang paling menentukan. Satu batas di akar aplikasi memang menangkap segalanya, dan hasilnya seluruh halaman diganti pesan error. Batas per bagian membuat kerusakan berhenti di bagian itu, dan lima widget lain tetap berguna. Aturan praktisnya, taruh batas di tiap tempat yang kegagalannya masih menyisakan halaman yang berguna.',
       ),
       p(
-        'Pasangan `Suspense` dan `BatasGalat` menutup dua keadaan yang berbeda. `Suspense` menangani bagian yang **sedang** dimuat, dan `BatasGalat` menangani bagian yang **gagal**. Keduanya bekerja lewat mekanisme yang sama, yaitu komponen melempar sesuatu saat render, dan yang membedakan adalah apa yang dilempar. Janji ditangkap `Suspense`, dan error ditangkap batas galat.',
+        'Pasangan `Suspense` dan `BatasGalat` menutup dua keadaan yang berbeda. `Suspense` menangani bagian yang **sedang** dimuat, dan `BatasGalat` menangani bagian yang **gagal**. Keduanya bekerja lewat mekanisme yang sama, yaitu komponen melempar sesuatu saat render, dan yang membedakan adalah apa yang dilempar. Janji ditangkap `Suspense`, dan error ditangkap error boundary.',
       ),
       p(
         'Fungsi `ulang` yang dikirim ke fallback memberi pengguna jalan keluar. Tanpa itu, satu kegagalan sementara membuat widget itu mati sampai halaman dimuat ulang. Menyetel `galat` kembali menjadi `null` membuat React mencoba merender anaknya lagi, dan untuk kegagalan jaringan sesaat itu sering langsung berhasil.',
       ),
       callout(
         'warning',
-        'Di Next.js App Router, sudah ada berkas khusus untuk ini',
-        'Berkas `error.tsx` di sebuah folder rute otomatis menjadi error boundary untuk rute itu, dan `loading.tsx` otomatis menjadi batas Suspense. Keduanya wajib Client Component. Memakai keduanya lebih tepat daripada memasang batas manual di tingkat halaman, sebab keduanya terhubung dengan sistem rutenya.',
+        'Di Next.js App Router, sudah ada file khusus untuk ini',
+        'File `error.tsx` di sebuah folder rute otomatis menjadi error boundary untuk rute itu, dan `loading.tsx` otomatis menjadi batas Suspense. Keduanya wajib Client Component. Memakai keduanya lebih tepat daripada memasang batas manual di tingkat halaman, sebab keduanya terhubung dengan sistem rutenya.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -4131,10 +4131,10 @@ export const lessons: LessonDraft[] = [
         // Diukur: setelah klik, batas TIDAK aktif.
         // Error lolos sebagai unhandled error.
         `,
-        { caption: 'Error boundary tidak menangkap error dari penangan peristiwa.' },
+        { caption: 'Error boundary tidak menangkap error dari event handler.' },
       ),
       p(
-        'Ini batas yang paling sering menimbulkan kesalahpahaman, dan alasannya masuk akal. Error saat render membuat React tidak tahu apa yang harus digambar, sehingga ia butuh tampilan pengganti. Error di penangan peristiwa terjadi setelah semuanya tergambar, sehingga tidak ada yang perlu diganti. Bungkus isi penanganmu dengan `try`, lalu setel state galat sendiri.',
+        'Ini batas yang paling sering menimbulkan kesalahpahaman, dan alasannya masuk akal. Error saat render membuat React tidak tahu apa yang harus digambar, sehingga ia butuh tampilan pengganti. Error di event handler terjadi setelah semuanya tergambar, sehingga tidak ada yang perlu diganti. Bungkus isi penanganmu dengan `try`, lalu setel state error sendiri.',
       ),
       code(
         'text',
@@ -4148,7 +4148,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Error dari kode asinkron di dalam efek juga lolos.' },
       ),
       p(
-        'Efek berjalan setelah commit, dan error yang dilempar dari dalam janji di sana tidak melewati jalur render. Untuk pengambilan data di dalam efek, tangkap errornya lalu simpan sebagai state, dan lempar saat render kalau kamu memang ingin batas galat yang menanganinya. Bentuk `if (galat) throw galat;` di badan komponen adalah pola yang dipakai sebagian pustaka untuk itu.',
+        'Efek berjalan setelah commit, dan error yang dilempar dari dalam janji di sana tidak melewati jalur render. Untuk pengambilan data di dalam efek, tangkap errornya lalu simpan sebagai state, dan lempar saat render kalau kamu memang ingin error boundary yang menanganinya. Bentuk `if (galat) throw galat;` di isi komponen adalah pola yang dipakai sebagian pustaka untuk itu.',
       ),
       code(
         'text',
@@ -4171,7 +4171,7 @@ export const lessons: LessonDraft[] = [
         // Satu batas di akar aplikasi.
         <BatasGalat><SeluruhAplikasi /></BatasGalat>
 
-        // Satu widget gagal. Seluruh halaman diganti pesan galat.
+        // Satu widget gagal. Seluruh halaman diganti pesan error.
         `,
         { caption: 'Batas terlalu tinggi, sehingga kerusakannya menyebar.' },
       ),
@@ -4184,7 +4184,7 @@ export const lessons: LessonDraft[] = [
           [
             'Error dari penangan klik tidak tertangkap',
             'Error boundary hanya menangkap error saat render',
-            'Bungkus isi penangan dengan `try`, lalu setel state galat',
+            'Bungkus isi penangan dengan `try`, lalu setel state error',
           ],
           [
             'Error dari `useEffect` lolos ke console',
@@ -4204,7 +4204,7 @@ export const lessons: LessonDraft[] = [
           [
             'Pengguna tidak punya jalan keluar dari kegagalan',
             'Fallback tidak menyediakan cara mencoba lagi',
-            'Kirim fungsi yang mengosongkan state galat ke fallback',
+            'Kirim fungsi yang mengosongkan state error ke fallback',
           ],
         ],
       ),
@@ -4222,14 +4222,14 @@ export const lessons: LessonDraft[] = [
             'Satu kegagalan kecil mengganti seluruh halaman. Tambahkan batas per bagian yang berdiri sendiri',
           ],
           [
-            'Mengira batas menangkap error dari penangan peristiwa',
+            'Mengira batas menangkap error dari event handler',
             'Ia kan menangkap error',
             'Hanya error saat render. Untuk penangan, pakai `try` yang kamu tulis sendiri',
           ],
           [
             'Menampilkan pesan teknis di fallback',
             'Supaya jelas apa yang salah',
-            'Pesan teknis bisa memuat jalur berkas dan nama tabel. Tampilkan pesan yang kamu tulis, dan laporkan detailnya ke pemantauan',
+            'Pesan teknis bisa memuat jalur file dan nama tabel. Tampilkan pesan yang kamu tulis, dan laporkan detailnya ke pemantauan',
           ],
           [
             'Tidak menyediakan cara mencoba lagi',
@@ -4242,14 +4242,14 @@ export const lessons: LessonDraft[] = [
             'Kamu tidak akan pernah tahu ada kegagalan. `componentDidCatch` adalah tempat yang tepat untuk melapor',
           ],
           [
-            'Memakai batas galat untuk mengganti penanganan galat biasa',
+            'Memakai error boundary untuk mengganti penanganan error biasa',
             'Lebih sedikit kode',
             'Kegagalan yang bisa diperkirakan, misalnya 404 atau validasi, lebih baik ditangani sebagai keadaan biasa. Batas untuk yang tidak terduga',
           ],
         ],
       ),
       p(
-        'Baris terakhir menunjuk pembedaan yang penting. Respons 404 dari server bukan hal yang tidak terduga melainkan keadaan yang wajar, dan menanganinya sebagai keadaan tampilan seperti dibahas di bab tentang state jauh lebih baik daripada melemparnya ke batas galat. Batas galat adalah jaring pengaman untuk hal yang **tidak** kamu perkirakan, dan kalau ia sering aktif itu tanda ada keadaan yang seharusnya ditangani secara eksplisit.',
+        'Baris terakhir menunjuk pembedaan yang penting. Respons 404 dari server bukan hal yang tidak terduga melainkan keadaan yang wajar, dan menanganinya sebagai keadaan tampilan seperti dibahas di bab tentang state jauh lebih baik daripada melemparnya ke error boundary. Error boundary adalah jaring pengaman untuk hal yang **tidak** kamu perkirakan, dan kalau ia sering aktif itu tanda ada keadaan yang seharusnya ditangani secara eksplisit.',
       ),
       callout(
         'tip',
@@ -4324,7 +4324,7 @@ export const lessons: LessonDraft[] = [
       {
         term: 'focus trap',
         meaning:
-          'Mengunci fokus keyboard di dalam dialog selama ia terbuka, sehingga Tab tidak menyasar ke halaman di belakangnya. Portal **tidak** memberimu ini — ia hanya memindahkan elemen. Kunci fokus, tutup dengan `Esc`, dan pengembalian fokus tetap tanggung jawabmu.',
+          'Mengunci fokus keyboard di dalam dialog selama ia terbuka, sehingga Tab tidak menyasar ke halaman di belakangnya. Portal **tidak** memberimu ini — ia hanya memindahkan elemen. Focus trap, tutup dengan `Esc`, dan pengembalian fokus tetap tanggung jawabmu.',
       },
       {
         term: 'top layer',
@@ -4505,7 +4505,7 @@ export const lessons: LessonDraft[] = [
       'Karena posisinya kini absolut terhadap halaman, ia tidak lagi ikut bergerak saat wadahnya digulir. Itu sebabnya penangan `scroll` dipasang dengan opsi `capture: true`, yaitu supaya ia juga menangkap guliran dari wadah di dalam halaman bukan hanya guliran halaman. Tanpa itu, menunya akan tertinggal di tempat saat pengguna menggulir tabelnya.',
     ),
     p(
-      'Perlu ditegaskan, untuk dialog modal kamu **tidak** membutuhkan portal sama sekali. Elemen `dialog` yang dibuka dengan `showModal` sudah naik ke lapisan teratas peramban, di luar seluruh konteks penumpukan dan di luar seluruh pemotongan. Portal diperlukan untuk hal yang bukan modal, yaitu menu, tooltip, dan popover yang harus menempel pada elemen tertentu.',
+      'Perlu ditegaskan, untuk dialog modal kamu **tidak** membutuhkan portal sama sekali. Elemen `dialog` yang dibuka dengan `showModal` sudah naik ke lapisan teratas browser, di luar seluruh konteks penumpukan dan di luar seluruh pemotongan. Portal diperlukan untuk hal yang bukan modal, yaitu menu, tooltip, dan popover yang harus menempel pada elemen tertentu.',
     ),
     code(
       'text',
@@ -4630,7 +4630,7 @@ export const lessons: LessonDraft[] = [
         [
           'Memakai portal untuk dialog modal',
           'Modal kan harus di atas semuanya',
-          'Elemen `dialog` dengan `showModal` sudah naik ke lapisan teratas peramban. Portal menambah kerumitan tanpa manfaat',
+          'Elemen `dialog` dengan `showModal` sudah naik ke lapisan teratas browser. Portal menambah kerumitan tanpa manfaat',
         ],
         [
           'Mengira peristiwa tidak merambat dari portal',
@@ -4863,7 +4863,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kuncinya ada pada `onClick?: never` di cabang pertama, yaitu bentuk yang mungkin terlihat aneh tetapi sangat berguna. `never` berarti "tidak ada nilai yang sah untuk ini", sehingga `<Kartu variant="datar" onClick={...} />` ditolak type-check, karena kartu yang tidak interaktif **tidak bisa** diberi handler klik. Cabang kedua melakukan kebalikannya, sebab `onClick` di sana wajib tanpa tanda tanya, sehingga `<Kartu variant="interaktif">` tanpa handler juga ditolak. Perhatikan `variant` di cabang pertama opsional sedangkan di cabang kedua wajib, dan itu yang memungkinkan TypeScript memilih cabang yang tepat berdasarkan nilainya, persis mekanisme diskriminan dari Bab 6. Hasilnya, dua kesalahan yang sebelumnya hanya bisa ditemukan dengan mencoba kini **tidak bisa dituliskan sama sekali**.',
+        'Kuncinya ada pada `onClick?: never` di cabang pertama, yaitu bentuk yang mungkin terlihat aneh tetapi sangat berguna. `never` berarti "tidak ada nilai yang sah untuk ini", sehingga `<Kartu variant="datar" onClick={...} />` ditolak type-check, karena kartu yang tidak interaktif **tidak bisa** diberi handler klik. Cabang kedua melakukan kebalikannya, sebab `onClick` di sana wajib tanpa tanda tanya, sehingga `<Kartu variant="interaktif">` tanpa handler juga ditolak. Perhatikan `variant` di cabang pertama opsional sedangkan di cabang kedua wajib, dan itu yang memungkinkan TypeScript memilih cabang yang tepat berdasarkan nilainya, persis mekanisme diskriminan dari Bab 7 Frontend Basic. Hasilnya, dua kesalahan yang sebelumnya hanya bisa ditemukan dengan mencoba kini **tidak bisa dituliskan sama sekali**.',
       ),
       callout(
         'tip',
@@ -4897,7 +4897,7 @@ export const lessons: LessonDraft[] = [
         'Komponen `Wisaya` dipakai untuk empat alur bertahap, yaitu pendaftaran, pengajuan cuti, unggah dokumen, dan pengaturan awal. Bentuknya menerima array langkah beserta belasan field konfigurasi. Setelah setahun, arraynya punya sembilan belas field, tiga di antaranya hanya dipakai satu alur, dan tidak ada yang berani menghapus apa pun sebab tidak jelas siapa yang memakainya.',
       ),
       p(
-        'Praktik ini mengubahnya menjadi komponen majemuk, dan yang layak diperhatikan bukan hasil akhirnya melainkan **urutan langkahnya**, sebab mengubah komponen yang sudah dipakai di empat tempat menuntut kehati-hatian.',
+        'Praktik ini mengubahnya menjadi compound component, dan yang layak diperhatikan bukan hasil akhirnya melainkan **urutan langkahnya**, sebab mengubah komponen yang sudah dipakai di empat tempat menuntut kehati-hatian.',
       ),
       code(
         'text',
@@ -5047,7 +5047,7 @@ export const lessons: LessonDraft[] = [
         { caption: '`Set` diubah di tempat, dan rujukannya tetap sama.' },
       ),
       p(
-        'Method `add` mengembalikan `Set` yang sama, sehingga React menyimpulkan tidak ada perubahan dan melewati penggambaran ulang. Gejalanya khas, yaitu langkahnya maju sementara penandanya tidak ikut. Buat `Set` baru dengan `new Set(lama).add(...)`. Ini pantangan mutasi yang sudah muncul beberapa kali, dan `Set` termasuk yang paling sering terlewat.',
+        'Method `add` mengembalikan `Set` yang sama, sehingga React menyimpulkan tidak ada perubahan dan melewati re-render. Gejalanya khas, yaitu langkahnya maju sementara penandanya tidak ikut. Buat `Set` baru dengan `new Set(lama).add(...)`. Ini pantangan mutasi yang sudah muncul beberapa kali, dan `Set` termasuk yang paling sering terlewat.',
       ),
       code(
         'text',
@@ -5056,7 +5056,7 @@ export const lessons: LessonDraft[] = [
         $ npm run build
         Module not found: Can't resolve './WisayaLama'
 
-        # Ada satu berkas yang belum dipindahkan.
+        # Ada satu file yang belum dipindahkan.
         `,
         { caption: 'Rujukan tertinggal setelah komponen lama dihapus.' },
       ),
@@ -5153,7 +5153,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Yang kamu bawa dari bab ini ke bab berikutnya',
-        'Komposisi menang atas konfigurasi saat pemakaiannya beragam, dan sebaliknya saat bentuknya tetap. Custom hook menggantikan sebagian besar pemakaian HOC dan render props. Batas `use client` menentukan apa yang terkirim ke peramban. Dan error boundary hanya menangkap error saat render. Bab berikutnya membahas hook secara mendalam, termasuk kenapa sebagian besar pemakaian `useEffect` yang beredar sebenarnya tidak diperlukan.',
+        'Komposisi menang atas konfigurasi saat pemakaiannya beragam, dan sebaliknya saat bentuknya tetap. Custom hook menggantikan sebagian besar pemakaian HOC dan render props. Batas `use client` menentukan apa yang terkirim ke browser. Dan error boundary hanya menangkap error saat render. Bab berikutnya membahas hook secara mendalam, termasuk kenapa sebagian besar pemakaian `useEffect` yang beredar sebenarnya tidak diperlukan.',
       ),
       references(
         {

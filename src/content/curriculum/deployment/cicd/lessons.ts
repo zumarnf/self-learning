@@ -272,7 +272,7 @@ export const lessons: LessonDraft[] = [
 
           format:check     exit=1
 
-        Satu berkas test yang TIDAK disentuh dalam pekerjaan ini
+        Satu file test yang TIDAK disentuh dalam pekerjaan ini
         ternyata belum sesuai format prettier. Artinya pemeriksaan
         format memang belum pernah hijau, dan tidak ada yang
         menyadarinya karena ia tidak dijalankan di CI.
@@ -306,7 +306,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menjalankan pemeriksaan hanya di lokal',
             'Saya selalu menjalankannya sebelum push',
-            'Diukur pada project ini, `format:check` gagal pada berkas yang sudah lama ada. Tanpa CI, penyimpangan tidak terlihat',
+            'Diukur pada project ini, `format:check` gagal pada file yang sudah lama ada. Tanpa CI, penyimpangan tidak terlihat',
           ],
           [
             'Membiarkan CI berjalan sepuluh menit',
@@ -356,7 +356,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'workflow',
           meaning:
-            'Berkas YAML di `.github/workflows/` yang mendeskripsikan otomatisasi, mulai dari apa yang memicunya sampai pekerjaan apa yang dijalankan. Satu repository boleh punya banyak workflow yang berjalan sendiri-sendiri.',
+            'File YAML di `.github/workflows/` yang mendeskripsikan otomatisasi, mulai dari apa yang memicunya sampai pekerjaan apa yang dijalankan. Satu repository boleh punya banyak workflow yang berjalan sendiri-sendiri.',
         },
         {
           term: 'event (pemicu)',
@@ -366,7 +366,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'job',
           meaning:
-            'Satu kelompok langkah yang berjalan di satu runner. Antar-job berjalan paralel secara bawaan, dan urutannya diatur dengan `needs`. Karena tiap job dapat runner sendiri, berkas hasil satu job tidak otomatis terlihat oleh job lain.',
+            'Satu kelompok langkah yang berjalan di satu runner. Antar-job berjalan paralel secara bawaan, dan urutannya diatur dengan `needs`. Karena tiap job dapat runner sendiri, file hasil satu job tidak otomatis terlihat oleh job lain.',
         },
         {
           term: 'step',
@@ -391,7 +391,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'artifact',
           meaning:
-            'Berkas hasil sebuah job yang disimpan supaya bisa diunduh atau dipakai job lain. Inilah cara memindahkan hasil build dari job yang membangun ke job yang merilis, sehingga yang dirilis benar-benar benda yang sama dengan yang diuji.',
+            'File hasil sebuah job yang disimpan supaya bisa diunduh atau dipakai job lain. Inilah cara memindahkan hasil build dari job yang membangun ke job yang merilis, sehingga yang dirilis benar-benar benda yang sama dengan yang diuji.',
         },
         {
           term: 'cache',
@@ -448,7 +448,7 @@ export const lessons: LessonDraft[] = [
         'Struktur `jobs → periksa → steps` adalah tiga lapis yang perlu dibedakan. Satu **job** berjalan di mesin virtual sendiri (`runs-on: ubuntu-latest`) yang bersih setiap kali; **step** di dalamnya berjalan berurutan di mesin yang sama, sehingga hasil `npm ci` bisa dipakai oleh `npm run lint` di bawahnya. Job yang berbeda tidak berbagi apa pun kecuali kamu mengaturnya secara eksplisit.',
       ),
       p(
-        "Dua baris di `actions/setup-node` layak diperhatikan. `node-version-file: '.nvmrc'` mengambil versi Node dari berkas yang sama dengan yang dipakai laptopmu — sehingga CI tidak diam-diam menguji di versi lain. `cache: npm` menyimpan direktori cache npm antar-jalan, dan itu biasanya memangkas `npm ci` dari puluhan detik menjadi beberapa detik saja.",
+        "Dua baris di `actions/setup-node` layak diperhatikan. `node-version-file: '.nvmrc'` mengambil versi Node dari file yang sama dengan yang dipakai laptopmu — sehingga CI tidak diam-diam menguji di versi lain. `cache: npm` menyimpan direktori cache npm antar-jalan, dan itu biasanya memangkas `npm ci` dari puluhan detik menjadi beberapa detik saja.",
       ),
       p(
         '`timeout-minutes: 15` adalah pengaman terhadap job yang menggantung. Tanpanya, tes yang menunggu koneksi yang tidak pernah datang bisa berjalan sampai batas bawaan GitHub selama enam jam sambil memakan kuota. Urutan lima `run` di bawahnya juga disengaja, sebab yang paling cepat gagal diletakkan paling atas, sehingga feedback-nya datang lebih awal.',
@@ -591,12 +591,12 @@ export const lessons: LessonDraft[] = [
         "`key` adalah identitas cache, dan bagian `hashFiles('**/package-lock.json')` di dalamnya membuatnya berubah otomatis setiap kali daftar dependency berubah. Itulah mekanisme yang mencegah cache basi, sebab lockfile baru berarti kunci baru, kunci baru berarti cache lama tidak dipakai. Menyusun kunci dari sesuatu yang tidak mencerminkan isinya, misalnya tanggal, adalah cara paling umum membuat cache yang salah dipulihkan.",
       ),
       p(
-        '`restore-keys` adalah jalan mundurnya. Saat kunci persisnya belum ada (dependency baru saja berubah), Actions mencari cache terbaru yang **awalannya** cocok dengan `${runner.os}-build-` dan memulihkannya sebagai titik awal. Hasilnya, npm hanya perlu mengunduh paket yang benar-benar baru alih-alih semuanya. Perhatikan dua `path` yang di-cache, yaitu `~/.npm` untuk unduhan paket dan `.next/cache` untuk hasil kompilasi Next.js, dan keduanya artefak yang bisa dibuat ulang, bukan berkas yang bisa memuat kredensial.',
+        '`restore-keys` adalah jalan mundurnya. Saat kunci persisnya belum ada (dependency baru saja berubah), Actions mencari cache terbaru yang **awalannya** cocok dengan `${runner.os}-build-` dan memulihkannya sebagai titik awal. Hasilnya, npm hanya perlu mengunduh paket yang benar-benar baru alih-alih semuanya. Perhatikan dua `path` yang di-cache, yaitu `~/.npm` untuk unduhan paket dan `.next/cache` untuk hasil kompilasi Next.js, dan keduanya artefak yang bisa dibuat ulang, bukan file yang bisa memuat kredensial.',
       ),
       callout(
         'warning',
         'Jangan pernah men-cache sesuatu yang bisa memuat rahasia',
-        'Cache bisa dipulihkan oleh workflow lain di repositori yang sama, termasuk dari PR fork pada konfigurasi tertentu. Cache dependency dan artefak build — jangan cache berkas konfigurasi atau direktori yang bisa berisi kredensial.',
+        'Cache bisa dipulihkan oleh workflow lain di repositori yang sama, termasuk dari PR fork pada konfigurasi tertentu. Cache dependency dan artefak build — jangan cache file konfigurasi atau direktori yang bisa berisi kredensial.',
       ),
       h2('Studi kasus di project nyata'),
       p(
@@ -605,13 +605,13 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        workflow   satu berkas .yaml, punya pemicu
+        workflow   satu file .yaml, punya pemicu
           job      berjalan di MESIN SENDIRI, paralel secara bawaan
             step   berurutan di dalam job, berbagi mesin yang sama
               run / uses
 
         Yang paling sering mengejutkan: dua job TIDAK berbagi apa pun.
-        Berkas yang dibuat di job A tidak ada di job B, dan direktori
+        File yang dibuat di job A tidak ada di job B, dan direktori
         kerjanya bahkan bukan mesin yang sama.
         `,
         {
@@ -683,7 +683,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        1. Berkas dari job sebelumnya tidak ada
+        1. File dari job sebelumnya tidak ada
 
            Error: ENOENT: no such file or directory, open 'dist/server.js'
 
@@ -759,13 +759,13 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Berkas workflow mudah disalin dari internet, dan kesalahannya hampir selalu berupa menyalin tanpa memahami batas antar tingkatnya.',
+        'File workflow mudah disalin dari internet, dan kesalahannya hampir selalu berupa menyalin tanpa memahami batas antar tingkatnya.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Mengharapkan berkas dari job sebelumnya tersedia',
+            'Mengharapkan file dari job sebelumnya tersedia',
             'Kan satu workflow',
             'Setiap job berjalan di mesin sendiri. Kirim lewat artifact, atau gabungkan ke satu job',
           ],
@@ -842,7 +842,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'type-check',
           meaning:
-            'Pemeriksaan kecocokan tipe tanpa menghasilkan berkas keluaran, di TypeScript dijalankan dengan `tsc --noEmit`. Menangkap kelas kesalahan yang tidak terlihat lint dan tidak selalu tersentuh test.',
+            'Pemeriksaan kecocokan tipe tanpa menghasilkan file keluaran, di TypeScript dijalankan dengan `tsc --noEmit`. Menangkap kelas kesalahan yang tidak terlihat lint dan tidak selalu tersentuh test.',
         },
         {
           term: 'unit test',
@@ -1009,7 +1009,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Tes ini tidak memeriksa apa yang aplikasi **lakukan**, melainkan bagaimana ia **disusun**. `imporRuntime(f)` menelusuri impor tiap berkas Client Component, `terlarang` menandai modul yang tidak boleh sampai ke browser, dan `expect(pelanggar).toEqual([])` menuntut daftarnya kosong. Kalau ada yang melanggar, pesan gagalnya langsung menyebut nama berkasnya.',
+        'Tes ini tidak memeriksa apa yang aplikasi **lakukan**, melainkan bagaimana ia **disusun**. `imporRuntime(f)` menelusuri impor tiap file Client Component, `terlarang` menandai modul yang tidak boleh sampai ke browser, dan `expect(pelanggar).toEqual([])` menuntut daftarnya kosong. Kalau ada yang melanggar, pesan gagalnya langsung menyebut nama file-nya.',
       ),
       p(
         'Yang membuat pola ini layak dipakai adalah jenis pelanggaran yang ia tangkap, yaitu pelanggaran yang **tidak terlihat**. Mengimpor data besar ke Client Component tidak merusak apa pun, sebab halaman tetap terbuka dan tes lain tetap hijau, hanya bundle yang dikirim ke pembaca membengkak diam-diam. Tanpa tes seperti ini, tidak ada momen ketika seseorang diberi tahu bahwa batasnya baru saja dilewati.',
@@ -1094,7 +1094,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '`type-check`',
-            'Apakah tipenya konsisten di seluruh berkas?',
+            'Apakah tipenya konsisten di seluruh file?',
             'Apakah nilainya benar saat berjalan. Tipe adalah janji, bukan pemeriksaan',
           ],
           [
@@ -1147,13 +1147,13 @@ export const lessons: LessonDraft[] = [
            Error: Cannot find module './Header'
 
            macOS dan Windows tidak membedakan huruf besar kecil,
-           Linux membedakan. Berkasnya bernama header.tsx.
+           Linux membedakan. File-nya bernama header.tsx.
 
         2. Lulus di lokal, gagal di CI — versi berbeda
 
            Kode berjalan dengan Node 26 di laptop, runner memakai
            Node 20. Fitur yang dipakai belum ada di sana.
-           Perbaikan: sebutkan versinya di berkas workflow DAN di
+           Perbaikan: sebutkan versinya di file workflow DAN di
            field engines pada package.json.
 
         3. Lulus di CI, gagal di lokal
@@ -1174,19 +1174,19 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        LINT yang tidak membaca berkas yang dimaksud:
+        LINT yang tidak membaca file yang dimaksud:
 
           npm run lint
           > eslint src/
 
-          Berkas di luar src/ tidak diperiksa sama sekali. Skrip lokal,
-          berkas konfigurasi, dan berkas test bisa saja tidak tersentuh
+          File di luar src/ tidak diperiksa sama sekali. Skrip lokal,
+          file konfigurasi, dan file test bisa saja tidak tersentuh
           tanpa ada yang menyadarinya.
 
-        TYPE-CHECK yang melewati berkas:
+        TYPE-CHECK yang melewati file:
 
           tsconfig.json dengan "exclude": ["**/*.test.ts"]
-          -> kesalahan tipe di berkas test tidak pernah terlihat
+          -> kesalahan tipe di file test tidak pernah terlihat
 
         TEST yang tidak menjalankan apa pun:
 
@@ -1197,7 +1197,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Yang terakhir paling sering terjadi setelah pola berkas test diubah dan konfigurasinya lupa ikut diubah.',
+            'Yang terakhir paling sering terjadi setelah pola file test diubah dan konfigurasinya lupa ikut diubah.',
         },
       ),
       p(
@@ -1211,7 +1211,7 @@ export const lessons: LessonDraft[] = [
           [warn] src/test/sidebar-nav.test.tsx
           [warn] Code style issues found in 1 file.
 
-        Berkas itu terakhir diubah pada commit yang jauh lebih lama
+        File itu terakhir diubah pada commit yang jauh lebih lama
         dan tidak disentuh dalam pekerjaan ini. Artinya pemeriksaan
         format memang belum pernah dijalankan otomatis di project ini.
 
@@ -1252,7 +1252,7 @@ export const lessons: LessonDraft[] = [
           [
             'Membatasi lint hanya ke satu direktori',
             'Yang penting kode aplikasinya',
-            'Skrip, konfigurasi, dan berkas test tidak pernah diperiksa. Penyimpangannya tumbuh diam-diam',
+            'Skrip, konfigurasi, dan file test tidak pernah diperiksa. Penyimpangannya tumbuh diam-diam',
           ],
           [
             'Mengabaikan "No test files found"',
@@ -1262,7 +1262,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menjalankan pemeriksaan hanya di lokal',
             'Saya selalu memeriksanya sebelum push',
-            'Diukur pada project ini, `format:check` gagal pada berkas lama. Tanpa CI, tidak ada yang tahu',
+            'Diukur pada project ini, `format:check` gagal pada file lama. Tanpa CI, tidak ada yang tahu',
           ],
         ],
       ),
@@ -1274,7 +1274,7 @@ export const lessons: LessonDraft[] = [
           label: 'ESLint command line interface',
           href: 'https://eslint.org/docs/latest/use/command-line-interface',
           source: 'ESLint Docs',
-          note: 'Opsi perintah beserta arti kode keluarnya',
+          note: 'Opsi perintah beserta arti exit code-nya',
         },
         {
           label: 'Prettier CLI',
@@ -1389,7 +1389,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Blok `environment:` bukan sekadar label. Ia mengaitkan job ini dengan lingkungan `production` yang punya pengaturannya sendiri di repositori — rahasia terpisah dari lingkungan lain, batasan branch mana yang boleh memakainya, dan opsi menuntut persetujuan manusia sebelum job berjalan. Nilai `url:` membuat tautan ke aplikasi muncul langsung di antarmuka GitHub setelah deploy selesai.',
+        'Blok `environment:` bukan sekadar label. Ia mengaitkan job ini dengan lingkungan `production` yang punya pengaturannya sendiri di repositori — rahasia terpisah dari lingkungan lain, batasan branch mana yang boleh memakainya, dan opsi menuntut persetujuan manusia sebelum job berjalan. Nilai `url:` membuat link ke aplikasi muncul langsung di antarmuka GitHub setelah deploy selesai.',
       ),
       p(
         'Langkah "Verifikasi" adalah bagian yang paling sering hilang dari pipeline deploy. Ia mengulang `curl -fsS .../health/ready` sampai sepuluh kali dengan jeda 5 detik — total sekitar 50 detik toleransi untuk aplikasi menyala. Flag `-f` pada curl yang membuat ini bekerja: tanpanya, curl mengembalikan sukses meski server menjawab `503`, sehingga pemeriksaannya selalu lulus dan tidak menjaga apa pun.',
@@ -1579,8 +1579,8 @@ export const lessons: LessonDraft[] = [
         `
         1. Deploy berhasil, yang berjalan versi lama
 
-           Penyebab paling sering: cache di CDN atau di penyeimbang
-           beban masih menyajikan yang lama.
+           Penyebab paling sering: cache di CDN atau di load
+           balancer masih menyajikan yang lama.
            Periksa dengan membandingkan penanda versi:
 
              curl -sI https://app.contoh.id | grep -i 'x-app-version'
@@ -1724,7 +1724,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'secret di CI',
           meaning:
-            'Nilai sensitif yang disimpan terenkripsi di layanan CI dan diserahkan ke pipeline sebagai variabel lingkungan saat dibutuhkan. Tidak pernah ikut tertulis di berkas workflow, sebab berkas itu ada di repository yang bisa dibaca.',
+            'Nilai sensitif yang disimpan terenkripsi di layanan CI dan diserahkan ke pipeline sebagai environment variable saat dibutuhkan. Tidak pernah ikut tertulis di file workflow, sebab file itu ada di repository yang bisa dibaca.',
         },
         {
           term: 'masking',
@@ -1749,7 +1749,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'rotasi',
           meaning:
-            'Mengganti rahasia dengan nilai baru secara berkala dan segera sesudah dicurigai bocor. Supaya mungkin, rahasianya harus dibaca dari satu tempat, bukan disalin ke banyak berkas workflow.',
+            'Mengganti rahasia dengan nilai baru secara berkala dan segera sesudah dicurigai bocor. Supaya mungkin, rahasianya harus dibaca dari satu tempat, bukan disalin ke banyak file workflow.',
         },
         {
           term: 'least privilege untuk token',
@@ -1775,10 +1775,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Sintaks `${{ secrets.NAMA }}` mengambil nilai yang tersimpan di pengaturan repositori dan menyuntikkannya sebagai variabel lingkungan — hanya untuk step itu, dan hanya selama ia berjalan. Yang tersimpan di berkas workflow (yang ikut ter-commit dan bisa dibaca siapa pun) hanyalah **namanya**; nilainya tidak pernah muncul di repositori.',
+        'Sintaks `${{ secrets.NAMA }}` mengambil nilai yang tersimpan di pengaturan repositori dan menyuntikkannya sebagai environment variable — hanya untuk step itu, dan hanya selama ia berjalan. Yang tersimpan di file workflow (yang ikut ter-commit dan bisa dibaca siapa pun) hanyalah **namanya**; nilainya tidak pernah muncul di repositori.',
       ),
       p(
-        'Perhatikan rahasianya dioper lewat blok `env:`, bukan dirangkai ke dalam perintah seperti `./deploy.sh --token=...`. Bedanya nyata: argumen perintah terlihat di daftar proses mesin runner dan lebih mudah tercetak ke log, sementara variabel lingkungan hanya terbaca oleh proses yang menerimanya. Tabel berikut menunjukkan bahwa rahasia yang sama bisa disimpan di tiga tingkat, dengan jangkauan yang berbeda.',
+        'Perhatikan rahasianya dioper lewat blok `env:`, bukan dirangkai ke dalam perintah seperti `./deploy.sh --token=...`. Bedanya nyata: argumen perintah terlihat di daftar proses mesin runner dan lebih mudah tercetak ke log, sementara environment variable hanya terbaca oleh proses yang menerimanya. Tabel berikut menunjukkan bahwa rahasia yang sama bisa disimpan di tiga tingkat, dengan jangkauan yang berbeda.',
       ),
       table(
         ['Tingkat', 'Untuk'],
@@ -2096,7 +2096,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Perlu dinyatakan terus terang bahwa contoh workflow di sub-bab ini **tidak dijalankan**, sebab menjalankannya memerlukan repositori GitHub beserta runner-nya. Yang **dijalankan sungguhan** adalah mekanisme di bawahnya, yaitu bahwa kredensial yang pernah masuk riwayat git tetap terbaca sesudah berkasnya dikeluarkan, dan bahwa berkas yang disalin ke dalam image tersimpan di lapisannya meski dihapus pada lapisan berikutnya. Kedua sifat itulah yang membuat aturan di tabel di atas berlaku, dan keduanya tidak bergantung pada platform CI yang dipakai.',
+        'Perlu dinyatakan terus terang bahwa contoh workflow di sub-bab ini **tidak dijalankan**, sebab menjalankannya memerlukan repositori GitHub beserta runner-nya. Yang **dijalankan sungguhan** adalah mekanisme di bawahnya, yaitu bahwa kredensial yang pernah masuk riwayat git tetap terbaca sesudah file-nya dikeluarkan, dan bahwa file yang disalin ke dalam image tersimpan di lapisannya meski dihapus pada lapisan berikutnya. Kedua sifat itulah yang membuat aturan di tabel di atas berlaku, dan keduanya tidak bergantung pada platform CI yang dipakai.',
       ),
       references(
         {
@@ -2156,7 +2156,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'rollback budget',
           meaning:
-            'Jendela waktu ketika membatalkan rilis masih aman. Menyempit begitu ada tindakan yang tidak bisa ditarik, misalnya migrasi yang membuang kolom, surel yang terkirim, atau pembayaran yang diproses.',
+            'Jendela waktu ketika membatalkan rilis masih aman. Menyempit begitu ada tindakan yang tidak bisa ditarik, misalnya migrasi yang membuang kolom, email yang terkirim, atau pembayaran yang diproses.',
         },
         {
           term: 'ambang rollback',
@@ -2325,10 +2325,10 @@ export const lessons: LessonDraft[] = [
 
         2. APA YANG TIDAK BISA DIBATALKAN?
            migrasi yang sudah diterapkan
-           surel yang sudah terkirim
+           email yang sudah terkirim
            pembayaran yang sudah ditagihkan
            webhook yang sudah dikirim ke sistem lain
-           berkas yang sudah dihapus
+           file yang sudah dihapus
 
         3. APA SINYALNYA?
            Ambang yang ditetapkan SEBELUM, bukan perasaan saat kejadian.
@@ -2432,7 +2432,7 @@ export const lessons: LessonDraft[] = [
 
         2. Rollback berhasil, cache masih menyajikan yang baru
 
-           CDN dan penyeimbang beban tidak ikut tahu. Sertakan langkah
+           CDN dan load balancer tidak ikut tahu. Sertakan langkah
            pembatalan cache dalam prosedur rollback-nya.
 
         3. Rollback berhasil, data yang terlanjur ditulis tidak cocok
@@ -2461,12 +2461,12 @@ export const lessons: LessonDraft[] = [
           ROLL FORWARD perbaiki, rilis lagi
                        -> lebih cepat bila perbaikannya jelas dan kecil
 
-          SAKLAR FITUR matikan satu fitur tanpa menyentuh versi
+          FEATURE FLAG matikan satu fitur tanpa menyentuh versi
                        -> paling cepat, paling terarah, dan satu-satunya
                           yang tidak membatalkan pekerjaan orang lain
                           yang ikut di rilis yang sama
 
-        Saklar fitur mengubah "rilis" dan "menyalakan" menjadi dua
+        Feature flag mengubah "rilis" dan "menyalakan" menjadi dua
         peristiwa yang terpisah, dan itu menghapus sebagian besar
         alasan melakukan rollback.
         `,

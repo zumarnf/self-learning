@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useMemo, useState } from 'react';
 import { stripInline } from '@/lib/content/parse-inline';
 import { CheckIcon, ChevronDownIcon } from '@/components/ui/icons';
-import type { NavCategory } from '@/lib/curriculum/queries';
+import type { NavCategory, NavTrack } from '@/lib/curriculum/queries';
 import { lessonKey } from '@/lib/curriculum/types';
 import { useLearningStore } from '@/lib/learning/store';
 import { cn } from '@/lib/utils/cn';
@@ -13,15 +13,18 @@ import { cn } from '@/lib/utils/cn';
 /**
  * Curriculum tree in the sidebar.
  *
- * Only the branch containing the current lesson is expanded. Showing all 46 chapters and 440
- * lessons at once would be a wall of text that is impossible to scan — the sidebar's job is
- * "where am I and what is next", not "here is everything".
+ * Only the branch containing the current lesson is expanded. Showing every chapter and lesson
+ * at once would be a wall of text that is impossible to scan — the sidebar's job is
+ * "where am I and what is next", not "here is everything". Categories are grouped under their
+ * track, because order numbers restart at 1 in each track and would otherwise repeat.
  */
 export function SidebarNav({
   navigation,
+  tracks,
   onNavigate,
 }: {
   navigation: NavCategory[];
+  tracks: NavTrack[];
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
@@ -35,36 +38,48 @@ export function SidebarNav({
   }, [pathname]);
 
   return (
-    <nav aria-label="Kurikulum" className="pb-12">
-      <p className="text-2xs text-faint px-3 pb-2 font-medium tracking-[0.1em] uppercase">
-        Kurikulum
-      </p>
-      <ul className="space-y-0.5">
-        {navigation.map((category) => (
-          <CategoryBranch
-            key={category.slug}
-            categorySlug={category.slug}
-            title={category.title}
-            order={category.order}
-            chapters={category.chapters.map((chapter) => ({
-              slug: chapter.slug,
-              number: chapter.number,
-              title: chapter.title,
-              lessons: chapter.lessons.map((lesson) => ({
-                slug: lesson.slug,
-                index: lesson.index,
-                title: lesson.title,
-                done: hydrated
-                  ? data.lessons[lessonKey(category.slug, chapter.slug, lesson.slug)]
-                      ?.completedAt !== undefined
-                  : false,
-              })),
-            }))}
-            active={active}
-            onNavigate={onNavigate}
-          />
-        ))}
-      </ul>
+    <nav aria-label="Kurikulum" className="space-y-5 pb-12">
+      {tracks.map((track) => {
+        const labelId = `sidebar-jalur-${track.slug}`;
+        return (
+          <div key={track.slug}>
+            <p
+              id={labelId}
+              className="text-2xs text-faint px-3 pb-2 font-medium tracking-[0.1em] uppercase"
+            >
+              {track.title}
+            </p>
+            <ul aria-labelledby={labelId} className="space-y-0.5">
+              {navigation
+                .filter((category) => category.track === track.slug)
+                .map((category) => (
+                  <CategoryBranch
+                    key={category.slug}
+                    categorySlug={category.slug}
+                    title={category.title}
+                    order={category.order}
+                    chapters={category.chapters.map((chapter) => ({
+                      slug: chapter.slug,
+                      number: chapter.number,
+                      title: chapter.title,
+                      lessons: chapter.lessons.map((lesson) => ({
+                        slug: lesson.slug,
+                        index: lesson.index,
+                        title: lesson.title,
+                        done: hydrated
+                          ? data.lessons[lessonKey(category.slug, chapter.slug, lesson.slug)]
+                              ?.completedAt !== undefined
+                          : false,
+                      })),
+                    }))}
+                    active={active}
+                    onNavigate={onNavigate}
+                  />
+                ))}
+            </ul>
+          </div>
+        );
+      })}
     </nav>
   );
 }

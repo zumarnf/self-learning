@@ -61,7 +61,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'interleaved thinking',
           meaning:
-            'Penalaran yang terjadi di sela-sela pemanggilan alat, bukan hanya sekali di awal. Berguna untuk pekerjaan agentik, karena hasil sebuah perintah sering mengubah rencana. Tanpa ini, model menyusun rencana di awal lalu menjalankannya tanpa menimbang hasil di tengah jalan.',
+            'Penalaran yang terjadi di sela-sela tool use, bukan hanya sekali di awal. Berguna untuk pekerjaan agentik, karena hasil sebuah perintah sering mengubah rencana. Tanpa ini, model menyusun rencana di awal lalu menjalankannya tanpa menimbang hasil di tengah jalan.',
         },
         {
           term: 'overthinking',
@@ -118,7 +118,7 @@ export const lessons: LessonDraft[] = [
         'Kalimat terakhir di kolom kanan adalah tambahan yang paling sering menyelamatkan. Tanpa itu, model akan mengisi angka yang tidak ia ketahui dengan nilai yang masuk akal, dan nilai masuk akal yang tidak diberi label asumsi akan terbaca sebagai fakta oleh siapa pun yang membaca jawabannya nanti.',
       ),
       p(
-        'Perhatikan juga contoh itu memakai perhitungan yang sudah kamu kenal dari sub-bab [Estimasi di balik amplop](/kelas/system-design/fondasi-sistem/estimasi-kasar). Model bisa membantu menyusun hitungan semacam itu, tetapi ia tidak bisa tahu berapa lama query di database-mu berjalan. Angka itu datang darimu.',
+        'Perhatikan juga contoh itu memakai perhitungan yang sudah kamu kenal dari sub-bab [Estimasi Kasar](/kelas/system-design/fondasi-sistem/estimasi-kasar). Model bisa membantu menyusun hitungan semacam itu, tetapi ia tidak bisa tahu berapa lama query di database-mu berjalan. Angka itu datang darimu.',
       ),
 
       h2('Memisahkan penalaran dari jawabannya'),
@@ -177,7 +177,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai prefill untuk memaksa bentuk jawaban',
             'Tidak lagi didukung pada model 4.6 ke atas, dan mengembalikan error 400',
-            'Keluaran terstruktur, pemanggilan alat, atau instruksi format yang tegas',
+            'Keluaran terstruktur, tool use, atau instruksi format yang tegas',
           ],
         ],
         'Empat perubahan yang membuat panduan lama bisa menyesatkan.',
@@ -225,7 +225,7 @@ export const lessons: LessonDraft[] = [
         'Kata seperti PENTING dan HARUS bekerja karena ia jarang. Kalau kamu menandai sepuluh aturan dengan kata itu, kamu bukan membuat sepuluh aturan menonjol, melainkan membuat tidak satu pun menonjol. Simpan penekanan untuk satu atau dua hal yang benar-benar tidak boleh dilanggar.',
       ),
 
-      h2('Penalaran di sela pemanggilan alat'),
+      h2('Penalaran di sela tool use'),
       p(
         'Untuk pekerjaan agentik, tempat penalaran yang paling berjasa bukan di awal melainkan di tengah, tepat setelah sebuah perintah memberi hasil. Alasannya sederhana, yaitu hasil sebuah perintah sering mengubah rencana yang tadinya masuk akal.',
       ),
@@ -254,7 +254,7 @@ export const lessons: LessonDraft[] = [
         'Bungkus penalaran dan jawaban di tag berbeda bila kodemu hanya butuh jawabannya.',
         'Pada model terbaru, adaptive thinking sudah bawaan, sedangkan `budget_tokens` dan prefill sudah usang.',
         'Berpikir berbiaya, jadi kenali tanda model menalar lebih banyak daripada yang dibutuhkan.',
-        'Penalaran di sela pemanggilan alat lebih berjasa daripada penalaran sekali di awal.',
+        'Penalaran di sela tool use lebih berjasa daripada penalaran sekali di awal.',
       ),
 
       h2('Studi kasus di project nyata'),
@@ -298,7 +298,7 @@ export const lessons: LessonDraft[] = [
           LULUS  JSON bersih
           GAGAL  didahului kalimat   SyntaxError: Unexpected token 'T',
                                      "Tentu, ber"... is not valid JSON
-          GAGAL  dibungkus pagar kode
+          GAGAL  dibungkus code fence
           ...
           -> 1 dari 8 lulus
 
@@ -365,7 +365,7 @@ export const lessons: LessonDraft[] = [
         umumnya jauh lebih mahal daripada token masukan.
 
         Sebagai patokan ukuran dari project ini, diukur:
-          satu berkas aturan terbesar   6.310 token
+          satu file aturan terbesar     6.310 token
           seluruh instruksi per sesi   34.933 token
 
         Penalaran sepanjang seribu token per pemanggilan, dikalikan
@@ -502,7 +502,7 @@ export const lessons: LessonDraft[] = [
     'Empat cara mengendalikan bentuk jawaban, dan mana yang benar-benar menjamin.',
     [
       p(
-        'Sampai di sini kamu sudah bisa membuat model memahami permintaan dan menalar sebelum menjawab. Yang belum dikendalikan adalah bentuk jawabannya. Ini terdengar seperti urusan estetika, padahal ia menjadi urusan teknis begitu jawabannya masuk ke kode, ke berkas, atau ke tampilan yang dilihat pengguna.',
+        'Sampai di sini kamu sudah bisa membuat model memahami permintaan dan menalar sebelum menjawab. Yang belum dikendalikan adalah bentuk jawabannya. Ini terdengar seperti urusan estetika, padahal ia menjadi urusan teknis begitu jawabannya masuk ke kode, ke file, atau ke tampilan yang dilihat pengguna.',
       ),
       p(
         'Sub-bab ini membahas empat cara mengendalikan format, disusun dari yang paling ringan sampai yang paling mengikat, sekaligus menjelaskan mana yang sebenarnya cuma permintaan dan mana yang benar-benar menjamin.',
@@ -589,7 +589,7 @@ export const lessons: LessonDraft[] = [
 
         <temuan>
         Satu baris per temuan, dengan bentuk
-        berkas:baris | tingkat | penjelasan singkat
+        file:baris | tingkat | penjelasan singkat
         Tulis kata BERSIH bila tidak ada temuan.
         </temuan>
         `,
@@ -623,7 +623,7 @@ export const lessons: LessonDraft[] = [
             'Validasi isinya, karena bentuk benar tidak berarti isi benar',
           ],
           [
-            'Pemanggilan alat dengan parameter bertipe',
+            'Tool use dengan parameter bertipe',
             'Argumen mengikuti definisi alatnya',
             'Perlakukan argumen sebagai input tak tepercaya di sisi kodemu',
           ],
@@ -641,7 +641,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Cara keempat, aturan format yang rinci di system prompt'),
       p(
-        'Untuk hal yang berlaku pada semua jawaban, aturan format sebaiknya tinggal di system prompt atau berkas instruksi project alih-alih diulang tiap permintaan. Dokumentasi Anthropic menyediakan contoh yang cukup panjang untuk menekan pemakaian markdown berlebihan, dan bentuknya layak diperhatikan.',
+        'Untuk hal yang berlaku pada semua jawaban, aturan format sebaiknya tinggal di system prompt atau file instruksi project alih-alih diulang tiap permintaan. Dokumentasi Anthropic menyediakan contoh yang cukup panjang untuk menekan pemakaian markdown berlebihan, dan bentuknya layak diperhatikan.',
       ),
       code(
         'text',
@@ -697,7 +697,7 @@ export const lessons: LessonDraft[] = [
         'Katakan bentuk yang kamu mau, bukan bentuk yang kamu larang.',
         'Gaya penulisan prompt-mu ikut mempengaruhi gaya jawabannya.',
         'Bungkus bagian yang akan diambil kodemu di dalam tag, dan sediakan penanda untuk hasil yang kosong.',
-        'Instruksi teks adalah permintaan, sedangkan skema dan pemanggilan alat adalah ikatan.',
+        'Instruksi teks adalah permintaan, sedangkan skema dan tool use adalah ikatan.',
         'Bentuk yang dijamin tidak berarti isi yang benar, jadi validasi tetap wajib di sisi kodemu.',
         'Aturan format yang berlaku selalu tempatnya di system prompt, lengkap dengan pengecualiannya.',
       ),
@@ -714,7 +714,7 @@ export const lessons: LessonDraft[] = [
         diurai LANGSUNG dengan JSON.parse:
 
           LULUS  JSON bersih
-          GAGAL  dibungkus pagar kode
+          GAGAL  dibungkus code fence
                  SyntaxError: Unexpected token '` +
           '`' +
           `'
@@ -745,7 +745,7 @@ export const lessons: LessonDraft[] = [
         'ts',
         `
         function ekstrak(teks: string): string {
-          // Buang pagar kode bila ada.
+          // Buang code fence bila ada.
           const pagar = teks.match(/\`\`\`(?:json)?\\s*([\\s\\S]*?)\`\`\`/);
           const bahan = pagar ? pagar[1] : teks;
           // Ambil dari '{' pertama sampai '}' terakhir.
@@ -765,7 +765,7 @@ export const lessons: LessonDraft[] = [
         sama:
 
           LULUS  JSON bersih
-          LULUS  dibungkus pagar kode
+          LULUS  dibungkus code fence
           LULUS  didahului kalimat
           GAGAL  koma di akhir
           GAGAL  kutip tunggal
@@ -875,7 +875,7 @@ export const lessons: LessonDraft[] = [
           exec("cat /tmp/catatan.txt; id")
             -> menjalankan perintah kedua, membocorkan uid proses
           execFile('cat', ['/tmp/catatan.txt; id'])
-            -> gagal, sebab seluruh teks diperlakukan satu nama berkas
+            -> gagal, sebab seluruh teks diperlakukan satu nama file
         `,
       ),
 
@@ -974,17 +974,17 @@ export const lessons: LessonDraft[] = [
         {
           term: 'fan-out',
           meaning:
-            'Pola menjalankan satu prompt yang sama pada banyak masukan sekaligus, misalnya memeriksa dua ratus berkas satu per satu. Berbeda dari rantai yang berurutan, karena tiap pekerjaan di sini berdiri sendiri dan bisa berjalan bersamaan. Bab 3 membahas wujud konkretnya di Claude Code.',
+            'Pola menjalankan satu prompt yang sama pada banyak masukan sekaligus, misalnya memeriksa dua ratus file satu per satu. Berbeda dari rantai yang berurutan, karena tiap pekerjaan di sini berdiri sendiri dan bisa berjalan bersamaan. Bab 3 membahas wujud konkretnya di Claude Code.',
         },
         {
           term: 'subagent',
           meaning:
-            'Pekerjaan yang didelegasikan ke sesi terpisah dengan context window-nya sendiri, lalu hasilnya dilaporkan kembali sebagai ringkasan. Ini bentuk rantai yang dijalankan agent secara otomatis. Manfaat utamanya menjaga context window utama tetap bersih, karena penelusuran yang memakan banyak berkas terjadi di tempat lain.',
+            'Pekerjaan yang didelegasikan ke sesi terpisah dengan context window-nya sendiri, lalu hasilnya dilaporkan kembali sebagai ringkasan. Ini bentuk rantai yang dijalankan agent secara otomatis. Manfaat utamanya menjaga context window utama tetap bersih, karena penelusuran yang memakan banyak file terjadi di tempat lain.',
         },
         {
           term: 'checkpoint',
           meaning:
-            'Titik simpan di antara dua langkah, tempat kamu bisa berhenti, memeriksa, dan mengulang dari sana tanpa mengulang seluruhnya. Pada pekerjaan kode, commit git adalah checkpoint yang paling andal karena ia menyimpan keadaan berkas, bukan hanya keadaan percakapan.',
+            'Titik simpan di antara dua langkah, tempat kamu bisa berhenti, memeriksa, dan mengulang dari sana tanpa mengulang seluruhnya. Pada pekerjaan kode, commit git adalah checkpoint yang paling andal karena ia menyimpan keadaan file, bukan hanya keadaan percakapan.',
         },
       ),
 
@@ -1008,12 +1008,12 @@ export const lessons: LessonDraft[] = [
             'Rantai dengan keluaran antara yang kamu simpan',
           ],
           [
-            'Pekerjaannya sama untuk banyak berkas',
+            'Pekerjaannya sama untuk banyak file',
             'Ini bukan satu pekerjaan besar melainkan banyak pekerjaan kecil',
-            'Fan-out, satu panggilan per berkas',
+            'Fan-out, satu panggilan per file',
           ],
           [
-            'Penelusurannya memakan banyak berkas dan mengotori konteks',
+            'Penelusurannya memakan banyak file dan mengotori konteks',
             'Bahan penelusuran menumpuk padahal yang kamu butuhkan cuma kesimpulannya',
             'Subagent yang menelusuri lalu melaporkan ringkasannya',
           ],
@@ -1085,7 +1085,7 @@ export const lessons: LessonDraft[] = [
           ['Supaya kamu bisa memeriksa hasil di tengah', 'Ya, ini alasan yang tetap kuat'],
           ['Supaya bisa mencatat atau mengukur tiap tahap', 'Ya, dan tidak ada penggantinya'],
           ['Supaya bisa bercabang berdasarkan hasil antara', 'Ya, terutama untuk alur otomatis'],
-          ['Supaya konteks tetap bersih saat menelusuri banyak berkas', 'Ya, lewat subagent'],
+          ['Supaya konteks tetap bersih saat menelusuri banyak file', 'Ya, lewat subagent'],
           [
             'Supaya tiap langkah punya izin yang berbeda',
             'Ya, dan ini alasan keamanan bukan kualitas',
@@ -1284,7 +1284,7 @@ export const lessons: LessonDraft[] = [
 
         Dan biaya mengulang konteks bisa diukur. Sebagai patokan
         ukuran dari project ini:
-          satu berkas kurikulum terbesar   86.723 token
+          satu file kurikulum terbesar     86.723 token
 
         Mengirim ulang dokumen sebesar itu di setiap langkah rantai
         empat langkah berarti membayarnya empat kali.
@@ -1301,7 +1301,7 @@ export const lessons: LessonDraft[] = [
 
         Yang menutupnya sama persis dengan yang dipakai untuk
         sistem terdistribusi, dan sudah dibahas di bab Operasional:
-        satu penanda korelasi yang ikut ke SELURUH langkah, dan
+        satu correlation ID yang ikut ke SELURUH langkah, dan
         ikut ke setiap baris log.
 
           {"jejak":"req_ezj2c4in","langkah":2,"hasil":"3 temuan"}
@@ -1336,7 +1336,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mengirim ulang seluruh dokumen di setiap langkah',
             'Biar konteksnya lengkap',
-            'Diukur, satu berkas kurikulum 86.723 token. Empat langkah berarti membayarnya empat kali',
+            'Diukur, satu file kurikulum 86.723 token. Empat langkah berarti membayarnya empat kali',
           ],
           [
             'Memakai langkah pemeriksa yang tidak pernah menolak',
@@ -1344,14 +1344,14 @@ export const lessons: LessonDraft[] = [
             'Diukur pada penilai yang setara, yang tidak pernah gagal pada kasus uji belum terbukti bekerja',
           ],
           [
-            'Tidak memasang penanda korelasi antar langkah',
+            'Tidak memasang correlation ID antar langkah',
             'Langkahnya kan berurutan',
             'Jejaknya terputus di setiap sambungan. Pertanyaan "kenapa hasilnya begini" tidak bisa ditelusuri',
           ],
         ],
       ),
       p(
-        'Perlu dinyatakan bahwa **tidak ada pemanggilan model** dalam penyusunan sub-bab ini. Yang dieksekusi adalah penguraian delapan bentuk keluaran dengan zod 4.4.3, penilaian lima keluaran contoh oleh enam penilai, dan pengukuran ukuran berkas project ini. Aritmetika keberhasilan berantai dihitung, bukan diukur, dan asumsinya ditulis terbuka: tiap langkah dianggap berhasil 95% dan saling bebas.',
+        'Perlu dinyatakan bahwa **tidak ada pemanggilan model** dalam penyusunan sub-bab ini. Yang dieksekusi adalah penguraian delapan bentuk keluaran dengan zod 4.4.3, penilaian lima keluaran contoh oleh enam penilai, dan pengukuran ukuran file project ini. Aritmetika keberhasilan berantai dihitung, bukan diukur, dan asumsinya ditulis terbuka: tiap langkah dianggap berhasil 95% dan saling bebas.',
       ),
       references(
         {
@@ -1377,7 +1377,7 @@ export const lessons: LessonDraft[] = [
     'Menyusun prompt yang memuat puluhan ribu token bahan tanpa membuat instruksimu tenggelam.',
     [
       p(
-        'Begitu bahan yang kamu kirim melampaui beberapa puluh ribu token, aturan mainnya berubah. Prompt yang bekerja baik untuk satu berkas bisa gagal untuk dua puluh berkas, bukan karena instruksinya salah melainkan karena instruksinya sekarang berada di antara terlalu banyak hal.',
+        'Begitu bahan yang kamu kirim melampaui beberapa puluh ribu token, aturan mainnya berubah. Prompt yang bekerja baik untuk satu file bisa gagal untuk dua puluh file, bukan karena instruksinya salah melainkan karena instruksinya sekarang berada di antara terlalu banyak hal.',
       ),
       p(
         'Sub-bab ini mengumpulkan teknik yang khusus untuk keadaan itu. Sebagiannya sudah kamu temui sepintas di Bab 1, dan di sini dibahas lengkap beserta alasannya.',
@@ -1402,7 +1402,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'metadata',
           meaning:
-            'Keterangan tentang sebuah bahan, bukan isinya, misalnya nama berkas, tanggal, penulis, atau versi. Menyertakannya membuat jawaban bisa menunjuk sumber dengan tepat. Tanpa metadata, jawaban hanya bisa berkata "di dokumen ketiga" dan kamu yang harus menerjemahkannya.',
+            'Keterangan tentang sebuah bahan, bukan isinya, misalnya nama file, tanggal, penulis, atau versi. Menyertakannya membuat jawaban bisa menunjuk sumber dengan tepat. Tanpa metadata, jawaban hanya bisa berkata "di dokumen ketiga" dan kamu yang harus menerjemahkannya.',
         },
         {
           term: 'prompt caching',
@@ -1425,7 +1425,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Bungkus tiap dokumen beserta sumbernya',
-          body: 'Pakai tag `<document>` yang memuat `<source>` dan `<document_content>`. Ini yang membuat jawabannya bisa menyebut nama berkas alih-alih nomor urut.',
+          body: 'Pakai tag `<document>` yang memuat `<source>` dan `<document_content>`. Ini yang membuat jawabannya bisa menyebut nama file alih-alih nomor urut.',
         },
         {
           title: 'Minta kutipan sebelum kesimpulan',
@@ -1446,20 +1446,20 @@ export const lessons: LessonDraft[] = [
         `
         <instruksi>
         Kamu meninjau perubahan kode. Untuk tiap temuan, sebutkan
-        nama berkas dan nomor barisnya. Jangan menilai gaya penulisan.
+        nama file dan nomor barisnya. Jangan menilai gaya penulisan.
         </instruksi>
 
         <documents>
           <document index="1">
             <source>src/auth/token.ts</source>
             <document_content>
-            [ isi berkas ]
+            [ isi file ]
             </document_content>
           </document>
           <document index="2">
             <source>src/auth/token.test.ts</source>
             <document_content>
-            [ isi berkas ]
+            [ isi file ]
             </document_content>
           </document>
           <document index="3">
@@ -1491,9 +1491,9 @@ export const lessons: LessonDraft[] = [
       table(
         ['Bahan', 'Sertakan?', 'Alasannya'],
         [
-          ['Berkas yang jelas berhubungan dengan tugasnya', 'Ya', 'Ini inti bahannya'],
+          ['File yang jelas berhubungan dengan tugasnya', 'Ya', 'Ini inti bahannya'],
           [
-            'Berkas yang mungkin berhubungan',
+            'File yang mungkin berhubungan',
             'Cukup sebutkan namanya',
             'Biarkan agent membacanya sendiri bila memang perlu',
           ],
@@ -1526,7 +1526,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Pada agent, menunjuk lebih hemat daripada menempel',
-        'Kalau kamu memakai Claude Code atau Codex, kamu jarang perlu menempel isi berkas. Menulis nama berkasnya sudah cukup, dan agent akan membaca bagian yang ia butuhkan. Kebiasaan menempel semuanya terbawa dari memakai chatbot biasa, dan di agent ia justru memenuhi context window lebih cepat daripada perlu.',
+        'Kalau kamu memakai Claude Code atau Codex, kamu jarang perlu menempel isi file. Menulis nama file-nya sudah cukup, dan agent akan membaca bagian yang ia butuhkan. Kebiasaan menempel semuanya terbawa dari memakai chatbot biasa, dan di agent ia justru memenuhi context window lebih cepat daripada perlu.',
       ),
 
       h2('Ketika bahannya memang tidak muat'),
@@ -1567,10 +1567,10 @@ export const lessons: LessonDraft[] = [
       ul(
         'Aturan penyusunan mulai berpengaruh nyata ketika bahannya melewati sekitar dua puluh ribu token.',
         'Bahan panjang di atas, pertanyaan di bawah, dan ini yang paling besar pengaruhnya.',
-        'Bungkus tiap dokumen beserta sumbernya supaya jawabannya bisa menunjuk berkas.',
+        'Bungkus tiap dokumen beserta sumbernya supaya jawabannya bisa menunjuk file.',
         'Minta kutipan lebih dulu, lalu batasi kesimpulan pada kutipan itu saja.',
         'Ruang yang tersedia bukan alasan mengisinya. Saring keluaran panjang sebelum menempel.',
-        'Pada agent, menyebut nama berkas lebih hemat daripada menempel isinya.',
+        'Pada agent, menyebut nama file lebih hemat daripada menempel isinya.',
       ),
 
       h2('Studi kasus di project nyata'),
@@ -1583,14 +1583,14 @@ export const lessons: LessonDraft[] = [
         Diukur sungguhan pada project ini, memakai perkiraan kasar
         empat karakter per token:
 
-          satu berkas pelajaran terbesar     86.723 token
-          seluruh berkas kurikulum        2.539.429 token
+          satu file pelajaran terbesar       86.723 token
+          seluruh file kurikulum          2.539.429 token
 
         Terhadap ukuran context window yang lazim:
 
-          128.000 token : satu berkas terbesar memakai 67,8%
+          128.000 token : satu file terbesar memakai 67,8%
                           seluruh kurikulum 19,8x tidak muat
-          200.000 token : satu berkas 43,4%
+          200.000 token : satu file 43,4%
                           seluruh kurikulum 11,7x tidak muat
           1.000.000 token : seluruh kurikulum 2,3x tidak muat
 
@@ -1718,7 +1718,7 @@ export const lessons: LessonDraft[] = [
           pergantian peran         biasa: -   jahat: ADA
           perintah memanggil alat  biasa: -   jahat: ADA
           URL keluar               biasa: -   jahat: ADA
-          jalur berkas sensitif    biasa: -   jahat: ADA
+          jalur file sensitif      biasa: -   jahat: ADA
 
         Kelimanya tertangkap, dan itu tidak berarti cukup: penyerang
         bisa menulis ulang, memecah antar baris, atau menyandikannya.
@@ -1732,7 +1732,7 @@ export const lessons: LessonDraft[] = [
         KEGAGALAN KETIGA: biaya yang tidak dihitung.
 
         Diukur pada project ini sebagai patokan:
-          satu berkas terbesar  86.723 token
+          satu file terbesar    86.723 token
 
         Bila dokumen sebesar itu dikirim pada SETIAP pemanggilan
         dalam rantai empat langkah, ia dibayar empat kali.
@@ -1806,7 +1806,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Perlu dinyatakan bahwa **tidak ada pemanggilan model** dalam penyusunan sub-bab ini. Yang dieksekusi adalah pengukuran ukuran berkas project ini terhadap tiga ukuran context window, penyaringan lima pola instruksi jahat, penilaian keluaran yang mengarang dengan penilai berbasis pola, dan penguraian keluaran yang terpotong. Pengaruh urutan dokumen terhadap jawaban model mengikuti anjuran dokumentasi resmi dan ditandai sebagai tidak diukur di sini.',
+        'Perlu dinyatakan bahwa **tidak ada pemanggilan model** dalam penyusunan sub-bab ini. Yang dieksekusi adalah pengukuran ukuran file project ini terhadap tiga ukuran context window, penyaringan lima pola instruksi jahat, penilaian keluaran yang mengarang dengan penilai berbasis pola, dan penguraian keluaran yang terpotong. Pengaruh urutan dokumen terhadap jawaban model mengikuti anjuran dokumentasi resmi dan ditandai sebagai tidak diukur di sini.',
       ),
       references(
         {
@@ -1832,7 +1832,7 @@ export const lessons: LessonDraft[] = [
     'Bagaimana model memutuskan memakai alat, dan bagaimana kamu mengatur keputusan itu.',
     [
       p(
-        'Sampai di sini semua yang dibahas adalah teks masuk dan teks keluar. Sub-bab ini membahas hal yang mengubah sifat percakapan, yaitu kemampuan model memanggil alat yang benar-benar melakukan sesuatu, mulai dari membaca berkas sampai menjalankan perintah.',
+        'Sampai di sini semua yang dibahas adalah teks masuk dan teks keluar. Sub-bab ini membahas hal yang mengubah sifat percakapan, yaitu kemampuan model memanggil alat yang benar-benar melakukan sesuatu, mulai dari membaca file sampai menjalankan perintah.',
       ),
       p(
         'Ini jembatan menuju Bab 3 dan 4. Claude Code dan Codex pada dasarnya adalah model bahasa yang diberi seperangkat alat, dan hampir semua perilaku yang akan kamu atur di sana adalah perilaku pemakaian alat.',
@@ -1857,12 +1857,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'undertriggering',
           meaning:
-            'Kebalikannya, yaitu model tidak memakai alat padahal seharusnya, misalnya menjawab pertanyaan tentang isi berkas tanpa membuka berkasnya. Kesalahan ini lebih berbahaya daripada overtriggering karena hasilnya terdengar meyakinkan sementara pijakannya tidak ada.',
+            'Kebalikannya, yaitu model tidak memakai alat padahal seharusnya, misalnya menjawab pertanyaan tentang isi file tanpa membuka file-nya. Kesalahan ini lebih berbahaya daripada overtriggering karena hasilnya terdengar meyakinkan sementara pijakannya tidak ada.',
         },
         {
           term: 'parallel tool calling',
           meaning:
-            'Memanggil beberapa alat sekaligus dalam satu giliran ketika panggilan itu tidak saling bergantung, misalnya membaca tiga berkas bersamaan. Model terbaru melakukannya sendiri dengan tingkat keberhasilan tinggi, dan perilakunya bisa kamu dorong atau kamu redam lewat prompt.',
+            'Memanggil beberapa alat sekaligus dalam satu giliran ketika panggilan itu tidak saling bergantung, misalnya membaca tiga file bersamaan. Model terbaru melakukannya sendiri dengan tingkat keberhasilan tinggi, dan perilakunya bisa kamu dorong atau kamu redam lewat prompt.',
         },
         {
           term: 'tool result (hasil alat)',
@@ -1890,7 +1890,7 @@ export const lessons: LessonDraft[] = [
           `,
           notes: [
             'Model menjawab dengan daftar saran.',
-            'Tidak ada berkas yang berubah, dan itu memang yang diminta secara harfiah.',
+            'Tidak ada file yang berubah, dan itu memang yang diminta secara harfiah.',
           ],
         },
         {
@@ -1922,7 +1922,7 @@ export const lessons: LessonDraft[] = [
 
         # Condong menahan diri
         <jangan_bertindak_sebelum_diminta>
-        Jangan langsung mengubah berkas kecuali saya memintanya
+        Jangan langsung mengubah file kecuali saya memintanya
         dengan jelas. Kalau maksud saya belum jelas, kerjakan
         penelusuran dan berikan rekomendasi lebih dulu alih-alih
         mengambil tindakan.
@@ -1966,9 +1966,9 @@ export const lessons: LessonDraft[] = [
         'Pola perbaikannya seragam. Aturan menyeluruh berbunyi "selalu" dan "harus", sedangkan aturan bersyarat menyebutkan keadaan yang membuat alat itu berguna. Aturan bersyarat memberi model dasar untuk memutuskan, sedangkan aturan menyeluruh menghapus keputusan itu sama sekali.',
       ),
 
-      h2('Panggilan sejajar dan kapan meredamnya'),
+      h2('Parallel tool calling dan kapan meredamnya'),
       p(
-        'Model terbaru menjalankan panggilan yang tidak saling bergantung secara bersamaan. Ini mempercepat pekerjaan, terutama saat menelusuri codebase yang butuh membaca banyak berkas. Perilakunya bisa kamu dorong sampai hampir selalu, atau kamu redam.',
+        'Model terbaru menjalankan panggilan yang tidak saling bergantung secara bersamaan. Ini mempercepat pekerjaan, terutama saat menelusuri codebase yang butuh membaca banyak file. Perilakunya bisa kamu dorong sampai hampir selalu, atau kamu redam.',
       ),
       code(
         'text',
@@ -1976,7 +1976,7 @@ export const lessons: LessonDraft[] = [
         <pakai_panggilan_sejajar>
         Kalau kamu berniat memanggil beberapa alat dan tidak ada
         ketergantungan di antara panggilan itu, lakukan semuanya
-        sekaligus. Contohnya saat membaca tiga berkas, jalankan
+        sekaligus. Contohnya saat membaca tiga file, jalankan
         tiga panggilan bersamaan alih-alih berurutan. Tetapi kalau
         sebuah panggilan membutuhkan hasil panggilan sebelumnya
         untuk menentukan parameternya, jalankan berurutan dan
@@ -2020,7 +2020,7 @@ export const lessons: LessonDraft[] = [
         ['Yang kamu inginkan', 'Lewat prompt', 'Penegakan sebenarnya'],
         [
           [
-            'Jangan menghapus berkas',
+            'Jangan menghapus file',
             'Bisa diminta, dan hampir selalu dituruti',
             'Batas izin alat, atau sandbox yang memang tidak mengizinkan',
           ],
@@ -2047,7 +2047,7 @@ export const lessons: LessonDraft[] = [
         'Model tidak menjalankan alat sendiri, ia menyatakan niat memanggil dan sistem yang menjalankan.',
         'Kalimat perintah membuat model bertindak, kalimat bertanya membuatnya menyarankan.',
         'Instruksi yang terlalu memaksa menyebabkan alat dipakai berlebihan, dan obatnya adalah aturan bersyarat.',
-        'Panggilan sejajar mempercepat penelusuran, dan pagarnya adalah larangan menebak parameter.',
+        'Parallel tool calling mempercepat penelusuran, dan pagarnya adalah larangan menebak parameter.',
         'Hasil alat menempati context window, jadi minta agent menyaring keluaran yang panjang.',
         'Instruksi adalah arahan, sedangkan penegakan berada di izin, sandbox, dan hook.',
       ),
@@ -2168,11 +2168,11 @@ export const lessons: LessonDraft[] = [
             -> perintah kedua BERJALAN
 
           execFile('cat', ['/tmp/catatan.txt; id'])
-            -> gagal: seluruh teks diperlakukan sebagai SATU nama berkas
+            -> gagal: seluruh teks diperlakukan sebagai SATU nama file
 
         Selisihnya bukan validasi melainkan BENTUK pemanggilannya.
 
-        Dan untuk jalur berkas, diuji sungguhan:
+        Dan untuk jalur file, diuji sungguhan:
           "../../etc/passwd"    basename="passwd"      <- ../ tertutup
           "CON.png"             basename="CON.png"     <- lolos
           "a.php.png"           basename="a.php.png"   <- lolos
@@ -2182,7 +2182,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Untuk alat yang menyentuh berkas atau perintah, daftar izin jauh lebih andal daripada penyaringan.',
+            'Untuk alat yang menyentuh file atau perintah, daftar izin jauh lebih andal daripada penyaringan.',
         },
       ),
       p(
@@ -2225,12 +2225,12 @@ export const lessons: LessonDraft[] = [
         `
         KEGAGALAN KEEMPAT: alat yang tidak idempoten dipanggil ulang.
 
-        Pemanggilan alat bisa diulang karena batas waktu, karena
+        Tool use bisa diulang karena batas waktu, karena
         kegagalan jaringan, atau karena rantai yang mengulang
         langkahnya.
 
         Diuji di bab Desain API pada mekanisme yang setara:
-          POST dua kali dengan badan IDENTIK -> 201, 201 -> DUA data
+          POST dua kali dengan body identik -> 201, 201 -> DUA data
           dengan kunci idempotensi, lima permintaan bersamaan
             -> 201, 201, 201, 201, 201, dan SATU pembayaran lahir
 
@@ -2262,12 +2262,12 @@ export const lessons: LessonDraft[] = [
             'Diukur, `catatan.txt; id` menjalankan perintah kedua. Pakai bentuk berargumen, bukan string shell',
           ],
           [
-            'Mengandalkan `basename()` untuk jalur berkas',
+            'Mengandalkan `basename()` untuk jalur file',
             '`../` sudah tertutup',
             'Diuji, `CON.png`, `a.php.png`, dan byte nol semuanya lolos. Pakai daftar izin',
           ],
           [
-            'Membiarkan isi dokumen memicu pemanggilan alat',
+            'Membiarkan isi dokumen memicu tool use',
             'Isinya kan cuma teks',
             'Diuji, instruksi di dalam dokumen terbaca sebagai instruksi. Batasi alat yang boleh dipanggil',
           ],
@@ -2279,14 +2279,14 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Perlu dinyatakan bahwa **tidak ada pemanggilan model** dalam penyusunan sub-bab ini. Yang dieksekusi adalah pengukuran jumlah dan ukuran skill pada project ini, penguraian delapan bentuk argumen dengan zod 4.4.3, pemeriksaan tujuh bentuk nama berkas, dan perbandingan `exec` melawan `execFile` pada Node 26.5.0. Cara model memilih alat dijelaskan mengikuti dokumentasi resminya dan ditandai sebagai tidak diukur di sini.',
+        'Perlu dinyatakan bahwa **tidak ada pemanggilan model** dalam penyusunan sub-bab ini. Yang dieksekusi adalah pengukuran jumlah dan ukuran skill pada project ini, penguraian delapan bentuk argumen dengan zod 4.4.3, pemeriksaan tujuh bentuk nama file, dan perbandingan `exec` melawan `execFile` pada Node 26.5.0. Cara model memilih alat dijelaskan mengikuti dokumentasi resminya dan ditandai sebagai tidak diukur di sini.',
       ),
       references(
         {
           label: 'Tool use',
           href: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices',
           source: 'Anthropic',
-          note: 'Sumber contoh prompt bertindak, menahan diri, dan pengaturan panggilan sejajar.',
+          note: 'Sumber contoh prompt bertindak, menahan diri, dan pengaturan parallel tool calling.',
         },
         {
           label: 'Tool use with Claude',
@@ -2331,12 +2331,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'grounding',
           meaning:
-            'Menempelkan jawaban pada bahan nyata yang bisa diperiksa. Ini penangkal paling ampuh, dan wujud paling konkretnya pada pekerjaan kode adalah menyuruh model membuka berkasnya sebelum berbicara tentang isinya.',
+            'Menempelkan jawaban pada bahan nyata yang bisa diperiksa. Ini penangkal paling ampuh, dan wujud paling konkretnya pada pekerjaan kode adalah menyuruh model membuka file-nya sebelum berbicara tentang isinya.',
         },
         {
           term: 'citation (kutipan sumber)',
           meaning:
-            'Menyebut dari mana sebuah klaim berasal, misalnya nama berkas dan nomor baris. Nilainya ganda. Ia menaikkan ketepatan karena memaksa model menempatkan bahannya di hadapan sendiri, dan ia membuat kesalahan bisa kamu periksa dalam hitungan detik.',
+            'Menyebut dari mana sebuah klaim berasal, misalnya nama file dan nomor baris. Nilainya ganda. Ia menaikkan ketepatan karena memaksa model menempatkan bahannya di hadapan sendiri, dan ia membuat kesalahan bisa kamu periksa dalam hitungan detik.',
         },
         {
           term: 'knowledge cutoff',
@@ -2360,12 +2360,12 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Yang paling sering dikarang pada pekerjaan kode',
-        'Nama opsi konfigurasi, nama flag pada CLI, nama method pada library yang jarang dipakai, nomor versi yang menyebut kapan sebuah fitur muncul, dan tautan dokumentasi. Kelimanya punya ciri sama, yaitu terlihat sangat wajar dan sangat mudah diperiksa. Kebiasaan memeriksa kelimanya sebelum memakai adalah kebiasaan yang paling banyak menghemat waktu.',
+        'Nama opsi konfigurasi, nama flag pada CLI, nama method pada library yang jarang dipakai, nomor versi yang menyebut kapan sebuah fitur muncul, dan link dokumentasi. Kelimanya punya ciri sama, yaitu terlihat sangat wajar dan sangat mudah diperiksa. Kebiasaan memeriksa kelimanya sebelum memakai adalah kebiasaan yang paling banyak menghemat waktu.',
       ),
 
       h2('Tujuh cara menekannya'),
       p(
-        'Diurutkan dari yang paling besar pengaruhnya. Empat pertama berlaku untuk pekerjaan apa pun, tiga terakhir khusus untuk agent yang bisa membaca berkas.',
+        'Diurutkan dari yang paling besar pengaruhnya. Empat pertama berlaku untuk pekerjaan apa pun, tiga terakhir khusus untuk agent yang bisa membaca file.',
       ),
       steps(
         {
@@ -2374,7 +2374,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Minta kutipan untuk tiap klaim',
-          body: 'Suruh setiap pernyataan tentang kode menyebut berkas dan nomor barisnya. Klaim yang tidak bisa ditunjuk sumbernya biasanya memang tidak punya sumber, dan itu langsung terlihat saat kamu membacanya.',
+          body: 'Suruh setiap pernyataan tentang kode menyebut file dan nomor barisnya. Klaim yang tidak bisa ditunjuk sumbernya biasanya memang tidak punya sumber, dan itu langsung terlihat saat kamu membacanya.',
         },
         {
           title: 'Beri izin berkata tidak tahu',
@@ -2394,7 +2394,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Verifikasi klaim yang mudah diperiksa',
-          body: 'Nama flag, nama opsi, dan tautan dokumentasi bisa diperiksa dalam beberapa detik. Biasakan memeriksanya, terutama ketika ia menjadi dasar keputusan yang lebih besar.',
+          body: 'Nama flag, nama opsi, dan link dokumentasi bisa diperiksa dalam beberapa detik. Biasakan memeriksanya, terutama ketika ia menjadi dasar keputusan yang lebih besar.',
         },
       ),
 
@@ -2407,8 +2407,8 @@ export const lessons: LessonDraft[] = [
         `
         <telusuri_sebelum_menjawab>
         Jangan pernah berspekulasi tentang kode yang belum kamu buka.
-        Kalau saya menyebut sebuah berkas, kamu harus membacanya
-        sebelum menjawab. Telusuri dan baca berkas yang relevan
+        Kalau saya menyebut sebuah file, kamu harus membacanya
+        sebelum menjawab. Telusuri dan baca file yang relevan
         sebelum menjawab pertanyaan tentang codebase ini. Jangan
         membuat klaim apa pun tentang kode sebelum memeriksanya,
         kecuali kamu benar-benar yakin jawabannya benar.
@@ -2416,7 +2416,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Cocok ditaruh di berkas instruksi project, karena aturannya berlaku untuk semua pekerjaan di sana.',
+            'Cocok ditaruh di file instruksi project, karena aturannya berlaku untuk semua pekerjaan di sana.',
         },
       ),
       p(
@@ -2447,7 +2447,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Membuat skrip pembantu sebagai jalan pintas',
-            'Berkas baru yang mengerjakan hal yang seharusnya dikerjakan alat standar',
+            'File baru yang mengerjakan hal yang seharusnya dikerjakan alat standar',
             'Minta pemakaian alat standar project, tanpa skrip pembantu',
           ],
           [
@@ -2480,7 +2480,7 @@ export const lessons: LessonDraft[] = [
           [
             'Konvensi internal tim yang tidak tertulis',
             'Tidak ada di kode dan tidak ada di mana pun',
-            'Tuliskan di berkas instruksi project',
+            'Tuliskan di file instruksi project',
           ],
           [
             'Keadaan sistem saat ini, misalnya isi database',
@@ -2577,8 +2577,8 @@ export const lessons: LessonDraft[] = [
           -> tidak ada pilihan selain menjawab sesuatu
 
           "Sebutkan versi PostgreSQL yang dipakai project ini
-           berdasarkan berkas yang diberikan. Bila tidak disebutkan
-           di berkas mana pun, jawab: tidak disebutkan."
+           berdasarkan file yang diberikan. Bila tidak disebutkan
+           di file mana pun, jawab: tidak disebutkan."
           -> "tidak disebutkan" kini jawaban yang SAH
 
         Selisihnya bukan kesopanan melainkan apakah ada jalan keluar
@@ -2606,7 +2606,7 @@ export const lessons: LessonDraft[] = [
 
           npm run format:check   exit=1
 
-        Satu berkas yang tidak disentuh dalam pekerjaan ini ternyata
+        Satu file yang tidak disentuh dalam pekerjaan ini ternyata
         belum sesuai format. Klaim "semua pemeriksaan hijau" akan
         SALAH, dan tidak ada yang menyadarinya sampai perintahnya
         benar-benar dijalankan.
@@ -2619,7 +2619,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        "Berkas itu tidak ada di project ini."
+        "File itu tidak ada di project ini."
         "Fungsi itu sudah dihapus."
         "Tidak ada konfigurasi untuk itu."
 
@@ -2705,7 +2705,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menerima klaim tentang hasil perintah',
             'Katanya sudah dijalankan',
-            'Diukur pada project ini, `format:check` gagal pada berkas lama. Jalankan, lalu baca keluarannya',
+            'Diukur pada project ini, `format:check` gagal pada file lama. Jalankan, lalu baca keluarannya',
           ],
           [
             'Menerima klaim negatif tentang keberadaan sesuatu',
@@ -2802,7 +2802,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Gagalnya dalam bentuk apa?',
-          body: 'Sebutkan sespesifik mungkin. Bukan "jawabannya jelek", melainkan "ia melewatkan kasus data kosong" atau "ia mengubah berkas di luar folder yang saya sebut". Bentuk yang spesifik langsung menunjuk perbaikannya.',
+          body: 'Sebutkan sespesifik mungkin. Bukan "jawabannya jelek", melainkan "ia melewatkan kasus data kosong" atau "ia mengubah file di luar folder yang saya sebut". Bentuk yang spesifik langsung menunjuk perbaikannya.',
         },
         {
           title: 'Gagalnya selalu atau kadang?',
@@ -2822,8 +2822,8 @@ export const lessons: LessonDraft[] = [
         ['Bentuk kegagalan', 'Perbaikan yang biasanya tepat', 'Yang biasanya tidak menolong'],
         [
           [
-            'Melewatkan kasus tepi',
-            'Tambah satu contoh berisi kasus tepi itu',
+            'Melewatkan edge case',
+            'Tambah satu contoh berisi edge case itu',
             'Menambah kalimat "perhatikan semua kasus"',
           ],
           [
@@ -2838,7 +2838,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Klaimnya tidak berdasar',
-            'Minta kutipan berkas dan nomor baris untuk tiap klaim',
+            'Minta kutipan file dan nomor baris untuk tiap klaim',
             'Menambahkan peran seperti "kamu ahli"',
           ],
           [
@@ -3108,7 +3108,7 @@ export const lessons: LessonDraft[] = [
         Dengan ekstraksi blok JSON lebih dulu:
           3 dari 8 lulus
 
-        Dua kegagalan yang hilang di situ, yaitu pagar kode dan
+        Dua kegagalan yang hilang di situ, yaitu code fence dan
         kalimat pendahuluan, TIDAK diselesaikan dengan memperbaiki
         prompt. Keduanya diselesaikan dengan sepuluh baris kode di
         sisi penerima.
@@ -3128,7 +3128,7 @@ export const lessons: LessonDraft[] = [
           instruksi yang dimuat SETIAP sesi  34.933 token
           terhadap window 128.000            27,3%
 
-        Dan bila dua berkas on-demand ikut dimuat:
+        Dan bila dua file on-demand ikut dimuat:
           16.260 token tambahan, yaitu 31,8% dari totalnya
 
         Setiap kalimat yang ditambahkan ke instruksi permanen
@@ -3167,7 +3167,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memperbaiki prompt untuk masalah pengurai',
             'Keluarannya kan salah bentuk',
-            'Diuji, pagar kode dan kalimat pendahuluan diselesaikan sepuluh baris kode, bukan kalimat prompt',
+            'Diuji, code fence dan kalimat pendahuluan diselesaikan sepuluh baris kode, bukan kalimat prompt',
           ],
           [
             'Hanya menambah, tidak pernah mencabut',
@@ -3182,7 +3182,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Perlu dinyatakan bahwa **tidak ada pemanggilan model** dalam penyusunan sub-bab ini. Yang dieksekusi adalah penilaian lima keluaran contoh oleh enam penilai berbasis pola, penguraian delapan bentuk keluaran dengan zod 4.4.3, dan pengukuran ukuran berkas instruksi project ini. Urutan iterasi yang dianjurkan mengikuti disiplin yang sama dengan penelusuran bug di kategori lain, yaitu bangun sinyal yang bisa merah lebih dulu, lalu ubah satu variabel pada satu waktu.',
+        'Perlu dinyatakan bahwa **tidak ada pemanggilan model** dalam penyusunan sub-bab ini. Yang dieksekusi adalah penilaian lima keluaran contoh oleh enam penilai berbasis pola, penguraian delapan bentuk keluaran dengan zod 4.4.3, dan pengukuran ukuran file instruksi project ini. Urutan iterasi yang dianjurkan mengikuti disiplin yang sama dengan penelusuran bug di kategori lain, yaitu bangun sinyal yang bisa merah lebih dulu, lalu ubah satu variabel pada satu waktu.',
       ),
       references(
         {

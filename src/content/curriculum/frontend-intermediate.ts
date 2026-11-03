@@ -559,7 +559,7 @@ const nextjs = defineChapter({
         'Tidak ada perbedaan nyata',
       ],
       1,
-      'Karena tidak dikirim ke browser, Server Component boleh mengakses berkas, database, atau rahasia — dan tidak menambah satu byte pun ke bundle klien. Harganya: tidak ada `useState`, tidak ada `onClick`.',
+      'Karena tidak dikirim ke browser, Server Component boleh mengakses file, database, atau rahasia — dan tidak menambah satu byte pun ke bundle klien. Harganya: tidak ada `useState`, tidak ada `onClick`.',
     ),
     q(
       'fi8-q2',
@@ -600,6 +600,7 @@ const nextjs = defineChapter({
 
 export const frontendIntermediate = defineCategory({
   slug: 'frontend-intermediate',
+  track: 'fullstack',
   order: 2,
   title: 'Frontend Intermediate',
   tagline: 'Dari fondasi ke aplikasi nyata',

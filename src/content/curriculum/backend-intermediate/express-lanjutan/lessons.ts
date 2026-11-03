@@ -33,7 +33,7 @@ export const lessons: LessonDraft[] = [
     'Menyusun ketergantungan supaya kodenya bisa diuji tanpa database.',
     [
       p(
-        'Bab 3.8 di Backend Basic menyusun folder. Sub-bab ini menyelesaikan bagian yang tertinggal: **bagaimana lapisan itu saling mendapatkan ketergantungannya** — dan kenapa itu menentukan apakah kodemu bisa diuji.',
+        'Bab 4.8 di Backend Basic menyusun folder. Sub-bab ini menyelesaikan bagian yang tertinggal: **bagaimana lapisan itu saling mendapatkan ketergantungannya** — dan kenapa itu menentukan apakah kodemu bisa diuji.',
       ),
 
       terms(
@@ -122,7 +122,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Perbedaannya ada di baris `import` yang **hilang** dari kolom kanan. Pada kolom kiri, `services/catatan.js` menyebut `../lib/db.js` secara langsung, dan itu berarti berkas ini tidak bisa dimuat tanpa ikut memuat modul database beserta koneksinya. Pada kolom kanan, service tidak tahu database itu ada — ia hanya tahu ada sesuatu bernama `repo` yang punya method `cariMilikPengguna`.',
+        'Perbedaannya ada di baris `import` yang **hilang** dari kolom kanan. Pada kolom kiri, `services/catatan.js` menyebut `../lib/db.js` secara langsung, dan itu berarti file ini tidak bisa dimuat tanpa ikut memuat modul database beserta koneksinya. Pada kolom kanan, service tidak tahu database itu ada — ia hanya tahu ada sesuatu bernama `repo` yang punya method `cariMilikPengguna`.',
       ),
       p(
         'Perhatikan bentuknya berubah dari fungsi biasa menjadi **fungsi yang mengembalikan objek** (`buatLayananCatatan`). Itulah mekanismenya: ketergantungan diterima sekali saat perakitan, lalu dipakai oleh semua method di dalamnya. Di JavaScript ini sudah cukup — tidak perlu container DI seperti di Laravel, karena closure sudah melakukan pekerjaan yang sama.',
@@ -191,7 +191,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Tidak perlu library DI',
-        'Fungsi pabrik dan satu berkas perakitan sudah cukup untuk hampir semua project Node. Library DI dengan dekorator dan metadata menambah konsep baru yang harus dipelajari setiap orang yang membaca kodemu — beli hanya kalau ada masalah yang benar-benar ia selesaikan.',
+        'Factory function dan satu file perakitan sudah cukup untuk hampir semua project Node. Library DI dengan dekorator dan metadata menambah konsep baru yang harus dipelajari setiap orang yang membaca kodemu — beli hanya kalau ada masalah yang benar-benar ia selesaikan.',
       ),
 
       h2('Hasilnya di tes'),
@@ -264,7 +264,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Untuk menguji satu aturan diskon, dibutuhkan server HTTP, basis data, dan pengirim surel.',
+            'Untuk menguji satu aturan diskon, dibutuhkan server HTTP, basis data, dan pengirim email.',
         },
       ),
       p(
@@ -355,7 +355,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Baris terakhir itu yang menentukan sikap. Pada project ESM modern, **tidak ada satu pun peringatan dari Node** yang akan memberitahumu bahwa arah ketergantungan sudah rusak. Yang menahannya hanya keputusan arsitektur dan, kalau mau lebih pasti, alat pemeriksa lingkaran yang dijalankan di CI.',
+        'Baris terakhir itu yang menentukan sikap. Pada project ESM modern, **tidak ada satu pun peringatan dari Node** yang akan memberitahumu bahwa arah ketergantungan sudah rusak. Yang menahannya hanya keputusan arsitektur dan, kalau mau lebih pasti, alat pemeriksa circular dependency yang dijalankan di CI.',
       ),
       p(
         'Kegagalan kedua tidak berupa error melainkan lapisan yang tidak menghasilkan apa pun, dan ini yang paling sering terjadi ketika berlapis dijadikan aturan alih-alih alat.',
@@ -363,7 +363,7 @@ export const lessons: LessonDraft[] = [
       code(
         'ts',
         `
-        // Lapisan yang hanya meneruskan. Ia menambah satu berkas untuk dibuka
+        // Lapisan yang hanya meneruskan. Ia menambah satu file untuk dibuka
         // dan tidak menutup satu pun kerumitan.
         export class LayananPesanan {
           constructor(private repo: RepoPesanan) {}
@@ -454,19 +454,19 @@ export const lessons: LessonDraft[] = [
 
   written('prisma', 'ORM: Prisma', 21, 'Query bertipe dari skema, dan biaya yang menyertainya.', [
     p(
-      'Prisma menghasilkan klien bertipe dari satu berkas skema. Keunggulannya nyata: salah ketik nama kolom menjadi error type-check, bukan error runtime. Tapi ia tetap ORM — dan aturan dari Backend Basic tentang N+1 dan biaya query tetap berlaku.',
+      'Prisma menghasilkan klien bertipe dari satu file skema. Keunggulannya nyata: salah ketik nama kolom menjadi error type-check, bukan error runtime. Tapi ia tetap ORM — dan aturan dari Backend Basic tentang N+1 dan biaya query tetap berlaku.',
     ),
 
     terms(
       {
         term: 'Prisma',
         meaning:
-          'ORM yang **menghasilkan klien bertipe** dari satu berkas skema. Keunggulannya nyata: salah ketik nama kolom menjadi error type-check, bukan error runtime. Tapi ia tetap ORM — aturan tentang N+1 dan biaya query dari Backend Basic tetap berlaku.',
+          'ORM yang **menghasilkan klien bertipe** dari satu file skema. Keunggulannya nyata: salah ketik nama kolom menjadi error type-check, bukan error runtime. Tapi ia tetap ORM — aturan tentang N+1 dan biaya query dari Backend Basic tetap berlaku.',
       },
       {
         term: 'schema.prisma',
         meaning:
-          'Satu berkas yang mendefinisikan model, relasi, dan koneksi database. Ia menjadi **sumber tunggal**: dari sini dihasilkan klien TypeScript, migration SQL, dan tipe yang dipakai seluruh aplikasi.',
+          'Satu file yang mendefinisikan model, relasi, dan koneksi database. Ia menjadi **sumber tunggal**: dari sini dihasilkan klien TypeScript, migration SQL, dan tipe yang dipakai seluruh aplikasi.',
       },
       {
         term: 'prisma generate',
@@ -476,7 +476,7 @@ export const lessons: LessonDraft[] = [
       {
         term: 'prisma migrate',
         meaning:
-          'Menghasilkan berkas SQL migration dari perubahan skema, lalu menjalankannya. Berbeda dari `db push` yang mengubah database langsung tanpa jejak — yang terakhir hanya untuk prototipe, bukan untuk apa pun yang punya riwayat.',
+          'Menghasilkan file SQL migration dari perubahan skema, lalu menjalankannya. Berbeda dari `db push` yang mengubah database langsung tanpa jejak — yang terakhir hanya untuk prototipe, bukan untuk apa pun yang punya riwayat.',
       },
       {
         term: 'include vs select',
@@ -823,12 +823,12 @@ export const lessons: LessonDraft[] = [
 
       Bentuk yang menghasilkan kehabisan koneksi:
 
-        // db.ts — dipanggil di banyak berkas
+        // db.ts — dipanggil di banyak file
         export const prisma = new PrismaClient();     <- terlihat benar
 
         Tapi pada mode pengembangan dengan hot reload, modulnya dimuat ulang
         berkali-kali dan setiap muat membuat klien BARU. Setelah beberapa
-        perubahan berkas:
+        perubahan file:
 
           Error: Can't reach database server
           — atau —
@@ -875,7 +875,7 @@ export const lessons: LessonDraft[] = [
         [
           'Memakai `db push` untuk mengubah skema produksi',
           'Lebih cepat daripada migrate',
-          'Ia mengubah basis data tanpa meninggalkan berkas migrasi. Tidak ada riwayat dan tidak ada rollback',
+          'Ia mengubah basis data tanpa meninggalkan file migrasi. Tidak ada riwayat dan tidak ada rollback',
         ],
         [
           'Menangkap error Prisma dengan mencocokkan teks pesannya',
@@ -885,7 +885,7 @@ export const lessons: LessonDraft[] = [
       ],
     ),
     p(
-      'Baris kelima pantas ditegaskan karena perbedaannya baru terasa pada hari terburuk. Perintah `db push` membandingkan skema dengan basis data lalu mengubahnya langsung, tanpa menghasilkan berkas apa pun. Akibatnya tidak ada catatan tentang apa yang berubah, tidak ada cara membatalkannya, dan tidak ada cara memastikan basis data staging sama dengan produksi. Ia berguna untuk prototipe yang datanya boleh hilang, dan tidak untuk apa pun yang punya riwayat.',
+      'Baris kelima pantas ditegaskan karena perbedaannya baru terasa pada hari terburuk. Perintah `db push` membandingkan skema dengan basis data lalu mengubahnya langsung, tanpa menghasilkan file apa pun. Akibatnya tidak ada catatan tentang apa yang berubah, tidak ada cara membatalkannya, dan tidak ada cara memastikan basis data staging sama dengan produksi. Ia berguna untuk prototipe yang datanya boleh hilang, dan tidak untuk apa pun yang punya riwayat.',
     ),
     references(
       {
@@ -1684,7 +1684,7 @@ export const lessons: LessonDraft[] = [
           });
         });
 
-        // 3. Pengiriman surel SENGAJA di luar blok ini.
+        // 3. Pengiriman email SENGAJA di luar blok ini.
         //    Memanggil layanan luar di dalam transaksi menahan kunci
         //    selama menunggu jaringan, dan jaringan bisa menggantung
         //    jauh lebih lama daripada query mana pun.
@@ -1878,14 +1878,14 @@ export const lessons: LessonDraft[] = [
     'Merangkai seluruh potongan auth menjadi sistem yang bisa dicabut.',
     [
       p(
-        'Bab 5 Backend Basic menjelaskan tiap potongan. Sub-bab ini merangkainya menjadi sistem utuh — termasuk bagian yang paling sering ditinggalkan: **pencabutan yang benar-benar bekerja**.',
+        'Bab 6 Backend Basic menjelaskan tiap potongan. Sub-bab ini merangkainya menjadi sistem utuh — termasuk bagian yang paling sering ditinggalkan: **pencabutan yang benar-benar bekerja**.',
       ),
 
       terms(
         {
           term: 'pencabutan yang bekerja',
           meaning:
-            'Bagian auth yang **paling sering ditinggalkan**. Bab 5 Backend Basic menjelaskan tiap potongan; yang ini merangkainya — dan pencabutan adalah tempat rangkaian itu biasanya putus.',
+            'Bagian auth yang **paling sering ditinggalkan**. Bab 6 Backend Basic menjelaskan tiap potongan; yang ini merangkainya — dan pencabutan adalah tempat rangkaian itu biasanya putus.',
         },
         {
           term: 'token family',
@@ -2107,7 +2107,7 @@ export const lessons: LessonDraft[] = [
         'Blok bertanda "INTI POLANYA" adalah alasan seluruh mekanisme ini ada. Pikirkan apa artinya token yang **sudah dicabut** muncul kembali. Token hanya dicabut setelah dipakai, jadi kemunculan keduanya berarti ada dua pihak yang memegangnya, yaitu pemilik sah dan pencurinya. Server tidak bisa tahu mana yang mana, jadi ia mengambil sikap paling aman dengan mencabut **seluruh keluarga** lewat `keluargaId`. Korban terpaksa masuk ulang, dan penyerang kehilangan akses sepenuhnya.',
       ),
       p(
-        'Perhatikan `updateMany` menyaring `dicabutPada: null` — hanya token yang masih hidup yang perlu disentuh, dan itu menjaga stempel waktu pencabutan sebelumnya tetap utuh untuk penelusuran. `log.warn` di bawahnya mencatat `ip` beserta `keluargaId`, dan ini bukan sekadar catatan: lonjakan peristiwa ini adalah salah satu sinyal pembobolan yang paling jelas, dan ia layak memicu alert.',
+        'Perhatikan `updateMany` menyaring `dicabutPada: null` — hanya token yang masih hidup yang perlu disentuh, dan itu menjaga timestamp pencabutan sebelumnya tetap utuh untuk penelusuran. `log.warn` di bawahnya mencatat `ip` beserta `keluargaId`, dan ini bukan sekadar catatan: lonjakan peristiwa ini adalah salah satu sinyal pembobolan yang paling jelas, dan ia layak memicu alert.',
       ),
       p(
         'Rotasinya dibungkus `$transaction` supaya pencabutan token lama dan penerbitan yang baru **terjadi bersama atau tidak sama sekali**. Tanpa itu, kegagalan di antara keduanya bisa meninggalkan pengguna tanpa token yang sah sama sekali — ia tercabut tetapi tidak menerima gantinya. Perhatikan pula `terbitkanPasangan` menerima `sesi.keluargaId` yang lama, sehingga rantainya berlanjut alih-alih memulai keluarga baru.',
@@ -2185,7 +2185,7 @@ export const lessons: LessonDraft[] = [
         const OPSI = { N: 2 ** 14, r: 8, p: 1, maxmem: 128 * 1024 * 1024 };
 
         // Dibuat SEKALI saat boot. Biayanya sama persis dengan hash sungguhan,
-        // dan ia tidak akan pernah cocok dengan sandi apa pun.
+        // dan ia tidak akan pernah cocok dengan password apa pun.
         const HASH_UMPAN = buatHash(randomBytes(32).toString('hex'));
 
         export async function login(email: string, sandi: string) {
@@ -2207,13 +2207,13 @@ export const lessons: LessonDraft[] = [
 
           VERSI RENTAN — keluar lebih awal saat emailnya tidak ada
             email TIDAK terdaftar      0,0 ms
-            email ada, sandi SALAH    28,7 ms
-            email ada, sandi BENAR    30,0 ms
+            email ada, password SALAH  28,7 ms
+            email ada, password BENAR  30,0 ms
 
           VERSI AMAN — hash selalu dihitung
             email TIDAK terdaftar     28,4 ms
-            email ada, sandi SALAH    28,5 ms
-            email ada, sandi BENAR    28,2 ms
+            email ada, password SALAH  28,5 ms
+            email ada, password BENAR  28,2 ms
         `,
         {
           caption:
@@ -2247,7 +2247,7 @@ export const lessons: LessonDraft[] = [
           tema=gelap
           analitik=xyz
 
-        Yang DIKIRIM peramban ke server:
+        Yang DIKIRIM browser ke server:
           sesi=rahasia-abc123; tema=gelap; analitik=xyz
         `,
         { caption: 'Dijalankan sungguhan: server Node 26.5.0, dibaca Chrome for Testing 149.' },
@@ -2263,9 +2263,9 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        KEBOCORAN 1 — pesan berbeda untuk email salah dan sandi salah
+        KEBOCORAN 1 — pesan berbeda untuk email salah dan password salah
           "Email tidak terdaftar" vs "Sandi salah"
-          -> penyerang memilah daftar sejuta alamat tanpa menebak satu sandi pun
+          -> penyerang memilah daftar sejuta alamat tanpa menebak satu password pun
 
         KEBOCORAN 2 — pesan SUDAH disamakan, tapi waktunya tidak
           Diukur: 0,0 ms melawan 28,7 ms.
@@ -2273,11 +2273,11 @@ export const lessons: LessonDraft[] = [
 
         KEBOCORAN 3 — pendaftaran membocorkan hal yang sama
           "Email sudah terdaftar" saat mendaftar adalah alat enumerasi
-          yang identik. Jawab SAMA, bedakan isi surelnya.
+          yang identik. Jawab SAMA, bedakan isi email-nya.
 
-        KEBOCORAN 4 — reset sandi membocorkan hal yang sama
-          Jawab: "Bila alamat itu terdaftar, tautan sudah kami kirim",
-          dan kirim surelnya hanya bila memang ada.
+        KEBOCORAN 4 — reset password membocorkan hal yang sama
+          Jawab: "Bila alamat itu terdaftar, link sudah kami kirim",
+          dan kirim email-nya hanya bila memang ada.
         `,
       ),
       p(
@@ -2290,7 +2290,7 @@ export const lessons: LessonDraft[] = [
         app.use(auth);
         app.use(rateLimit({ ... }));
         // Pembatasan lajunya hanya berlaku untuk yang SUDAH login.
-        // Penyerang yang menebak sandi belum login, jadi ia tidak pernah dibatasi.
+        // Penyerang yang menebak password belum login, jadi ia tidak pernah dibatasi.
 
         // BENAR: khusus untuk endpoint autentikasi, batasi SEBELUM auth.
         app.post('/login', rateLimitLogin, handlerLogin);
@@ -2316,7 +2316,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Pembatasannya juga harus pada **dua sumbu sekaligus**. Hanya per IP membiarkan botnet ribuan IP lolos. Hanya per akun membiarkan penyerang menebak satu sandi umum terhadap sejuta akun berbeda, sebab tiap akun hanya kena satu percobaan.',
+        'Pembatasannya juga harus pada **dua sumbu sekaligus**. Hanya per IP membiarkan botnet ribuan IP lolos. Hanya per akun membiarkan penyerang menebak satu password umum terhadap sejuta akun berbeda, sebab tiap akun hanya kena satu percobaan.',
       ),
       p('Kegagalan ketiga adalah yang paling sering pada JWT, dan ketiganya sudah diuji.'),
       code(
@@ -2375,7 +2375,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memasang `throttle` di belakang `auth`',
             'Urutannya terasa wajar',
-            'Pembatasannya tidak berlaku untuk yang belum login, yaitu justru penyerang yang menebak sandi',
+            'Pembatasannya tidak berlaku untuk yang belum login, yaitu justru penyerang yang menebak password',
           ],
           [
             'Membatasi laju hanya per IP',
@@ -2393,14 +2393,14 @@ export const lessons: LessonDraft[] = [
             'Rotasi tanpa deteksi hampir tidak menambah apa pun. Yang memberi perlindungan adalah deteksinya',
           ],
           [
-            'Mengganti sandi tanpa mencabut sesi lain',
-            'Sandinya sudah diganti',
-            'Penyerang tetap memegang sesinya. Orang mengganti sandi justru karena curiga dibobol',
+            'Mengganti password tanpa mencabut sesi lain',
+            'Password-nya sudah diganti',
+            'Penyerang tetap memegang sesinya. Orang mengganti password justru karena curiga dibobol',
           ],
         ],
       ),
       p(
-        'Baris terakhir pantas ditegaskan karena ia satu-satunya di tabel ini yang membatalkan seluruh tindakan pengguna. Seseorang yang mencurigai akunnya dibobol melakukan satu hal, yaitu mengganti sandi, lalu merasa aman. Bila sesi dan refresh token lama tidak ikut dicabut, penyerang tetap masuk seperti biasa, dan korban tidak punya satu pun cara mengetahuinya.',
+        'Baris terakhir pantas ditegaskan karena ia satu-satunya di tabel ini yang membatalkan seluruh tindakan pengguna. Seseorang yang mencurigai akunnya dibobol melakukan satu hal, yaitu mengganti password, lalu merasa aman. Bila sesi dan refresh token lama tidak ikut dicabut, penyerang tetap masuk seperti biasa, dan korban tidak punya satu pun cara mengetahuinya.',
       ),
       references(
         {
@@ -2552,7 +2552,7 @@ export const lessons: LessonDraft[] = [
         [
           ['`Content-Security-Policy`', 'XSS — membatasi sumber skrip yang boleh berjalan'],
           ['`Strict-Transport-Security`', 'Penurunan ke HTTP tanpa enkripsi'],
-          ['`X-Content-Type-Options`', 'Browser menebak tipe berkas dan mengeksekusinya'],
+          ['`X-Content-Type-Options`', 'Browser menebak tipe file dan mengeksekusinya'],
           ['`Referrer-Policy`', 'Kebocoran URL lengkap ke situs lain'],
           ['`X-Frame-Options`', 'Clickjacking'],
         ],
@@ -2648,14 +2648,14 @@ export const lessons: LessonDraft[] = [
         `
         app.use(express.json({ limit: '100kb' }));
         app.use(express.urlencoded({ extended: true, limit: '100kb' }));
-        // Unggahan berkas punya batasnya sendiri — lihat sub-bab 2.7.
+        // Unggahan file punya batasnya sendiri — lihat sub-bab 2.7.
         `,
       ),
       p(
         'Kedua parser butuh batasnya **masing-masing**, dan itulah alasan baris kedua ada. Memasang `limit` hanya pada `express.json()` menyisakan jalur `urlencoded` terbuka lebar — permintaan berformat form dengan body 500 MB tetap diterima, dan pertahanan yang kamu kira sudah terpasang ternyata hanya menutup separuh pintu.',
       ),
       p(
-        'Komentar terakhir menunjuk hal yang sering keliru: batas ini **tidak** berlaku untuk unggahan berkas. Unggahan datang sebagai `multipart/form-data` yang ditangani middleware berbeda (Multer di sub-bab 2.7), dengan batasnya sendiri yang harus diatur terpisah. Jadi setiap jalur masuk data punya batas yang berdiri sendiri, dan satu yang terlewat cukup untuk membatalkan yang lain.',
+        'Komentar terakhir menunjuk hal yang sering keliru: batas ini **tidak** berlaku untuk unggahan file. Unggahan datang sebagai `multipart/form-data` yang ditangani middleware berbeda (Multer di sub-bab 2.7), dengan batasnya sendiri yang harus diatur terpisah. Jadi setiap jalur masuk data punya batas yang berdiri sendiri, dan satu yang terlewat cukup untuk membatalkan yang lain.',
       ),
 
       h2('Verifikasi, jangan berasumsi'),
@@ -2671,11 +2671,11 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Konfigurasi yang benar tapi tidak diterapkan adalah kegagalan yang paling mudah terlewat. Periksa header pada server yang **benar-benar berjalan**, bukan dengan membaca berkas konfigurasi.',
+        'Konfigurasi yang benar tapi tidak diterapkan adalah kegagalan yang paling mudah terlewat. Periksa header pada server yang **benar-benar berjalan**, bukan dengan membaca file konfigurasi.',
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'CORS adalah bagian keamanan yang paling sering disalahpahami, dan salah pahamnya berbentuk dua arah. Sebagian orang mengira ia melindungi API, sebagian lagi mengira ia penghalang yang harus dimatikan. Keduanya keliru, dan cara tercepat memahaminya adalah melihat apa yang benar-benar dilakukan peramban.',
+        'CORS adalah bagian keamanan yang paling sering disalahpahami, dan salah pahamnya berbentuk dua arah. Sebagian orang mengira ia melindungi API, sebagian lagi mengira ia penghalang yang harus dimatikan. Keduanya keliru, dan cara tercepat memahaminya adalah melihat apa yang benar-benar dilakukan browser.',
       ),
       code(
         'text',
@@ -2695,7 +2695,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Baris kedua yang menjelaskan sifat CORS yang paling sering salah ditangkap. Permintaannya **sampai ke server dan dijawab dengan 200**, dan yang memblokirnya adalah peramban, yang menolak menyerahkan badan responsnya ke JavaScript pemanggil. Servernya sudah mengerjakan segalanya.',
+        'Baris kedua yang menjelaskan sifat CORS yang paling sering salah ditangkap. Permintaannya **sampai ke server dan dijawab dengan 200**, dan yang memblokirnya adalah browser, yang menolak menyerahkan response body-nya ke JavaScript pemanggil. Servernya sudah mengerjakan segalanya.',
       ),
       code(
         'text',
@@ -2714,7 +2714,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Baris keempat memuat aturan yang ditegakkan peramban dan tidak bisa dilewati, yaitu `Access-Control-Allow-Origin: *` **tidak boleh** dipakai bersama kredensial. Diuji sungguhan, permintaannya diblokir. Alasannya masuk akal, sebab bintang berarti "siapa pun boleh membaca", dan mengizinkan siapa pun membaca respons yang dibuat memakai cookie pengguna berarti membuka data setiap pengguna kepada situs mana pun.',
+        'Baris keempat memuat aturan yang ditegakkan browser dan tidak bisa dilewati, yaitu `Access-Control-Allow-Origin: *` **tidak boleh** dipakai bersama kredensial. Diuji sungguhan, permintaannya diblokir. Alasannya masuk akal, sebab bintang berarti "siapa pun boleh membaca", dan mengizinkan siapa pun membaca respons yang dibuat memakai cookie pengguna berarti membuka data setiap pengguna kepada situs mana pun.',
       ),
       code(
         'ts',
@@ -2768,13 +2768,13 @@ export const lessons: LessonDraft[] = [
         dan tidak ada beda antara "server mati", "CORS ditolak", dan
         "sertifikat tidak sah".
 
-        Keterangan yang sebenarnya HANYA ada di konsol peramban, misalnya:
+        Keterangan yang sebenarnya HANYA ada di konsol browser, misalnya:
           Access to fetch at '...' from origin '...' has been blocked by CORS
           policy: No 'Access-Control-Allow-Origin' header is present.
         `,
       ),
       p(
-        'Karena itu langkah pertama menelusuri kegagalan CORS bukan membaca kode melainkan **membuka konsol peramban**, lalu memanggil endpoint yang sama dengan `curl`. Bila `curl` berhasil sementara peramban gagal, penyebabnya berada di lapisan yang hanya dimiliki peramban.',
+        'Karena itu langkah pertama menelusuri kegagalan CORS bukan membaca kode melainkan **membuka konsol browser**, lalu memanggil endpoint yang sama dengan `curl`. Bila `curl` berhasil sementara browser gagal, penyebabnya berada di lapisan yang hanya dimiliki browser.',
       ),
       p(
         'Kegagalan kedua adalah reaksi yang paling umum terhadap kegagalan pertama, dan ia membuka lubang yang jauh lebih besar.',
@@ -2794,7 +2794,7 @@ export const lessons: LessonDraft[] = [
         // korban dan membaca jawabannya.
         //
         // Perhatikan ini LEBIH buruk daripada '*', sebab '*' setidaknya
-        // ditolak peramban ketika dipakai bersama kredensial — diuji sungguhan.
+        // ditolak browser ketika dipakai bersama kredensial — diuji sungguhan.
         `,
         {
           caption: 'Bentuk ini lolos semua pengujian fungsional dan membuka seluruh data pengguna.',
@@ -2809,11 +2809,11 @@ export const lessons: LessonDraft[] = [
         Header                            Yang ditutupnya
         --------------------------------  ---------------------------------------------
         Content-Security-Policy           Membatasi dari mana skrip boleh dimuat.
-                                          Lapisan kedua setelah pelolosan karakter;
+                                          Lapisan kedua setelah escaping;
                                           ia membatasi akibat XSS yang terlewat.
         Strict-Transport-Security         Memaksa HTTPS pada kunjungan berikutnya.
-        X-Content-Type-Options: nosniff   Peramban berhenti menebak tipe isi —
-                                          menutup berkas unggahan yang "menyamar".
+        X-Content-Type-Options: nosniff   Browser berhenti menebak tipe isi —
+                                          menutup file unggahan yang "menyamar".
         Referrer-Policy                   Membatasi URL yang bocor ke situs pihak ketiga.
         X-Frame-Options / frame-ancestors Menutup clickjacking.
 
@@ -2822,7 +2822,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Header `nosniff` layak disebut tersendiri karena ia berhubungan langsung dengan unggahan berkas. Tanpa itu, peramban bisa menebak sendiri tipe isi sebuah berkas dan memperlakukan berkas yang diunggah sebagai HTML atau skrip, meski servermu menyebutnya sebagai gambar.',
+        'Header `nosniff` layak disebut tersendiri karena ia berhubungan langsung dengan unggahan file. Tanpa itu, browser bisa menebak sendiri tipe isi sebuah file dan memperlakukan file yang diunggah sebagai HTML atau skrip, meski servermu menyebutnya sebagai gambar.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -2845,7 +2845,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `*` bersama kredensial',
             'Supaya semua bisa',
-            'Diuji sungguhan, peramban memblokirnya. Sebut asalnya satu per satu',
+            'Diuji sungguhan, browser memblokirnya. Sebut asalnya satu per satu',
           ],
           [
             'Melupakan `Vary: Origin`',
@@ -2860,12 +2860,12 @@ export const lessons: LessonDraft[] = [
           [
             'Memasang header keamanan lalu tidak pernah memeriksanya',
             'Sudah dipasang',
-            'Satu proxy di depan bisa menimpanya. Periksa header yang BENAR-BENAR tiba di peramban',
+            'Satu proxy di depan bisa menimpanya. Periksa header yang BENAR-BENAR tiba di browser',
           ],
         ],
       ),
       p(
-        'Baris terakhir punya cara pemeriksaan yang murah dan jarang dilakukan. Jalankan `curl -I` terhadap alamat produksimu dan baca header yang benar-benar kembali. Yang sering ditemukan bukan header yang lupa dipasang melainkan header yang **dihapus atau diganti** oleh CDN, load balancer, atau gateway di depan aplikasi. Memasangnya di kode tidak menjamin ia sampai ke peramban.',
+        'Baris terakhir punya cara pemeriksaan yang murah dan jarang dilakukan. Jalankan `curl -I` terhadap alamat produksimu dan baca header yang benar-benar kembali. Yang sering ditemukan bukan header yang lupa dipasang melainkan header yang **dihapus atau diganti** oleh CDN, load balancer, atau gateway di depan aplikasi. Memasangnya di kode tidak menjamin ia sampai ke browser.',
       ),
       references(
         {
@@ -2898,12 +2898,12 @@ export const lessons: LessonDraft[] = [
 
   written(
     'upload-aman',
-    'Upload Berkas yang Aman',
+    'Upload File yang Aman',
     18,
     'Fitur yang paling sering menjadi jalan masuk eksekusi kode.',
     [
       p(
-        'Unggah berkas menggabungkan beberapa risiko sekaligus: input tidak tepercaya, penulisan ke disk, dan penyajian kembali ke browser. Setiap langkah punya cara gagalnya sendiri.',
+        'Unggah file menggabungkan beberapa risiko sekaligus: input tidak tepercaya, penulisan ke disk, dan penyajian kembali ke browser. Setiap langkah punya cara gagalnya sendiri.',
       ),
 
       terms(
@@ -2915,46 +2915,46 @@ export const lessons: LessonDraft[] = [
         {
           term: 'multipart/form-data',
           meaning:
-            'Format body untuk mengirim berkas beserta field biasa dalam satu permintaan. Ia diurai library terpisah (`multer`), bukan oleh `express.json()` — jadi batas ukurannya juga diatur terpisah.',
+            'Format body untuk mengirim file beserta field biasa dalam satu permintaan. Ia diurai library terpisah (`multer`), bukan oleh `express.json()` — jadi batas ukurannya juga diatur terpisah.',
         },
         {
           term: 'memoryStorage',
           meaning:
-            'Menyimpan berkas di **memori** dulu supaya bisa diperiksa **sebelum menyentuh disk**. Berbahaya untuk berkas besar, jadi ia selalu dipasangkan dengan `limits.fileSize` yang ketat.',
+            'Menyimpan file di **memori** dulu supaya bisa diperiksa **sebelum menyentuh disk**. Berbahaya untuk file besar, jadi ia selalu dipasangkan dengan `limits.fileSize` yang ketat.',
         },
         {
           term: 'mimetype bisa dipalsukan',
           meaning:
-            'Peringatan terpenting sub-bab ini. `file.mimetype` dan nama berkas **keduanya dikirim klien**. Penyerang cukup mengganti header `Content-Type` menjadi `image/png` dan menamai berkasnya `foto.png` — isinya tetap boleh apa saja.',
+            'Peringatan terpenting sub-bab ini. `file.mimetype` dan nama file **keduanya dikirim klien**. Penyerang cukup mengganti header `Content-Type` menjadi `image/png` dan menamai file-nya `foto.png` — isinya tetap boleh apa saja.',
         },
         {
           term: 'magic bytes',
           meaning:
-            'Beberapa byte pertama sebuah berkas yang menandai formatnya sungguhan — PNG selalu diawali `89 50 4E 47`. Memeriksanya adalah **satu-satunya** cara mengetahui isi berkas, karena nama dan mimetype tidak bisa dipercaya.',
+            'Beberapa byte pertama sebuah file yang menandai formatnya sungguhan — PNG selalu diawali `89 50 4E 47`. Memeriksanya adalah **satu-satunya** cara mengetahui isi file, karena nama dan mimetype tidak bisa dipercaya.',
         },
         {
           term: 'nama berkas dari server',
           meaning:
-            'Nama simpan **dihasilkan server** (UUID), bukan memakai nama dari klien. Ini menutup dua hal sekaligus: path traversal lewat `../../etc/passwd`, dan penimpaan berkas orang lain lewat nama yang sama.',
+            'Nama simpan **dihasilkan server** (UUID), bukan memakai nama dari klien. Ini menutup dua hal sekaligus: path traversal lewat `../../etc/passwd`, dan penimpaan file orang lain lewat nama yang sama.',
         },
         {
           term: 'path traversal',
           meaning:
-            'Serangan yang memakai `../` di nama berkas untuk menulis ke luar folder yang dimaksud. Ia mustahil kalau nama simpannya dihasilkan server — dan sulit ditutup rapat kalau nama klien dipakai apa adanya.',
+            'Serangan yang memakai `../` di nama file untuk menulis ke luar folder yang dimaksud. Ia mustahil kalau nama simpannya dihasilkan server — dan sulit ditutup rapat kalau nama klien dipakai apa adanya.',
         },
         {
           term: 'jangan simpan di webroot',
           meaning:
-            'Berkas unggahan **tidak boleh** berada di folder yang bisa dieksekusi server web. Berkas `.php` yang tersimpan di sana lalu diminta lewat browser akan **dijalankan** — dan itu eksekusi kode jarak jauh dengan pintu depan terbuka.',
+            'File unggahan **tidak boleh** berada di folder yang bisa dieksekusi server web. File `.php` yang tersimpan di sana lalu diminta lewat browser akan **dijalankan** — dan itu eksekusi kode jarak jauh dengan pintu depan terbuka.',
         },
         {
           term: 'Content-Disposition saat menyajikan',
           meaning:
-            'Header yang memaksa browser **mengunduh** berkas, bukan merendernya. Dipasangkan dengan `Content-Type` yang dikunci — supaya HTML atau SVG yang lolos tidak dieksekusi di origin situsmu.',
+            'Header yang memaksa browser **mengunduh** file, bukan merendernya. Dipasangkan dengan `Content-Type` yang dikunci — supaya HTML atau SVG yang lolos tidak dieksekusi di origin situsmu.',
         },
       ),
 
-      h2('Menerima berkas'),
+      h2('Menerima file'),
       code(
         'js',
         `
@@ -2971,8 +2971,8 @@ export const lessons: LessonDraft[] = [
           // Simpan di memori supaya bisa diperiksa SEBELUM menyentuh disk.
           storage: multer.memoryStorage(),
           limits: {
-            fileSize: 5 * 1024 * 1024,   // 5 MB per berkas
-            files: 5,                     // maksimal 5 berkas
+            fileSize: 5 * 1024 * 1024,   // 5 MB per file
+            files: 5,                     // maksimal 5 file
             fields: 10,
             parts: 20,
           },
@@ -2987,18 +2987,18 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Komentar pada `memoryStorage()` menjelaskan keputusan pertama, yaitu berkas ditahan **di memori** supaya bisa diperiksa sebelum menyentuh disk sama sekali. Alternatifnya, `diskStorage`, menulis dulu lalu memeriksa belakangan, dan di antara keduanya ada jendela waktu ketika berkas berbahaya sudah ada di sistem berkasmu. Batas 5 MB membuat penahanan di memori ini aman, sedangkan untuk unggahan berukuran ratusan megabita pola yang tepat adalah mengalirkannya langsung ke object storage.',
+        'Komentar pada `memoryStorage()` menjelaskan keputusan pertama, yaitu file ditahan **di memori** supaya bisa diperiksa sebelum menyentuh disk sama sekali. Alternatifnya, `diskStorage`, menulis dulu lalu memeriksa belakangan, dan di antara keduanya ada jendela waktu ketika file berbahaya sudah ada di file system-mu. Batas 5 MB membuat penahanan di memori ini aman, sedangkan untuk unggahan berukuran ratusan megabita pola yang tepat adalah mengalirkannya langsung ke object storage.',
       ),
       p(
-        'Empat opsi di `limits` menutup empat cara membebani server, dan tiga terakhir sering dilupakan. `fileSize` membatasi tiap berkas, tetapi tanpa `files: 5` seseorang bisa mengirim seribu berkas berukuran 5 MB dalam satu permintaan. `fields` dan `parts` menutup celah yang lebih halus: permintaan multipart berisi puluhan ribu field kosong tidak melanggar batas ukuran mana pun, tetapi tetap menghabiskan CPU untuk menguraikannya.',
+        'Empat opsi di `limits` menutup empat cara membebani server, dan tiga terakhir sering dilupakan. `fileSize` membatasi tiap file, tetapi tanpa `files: 5` seseorang bisa mengirim seribu file berukuran 5 MB dalam satu permintaan. `fields` dan `parts` menutup celah yang lebih halus: permintaan multipart berisi puluhan ribu field kosong tidak melanggar batas ukuran mana pun, tetapi tetap menghabiskan CPU untuk menguraikannya.',
       ),
       p(
-        'Komentar di dalam `fileFilter` menandai batas kemampuannya, dan ini yang paling penting untuk dipahami, yaitu `file.mimetype` berasal dari header `Content-Type` yang **dikirim klien**. Penyerang cukup menuliskan `image/png` sambil mengirim isi apa pun. Jadi penyaring ini menahan kesalahan pengguna, misalnya orang yang tidak sengaja memilih berkas `.docx`, alih-alih menahan serangan. Pemeriksaan yang sesungguhnya ada di bagian berikutnya.',
+        'Komentar di dalam `fileFilter` menandai batas kemampuannya, dan ini yang paling penting untuk dipahami, yaitu `file.mimetype` berasal dari header `Content-Type` yang **dikirim klien**. Penyerang cukup menuliskan `image/png` sambil mengirim isi apa pun. Jadi penyaring ini menahan kesalahan pengguna, misalnya orang yang tidak sengaja memilih file `.docx`, alih-alih menahan serangan. Pemeriksaan yang sesungguhnya ada di bagian berikutnya.',
       ),
       callout(
         'danger',
-        '`file.mimetype` dan nama berkas keduanya dikirim klien',
-        'Penyerang cukup mengganti header `Content-Type` menjadi `image/png` dan menamai berkasnya `foto.png` — isinya tetap boleh apa saja. Penyaring berdasarkan keduanya menahan kesalahan pengguna, bukan serangan.',
+        '`file.mimetype` dan nama file keduanya dikirim klien',
+        'Penyerang cukup mengganti header `Content-Type` menjadi `image/png` dan menamai file-nya `foto.png` — isinya tetap boleh apa saja. Penyaring berdasarkan keduanya menahan kesalahan pengguna, bukan serangan.',
       ),
 
       h2('Verifikasi isi sebenarnya'),
@@ -3008,7 +3008,7 @@ export const lessons: LessonDraft[] = [
         import { fileTypeFromBuffer } from 'file-type';
 
         export async function periksaBerkas(buffer, tipeDiizinkan) {
-          // Membaca magic byte dari isi berkas, bukan dari klaim klien.
+          // Membaca magic byte dari isi file, bukan dari klaim klien.
           const terdeteksi = await fileTypeFromBuffer(buffer);
 
           if (terdeteksi === undefined || !tipeDiizinkan.has(terdeteksi.mime)) {
@@ -3020,16 +3020,16 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Ini pemeriksaan yang tidak bisa dipalsukan, karena ia membaca **isi berkasnya sendiri**. Setiap format punya beberapa byte pertama yang khas — disebut *magic byte*: PNG selalu diawali `89 50 4E 47`, JPEG `FF D8 FF`, PDF teks `%PDF-`. `fileTypeFromBuffer` membaca byte itu dan menyimpulkan tipe sebenarnya, terlepas dari apa yang diklaim header maupun nama berkasnya.',
+        'Ini pemeriksaan yang tidak bisa dipalsukan, karena ia membaca **isi file-nya sendiri**. Setiap format punya beberapa byte pertama yang khas — disebut *magic byte*: PNG selalu diawali `89 50 4E 47`, JPEG `FF D8 FF`, PDF teks `%PDF-`. `fileTypeFromBuffer` membaca byte itu dan menyimpulkan tipe sebenarnya, terlepas dari apa yang diklaim header maupun nama file-nya.',
       ),
       p(
-        'Perhatikan `terdeteksi === undefined` juga ditolak, bukan hanya tipe yang tidak diizinkan. Nilai `undefined` berarti library-nya **tidak mengenali** formatnya sama sekali — dan berkas yang tidak dikenali persis seperti apa isinya adalah hal terakhir yang layak kamu simpan. Menerima yang tak dikenal karena "mungkin format baru" membalik prinsip allow-list menjadi blocklist.',
+        'Perhatikan `terdeteksi === undefined` juga ditolak, bukan hanya tipe yang tidak diizinkan. Nilai `undefined` berarti library-nya **tidak mengenali** formatnya sama sekali — dan file yang tidak dikenali persis seperti apa isinya adalah hal terakhir yang layak kamu simpan. Menerima yang tak dikenal karena "mungkin format baru" membalik prinsip allow-list menjadi blocklist.',
       ),
       p(
-        'Return valuenya bukan sekadar penanda lolos: `terdeteksi.mime` yang dipakai untuk menentukan ekstensi simpan di bagian berikutnya. Dengan begitu ekstensinya berasal dari **isi yang terbukti**, bukan dari nama yang dikirim klien — dan berkas yang isinya PNG tidak akan pernah tersimpan dengan akhiran `.php`.',
+        'Return valuenya bukan sekadar penanda lolos: `terdeteksi.mime` yang dipakai untuk menentukan ekstensi simpan di bagian berikutnya. Dengan begitu ekstensinya berasal dari **isi yang terbukti**, bukan dari nama yang dikirim klien — dan file yang isinya PNG tidak akan pernah tersimpan dengan akhiran `.php`.',
       ),
 
-      h2('Nama berkas dibuat server'),
+      h2('Nama file dibuat server'),
       compare(
         {
           title: 'Berbahaya',
@@ -3045,7 +3045,7 @@ export const lessons: LessonDraft[] = [
           //   shell.php
           //   nama-yang-sudah-ada.jpg
           `,
-          notes: ['Path traversal', 'Menimpa berkas lain', 'Ekstensi yang bisa dieksekusi'],
+          notes: ['Path traversal', 'Menimpa file lain', 'Ekstensi yang bisa dieksekusi'],
         },
         {
           title: 'Aman',
@@ -3064,19 +3064,19 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Tiga komentar di kolom kiri adalah tiga serangan yang berbeda dari satu sumber yang sama: `file.originalname` datang dari klien. `../../.env` keluar dari folder tujuan lewat path traversal — dan `path.join` tidak menghalanginya, karena ia memang bertugas menggabungkan jalur, bukan memvalidasinya. `shell.php` menanam berkas yang bisa **dieksekusi** kalau foldernya kebetulan dilayani server web. Dan nama yang kebetulan sama menimpa berkas milik orang lain tanpa satu pun peringatan.',
+        'Tiga komentar di kolom kiri adalah tiga serangan yang berbeda dari satu sumber yang sama: `file.originalname` datang dari klien. `../../.env` keluar dari folder tujuan lewat path traversal — dan `path.join` tidak menghalanginya, karena ia memang bertugas menggabungkan jalur, bukan memvalidasinya. `shell.php` menanam file yang bisa **dieksekusi** kalau foldernya kebetulan dilayani server web. Dan nama yang kebetulan sama menimpa file milik orang lain tanpa satu pun peringatan.',
       ),
       p(
-        'Kolom kanan menutup ketiganya dengan satu keputusan, yaitu **nama tidak pernah berasal dari klien**. `crypto.randomUUID()` menghasilkan nama yang tidak bisa ditebak sekaligus mustahil bertabrakan, jadi penimpaan tidak mungkin terjadi. Perhatikan ekstensinya diambil dari `TIPE_DIIZINKAN.get(terdeteksi.mime)`, yang berasal dari hasil **deteksi isi** alih-alih dari nama kiriman. Rangkaiannya utuh, sebab isi diperiksa lewat magic byte, hasilnya menentukan ekstensi, dan tidak ada satu karakter pun dari klien yang sampai ke sistem berkas.',
+        'Kolom kanan menutup ketiganya dengan satu keputusan, yaitu **nama tidak pernah berasal dari klien**. `crypto.randomUUID()` menghasilkan nama yang tidak bisa ditebak sekaligus mustahil bertabrakan, jadi penimpaan tidak mungkin terjadi. Perhatikan ekstensinya diambil dari `TIPE_DIIZINKAN.get(terdeteksi.mime)`, yang berasal dari hasil **deteksi isi** alih-alih dari nama kiriman. Rangkaiannya utuh, sebab isi diperiksa lewat magic byte, hasilnya menentukan ekstensi, dan tidak ada satu karakter pun dari klien yang sampai ke file system.',
       ),
       p(
-        'Nama asli dari klien tetap boleh **disimpan sebagai data** di database, untuk ditampilkan kembali ke pengguna dan dipakai di header `Content-Disposition` saat mengunduh. Yang tidak boleh adalah memakainya sebagai nama di sistem berkas.',
+        'Nama asli dari klien tetap boleh **disimpan sebagai data** di database, untuk ditampilkan kembali ke pengguna dan dipakai di header `Content-Disposition` saat mengunduh. Yang tidak boleh adalah memakainya sebagai nama di file system.',
       ),
 
       h2('Simpan di luar webroot'),
       callout(
         'danger',
-        'Berkas yang tersimpan di folder yang disajikan server web bisa dieksekusi',
+        'File yang tersimpan di folder yang disajikan server web bisa dieksekusi',
         'Satu `.php` di folder yang dilayani PHP-FPM berarti eksekusi kode jarak jauh. Bahkan `.html` sudah cukup untuk XSS tersimpan pada origin yang sama. Simpan unggahan di object storage, atau di direktori yang **tidak pernah** disajikan langsung — lalu layani lewat handler milikmu.',
       ),
       code(
@@ -3101,13 +3101,13 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Menyimpan berkas dengan aman belum cukup — **menyajikannya kembali** punya bahayanya sendiri, dan empat header di sini yang menutupnya. `Content-Type` diambil dari hasil deteksi yang tersimpan, bukan dari apa pun yang dikirim klien saat mengunduh. `Content-Disposition: attachment` memaksa browser **mengunduh** alih-alih merender; tanpa itu, berkas HTML atau SVG yang lolos akan dieksekusi **di origin situsmu**, dan itu XSS dengan akses penuh ke sesi penggunamu.',
+        'Menyimpan file dengan aman belum cukup — **menyajikannya kembali** punya bahayanya sendiri, dan empat header di sini yang menutupnya. `Content-Type` diambil dari hasil deteksi yang tersimpan, bukan dari apa pun yang dikirim klien saat mengunduh. `Content-Disposition: attachment` memaksa browser **mengunduh** alih-alih merender; tanpa itu, file HTML atau SVG yang lolos akan dieksekusi **di origin situsmu**, dan itu XSS dengan akses penuh ke sesi penggunamu.',
       ),
       p(
-        '`X-Content-Type-Options: nosniff` menutup celah turunannya: tanpa header itu, sebagian browser mengabaikan `Content-Type` yang kamu kirim dan menebak sendiri dari isi berkas — sehingga berkas yang kamu tandai `application/octet-stream` bisa tetap diperlakukan sebagai HTML. `Cache-Control: private, no-store` mencegah berkas pribadi tersimpan di CDN atau proxy bersama.',
+        '`X-Content-Type-Options: nosniff` menutup celah turunannya: tanpa header itu, sebagian browser mengabaikan `Content-Type` yang kamu kirim dan menebak sendiri dari isi file — sehingga file yang kamu tandai `application/octet-stream` bisa tetap diperlakukan sebagai HTML. `Cache-Control: private, no-store` mencegah file pribadi tersimpan di CDN atau proxy bersama.',
       ),
       p(
-        'Perhatikan baris pertama fungsinya: `repo.cariBerkas(req.params.id, req.pengguna.id)` menyertakan **id pemilik**. Ini pemeriksaan IDOR di lapisan data, dan tanpanya seluruh header keamanan di atas tidak ada gunanya — penyerang cukup menaikkan angka di URL untuk mengunduh berkas orang lain, dengan rapi dan sesuai standar.',
+        'Perhatikan baris pertama fungsinya: `repo.cariBerkas(req.params.id, req.pengguna.id)` menyertakan **id pemilik**. Ini pemeriksaan IDOR di lapisan data, dan tanpanya seluruh header keamanan di atas tidak ada gunanya — penyerang cukup menaikkan angka di URL untuk mengunduh file orang lain, dengan rapi dan sesuai standar.',
       ),
 
       h2('Re-encode gambar'),
@@ -3117,7 +3117,7 @@ export const lessons: LessonDraft[] = [
         import sharp from 'sharp';
 
         // Membangun ulang gambar dari piksel akan membuang metadata,
-        // payload yang disisipkan, dan struktur berkas yang cacat.
+        // payload yang disisipkan, dan struktur file yang cacat.
         const bersih = await sharp(buffer)
           .rotate()                            // hormati EXIF orientation
           .resize(2000, 2000, { fit: 'inside', withoutEnlargement: true })
@@ -3126,10 +3126,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Komentar di atasnya menyebut inti pertahanannya: gambarnya **dibangun ulang dari piksel**. Berkas gambar bukan hanya piksel — ia juga punya metadata, blok komentar, dan struktur yang bisa disalahgunakan. Berkas yang isinya JPEG sah tetapi menyisipkan payload di blok komentarnya akan kehilangan payload itu setelah di-encode ulang, karena yang disalin hanyalah gambarnya. Ini menutup seluruh kelas serangan tanpa perlu tahu satu per satu bentuknya.',
+        'Komentar di atasnya menyebut inti pertahanannya: gambarnya **dibangun ulang dari piksel**. File gambar bukan hanya piksel — ia juga punya metadata, blok komentar, dan struktur yang bisa disalahgunakan. File yang isinya JPEG sah tetapi menyisipkan payload di blok komentarnya akan kehilangan payload itu setelah di-encode ulang, karena yang disalin hanyalah gambarnya. Ini menutup seluruh kelas serangan tanpa perlu tahu satu per satu bentuknya.',
       ),
       p(
-        '`.rotate()` tanpa argumen membaca tag orientasi EXIF dan memutar gambarnya secara nyata. Itu perlu justru karena langkah ini membuang EXIF — tanpa `rotate()` lebih dulu, foto dari ponsel yang bergantung pada tag orientasi akan tersimpan miring. `.resize(..., { withoutEnlargement: true })` membatasi ukuran maksimum tanpa memperbesar gambar kecil, dan sekaligus menutup *decompression bomb*: berkas beberapa kilobita yang mengembang menjadi gambar 50.000 × 50.000 piksel dan menghabiskan memori server.',
+        '`.rotate()` tanpa argumen membaca tag orientasi EXIF dan memutar gambarnya secara nyata. Itu perlu justru karena langkah ini membuang EXIF — tanpa `rotate()` lebih dulu, foto dari ponsel yang bergantung pada tag orientasi akan tersimpan miring. `.resize(..., { withoutEnlargement: true })` membatasi ukuran maksimum tanpa memperbesar gambar kecil, dan sekaligus menutup *decompression bomb*: file beberapa kilobita yang mengembang menjadi gambar 50.000 × 50.000 piksel dan menghabiskan memori server.',
       ),
       callout(
         'tip',
@@ -3141,7 +3141,7 @@ export const lessons: LessonDraft[] = [
       code(
         'js',
         `
-        // Untuk berkas besar: klien mengunggah langsung ke S3,
+        // Untuk file besar: klien mengunggah langsung ke S3,
         // server hanya menerbitkan URL bertanda tangan berumur pendek.
         const perintah = new PutObjectCommand({
           Bucket: env.S3_BUCKET,
@@ -3155,26 +3155,26 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Ini menghindarkan server dari menangani byte-nya sama sekali. Tapi karena isinya tidak lewat kamu, verifikasi harus dilakukan **setelah** unggahan selesai — lewat notifikasi dari storage, sebelum berkasnya ditandai siap dipakai.',
+        'Ini menghindarkan server dari menangani byte-nya sama sekali. Tapi karena isinya tidak lewat kamu, verifikasi harus dilakukan **setelah** unggahan selesai — lewat notifikasi dari storage, sebelum file-nya ditandai siap dipakai.',
       ),
 
       h2('Checklist unggahan'),
       ol(
-        'Batas ukuran per berkas **dan** jumlah berkas.',
+        'Batas ukuran per file **dan** jumlah file.',
         'Allow-list tipe, diverifikasi dari **isi**, bukan dari klaim klien.',
-        'Nama berkas dibuat server; nama asli hanya disimpan sebagai metadata.',
+        'Nama file dibuat server; nama asli hanya disimpan sebagai metadata.',
         'Disimpan di luar webroot atau di object storage.',
         'Disajikan dengan `Content-Disposition: attachment` dan `nosniff`.',
         'Gambar di-re-encode; dokumen dipindai bila memungkinkan.',
-        'Akses berkas di-scope ke pemiliknya — id berkas bukan bukti kewenangan.',
+        'Akses file di-scope ke pemiliknya — id file bukan bukti kewenangan.',
         'Kuota per pengguna, supaya satu akun tidak menghabiskan penyimpanan.',
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Unggahan berkas adalah endpoint yang paling sering menjadi jalan masuk penyerang, dan alasannya bukan kerumitan melainkan bahwa semua yang dikirim klien terasa seperti keterangan yang bisa dipercaya. Nama berkas, ekstensi, dan `Content-Type` ketiganya **dikendalikan pengirim** dan tidak satu pun membuktikan apa pun.',
+        'Unggahan file adalah endpoint yang paling sering menjadi jalan masuk penyerang, dan alasannya bukan kerumitan melainkan bahwa semua yang dikirim klien terasa seperti keterangan yang bisa dipercaya. Nama file, ekstensi, dan `Content-Type` ketiganya **dikendalikan pengirim** dan tidak satu pun membuktikan apa pun.',
       ),
       p(
-        'Satu-satunya yang bisa diperiksa server adalah **isi berkasnya**, dan bentuk pemeriksaannya bernama magic byte, yaitu deretan byte penanda di awal berkas.',
+        'Satu-satunya yang bisa diperiksa server adalah **isi file-nya**, dan bentuk pemeriksaannya bernama magic byte, yaitu deretan byte penanda di awal file.',
       ),
       code(
         'ts',
@@ -3192,7 +3192,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Tiga berkas diuji, semuanya berekstensi .png dan diklaim image/png:
+        Tiga file diuji, semuanya berekstensi .png dan diklaim image/png:
 
           asli.png       magic byte = image/png       diterima
           jahat.png      magic byte = TIDAK DIKENAL   DITOLAK     <- isinya <?php ... ?>
@@ -3209,12 +3209,12 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        polyglot.png — berkas yang SEKALIGUS gambar sah dan kode:
+        polyglot.png — file yang SEKALIGUS gambar sah dan kode:
 
           8 byte pertama : 89 50 4e 47 0d 0a 1a 0a      <- tanda PNG yang sah
           isinya juga    : "<?php system($_GET[\\"c\\"]); ?>"
 
-        Magic byte-nya LOLOS, dan berkasnya tetap memuat kode.
+        Magic byte-nya LOLOS, dan file-nya tetap memuat kode.
         `,
         { caption: 'Dijalankan sungguhan. Pemeriksaan magic byte SAJA tidak cukup.' },
       ),
@@ -3224,29 +3224,29 @@ export const lessons: LessonDraft[] = [
       table(
         ['Lapisan', 'Yang ditutupnya', 'Yang TIDAK ditutupnya'],
         [
-          ['Batas ukuran, diperiksa saat mengalir', 'Kehabisan memori dan disk', 'Isi berkasnya'],
-          ['Magic byte', 'Berkas yang menyamar lewat ekstensi', 'Polyglot yang header-nya sah'],
-          ['Nama dibuat server', 'Path traversal dan penimpaan berkas', 'Isi berkasnya'],
+          ['Batas ukuran, diperiksa saat mengalir', 'Kehabisan memori dan disk', 'Isi file-nya'],
+          ['Magic byte', 'File yang menyamar lewat ekstensi', 'Polyglot yang header-nya sah'],
+          ['Nama dibuat server', 'Path traversal dan penimpaan file', 'Isi file-nya'],
           [
             'Disimpan di luar webroot',
-            'Berkas yang dieksekusi server',
-            'Berkas yang diunduh ulang pengguna',
+            'File yang dieksekusi server',
+            'File yang diunduh ulang pengguna',
           ],
-          ['Encode ulang gambar', 'Polyglot, dan metadata yang menempel', 'Berkas non-gambar'],
+          ['Encode ulang gambar', 'Polyglot, dan metadata yang menempel', 'File non-gambar'],
           [
             'Disajikan dengan `Content-Disposition` dan `nosniff`',
-            'Peramban menebak tipe isinya',
+            'Browser menebak tipe isinya',
             '—',
           ],
         ],
       ),
       p(
-        'Baris kelima yang paling menyeluruh untuk gambar. Membaca gambarnya lalu **menulis ulang** dari data pikselnya menghasilkan berkas baru yang isinya hanya gambar, sehingga apa pun yang menempel di berkas aslinya hilang, termasuk kode yang disisipkan dan metadata lokasi pemotretan.',
+        'Baris kelima yang paling menyeluruh untuk gambar. Membaca gambarnya lalu **menulis ulang** dari data pikselnya menghasilkan file baru yang isinya hanya gambar, sehingga apa pun yang menempel di file aslinya hilang, termasuk kode yang disisipkan dan metadata lokasi pemotretan.',
       ),
 
       h2('Saat error-nya muncul'),
       p(
-        'Nama berkas dari klien adalah sumber kegagalan tersendiri, dan menyaringnya dengan pola tidak pernah cukup.',
+        'Nama file dari klien adalah sumber kegagalan tersendiri, dan menyaringnya dengan pola tidak pernah cukup.',
       ),
       code(
         'text',
@@ -3262,7 +3262,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan dengan Node 26.5.0.' },
       ),
       p(
-        'Baris `CON.png` lolos pola dan tetap bermasalah, sebab `CON` adalah nama perangkat yang dipesan di Windows, bersama `PRN`, `AUX`, `NUL`, dan `COM1` sampai `LPT9`. Berkas bernama begitu bisa membuat operasi berkas menggantung atau gagal dengan cara yang aneh. Daftar seperti ini tidak akan pernah lengkap, dan itulah kenapa pola bukan jawabannya.',
+        'Baris `CON.png` lolos pola dan tetap bermasalah, sebab `CON` adalah nama perangkat yang dipesan di Windows, bersama `PRN`, `AUX`, `NUL`, dan `COM1` sampai `LPT9`. File bernama begitu bisa membuat operasi file menggantung atau gagal dengan cara yang aneh. Daftar seperti ini tidak akan pernah lengkap, dan itulah kenapa pola bukan jawabannya.',
       ),
       code(
         'ts',
@@ -3281,12 +3281,12 @@ export const lessons: LessonDraft[] = [
         const namaDisk = randomUUID() + '.' + EKSTENSI[nyata.tipe];
 
         // Nama asli boleh DISIMPAN sebagai metadata untuk ditampilkan,
-        // dan tidak pernah dipakai sebagai nama berkas di disk.
+        // dan tidak pernah dipakai sebagai nama file di disk.
         await db.berkas.create({ data: { namaDisk, namaAsli: namaDariKlien, tipe: nyata.tipe } });
         `,
         {
           caption:
-            'Dengan nama buatan server, path traversal dan penimpaan berkas menjadi mustahil sekaligus.',
+            'Dengan nama buatan server, path traversal dan penimpaan file menjadi mustahil sekaligus.',
         },
       ),
       p(
@@ -3329,13 +3329,13 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Unggahan berkas mengumpulkan hampir semua jenis kesalahan sekaligus, mulai dari keamanan sampai ketersediaan.',
+        'Unggahan file mengumpulkan hampir semua jenis kesalahan sekaligus, mulai dari keamanan sampai ketersediaan.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Memeriksa ekstensi nama berkas',
+            'Memeriksa ekstensi nama file',
             'Ekstensinya menyatakan tipenya',
             'Diuji sungguhan, skrip PHP bernama `.png` lolos pemeriksaan ekstensi. Periksa magic byte',
           ],
@@ -3350,24 +3350,24 @@ export const lessons: LessonDraft[] = [
             'Diuji sungguhan, polyglot dengan header PNG sah tetap memuat kode. Encode ulang gambarnya',
           ],
           [
-            'Memakai nama berkas dari klien setelah "dibersihkan"',
+            'Memakai nama file dari klien setelah "dibersihkan"',
             'Polanya sudah ketat',
             'Diuji, `CON.png` lolos pola dan tetap bermasalah di Windows. Buat nama sendiri dengan `randomUUID()`',
           ],
           [
             'Menyimpan unggahan di dalam folder yang dilayani server',
             'Supaya mudah diakses',
-            'Berkas yang bisa dieksekusi server menjadi jalan masuk langsung. Simpan di luar webroot',
+            'File yang bisa dieksekusi server menjadi jalan masuk langsung. Simpan di luar webroot',
           ],
           [
-            'Memeriksa ukuran setelah berkasnya selesai diterima',
+            'Memeriksa ukuran setelah file-nya selesai diterima',
             'Pemeriksaannya kan tetap ada',
             'Memorinya sudah terpakai. Periksa di dalam peristiwa `data`, saat masih mengalir',
           ],
         ],
       ),
       p(
-        'Baris kelima pantas ditegaskan karena akibatnya yang paling langsung. Berkas yang diunggah dan disimpan di dalam folder yang dilayani server memberi penyerang sesuatu yang sangat berharga, yaitu kemampuan menaruh berkas pilihannya di tempat yang bisa dipanggil lewat alamat. Menyimpannya di luar webroot, atau di penyimpanan objek terpisah, menutup seluruh kelas serangan itu tanpa bergantung pada satu pun pemeriksaan isi berhasil.',
+        'Baris kelima pantas ditegaskan karena akibatnya yang paling langsung. File yang diunggah dan disimpan di dalam folder yang dilayani server memberi penyerang sesuatu yang sangat berharga, yaitu kemampuan menaruh file pilihannya di tempat yang bisa dipanggil lewat alamat. Menyimpannya di luar webroot, atau di object storage terpisah, menutup seluruh kelas serangan itu tanpa bergantung pada satu pun pemeriksaan isi berhasil.',
       ),
       references(
         {
@@ -3380,13 +3380,13 @@ export const lessons: LessonDraft[] = [
           label: 'Content-Disposition',
           href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition',
           source: 'MDN Web Docs',
-          note: 'Membuat browser mengunduh berkas alih-alih merender dan mungkin mengeksekusinya.',
+          note: 'Membuat browser mengunduh file alih-alih merender dan mungkin mengeksekusinya.',
         },
         {
           label: 'X-Content-Type-Options',
           href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options',
           source: 'MDN Web Docs',
-          note: 'Melarang browser menebak tipe berkas dari isinya — penting untuk unggahan.',
+          note: 'Melarang browser menebak tipe file dari isinya — penting untuk unggahan.',
         },
         {
           label: 'Unrestricted File Upload',
@@ -3701,7 +3701,7 @@ export const lessons: LessonDraft[] = [
       code(
         'ts',
         `
-        // TIDAK idempoten. Berjalan dua kali berarti pengguna menerima dua surel,
+        // TIDAK idempoten. Berjalan dua kali berarti pengguna menerima dua email,
         // dan saldonya berkurang dua kali.
         async function prosesPembayaran(job) {
           await kirimSurel(job.data.email, 'Pembayaran diterima');
@@ -3730,7 +3730,7 @@ export const lessons: LessonDraft[] = [
             });
           });
 
-          // Surel dikirim HANYA bila transaksinya benar-benar mengerjakan sesuatu,
+          // Email dikirim HANYA bila transaksinya benar-benar mengerjakan sesuatu,
           // dan SETELAH transaksinya selesai — bukan di dalamnya.
           if (hasil) await kirimSurel(job.data.email, 'Pembayaran diterima');
         }
@@ -3741,7 +3741,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Dua keputusan di dalamnya layak diperhatikan. Kuncinya adalah **identitas niat**, yaitu id pembayaran, bukan id job, sebab job yang dijadwalkan ulang punya id berbeda untuk niat yang sama. Dan pengiriman surelnya berada **di luar** transaksi, sebab memanggil layanan luar di dalam transaksi menahan kunci selama menunggu jaringan.',
+        'Dua keputusan di dalamnya layak diperhatikan. Kuncinya adalah **identitas niat**, yaitu id pembayaran, bukan id job, sebab job yang dijadwalkan ulang punya id berbeda untuk niat yang sama. Dan pengiriman email-nya berada **di luar** transaksi, sebab memanggil layanan luar di dalam transaksi menahan kunci selama menunggu jaringan.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -3856,7 +3856,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menulis handler dengan asumsi job berjalan sekali',
             'Sistem antreannya kan menjamin',
-            'Jaminannya at-least-once. Handler harus idempoten, atau surel terkirim dua kali',
+            'Jaminannya at-least-once. Handler harus idempoten, atau email terkirim dua kali',
           ],
           [
             'Menjadwalkan job di dalam transaksi',
@@ -4184,18 +4184,18 @@ export const lessons: LessonDraft[] = [
         `
         50 permintaan bersamaan, cache KOSONG:
 
-          tanpa penggabungan    hitung ulang:  50   waktu dinding: 122 ms
-          dengan penggabungan   hitung ulang:   1   waktu dinding: 121 ms
+          tanpa penggabungan    hitung ulang:  50   wall-clock time: 122 ms
+          dengan penggabungan   hitung ulang:   1   wall-clock time: 121 ms
 
         50 permintaan bersamaan, cache SUDAH terisi:
 
-          tanpa penggabungan    hitung ulang:   0   waktu dinding:   0 ms
-          dengan penggabungan   hitung ulang:   0   waktu dinding:   0 ms
+          tanpa penggabungan    hitung ulang:   0   wall-clock time:   0 ms
+          dengan penggabungan   hitung ulang:   0   wall-clock time:   0 ms
         `,
         { caption: 'Dijalankan sungguhan dengan Node 26.5.0.' },
       ),
       p(
-        'Waktu dindingnya nyaris sama, yaitu 122 melawan 121 milidetik, dan itu justru bagian yang penting dibaca dengan benar. Yang dihemat **bukan latensi** melainkan **beban**. Lima puluh perhitungan menjadi satu, dan pada perhitungan yang berupa query berat, selisih itu adalah selisih antara basis data yang santai dan basis data yang tumbang.',
+        'Wall-clock time-nya nyaris sama, yaitu 122 melawan 121 milidetik, dan itu justru bagian yang penting dibaca dengan benar. Yang dihemat **bukan latensi** melainkan **beban**. Lima puluh perhitungan menjadi satu, dan pada perhitungan yang berupa query berat, selisih itu adalah selisih antara basis data yang santai dan basis data yang tumbang.',
       ),
       p(
         'Perbaikannya membuat permintaan kedua dan seterusnya **ikut menunggu** yang pertama alih-alih memulai pekerjaan kedua.',
@@ -4475,7 +4475,7 @@ export const lessons: LessonDraft[] = [
           test: {
             environment: 'node',
             setupFiles: ['./src/test/setup.ts'],
-            // Tes integrasi berbagi satu database -> jangan paralel per berkas.
+            // Tes integrasi berbagi satu database -> jangan paralel per file.
             poolOptions: { threads: { singleThread: true } },
           },
         });
@@ -4508,7 +4508,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Tiga baris pemeriksaan di `beforeAll` adalah penjagaan yang paling murah di seluruh berkas ini. `TRUNCATE` di `beforeEach` menghapus tabel **tanpa konfirmasi dan tanpa pembatalan** — dan `DATABASE_URL` yang salah, entah karena `.env` tertukar atau variabel yang terbawa dari terminal lain, akan menghapus seluruh data kerjamu. Menuntut nama database mengandung `_test` menutup kelas kecelakaan yang tidak bisa dibatalkan.',
+        'Tiga baris pemeriksaan di `beforeAll` adalah penjagaan yang paling murah di seluruh file ini. `TRUNCATE` di `beforeEach` menghapus tabel **tanpa konfirmasi dan tanpa pembatalan** — dan `DATABASE_URL` yang salah, entah karena `.env` tertukar atau variabel yang terbawa dari terminal lain, akan menghapus seluruh data kerjamu. Menuntut nama database mengandung `_test` menutup kelas kecelakaan yang tidak bisa dibatalkan.',
       ),
       p(
         'Pembersihan diletakkan di `beforeEach`, **bukan** `afterEach`, dan itu disengaja. Membersihkan sebelum tes berarti setiap tes mulai dari keadaan yang pasti bersih, bahkan ketika tes sebelumnya gagal di tengah jalan dan tidak sempat merapikan dirinya. Kalau dibersihkan sesudahnya, satu tes yang gagal meninggalkan data yang membuat tes berikutnya ikut gagal — dan kamu berakhir menelusuri kegagalan palsu.',
@@ -4665,7 +4665,7 @@ export const lessons: LessonDraft[] = [
         'ts',
         `
         // CARA 1 — lewat HTTP sungguhan.
-        // Butuh server menyala, basis data terisi, dan surel dicegah terkirim.
+        // Butuh server menyala, basis data terisi, dan email dicegah terkirim.
         const r = await request(app).post('/pesanan').send({ produkId: 1, jumlah: 6 });
         expect(r.body.diskon).toBe(0.05);
 
@@ -4782,8 +4782,8 @@ export const lessons: LessonDraft[] = [
            -> urutkan di query dengan kolom unik, atau bandingkan sebagai himpunan
 
         4. Berjalan bersamaan tanpa isolasi
-           Dua berkas test memakai basis data yang sama.
-           -> satu basis data per berkas, atau jalankan berurutan
+           Dua file test memakai basis data yang sama.
+           -> satu basis data per file, atau jalankan berurutan
         `,
       ),
       p(
@@ -5744,12 +5744,12 @@ export const lessons: LessonDraft[] = [
           Keluarannya multi-baris. Satu peristiwa jadi beberapa baris, dan
           pengumpul log memperlakukannya sebagai peristiwa yang tidak berhubungan.
 
-        BENTUK 3 — mencatat seluruh badan permintaan
-          Kata sandi, token, dan data pribadi ikut tersimpan berbulan-bulan
+        BENTUK 3 — mencatat seluruh request body
+          Password, token, dan data pribadi ikut tersimpan berbulan-bulan
           di sistem yang biasanya bisa dibaca lebih banyak orang
           daripada yang bisa membaca basis data.
 
-        BENTUK 4 — menulis log ke berkas di dalam container
+        BENTUK 4 — menulis log ke file di dalam container
           Hilang saat container diganti, memblokir utas bila memakai Sync,
           dan tidak terbaca pengumpul log. Tulis ke stdout.
         `,
@@ -5835,9 +5835,9 @@ export const lessons: LessonDraft[] = [
             'Tidak bisa disaring maupun dicari, dan tidak punya waktu maupun id. Cetak satu baris JSON',
           ],
           [
-            'Mencatat seluruh badan permintaan',
+            'Mencatat seluruh request body',
             'Supaya jelas apa yang dikirim',
-            'Kata sandi dan data pribadi tersimpan berbulan-bulan di sistem yang lebih terbuka daripada basis data',
+            'Password dan data pribadi tersimpan berbulan-bulan di sistem yang lebih terbuka daripada basis data',
           ],
           [
             'Tidak mengembalikan `requestId` ke klien',
@@ -6004,10 +6004,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Berkas `.d.ts` ini hanya berisi **deklarasi tipe**, tidak menghasilkan kode apa pun saat dijalankan. `declare global` dengan `namespace Express` memakai fitur TypeScript bernama *declaration merging*: properti yang kamu sebut di sini **ditambahkan** ke tipe `Request` bawaan Express, bukan menggantikannya. Itulah cara `req.id` dan `req.log` yang dititipkan middleware menjadi terlihat oleh compiler.',
+        'File `.d.ts` ini hanya berisi **deklarasi tipe**, tidak menghasilkan kode apa pun saat dijalankan. `declare global` dengan `namespace Express` memakai fitur TypeScript bernama *declaration merging*: properti yang kamu sebut di sini **ditambahkan** ke tipe `Request` bawaan Express, bukan menggantikannya. Itulah cara `req.id` dan `req.log` yang dititipkan middleware menjadi terlihat oleh compiler.',
       ),
       p(
-        'Baris `export {}` di akhir terlihat tidak berguna tetapi wajib — ia yang membuat berkas ini diperlakukan sebagai **modul**, dan `declare global` hanya sah di dalam modul. Tanpanya, TypeScript menganggapnya skrip global dan deklarasinya tidak bekerja seperti yang kamu harapkan.',
+        'Baris `export {}` di akhir terlihat tidak berguna tetapi wajib — ia yang membuat file ini diperlakukan sebagai **modul**, dan `declare global` hanya sah di dalam modul. Tanpanya, TypeScript menganggapnya skrip global dan deklarasinya tidak bekerja seperti yang kamu harapkan.',
       ),
       p(
         'Tanda tanya pada `pengguna?` adalah keputusan desain yang paling penting di blok ini, dan peringatan di bawah menjelaskan kenapa. Menandainya wajib memang membuat kode lebih nyaman ditulis karena tidak perlu memeriksa apa-apa, tetapi TypeScript lalu **diam** pada rute yang lupa dipasangi middleware auth, dan di situlah bug keamanan bersembunyi. Dengan opsional, setiap pembacaan `req.pengguna` memaksamu membuktikan autentikasinya memang berjalan. Bagian berikutnya menunjukkan cara membuktikannya sekali saja alih-alih berulang di setiap handler.',
@@ -6152,7 +6152,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan `dev` dan `start` menjalankan berkas yang **berbeda**: `tsx` menjalankan `src/server.ts` apa adanya saat pengembangan, sedangkan produksi menjalankan `dist/server.js` hasil kompilasi. Itu disengaja — `tsx` menambah lapisan transformasi yang tidak perlu ada di produksi, dan menjalankan hasil `tsc` berarti yang berjalan di server adalah persis artefak yang sudah diperiksa.',
+        'Perhatikan `dev` dan `start` menjalankan file yang **berbeda**: `tsx` menjalankan `src/server.ts` apa adanya saat pengembangan, sedangkan produksi menjalankan `dist/server.js` hasil kompilasi. Itu disengaja — `tsx` menambah lapisan transformasi yang tidak perlu ada di produksi, dan menjalankan hasil `tsc` berarti yang berjalan di server adalah persis artefak yang sudah diperiksa.',
       ),
       p(
         'Baris `type-check` berdiri terpisah dari `build`, dan peringatan di bawah menjelaskan kenapa itu bukan pengulangan. Alat seperti `tsx` dan `esbuild` **menghapus** anotasi tipe tanpa memeriksanya — sengaja, karena itulah yang membuatnya cepat. Akibatnya kode yang tidak lolos type-check tetap berjalan mulus di `npm run dev`, dan errornya baru muncul saat build produksi. Menjalankan `tsc --noEmit` sebagai langkah tersendiri di CI menutup jarak itu.',
@@ -6295,7 +6295,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Aturannya bisa diringkas, **di dalam aplikasimu percayai tipe, di batas luarnya percayai skema**. Batas luar itu meliputi badan permintaan, query string, variabel lingkungan, respons API pihak ketiga, isi berkas, dan pesan dari antrean.',
+        'Aturannya bisa diringkas, **di dalam aplikasimu percayai tipe, di batas luarnya percayai skema**. Batas luar itu meliputi request body, query string, environment variable, respons API pihak ketiga, isi file, dan pesan dari antrean.',
       ),
       p(
         'Kegagalan ketiga menyangkut cara menambahkan properti ke objek `req`, dan bentuk yang paling sering ditulis justru yang paling rapuh.',
@@ -6517,7 +6517,7 @@ export const lessons: LessonDraft[] = [
         'Susunan ini adalah struktur berlapis dari sub-bab 2.1 dengan tiga tambahan yang khas project berukuran ini. `container.ts` adalah composition root, yaitu satu-satunya tempat yang merakit objek dan menyambungkan ketergantungannya. `queue/` berdiri sendiri karena pekerja adalah **proses terpisah** dari API, sehingga ia diluncurkan sendiri, diskalakan sendiri, dan dimatikan sendiri. Dan `schemas/` dipisah karena skema Zod dipakai dari dua arah, yaitu memvalidasi masukan dan menurunkan tipe lewat `z.infer`.',
       ),
       p(
-        'Perhatikan `test/bantuan.ts` diberi tempat tersendiri. Berkas itu berisi factory data uji (`buatPengguna`, `buatArtikel`) yang dipakai lintas berkas tes — dan tanpa tempat yang jelas, kode penyiapan seperti itu cenderung disalin ke setiap berkas tes lalu menyimpang satu sama lain. Perhatikan pula `server.ts` disebut "listen + graceful shutdown", terpisah dari `app.ts`: pemisahan yang membuat seluruh aplikasi bisa diuji dengan Supertest tanpa membuka satu port pun.',
+        'Perhatikan `test/bantuan.ts` diberi tempat tersendiri. File itu berisi factory data uji (`buatPengguna`, `buatArtikel`) yang dipakai lintas file tes — dan tanpa tempat yang jelas, kode penyiapan seperti itu cenderung disalin ke setiap file tes lalu menyimpang satu sama lain. Perhatikan pula `server.ts` disebut "listen + graceful shutdown", terpisah dari `app.ts`: pemisahan yang membuat seluruh aplikasi bisa diuji dengan Supertest tanpa membuka satu port pun.',
       ),
 
       h2('Langkah pengerjaan'),
@@ -6593,7 +6593,7 @@ export const lessons: LessonDraft[] = [
         'Perhatikan pula setiap judul menyebut **perilaku yang bisa diamati**, bukan nama fungsi yang diuji. "Menjawab 400 untuk JSON rusak, bukan 500" langsung bisa diverifikasi siapa pun dengan satu `curl`, dan tetap bermakna walau seluruh isi controller-nya ditulis ulang. Judul seperti "menguji penanganError" akan berhenti bermakna begitu fungsinya diganti nama.',
       ),
       p(
-        'Tiga kelompok terakhir sering luput dari daftar tes karena tidak terasa seperti "fitur". Batas ukuran dan JSON rusak menguji **jalur error**, yang tidak pernah dilalui saat mencoba manual. Tes performa mengubah N+1 dari masalah yang muncul berbulan-bulan kemudian menjadi kegagalan yang terlihat saat ditambahkan. Dan dua tes job menutup dua hal yang paling mudah bocor di pekerjaan latar: idempotensi handler, dan otorisasi yang mudah terlupa karena "job kan datang dari antrean sendiri".',
+        'Tiga kelompok terakhir sering luput dari daftar tes karena tidak terasa seperti "fitur". Batas ukuran dan JSON rusak menguji **jalur error**, yang tidak pernah dilalui saat mencoba manual. Tes performa mengubah N+1 dari masalah yang muncul berbulan-bulan kemudian menjadi kegagalan yang terlihat saat ditambahkan. Dan dua tes job menutup dua hal yang paling mudah bocor di background job: idempotensi handler, dan otorisasi yang mudah terlupa karena "job kan datang dari antrean sendiri".',
       ),
       callout(
         'tip',
@@ -6614,7 +6614,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Baris terakhir penting: konfigurasi keamanan yang benar tapi tidak diterapkan adalah kegagalan yang paling mudah terlewat. Periksa pada server yang berjalan, bukan dengan membaca berkas konfigurasi.',
+        'Baris terakhir penting: konfigurasi keamanan yang benar tapi tidak diterapkan adalah kegagalan yang paling mudah terlewat. Periksa pada server yang berjalan, bukan dengan membaca file konfigurasi.',
       ),
 
       divider,
@@ -6737,7 +6737,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Yang memisahkan siap pakai dari siap demo adalah jalur yang tidak nyaman, dan seluruhnya bisa diuji dalam satu berkas perintah. Setiap angka harapan di bawah berasal dari respons yang benar-benar dijalankan di kategori ini.',
+        'Yang memisahkan siap pakai dari siap demo adalah jalur yang tidak nyaman, dan seluruhnya bisa diuji dalam satu file perintah. Setiap angka harapan di bawah berasal dari respons yang benar-benar dijalankan di kategori ini.',
       ),
       code(
         'text',
@@ -6824,7 +6824,7 @@ export const lessons: LessonDraft[] = [
             'Jalur 400, 401, 404, 409, 413, dan 422 justru yang paling sering rusak di produksi',
           ],
           [
-            'Mengambil `penulisId` dari badan permintaan',
+            'Mengambil `penulisId` dari request body',
             'Kliennya tahu siapa penulisnya',
             'Klien bisa mengirim id siapa pun. Identitas hanya boleh dari sesi atau token',
           ],
@@ -6851,7 +6851,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris pertama pantas menjadi penutup kategori ini. Sebuah endpoint dinyatakan selesai bukan ketika ia mengembalikan data yang benar, melainkan ketika setiap jalur kegagalannya sudah dijalankan sekali dan menghasilkan status serta pesan yang memang dirancang. Berkas perintah di atas menutup seluruhnya dalam beberapa detik, dan ia tetap berguna berbulan-bulan kemudian ketika seseorang mengubah sesuatu dan ingin tahu apakah ada yang kembali rusak.',
+        'Baris pertama pantas menjadi penutup kategori ini. Sebuah endpoint dinyatakan selesai bukan ketika ia mengembalikan data yang benar, melainkan ketika setiap jalur kegagalannya sudah dijalankan sekali dan menghasilkan status serta pesan yang memang dirancang. File perintah di atas menutup seluruhnya dalam beberapa detik, dan ia tetap berguna berbulan-bulan kemudian ketika seseorang mengubah sesuatu dan ingin tahu apakah ada yang kembali rusak.',
       ),
       references(
         {

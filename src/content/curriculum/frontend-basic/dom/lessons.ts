@@ -136,7 +136,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'DOM bukan HTML sumbermu',
-        'Yang kamu lihat di tab Elements adalah keadaan **saat ini**, bukan berkas aslinya. Browser juga memperbaiki HTML yang salah (menutup tag yang lupa ditutup) dan JavaScript bisa mengubahnya kapan saja. "View source" menampilkan berkas; Elements menampilkan DOM.',
+        'Yang kamu lihat di tab Elements adalah keadaan **saat ini**, bukan file aslinya. Browser juga memperbaiki HTML yang salah (menutup tag yang lupa ditutup) dan JavaScript bisa mengubahnya kapan saja. "View source" menampilkan file; Elements menampilkan DOM.',
       ),
 
       h2('Kapan DOM siap'),
@@ -167,7 +167,7 @@ export const lessons: LessonDraft[] = [
         'Kamu memasang skrip pelacak sederhana di halaman produk, yang tugasnya mencatat berapa lama pengguna melihat gambar utama. Kodenya satu baris, yaitu ambil elemen gambarnya lalu pasang pengamat. Di komputermu semuanya bekerja. Begitu dipasang di halaman sungguhan, console penuh error dan pelacaknya tidak pernah jalan.',
       ),
       p(
-        'Penyebabnya bukan kode pelacaknya melainkan **kapan** ia dijalankan. Pohon DOM dibangun peramban dari atas ke bawah sambil membaca HTML, dan skrip yang berjalan sebelum sebuah elemen dibaca tidak akan menemukan elemen itu.',
+        'Penyebabnya bukan kode pelacaknya melainkan **kapan** ia dijalankan. Pohon DOM dibangun browser dari atas ke bawah sambil membaca HTML, dan skrip yang berjalan sebelum sebuah elemen dibaca tidak akan menemukan elemen itu.',
       ),
       code(
         'html',
@@ -197,13 +197,13 @@ export const lessons: LessonDraft[] = [
         { filename: 'pelacak.js' },
       ),
       p(
-        'Saat baris pertama dijalankan, peramban baru membaca sampai bagian `head`. Elemen `img` di dalam `body` belum ada di pohon DOM, jadi `getElementById` mengembalikan `null`. Ini bukan masalah waktu jaringan atau ukuran berkas, melainkan urutan pembacaan HTML yang berlaku selalu, bahkan pada halaman yang sangat kecil.',
+        'Saat baris pertama dijalankan, browser baru membaca sampai bagian `head`. Elemen `img` di dalam `body` belum ada di pohon DOM, jadi `getElementById` mengembalikan `null`. Ini bukan masalah waktu jaringan atau ukuran file, melainkan urutan pembacaan HTML yang berlaku selalu, bahkan pada halaman yang sangat kecil.',
       ),
       code(
         'html',
         `
         <head>
-          <!-- defer: berkasnya diunduh sekarang, dijalankan setelah HTML selesai dibaca -->
+          <!-- defer: file-nya diunduh sekarang, dijalankan setelah HTML selesai dibaca -->
           <script src="/pelacak.js" defer></script>
         </head>
         `,
@@ -222,7 +222,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'Perbaikan kedua, cukup dengan memindahkan letaknya' },
       ),
       p(
-        'Atribut `defer` memisahkan dua hal yang tanpanya menyatu, yaitu **kapan berkasnya diunduh** dan **kapan isinya dijalankan**. Dengan `defer`, unduhan berjalan bersamaan dengan pembacaan HTML sehingga tidak ada waktu terbuang, sedangkan eksekusinya ditunda sampai seluruh HTML selesai dibaca. Ini menggabungkan keunggulan menaruh skrip di `head` dan di akhir `body` sekaligus.',
+        'Atribut `defer` memisahkan dua hal yang tanpanya menyatu, yaitu **kapan file-nya diunduh** dan **kapan isinya dijalankan**. Dengan `defer`, unduhan berjalan bersamaan dengan pembacaan HTML sehingga tidak ada waktu terbuang, sedangkan eksekusinya ditunda sampai seluruh HTML selesai dibaca. Ini menggabungkan keunggulan menaruh skrip di `head` dan di akhir `body` sekaligus.',
       ),
       p(
         'Perlu diingat `defer` hanya berlaku untuk skrip eksternal, jadi ia tidak berpengaruh pada blok `<script>` yang isinya ditulis langsung di HTML. Untuk skrip inline, satu-satunya pilihan adalah menaruhnya di akhir `body`, atau membungkus isinya di dalam penangan `DOMContentLoaded`. Skrip bertipe module berperilaku seperti `defer` secara bawaan, sehingga `type="module"` yang sudah dibahas di Bab 1 sekaligus menyelesaikan masalah ini.',
@@ -243,7 +243,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dua peristiwa yang sering tertukar, dengan arti yang berbeda.' },
       ),
       p(
-        'Perbedaan `DOMContentLoaded` dan `load` menentukan pilihan pada kasus nyata. Kalau kamu hanya butuh elemennya **ada**, `DOMContentLoaded` cukup dan ia terjadi jauh lebih awal. Kalau kamu butuh ukuran sungguhan sebuah gambar, kamu harus menunggu `load`, sebab sebelum gambarnya terunduh peramban belum tahu dimensinya. Memakai `load` untuk hal yang tidak membutuhkannya membuat interaksi terasa lambat tanpa alasan.',
+        'Perbedaan `DOMContentLoaded` dan `load` menentukan pilihan pada kasus nyata. Kalau kamu hanya butuh elemennya **ada**, `DOMContentLoaded` cukup dan ia terjadi jauh lebih awal. Kalau kamu butuh ukuran sungguhan sebuah gambar, kamu harus menunggu `load`, sebab sebelum gambarnya terunduh browser belum tahu dimensinya. Memakai `load` untuk hal yang tidak membutuhkannya membuat interaksi terasa lambat tanpa alasan.',
       ),
       callout(
         'tip',
@@ -345,20 +345,20 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Pemahaman keliru yang paling sering tentang DOM adalah menganggapnya sama dengan berkas HTML yang kamu tulis. DOM adalah **pohon hidup di memori** yang dibangun dari HTML itu, dan keduanya bisa berbeda jauh.',
+        'Pemahaman keliru yang paling sering tentang DOM adalah menganggapnya sama dengan file HTML yang kamu tulis. DOM adalah **pohon hidup di memori** yang dibangun dari HTML itu, dan keduanya bisa berbeda jauh.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Mengira isi tab Elements di DevTools adalah berkas HTML-nya',
+            'Mengira isi tab Elements di DevTools adalah file HTML-nya',
             'Isinya memang terlihat seperti HTML',
             'Tab Elements menampilkan DOM saat ini, termasuk seluruh perubahan yang dibuat JavaScript. Untuk melihat HTML aslinya, pakai View Source atau tab Network',
           ],
           [
             'Menaruh tag skrip di `head` tanpa `defer`',
             'Skrip biasanya memang ditaruh di atas',
-            'Skrip itu berjalan sebelum `body` dibaca, sehingga seluruh elemen halaman belum ada. Ia juga menghentikan pembacaan HTML sampai berkasnya selesai diunduh',
+            'Skrip itu berjalan sebelum `body` dibaca, sehingga seluruh elemen halaman belum ada. Ia juga menghentikan pembacaan HTML sampai file-nya selesai diunduh',
           ],
           [
             'Memakai `window.onload` untuk semua penyiapan',
@@ -373,7 +373,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mengubah HTML lalu heran perubahannya hilang setelah muat ulang',
             'Perubahannya jelas terlihat di layar',
-            'DOM hanya hidup di memori tab itu. Untuk menyimpan, kirim ke server atau simpan di penyimpanan peramban',
+            'DOM hanya hidup di memori tab itu. Untuk menyimpan, kirim ke server atau simpan di penyimpanan browser',
           ],
           [
             'Mengira setiap spasi dan baris baru di HTML tidak masuk ke DOM',
@@ -388,14 +388,14 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'DOM bukan bagian dari bahasa JavaScript',
-        'DOM adalah API yang disediakan peramban dan didefinisikan oleh WHATWG, bukan oleh spesifikasi bahasa JavaScript. Itulah kenapa `document` tidak ada di Node.js, seperti sudah dibahas di Bab 1. Bahasa lain yang berjalan di peramban akan memakai DOM yang sama persis, sebab ia milik peramban bukan milik JavaScript.',
+        'DOM adalah API yang disediakan browser dan didefinisikan oleh WHATWG, bukan oleh spesifikasi bahasa JavaScript. Itulah kenapa `document` tidak ada di Node.js, seperti sudah dibahas di Bab 1. Bahasa lain yang berjalan di browser akan memakai DOM yang sama persis, sebab ia milik browser bukan milik JavaScript.',
       ),
       divider,
       h2('Rangkuman'),
       ul(
         'DOM adalah pohon objek hasil parsing HTML — bukan teks HTML itu sendiri.',
         'Spasi dan baris baru menjadi text node; `children` mengabaikannya, `childNodes` tidak.',
-        'DOM mencerminkan keadaan sekarang, bukan berkas sumber.',
+        'DOM mencerminkan keadaan sekarang, bukan file sumber.',
         '`type="module"` atau `defer` menjamin DOM sudah ada saat skrip berjalan.',
       ),
       references(
@@ -437,7 +437,7 @@ export const lessons: LessonDraft[] = [
     'seleksi-elemen',
     'Menyeleksi Elemen',
     19,
-    'Menemukan elemen yang ingin kamu ubah — dan menghindari jebakan koleksi hidup.',
+    'Menemukan elemen yang ingin kamu ubah — dan menghindari jebakan live collection.',
     [
       terms(
         {
@@ -557,7 +557,7 @@ export const lessons: LessonDraft[] = [
         'Kejutan di sini adalah `forEach` **ada** tapi `map` **tidak**, kombinasi yang membingungkan karena keduanya terasa satu paket. Penyebabnya, `NodeList` bukan array melainkan jenis koleksi tersendiri yang kebetulan diberi `forEach` karena terlalu sering dibutuhkan, sedangkan sisa method array seperti `map`, `filter`, dan `reduce` tidak pernah ditambahkan. Karena itu memanggil `semua.map(...)` menghasilkan `TypeError`, dan pesannya menyebut `map is not a function`, bukan sesuatu yang langsung membuat orang teringat pada perbedaan NodeList dan array. Dua baris terakhir menunjukkan obatnya, dan keduanya setara. Spread `[...semua]` maupun `Array.from(semua)` menyalin isinya ke array sungguhan, setelah itu seluruh method array berlaku seperti biasa.',
       ),
 
-      h2('Koleksi hidup vs statis — jebakan nyata'),
+      h2('Live collection vs statis — jebakan nyata'),
       code(
         'js',
         `
@@ -576,12 +576,12 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dua koleksi dari dokumen yang sama, berperilaku berbeda setelah DOM berubah.' },
       ),
       p(
-        'Kedua baris deklarasi terlihat mengerjakan hal yang sama, dan sebelum DOM berubah keduanya memang melaporkan `3`. Perbedaannya baru muncul setelah satu elemen dihapus. `getElementsByClassName` mengembalikan **koleksi hidup**, yaitu bukan daftar hasil melainkan kueri yang terus tersambung ke dokumen dan menghitung ulang dirinya setiap kali dibaca. `querySelectorAll` mengembalikan **potret**, sehingga hasilnya dikunci pada saat pemanggilan dan tidak pernah berubah lagi meski dokumennya berubah total. Tidak ada yang lebih benar di antara keduanya, tapi yang hidup jauh lebih mudah mengejutkan, terutama di dalam loop seperti yang diperingatkan di bawah. Kalau kamu tidak punya alasan khusus membutuhkan koleksi yang memperbarui diri, pilih `querySelectorAll` supaya jumlah yang kamu pegang tidak berubah di tengah pekerjaan.',
+        'Kedua baris deklarasi terlihat mengerjakan hal yang sama, dan sebelum DOM berubah keduanya memang melaporkan `3`. Perbedaannya baru muncul setelah satu elemen dihapus. `getElementsByClassName` mengembalikan **live collection**, yaitu bukan daftar hasil melainkan kueri yang terus tersambung ke dokumen dan menghitung ulang dirinya setiap kali dibaca. `querySelectorAll` mengembalikan **potret**, sehingga hasilnya dikunci pada saat pemanggilan dan tidak pernah berubah lagi meski dokumennya berubah total. Tidak ada yang lebih benar di antara keduanya, tapi yang hidup jauh lebih mudah mengejutkan, terutama di dalam loop seperti yang diperingatkan di bawah. Kalau kamu tidak punya alasan khusus membutuhkan koleksi yang memperbarui diri, pilih `querySelectorAll` supaya jumlah yang kamu pegang tidak berubah di tengah pekerjaan.',
       ),
       callout(
         'danger',
-        'Loop atas koleksi hidup yang menghapus elemen akan melewati separuhnya',
-        'Setiap penghapusan menggeser indeks koleksi hidup, sementara indeks loop terus maju. Untuk `getElementsByClassName`, salin dulu ke array (`[...koleksi]`), atau pakai `querySelectorAll` yang statis.',
+        'Loop atas live collection yang menghapus elemen akan melewati separuhnya',
+        'Setiap penghapusan menggeser indeks live collection, sementara indeks loop terus maju. Untuk `getElementsByClassName`, salin dulu ke array (`[...koleksi]`), atau pakai `querySelectorAll` yang statis.',
       ),
 
       divider,
@@ -597,7 +597,7 @@ export const lessons: LessonDraft[] = [
         `
         const wadah = document.getElementById('daftar-pesanan');
 
-        // getElementsByClassName menghasilkan koleksi HIDUP.
+        // getElementsByClassName menghasilkan live collection.
         const hidup = wadah.getElementsByClassName('baris');
 
         // querySelectorAll menghasilkan daftar STATIS.
@@ -619,7 +619,7 @@ export const lessons: LessonDraft[] = [
       code(
         'js',
         `
-        // Koleksi hidup + loop maju = elemen terlewat.
+        // Live collection + loop maju = elemen terlewat.
         const hidup = wadah.getElementsByClassName('baris');
         for (let i = 0; i < hidup.length; i += 1) {
           hidup[i].remove();          // menghapus MENGUBAH panjang koleksinya
@@ -631,7 +631,7 @@ export const lessons: LessonDraft[] = [
           el.remove();
         }
         `,
-        { caption: 'Menghapus sambil menelusuri koleksi hidup selalu melewatkan elemen.' },
+        { caption: 'Menghapus sambil menelusuri live collection selalu melewatkan elemen.' },
       ),
       p(
         'Alasannya bisa ditelusuri langkah demi langkah. Pada `i` bernilai 0, elemen pertama dihapus dan seluruh sisanya bergeser satu posisi ke kiri sekaligus `length` berkurang satu. Pada putaran berikutnya `i` menjadi 1, sehingga yang tadinya berada di posisi 1 dan sekarang di posisi 0 tidak pernah tersentuh. Setengah elemen terlewat, dan tidak ada satu pun error.',
@@ -719,7 +719,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Daftar statis tidak ikut bertambah setelah DOM berubah.' },
       ),
       p(
-        'Ini kebalikan dari jebakan koleksi hidup, dan keduanya sama-sama tidak melempar apa pun. Daftar statis adalah potret, jadi elemen yang lahir setelah pemanggilan tidak akan pernah masuk. Kalau kamu menyimpan hasil `querySelectorAll` lalu memakainya setelah DOM berubah, ambil ulang. Untuk daftar yang isinya sering berubah, pendekatan yang lebih baik adalah tidak menyimpan daftarnya sama sekali dan memakai delegasi peristiwa dari Sub-bab 4.8.',
+        'Ini kebalikan dari jebakan live collection, dan keduanya sama-sama tidak melempar apa pun. Daftar statis adalah potret, jadi elemen yang lahir setelah pemanggilan tidak akan pernah masuk. Kalau kamu menyimpan hasil `querySelectorAll` lalu memakainya setelah DOM berubah, ambil ulang. Untuk daftar yang isinya sering berubah, pendekatan yang lebih baik adalah tidak menyimpan daftarnya sama sekali dan memakai delegasi peristiwa dari Sub-bab 4.8.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -746,7 +746,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Separuh elemen terlewat saat dihapus dalam loop',
-            'Koleksi hidup berubah panjang saat ditelusuri',
+            'Live collection berubah panjang saat ditelusuri',
             'Bekukan dulu menjadi array dengan tiga titik',
           ],
         ],
@@ -777,7 +777,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `getElementsByClassName` karena namanya lebih jelas',
             'Namanya menyebut persis yang dicari',
-            'Ia menghasilkan koleksi hidup yang berubah saat DOM berubah, dan itu jarang yang kamu maksud. `querySelectorAll` lebih mudah diprediksi',
+            'Ia menghasilkan live collection yang berubah saat DOM berubah, dan itu jarang yang kamu maksud. `querySelectorAll` lebih mudah diprediksi',
           ],
           [
             'Mencari dari `document` padahal sudah punya wadahnya',
@@ -797,7 +797,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Elemen berid otomatis menjadi variabel global, dan itu bukan fitur yang layak dipakai',
-        'Peramban membuat variabel global untuk tiap elemen yang punya `id`, sehingga `<div id="wadah">` bisa diakses langsung sebagai `wadah` tanpa `getElementById`. Jangan memakainya. Ia bisa bentrok dengan variabelmu sendiri, tidak terlihat oleh pembaca kode, dan hilang begitu elemennya dibuat dari JavaScript. Tulis pengambilannya secara eksplisit.',
+        'Browser membuat variabel global untuk tiap elemen yang punya `id`, sehingga `<div id="wadah">` bisa diakses langsung sebagai `wadah` tanpa `getElementById`. Jangan memakainya. Ia bisa bentrok dengan variabelmu sendiri, tidak terlihat oleh pembaca kode, dan hilang begitu elemennya dibuat dari JavaScript. Tulis pengambilannya secara eksplisit.',
       ),
       divider,
       h2('Rangkuman'),
@@ -806,7 +806,7 @@ export const lessons: LessonDraft[] = [
         '`querySelector` mengembalikan `null` diam-diam; periksa untuk elemen yang wajib ada.',
         'Seleksi di dalam elemen induk, bukan seluruh dokumen.',
         'NodeList punya `forEach` tapi bukan array — sebar dengan `[...]` untuk `map`/`filter`.',
-        '`getElementsBy*` menghasilkan koleksi hidup; salin dulu sebelum memodifikasi sambil me-loop.',
+        '`getElementsBy*` menghasilkan live collection; salin dulu sebelum memodifikasi sambil me-loop.',
       ),
       references(
         {
@@ -831,7 +831,7 @@ export const lessons: LessonDraft[] = [
           label: 'HTMLCollection',
           href: 'https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection',
           source: 'MDN',
-          note: 'Koleksi hidup dari `getElementsBy*` — dasar jebakan loop di sub-bab ini.',
+          note: 'Live collection dari `getElementsBy*` — dasar jebakan loop di sub-bab ini.',
         },
         {
           label: 'CSS selectors',
@@ -928,7 +928,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bedah serangan ini pelan-pelan, karena kecerdikannya justru pada apa yang **tidak** ada di dalamnya. Tidak ada tag `<script>`, jadi penyaringan naif yang hanya memblokir kata "script" tidak menangkapnya sama sekali. Yang dikirim hanyalah sebuah `<img>` dengan `src=x`, alamat yang sudah pasti gagal dimuat. Kegagalan itulah yang disengaja, karena gambar yang gagal memicu `onerror`, dan isi `onerror` adalah JavaScript yang **dijalankan browser dengan hak penuh halamanmu**, termasuk hak membaca `document.cookie` dan mengirimkannya ke server penyerang. Pelajaran umumnya, bahaya `innerHTML` bukan terletak pada tag tertentu yang bisa didaftar hitam, melainkan pada puluhan atribut penangan peristiwa yang tersebar di seluruh spesifikasi HTML. Itu sebabnya jawabannya bukan "saring yang berbahaya", melainkan "jangan pakai `innerHTML` untuk data pengguna".',
+        'Bedah serangan ini pelan-pelan, karena kecerdikannya justru pada apa yang **tidak** ada di dalamnya. Tidak ada tag `<script>`, jadi penyaringan naif yang hanya memblokir kata "script" tidak menangkapnya sama sekali. Yang dikirim hanyalah sebuah `<img>` dengan `src=x`, alamat yang sudah pasti gagal dimuat. Kegagalan itulah yang disengaja, karena gambar yang gagal memicu `onerror`, dan isi `onerror` adalah JavaScript yang **dijalankan browser dengan hak penuh halamanmu**, termasuk hak membaca `document.cookie` dan mengirimkannya ke server penyerang. Pelajaran umumnya, bahaya `innerHTML` bukan terletak pada tag tertentu yang bisa didaftar hitam, melainkan pada puluhan atribut event handler yang tersebar di seluruh spesifikasi HTML. Itu sebabnya jawabannya bukan "saring yang berbahaya", melainkan "jangan pakai `innerHTML` untuk data pengguna".',
       ),
       callout(
         'danger',
@@ -948,7 +948,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Baris pertama adalah jawaban untuk hampir semua kasus. `textContent` aman **apa pun isi variabelnya**, karena ia tidak pernah menafsirkan isinya sebagai HTML. Payload penyerang yang sama tadi akan tampil apa adanya sebagai teks, jelek tapi tidak berbahaya. Bagian bawah menangani kasus yang jarang tapi nyata, ketika konten dari editor teks kaya memang **harus** berupa HTML karena itulah bentuk datanya. Untuk itu jalannya adalah sanitasi, yaitu membuang tag dan atribut berbahaya sebelum menyerahkannya ke `innerHTML`. Perhatikan peringatan di komentar, yang berbunyi **jangan menyaring sendiri**. Daftar hitam buatan sendiri selalu tertinggal dari kreativitas penyerang, dan library seperti DOMPurify dipelihara justru untuk mengejar celah-celah baru yang terus ditemukan.',
+        'Baris pertama adalah jawaban untuk hampir semua kasus. `textContent` aman **apa pun isi variabelnya**, karena ia tidak pernah menafsirkan isinya sebagai HTML. Payload penyerang yang sama tadi akan tampil apa adanya sebagai teks, jelek tapi tidak berbahaya. Bagian bawah menangani kasus yang jarang tapi nyata, ketika konten dari editor rich text memang **harus** berupa HTML karena itulah bentuk datanya. Untuk itu jalannya adalah sanitasi, yaitu membuang tag dan atribut berbahaya sebelum menyerahkannya ke `innerHTML`. Perhatikan peringatan di komentar, yang berbunyi **jangan menyaring sendiri**. Daftar hitam buatan sendiri selalu tertinggal dari kreativitas penyerang, dan library seperti DOMPurify dipelihara justru untuk mengejar celah-celah baru yang terus ditemukan.',
       ),
 
       h2('`innerHTML` juga merusak yang sudah ada'),
@@ -1022,7 +1022,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Banyak orang mengira `innerHTML` aman karena tag `<script>` di dalamnya tidak dijalankan, dan itu memang benar. Yang tidak dijalankan hanya tag `script`, sedangkan **atribut penangan peristiwa tetap aktif**. Alamat gambar `x` sengaja dibuat tidak ada supaya gagal dimuat, dan kegagalan itulah yang memicu `onerror`. Tidak ada satu pun tag `script` di sana, dan kodenya tetap berjalan.',
+        'Banyak orang mengira `innerHTML` aman karena tag `<script>` di dalamnya tidak dijalankan, dan itu memang benar. Yang tidak dijalankan hanya tag `script`, sedangkan **atribut event handler tetap aktif**. Alamat gambar `x` sengaja dibuat tidak ada supaya gagal dimuat, dan kegagalan itulah yang memicu `onerror`. Tidak ada satu pun tag `script` di sana, dan kodenya tetap berjalan.',
       ),
       code(
         'js',
@@ -1071,7 +1071,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/ulasan/kartu.js' },
       ),
       p(
-        'Fungsi ini memisahkan dua jenis nilai dengan tegas. Nama dan isi ulasan datang dari pengguna, jadi keduanya masuk lewat `textContent`. Sebaliknya `dateTime` dan `aria-label` dibentuk dari data yang kamu kendalikan, sehingga aman ditulis sebagai atribut. Kebiasaan memisahkan keduanya sejak awal jauh lebih murah daripada menyisir ulang seluruh berkas nanti.',
+        'Fungsi ini memisahkan dua jenis nilai dengan tegas. Nama dan isi ulasan datang dari pengguna, jadi keduanya masuk lewat `textContent`. Sebaliknya `dateTime` dan `aria-label` dibentuk dari data yang kamu kendalikan, sehingga aman ditulis sebagai atribut. Kebiasaan memisahkan keduanya sejak awal jauh lebih murah daripada menyisir ulang seluruh file nanti.',
       ),
       p(
         'Method `append` di baris terakhir berbeda dari `appendChild` dalam dua hal yang keduanya berguna. Ia menerima **beberapa** node sekaligus dalam satu panggilan, dan ia juga menerima teks biasa yang otomatis diubah menjadi node teks yang aman. `appendChild` hanya menerima satu node dan menolak teks. Untuk kode baru, `append` hampir selalu pilihan yang lebih enak.',
@@ -1079,7 +1079,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Kalau HTML memang harus dirender, bersihkan dulu dengan pustaka yang teruji',
-        'Sebagian kasus memang menuntut HTML sungguhan, misalnya isi artikel dari editor teks kaya. Untuk itu, jangan menulis penyaring sendiri. Daftar tag berbahaya jauh lebih panjang daripada dugaan, dan penyerang punya banyak cara memutarnya. Pakai pustaka pembersih yang sudah teruji, dan jalankan pembersihannya di server bukan hanya di peramban.',
+        'Sebagian kasus memang menuntut HTML sungguhan, misalnya isi artikel dari editor rich text. Untuk itu, jangan menulis penyaring sendiri. Daftar tag berbahaya jauh lebih panjang daripada dugaan, dan penyerang punya banyak cara memutarnya. Pakai pustaka pembersih yang sudah teruji, dan jalankan pembersihannya di server bukan hanya di browser.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -1111,7 +1111,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Tidak ada error. Kode milik orang lain berjalan di halamanmu.' },
       ),
       p(
-        'Inilah kegagalan paling mahal dari seluruh sub-bab ini, dan tidak ada satu pun tanda di console selain keluaran dari penyerangnya sendiri. Kode yang berjalan lewat celah ini punya akses penuh ke halaman, termasuk membaca isi formulir, membaca penyimpanan peramban, dan mengirim apa pun ke server milik penyerang. Karena tidak ada error, satu-satunya cara menemukannya adalah tinjauan kode dan alat pemindai.',
+        'Inilah kegagalan paling mahal dari seluruh sub-bab ini, dan tidak ada satu pun tanda di console selain keluaran dari penyerangnya sendiri. Kode yang berjalan lewat celah ini punya akses penuh ke halaman, termasuk membaca isi formulir, membaca penyimpanan browser, dan mengirim apa pun ke server milik penyerang. Karena tidak ada error, satu-satunya cara menemukannya adalah tinjauan kode dan alat pemindai.',
       ),
       code(
         'text',
@@ -1123,10 +1123,10 @@ export const lessons: LessonDraft[] = [
 
         // Bekerja, tapi seluruh isi el dibongkar dan dibangun ulang tiap putaran.
         `,
-        { caption: 'Tidak ada error, dan seluruh penangan peristiwa di dalamnya hilang.' },
+        { caption: 'Tidak ada error, dan seluruh event handler di dalamnya hilang.' },
       ),
       p(
-        'Bentuk `innerHTML +=` membaca seluruh isi menjadi teks, menggabungnya, lalu mengurai ulang semuanya dari nol. Akibat pertamanya lambat, dan akibat kedua yang lebih merusak adalah **seluruh elemen di dalamnya dibuat ulang**. Penangan peristiwa yang dipasang ke elemen lama hilang, fokus keyboard hilang, dan isi kotak input yang sedang diketik pengguna ikut lenyap. Kumpulkan dulu ke array lalu pasang sekali, atau lebih baik pakai `append` dengan node sungguhan.',
+        'Bentuk `innerHTML +=` membaca seluruh isi menjadi teks, menggabungnya, lalu mengurai ulang semuanya dari nol. Akibat pertamanya lambat, dan akibat kedua yang lebih merusak adalah **seluruh elemen di dalamnya dibuat ulang**. Event handler yang dipasang ke elemen lama hilang, fokus keyboard hilang, dan isi kotak input yang sedang diketik pengguna ikut lenyap. Kumpulkan dulu ke array lalu pasang sekali, atau lebih baik pakai `append` dengan node sungguhan.',
       ),
       code(
         'text',
@@ -1155,7 +1155,7 @@ export const lessons: LessonDraft[] = [
             'Pakai `textContent`, atau bersihkan dengan pustaka teruji bila HTML memang perlu',
           ],
           [
-            'Penangan peristiwa hilang setelah daftar diperbarui',
+            'Event handler hilang setelah daftar diperbarui',
             '`innerHTML` membangun ulang seluruh isi',
             'Bangun node dengan `createElement` dan `append`, atau pakai delegasi peristiwa',
           ],
@@ -1212,7 +1212,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris keempat layak diingat karena perbedaannya punya biaya yang bisa diukur. `innerText` harus tahu bagaimana teks itu **ditampilkan**, sehingga membacanya memaksa peramban menghitung ulang tata letak. Di dalam loop, itu persis pola yang membuat halaman melambat drastis seperti dibahas di Sub-bab 4.11. Kecuali kamu memang butuh teks sebagaimana terlihat pengguna, pakai `textContent`.',
+        'Baris keempat layak diingat karena perbedaannya punya biaya yang bisa diukur. `innerText` harus tahu bagaimana teks itu **ditampilkan**, sehingga membacanya memaksa browser menghitung ulang tata letak. Di dalam loop, itu persis pola yang membuat halaman melambat drastis seperti dibahas di Sub-bab 4.11. Kecuali kamu memang butuh teks sebagaimana terlihat pengguna, pakai `textContent`.',
       ),
       callout(
         'tip',
@@ -1514,7 +1514,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Angka tanpa satuan diabaikan diam-diam.' },
       ),
       p(
-        "Properti gaya menerima **teks CSS**, dan `100` tanpa satuan bukan nilai CSS yang sah untuk lebar. Peramban tidak melempar apa pun melainkan mengabaikannya, sehingga hasilnya teks kosong. Gejalanya berupa elemen yang tidak berubah ukuran tanpa satu pun tanda di console. Selalu sertakan satuannya, yaitu `e.style.width = '100px'`. Pengecualiannya hanya properti yang memang tanpa satuan seperti `opacity`, `zIndex`, dan `lineHeight`.",
+        "Properti gaya menerima **teks CSS**, dan `100` tanpa satuan bukan nilai CSS yang sah untuk lebar. Browser tidak melempar apa pun melainkan mengabaikannya, sehingga hasilnya teks kosong. Gejalanya berupa elemen yang tidak berubah ukuran tanpa satu pun tanda di console. Selalu sertakan satuannya, yaitu `e.style.width = '100px'`. Pengecualiannya hanya properti yang memang tanpa satuan seperti `opacity`, `zIndex`, dan `lineHeight`.",
       ),
       code(
         'text',
@@ -1614,7 +1614,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris keempat adalah keputusan arsitektur yang menentukan seberapa jauh kodemu bisa tumbuh. Saat DOM dijadikan tempat menyimpan keadaan, setiap pertanyaan tentang keadaan aplikasi harus dijawab dengan membaca elemen, dan setiap perubahan harus menjaga dua tempat tetap cocok. Pola yang dipakai seluruh kerangka kerja modern adalah kebalikannya, yaitu keadaan hidup di JavaScript dan DOM adalah hasil penggambarannya. Materi Bab 6 dan seterusnya dibangun di atas pilihan itu.',
+        'Baris keempat adalah keputusan arsitektur yang menentukan seberapa jauh kodemu bisa tumbuh. Saat DOM dijadikan tempat menyimpan keadaan, setiap pertanyaan tentang keadaan aplikasi harus dijawab dengan membaca elemen, dan setiap perubahan harus menjaga dua tempat tetap cocok. Pola yang dipakai seluruh framework modern adalah kebalikannya, yaitu keadaan hidup di JavaScript dan DOM adalah hasil render-nya. Materi Bab 9 dan seterusnya dibangun di atas pilihan itu.',
       ),
       callout(
         'tip',
@@ -1685,7 +1685,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'style inline',
           meaning:
-            'Style yang ditulis langsung pada elemen lewat `el.style.warna = ...`, bukan lewat berkas CSS. Ia menang atas hampir semua aturan CSS, dan justru itulah masalahnya: begitu ditaburkan dari JavaScript, tidak ada lagi satu tempat untuk mengetahui tampilan sebenarnya sebuah elemen.',
+            'Style yang ditulis langsung pada elemen lewat `el.style.warna = ...`, bukan lewat file CSS. Ia menang atas hampir semua aturan CSS, dan justru itulah masalahnya: begitu ditaburkan dari JavaScript, tidak ada lagi satu tempat untuk mengetahui tampilan sebenarnya sebuah elemen.',
         },
         {
           term: 'CSS variable',
@@ -1763,7 +1763,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kedua nilai ini punya sifat yang sama, yaitu **tidak mungkin diketahui saat CSS ditulis**. Lebar bar progres bergantung pada angka yang baru ada ketika program berjalan, dan posisi tooltip bergantung pada di mana kursor berada. Kamu tidak bisa membuat kelas CSS untuk setiap persentase dari 0 sampai 100, jadi di sinilah `style` langsung memang jawabannya. Perhatikan bedanya dengan contoh SALAH di atas. Yang ditulis dari JavaScript hanya **satu nilai yang berubah-ubah**, bukan keseluruhan tampilan, karena warna, tinggi, dan sudut lengkung bar tetap urusan CSS. Aturan pembedanya bisa diringkas begini. Kalau nilainya bisa ditulis di berkas CSS, tulis di sana, dan kalau ia hasil perhitungan saat berjalan, barulah lewat `style`.',
+        'Kedua nilai ini punya sifat yang sama, yaitu **tidak mungkin diketahui saat CSS ditulis**. Lebar bar progres bergantung pada angka yang baru ada ketika program berjalan, dan posisi tooltip bergantung pada di mana kursor berada. Kamu tidak bisa membuat kelas CSS untuk setiap persentase dari 0 sampai 100, jadi di sinilah `style` langsung memang jawabannya. Perhatikan bedanya dengan contoh SALAH di atas. Yang ditulis dari JavaScript hanya **satu nilai yang berubah-ubah**, bukan keseluruhan tampilan, karena warna, tinggi, dan sudut lengkung bar tetap urusan CSS. Aturan pembedanya bisa diringkas begini. Kalau nilainya bisa ditulis di file CSS, tulis di sana, dan kalau ia hasil perhitungan saat berjalan, barulah lewat `style`.',
       ),
 
       h2('CSS custom property — jembatan terbaik'),
@@ -1807,13 +1807,13 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Ini perbedaan yang membuat banyak orang mengira kodenya tidak bekerja. `el.style` **hanya melihat style inline**, yaitu atribut `style="..."` pada elemen itu sendiri, atau nilai yang kamu tulis sendiri lewat JavaScript. Warna yang berasal dari berkas CSS tidak pernah muncul di sana, sehingga `el.style.color` menghasilkan string kosong meski teksnya jelas-jelas berwarna di layar. `getComputedStyle` memberi **hasil akhir** setelah browser menggabungkan semua sumber, mulai dari berkas CSS, style inline, pewarisan, sampai media query. Perhatikan bentuk nilainya ikut dinormalkan, karena warna yang kamu tulis sebagai `#191713` akan dibaca kembali sebagai `rgb(25, 23, 19)`, jadi membandingkannya dengan string aslinya tidak akan cocok. Peringatan di komentar sama dengan `innerText` sebelumnya, yaitu bahwa memberi hasil akhir berarti browser harus menghitung tata letak lebih dulu.',
+        'Ini perbedaan yang membuat banyak orang mengira kodenya tidak bekerja. `el.style` **hanya melihat style inline**, yaitu atribut `style="..."` pada elemen itu sendiri, atau nilai yang kamu tulis sendiri lewat JavaScript. Warna yang berasal dari file CSS tidak pernah muncul di sana, sehingga `el.style.color` menghasilkan string kosong meski teksnya jelas-jelas berwarna di layar. `getComputedStyle` memberi **hasil akhir** setelah browser menggabungkan semua sumber, mulai dari file CSS, style inline, pewarisan, sampai media query. Perhatikan bentuk nilainya ikut dinormalkan, karena warna yang kamu tulis sebagai `#191713` akan dibaca kembali sebagai `rgb(25, 23, 19)`, jadi membandingkannya dengan string aslinya tidak akan cocok. Peringatan di komentar sama dengan `innerText` sebelumnya, yaitu bahwa memberi hasil akhir berarti browser harus menghitung tata letak lebih dulu.',
       ),
 
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Tombol Simpan pada formulir profil punya empat keadaan, yaitu normal, sedang menyimpan, berhasil, dan gagal. Kamu mengaturnya dengan mengubah gaya langsung lewat `style`, dan kodenya cepat menjadi dua puluh baris penugasan warna. Ketika desainer mengubah warna merek, kamu harus menyisir seluruh berkas JavaScript. Lalu tema gelap ditambahkan, dan seluruhnya harus ditulis dua kali.',
+        'Tombol Simpan pada formulir profil punya empat keadaan, yaitu normal, sedang menyimpan, berhasil, dan gagal. Kamu mengaturnya dengan mengubah gaya langsung lewat `style`, dan kodenya cepat menjadi dua puluh baris penugasan warna. Ketika desainer mengubah warna merek, kamu harus menyisir seluruh file JavaScript. Lalu tema gelap ditambahkan, dan seluruhnya harus ditulis dua kali.',
       ),
       p(
         'Yang keliru bukan cara menulisnya melainkan pembagian tugasnya. Warna, ukuran, dan bentuk adalah urusan CSS. Tugas JavaScript cukup menyatakan **keadaan apa yang sedang berlaku**, dan CSS yang memutuskan seperti apa keadaan itu terlihat.',
@@ -1883,7 +1883,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Membaca gaya yang sedang berlaku tidak sama dengan membaca `el.style`',
-        '`el.style.width` hanya berisi gaya yang ditulis langsung pada atribut `style` elemen itu, dan hampir selalu kosong untuk gaya yang datang dari berkas CSS. Untuk membaca nilai yang benar-benar berlaku, pakai `getComputedStyle(el).width`. Perlu diingat pemanggilan itu memaksa peramban menghitung tata letak, jadi jangan dipakai di dalam loop, seperti dibahas di Sub-bab 4.11.',
+        '`el.style.width` hanya berisi gaya yang ditulis langsung pada atribut `style` elemen itu, dan hampir selalu kosong untuk gaya yang datang dari file CSS. Untuk membaca nilai yang benar-benar berlaku, pakai `getComputedStyle(el).width`. Perlu diingat pemanggilan itu memaksa browser menghitung tata letak, jadi jangan dipakai di dalam loop, seperti dibahas di Sub-bab 4.11.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -1941,7 +1941,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Tidak ada error, dan seluruh kelas sebelumnya terhapus.' },
       ),
       p(
-        "`setAttribute('class', ...)` menimpa seluruh isi atribut kelas, termasuk kelas yang dipasang bagian lain aplikasi atau oleh kerangka kerja. Gejalanya berupa tampilan yang tiba-tiba kehilangan seluruh gayanya, dan penyebabnya biasanya sulit ditemukan karena baris yang menimpanya bisa jauh dari tempat gejalanya terlihat. Pakai `classList` yang hanya menyentuh kelas yang kamu sebut.",
+        "`setAttribute('class', ...)` menimpa seluruh isi atribut kelas, termasuk kelas yang dipasang bagian lain aplikasi atau oleh framework. Gejalanya berupa tampilan yang tiba-tiba kehilangan seluruh gayanya, dan penyebabnya biasanya sulit ditemukan karena baris yang menimpanya bisa jauh dari tempat gejalanya terlihat. Pakai `classList` yang hanya menyentuh kelas yang kamu sebut.",
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -1983,7 +1983,7 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Menulis warna dan ukuran langsung lewat `el.style`',
-            'Langsung terlihat hasilnya tanpa berpindah berkas',
+            'Langsung terlihat hasilnya tanpa berpindah file',
             'Nilai visual tersebar ke seluruh JavaScript, tema gelap jadi mustahil, dan gaya inline mengalahkan seluruh aturan CSS sehingga sulit ditimpa',
           ],
           [
@@ -2019,7 +2019,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Pembagian tugas yang membuat kode UI tetap terkelola',
-        'CSS memutuskan **seperti apa** sebuah keadaan terlihat. JavaScript memutuskan **keadaan mana** yang sedang berlaku. Kalau kamu menemukan nilai warna atau ukuran di dalam berkas JavaScript, hampir selalu ada satu kelas atau satu atribut data yang seharusnya menggantikannya.',
+        'CSS memutuskan **seperti apa** sebuah keadaan terlihat. JavaScript memutuskan **keadaan mana** yang sedang berlaku. Kalau kamu menemukan nilai warna atau ukuran di dalam file JavaScript, hampir selalu ada satu kelas atau satu atribut data yang seharusnya menggantikannya.',
       ),
       divider,
       h2('Rangkuman'),
@@ -2307,10 +2307,10 @@ export const lessons: LessonDraft[] = [
         'Struktur kartunya ditulis sekali di HTML, tempat ia paling enak dibaca dan bisa diperiksa validitasnya. JavaScript hanya menyalin lalu mengisi bagian yang berubah. Judul produk masuk lewat `textContent`, sehingga tanda kurung sudut di dalamnya tampil sebagai teks biasa dan tidak merusak apa pun. Ini penyelesaian masalah ketiga tanpa satu baris penyaring pun.',
       ),
       p(
-        'Masalah pertama, yaitu fokus yang hilang, selesai karena kartu **baru** ditambahkan tanpa menyentuh yang lama. Kotak pencarian dan seluruh kartu sebelumnya adalah elemen yang sama persis seperti sebelumnya, jadi fokus, posisi gulir, dan penangan peristiwa semuanya bertahan. Bandingkan dengan `innerHTML +=` yang membangun ulang seluruh isi wadah.',
+        'Masalah pertama, yaitu fokus yang hilang, selesai karena kartu **baru** ditambahkan tanpa menyentuh yang lama. Kotak pencarian dan seluruh kartu sebelumnya adalah elemen yang sama persis seperti sebelumnya, jadi fokus, posisi gulir, dan event handler semuanya bertahan. Bandingkan dengan `innerHTML +=` yang membangun ulang seluruh isi wadah.',
       ),
       p(
-        '`DocumentFragment` adalah wadah sementara yang tidak pernah masuk ke halaman. Kedua puluh kartu dirakit di dalamnya, lalu satu panggilan `append` memindahkan seluruh isinya sekaligus. Perlu dicatat jujur, pada peramban modern keuntungan kecepatannya kecil, sebab peramban sudah menunda perhitungan tata letak sampai akhir tugas. Pengukuran di Sub-bab 4.11 menunjukkan dua ribu penambahan satu per satu hanya butuh sekitar satu milidetik. Yang benar-benar mahal bukan menambah node, melainkan **membaca** tata letak di antara penambahan.',
+        '`DocumentFragment` adalah wadah sementara yang tidak pernah masuk ke halaman. Kedua puluh kartu dirakit di dalamnya, lalu satu panggilan `append` memindahkan seluruh isinya sekaligus. Perlu dicatat jujur, pada browser modern keuntungan kecepatannya kecil, sebab browser sudah menunda perhitungan tata letak sampai akhir tugas. Pengukuran di Sub-bab 4.11 menunjukkan dua ribu penambahan satu per satu hanya butuh sekitar satu milidetik. Yang benar-benar mahal bukan menambah node, melainkan **membaca** tata letak di antara penambahan.',
       ),
       code(
         'js',
@@ -2338,7 +2338,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Dua pesan pertama diverifikasi di Chromium sungguhan, dan keduanya adalah aturan struktur pohon yang dijaga peramban.',
+        'Dua pesan pertama diverifikasi di Chromium sungguhan, dan keduanya adalah aturan struktur pohon yang dijaga browser.',
       ),
       code(
         'text',
@@ -2366,7 +2366,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Sebuah induk dicoba dimasukkan ke dalam anaknya sendiri.' },
       ),
       p(
-        'Pohon DOM tidak boleh melingkar, jadi peramban menolak operasi yang akan membuat sebuah node menjadi keturunan dari dirinya sendiri. Kesalahan ini biasanya muncul saat memindahkan elemen dengan pemilih yang salah, misalnya bermaksud memindahkan kartu ke wadah lain tapi keliru mengambil wadah asalnya. Pesannya cukup jelas, dan yang perlu diperiksa adalah kedua sisi pemanggilannya.',
+        'Pohon DOM tidak boleh melingkar, jadi browser menolak operasi yang akan membuat sebuah node menjadi keturunan dari dirinya sendiri. Kesalahan ini biasanya muncul saat memindahkan elemen dengan pemilih yang salah, misalnya bermaksud memindahkan kartu ke wadah lain tapi keliru mengambil wadah asalnya. Pesannya cukup jelas, dan yang perlu diperiksa adalah kedua sisi pemanggilannya.',
       ),
       code(
         'text',
@@ -2380,7 +2380,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Node yang sama ditambahkan ke dua tempat.' },
       ),
       p(
-        'Karena satu node hanya bisa berada di satu tempat, penambahan kedua memindahkannya dan penambahan pertama seolah tidak pernah terjadi. Tidak ada error karena tidak ada aturan yang dilanggar. Kalau kamu memang ingin dua salinan, gunakan `cloneNode(true)` untuk yang kedua, dan ingat salinannya tidak membawa penangan peristiwa yang dipasang lewat `addEventListener`.',
+        'Karena satu node hanya bisa berada di satu tempat, penambahan kedua memindahkannya dan penambahan pertama seolah tidak pernah terjadi. Tidak ada error karena tidak ada aturan yang dilanggar. Kalau kamu memang ingin dua salinan, gunakan `cloneNode(true)` untuk yang kedua, dan ingat salinannya tidak membawa event handler yang dipasang lewat `addEventListener`.',
       ),
       code(
         'text',
@@ -2420,7 +2420,7 @@ export const lessons: LessonDraft[] = [
             'Cari lewat `tpl.content.querySelector(...)`',
           ],
           [
-            'Penangan peristiwa hilang pada salinan',
+            'Event handler hilang pada salinan',
             '`cloneNode` tidak menyalin penangan dari `addEventListener`',
             'Pasang ulang, atau pakai delegasi peristiwa di induknya',
           ],
@@ -2437,7 +2437,7 @@ export const lessons: LessonDraft[] = [
           [
             'Membangun daftar dengan `innerHTML +=` di dalam loop',
             'Paling pendek dan langsung terlihat',
-            'Seluruh isi wadah dibongkar dan dibangun ulang tiap putaran, sehingga fokus hilang, penangan peristiwa hilang, dan data pengguna yang sedang diketik ikut lenyap',
+            'Seluruh isi wadah dibongkar dan dibangun ulang tiap putaran, sehingga fokus hilang, event handler hilang, dan data pengguna yang sedang diketik ikut lenyap',
           ],
           [
             'Menyalin elemen dengan `cloneNode` lalu heran tombolnya mati',
@@ -2457,7 +2457,7 @@ export const lessons: LessonDraft[] = [
           [
             'Membuat elemen di dalam loop lalu langsung memasangnya, khawatir soal kecepatan',
             'Katanya menambah node satu per satu itu lambat',
-            'Pada peramban modern itu sudah cepat, yaitu sekitar satu milidetik untuk dua ribu node. Yang mahal adalah membaca tata letak di antaranya, bukan menambahnya',
+            'Pada browser modern itu sudah cepat, yaitu sekitar satu milidetik untuk dua ribu node. Yang mahal adalah membaca tata letak di antaranya, bukan menambahnya',
           ],
           [
             'Memakai `insertAdjacentHTML` untuk data pengguna',
@@ -2472,7 +2472,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Elemen yang dihapus tidak langsung hilang dari memori',
-        'Selama masih ada variabel, penangan peristiwa, atau timer yang memegang rujukan ke sebuah elemen, elemen itu tetap tinggal di memori meski sudah dilepas dari halaman. Ini disebut node terlepas, dan tab Memory di DevTools bisa menghitungnya. Cara paling andal menghindarinya adalah melepas seluruh penangan lewat satu `AbortController`, seperti dibahas di Bab 3.',
+        'Selama masih ada variabel, event handler, atau timer yang memegang rujukan ke sebuah elemen, elemen itu tetap tinggal di memori meski sudah dilepas dari halaman. Ini disebut node terlepas, dan tab Memory di DevTools bisa menghitungnya. Cara paling andal menghindarinya adalah melepas seluruh penangan lewat satu `AbortController`, seperti dibahas di Bab 3.',
       ),
       divider,
       h2('Rangkuman'),
@@ -2558,7 +2558,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'preventDefault',
           meaning:
-            'Membatalkan **perilaku bawaan browser** untuk peristiwa itu — form yang berpindah halaman saat dikirim, tautan yang membuka alamat, checkbox yang berubah tercentang. Perlu diingat, ia hanya membatalkan aksi bawaan; ia **tidak** menghentikan peristiwanya menjalar ke elemen induk.',
+            'Membatalkan **perilaku bawaan browser** untuk peristiwa itu — form yang berpindah halaman saat dikirim, link yang membuka alamat, checkbox yang berubah tercentang. Perlu diingat, ia hanya membatalkan aksi bawaan; ia **tidak** menghentikan peristiwanya menjalar ke elemen induk.',
         },
         {
           term: 'once',
@@ -2663,7 +2663,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Keduanya sering dikira sepasang, padahal mengatur dua hal yang sama sekali berbeda. `preventDefault` membatalkan **perilaku bawaan browser**, yang pada `submit` berarti memuat ulang halaman dan pada klik tautan berarti berpindah alamat. Ia tidak menghentikan perjalanan event ke mana pun, sehingga listener lain tetap menerimanya. `stopPropagation` sebaliknya tidak menyentuh perilaku bawaan sama sekali, karena yang ia hentikan adalah **perjalanan event naik ke elemen induk**. Peringatan di komentar layak dianggap serius. Banyak fungsi bekerja dengan mendengarkan klik di `document`, misalnya menutup dropdown saat klik di luar, menutup modal, dan mencatat analitik. Satu `stopPropagation` di elemen dalam membuat semuanya diam tanpa pesan error apa pun. Ketika dropdown "tidak mau menutup" tanpa sebab yang jelas, `stopPropagation` di suatu tempat adalah tersangka pertama.',
+        'Keduanya sering dikira sepasang, padahal mengatur dua hal yang sama sekali berbeda. `preventDefault` membatalkan **perilaku bawaan browser**, yang pada `submit` berarti memuat ulang halaman dan pada klik link berarti berpindah alamat. Ia tidak menghentikan perjalanan event ke mana pun, sehingga listener lain tetap menerimanya. `stopPropagation` sebaliknya tidak menyentuh perilaku bawaan sama sekali, karena yang ia hentikan adalah **perjalanan event naik ke elemen induk**. Peringatan di komentar layak dianggap serius. Banyak fungsi bekerja dengan mendengarkan klik di `document`, misalnya menutup dropdown saat klik di luar, menutup modal, dan mencatat analitik. Satu `stopPropagation` di elemen dalam membuat semuanya diam tanpa pesan error apa pun. Ketika dropdown "tidak mau menutup" tanpa sebab yang jelas, `stopPropagation` di suatu tempat adalah tersangka pertama.',
       ),
 
       h2('Opsi listener'),
@@ -2702,7 +2702,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Ini beda mendasar dari listener yang dipasang di sebuah elemen. Elemen yang dihapus dari DOM otomatis melepas listener yang menempel padanya, tapi `window` dan `document` tidak pernah "dihapus", karena keduanya selalu ada selama halaman terbuka. Di aplikasi satu halaman yang berganti "tampilan" tanpa memuat ulang browser, listener yang dipasang di `window` saat menampilkan satu tampilan akan terus menumpuk setiap kali tampilan itu muncul lagi, kalau tidak pernah dilepas. React menyelesaikan ini lewat fungsi pembersihan `useEffect` yang sudah disinggung di sub-bab `AbortController` pada Bab 3.',
+        'Ini beda mendasar dari listener yang dipasang di sebuah elemen. Elemen yang dihapus dari DOM otomatis melepas listener yang menempel padanya, tapi `window` dan `document` tidak pernah "dihapus", karena keduanya selalu ada selama halaman terbuka. Di aplikasi satu halaman yang berganti "tampilan" tanpa memuat ulang browser, listener yang dipasang di `window` saat menampilkan satu tampilan akan terus menumpuk setiap kali tampilan itu muncul lagi, kalau tidak pernah dilepas. React menyelesaikan ini lewat cleanup function `useEffect` yang sudah disinggung di sub-bab `AbortController` pada Bab 3.',
       ),
 
       divider,
@@ -2726,7 +2726,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'Sebelum' },
       ),
       p(
-        'Halaman berkedip karena tombol di dalam `form` bertipe `submit` secara bawaan, sehingga peramban mengirim formulir dan memuat ulang halaman. Pesan berhasil sempat muncul lalu hilang bersama halamannya. Pengguna yang menekan Enter tidak mendapat apa-apa karena Enter memicu `submit` pada formulir, bukan `click` pada tombol. Dan pendaftaran ganda terjadi karena tidak ada yang mencegah klik kedua selama permintaan pertama berjalan.',
+        'Halaman berkedip karena tombol di dalam `form` bertipe `submit` secara bawaan, sehingga browser mengirim formulir dan memuat ulang halaman. Pesan berhasil sempat muncul lalu hilang bersama halamannya. Pengguna yang menekan Enter tidak mendapat apa-apa karena Enter memicu `submit` pada formulir, bukan `click` pada tombol. Dan pendaftaran ganda terjadi karena tidak ada yang mencegah klik kedua selama permintaan pertama berjalan.',
       ),
       code(
         'js',
@@ -2736,7 +2736,7 @@ export const lessons: LessonDraft[] = [
         const tombol = form.elements.kirim;
 
         form.addEventListener('submit', async (peristiwa) => {
-          peristiwa.preventDefault();          // hentikan pengiriman bawaan peramban
+          peristiwa.preventDefault();          // hentikan pengiriman bawaan browser
 
           if (tombol.disabled) return;         // penjaga kedua, kalau-kalau lolos
           tombol.disabled = true;
@@ -2760,7 +2760,7 @@ export const lessons: LessonDraft[] = [
         'Memasang penangan pada `submit` menyelesaikan dua masalah sekaligus tanpa kode tambahan. Peristiwa `submit` dipicu oleh klik tombol **maupun** oleh Enter di dalam kolom teks, sehingga kedua cara pengguna berinteraksi ikut tertangani. Ini juga sesuai dengan aturan frontend project ini yang menganjurkan elemen bawaan, sebab perilaku keyboard dan bantuan teknologi asistif sudah tersedia tanpa dibangun ulang.',
       ),
       p(
-        '`peristiwa.preventDefault()` membatalkan perilaku bawaan peramban, yaitu mengirim formulir ke alamat di atribut `action` lalu memuat halaman baru. Perhatikan ia dipanggil di **baris pertama**, bukan setelah `await`. Kalau ia dipanggil setelah `await`, peramban sudah terlanjur memulai pengirimannya, sebab peluang membatalkan hanya ada selama penangan berjalan secara sinkron.',
+        '`peristiwa.preventDefault()` membatalkan perilaku bawaan browser, yaitu mengirim formulir ke alamat di atribut `action` lalu memuat halaman baru. Perhatikan ia dipanggil di **baris pertama**, bukan setelah `await`. Kalau ia dipanggil setelah `await`, browser sudah terlanjur memulai pengirimannya, sebab peluang membatalkan hanya ada selama penangan berjalan secara sinkron.',
       ),
       p(
         'Blok `finally` mengembalikan tombol ke keadaan aktif apa pun hasilnya. Tanpa itu, satu kegagalan meninggalkan tombol mati selamanya dan pengguna harus memuat ulang halaman. Ini pola yang sama dengan yang dibahas di Bab 3, dan ia berlaku untuk setiap tombol yang dimatikan selama menunggu.',
@@ -2776,12 +2776,12 @@ export const lessons: LessonDraft[] = [
         { caption: 'Argumen ketiga menerima object opsi, bukan hanya boolean.' },
       ),
       p(
-        'Opsi `once` menggantikan pola melepas penangan dari dalam dirinya sendiri, dan itu berguna untuk hal seperti tombol Mulai yang hanya boleh sekali. Opsi `passive` berlaku untuk peristiwa gulir dan sentuhan, dan ia memberi tahu peramban bahwa penangan ini tidak akan membatalkan gulirannya, sehingga peramban boleh menggulir tanpa menunggu penanganmu selesai. Tanpa itu, gulir bisa terasa tersendat pada perangkat sentuh.',
+        'Opsi `once` menggantikan pola melepas penangan dari dalam dirinya sendiri, dan itu berguna untuk hal seperti tombol Mulai yang hanya boleh sekali. Opsi `passive` berlaku untuk peristiwa gulir dan sentuhan, dan ia memberi tahu browser bahwa penangan ini tidak akan membatalkan gulirannya, sehingga browser boleh menggulir tanpa menunggu penanganmu selesai. Tanpa itu, gulir bisa terasa tersendat pada perangkat sentuh.',
       ),
       callout(
         'tip',
         'Nilai kembalian `addEventListener` tidak ada, jadi simpan rujukan fungsinya',
-        'Untuk melepas penangan nanti, kamu perlu memberikan fungsi yang **sama persis** ke `removeEventListener`. Fungsi panah yang ditulis langsung di pemanggilan tidak bisa dilepas, sebab kamu tidak memegang rujukannya. Cara paling mudah menghindari seluruh masalah ini adalah memakai opsi `signal` dari `AbortController`, seperti dibahas di Bab 3.',
+        'Untuk melepas penangan nanti, kamu perlu memberikan fungsi yang **sama persis** ke `removeEventListener`. Arrow function yang ditulis langsung di pemanggilan tidak bisa dilepas, sebab kamu tidak memegang rujukannya. Cara paling mudah menghindari seluruh masalah ini adalah memakai opsi `signal` dari `AbortController`, seperti dibahas di Bab 3.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -2800,7 +2800,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Tanda kurung ikut ditulis, sehingga fungsinya dipanggil terlalu awal.' },
       ),
       p(
-        'Ini kesalahan satu karakter yang menghasilkan dua gejala sekaligus. Isi `tangani` berjalan satu kali saat halaman dimuat, dan sesudahnya kliknya tidak melakukan apa-apa karena yang terpasang adalah nilai kembaliannya yang biasanya `undefined`. Kalau kamu perlu memberikan argumen, bungkus dengan fungsi panah menjadi `() => tangani(id)`, bukan menulis `tangani(id)` langsung.',
+        'Ini kesalahan satu karakter yang menghasilkan dua gejala sekaligus. Isi `tangani` berjalan satu kali saat halaman dimuat, dan sesudahnya kliknya tidak melakukan apa-apa karena yang terpasang adalah nilai kembaliannya yang biasanya `undefined`. Kalau kamu perlu memberikan argumen, bungkus dengan arrow function menjadi `() => tangani(id)`, bukan menulis `tangani(id)` langsung.',
       ),
       code(
         'text',
@@ -2815,7 +2815,7 @@ export const lessons: LessonDraft[] = [
         { caption: '`preventDefault` dipanggil setelah `await`.' },
       ),
       p(
-        'Peluang membatalkan perilaku bawaan hanya ada selama penangan berjalan secara sinkron. Begitu `await` menyerahkan giliran, peramban menyimpulkan penanganmu selesai dan melanjutkan pengiriman formulir. Tidak ada error dan tidak ada peringatan. Panggil `preventDefault` sebagai baris pertama, lalu kerjakan sisanya.',
+        'Peluang membatalkan perilaku bawaan hanya ada selama penangan berjalan secara sinkron. Begitu `await` menyerahkan giliran, browser menyimpulkan penanganmu selesai dan melanjutkan pengiriman formulir. Tidak ada error dan tidak ada peringatan. Panggil `preventDefault` sebagai baris pertama, lalu kerjakan sisanya.',
       ),
       code(
         'text',
@@ -2841,7 +2841,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Fungsi yang diberikan bukan rujukan yang sama dengan yang dipasang.' },
       ),
       p(
-        '`removeEventListener` membandingkan rujukan fungsi, bukan isinya. Fungsi panah yang baru saja kamu tulis adalah object yang berbeda dari yang dipasang dulu, walaupun isinya identik. Karena ia tidak melempar apa pun, kesalahan ini sangat mudah lolos dan gejalanya berupa penangan yang menumpuk seperti pada kasus di atas.',
+        '`removeEventListener` membandingkan rujukan fungsi, bukan isinya. Arrow function yang baru saja kamu tulis adalah object yang berbeda dari yang dipasang dulu, walaupun isinya identik. Karena ia tidak melempar apa pun, kesalahan ini sangat mudah lolos dan gejalanya berupa penangan yang menumpuk seperti pada kasus di atas.',
       ),
       table(
         ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -2849,7 +2849,7 @@ export const lessons: LessonDraft[] = [
           [
             'Penangan berjalan sekali saat halaman dimuat lalu tidak pernah lagi',
             'Tanda kurung ikut ditulis saat memasang',
-            'Berikan nama fungsinya tanpa kurung, atau bungkus dengan fungsi panah',
+            'Berikan nama fungsinya tanpa kurung, atau bungkus dengan arrow function',
           ],
           [
             'Halaman tetap memuat ulang saat formulir dikirim',
@@ -2894,7 +2894,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `event.preventDefault()` untuk semua peristiwa berjaga-jaga',
             'Supaya tidak ada perilaku aneh',
-            'Ia mematikan perilaku bawaan yang mungkin justru dibutuhkan, misalnya menyalin teks atau membuka tautan di tab baru',
+            'Ia mematikan perilaku bawaan yang mungkin justru dibutuhkan, misalnya menyalin teks atau membuka link di tab baru',
           ],
           [
             'Memakai `event.stopPropagation()` untuk memperbaiki penangan yang bentrok',
@@ -2914,7 +2914,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir adalah kesalahan aksesibilitas yang paling sering tanpa disadari. Peristiwa `click` pada elemen `button` bukan hanya tentang tetikus, sebab peramban juga memicunya saat pengguna menekan Enter atau spasi pada tombol yang sedang mendapat fokus. Mengganti `click` dengan `mousedown` atau memasang penangan pada `div` alih-alih `button` sama-sama memutus jalur itu, dan pengguna yang tidak memakai tetikus tidak punya cara memakai fiturmu.',
+        'Baris terakhir adalah kesalahan aksesibilitas yang paling sering tanpa disadari. Peristiwa `click` pada elemen `button` bukan hanya tentang mouse, sebab browser juga memicunya saat pengguna menekan Enter atau spasi pada tombol yang sedang mendapat fokus. Mengganti `click` dengan `mousedown` atau memasang penangan pada `div` alih-alih `button` sama-sama memutus jalur itu, dan pengguna yang tidak memakai mouse tidak punya cara memakai fiturmu.',
       ),
       callout(
         'warning',
@@ -3121,7 +3121,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan bahwa kedua baris itu **masing-masing masuk akal** kalau dibaca sendiri-sendiri. Listener di `document` adalah cara baku menutup dropdown saat pengguna mengeklik di luarnya. `stopPropagation` di kartu mungkin ditambahkan seseorang untuk alasan yang sah — misalnya supaya klik di dalam kartu tidak memicu listener lain. Bencananya lahir dari **kombinasinya**, dan justru itu yang membuat bug ini mahal: gejalanya muncul pada dropdown, sedangkan penyebabnya ada di berkas kartu yang mungkin ditulis orang lain berbulan-bulan sebelumnya. Tidak ada error, tidak ada peringatan, dan pencarian kata "dropdown" tidak akan pernah sampai ke baris penyebabnya. Itulah sebabnya `stopPropagation` layak diperlakukan sebagai keputusan yang perlu alasan tertulis, bukan sebagai perbaikan cepat.',
+        'Perhatikan bahwa kedua baris itu **masing-masing masuk akal** kalau dibaca sendiri-sendiri. Listener di `document` adalah cara baku menutup dropdown saat pengguna mengeklik di luarnya. `stopPropagation` di kartu mungkin ditambahkan seseorang untuk alasan yang sah — misalnya supaya klik di dalam kartu tidak memicu listener lain. Bencananya lahir dari **kombinasinya**, dan justru itu yang membuat bug ini mahal: gejalanya muncul pada dropdown, sedangkan penyebabnya ada di file kartu yang mungkin ditulis orang lain berbulan-bulan sebelumnya. Tidak ada error, tidak ada peringatan, dan pencarian kata "dropdown" tidak akan pernah sampai ke baris penyebabnya. Itulah sebabnya `stopPropagation` layak diperlakukan sebagai keputusan yang perlu alasan tertulis, bukan sebagai perbaikan cepat.',
       ),
       callout(
         'warning',
@@ -3258,7 +3258,7 @@ daftar.addEventListener('click', (e) => {
       callout(
         'info',
         'Tidak semua peristiwa merambat naik',
-        'Peristiwa `focus`, `blur`, `mouseenter`, dan `mouseleave` tidak merambat, sehingga delegasi tidak bekerja untuk keempatnya. Padanan yang merambat tersedia, yaitu `focusin` dan `focusout` untuk fokus, serta `mouseover` dan `mouseout` untuk tetikus. Kalau delegasimu tidak pernah terpanggil, periksa dulu apakah peristiwanya memang merambat.',
+        'Peristiwa `focus`, `blur`, `mouseenter`, dan `mouseleave` tidak merambat, sehingga delegasi tidak bekerja untuk keempatnya. Padanan yang merambat tersedia, yaitu `focusin` dan `focusout` untuk fokus, serta `mouseover` dan `mouseout` untuk mouse. Kalau delegasimu tidak pernah terpanggil, periksa dulu apakah peristiwanya memang merambat.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -3304,7 +3304,7 @@ daftar.addEventListener('click', (e) => {
         { caption: '`stopPropagation` di elemen dalam memutus perambatan.' },
       ),
       p(
-        'Ini penyebab yang sangat sulit ditelusuri, sebab kode yang bermasalah berada di berkas yang berbeda dari kode yang gejalanya terlihat. Sering kali `stopPropagation` itu ditambahkan orang lain untuk memperbaiki masalah lain, misalnya menu yang menutup terlalu cepat. Kalau delegasimu tidak terpanggil untuk sebagian elemen saja, cari `stopPropagation` di antara wadah dan elemen itu.',
+        'Ini penyebab yang sangat sulit ditelusuri, sebab kode yang bermasalah berada di file yang berbeda dari kode yang gejalanya terlihat. Sering kali `stopPropagation` itu ditambahkan orang lain untuk memperbaiki masalah lain, misalnya menu yang menutup terlalu cepat. Kalau delegasimu tidak terpanggil untuk sebagian elemen saja, cari `stopPropagation` di antara wadah dan elemen itu.',
       ),
       code(
         'text',
@@ -3319,7 +3319,7 @@ daftar.addEventListener('click', (e) => {
         { caption: '`currentTarget` menjadi `null` setelah penangan selesai berjalan.' },
       ),
       p(
-        'Peramban mengosongkan `currentTarget` begitu penanganan peristiwa selesai, dan `await` membuat sisa fungsi berjalan setelah itu. Kalau kamu butuh nilainya di bagian asinkron, simpan di baris pertama dengan `const wadahIni = e.currentTarget`. Perilaku yang sama berlaku untuk beberapa properti peristiwa lain, jadi kebiasaan menyalin yang dibutuhkan di awal penangan layak dijadikan aturan.',
+        'Browser mengosongkan `currentTarget` begitu penanganan peristiwa selesai, dan `await` membuat sisa fungsi berjalan setelah itu. Kalau kamu butuh nilainya di bagian asinkron, simpan di baris pertama dengan `const wadahIni = e.currentTarget`. Perilaku yang sama berlaku untuk beberapa properti peristiwa lain, jadi kebiasaan menyalin yang dibutuhkan di awal penangan layak dijadikan aturan.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -3650,10 +3650,10 @@ daftar.addEventListener('click', (e) => {
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Formulir alamat pengiriman punya delapan kolom, yaitu nama penerima, telepon, provinsi, kota, kode pos, alamat lengkap, catatan kurir, dan centang jadikan alamat utama. Kamu membacanya satu per satu dengan `getElementById` lalu `.value`, dan berkasnya menjadi dua puluh baris pembacaan sebelum satu baris logika pun ditulis. Lalu muncul dua bug, yaitu centang yang tidak dicentang terkirim sebagai teks kosong, dan kode pos yang hilang nol di depannya.',
+        'Formulir alamat pengiriman punya delapan kolom, yaitu nama penerima, telepon, provinsi, kota, kode pos, alamat lengkap, catatan kurir, dan centang jadikan alamat utama. Kamu membacanya satu per satu dengan `getElementById` lalu `.value`, dan file-nya menjadi dua puluh baris pembacaan sebelum satu baris logika pun ditulis. Lalu muncul dua bug, yaitu centang yang tidak dicentang terkirim sebagai teks kosong, dan kode pos yang hilang nol di depannya.',
       ),
       p(
-        'Keduanya selesai dengan memakai `FormData`, yaitu API bawaan yang membaca seluruh formulir sekaligus dengan aturan yang sama dengan yang dipakai peramban saat mengirim formulir biasa.',
+        'Keduanya selesai dengan memakai `FormData`, yaitu API bawaan yang membaca seluruh formulir sekaligus dengan aturan yang sama dengan yang dipakai browser saat mengirim formulir biasa.',
       ),
       code(
         'js',
@@ -3709,7 +3709,7 @@ daftar.addEventListener('click', (e) => {
       code(
         'js',
         `
-        // Validasi bawaan peramban, sebelum menulis satu baris validasi sendiri.
+        // Validasi bawaan browser, sebelum menulis satu baris validasi sendiri.
         const kotak = form.elements.telepon;
 
         kotak.setCustomValidity('');                 // bersihkan pesan lama dulu
@@ -3718,18 +3718,18 @@ daftar.addEventListener('click', (e) => {
         }
 
         if (!form.checkValidity()) {
-          form.reportValidity();                     // tampilkan pesan bawaan peramban
+          form.reportValidity();                     // tampilkan pesan bawaan browser
           return;
         }
         `,
         { caption: 'Pesan validasi muncul di tempat yang sudah dikenal pengguna.' },
       ),
       p(
-        'Atribut HTML seperti `required`, `minlength`, `pattern`, dan `type="email"` sudah menyediakan validasi tanpa satu baris JavaScript, lengkap dengan pesan berbahasa Indonesia yang mengikuti bahasa peramban. `setCustomValidity` menambahkan aturan yang tidak bisa dinyatakan atribut. Memanggilnya dengan teks kosong lebih dulu itu wajib, sebab pesan kustom yang tidak dibersihkan membuat kolomnya dianggap tidak sah selamanya.',
+        'Atribut HTML seperti `required`, `minlength`, `pattern`, dan `type="email"` sudah menyediakan validasi tanpa satu baris JavaScript, lengkap dengan pesan berbahasa Indonesia yang mengikuti bahasa browser. `setCustomValidity` menambahkan aturan yang tidak bisa dinyatakan atribut. Memanggilnya dengan teks kosong lebih dulu itu wajib, sebab pesan kustom yang tidak dibersihkan membuat kolomnya dianggap tidak sah selamanya.',
       ),
       callout(
         'danger',
-        'Validasi di peramban adalah kenyamanan, bukan keamanan',
+        'Validasi di browser adalah kenyamanan, bukan keamanan',
         'Seluruh atribut dan pemeriksaan di halaman bisa dilewati siapa pun yang mengirim permintaan langsung ke server. Aturan project ini menyebutnya tegas, yaitu validasi klien hanya untuk pengalaman pengguna dan server wajib memeriksa ulang semuanya. Jangan pernah memakai `pattern` sebagai satu-satunya penjaga bentuk data.',
       ),
 
@@ -3833,7 +3833,7 @@ daftar.addEventListener('click', (e) => {
           [
             'Membaca tiap kolom satu per satu dengan `getElementById`',
             'Jelas terlihat kolom mana yang dibaca',
-            'Dua puluh baris untuk hal yang bisa satu baris, dan setiap kolom baru menuntut satu baris lagi. `FormData` membacanya sekaligus dengan aturan yang sama seperti peramban',
+            'Dua puluh baris untuk hal yang bisa satu baris, dan setiap kolom baru menuntut satu baris lagi. `FormData` membacanya sekaligus dengan aturan yang sama seperti browser',
           ],
           [
             'Menyimpan nomor telepon dan kode pos sebagai angka',
@@ -3843,10 +3843,10 @@ daftar.addEventListener('click', (e) => {
           [
             'Mengganti pesan validasi bawaan dengan pesan sendiri di semua tempat',
             'Supaya seragam dengan desain',
-            'Pesan bawaan sudah diterjemahkan mengikuti bahasa peramban dan sudah dibacakan pembaca layar dengan benar. Ganti hanya kalau memang butuh aturan yang tidak bisa dinyatakan atribut',
+            'Pesan bawaan sudah diterjemahkan mengikuti bahasa browser dan sudah dibacakan pembaca layar dengan benar. Ganti hanya kalau memang butuh aturan yang tidak bisa dinyatakan atribut',
           ],
           [
-            'Menampilkan satu pesan galat umum di atas formulir',
+            'Menampilkan satu pesan error umum di atas formulir',
             'Cukup memberi tahu ada yang salah',
             'Pengguna harus mencari sendiri kolom mana yang bermasalah. Tampilkan pesan di sebelah kolomnya, dan hubungkan dengan `aria-describedby`',
           ],
@@ -3863,12 +3863,12 @@ daftar.addEventListener('click', (e) => {
         ],
       ),
       p(
-        'Baris kelima adalah yang paling sering dikeluhkan pengguna sungguhan, dan ia sepenuhnya bisa dihindari. Kalau pengiriman gagal, biarkan seluruh isi formulir apa adanya lalu tampilkan pesan yang menyebutkan apa yang perlu diperbaiki. Untuk formulir panjang, pertimbangkan menyimpan isinya ke penyimpanan peramban sambil diketik, sehingga tab yang tertutup tidak berarti pekerjaan hilang.',
+        'Baris kelima adalah yang paling sering dikeluhkan pengguna sungguhan, dan ia sepenuhnya bisa dihindari. Kalau pengiriman gagal, biarkan seluruh isi formulir apa adanya lalu tampilkan pesan yang menyebutkan apa yang perlu diperbaiki. Untuk formulir panjang, pertimbangkan menyimpan isinya ke penyimpanan browser sambil diketik, sehingga tab yang tertutup tidak berarti pekerjaan hilang.',
       ),
       callout(
         'tip',
         'Manfaatkan atribut sebelum menulis validasi sendiri',
-        'Atribut `required`, `type="email"`, `minlength`, `maxlength`, `min`, `max`, `step`, `pattern`, dan `inputmode` menutup sebagian besar kebutuhan tanpa satu baris JavaScript. Atribut `autocomplete` juga sering dilupakan, padahal ia yang membuat peramban dan pengelola kata sandi bisa mengisi otomatis. Menulis semuanya di HTML membuat formulirnya tetap berguna bahkan sebelum JavaScript selesai dimuat.',
+        'Atribut `required`, `type="email"`, `minlength`, `maxlength`, `min`, `max`, `step`, `pattern`, dan `inputmode` menutup sebagian besar kebutuhan tanpa satu baris JavaScript. Atribut `autocomplete` juga sering dilupakan, padahal ia yang membuat browser dan pengelola password bisa mengisi otomatis. Menulis semuanya di HTML membuat formulirnya tetap berguna bahkan sebelum JavaScript selesai dimuat.',
       ),
       divider,
       h2('Rangkuman'),
@@ -4492,7 +4492,7 @@ daftar.addEventListener('click', (e) => {
         'Selisih 2147 melawan 4 milidetik itu lebih dari lima ratus kali lipat, dan kedua kolom menghasilkan tampilan yang sama persis. Yang berbeda hanya urutan operasinya. Ini pola yang disebut layout thrashing, dan ia salah satu penyebab pembekuan halaman yang paling sering sekaligus paling mudah diperbaiki.',
       ),
       p(
-        'Mekanismenya bisa dijelaskan langkah demi langkah. Peramban menunda perhitungan tata letak sampai benar-benar dibutuhkan, sehingga menulis gaya berkali-kali hanya memicu satu perhitungan di akhir. Tapi membaca properti seperti `offsetWidth` **membutuhkan** hasil perhitungan itu sekarang juga, sehingga peramban terpaksa menghitung. Kalau kamu menulis lalu membaca lalu menulis lagi, tiap pembacaan memaksa perhitungan ulang atas tulisan sebelumnya.',
+        'Mekanismenya bisa dijelaskan langkah demi langkah. Browser menunda perhitungan tata letak sampai benar-benar dibutuhkan, sehingga menulis gaya berkali-kali hanya memicu satu perhitungan di akhir. Tapi membaca properti seperti `offsetWidth` **membutuhkan** hasil perhitungan itu sekarang juga, sehingga browser terpaksa menghitung. Kalau kamu menulis lalu membaca lalu menulis lagi, tiap pembacaan memaksa perhitungan ulang atas tulisan sebelumnya.',
       ),
       code(
         'text',
@@ -4507,7 +4507,7 @@ daftar.addEventListener('click', (e) => {
         { caption: 'Membaca salah satu dari ini setelah menulis gaya memicu perhitungan ulang.' },
       ),
       p(
-        'Daftar ini layak dikenali, bukan dihafal. Cirinya satu, yaitu semuanya menjawab pertanyaan tentang **posisi atau ukuran nyata** sebuah elemen di layar. Peramban tidak bisa menjawabnya tanpa menghitung tata letak lebih dulu. Perhatikan `getComputedStyle` juga termasuk, dan itu sering mengejutkan karena namanya terdengar seperti sekadar membaca gaya.',
+        'Daftar ini layak dikenali, bukan dihafal. Cirinya satu, yaitu semuanya menjawab pertanyaan tentang **posisi atau ukuran nyata** sebuah elemen di layar. Browser tidak bisa menjawabnya tanpa menghitung tata letak lebih dulu. Perhatikan `getComputedStyle` juga termasuk, dan itu sering mengejutkan karena namanya terdengar seperti sekadar membaca gaya.',
       ),
       code(
         'js',
@@ -4516,7 +4516,7 @@ daftar.addEventListener('click', (e) => {
         // appendChild satu per satu      -> 1 ms
         // DocumentFragment sekali pasang -> 2 ms
 
-        // Menambah node BUKAN operasi mahal di peramban modern.
+        // Menambah node BUKAN operasi mahal di browser modern.
         for (let i = 0; i < 2000; i += 1) {
           const d = document.createElement('div');
           d.textContent = i;
@@ -4526,20 +4526,20 @@ daftar.addEventListener('click', (e) => {
         { caption: 'Nasihat lama tentang `DocumentFragment` sudah tidak berlaku untuk kecepatan.' },
       ),
       p(
-        'Angka ini penting untuk diketahui karena banyak nasihat lama menyebut penambahan node satu per satu sebagai penyebab kelambatan. Pengukuran di Chromium menunjukkan dua ribu penambahan hanya butuh sekitar satu milidetik, dan versi `DocumentFragment` justru dua milidetik. Peramban modern sudah menunda perhitungan tata letak sampai akhir tugas. Yang benar-benar mahal adalah **membaca**, bukan menulis.',
+        'Angka ini penting untuk diketahui karena banyak nasihat lama menyebut penambahan node satu per satu sebagai penyebab kelambatan. Pengukuran di Chromium menunjukkan dua ribu penambahan hanya butuh sekitar satu milidetik, dan versi `DocumentFragment` justru dua milidetik. Browser modern sudah menunda perhitungan tata letak sampai akhir tugas. Yang benar-benar mahal adalah **membaca**, bukan menulis.',
       ),
       p(
-        'Alasan memakai `DocumentFragment` tetap ada, dan alasannya bukan kecepatan. Ia membuat maksudnya lebih jelas, dan ia menghindari keadaan setengah jadi yang sempat terlihat kalau ada kode lain yang kebetulan membaca tata letak di tengah loop. Menyebutnya sebagai pengoptimalan kecepatan sudah tidak jujur untuk peramban hari ini.',
+        'Alasan memakai `DocumentFragment` tetap ada, dan alasannya bukan kecepatan. Ia membuat maksudnya lebih jelas, dan ia menghindari keadaan setengah jadi yang sempat terlihat kalau ada kode lain yang kebetulan membaca tata letak di tengah loop. Menyebutnya sebagai pengoptimalan kecepatan sudah tidak jujur untuk browser hari ini.',
       ),
       callout(
         'tip',
         'Urutan yang menyelesaikan hampir seluruh masalah tata letak',
-        'Kelompokkan pekerjaanmu menjadi dua tahap. Tahap pertama membaca seluruh yang perlu dibaca dan menyimpannya ke array. Tahap kedua menulis semuanya. Selama tidak ada satu pun pembacaan di antara penulisan, peramban hanya menghitung tata letak sekali. Untuk kasus yang lebih rumit, `requestAnimationFrame` bisa dipakai untuk memisahkan kedua tahap ke bingkai yang berbeda.',
+        'Kelompokkan pekerjaanmu menjadi dua tahap. Tahap pertama membaca seluruh yang perlu dibaca dan menyimpannya ke array. Tahap kedua menulis semuanya. Selama tidak ada satu pun pembacaan di antara penulisan, browser hanya menghitung tata letak sekali. Untuk kasus yang lebih rumit, `requestAnimationFrame` bisa dipakai untuk memisahkan kedua tahap ke bingkai yang berbeda.',
       ),
 
       h2('Saat error-nya muncul'),
       p(
-        'Masalah performa hampir tidak pernah melempar error. Yang muncul adalah peringatan peramban dan gejala yang harus kamu kenali sendiri.',
+        'Masalah performa hampir tidak pernah melempar error. Yang muncul adalah peringatan browser dan gejala yang harus kamu kenali sendiri.',
       ),
       code(
         'text',
@@ -4592,7 +4592,7 @@ daftar.addEventListener('click', (e) => {
         { caption: 'Pembacaan tata letak di dalam penangan gulir.' },
       ),
       p(
-        'Peristiwa gulir dipicu sangat sering, bisa puluhan kali per detik, dan tiap pemanggilan di sini memaksa perhitungan tata letak. Ada dua perbaikan yang berpasangan. Pertama, tambahkan opsi `{ passive: true }` supaya peramban tidak perlu menunggu penanganmu sebelum menggulir. Kedua, pindahkan penulisannya ke dalam `requestAnimationFrame` supaya ia terjadi sekali per bingkai, bukan sekali per peristiwa gulir.',
+        'Peristiwa gulir dipicu sangat sering, bisa puluhan kali per detik, dan tiap pemanggilan di sini memaksa perhitungan tata letak. Ada dua perbaikan yang berpasangan. Pertama, tambahkan opsi `{ passive: true }` supaya browser tidak perlu menunggu penanganmu sebelum menggulir. Kedua, pindahkan penulisannya ke dalam `requestAnimationFrame` supaya ia terjadi sekali per bingkai, bukan sekali per peristiwa gulir.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -4640,7 +4640,7 @@ daftar.addEventListener('click', (e) => {
           [
             'Memakai `DocumentFragment` sebagai pengoptimalan kecepatan',
             'Nasihatnya beredar luas',
-            'Untuk peramban modern selisihnya tidak berarti, bahkan bisa sedikit lebih lambat. Pakai untuk kejelasan maksud, bukan untuk kecepatan',
+            'Untuk browser modern selisihnya tidak berarti, bahkan bisa sedikit lebih lambat. Pakai untuk kejelasan maksud, bukan untuk kecepatan',
           ],
           [
             'Mengoptimalkan sebelum mengukur',
@@ -4650,7 +4650,7 @@ daftar.addEventListener('click', (e) => {
           [
             'Memasang penangan gulir tanpa `passive`',
             'Penangannya kan ringan',
-            'Peramban tidak tahu apakah kamu akan memanggil `preventDefault`, jadi ia menunggu penanganmu sebelum menggulir. Guliran terasa tersendat walau penanganmu cepat',
+            'Browser tidak tahu apakah kamu akan memanggil `preventDefault`, jadi ia menunggu penanganmu sebelum menggulir. Guliran terasa tersendat walau penanganmu cepat',
           ],
           [
             'Menganimasikan `width`, `height`, `top`, atau `left`',
@@ -4665,7 +4665,7 @@ daftar.addEventListener('click', (e) => {
         ],
       ),
       p(
-        'Baris kelima punya alasan yang layak dipahami, bukan dihafal. Properti `transform` dan `opacity` bisa diterapkan tanpa mengubah posisi elemen lain, sehingga peramban bisa menyerahkannya ke utas komposisi yang berjalan terpisah dari utas utama. Itulah kenapa animasi berbasis `transform` tetap mulus bahkan saat JavaScript sedang sibuk, sementara animasi berbasis `left` ikut tersendat.',
+        'Baris kelima punya alasan yang layak dipahami, bukan dihafal. Properti `transform` dan `opacity` bisa diterapkan tanpa mengubah posisi elemen lain, sehingga browser bisa menyerahkannya ke utas komposisi yang berjalan terpisah dari utas utama. Itulah kenapa animasi berbasis `transform` tetap mulus bahkan saat JavaScript sedang sibuk, sementara animasi berbasis `left` ikut tersendat.',
       ),
       callout(
         'warning',
@@ -4925,7 +4925,7 @@ daftar.addEventListener('click', (e) => {
         { filename: 'src/katalog/muat-bertahap.js' },
       ),
       p(
-        'Perbedaan mendasar dari penangan gulir adalah siapa yang bekerja. Peramban sudah tahu posisi setiap elemen sebagai bagian dari pekerjaannya sendiri, sehingga memberi tahu kamu saat sesuatu masuk pandangan hampir tidak menambah biaya. Sebaliknya penangan gulir memaksa **kodemu** menghitung posisi puluhan kali per detik, dan tiap perhitungan itu memicu pembacaan tata letak seperti dibahas di Sub-bab 4.11.',
+        'Perbedaan mendasar dari penangan gulir adalah siapa yang bekerja. Browser sudah tahu posisi setiap elemen sebagai bagian dari pekerjaannya sendiri, sehingga memberi tahu kamu saat sesuatu masuk pandangan hampir tidak menambah biaya. Sebaliknya penangan gulir memaksa **kodemu** menghitung posisi puluhan kali per detik, dan tiap perhitungan itu memicu pembacaan tata letak seperti dibahas di Sub-bab 4.11.',
       ),
       p(
         'Opsi `rootMargin` adalah bagian yang membuat pengalaman terasa mulus, dan ia sering dilewatkan. Dengan nilai 400 piksel di bawah, pemuatan dimulai saat penandanya masih empat ratus piksel di luar layar, sehingga data biasanya sudah tiba saat pengguna sampai ke sana. Tanpa itu, pengguna selalu melihat jeda kosong di ujung daftar.',
@@ -4954,12 +4954,12 @@ daftar.addEventListener('click', (e) => {
         'Keluaran itu memperlihatkan sifat penting `MutationObserver`, yaitu ia mengumpulkan perubahan lalu memanggil fungsimu sekali dengan seluruh rekamannya. Dua penambahan menghasilkan satu pemanggilan berisi dua rekaman. Ini mencegah fungsimu terpanggil ratusan kali saat ada perubahan besar, dan sekaligus berarti kamu harus selalu menelusuri arraynya bukan mengasumsikan satu rekaman.',
       ),
       p(
-        'Pemakaian `MutationObserver` yang sah cukup sempit, yaitu bereaksi terhadap perubahan yang dibuat kode di luar kendalimu, misalnya widget pihak ketiga atau editor teks kaya. Kalau kamu sendiri yang mengubah DOM-nya, kamu sudah tahu kapan perubahan itu terjadi dan tidak perlu mengamatinya. Memakainya untuk memantau perubahan yang kamu buat sendiri adalah tanda alur datanya perlu diperbaiki.',
+        'Pemakaian `MutationObserver` yang sah cukup sempit, yaitu bereaksi terhadap perubahan yang dibuat kode di luar kendalimu, misalnya widget pihak ketiga atau editor rich text. Kalau kamu sendiri yang mengubah DOM-nya, kamu sudah tahu kapan perubahan itu terjadi dan tidak perlu mengamatinya. Memakainya untuk memantau perubahan yang kamu buat sendiri adalah tanda alur datanya perlu diperbaiki.',
       ),
       callout(
         'tip',
         'Tiga pengamat untuk tiga pertanyaan yang berbeda',
-        '`IntersectionObserver` menjawab apakah elemen terlihat, dan itu untuk pemuatan bertahap serta gambar malas. `ResizeObserver` menjawab apakah ukuran elemen berubah, dan itu untuk komponen yang harus menyesuaikan diri terhadap lebarnya sendiri bukan lebar layar. `MutationObserver` menjawab apakah isinya berubah, dan itu hanya untuk perubahan dari luar kendalimu.',
+        '`IntersectionObserver` menjawab apakah elemen terlihat, dan itu untuk pemuatan bertahap serta lazy loading gambar. `ResizeObserver` menjawab apakah ukuran elemen berubah, dan itu untuk komponen yang harus menyesuaikan diri terhadap lebarnya sendiri bukan lebar layar. `MutationObserver` menjawab apakah isinya berubah, dan itu hanya untuk perubahan dari luar kendalimu.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -5019,7 +5019,7 @@ daftar.addEventListener('click', (e) => {
         { caption: 'Pengamat yang tidak dihentikan menahan elemennya di memori.' },
       ),
       p(
-        'Pengamat memegang rujukan ke elemen yang diamatinya, sehingga elemen yang sudah dilepas dari halaman tetap tidak bisa dibersihkan. Ini bentuk kebocoran memori yang paling sering di aplikasi satu halaman. Selalu panggil `disconnect` saat bagian yang memasangnya ditutup, dan di React itu berarti di dalam fungsi pembersih `useEffect`.',
+        'Pengamat memegang rujukan ke elemen yang diamatinya, sehingga elemen yang sudah dilepas dari halaman tetap tidak bisa dibersihkan. Ini bentuk kebocoran memori yang paling sering di aplikasi satu halaman. Selalu panggil `disconnect` saat bagian yang memasangnya ditutup, dan di React itu berarti di dalam cleanup function `useEffect`.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -5062,7 +5062,7 @@ daftar.addEventListener('click', (e) => {
           [
             'Memakai penangan gulir untuk mendeteksi elemen yang terlihat',
             'Itu cara yang paling sering ditemui di tutorial lama',
-            'Ia memaksa pembacaan tata letak puluhan kali per detik. `IntersectionObserver` mendapat informasi yang sama dari peramban tanpa biaya itu',
+            'Ia memaksa pembacaan tata letak puluhan kali per detik. `IntersectionObserver` mendapat informasi yang sama dari browser tanpa biaya itu',
           ],
           [
             'Memakai `setInterval` untuk memeriksa apakah sesuatu sudah berubah',
@@ -5092,12 +5092,12 @@ daftar.addEventListener('click', (e) => {
         ],
       ),
       p(
-        'Baris kedua punya alasan tambahan yang sering dilupakan. `setInterval` terus berjalan bahkan saat tab berada di latar belakang, meski peramban memperlambatnya. Untuk perangkat bertenaga baterai itu berarti daya yang terbuang tanpa hasil apa pun. Pengamat hanya bekerja saat memang ada yang berubah, dan itu perbedaan yang nyata bagi pengguna ponsel.',
+        'Baris kedua punya alasan tambahan yang sering dilupakan. `setInterval` terus berjalan bahkan saat tab berada di latar belakang, meski browser memperlambatnya. Untuk perangkat bertenaga baterai itu berarti daya yang terbuang tanpa hasil apa pun. Pengamat hanya bekerja saat memang ada yang berubah, dan itu perbedaan yang nyata bagi pengguna ponsel.',
       ),
       callout(
         'info',
-        'Gambar malas sudah tersedia tanpa JavaScript sama sekali',
-        'Atribut `loading="lazy"` pada `img` dan `iframe` sudah didukung seluruh peramban modern, dan ia menunda pengunduhan sampai elemennya mendekati pandangan. Untuk kasus itu, kamu tidak perlu `IntersectionObserver` sama sekali. Sisakan pengamat untuk hal yang memang tidak punya padanan bawaan, seperti pemuatan data bertahap.',
+        'Lazy loading gambar sudah tersedia tanpa JavaScript sama sekali',
+        'Atribut `loading="lazy"` pada `img` dan `iframe` sudah didukung seluruh browser modern, dan ia menunda pengunduhan sampai elemennya mendekati pandangan. Untuk kasus itu, kamu tidak perlu `IntersectionObserver` sama sekali. Sisakan pengamat untuk hal yang memang tidak punya padanan bawaan, seperti pemuatan data bertahap.',
       ),
       divider,
       h2('Rangkuman'),
@@ -5275,7 +5275,7 @@ daftar.addEventListener('click', (e) => {
         `,
       ),
       p(
-        'Inti arsitekturnya ada pada satu kalimat. **`daftar` adalah source of truth, dan layar hanya cerminannya.** Tidak ada satu pun tempat di berkas ini yang mengubah DOM secara langsung untuk mencerminkan perubahan, karena semuanya mengubah data lalu memanggil `render()`, dan `render()` membangun ulang tampilannya dari nol. Itulah cara paling sederhana menjamin layar tidak pernah berbeda dari data. Perhatikan objek `el` di atas, yang semua `querySelector`-nya terjadi **sekali** di awal, bukan berulang di dalam tiap fungsi. Di dalam `render`, `replaceChildren()` mengosongkan daftar lebih dulu, lalu isinya dirakit di `DocumentFragment` dan disisipkan sekali, mengikuti pola batching dari sub-bab performa. Ringkasannya dihitung ulang dari `daftar` setiap kali, bukan disimpan sebagai angka tersendiri yang bisa basi. Dan `simpanKePenyimpanan` dipanggil di ujung `render`, sehingga tidak ada satu pun jalur perubahan yang bisa lupa menyimpan.',
+        'Inti arsitekturnya ada pada satu kalimat. **`daftar` adalah source of truth, dan layar hanya cerminannya.** Tidak ada satu pun tempat di file ini yang mengubah DOM secara langsung untuk mencerminkan perubahan, karena semuanya mengubah data lalu memanggil `render()`, dan `render()` membangun ulang tampilannya dari nol. Itulah cara paling sederhana menjamin layar tidak pernah berbeda dari data. Perhatikan objek `el` di atas, yang semua `querySelector`-nya terjadi **sekali** di awal, bukan berulang di dalam tiap fungsi. Di dalam `render`, `replaceChildren()` mengosongkan daftar lebih dulu, lalu isinya dirakit di `DocumentFragment` dan disisipkan sekali, mengikuti pola batching dari sub-bab performa. Ringkasannya dihitung ulang dari `daftar` setiap kali, bukan disimpan sebagai angka tersendiri yang bisa basi. Dan `simpanKePenyimpanan` dipanggil di ujung `render`, sehingga tidak ada satu pun jalur perubahan yang bisa lupa menyimpan.',
       ),
       callout(
         'info',
@@ -5360,7 +5360,7 @@ daftar.addEventListener('click', (e) => {
         `,
       ),
       p(
-        "Perhatikan komentar di dalam `catch`, karena ia menjelaskan pembagian tugas yang menjadi inti seluruh praktik ini. **Aturan validasi tinggal di `todo.js`, bukan di sini.** `buatTugas` yang menolak judul kosong dengan `throw`, dan berkas antarmuka ini hanya menangkap lalu menampilkannya. Keuntungannya, aturan yang sama tetap berlaku dari mana pun tugas dibuat, termasuk dari console, dan menambah aturan baru cukup di satu tempat. Beberapa detail kecil ikut menentukan rasanya. `el.error.textContent = ''` di baris kedua **membersihkan error lama** sebelum mencoba lagi, karena pesan yang tertinggal dari percobaan sebelumnya lebih membingungkan daripada tidak ada pesan sama sekali. Lalu `el.input.value = ''` dan `el.input.focus()` hanya dijalankan **setelah** penambahan berhasil. Perhatikan keduanya ada di dalam `try`, sehingga pada kasus gagal apa yang diketik pengguna tidak ikut terhapus.",
+        "Perhatikan komentar di dalam `catch`, karena ia menjelaskan pembagian tugas yang menjadi inti seluruh praktik ini. **Aturan validasi tinggal di `todo.js`, bukan di sini.** `buatTugas` yang menolak judul kosong dengan `throw`, dan file antarmuka ini hanya menangkap lalu menampilkannya. Keuntungannya, aturan yang sama tetap berlaku dari mana pun tugas dibuat, termasuk dari console, dan menambah aturan baru cukup di satu tempat. Beberapa detail kecil ikut menentukan rasanya. `el.error.textContent = ''` di baris kedua **membersihkan error lama** sebelum mencoba lagi, karena pesan yang tertinggal dari percobaan sebelumnya lebih membingungkan daripada tidak ada pesan sama sekali. Lalu `el.input.value = ''` dan `el.input.focus()` hanya dijalankan **setelah** penambahan berhasil. Perhatikan keduanya ada di dalam `try`, sehingga pada kasus gagal apa yang diketik pengguna tidak ikut terhapus.",
       ),
 
       h2('6. Filter dengan status yang terbaca teknologi bantu'),
@@ -5432,7 +5432,7 @@ daftar.addEventListener('click', (e) => {
         'frontend-basic/manipulasi-dom/praktik',
         'Checklist praktik 4.13',
         'Modul `todo.js` dari Bab 1 dipakai tanpa diubah satu baris pun',
-        'Tidak ada satu pun `innerHTML` di seluruh berkas',
+        'Tidak ada satu pun `innerHTML` di seluruh file',
         'Hanya ada satu listener untuk seluruh daftar (event delegation)',
         'Dua empty state dibedakan: belum ada tugas vs tidak cocok saringan',
         'Judul kosong ditolak, pesannya muncul di `role="alert"`, fokus kembali ke input',
@@ -5526,7 +5526,7 @@ daftar.addEventListener('click', (e) => {
         'Fungsi `sinkronkan` inilah jawaban atas keluhan pertama. Ia tidak pernah menyentuh baris yang tidak berubah, sehingga fokus keyboard, posisi gulir, dan animasi yang sedang berjalan semuanya bertahan. `Map` yang memetakan id ke elemennya adalah yang memungkinkan itu, sebab tanpa peta itu kamu harus mencari elemennya di DOM setiap kali dan tidak punya cara tahu mana yang sudah ada.',
       ),
       p(
-        'Pemeriksaan `if (judulEl.textContent !== tugas.judul)` sebelum menulis terlihat berlebihan dan ia punya alasan nyata. Menulis ke `textContent` selalu membatalkan pilihan teks yang sedang disorot pengguna, bahkan kalau nilainya sama persis. Memeriksa dulu membuat penulisan hanya terjadi saat memang perlu. Ini pola perbandingan sebelum menulis yang juga dipakai kerangka kerja modern di balik layar.',
+        'Pemeriksaan `if (judulEl.textContent !== tugas.judul)` sebelum menulis terlihat berlebihan dan ia punya alasan nyata. Menulis ke `textContent` selalu membatalkan pilihan teks yang sedang disorot pengguna, bahkan kalau nilainya sama persis. Memeriksa dulu membuat penulisan hanya terjadi saat memang perlu. Ini pola perbandingan sebelum menulis yang juga dipakai framework modern di balik layar.',
       ),
       p(
         'Keluhan kedua selesai di baris `textContent = tugas.judul`. Judul yang berisi tanda kurung sudut tampil sebagai teks apa adanya, dan tidak ada satu pun yang diurai sebagai HTML. Keluhan ketiga selesai di HTML-nya, yaitu tombol hapus memakai elemen `button` sungguhan sehingga Enter dan spasi bekerja tanpa satu baris kode tambahan.',
@@ -5684,7 +5684,7 @@ daftar.addEventListener('click', (e) => {
           [
             'Menggambar ulang seluruh daftar dengan `innerHTML` tiap ada perubahan',
             'Paling sederhana dan hasilnya selalu benar',
-            'Fokus keyboard hilang, posisi gulir melompat, teks yang sedang disorot batal, dan penangan peristiwa yang terpasang langsung ikut lenyap',
+            'Fokus keyboard hilang, posisi gulir melompat, teks yang sedang disorot batal, dan event handler yang terpasang langsung ikut lenyap',
           ],
           [
             'Memakai indeks array sebagai penanda baris',
@@ -5702,7 +5702,7 @@ daftar.addEventListener('click', (e) => {
             'Membaca keadaan berarti membaca layar, dan keduanya bisa menyimpang. Simpan di JavaScript, dan biarkan DOM menjadi hasilnya',
           ],
           [
-            'Menyimpan ke penyimpanan peramban pada tiap ketikan',
+            'Menyimpan ke penyimpanan browser pada tiap ketikan',
             'Supaya tidak ada yang hilang',
             'Menulis ke penyimpanan itu sinkron dan menahan tampilan. Tunda dengan debounce dari Bab 1',
           ],
@@ -5714,7 +5714,7 @@ daftar.addEventListener('click', (e) => {
         ],
       ),
       p(
-        'Baris pertama layak ditegaskan sebagai penutup bab, sebab ia keputusan yang menentukan seluruh sisanya. Menggambar ulang semuanya memang selalu menghasilkan tampilan yang benar, dan itulah yang membuatnya menggoda. Yang hilang adalah segala hal yang tidak tersimpan di data, yaitu fokus, posisi gulir, pilihan teks, dan keadaan animasi. Kerangka kerja modern ada justru untuk memberi kemudahan menggambar ulang tanpa kehilangan itu semua, dan Bab 5 mulai membahasnya.',
+        'Baris pertama layak ditegaskan sebagai penutup bab, sebab ia keputusan yang menentukan seluruh sisanya. Menggambar ulang semuanya memang selalu menghasilkan tampilan yang benar, dan itulah yang membuatnya menggoda. Yang hilang adalah segala hal yang tidak tersimpan di data, yaitu fokus, posisi gulir, pilihan teks, dan keadaan animasi. Framework modern ada justru untuk memberi kemudahan menggambar ulang tanpa kehilangan itu semua, dan Bab 5 mulai membahasnya.',
       ),
       callout(
         'info',

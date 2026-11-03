@@ -15,7 +15,7 @@ import {
 import { type LessonDraft, written } from '@/lib/curriculum/authoring';
 
 /**
- * Backend Basic — Chapter 2, all twelve lessons.
+ * Backend Basic — Chapter 3, all twelve lessons.
  *
  * SQL is taught before any framework on purpose. An ORM hides the query but never the cost, and a
  * reader who meets `JOIN` for the first time through Eloquent or Prisma will not be able to tell a
@@ -27,12 +27,12 @@ import { type LessonDraft, written } from '@/lib/curriculum/authoring';
 export const lessons: LessonDraft[] = [
   written(
     'kenapa-database',
-    'Kenapa Database, Bukan Berkas Biasa',
+    'Kenapa Database, Bukan File Biasa',
     14,
     'Empat masalah yang muncul begitu data disimpan sendiri.',
     [
       p(
-        'Menyimpan data ke berkas JSON terasa cukup — sampai ada pengguna kedua. Empat masalah berikut muncul berurutan, dan database relasional dibangun persis untuk menyelesaikannya.',
+        'Menyimpan data ke file JSON terasa cukup — sampai ada pengguna kedua. Empat masalah berikut muncul berurutan, dan database relasional dibangun persis untuk menyelesaikannya.',
       ),
 
       terms(
@@ -44,7 +44,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'concurrency (permintaan bersamaan)',
           meaning:
-            'Dua atau lebih permintaan berjalan pada waktu yang sama. Di server ini **keadaan normal**, bukan kemungkinan kecil. Contoh di bawah menunjukkan akibatnya pada berkas biasa: satu catatan hilang tanpa error apa pun.',
+            'Dua atau lebih permintaan berjalan pada waktu yang sama. Di server ini **keadaan normal**, bukan kemungkinan kecil. Contoh di bawah menunjukkan akibatnya pada file biasa: satu catatan hilang tanpa error apa pun.',
         },
         {
           term: 'lost update',
@@ -74,7 +74,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'FOREIGN KEY',
           meaning:
-            'Constraint yang memastikan sebuah nilai benar-benar menunjuk baris yang ada di tabel lain. Ia yang membuat `penulisId: 999` ditolak kalau pengguna 999 tidak ada — masalah yang mustahil dijaga oleh berkas JSON.',
+            'Constraint yang memastikan sebuah nilai benar-benar menunjuk baris yang ada di tabel lain. Ia yang membuat `penulisId: 999` ditolak kalau pengguna 999 tidak ada — masalah yang mustahil dijaga oleh file JSON.',
         },
         {
           term: 'transaksi',
@@ -101,7 +101,7 @@ export const lessons: LessonDraft[] = [
       code(
         'js',
         `
-        // Harus membaca SELURUH berkas, walau hanya butuh satu baris.
+        // Harus membaca SELURUH file, walau hanya butuh satu baris.
         const semua = JSON.parse(fs.readFileSync('data.json'));   // 500 MB masuk ke memori
         const satu = semua.find((c) => c.id === 42);
         `,
@@ -140,12 +140,12 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Transaksi database membuat kedua langkah itu berhasil bersama atau gagal bersama — dibahas di sub-bab 2.10.',
+        'Transaksi database membuat kedua langkah itu berhasil bersama atau gagal bersama — dibahas di sub-bab 3.10.',
       ),
 
-      h2('Kapan berkas biasa memang cukup'),
+      h2('Kapan file biasa memang cukup'),
       table(
-        ['Cukup berkas', 'Butuh database'],
+        ['Cukup file', 'Butuh database'],
         [
           ['Konfigurasi yang dibaca saat boot', 'Data yang ditulis banyak pengguna'],
           ['Data statis yang jarang berubah', 'Data yang perlu dicari dan disaring'],
@@ -160,7 +160,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Alasan memakai database paling mudah dibuktikan pada satu situasi yang mustahil ditangani berkas biasa, yaitu **dua penulis pada saat yang sama**. Berikut ukuran sungguhannya, dijalankan pada PostgreSQL 16.15 dengan dua proses yang berjalan bersamaan mengurangi saldo yang sama.',
+        'Alasan memakai database paling mudah dibuktikan pada satu situasi yang mustahil ditangani file biasa, yaitu **dua penulis pada saat yang sama**. Berikut ukuran sungguhannya, dijalankan pada PostgreSQL 16.15 dengan dua proses yang berjalan bersamaan mengurangi saldo yang sama.',
       ),
       code(
         'text',
@@ -192,7 +192,7 @@ export const lessons: LessonDraft[] = [
         'Kejadian ini punya nama, yaitu **lost update**, dan ia tidak menghasilkan error apa pun. Yang tersisa hanya angka yang salah, dan pada sistem keuangan atau stok barang, angka yang salah itu ditemukan berminggu-minggu kemudian ketika ada yang menghitung ulang secara manual.',
       ),
       table(
-        ['Kebutuhan', 'Berkas biasa', 'Database'],
+        ['Kebutuhan', 'File biasa', 'Database'],
         [
           [
             'Dua penulis pada waktu yang sama',
@@ -201,7 +201,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Mencari satu baris di antara ratusan ribu',
-            'Seluruh berkas harus dibaca',
+            'Seluruh file harus dibaca',
             'Diukur, index membuatnya 0,05 milidetik alih-alih 10 milidetik',
           ],
           [
@@ -281,7 +281,7 @@ export const lessons: LessonDraft[] = [
             'Diukur, dua proses bersamaan membuat satu pengurangan hilang. Pakai `SET kolom = kolom - n`',
           ],
           [
-            'Menyimpan data di berkas JSON karena datanya sedikit',
+            'Menyimpan data di file JSON karena datanya sedikit',
             'Belum butuh database',
             'Diukur, dua penulis bersamaan saling menimpa. Batasnya bukan jumlah data melainkan jumlah penulis',
           ],
@@ -780,7 +780,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'ID berurutan bukan celah keamanan, tapi ia memperbesarnya',
-        'ID yang bisa ditebak hanya berbahaya kalau otorisasinya bocor, dan itulah yang disebut IDOR (sub-bab 5.7). Memakai UUID **tidak** menggantikan pemeriksaan kepemilikan, karena ia hanya membuat penyerang tidak bisa menjelajah data dengan menaikkan angka. Perbaikan sebenarnya tetap sama, yaitu setiap query di-scope ke pemiliknya.',
+        'ID yang bisa ditebak hanya berbahaya kalau otorisasinya bocor, dan itulah yang disebut IDOR (sub-bab 6.7). Memakai UUID **tidak** menggantikan pemeriksaan kepemilikan, karena ia hanya membuat penyerang tidak bisa menjelajah data dengan menaikkan angka. Perbaikan sebenarnya tetap sama, yaitu setiap query di-scope ke pemiliknya.',
       ),
 
       h2('Foreign key'),
@@ -1546,7 +1546,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'baca-lalu-tulis',
           meaning:
-            'Pola `SELECT` nilai, hitung di aplikasi, lalu `UPDATE`. Ia **rawan balapan**: dua permintaan bersamaan sama-sama membaca `10`, sama-sama menulis `9`, dan satu penjualan hilang tanpa error apa pun.',
+            'Pola `SELECT` nilai, hitung di aplikasi, lalu `UPDATE`. Ia **rawan race condition**: dua permintaan bersamaan sama-sama membaca `10`, sama-sama menulis `9`, dan satu penjualan hilang tanpa error apa pun.',
         },
         {
           term: 'perhitungan di dalam query',
@@ -1648,7 +1648,7 @@ export const lessons: LessonDraft[] = [
       h2('Update yang bergantung pada nilai sekarang'),
       compare(
         {
-          title: 'Rawan balapan',
+          title: 'Rawan race condition',
           lang: 'text',
           code: `
           1. SELECT stok FROM produk
@@ -2124,7 +2124,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Bandingkan baris terakhir kedua kolom, karena yang berpindah hanyalah `c.diarsipkan = FALSE`, dari `WHERE` ke `AND` di dalam `ON`. Sebabnya ada pada **urutan kerja** database, sebab `JOIN` dikerjakan lebih dulu dan `WHERE` menyaring hasilnya belakangan. Pada kolom kiri, `LEFT JOIN` memang sudah menghasilkan baris Citra dengan seluruh kolom kanan bernilai `NULL`, lalu `WHERE` datang dan menguji `NULL = FALSE`. Sesuai aturan `NULL` yang kamu pelajari di sub-bab 2.2, perbandingan itu tidak menghasilkan benar, jadi baris Citra dibuang. `LEFT JOIN`-nya berubah menjadi `INNER JOIN` tanpa satu pun peringatan.',
+        'Bandingkan baris terakhir kedua kolom, karena yang berpindah hanyalah `c.diarsipkan = FALSE`, dari `WHERE` ke `AND` di dalam `ON`. Sebabnya ada pada **urutan kerja** database, sebab `JOIN` dikerjakan lebih dulu dan `WHERE` menyaring hasilnya belakangan. Pada kolom kiri, `LEFT JOIN` memang sudah menghasilkan baris Citra dengan seluruh kolom kanan bernilai `NULL`, lalu `WHERE` datang dan menguji `NULL = FALSE`. Sesuai aturan `NULL` yang kamu pelajari di sub-bab 3.2, perbandingan itu tidak menghasilkan benar, jadi baris Citra dibuang. `LEFT JOIN`-nya berubah menjadi `INNER JOIN` tanpa satu pun peringatan.',
       ),
       p(
         'Kolom kanan menaruh syarat itu di `ON`, sehingga ia menjadi bagian dari **aturan pencocokan**, bukan penyaring hasil akhir: catatan yang diarsipkan dianggap bukan pasangan yang sah, dan pengguna tanpa pasangan tetap keluar dengan `NULL` seperti janji `LEFT JOIN`. Pegang aturan praktisnya — syarat tentang tabel **kiri** boleh di `WHERE`, syarat tentang tabel **kanan** harus di `ON`. Satu-satunya pengecualian adalah `WHERE c.id IS NULL`, yang memang sengaja dipakai untuk mencari baris yang tidak punya pasangan.',
@@ -2172,7 +2172,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'N+1 adalah masalah performa paling umum di aplikasi backend, dan ORM membuatnya sangat mudah terjadi tanpa disadari — dibahas lagi di Bab 4.9 (Eloquent) karena di sanalah ia paling sering muncul.',
+        'N+1 adalah masalah performa paling umum di aplikasi backend, dan ORM membuatnya sangat mudah terjadi tanpa disadari — dibahas lagi di Bab 5.9 (Eloquent) karena di sanalah ia paling sering muncul.',
       ),
       h2('Studi kasus di project nyata'),
       p(
@@ -3277,7 +3277,7 @@ export const lessons: LessonDraft[] = [
         'Banyak-ke-banyak tidak bisa diwakili satu kolom di sisi mana pun, karena satu catatan punya banyak tag dan satu tag dipakai banyak catatan. Karena itu hubungannya sendiri yang menjadi tabel. `catatan_tag` tidak menyimpan apa pun selain sepasang rujukan, dan satu barisnya berarti "catatan ini memakai tag itu". `PRIMARY KEY (catatan_id, tag_id)` menjamin pasangan yang sama tidak bisa masuk dua kali, jadi kamu tidak perlu memeriksa duplikat di kode.',
       ),
       p(
-        'Baris `CREATE INDEX` terakhir menutup celah yang mudah terlewat, dan alasannya adalah aturan "kolom paling kiri" dari sub-bab 2.3. Primary key gabungan tadi sudah membuat index atas `(catatan_id, tag_id)`, sehingga pertanyaan "tag apa saja milik catatan 42" terlayani. Pertanyaan sebaliknya, yaitu "catatan apa saja yang bertag react", memakai `tag_id` sendirian yang merupakan kolom kedua, jadi index itu tidak bisa dipakai. Karena tabel pivot hampir selalu ditanya dari **dua arah**, sediakan index untuk arah keduanya sejak awal.',
+        'Baris `CREATE INDEX` terakhir menutup celah yang mudah terlewat, dan alasannya adalah aturan "kolom paling kiri" dari sub-bab 3.3. Primary key gabungan tadi sudah membuat index atas `(catatan_id, tag_id)`, sehingga pertanyaan "tag apa saja milik catatan 42" terlayani. Pertanyaan sebaliknya, yaitu "catatan apa saja yang bertag react", memakai `tag_id` sendirian yang merupakan kolom kedua, jadi index itu tidak bisa dipakai. Karena tabel pivot hampir selalu ditanya dari **dua arah**, sediakan index untuk arah keduanya sejak awal.',
       ),
       code(
         'sql',
@@ -4016,7 +4016,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'escaping manual',
           meaning:
-            'Mencoba membersihkan input sendiri dengan mengganti karakter berbahaya. **Selalu gagal** cepat atau lambat: ada kasus tepi pada encoding, Unicode, dan multibyte yang tidak kamu duga. Ini bukan alternatif prepared statement.',
+            'Mencoba membersihkan input sendiri dengan mengganti karakter berbahaya. **Selalu gagal** cepat atau lambat: ada edge case pada encoding, Unicode, dan multibyte yang tidak kamu duga. Ini bukan alternatif prepared statement.',
         },
         {
           term: 'blocklist',
@@ -4110,7 +4110,7 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Escape karakter sendiri',
-            'Selalu ada kasus tepi yang terlewat: encoding, Unicode, multibyte',
+            'Selalu ada edge case yang terlewat: encoding, Unicode, multibyte',
           ],
           [
             'Blocklist kata seperti `DROP`',
@@ -4249,14 +4249,16 @@ export const lessons: LessonDraft[] = [
 
            id |      email      |  peran
            ---+-----------------+---------
-            1 | rina@contoh.id  | $2b$abc     <-- hash sandi, di kolom "peran"
+            1 | rina@contoh.id  | $2b$abc     <-- hash password, di kolom "peran"
             2 | admin@contoh.id | $2b$xyz
           (2 rows)
         `,
-        { caption: 'Dijalankan sungguhan. Kolom peran kini berisi hash sandi seluruh pengguna.' },
+        {
+          caption: 'Dijalankan sungguhan. Kolom peran kini berisi hash password seluruh pengguna.',
+        },
       ),
       p(
-        'Penyerang tidak perlu akses ke basis data, tidak perlu kata sandi, dan tidak perlu satu pun kerentanan lain. Ia hanya memakai satu kotak isian yang memang disediakan untuknya, lalu membaca kolom mana pun dari tabel mana pun yang bisa dijangkau akun database aplikasimu. Tanda `--` di akhir mematikan sisa query aslinya sehingga tanda kutip yang menggantung tidak menghasilkan error.',
+        'Penyerang tidak perlu akses ke basis data, tidak perlu password, dan tidak perlu satu pun kerentanan lain. Ia hanya memakai satu kotak isian yang memang disediakan untuknya, lalu membaca kolom mana pun dari tabel mana pun yang bisa dijangkau akun database aplikasimu. Tanda `--` di akhir mematikan sisa query aslinya sehingga tanda kutip yang menggantung tidak menghasilkan error.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -4480,7 +4482,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'migrasi',
           meaning:
-            'Berkas SQL bernomor yang berisi perubahan skema, dijalankan berurutan. Nama `001_skema_blog.sql` bukan gaya penulisan: urutan itu yang membuat skema di laptopmu dan di produksi bisa dipastikan sama.',
+            'File SQL bernomor yang berisi perubahan skema, dijalankan berurutan. Nama `001_skema_blog.sql` bukan gaya penulisan: urutan itu yang membuat skema di laptopmu dan di produksi bisa dipastikan sama.',
         },
         {
           term: 'pemecah seri pada ORDER BY',
@@ -4672,7 +4674,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Perhatikan `AND penulis_id = 7`',
-        'Ini bukan sekadar kehati-hatian. Tanpa syarat itu, siapa pun yang tahu id artikel bisa menerbitkan tulisan orang lain — itulah IDOR (sub-bab 5.7). Menyembunyikan tombolnya di antarmuka **bukan** kontrol akses; pemeriksaannya harus ada di query yang benar-benar mengubah data.',
+        'Ini bukan sekadar kehati-hatian. Tanpa syarat itu, siapa pun yang tahu id artikel bisa menerbitkan tulisan orang lain — itulah IDOR (sub-bab 6.7). Menyembunyikan tombolnya di antarmuka **bukan** kontrol akses; pemeriksaannya harus ada di query yang benar-benar mengubah data.',
       ),
 
       h2('Pertanyaan rancangan'),

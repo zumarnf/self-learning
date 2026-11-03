@@ -47,7 +47,7 @@ export const exercises: Exercise[] = [
         {
           term: 'for loop',
           meaning:
-            'Perintah untuk mengulang sebuah blok kode. Bentuknya `for (awal; syarat; perubahan)`. Bagian awal dijalankan sekali, lalu selama syaratnya benar badan loop dijalankan, dan setelah tiap putaran bagian perubahan dijalankan. Contohnya `for (let i = 1; i <= 3; i++)` menghasilkan `i` bernilai 1, 2, lalu 3.',
+            'Perintah untuk mengulang sebuah blok kode. Bentuknya `for (awal; syarat; perubahan)`. Bagian awal dijalankan sekali, lalu selama syaratnya benar isi loop dijalankan, dan setelah tiap putaran bagian perubahan dijalankan. Contohnya `for (let i = 1; i <= 3; i++)` menghasilkan `i` bernilai 1, 2, lalu 3.',
         },
         {
           term: 'i--',
@@ -72,7 +72,7 @@ export const exercises: Exercise[] = [
     hints: [
       '`for` loop tidak harus menghitung naik. Bagian ketiganya boleh mengurangi nilai.',
       'Mulai dari angka 5, lalu berhenti begitu nilainya sudah di bawah 1.',
-      'Kerangkanya `for (let i = 5; i >= 1; i--)`. Tinggal isi badannya dengan `console.log(i)`.',
+      'Kerangkanya `for (let i = 5; i >= 1; i--)`. Tinggal isi isinya dengan `console.log(i)`.',
     ],
     solution: {
       code: `
@@ -84,7 +84,7 @@ export const exercises: Exercise[] = [
       steps: [
         '`let i = 5` menyiapkan penghitung dengan nilai awal 5. Bagian ini hanya dijalankan sekali di awal.',
         '`i >= 1` adalah syaratnya. Sebelum tiap putaran, JavaScript memeriksa apakah `i` masih lebih besar atau sama dengan 1. Kalau tidak, loop berhenti.',
-        'Di dalam badan loop, `console.log(i)` mencetak nilai `i` saat itu.',
+        'Di dalam isi loop, `console.log(i)` mencetak nilai `i` saat itu.',
         '`i--` dijalankan setelah tiap putaran, sehingga `i` bergerak dari 5 ke 4, 3, 2, 1, lalu menjadi 0. Saat bernilai 0 syaratnya salah, dan loop selesai.',
       ],
       explanation:
@@ -382,7 +382,7 @@ export const exercises: Exercise[] = [
       `,
       steps: [
         '`daftar.map(...)` menelusuri setiap pengguna dan membuat satu objek baru untuk masing-masing.',
-        'Tanda kurung di sekitar `({ ... })` diperlukan supaya JavaScript membacanya sebagai objek, bukan sebagai badan fungsi.',
+        'Tanda kurung di sekitar `({ ... })` diperlukan supaya JavaScript membacanya sebagai objek, bukan sebagai isi fungsi.',
         '`id: u.id` menyalin id apa adanya.',
         '`nama` dibuat dari template literal yang menyisipkan nama depan, satu spasi, lalu nama belakang.',
         'Karena key ditulis satu per satu, kolom lain seperti `email` otomatis tertinggal.',

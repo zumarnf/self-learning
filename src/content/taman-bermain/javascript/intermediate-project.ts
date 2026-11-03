@@ -21,7 +21,7 @@ export const exercises: Exercise[] = [
     source: { category: 'frontend-basic', chapter: 'ajax-web-api' },
     brief: {
       situation:
-        'Pengguna mengatur filter di halaman produk, misalnya mencari "kursi&meja", memilih halaman 2, dan membiarkan kategori kosong. Ia ingin mengirim tautan halaman itu ke temannya, lengkap dengan filternya. Supaya bisa, keadaan filter harus disimpan di URL dalam bentuk query string seperti `?cari=kursi%26meja&halaman=2`.',
+        'Pengguna mengatur filter di halaman produk, misalnya mencari "kursi&meja", memilih halaman 2, dan membiarkan kategori kosong. Ia ingin mengirim link halaman itu ke temannya, lengkap dengan filternya. Supaya bisa, keadaan filter harus disimpan di URL dalam bentuk query string seperti `?cari=kursi%26meja&halaman=2`.',
       tasks: [
         'Buat fungsi bernama `bangunQueryString` yang menerima satu objek filter.',
         'Kembalikan string berisi pasangan `key=nilai` yang dipisahkan tanda `&`, tanpa tanda `?` di depan.',
@@ -193,11 +193,11 @@ export const exercises: Exercise[] = [
     topic: 'frontend-nyata',
     level: 'intermediate',
     realWorldUse:
-      'Pasangan dari soal sebelumnya. Saat halaman dibuka dari URL yang dibagikan, filternya harus dipulihkan dari alamat itu. Kalau tidak, tautan yang dibagikan malah membuka tabel kosong.',
+      'Pasangan dari soal sebelumnya. Saat halaman dibuka dari URL yang dibagikan, filternya harus dipulihkan dari alamat itu. Kalau tidak, link yang dibagikan malah membuka tabel kosong.',
     source: { category: 'frontend-basic', chapter: 'ajax-web-api' },
     brief: {
       situation:
-        'Temanmu membuka tautan `toko.id/produk?cari=kursi%26meja&halaman=2` yang kamu kirim. Halaman produk harus langsung menampilkan hasil pencarian "kursi&meja" di halaman 2, bukan halaman awal yang kosong. Artinya, saat halaman dimuat, query string di URL harus dibaca kembali menjadi objek filter.',
+        'Temanmu membuka link `toko.id/produk?cari=kursi%26meja&halaman=2` yang kamu kirim. Halaman produk harus langsung menampilkan hasil pencarian "kursi&meja" di halaman 2, bukan halaman awal yang kosong. Artinya, saat halaman dimuat, query string di URL harus dibaca kembali menjadi objek filter.',
       tasks: [
         'Buat fungsi bernama `uraiQueryString` yang menerima satu string query string.',
         'Kembalikan objek biasa berisi setiap pasangan key dan nilai.',

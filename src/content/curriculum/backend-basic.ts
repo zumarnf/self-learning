@@ -3,13 +3,139 @@ import { lessons as lessonsAuth } from './backend-basic/auth/lessons';
 import { lessons as lessonsDatabaseSql } from './backend-basic/database-sql/lessons';
 import { lessons as lessonsExpress } from './backend-basic/express/lessons';
 import { lessons as lessonsLaravel } from './backend-basic/laravel/lessons';
+import { lessons as lessonsLingkungan } from './backend-basic/lingkungan/lessons';
 import { lessons as lessonsFondasi } from './backend-basic/fondasi/lessons';
 
-/** Backend Basic — 5 chapters, 58 lessons. Two stacks in parallel: Express and Laravel. */
+/** Backend Basic — 6 chapters, 63 lessons. Two stacks in parallel: Express and Laravel. */
+
+const lingkungan = defineChapter({
+  slug: 'lingkungan-kerja',
+  number: 1,
+  title: 'Menyiapkan Lingkungan Kerja',
+  summary:
+    'Terminal, Node, PHP dengan Composer, PostgreSQL, dan debugger, disiapkan sebelum satu baris kode backend pun ditulis.',
+  objectives: [
+    'Membaca pesan error terminal dan menentukan apakah yang menolak shell, program, atau klien',
+    'Memasang Node 24 LTS dan PHP lewat jalur resmi, lalu mengunci versi project',
+    'Menyalakan PostgreSQL 16 di Docker dengan data yang bertahan dan memuat data latihan',
+    'Menghentikan program di tengah jalan dengan debugger untuk melihat kapan sebuah nilai mulai salah',
+  ],
+  prerequisites: [],
+  stackVersions: [
+    'Node.js 24 LTS',
+    'PHP 8.5',
+    'Composer 2',
+    'Laravel 13',
+    'PostgreSQL 16',
+    'Docker',
+  ],
+  // 2026-10-08: bab baru (plans/perdalam-materi-backend/, tahap 1). Sebelum bab ini ada, cara
+  // memasang database, Node, PHP, dan debugger tidak diajarkan sama sekali, padahal Fondasi
+  // sudah memakai curl dan bab SQL sudah memakai psql.
+  //
+  // Yang BENAR-BENAR dieksekusi untuk bab ini:
+  //   - Bash di Linux untuk seluruh pesan terminal: cd dengan spasi, path relatif yang salah,
+  //     command not found (kode 127), Permission denied (126), Ctrl+C (130), EADDRINUSE beserta
+  //     ss dan lsof untuk mencari PID-nya
+  //   - nvm 0.40.1 diarahkan ke folder terpisah, lalu nvm install 24 sampai Node 24.21.0 dan
+  //     npm 11.19.0, termasuk ENOENT, Missing script, EBADENGINE dengan dan tanpa engine-strict,
+  //     dan require is not defined in ES module scope yang dipulihkan oleh --watch
+  //   - Composer 2.10.3 di PHP 8.3.6 mesin ini yang kurang empat ekstensi, untuk membuktikan
+  //     ekstensi yang hilang dilaporkan satu per satu (xml dari Pint, lalu dom dan xmlwriter dari
+  //     PHPUnit 12), serta akibat --ignore-platform-req per ekstensi (DOMDocument saat serve) dan
+  //     --ignore-platform-reqs jamak (symfony/http-foundation 8.1.8 yang butuh PHP 8.4.1)
+  //   - PHP 8.5.11 dan Composer 2.10.3 di dalam container, versi yang dipasang php.new menurut
+  //     dokumentasi Laravel 13: create-project ^13.0 dan laravel new dari installer 5.32.0
+  //     sama-sama menghasilkan Laravel 13.35.0
+  //   - artisan serve, MissingAppKeyException, key:generate, perilaku port 8000 dengan dan tanpa
+  //     --port, dd() yang membalas 500, dan dump() yang di Laravel 13 membuang respons asli rute
+  //     (dibandingkan langsung dengan Laravel 12.69.3 pada PHP 8.4 dan 8.5 untuk memastikan
+  //     penyebabnya versi Laravel, bukan versi PHP)
+  //
+  // 2026-10-08: bab ini semula ditulis dan divalidasi dengan Laravel 12, lalu seluruh bagian
+  // Laravel-nya dijalankan ulang dengan Laravel 13 sesudah user memutuskan memakai versi 13.
+  //   - postgres:16-alpine lewat Docker 29.8.2: tanpa POSTGRES_PASSWORD, bentrok port 5432 dengan
+  //     PostgreSQL bawaan mesin, sambungan sebelum siap, sandi salah, dan port yang terlupa
+  //   - volume di path versi 18 pada image versi 16 yang membuat data hilang, dibuktikan lewat
+  //     docker inspect yang memperlihatkan volume tanpa nama di /var/lib/postgresql/data
+  //   - berkas data latihan dijalankan dua kali: tanpa ON_ERROR_STOP datanya menjadi 8 dan 14,
+  //     dengan ON_ERROR_STOP psql berhenti dengan kode 3 dan datanya tetap 4 dan 7
+  //   - node inspect dikendalikan baris demi baris, dan bentrok port inspector 9229 yang tidak
+  //     menghentikan server
+  //
+  // Yang SENGAJA TIDAK dijalankan dan ditandai begitu di materinya: skrip pemasangan nvm dan
+  // php.new (keduanya mengubah pengaturan sistem), langkah Windows dan macOS (mesin penyusun
+  // memakai Linux), serta Xdebug. Seluruhnya dicocokkan dengan isi dokumentasi resminya.
+  // Path di folder rumah pembaca ditampilkan sebagai /home/ayu.
+  reviewedAt: '2026-10-08',
+  lessons: lessonsLingkungan,
+  quiz: [
+    q(
+      'be-lingkungan-q1',
+      'Bash menampilkan `command not found` dan `echo $?` mencetak 127. Apa artinya?',
+      [
+        'Programnya berjalan tetapi gagal di tengah jalan',
+        'Programnya ditemukan tetapi tidak boleh dijalankan',
+        'Shell tidak menemukan program dengan nama itu di folder mana pun dalam PATH',
+        'Programnya dihentikan dengan Ctrl+C',
+      ],
+      2,
+      'Kode 127 dipakai Bash khusus untuk perintah yang tidak ditemukan. Penyebabnya salah ketik, atau programnya belum terpasang, atau foldernya belum masuk PATH. Kode 126 berarti ditemukan tetapi tidak boleh dijalankan, dan 130 berarti dihentikan dengan Ctrl+C.',
+    ),
+    q(
+      'be-lingkungan-q2',
+      'Menurut dokumentasi resmi Node.js, versi berstatus apa yang sebaiknya dipakai untuk aplikasi produksi?',
+      [
+        'Current, karena paling baru',
+        'LTS',
+        'Versi apa pun asal nomornya genap',
+        'EOL, karena sudah teruji lama',
+      ],
+      1,
+      'Dokumentasi resmi menyatakan aplikasi produksi sebaiknya hanya memakai versi LTS. Versi Current belum LTS, dan versi EOL sudah tidak menerima perbaikan apa pun. Aturan ganjil dan genap juga berubah mulai Node 27, jadi yang dibaca adalah kolom status di tabel rilisnya.',
+    ),
+    q(
+      'be-lingkungan-q3',
+      'Composer menolak memasang Laravel dan menyebut `ext-xml` tidak ada. Langkah mana yang paling menghemat waktu?',
+      [
+        'Menjalankan ulang dengan `--ignore-platform-req=ext-xml`',
+        'Memasang `xml` saja lalu menjalankan ulang',
+        'Membandingkan keluaran `php -m` dengan daftar lengkap di dokumentasi, lalu memasang PHP yang lengkap',
+        'Menurunkan versi Laravel',
+      ],
+      2,
+      'Composer hanya menyebut satu ekstensi yang hilang setiap kali, sehingga memasang satu per satu berarti bolak-balik berkali-kali. Mengabaikannya dengan `--ignore-platform-req` hanya memindahkan error ke waktu menjalankan, seperti `Class "DOMDocument" not found` saat `artisan serve`.',
+    ),
+    q(
+      'be-lingkungan-q4',
+      'File SQL berisi `CREATE TABLE` dan `INSERT` dijalankan dua kali dengan psql tanpa opsi tambahan. Apa yang terjadi?',
+      [
+        'psql menolak seluruh file pada kali kedua',
+        'Pembuatan tabel gagal, tetapi `INSERT` tetap berjalan sehingga datanya menjadi ganda',
+        'Tabelnya dibuat ulang dari kosong',
+        'Tidak ada yang berubah karena tabelnya sudah ada',
+      ],
+      1,
+      'Secara bawaan psql terus menjalankan perintah berikutnya sesudah ada yang gagal. Pesan `already exists` terlihat seperti tidak ada yang terjadi, padahal `INSERT` berhasil dan menggandakan data. Opsi `-v ON_ERROR_STOP=1` menghentikannya di error pertama.',
+    ),
+    q(
+      'be-lingkungan-q5',
+      'Server kedua dijalankan dengan `--inspect` dan mencetak `Starting inspector on 127.0.0.1:9229 failed: address already in use`. Bagaimana keadaan server itu?',
+      [
+        'Server berhenti dan tidak bisa diakses',
+        'Server berjalan normal, tetapi tanpa inspector sehingga breakpoint tidak akan berhenti',
+        'Server berjalan dengan inspector di port lain yang dipilih otomatis',
+        'Server menunggu sampai port 9229 bebas',
+      ],
+      1,
+      'Kegagalan inspector tidak menghentikan program. Server tetap melayani permintaan, hanya saja tidak ada debugger yang bisa menyambung. Itulah sebabnya baris pertama keluaran `--inspect` perlu dibaca. Jalan keluarnya memberi port sendiri, misalnya `--inspect=9230`.',
+    ),
+  ],
+});
 
 const fondasi = defineChapter({
   slug: 'fondasi-backend',
-  number: 1,
+  number: 2,
   title: 'Fondasi Backend & Cara Kerja Web',
   summary: 'Apa yang terjadi antara pengguna menekan tombol dan data muncul di layar.',
   objectives: [
@@ -17,7 +143,7 @@ const fondasi = defineChapter({
     'Memilih method dan status code HTTP yang tepat untuk sebuah aksi',
     'Menjelaskan kenapa konfigurasi dipisahkan dari kode',
   ],
-  prerequisites: [],
+  prerequisites: [{ category: 'backend-basic', chapter: 'lingkungan-kerja' }],
   stackVersions: ['HTTP/1.1 & HTTP/2', 'REST'],
   // Bumped by the ADR-0006 pass: every lesson now carries `terms` + `references`.
   // 2026-09-07: revisi studi kasus, error, dan kesalahan umum
@@ -67,14 +193,14 @@ const fondasi = defineChapter({
     items: [
       'Panggil satu API publik dengan `curl -i` dan baca seluruh headernya',
       'Rancang lima endpoint untuk satu fitur, pakai kata benda dan method yang tepat',
-      'Buat berkas `.env.example` untuk satu aplikasi imajiner',
+      'Buat file `.env.example` untuk satu aplikasi imajiner',
     ],
   },
 });
 
 const sql = defineChapter({
   slug: 'database-sql-dasar',
-  number: 2,
+  number: 3,
   title: 'Database Relasional & SQL Dasar',
   summary: 'Menyimpan data supaya bisa dicari, dihubungkan, dan tetap konsisten.',
   objectives: [
@@ -130,7 +256,7 @@ const sql = defineChapter({
         'Karena ia membatasi panjang input',
       ],
       1,
-      'Escaping manual selalu tertinggal dari kasus tepi. Parameterisasi memindahkan pemisahan itu ke lapisan protokol: server database sudah tahu mana perintah dan mana nilai sebelum nilainya tiba.',
+      'Escaping manual selalu tertinggal dari edge case. Parameterisasi memindahkan pemisahan itu ke lapisan protokol: server database sudah tahu mana perintah dan mana nilai sebelum nilainya tiba.',
     ),
     q(
       'be2-q2',
@@ -171,7 +297,7 @@ const sql = defineChapter({
 
 const express = defineChapter({
   slug: 'nodejs-express-basic',
-  number: 3,
+  number: 4,
   title: 'Node.js & ExpressJS Basic',
   summary: 'Membangun REST API pertama dengan Express 5, lengkap dengan struktur dan validasi.',
   objectives: [
@@ -267,7 +393,7 @@ const express = defineChapter({
 
 const laravel = defineChapter({
   slug: 'php-laravel-basic',
-  number: 4,
+  number: 5,
   title: 'PHP & Laravel Basic',
   summary:
     'Stack backend kedua: framework dengan konvensi kuat yang menyelesaikan banyak hal untukmu.',
@@ -277,7 +403,11 @@ const laravel = defineChapter({
     'Memvalidasi input dengan Form Request',
   ],
   prerequisites: [{ category: 'backend-basic', chapter: 'database-sql-dasar' }],
-  stackVersions: ['PHP 8.3+', 'Laravel 12'],
+  stackVersions: ['PHP 8.3+', 'Laravel 13'],
+  // 2026-10-08: dipindah ke Laravel 13 atas keputusan user (plans/perdalam-materi-backend/, bagian 9).
+  //   Tautan dokumentasi diganti ke 13.x sesudah setiap halaman dan anchor-nya diperiksa ada, dan
+  //   contoh cache di perbandingan Facade diubah ke ->toArray(). Validasi penuh tiap contoh bab ini
+  //   dengan Laravel 13 dijadwalkan di tahap 2, sehingga reviewedAt sengaja tidak dinaikkan.
   // Bumped by the ADR-0006 pass: every lesson now carries `terms` + `references`.
   // 2026-09-14: revisi studi kasus, error, dan kesalahan umum
   // (plans/revisi-studi-kasus-error-kesalahan/) — ketiga bagian berjudul tetap ditambahkan
@@ -342,14 +472,14 @@ const laravel = defineChapter({
       'Buat migration, model, dan relasi untuk skema blog',
       'Bangun CRUD lengkap dengan Form Request dan API Resource',
       'Temukan satu masalah N+1 dan perbaiki dengan eager loading',
-      'Bandingkan hasilnya dengan API Express yang kamu buat di bab 3',
+      'Bandingkan hasilnya dengan API Express yang kamu buat di bab 4',
     ],
   },
 });
 
 const auth = defineChapter({
   slug: 'auth-dasar',
-  number: 5,
+  number: 6,
   title: 'Autentikasi & Otorisasi Dasar',
   summary:
     'Memastikan pengguna memang siapa yang diklaimnya, lalu membatasi apa yang boleh dilakukannya.',
@@ -446,10 +576,11 @@ const auth = defineChapter({
 
 export const backendBasic = defineCategory({
   slug: 'backend-basic',
+  track: 'fullstack',
   order: 3,
   title: 'Backend Basic',
   tagline: 'Sisi server, dua stack sekaligus',
   description:
     'HTTP, database, dan dua framework yang paling banyak dipakai di Indonesia: Express untuk ekosistem JavaScript, Laravel untuk ekosistem PHP. Membangun API yang sama di keduanya membuat kamu melihat mana yang konsep dan mana yang sekadar sintaks.',
-  chapters: [fondasi, sql, express, laravel, auth],
+  chapters: [lingkungan, fondasi, sql, express, laravel, auth],
 });

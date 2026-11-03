@@ -84,17 +84,27 @@ export function overallProgress(
  * Where "Lanjutkan belajar" should go.
  *
  * Preference order: the last lesson opened if it is still unfinished, otherwise the first
- * unfinished lesson in learning order, otherwise nothing (the whole curriculum is done).
+ * unfinished lesson on the same track as that lesson, otherwise the first unfinished lesson in
+ * learning order, otherwise nothing (the whole curriculum is done).
+ *
+ * The track step exists because learning order runs Fullstack first. Without it, a reader who
+ * finishes a QA lesson would be sent back to the first Fullstack lesson they never chose to take.
  */
-export function resolveContinue<T extends { key: string }>(
+export function resolveContinue<T extends { key: string; track?: string }>(
   data: LearningData,
   lessons: T[],
 ): T | undefined {
-  if (data.lastVisited) {
-    const last = lessons.find((location) => location.key === data.lastVisited);
-    if (last && !isLessonDone(data, last.key)) return last;
+  const isOpen = (location: T) => !isLessonDone(data, location.key);
+  const last = data.lastVisited
+    ? lessons.find((location) => location.key === data.lastVisited)
+    : undefined;
+
+  if (last && isOpen(last)) return last;
+  if (last) {
+    const sameTrack = lessons.find((location) => location.track === last.track && isOpen(location));
+    if (sameTrack) return sameTrack;
   }
-  return lessons.find((location) => !isLessonDone(data, location.key));
+  return lessons.find(isOpen);
 }
 
 export function collectReviewList<T extends { key: string }>(

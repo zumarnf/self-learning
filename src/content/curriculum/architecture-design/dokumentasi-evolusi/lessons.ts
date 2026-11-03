@@ -77,7 +77,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'diagram as code',
           meaning:
-            'Menulis diagram sebagai teks lalu membiarkan alat menggambarnya. Dibaca "daiagram es kod", artinya diagram sebagai kode. Bentuknya kira-kira begini, kamu menulis baris teks seperti `Pembeli -> AplikasiWeb : memesan`, lalu alatnya yang menggambar kotak dan panahnya. Kelebihannya bukan soal keindahan hasilnya, melainkan soal **tempat tinggalnya**. Diagram berupa teks bisa masuk ke git, muncul di diff pull request, dan berubah di perubahan yang sama dengan kodenya, alih-alih menjadi berkas gambar yang tersimpan entah di mana dan tidak ada yang tahu sudah basi.',
+            'Menulis diagram sebagai teks lalu membiarkan alat menggambarnya. Dibaca "daiagram es kod", artinya diagram sebagai kode. Bentuknya kira-kira begini, kamu menulis baris teks seperti `Pembeli -> AplikasiWeb : memesan`, lalu alatnya yang menggambar kotak dan panahnya. Kelebihannya bukan soal keindahan hasilnya, melainkan soal **tempat tinggalnya**. Diagram berupa teks bisa masuk ke git, muncul di diff pull request, dan berubah di perubahan yang sama dengan kodenya, alih-alih menjadi file gambar yang tersimpan entah di mana dan tidak ada yang tahu sudah basi.',
         },
       ),
 
@@ -259,7 +259,7 @@ export const lessons: LessonDraft[] = [
           notes: [
             'Tidak terlihat di diff pull request',
             'Tidak ada yang tahu ia sudah basi',
-            'Berkas sumbernya sering hilang bersama orangnya',
+            'File sumbernya sering hilang bersama orangnya',
           ],
         },
         {
@@ -346,7 +346,7 @@ export const lessons: LessonDraft[] = [
         `
         Diukur sungguhan pada project ini:
 
-          116 berkas TypeScript, 337 sisi ketergantungan
+          116 file TypeScript, 337 sisi ketergantungan
 
           sisi antar lapisan:
             110  content -> lib
@@ -510,7 +510,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Ada satu kebiasaan yang membuat diagram berhenti berbohong, dan ia memakan waktu tiga puluh baris kode. Hasilkan diagram tingkat komponen dari graf impor yang sesungguhnya, bukan dari ingatan. Diagram yang dihasilkan dari kode tidak akan pernah menyesatkan, dan selisih antara diagram itu dan diagram yang digambar tangan adalah daftar tempat yang perlu diperiksa.',
+        'Ada satu kebiasaan yang membuat diagram berhenti berbohong, dan ia memakan waktu tiga puluh baris kode. Hasilkan diagram tingkat komponen dari import graph yang sesungguhnya, bukan dari ingatan. Diagram yang dihasilkan dari kode tidak akan pernah menyesatkan, dan selisih antara diagram itu dan diagram yang digambar tangan adalah daftar tempat yang perlu diperiksa.',
       ),
       references(
         {
@@ -558,7 +558,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'ADR',
           meaning:
-            'Singkatan dari Architecture Decision Record, dibaca "ei-di-ar", artinya catatan keputusan arsitektur. Satu berkas berisi **satu** keputusan beserta keadaan yang melahirkannya, pilihan yang ditolak, dan akibat yang diterima. Wujudnya cuma berkas Markdown biasa bernomor, misalnya `docs/adr/0007-satu-pemilik-per-tabel.md`, dan disimpan di repositori bersama kodenya supaya ia ikut terbawa ke mana pun kode itu pergi.',
+            'Singkatan dari Architecture Decision Record, dibaca "ei-di-ar", artinya catatan keputusan arsitektur. Satu file berisi **satu** keputusan beserta keadaan yang melahirkannya, pilihan yang ditolak, dan akibat yang diterima. Wujudnya cuma file Markdown biasa bernomor, misalnya `docs/adr/0007-satu-pemilik-per-tabel.md`, dan disimpan di repositori bersama kodenya supaya ia ikut terbawa ke mana pun kode itu pergi.',
         },
         {
           term: 'context (konteks)',
@@ -583,7 +583,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'decision log',
           meaning:
-            'Kumpulan seluruh ADR yang diurutkan, biasanya berupa satu berkas indeks berisi nomor, judul, dan status. Dibaca "disisyen log", artinya catatan keputusan. Kegunaannya paling terasa saat ada orang baru bergabung. Alih-alih bertanya berkali-kali "kenapa kita pakai ini", ia bisa membaca dua puluh judul dalam lima menit lalu membuka yang ia perlukan. Nomornya berurutan dan **tidak pernah dipakai ulang**, bahkan untuk ADR yang sudah digantikan, supaya rujukan antar ADR selalu menunjuk hal yang sama.',
+            'Kumpulan seluruh ADR yang diurutkan, biasanya berupa satu file indeks berisi nomor, judul, dan status. Dibaca "disisyen log", artinya catatan keputusan. Kegunaannya paling terasa saat ada orang baru bergabung. Alih-alih bertanya berkali-kali "kenapa kita pakai ini", ia bisa membaca dua puluh judul dalam lima menit lalu membuka yang ia perlukan. Nomornya berurutan dan **tidak pernah dipakai ulang**, bahkan untuk ADR yang sudah digantikan, supaya rujukan antar ADR selalu menunjuk hal yang sama.',
         },
       ),
 
@@ -684,7 +684,7 @@ export const lessons: LessonDraft[] = [
 
         Menjadi lebih mudah:
         - Pemilik tabel bebas mengubah bentuknya tanpa memberi tahu siapa pun.
-        - Pemisahan modul notifikasi nanti berarti mengganti isi satu berkas.
+        - Pemisahan modul notifikasi nanti berarti mengganti isi satu file.
 
         Menjadi lebih sulit:
         - Query yang tadinya satu join sekarang menjadi dua panggilan lalu digabung di kode.
@@ -720,7 +720,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Pendek, satu halaman, satu keputusan',
-          body: 'ADR yang berisi tiga keputusan sekaligus tidak bisa digantikan sebagian. Satu berkas satu keputusan, sehingga tiap keputusan punya riwayat sendiri.',
+          body: 'ADR yang berisi tiga keputusan sekaligus tidak bisa digantikan sebagian. Satu file satu keputusan, sehingga tiap keputusan punya riwayat sendiri.',
         },
       ),
       code(
@@ -814,7 +814,7 @@ export const lessons: LessonDraft[] = [
           - Cache hasil agregasi: DITOLAK karena cache yang kosong
             tetap membayar 468,922 ms, dan itu terjadi tepat saat
             lalu lintas tinggi.
-          - Replika baca: DITOLAK karena diuji, saat beban tulis besar
+          - Read replica: DITOLAK karena diuji, saat beban tulis besar
             8 dari 8 pembacaan sesudah penulisan gagal menemukan datanya.
 
           ## Konsekuensi
@@ -859,7 +859,7 @@ export const lessons: LessonDraft[] = [
         'text',
         `
         Tanpa ADR:
-          "Kenapa kita tidak pakai replika baca saja?"
+          "Kenapa kita tidak pakai read replica saja?"
           -> didiskusikan ulang dari nol, kadang dengan kesimpulan
              yang berbeda dari sebelumnya
 
@@ -884,20 +884,20 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Uji yang cukup andal: berapa berkas yang harus berubah bila
+        Uji yang cukup andal: berapa file yang harus berubah bila
         keputusan ini dibatalkan minggu depan?
 
-          1 berkas       -> putuskan sendiri, tidak perlu ADR
-          5-10 berkas    -> sebutkan di pull request
-          > 50 berkas    -> tulis ADR
+          1 file         -> putuskan sendiri, tidak perlu ADR
+          5-10 file      -> sebutkan di pull request
+          > 50 file      -> tulis ADR
 
         Diukur pada project ini sebagai contoh keputusan yang PANTAS
         ber-ADR:
           src/lib/curriculum/authoring.ts
-            58 berkas bergantung LANGSUNG
-            82 dari 116 berkas (71%) secara TRANSITIF
+            58 file bergantung LANGSUNG
+            82 dari 116 file (71%) secara TRANSITIF
 
-        Bentuk fungsi di berkas itu adalah keputusan yang mahal
+        Bentuk fungsi di file itu adalah keputusan yang mahal
         dibatalkan, dan alasannya pantas ditulis.
         `,
       ),
@@ -989,7 +989,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menulis ADR untuk setiap keputusan',
             'Biar terdokumentasi',
-            'Hitung berkas yang terpengaruh bila dibatalkan. Satu berkas tidak perlu ADR',
+            'Hitung file yang terpengaruh bila dibatalkan. Satu file tidak perlu ADR',
           ],
           [
             'Menyimpan ADR di luar repositori',
@@ -1122,8 +1122,8 @@ export const lessons: LessonDraft[] = [
           body: 'Diagram konteks dan diagram container dari sub-bab 4.1, ditambah satu paragraf per container tentang tanggung jawabnya. Tidak lebih dalam dari itu.',
         },
         {
-          title: '5. Tautan ke daftar keputusan',
-          body: 'Satu tautan ke indeks ADR. Alasan tiap keputusan tinggal di ADR-nya masing-masing, bukan disalin ke sini, sehingga tidak ada dua versi yang bisa berbeda.',
+          title: '5. Link ke daftar keputusan',
+          body: 'Satu link ke indeks ADR. Alasan tiap keputusan tinggal di ADR-nya masing-masing, bukan disalin ke sini, sehingga tidak ada dua versi yang bisa berbeda.',
         },
       ),
       code(
@@ -1194,7 +1194,7 @@ export const lessons: LessonDraft[] = [
           [
             'Daftar endpoint beserta bentuk permintaan dan responsnya',
             'Berubah tiap minggu dan kodenya sudah menyatakannya',
-            'Tautkan ke berkas OpenAPI atau ke skema Zod-nya',
+            'Tautkan ke file OpenAPI atau ke skema Zod-nya',
           ],
           [
             'Daftar tabel beserta kolomnya',
@@ -1214,7 +1214,7 @@ export const lessons: LessonDraft[] = [
           [
             'Penjelasan cara kerja sebuah fungsi',
             'Itu tugas komentar di kodenya',
-            'Tulis komentar kenapa di berkasnya',
+            'Tulis komentar kenapa di file-nya',
           ],
         ],
         'Aturan tunggalnya, kalau sebuah fakta bisa berbeda antara dokumen dan kode, ia tidak boleh ada di dokumen.',
@@ -1281,7 +1281,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Dokumen arsitektur',
-            'Narasi pengantar dan tautan',
+            'Narasi pengantar dan link',
             'Selama sistemnya hidup',
             'Ada perubahan bentuk besar atau atribut penggerak',
           ],
@@ -1292,14 +1292,14 @@ export const lessons: LessonDraft[] = [
             'Selama tugas berjalan, lalu dibiarkan sebagai riwayat',
           ],
         ],
-        'Keputusan yang lahir dari sebuah rencana dinaikkan menjadi ADR, bukan dibiarkan terkubur di berkas rencana.',
+        'Keputusan yang lahir dari sebuah rencana dinaikkan menjadi ADR, bukan dibiarkan terkubur di file rencana.',
       ),
 
       h2('Rangkuman'),
       ul(
         'Dokumen arsitektur basi karena menulis hal yang sudah ada di kode, menulis terlalu banyak, dan disimpan terpisah dari kodenya.',
         'Tulis hanya yang tidak bisa disimpulkan dari kode. Yang tidak ditulis tidak bisa basi.',
-        'Lima bagian yang memberi hampir seluruh manfaatnya yaitu untuk apa, batasan, atribut penggerak, bentuk besar, dan tautan ke ADR.',
+        'Lima bagian yang memberi hampir seluruh manfaatnya yaitu untuk apa, batasan, atribut penggerak, bentuk besar, dan link ke ADR.',
         'Atribut yang sengaja tidak dikejar sama pentingnya dengan yang dikejar.',
         'Tanggal pemeriksaan yang terlihat membuat kebasian menjadi terlihat, bukan tersembunyi.',
         'Empat jenis catatan punya tempat masing-masing, dan keputusan dari sebuah rencana dinaikkan menjadi ADR.',
@@ -1314,7 +1314,7 @@ export const lessons: LessonDraft[] = [
         `
         Yang CEPAT basi, dan sebaiknya TIDAK ditulis:
 
-          daftar berkas dan direktori
+          daftar file dan direktori
           tanda tangan fungsi
           nama tabel dan kolom
           langkah-langkah yang sudah ada di skrip
@@ -1375,7 +1375,7 @@ export const lessons: LessonDraft[] = [
         Diukur sungguhan pada project ini, graf yang dihasilkan dari
         seluruh pernyataan impor:
 
-          116 berkas, 337 sisi
+          116 file, 337 sisi
           110  content -> lib
            40  app     -> lib
            36  app     -> components
@@ -1457,12 +1457,12 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Kegagalan terakhir adalah dokumen yang menjelaskan hal yang sudah dijelaskan kode, dan itu menciptakan dua sumber kebenaran.',
+        'Kegagalan terakhir adalah dokumen yang menjelaskan hal yang sudah dijelaskan kode, dan itu menciptakan dua source of truth.',
       ),
       code(
         'text',
         `
-        Dua sumber kebenaran selalu menyimpang, dan yang menang
+        Dua source of truth selalu menyimpang, dan yang menang
         selalu kode — sebab kode yang dijalankan.
 
         Karena itu aturannya:
@@ -1474,10 +1474,10 @@ export const lessons: LessonDraft[] = [
 
         Diukur pada project ini, contoh yang hanya bisa dihasilkan:
           src/lib/curriculum/authoring.ts
-            58 berkas bergantung langsung
+            58 file bergantung langsung
             82 dari 116 (71%) secara transitif
 
-        Angka itu berubah setiap kali ada berkas baru, dan menulisnya
+        Angka itu berubah setiap kali ada file baru, dan menulisnya
         tangan berarti ia salah sejak hari berikutnya.
         `,
       ),
@@ -1490,7 +1490,7 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Menulis daftar berkas dan tanda tangan fungsi',
+            'Menulis daftar file dan tanda tangan fungsi',
             'Biar lengkap',
             'Sudah ada di kode. Salinan kedua pasti menyimpang, dan yang menang selalu kode',
           ],
@@ -1512,7 +1512,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menggambar diagram komponen dengan tangan',
             'Lebih mudah dipahami',
-            'Diukur, satu sisi melawan arah ada di kode dan tidak ada di diagram. Hasilkan dari graf impor',
+            'Diukur, satu sisi melawan arah ada di kode dan tidak ada di diagram. Hasilkan dari import graph',
           ],
           [
             'Mempercayai dokumen sebagai jaminan',
@@ -1573,12 +1573,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'fitness function',
           meaning:
-            'Pemeriksaan otomatis yang menilai apakah sistem masih memenuhi sifat arsitektur yang diinginkan. Dibaca "fitnes fangsyen", artinya fungsi penilai kebugaran. Istilahnya memang terdengar berat karena diambil dari algoritma evolusioner, tempat fungsi seperti ini menilai seberapa baik sebuah kandidat. Jangan terintimidasi namanya. Wujudnya di project biasa cukup berupa satu berkas test yang membaca kode lalu memeriksa bentuknya, dan contoh di sub-bab ini semuanya di bawah lima puluh baris.',
+            'Pemeriksaan otomatis yang menilai apakah sistem masih memenuhi sifat arsitektur yang diinginkan. Dibaca "fitnes fangsyen", artinya fungsi penilai kebugaran. Istilahnya memang terdengar berat karena diambil dari algoritma evolusioner, tempat fungsi seperti ini menilai seberapa baik sebuah kandidat. Jangan terintimidasi namanya. Wujudnya di project biasa cukup berupa satu file test yang membaca kode lalu memeriksa bentuknya, dan contoh di sub-bab ini semuanya di bawah lima puluh baris.',
         },
         {
           term: 'architecture test (test arsitektur)',
           meaning:
-            'Test yang memeriksa struktur kode, misalnya siapa boleh mengimpor siapa, apakah ada ketergantungan melingkar, atau apakah sebuah lapisan menyentuh teknologi yang dilarang. Berbeda dari test biasa yang menjalankan kode, test ini membaca kode sebagai data.',
+            'Test yang memeriksa struktur kode, misalnya siapa boleh mengimpor siapa, apakah ada circular dependency, atau apakah sebuah lapisan menyentuh teknologi yang dilarang. Berbeda dari test biasa yang menjalankan kode, test ini membaca kode sebagai data.',
         },
         {
           term: 'guardrail (pagar pengaman)',
@@ -1615,9 +1615,9 @@ export const lessons: LessonDraft[] = [
             'Aturan linter per folder',
           ],
           [
-            'Tidak ada ketergantungan melingkar antar modul',
+            'Tidak ada circular dependency antar modul',
             'Dua modul yang saling butuh sebenarnya satu modul yang belum diakui',
-            'Test yang menelusuri graf impor',
+            'Test yang menelusuri import graph',
           ],
           [
             'Satu tabel ditulis satu modul',
@@ -1628,9 +1628,9 @@ export const lessons: LessonDraft[] = [
         'Keempatnya menjaga hal yang tidak akan pernah muncul sebagai error saat aplikasi berjalan.',
       ),
 
-      h2('Test yang menelusuri graf impor'),
+      h2('Test yang menelusuri import graph'),
       p(
-        'Ketergantungan melingkar layak mendapat test sendiri karena ia sulit terlihat saat review. Melingkarnya sering lewat tiga atau empat berkas, dan tidak ada satu pun pull request yang terlihat salah sendirian.',
+        'Circular dependency layak mendapat test sendiri karena ia sulit terlihat saat review. Melingkarnya sering lewat tiga atau empat file, dan tidak ada satu pun pull request yang terlihat salah sendirian.',
       ),
       code(
         'ts',
@@ -1710,7 +1710,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Memeriksa kepemilikan tabel'),
       p(
-        'Aturan satu pemilik per tabel dari sub-bab 3.4 tidak bisa dijaga linter, karena nama tabel muncul sebagai teks di dalam query. Test sederhana yang membaca berkas menutup celah itu.',
+        'Aturan satu pemilik per tabel dari sub-bab 3.4 tidak bisa dijaga linter, karena nama tabel muncul sebagai teks di dalam query. Test sederhana yang membaca file menutup celah itu.',
       ),
       code(
         'ts',
@@ -1846,7 +1846,7 @@ export const lessons: LessonDraft[] = [
       ul(
         'Aturan yang hanya tertulis akan hilang. Aturan yang bisa gagal di CI bertahan bertahun-tahun.',
         'Yang pantas dijadikan test adalah aturan yang sering dilanggar tanpa sengaja dan mahal kalau terlambat ketahuan.',
-        'Empat yang paling layak yaitu pintu masuk modul, lapisan yang tidak menyentuh teknologi, ketergantungan melingkar, dan kepemilikan tabel.',
+        'Empat yang paling layak yaitu pintu masuk modul, lapisan yang tidak menyentuh teknologi, circular dependency, dan kepemilikan tabel.',
         'Pesan kegagalan adalah setengah nilai sebuah test arsitektur, karena ia gagal di tangan orang yang tidak menulisnya.',
         'Untuk kode lama, pakai ratchet supaya pelanggaran baru gagal sementara yang lama diperbaiki bertahap.',
         'Fitness function juga berlaku untuk ukuran bundel, kecepatan test, rahasia, dan otorisasi endpoint.',
@@ -1870,7 +1870,7 @@ export const lessons: LessonDraft[] = [
                    src/app/dashboard-client.tsx -> src/app/page.tsx -> ...
                    src/app/latihan/latihan-client.tsx -> ...
                    src/app/roadmap/page.tsx -> ...
-          LULUS  tidak ada berkas di atas 400 KB
+          LULUS  tidak ada file di atas 400 KB
 
           -> 3 aturan gagal
         `,
@@ -1887,17 +1887,17 @@ export const lessons: LessonDraft[] = [
         [
           ['Arah ketergantungan', 'Telusuri impor, kelompokkan per lapisan', 'Nol pelanggaran'],
           ['Siklus', 'Telusuri graf, cari simpul yang kembali', 'Nol'],
-          ['Ukuran berkas', 'Baca ukuran berkas', 'Ambang yang disepakati'],
+          ['Ukuran file', 'Baca ukuran file', 'Ambang yang disepakati'],
           ['Waktu pemeriksaan', 'Ukur durasi tiap langkah', 'Diukur: type-check 2.403 ms'],
           [
             'Ukuran bundel klien',
-            'Jumlahkan berkas keluaran build',
+            'Jumlahkan file keluaran build',
             'Diukur: 1.823,4 KB, chunk terbesar 653,4 KB',
           ],
           [
             'Data bocor ke klien',
             'Cari string tertentu di keluaran build',
-            'Diukur: 0 berkas di `.next/static`',
+            'Diukur: 0 file di `.next/static`',
           ],
         ],
       ),
@@ -1909,14 +1909,14 @@ export const lessons: LessonDraft[] = [
         `
         Diukur sungguhan pada keluaran build project ini:
 
-          string materi kurikulum di .next/static (KLIEN)  : 0 berkas
-          string materi kurikulum di .next/server (SERVER) : 1.250 berkas
+          string materi kurikulum di .next/static (KLIEN)  : 0 file
+          string materi kurikulum di .next/server (SERVER) : 1.250 file
 
         Perintahnya satu baris:
           grep -rl "kata-yang-dicari" .next/static | wc -l
 
         Dijadikan aturan: nilai apa pun yang tidak boleh sampai ke
-        peramban diperiksa dengan cara itu pada setiap build. Bila
+        browser diperiksa dengan cara itu pada setiap build. Bila
         hasilnya bukan nol, build-nya gagal.
         `,
       ),
@@ -1934,7 +1934,7 @@ export const lessons: LessonDraft[] = [
           aturan NAIF  (cocokkan teks "import ... from" di mana saja)
             259 "pelanggaran"
 
-          aturan BENAR (hanya blok impor di AWAL berkas)
+          aturan BENAR (hanya blok impor di AWAL file)
             0 pelanggaran
 
         Selisihnya SELURUHNYA positif palsu: kata "import" yang
@@ -1980,14 +1980,14 @@ export const lessons: LessonDraft[] = [
 
           GAGAL  coupling terlalu tinggi
 
-        Berapa? Di berkas mana? Apa yang harus diubah?
+        Berapa? Di file mana? Apa yang harus diubah?
 
         Bandingkan dengan bentuk yang bisa ditindaklanjuti:
 
           GAGAL  lib tidak boleh bergantung pada content (1 pelanggaran)
                    src/lib/curriculum/queries.ts -> src/content/curriculum/index.ts
 
-        Baris kedua menyebut berkasnya, tujuannya, dan aturannya.
+        Baris kedua menyebut file-nya, tujuannya, dan aturannya.
         Yang membacanya tahu persis apa yang harus dilakukan.
         `,
       ),
@@ -1997,12 +1997,12 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Yang TIDAK muncul di graf impor sama sekali:
+        Yang TIDAK muncul di import graph sama sekali:
 
           - dua modul yang membaca tabel yang sama
           - JOIN lintas modul di dalam SQL
           - panggilan lewat HTTP antar bagian
-          - ketergantungan lewat nama berkas atau konfigurasi
+          - ketergantungan lewat nama file atau konfigurasi
 
         Yang pertama paling sering, dan paling mahal. Menemukannya
         menuntut pemeriksaan yang berbeda: daftar tabel yang
@@ -2018,7 +2018,7 @@ export const lessons: LessonDraft[] = [
               src/content/glossary.ts
               src/test/curriculum-integrity.test.ts
 
-        Dua berkas yang selalu berubah bersamaan punya coupling,
+        Dua file yang selalu berubah bersamaan punya coupling,
         terlepas dari apakah ada import di antara keduanya.
         `,
       ),
@@ -2041,14 +2041,14 @@ export const lessons: LessonDraft[] = [
             'Diukur, 3 dari 5 aturan gagal sejak hari pertama. Pakai ambang yang menurun',
           ],
           [
-            'Menulis pesan gagal tanpa menyebut berkasnya',
+            'Menulis pesan gagal tanpa menyebut file-nya',
             'Aturannya kan sudah jelas',
-            '"Coupling terlalu tinggi" tidak bisa ditindaklanjuti. Sebutkan berkas, tujuan, dan aturannya',
+            '"Coupling terlalu tinggi" tidak bisa ditindaklanjuti. Sebutkan file, tujuan, dan aturannya',
           ],
           [
-            'Mengandalkan graf impor untuk semua batas',
+            'Mengandalkan import graph untuk semua batas',
             'Itu kan ketergantungannya',
-            'Tabel yang dibaca dua modul dan JOIN lintas modul tidak muncul di graf impor sama sekali',
+            'Tabel yang dibaca dua modul dan JOIN lintas modul tidak muncul di import graph sama sekali',
           ],
           [
             'Menulis aturan arsitektur hanya di dokumen',
@@ -2344,7 +2344,7 @@ export const lessons: LessonDraft[] = [
             -> tidak bisa dibatalkan dengan rollback kode
 
           mengubah bentuk fungsi dengan fan-in tinggi
-            diukur, authoring.ts menyentuh 82 dari 116 berkas (71%)
+            diukur, authoring.ts menyentuh 82 dari 116 file (71%)
         `,
         {
           caption:
@@ -2372,7 +2372,7 @@ export const lessons: LessonDraft[] = [
                           sehingga memecahnya nanti tinggal mengganti
                           pemanggilan fungsi menjadi panggilan jaringan
                           DI SATU TEMPAT
-          fitur baru   -> saklar fitur, sehingga "dirilis" dan
+          fitur baru   -> feature flag, sehingga "dirilis" dan
                           "dinyalakan" menjadi dua peristiwa terpisah
         `,
       ),
@@ -2548,7 +2548,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Kalimat yang paling ringkas untuk seluruh sub-bab ini adalah bahwa arsitektur yang baik bukan yang paling benar hari ini melainkan yang paling murah diubah besok. Setiap mekanisme di atas, yaitu versi kontrak, expand-migrate-contract, saklar fitur, dan ambang yang menurun, mengerjakan satu hal yang sama: membuat perubahan berikutnya lebih murah daripada perubahan sekarang.',
+        'Kalimat yang paling ringkas untuk seluruh sub-bab ini adalah bahwa arsitektur yang baik bukan yang paling benar hari ini melainkan yang paling murah diubah besok. Setiap mekanisme di atas, yaitu versi kontrak, expand-migrate-contract, feature flag, dan ambang yang menurun, mengerjakan satu hal yang sama: membuat perubahan berikutnya lebih murah daripada perubahan sekarang.',
       ),
       references(
         {
@@ -2686,7 +2686,7 @@ export const lessons: LessonDraft[] = [
 
         Perubahan
           "Menambah metode pembayaran baru. Berapa bagian yang disentuh?"
-          "Mengganti penyedia email. Berapa berkas yang berubah?"
+          "Mengganti penyedia email. Berapa file yang berubah?"
           "Menambah satu field ke respons pesanan. Siapa saja yang harus ikut rilis?"
 
         Operasional
@@ -3140,8 +3140,8 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Videonya berapa besar dan berapa banyak?',
-            'Sekitar 40 menit per materi, sekitar 500 MB, sekitar 600 berkas setahun',
-            'Ini yang berat, bukan basis datanya. Penyimpanan berkas menjadi keputusan tersendiri',
+            'Sekitar 40 menit per materi, sekitar 500 MB, sekitar 600 file setahun',
+            'Ini yang berat, bukan basis datanya. Penyimpanan file menjadi keputusan tersendiri',
           ],
           [
             'Sertifikatnya seperti apa?',
@@ -3159,7 +3159,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Pertanyaan kedua yang paling sering terlewat',
-        'Naluri pertama saat mendengar "platform kursus" adalah memikirkan kelas, peserta, dan kuis, karena itu yang disebut brief. Padahal 600 berkas video setahun dengan ukuran 500 MB adalah 300 GB, dan itu satu-satunya angka di seluruh brief yang benar-benar besar. Bagian yang paling menentukan bentuk sering bukan bagian yang paling banyak dibicarakan.',
+        'Naluri pertama saat mendengar "platform kursus" adalah memikirkan kelas, peserta, dan kuis, karena itu yang disebut brief. Padahal 600 file video setahun dengan ukuran 500 MB adalah 300 GB, dan itu satu-satunya angka di seluruh brief yang benar-benar besar. Bagian yang paling menentukan bentuk sering bukan bagian yang paling banyak dibicarakan.',
       ),
 
       h2('Langkah 2, atribut penggerak'),
@@ -3221,7 +3221,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '`media`',
-            'Menyimpan dan menyajikan berkas besar dengan aman',
+            'Menyimpan dan menyajikan file besar dengan aman',
             'Penyedia penyimpanan berubah, atau format video berubah',
           ],
           [
@@ -3255,7 +3255,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Kenapa media terpisah dari penyusunan',
-          body: 'Materi memang diunggah saat menyusun kelas, sehingga keduanya terasa satu alur. Yang memisahkannya adalah sifat pekerjaannya. Media berurusan dengan berkas ratusan megabita, penyimpanan luar, dan penyajian aman, sementara penyusunan berurusan dengan urutan dan aturan. Keduanya juga akan berubah karena alasan yang sama sekali berbeda.',
+          body: 'Materi memang diunggah saat menyusun kelas, sehingga keduanya terasa satu alur. Yang memisahkannya adalah sifat pekerjaannya. Media berurusan dengan file ratusan megabita, penyimpanan luar, dan penyajian aman, sementara penyusunan berurusan dengan urutan dan aturan. Keduanya juga akan berubah karena alasan yang sama sekali berbeda.',
         },
       ),
 
@@ -3289,7 +3289,7 @@ export const lessons: LessonDraft[] = [
 
         Dua bagian berat TIDAK menjadi layanan terpisah:
           - Video diserahkan ke object storage dan CDN. Aplikasi hanya menerbitkan
-            tautan bertanda tangan berumur pendek, tidak pernah menyalurkan bytes-nya.
+            link bertanda tangan berumur pendek, tidak pernah menyalurkan bytes-nya.
             Beban bandwidth-nya keluar dari aplikasi tanpa memecah apa pun.
           - Pembuatan PDF dipindahkan ke pekerja antrean di dalam unit rilis yang sama.
             Ia keluar dari jalur permintaan tanpa menjadi layanan tersendiri.
@@ -3338,7 +3338,7 @@ export const lessons: LessonDraft[] = [
         │  beserta penilaian dan sertifikatnya.                 │
         └──────┬──────────────────────────────┬────────────────┘
                │ menyimpan dan                │ mengirim
-               │ menyajikan berkas             │ pemberitahuan
+               │ menyajikan file               │ pemberitahuan
                ▼                              ▼
         ┌──────────────────┐          ┌──────────────────┐
         │ Object Storage   │          │ Penyedia Email   │
@@ -3366,7 +3366,7 @@ export const lessons: LessonDraft[] = [
         │  API Kursus  [Express + TypeScript]   │
         │  Tujuh modul, satu unit rilis.        │
         └───┬──────────────┬───────────┬───────┘
-            │ SQL          │ menaruh   │ menerbitkan tautan
+            │ SQL          │ menaruh   │ menerbitkan link
             │              │ pekerjaan │ bertanda tangan
             ▼              ▼           ▼
     ┌──────────────┐ ┌──────────────┐ ┌──────────────────┐
@@ -3389,7 +3389,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Panah terakhir itu pantas dibaca dua kali. Bytes video **tidak pernah** melewati API. Aplikasi hanya menerbitkan tautan bertanda tangan yang berumur pendek, lalu peserta mengunduh langsung dari CDN. Tanpa keputusan ini, satu server aplikasi harus menyalurkan ratusan gigabita per bulan, dan seluruh perhitungan kapasitasnya berubah total.',
+        'Panah terakhir itu pantas dibaca dua kali. Bytes video **tidak pernah** melewati API. Aplikasi hanya menerbitkan link bertanda tangan yang berumur pendek, lalu peserta mengunduh langsung dari CDN. Tanpa keputusan ini, satu server aplikasi harus menyalurkan ratusan gigabita per bulan, dan seluruh perhitungan kapasitasnya berubah total.',
       ),
 
       h2('Langkah 6, keputusan yang dicatat sebagai ADR'),
@@ -3406,7 +3406,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '0002',
-            'Video tidak pernah melewati API, hanya tautan bertanda tangan',
+            'Video tidak pernah melewati API, hanya link bertanda tangan',
             'Mengubahnya nanti berarti mengubah cara seluruh materi disajikan dan seluruh perhitungan biaya',
           ],
           [
@@ -3482,7 +3482,7 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Tiga ratus peserta menonton video bersamaan',
-            'Bytes-nya dari CDN, API hanya menerbitkan tautan. Beban API nyaris nol',
+            'Bytes-nya dari CDN, API hanya menerbitkan link. Beban API nyaris nol',
             'Aman. Inilah yang dibeli ADR 0002',
           ],
           [
@@ -3511,7 +3511,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Temuan baris ketiga bukan kebetulan',
-        'Nomor sertifikat yang ditetapkan saat kelulusan, bukan saat PDF dibuat, adalah persis penerapan sifat aman diulang dari sub-bab 3.1. Yang membedakan orang yang sudah membaca kategori ini dari yang belum bukan kemampuan menemukan masalah itu, melainkan kebiasaan menjalankan skenario "satu pesan dikirim dua kali" pada setiap pekerjaan latar.',
+        'Nomor sertifikat yang ditetapkan saat kelulusan, bukan saat PDF dibuat, adalah persis penerapan sifat aman diulang dari sub-bab 3.1. Yang membedakan orang yang sudah membaca kategori ini dari yang belum bukan kemampuan menemukan masalah itu, melainkan kebiasaan menjalankan skenario "satu pesan dikirim dua kali" pada setiap background job.',
       ),
 
       h2('Latihan, jalankan pada sistemmu sendiri'),
@@ -3600,7 +3600,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Seberapa mahal mengubah fungsi bersama?',
-            'authoring.ts menyentuh 82 dari 116 berkas (71%)',
+            'authoring.ts menyentuh 82 dari 116 file (71%)',
             'Bentuk fungsi bersama adalah keputusan arsitektur',
           ],
           [
@@ -3756,7 +3756,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Yang sebenarnya dilatih di seluruh kategori ini bukan kemampuan menggambar sistem melainkan kebiasaan menuntut angka sebelum mengambil keputusan, dan menuliskan apa yang dibayar untuk setiap keuntungan. Kebiasaan itu berlaku sama pada sistem berjuta pengguna dan pada satu berkas dengan fan-in 58, dan pada keduanya ia menghasilkan hal yang sama, yaitu keputusan yang bisa diperiksa orang lain dan diperbaiki ketika angkanya berubah.',
+        'Yang sebenarnya dilatih di seluruh kategori ini bukan kemampuan menggambar sistem melainkan kebiasaan menuntut angka sebelum mengambil keputusan, dan menuliskan apa yang dibayar untuk setiap keuntungan. Kebiasaan itu berlaku sama pada sistem berjuta pengguna dan pada satu file dengan fan-in 58, dan pada keduanya ia menghasilkan hal yang sama, yaitu keputusan yang bisa diperiksa orang lain dan diperbaiki ketika angkanya berubah.',
       ),
       references(
         {

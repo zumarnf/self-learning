@@ -35,22 +35,22 @@ export const lessons: LessonDraft[] = [
         {
           term: 'minification',
           meaning:
-            'Memperkecil ukuran berkas dengan membuang spasi, komentar, dan memendekkan nama variabel lokal, tanpa mengubah perilakunya. Dibaca "minifikeisyen".',
+            'Memperkecil ukuran file dengan membuang spasi, komentar, dan memendekkan nama variabel lokal, tanpa mengubah perilakunya. Dibaca "minifikeisyen".',
         },
         {
           term: 'source map',
           meaning:
-            'Berkas pendamping yang memetakan kode yang sudah diperkecil kembali ke kode sumber aslinya, supaya jejak error tetap terbaca. Perlu keputusan sadar di produksi, sebab menerbitkannya membuat kode sumbermu bisa dibaca siapa pun.',
+            'File pendamping yang memetakan kode yang sudah diperkecil kembali ke kode sumber aslinya, supaya jejak error tetap terbaca. Perlu keputusan sadar di produksi, sebab menerbitkannya membuat kode sumbermu bisa dibaca siapa pun.',
         },
         {
           term: 'code splitting',
           meaning:
-            'Memecah bundel menjadi beberapa potongan yang dimuat sesuai kebutuhan, bukan satu berkas besar di muka. Halaman pertama jadi lebih ringan, dengan konsekuensi ada permintaan tambahan saat pengguna berpindah.',
+            'Memecah bundel menjadi beberapa potongan yang dimuat sesuai kebutuhan, bukan satu file besar di muka. Halaman pertama jadi lebih ringan, dengan konsekuensi ada permintaan tambahan saat pengguna berpindah.',
         },
         {
           term: 'static generation',
           meaning:
-            'Pembuatan HTML sebuah halaman pada saat build, sehingga permintaan pengguna dilayani berkas yang sudah jadi. Paling cepat, dengan syarat isinya boleh membeku sampai build berikutnya.',
+            'Pembuatan HTML sebuah halaman pada saat build, sehingga permintaan pengguna dilayani file yang sudah jadi. Paling cepat, dengan syarat isinya boleh membeku sampai build berikutnya.',
         },
         {
           term: 'server-side rendering (SSR)',
@@ -60,7 +60,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'bundle size',
           meaning:
-            'Ukuran total berkas JavaScript yang harus diunduh dan diurai peramban sebelum halaman bisa dipakai. Ia berpengaruh dua kali, yaitu pada waktu unduh dan pada waktu pemrosesan di perangkat, dan yang kedua justru lebih terasa di ponsel kelas menengah.',
+            'Ukuran total file JavaScript yang harus diunduh dan diurai browser sebelum halaman bisa dipakai. Ia berpengaruh dua kali, yaitu pada waktu unduh dan pada waktu pemrosesan di perangkat, dan yang kedua justru lebih terasa di ponsel kelas menengah.',
         },
         {
           term: 'tree shaking',
@@ -80,12 +80,12 @@ export const lessons: LessonDraft[] = [
         'Dua perintah ini melakukan hal yang sangat berbeda meski sering diucapkan sebagai satu langkah. `npm run build` menghasilkan artefak — kode yang sudah dikompilasi, dipecah menjadi chunk, dan diminifikasi ke dalam `.next/`. `npm run start` menjalankan artefak itu; ia **tidak** membangun apa pun, sehingga menjalankannya tanpa build lebih dulu hanya akan menyajikan hasil build yang lama.',
       ),
       p(
-        'Menjalankan pasangan ini di laptop sebelum deploy adalah cara termurah menangkap bug yang hanya ada di produksi. Yang paling sering muncul: hydration mismatch (HTML dari server berbeda dengan render pertama di klien), variabel environment yang ternyata hanya ada di berkas `.env.local`, dan impor yang salah huruf besar-kecil — yang lolos di macOS atau Windows tetapi gagal di server Linux yang membedakannya.',
+        'Menjalankan pasangan ini di laptop sebelum deploy adalah cara termurah menangkap bug yang hanya ada di produksi. Yang paling sering muncul: hydration mismatch (HTML dari server berbeda dengan render pertama di klien), variabel environment yang ternyata hanya ada di file `.env.local`, dan impor yang salah huruf besar-kecil — yang lolos di macOS atau Windows tetapi gagal di server Linux yang membedakannya.',
       ),
       callout(
         'danger',
         '`npm run dev` bukan bukti apa pun',
-        'Mode development memakai konfigurasi, penanganan error, dan optimasi yang berbeda. Bug yang hanya muncul di produksi adalah kategori tersendiri: hydration mismatch, variabel environment yang hilang, dan perbedaan huruf besar-kecil pada nama berkas. Selalu jalankan `npm run start` sekali sebelum deploy.',
+        'Mode development memakai konfigurasi, penanganan error, dan optimasi yang berbeda. Bug yang hanya muncul di produksi adalah kategori tersendiri: hydration mismatch, variabel environment yang hilang, dan perbedaan huruf besar-kecil pada nama file. Selalu jalankan `npm run start` sekali sebelum deploy.',
       ),
 
       h2('Membaca keluarannya'),
@@ -106,7 +106,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Simbol di depan tiap rute adalah informasi terpenting di tabel ini. `○` berarti halaman dibangun sekali saat build dan disajikan sebagai berkas statis; `●` berarti sama, tetapi daftar halamannya dihasilkan `generateStaticParams` — itulah yang dipakai `/kelas/[category]/[chapter]`. `ƒ` berarti halaman di-render ulang **setiap permintaan** di server, yang wajar untuk `/api/artikel` tetapi menjadi tanda bahaya kalau muncul di halaman yang isinya sebenarnya tetap.',
+        'Simbol di depan tiap rute adalah informasi terpenting di tabel ini. `○` berarti halaman dibangun sekali saat build dan disajikan sebagai file statis; `●` berarti sama, tetapi daftar halamannya dihasilkan `generateStaticParams` — itulah yang dipakai `/kelas/[category]/[chapter]`. `ƒ` berarti halaman di-render ulang **setiap permintaan** di server, yang wajar untuk `/api/artikel` tetapi menjadi tanda bahaya kalau muncul di halaman yang isinya sebenarnya tetap.',
       ),
       p(
         'Dua kolom angkanya juga tidak sama artinya. **Size** adalah JavaScript milik rute itu sendiri — 3,1 kB untuk `/pengaturan`. **First Load JS** adalah total yang harus diunduh pembaca sebelum halaman itu bisa dipakai, yaitu ukuran rute ditambah 98 kB bundle bersama yang tercantum di baris `shared by all`. Karena itu `/` yang hanya 1,2 kB tetap menuntut 105 kB: hampir seluruhnya bundle bersama, dan di situlah penghematan biasanya paling besar.',
@@ -178,7 +178,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Kedua baris impor itu menghasilkan fungsi `debounce` yang sama, tetapi jalur modulnya berbeda. `from 'lodash'` menunjuk berkas indeks yang mengekspor **ratusan** fungsi, dan bundler yang tidak bisa menghilangkan sisanya, sebab lodash versi CommonJS memang sulit di-tree-shake, ikut menyertakan semuanya. `from 'lodash/debounce'` menunjuk satu berkas, sehingga tidak ada sisa yang bisa terbawa.",
+        "Kedua baris impor itu menghasilkan fungsi `debounce` yang sama, tetapi jalur modulnya berbeda. `from 'lodash'` menunjuk file indeks yang mengekspor **ratusan** fungsi, dan bundler yang tidak bisa menghilangkan sisanya, sebab lodash versi CommonJS memang sulit di-tree-shake, ikut menyertakan semuanya. `from 'lodash/debounce'` menunjuk satu file, sehingga tidak ada sisa yang bisa terbawa.",
       ),
       p(
         'Pola yang sama berlaku untuk **impor barrel** yang disebut di tabel di atas: `index.ts` yang mengekspor ulang seluruh isi folder membuat satu impor kecil berpotensi menarik seluruh tetangganya. Sebelum memasang paket untuk sesuatu yang sederhana, periksa dulu apakah padanannya sudah ada di JavaScript modern — `debounce` sendiri memang beberapa baris saja, dan nol byte dependency.',
@@ -232,7 +232,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Dua pemeriksaan terakhir sengaja dijalankan terhadap server yang **benar-benar berjalan**, bukan terhadap berkas konfigurasi. `curl -sI` hanya mengambil header responsnya (`-I`) tanpa mencetak progres (`-s`), lalu `grep -i` mencari dua hal: apakah `content-security-policy` benar-benar terkirim, dan apakah `x-powered-by` sudah hilang. Header yang tertulis rapi di `next.config.ts` tetapi tidak muncul di sini berarti ia tidak berlaku.',
+        'Dua pemeriksaan terakhir sengaja dijalankan terhadap server yang **benar-benar berjalan**, bukan terhadap file konfigurasi. `curl -sI` hanya mengambil header responsnya (`-I`) tanpa mencetak progres (`-s`), lalu `grep -i` mencari dua hal: apakah `content-security-policy` benar-benar terkirim, dan apakah `x-powered-by` sudah hilang. Header yang tertulis rapi di `next.config.ts` tetapi tidak muncul di sini berarti ia tidak berlaku.',
       ),
       p(
         'Perintah `grep -rE` terakhir menyisir `.next/static/`, yaitu direktori yang seluruh isinya dikirim ke browser, untuk pola kunci Stripe (`sk_live`), kunci AWS (`AKIA`), dan kunci privat (`-----BEGIN`). Pemeriksaan ini paling berharga persis ketika ia tidak menemukan apa-apa, dan ia adalah versi lokal dari langkah yang sudah dipasang di pipeline CI pada bab sebelumnya.',
@@ -246,17 +246,17 @@ export const lessons: LessonDraft[] = [
         `
         Diperiksa sungguhan pada keluaran build project ini:
 
-          berkas JavaScript klien : 30 berkas
+          file JavaScript klien : 30 file
           total JS klien          : 1.823,4 KB
           chunk terbesar          :   653,4 KB
           lima terbesar           : 653,4 / 222,2 / 169,0 / 146,9 / 140,7 KB
 
-          halaman HTML dihasilkan : 506 berkas, 108,1 MB
+          halaman HTML dihasilkan : 506 file, 108,1 MB
           halaman terbesar        : 487,8 KB
         `,
         {
           caption:
-            'Angka 108,1 MB itu ada di server, bukan di peramban. Yang diunduh pengunjung jauh lebih kecil.',
+            'Angka 108,1 MB itu ada di server, bukan di browser. Yang diunduh pengunjung jauh lebih kecil.',
         },
       ),
       p(
@@ -271,7 +271,7 @@ export const lessons: LessonDraft[] = [
             -> 56,1 KB di kabel
 
         Delapan koma tujuh kali lebih kecil. Itulah sebabnya ukuran
-        berkas HTML jarang menjadi masalah, dan ukuran JavaScript
+        file HTML jarang menjadi masalah, dan ukuran JavaScript
         hampir selalu menjadi masalah: HTML terkompresi dengan sangat
         baik, sementara JavaScript harus diurai dan dijalankan setelah
         didekompresi.
@@ -285,12 +285,12 @@ export const lessons: LessonDraft[] = [
         `
         Diperiksa pada build ini:
 
-          string materi kurikulum di .next/static (KLIEN)  : 0 berkas
-          string materi kurikulum di .next/server (SERVER) : 1.250 berkas
+          string materi kurikulum di .next/static (KLIEN)  : 0 file
+          string materi kurikulum di .next/server (SERVER) : 1.250 file
 
         Ratusan megabyte isi pelajaran ada di sisi server, dan tidak
-        satu byte pun diunduh peramban sebagai data. Yang sampai ke
-        peramban hanyalah HTML hasil rendernya.
+        satu byte pun diunduh browser sebagai data. Yang sampai ke
+        browser hanyalah HTML hasil rendernya.
 
         Cara memeriksanya di project mana pun:
           grep -rl "kata-yang-dicari" .next/static | wc -l
@@ -301,7 +301,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Untuk menemukan apa yang membuat sebuah bundel besar, alat yang tepat adalah penganalisis bundel, dan cara membacanya punya satu aturan.',
+        'Untuk menemukan apa yang membuat sebuah bundel besar, alat yang tepat adalah bundle analyzer, dan cara membacanya punya satu aturan.',
       ),
       code(
         'text',
@@ -311,7 +311,7 @@ export const lessons: LessonDraft[] = [
           1. pustaka yang ikut UTUH padahal dipakai satu fungsinya
           2. pustaka yang ada DUA versi berbeda sekaligus
           3. data statis besar yang di-import langsung
-          4. berkas lokal dan zona waktu yang ikut semuanya
+          4. file lokal dan zona waktu yang ikut semuanya
           5. ikon yang di-import satu per satu dari paket besar
 
         Nomor 2 sering mengejutkan. Periksa dengan:
@@ -369,8 +369,8 @@ export const lessons: LessonDraft[] = [
 
           import moment from 'moment';
           moment().format('DD MMMM YYYY');
-            -> moment beserta SELURUH berkas lokalnya
-            -> ganti dengan Intl.DateTimeFormat bawaan peramban
+            -> moment beserta SELURUH file lokalnya
+            -> ganti dengan Intl.DateTimeFormat bawaan browser
 
           import * as Icons from 'paket-ikon';
           <Icons.Panah />
@@ -395,7 +395,7 @@ export const lessons: LessonDraft[] = [
 
         Halaman yang gagal TIDAK lambat. Yang diukur berikutnya:
           CPU 4, swap 0, memori tersisa ~1,1 GB
-          Next menjalankan 3 worker, ditambah basis data, peramban,
+          Next menjalankan 3 worker, ditambah basis data, browser,
           dan editor yang sudah berjalan
           load average saat gagal: 12,84 pada mesin 4 CPU
 
@@ -417,7 +417,7 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Menilai berat halaman dari ukuran berkas HTML',
+            'Menilai berat halaman dari ukuran file HTML',
             'Itu yang paling besar',
             'Diukur, 487,8 KB menjadi 56,1 KB setelah kompresi. Yang menentukan adalah JavaScript',
           ],
@@ -429,7 +429,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menganggap data yang dipakai merender ikut ke klien',
             'Kan dipakai di komponen',
-            'Diperiksa, 0 berkas di `.next/static` memuat isi materi. Server Component menahannya di server',
+            'Diperiksa, 0 file di `.next/static` memuat isi materi. Server Component menahannya di server',
           ],
           [
             'Menjalankan `build` sebelum `type-check`',
@@ -444,7 +444,7 @@ export const lessons: LessonDraft[] = [
           [
             'Tidak pernah melihat isi bundel',
             'Yang penting build-nya berhasil',
-            'Bundel membengkak diam-diam. Jalankan penganalisis bundel sekali setiap beberapa rilis',
+            'Bundel membengkak diam-diam. Jalankan bundle analyzer sekali setiap beberapa rilis',
           ],
         ],
       ),
@@ -557,7 +557,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Tiga baris itu adalah tiga jenis URL dengan umur berbeda. Baris pertama adalah domain produksi yang selalu menunjuk deployment terkini. Baris kedua adalah URL **per branch** — ia berpindah mengikuti commit terbaru di branch itu, sehingga tautan di komentar PR selalu menampilkan versi terakhir.',
+        'Tiga baris itu adalah tiga jenis URL dengan umur berbeda. Baris pertama adalah domain produksi yang selalu menunjuk deployment terkini. Baris kedua adalah URL **per branch** — ia berpindah mengikuti commit terbaru di branch itu, sehingga link di komentar PR selalu menampilkan versi terakhir.',
       ),
       p(
         'Baris ketiga yang paling sering terlupa: setiap commit juga mendapat URL permanennya sendiri (`app-a1b2c3d-tim`). Itu berarti setiap versi yang pernah dibangun tetap bisa dibuka selamanya — sangat berguna untuk membandingkan "sebelum dan sesudah", dan sekaligus alasan peringatan berikut. Deployment lama yang memuat data sungguhan tetap terjangkau meski PR-nya sudah lama ditutup.',
@@ -581,7 +581,7 @@ export const lessons: LessonDraft[] = [
         'Kata `production` di ujung dua perintah pertama adalah **targetnya**, dan ia wajib disebut karena Vercel menyimpan nilai terpisah untuk Production, Preview, dan Development. Menambahkan variabel tanpa memikirkan target adalah cara paling umum sebuah preview deployment tanpa sengaja menunjuk database produksi.',
       ),
       p(
-        'Perhatikan dua nama variabel di sana punya sifat yang berlawanan. `DATABASE_URL` hanya dibaca di server dan tidak pernah sampai ke browser. `NEXT_PUBLIC_API_URL`, karena awalan `NEXT_PUBLIC_`, **ditanam ke dalam bundle** saat build dan bisa dibaca siapa pun yang membuka halamanmu, jadi jangan pernah menaruh rahasia di belakang awalan itu. `vercel env pull` menarik nilai-nilai tersebut ke `.env.local` supaya pengembangan lokal memakai konfigurasi yang sama, dan berkas itu harus ada di `.gitignore`.',
+        'Perhatikan dua nama variabel di sana punya sifat yang berlawanan. `DATABASE_URL` hanya dibaca di server dan tidak pernah sampai ke browser. `NEXT_PUBLIC_API_URL`, karena awalan `NEXT_PUBLIC_`, **ditanam ke dalam bundle** saat build dan bisa dibaca siapa pun yang membuka halamanmu, jadi jangan pernah menaruh rahasia di belakang awalan itu. `vercel env pull` menarik nilai-nilai tersebut ke `.env.local` supaya pengembangan lokal memakai konfigurasi yang sama, dan file itu harus ada di `.gitignore`.',
       ),
       callout(
         'warning',
@@ -594,10 +594,10 @@ export const lessons: LessonDraft[] = [
         ['Hal', 'Catatan'],
         [
           ['Batas waktu fungsi', '10 detik di paket gratis, bisa dinaikkan berbayar'],
-          ['Sistem berkas', '**Read-only** kecuali `/tmp` — tidak ada penyimpanan permanen'],
+          ['File system', '**Read-only** kecuali `/tmp` — tidak ada penyimpanan permanen'],
           ['Cold start', 'Permintaan pertama setelah idle lebih lambat'],
           ['Koneksi database', 'Serverless membuka banyak koneksi — perlu connection pooler'],
-          ['Pekerjaan latar', 'Tidak ada proses yang hidup terus — pakai layanan antrean terpisah'],
+          ['Background job', 'Tidak ada proses yang hidup terus — pakai layanan antrean terpisah'],
           ['Harga', 'Berdasarkan pemakaian; trafik tinggi bisa mahal'],
         ],
       ),
@@ -624,7 +624,7 @@ export const lessons: LessonDraft[] = [
       h2('Kapan Vercel bukan pilihan terbaik'),
       ul(
         'Butuh proses yang hidup terus — WebSocket, pekerja antrean.',
-        'Butuh sistem berkas yang bisa ditulis.',
+        'Butuh file system yang bisa ditulis.',
         'Trafik sangat tinggi dengan anggaran terbatas.',
         'Ada kewajiban menyimpan data di wilayah tertentu.',
         'Backend dan frontend ingin di-deploy sebagai satu kesatuan.',
@@ -662,15 +662,15 @@ export const lessons: LessonDraft[] = [
           ● (SSG)     dirender saat build dari generateStaticParams
           ƒ (Dynamic) dirender saat permintaan tiba
 
-        Dan jumlahnya, diukur:
+        Dan jumlahnya, diukur pada September 2026:
           506 halaman dihasilkan saat build
           termasuk 440 halaman pelajaran dari generateStaticParams
 
         Halaman-halaman itu tidak memanggil server saat dibuka. Ia
-        sudah berupa berkas HTML jadi.
+        sudah berupa file HTML jadi.
         `,
       ),
-      p('Akibatnya terlihat pada waktu tanggapan, dan itu bisa diukur di peramban sungguhan.'),
+      p('Akibatnya terlihat pada waktu tanggapan, dan itu bisa diukur di browser sungguhan.'),
       code(
         'text',
         `
@@ -706,7 +706,7 @@ export const lessons: LessonDraft[] = [
             'Setelah masa revalidate lewat',
           ],
           ['Dynamic', 'Setiap permintaan', 'Fungsi server', 'Setiap kali'],
-          ['Client-only', 'Di peramban', 'CDN untuk kerangkanya', 'Setiap kali komponennya jalan'],
+          ['Client-only', 'Di browser', 'CDN untuk kerangkanya', 'Setiap kali komponennya jalan'],
         ],
       ),
       p(
@@ -725,7 +725,7 @@ export const lessons: LessonDraft[] = [
            Error: Cannot find module './Header'
 
            Mesin build memakai Linux yang membedakan huruf besar kecil.
-           Berkasnya bernama header.tsx.
+           File-nya bernama header.tsx.
 
         2. Variabel environment tidak ada saat build
 
@@ -879,7 +879,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'static hosting',
           meaning:
-            'Menyajikan berkas HTML, CSS, dan JavaScript yang sudah jadi tanpa proses server apa pun. Paling murah dan paling tahan beban, dengan syarat aplikasimu memang tidak butuh pemrosesan di server saat permintaan datang.',
+            'Menyajikan file HTML, CSS, dan JavaScript yang sudah jadi tanpa proses server apa pun. Paling murah dan paling tahan beban, dengan syarat aplikasimu memang tidak butuh pemrosesan di server saat permintaan datang.',
         },
         {
           term: 'standalone output',
@@ -915,7 +915,7 @@ export const lessons: LessonDraft[] = [
           ['Dukungan Next.js', 'Terbaik', 'Baik', 'Baik', 'Penuh'],
           ['Runtime', 'Node + Edge', 'Workers', 'Node + Edge', 'Node penuh'],
           ['Proses hidup terus', 'Tidak', 'Tidak', 'Tidak', '**Ya**'],
-          ['Sistem berkas', '`/tmp` saja', 'Tidak ada', '`/tmp` saja', '**Penuh**'],
+          ['File system', '`/tmp` saja', 'Tidak ada', '`/tmp` saja', '**Penuh**'],
           ['Biaya trafik tinggi', 'Mahal', '**Murah**', 'Sedang', 'Tetap'],
           ['Kendali', 'Rendah', 'Rendah', 'Rendah', '**Penuh**'],
           ['Beban operasional', 'Nol', 'Nol', 'Nol', '**Kamu**'],
@@ -982,7 +982,7 @@ export const lessons: LessonDraft[] = [
         'Tiga perintah `pm2` di potongan pertama menyelesaikan tiga masalah berbeda. `pm2 start` menjalankan aplikasi dan menyalakannya kembali kalau prosesnya mati. `pm2 save` menyimpan daftar proses yang sedang berjalan; `pm2 startup` memasang layanan systemd yang memulihkan daftar itu **setelah server reboot**. Tanpa dua perintah terakhir, aplikasimu tidak menyala lagi setelah server dimulai ulang — dan itu biasanya baru ketahuan pada saat yang paling tidak menyenangkan.',
       ),
       p(
-        'Di konfigurasi Nginx, blok `location /_next/static/` sengaja diletakkan **di atas** `location /`. Nginx menyajikan berkas statis itu langsung dari disk tanpa melewati Node sama sekali — jauh lebih cepat, dan aman diberi `expires 1y` karena nama berkasnya mengandung hash yang berubah setiap build. Itulah arti `immutable`: berkas dengan nama itu tidak akan pernah berubah isinya.',
+        'Di konfigurasi Nginx, blok `location /_next/static/` sengaja diletakkan **di atas** `location /`. Nginx menyajikan file statis itu langsung dari disk tanpa melewati Node sama sekali — jauh lebih cepat, dan aman diberi `expires 1y` karena nama file-nya mengandung hash yang berubah setiap build. Itulah arti `immutable`: file dengan nama itu tidak akan pernah berubah isinya.',
       ),
       p(
         'Tiga baris `proxy_set_header` menjaga informasi yang hilang begitu permintaan melewati proxy. Tanpa `X-Forwarded-Proto $scheme`, aplikasi Next.js di belakang Nginx melihat permintaan datang sebagai HTTP biasa — sehingga redirect yang ia bentuk bisa mengarah ke `http://`, dan cookie bertanda `Secure` tidak terkirim. `X-Forwarded-For` membawa IP asli pengunjung, yang dibutuhkan untuk rate limiting dan log; tanpanya, semua permintaan terlihat berasal dari `127.0.0.1`.',
@@ -1004,7 +1004,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "`output: 'standalone'` menyuruh Next.js menelusuri impor yang benar-benar dipakai lalu menyalin **hanya** berkas itu ke `.next/standalone/`, lengkap dengan `server.js` kecil yang menjalankannya. Hasilnya: `node_modules` tidak perlu ikut dikirim sama sekali, dan image container yang tadinya ratusan MB bisa turun drastis.",
+        "`output: 'standalone'` menyuruh Next.js menelusuri impor yang benar-benar dipakai lalu menyalin **hanya** file itu ke `.next/standalone/`, lengkap dengan `server.js` kecil yang menjalankannya. Hasilnya: `node_modules` tidak perlu ikut dikirim sama sekali, dan image container yang tadinya ratusan MB bisa turun drastis.",
       ),
       p(
         'Ini persis mekanisme di balik Dockerfile Node pada bab Docker, yang tahap runtime-nya hanya menyalin `.next/standalone`, `.next/static`, dan `public`. Perhatikan perintah menjalankannya juga berubah: bukan `npm run start` lagi, melainkan `node .next/standalone/server.js` — karena skrip npm dan seluruh `node_modules` yang ia butuhkan memang tidak ikut.',
@@ -1018,7 +1018,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Satu baris ini mengubah `npm run build` menjadi penghasil **berkas HTML biasa** di direktori `out/`, tanpa server Node sama sekali. Hasilnya bisa diunggah ke penyimpanan statis mana pun seperti GitHub Pages, S3, atau Cloudflare Pages, dan biayanya mendekati nol karena tidak ada proses yang perlu hidup.',
+        'Satu baris ini mengubah `npm run build` menjadi penghasil **file HTML biasa** di direktori `out/`, tanpa server Node sama sekali. Hasilnya bisa diunggah ke penyimpanan statis mana pun seperti GitHub Pages, S3, atau Cloudflare Pages, dan biayanya mendekati nol karena tidak ada proses yang perlu hidup.',
       ),
       p(
         'Harga yang dibayar disebut di peringatan berikut, dan ia besar, sebab semua yang membutuhkan server saat permintaan datang ikut hilang. Aturan sederhananya, kalau setiap pengunjung melihat isi yang sama dan tidak ada yang perlu login, ekspor statis adalah pilihan termurah, sedangkan begitu ada satu halaman yang isinya bergantung pada siapa yang membukanya, jalur ini tertutup.',
@@ -1045,7 +1045,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Memilih tempat hosting untuk frontend jarang ditentukan oleh harga atau kecepatan, sebab pada skala kecil ketiganya nyaris sama. Yang menentukan adalah **apa yang dibutuhkan aplikasimu selain berkas statis**.',
+        'Memilih tempat hosting untuk frontend jarang ditentukan oleh harga atau kecepatan, sebab pada skala kecil ketiganya nyaris sama. Yang menentukan adalah **apa yang dibutuhkan aplikasimu selain file statis**.',
       ),
       code(
         'text',
@@ -1125,10 +1125,10 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        1. Berkas yang ditulis aplikasi hilang
+        1. File yang ditulis aplikasi hilang
 
            Fungsi tanpa keadaan tidak punya disk yang bertahan.
-           Berkas yang ditulis ke /tmp hilang, dan permintaan berikutnya
+           File yang ditulis ke /tmp hilang, dan permintaan berikutnya
            bisa mendarat di instance yang sama sekali lain.
            Perbaikan: object storage, bukan disk lokal.
 
@@ -1165,18 +1165,18 @@ export const lessons: LessonDraft[] = [
         `
         "Halaman utamanya jalan, halaman lain 404 kalau di-refresh"
 
-        Aplikasi satu halaman menangani rutenya di peramban. Server
+        Aplikasi satu halaman menangani rutenya di browser. Server
         statis tidak tahu apa-apa tentang /produk/42 dan menjawab 404.
 
         Yang menutupnya: aturan fallback yang mengirim semua jalur
         yang tidak cocok ke index.html.
 
           Netlify  (_redirects)  : /*  /index.html  200
-          Cloudflare Pages       : berkas _redirects yang sama
+          Cloudflare Pages       : file _redirects yang sama
           nginx                  : try_files $uri $uri/ /index.html;
 
         Perhatikan status 200 pada aturan Netlify. Bila ditulis 301,
-        alamatnya BERUBAH di peramban dan status rutenya hilang.
+        alamatnya BERUBAH di browser dan status rutenya hilang.
         `,
       ),
       code(
@@ -1186,7 +1186,7 @@ export const lessons: LessonDraft[] = [
 
           - jalur aset salah karena base path berbeda
             Gejala: halamannya muncul tanpa gaya sama sekali, dan
-            konsol penuh 404 untuk berkas .css dan .js
+            konsol penuh 404 untuk file .css dan .js
 
           - fungsi serverless memakai versi Node yang berbeda
             Periksa versi yang didukung, jangan mengandalkan bawaan
@@ -1205,9 +1205,9 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Menulis berkas ke disk lokal di lingkungan tanpa keadaan',
+            'Menulis file ke disk lokal di lingkungan tanpa keadaan',
             'Disknya kan ada',
-            'Berkasnya hilang, dan permintaan berikutnya bisa mendarat di instance lain. Pakai object storage',
+            'File-nya hilang, dan permintaan berikutnya bisa mendarat di instance lain. Pakai object storage',
           ],
           [
             'Memakai ukuran pool basis data seperti di satu server',
@@ -1227,7 +1227,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai status 301 untuk aturan fallback SPA',
             'Sama saja dengan pengalihan',
-            'Alamatnya berubah di peramban dan status rutenya hilang. Harus 200',
+            'Alamatnya berubah di browser dan status rutenya hilang. Harus 200',
           ],
           [
             'Memilih self-host karena lebih murah',
@@ -1237,7 +1237,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Perlu dinyatakan terus terang bahwa penyebaran ke Netlify, Cloudflare Pages, maupun VPS **tidak dijalankan** dalam penyusunan materi ini, sebab ketiganya memerlukan akun penyedia. Yang **dijalankan sungguhan** adalah mekanisme di bawahnya, yaitu perilaku header teruskan di belakang reverse proxy, batas ukuran badan permintaan, dan biaya operasi migrasi. Batas-batas platform yang disebut di atas berasal dari dokumentasi masing-masing dan ditulis sebagai bentuk umum, bukan sebagai angka yang diukur di sini.',
+        'Perlu dinyatakan terus terang bahwa penyebaran ke Netlify, Cloudflare Pages, maupun VPS **tidak dijalankan** dalam penyusunan materi ini, sebab ketiganya memerlukan akun penyedia. Yang **dijalankan sungguhan** adalah mekanisme di bawahnya, yaitu perilaku header teruskan di belakang reverse proxy, batas ukuran request body, dan biaya operasi migrasi. Batas-batas platform yang disebut di atas berasal dari dokumentasi masing-masing dan ditulis sebagai bentuk umum, bukan sebagai angka yang diukur di sini.',
       ),
       references(
         {
@@ -1272,7 +1272,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'NEXT_PUBLIC_',
           meaning:
-            'Awalan nama variabel di Next.js yang menandai nilainya boleh ikut terkirim ke peramban. Nilai di balik awalan ini **tertanam saat build** dan terbaca siapa pun yang membuka bundel, sehingga rahasia tidak boleh memakainya.',
+            'Awalan nama variabel di Next.js yang menandai nilainya boleh ikut terkirim ke browser. Nilai di balik awalan ini **tertanam saat build** dan terbaca siapa pun yang membuka bundel, sehingga rahasia tidak boleh memakainya.',
         },
         {
           term: 'inlining',
@@ -1292,7 +1292,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'urutan pemuatan .env',
           meaning:
-            'Aturan berkas mana menimpa mana, misalnya `.env.production.local` mengalahkan `.env.production`, yang mengalahkan `.env`. Menghafal urutannya kurang penting dibanding menyadari bahwa satu nilai bisa datang dari berkas yang tidak sedang kamu buka.',
+            'Aturan file mana menimpa mana, misalnya `.env.production.local` mengalahkan `.env.production`, yang mengalahkan `.env`. Menghafal urutannya kurang penting dibanding menyadari bahwa satu nilai bisa datang dari file yang tidak sedang kamu buka.',
         },
         {
           term: 'validasi konfigurasi',
@@ -1302,7 +1302,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'build-time secret leak',
           meaning:
-            'Bocornya rahasia karena ikut tertanam ke bundel peramban, biasanya karena diberi awalan publik agar "bisa dibaca komponen klien". Sekali ter-deploy, nilainya harus dianggap bocor dan diganti, bukan sekadar dihapus dari kode.',
+            'Bocornya rahasia karena ikut tertanam ke bundel browser, biasanya karena diberi awalan publik agar "bisa dibaca komponen klien". Sekali ter-deploy, nilainya harus dianggap bocor dan diganti, bukan sekadar dihapus dari kode.',
         },
       ),
 
@@ -1331,7 +1331,7 @@ export const lessons: LessonDraft[] = [
         'Nilainya ditanam ke JavaScript yang diunduh browser dan bisa dibaca dengan membuka DevTools. Kesalahan ini biasanya terjadi saat seseorang mendapat `undefined` di Client Component lalu "memperbaikinya" dengan menambahkan prefiks — yang justru mengubah rahasia menjadi publik.',
       ),
 
-      h2('Urutan pembacaan berkas'),
+      h2('Urutan pembacaan file'),
       code(
         'text',
         `
@@ -1354,10 +1354,10 @@ export const lessons: LessonDraft[] = [
         'Urutan di potongan pertama dibaca dari atas ke bawah sebagai **prioritas**: nilai di `.env.local` menang atas `.env.production`, yang menang atas `.env`. Polanya bisa dimanfaatkan — taruh nilai bawaan yang aman dibagikan di `.env` (yang ikut ter-commit), lalu timpa dengan nilai asli di `.env.local` yang hanya ada di mesinmu.',
       ),
       p(
-        'Pengecualian "kecuali saat test" ada karena berkas tes seharusnya berjalan dengan konfigurasi yang sama di mana pun; kalau `.env.local` ikut dibaca, hasil tes di laptopmu bisa berbeda dari hasil tes di CI. Perhatikan pula `.env.production` **bukan** tempat menyimpan rahasia produksi — ia ikut ter-commit kecuali kamu mengabaikannya, dan rahasia produksi seharusnya disuntikkan platform saat deploy.',
+        'Pengecualian "kecuali saat test" ada karena file tes seharusnya berjalan dengan konfigurasi yang sama di mana pun; kalau `.env.local` ikut dibaca, hasil tes di laptopmu bisa berbeda dari hasil tes di CI. Perhatikan pula `.env.production` **bukan** tempat menyimpan rahasia produksi — ia ikut ter-commit kecuali kamu mengabaikannya, dan rahasia produksi seharusnya disuntikkan platform saat deploy.',
       ),
       p(
-        'Tiga baris di `.gitignore` menutup ketiga bentuk berkas lokal sekaligus. Pola `.env.*.local` yang terakhir yang paling mudah terlupa: ia menangkap `.env.production.local` dan `.env.development.local` — berkas yang justru paling mungkin memuat kredensial sungguhan.',
+        'Tiga baris di `.gitignore` menutup ketiga bentuk file lokal sekaligus. Pola `.env.*.local` yang terakhir yang paling mudah terlupa: ia menangkap `.env.production.local` dan `.env.development.local` — file yang justru paling mungkin memuat kredensial sungguhan.',
       ),
 
       h2('Validasi saat boot'),
@@ -1419,16 +1419,16 @@ export const lessons: LessonDraft[] = [
         'ts',
         `
         // src/lib/db.ts
-        import 'server-only';   // build GAGAL kalau berkas ini terimpor komponen klien
+        import 'server-only';   // build GAGAL kalau file ini terimpor komponen klien
 
         export const db = buatKoneksi(process.env.DATABASE_URL!);
         `,
       ),
       p(
-        'Paket `server-only` tidak berisi logika apa pun — ia hanya berisi modul yang **sengaja dibuat gagal** kalau di-bundle untuk browser. Menuliskan `import \'server-only\'` di puncak sebuah berkas mengubah aturan tak tertulis "jangan impor ini dari klien" menjadi kegagalan build yang menyebut nama berkas pelanggarnya.',
+        'Paket `server-only` tidak berisi logika apa pun — ia hanya berisi modul yang **sengaja dibuat gagal** kalau di-bundle untuk browser. Menuliskan `import \'server-only\'` di puncak sebuah file mengubah aturan tak tertulis "jangan impor ini dari klien" menjadi kegagalan build yang menyebut nama file pelanggarnya.',
       ),
       p(
-        "Yang membuatnya berharga adalah **kapan** ia menangkap kesalahan. Tanpa penjaga ini, mengimpor `db.ts` dari sebuah Client Component tidak menimbulkan gejala saat menulis kode; masalahnya baru muncul sebagai kredensial yang ikut ke bundle, atau sebagai error runtime yang membingungkan di browser. Pasang `import 'server-only'` di setiap modul yang menyentuh database, kunci API, atau berkas sistem.",
+        "Yang membuatnya berharga adalah **kapan** ia menangkap kesalahan. Tanpa penjaga ini, mengimpor `db.ts` dari sebuah Client Component tidak menimbulkan gejala saat menulis kode; masalahnya baru muncul sebagai kredensial yang ikut ke bundle, atau sebagai error runtime yang membingungkan di browser. Pasang `import 'server-only'` di setiap modul yang menyentuh database, kunci API, atau file sistem.",
       ),
 
       h2('Memeriksa tidak ada yang bocor'),
@@ -1449,7 +1449,7 @@ export const lessons: LessonDraft[] = [
         'Pemeriksaan pertama mencari nilai yang **tidak boleh ada**: connection string, kunci Stripe, kunci AWS, kunci privat. Rantai `&& … || …` di ujungnya membuat hasilnya terbaca sekali lihat — `grep` yang menemukan sesuatu menjalankan cabang kiri ("hentikan deploy"), yang tidak menemukan apa-apa menjalankan cabang kanan ("bersih").',
       ),
       p(
-        'Pemeriksaan kedua menjawab pertanyaan yang berbeda: **apa saja** yang sebenarnya ikut ke bundle. `-o` mencetak hanya bagian yang cocok (bukan seluruh baris), `-h` menyembunyikan nama berkasnya, dan `sort -u` menyisakan daftar unik. Hasilnya adalah daftar nama variabel publik yang benar-benar terpakai — dan kalau ada nama yang membuatmu berpikir "kenapa ini publik?", itulah temuan yang dicari.',
+        'Pemeriksaan kedua menjawab pertanyaan yang berbeda: **apa saja** yang sebenarnya ikut ke bundle. `-o` mencetak hanya bagian yang cocok (bukan seluruh baris), `-h` menyembunyikan nama file-nya, dan `sort -u` menyisakan daftar unik. Hasilnya adalah daftar nama variabel publik yang benar-benar terpakai — dan kalau ada nama yang membuatmu berpikir "kenapa ini publik?", itulah temuan yang dicari.',
       ),
       callout(
         'tip',
@@ -1480,8 +1480,8 @@ export const lessons: LessonDraft[] = [
         `
         DITANAM SAAT BUILD:
           process.env.NEXT_PUBLIC_APA_PUN
-          -> nilainya disalin ke dalam berkas JavaScript yang diunduh
-             peramban
+          -> nilainya disalin ke dalam file JavaScript yang diunduh
+             browser
           -> mengubahnya menuntut BUILD ULANG, bukan restart
           -> bukan rahasia, tanpa pengecualian
 
@@ -1489,7 +1489,7 @@ export const lessons: LessonDraft[] = [
           process.env.APA_PUN_TANPA_AWALAN, di kode server
           -> dibaca oleh proses server saat berjalan
           -> mengubahnya cukup restart
-          -> tidak pernah sampai ke peramban
+          -> tidak pernah sampai ke browser
         `,
       ),
       p(
@@ -1500,13 +1500,13 @@ export const lessons: LessonDraft[] = [
         `
         Diperiksa pada keluaran build produksi project ini:
 
-          jumlah berkas JavaScript klien : 30
+          jumlah file JavaScript klien : 30
           string dari isi materi yang terbaca di dalamnya: ada
 
         Cara memeriksanya untuk nilai apa pun:
           grep -rl "nilai-yang-dicari" .next/static
 
-        Bila keluarannya menyebut berkas, nilai itu ada di bundel
+        Bila keluarannya menyebut file, nilai itu ada di bundel
         klien, dan tidak ada konfigurasi apa pun yang akan
         menyembunyikannya dari pengunjung.
         `,
@@ -1539,7 +1539,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Urutan pembacaan berkas `.env` juga sering menjadi sumber kejutan, sebab yang lebih spesifik menang atas yang lebih umum.',
+        'Urutan pembacaan file `.env` juga sering menjadi sumber kejutan, sebab yang lebih spesifik menang atas yang lebih umum.',
       ),
       code(
         'text',
@@ -1571,13 +1571,13 @@ export const lessons: LessonDraft[] = [
         1. "Sudah diubah di dasbor, halamannya tetap lama"
 
            Nilai NEXT_PUBLIC_ ditanam ke bundel saat build. Menyebarkan
-           ulang berkas yang sama tidak mengubah apa pun. Yang
+           ulang file yang sama tidak mengubah apa pun. Yang
            diperlukan BUILD ULANG.
 
         2. "undefined di komponen klien"
 
            Variabel tanpa awalan NEXT_PUBLIC_ memang tidak dikirim ke
-           peramban. Ini perilaku yang BENAR, bukan bug.
+           browser. Ini perilaku yang BENAR, bukan bug.
 
         3. "Build gagal: Environment variable is not defined"
 
@@ -1656,7 +1656,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memberi awalan `NEXT_PUBLIC_` agar nilainya terbaca di komponen',
             'Biar tidak `undefined` lagi',
-            'Awalan itu MENGIRIMKANNYA ke peramban. Pindahkan pekerjaannya ke server, bukan nilainya ke klien',
+            'Awalan itu MENGIRIMKANNYA ke browser. Pindahkan pekerjaannya ke server, bukan nilainya ke klien',
           ],
           [
             'Mengubah nilai `NEXT_PUBLIC_` lalu menyebarkan ulang saja',
@@ -1686,14 +1686,14 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Satu kebiasaan menutup hampir semuanya, yaitu memperlakukan `.env.example` sebagai daftar yang wajib lengkap dan wajib benar. Setiap variabel yang dibaca aplikasi ada di sana, dengan satu baris penjelasan dan nilai contoh yang jelas palsu, dan berkas itu diperbarui pada commit yang sama dengan kode yang mulai membacanya. Dengan begitu, variabel yang terlupa dipasang ketahuan sebelum aplikasinya dijalankan, bukan sesudah.',
+        'Satu kebiasaan menutup hampir semuanya, yaitu memperlakukan `.env.example` sebagai daftar yang wajib lengkap dan wajib benar. Setiap variabel yang dibaca aplikasi ada di sana, dengan satu baris penjelasan dan nilai contoh yang jelas palsu, dan file itu diperbarui pada commit yang sama dengan kode yang mulai membacanya. Dengan begitu, variabel yang terlupa dipasang ketahuan sebelum aplikasinya dijalankan, bukan sesudah.',
       ),
       references(
         {
           label: 'Environment Variables',
           href: 'https://nextjs.org/docs/app/guides/environment-variables',
           source: 'Next.js Docs',
-          note: 'Urutan pemuatan berkas dan aturan tegas soal awalan publik',
+          note: 'Urutan pemuatan file dan aturan tegas soal awalan publik',
         },
         {
           label: 'Config — Store config in the environment',
@@ -1746,12 +1746,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'HSTS',
           meaning:
-            'Header yang memerintahkan peramban selalu memakai `https` untuk domain ini selama `max-age` yang disebutkan. Perlu hati-hati, sebab nilainya tersimpan di peramban pengunjung, jadi menyetel masa berlaku panjang sebelum `https` benar-benar stabil akan mengunci pengunjung dari situsmu sendiri.',
+            'Header yang memerintahkan browser selalu memakai `https` untuk domain ini selama `max-age` yang disebutkan. Perlu hati-hati, sebab nilainya tersimpan di browser pengunjung, jadi menyetel masa berlaku panjang sebelum `https` benar-benar stabil akan mengunci pengunjung dari situsmu sendiri.',
         },
         {
           term: 'mixed content',
           meaning:
-            'Halaman `https` yang memuat sumber daya lewat `http`. Peramban memblokir sebagian besar di antaranya, sehingga gambar atau skrip tidak muncul tanpa error yang jelas di halaman.',
+            'Halaman `https` yang memuat sumber daya lewat `http`. Browser memblokir sebagian besar di antaranya, sehingga gambar atau skrip tidak muncul tanpa error yang jelas di halaman.',
         },
         {
           term: 'HTTP ke HTTPS redirect',
@@ -1803,7 +1803,7 @@ export const lessons: LessonDraft[] = [
         'Blok `has` yang membuat aturan ini bekerja secara selektif. Ia menyaring berdasarkan `host` — hanya permintaan yang datang ke `www.contoh.com` yang dialihkan, sedangkan yang sudah di `contoh.com` dibiarkan. Tanpa penyaring itu, aturannya akan mengalihkan permintaan ke dirinya sendiri dan menghasilkan perulangan redirect tak berujung.',
       ),
       p(
-        'Pola `/:path*` di `source` dan `destination` menyalin **seluruh** jalur beserta segmennya, sehingga `www.contoh.com/kelas/react/hooks` mendarat di `contoh.com/kelas/react/hooks` dan bukan di beranda. `permanent: true` menerbitkan status `308` — pemberitahuan kepada mesin pencari dan browser bahwa perpindahan ini tetap, sehingga tautan lama diteruskan bobot SEO-nya. Pakai `false` (status `307`) selama masih ragu, karena redirect permanen ikut disimpan browser dan sulit ditarik kembali.',
+        'Pola `/:path*` di `source` dan `destination` menyalin **seluruh** jalur beserta segmennya, sehingga `www.contoh.com/kelas/react/hooks` mendarat di `contoh.com/kelas/react/hooks` dan bukan di beranda. `permanent: true` menerbitkan status `308` — pemberitahuan kepada mesin pencari dan browser bahwa perpindahan ini tetap, sehingga link lama diteruskan bobot SEO-nya. Pakai `false` (status `307`) selama masih ragu, karena redirect permanen ikut disimpan browser dan sulit ditarik kembali.',
       ),
       callout(
         'warning',
@@ -1849,7 +1849,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Header `Strict-Transport-Security` memberi tahu browser: "untuk domain ini, **jangan pernah** pakai HTTP lagi". Setelah menerimanya sekali, browser mengubah sendiri setiap tautan `http://` ke `https://` sebelum permintaan dikirim — sehingga tidak ada lagi permintaan tak terenkripsi yang bisa disadap atau dibelokkan, bahkan pada kunjungan pertama di jaringan yang tidak dipercaya.',
+        'Header `Strict-Transport-Security` memberi tahu browser: "untuk domain ini, **jangan pernah** pakai HTTP lagi". Setelah menerimanya sekali, browser mengubah sendiri setiap link `http://` ke `https://` sebelum permintaan dikirim — sehingga tidak ada lagi permintaan tak terenkripsi yang bisa disadap atau dibelokkan, bahkan pada kunjungan pertama di jaringan yang tidak dipercaya.',
       ),
       p(
         'Angka `31536000` adalah satu tahun dalam detik, dan itulah yang membuat header ini sulit dibatalkan: browser mengingatnya selama itu, dan mematikan header tidak menghapus yang sudah tersimpan. `includeSubDomains` memperluasnya ke **semua** subdomain — termasuk yang belum kamu buat, sehingga subdomain internal yang nanti dipasang tanpa sertifikat akan langsung tidak bisa dibuka. Mulai dari `max-age=300` selama beberapa hari, naikkan setelah yakin seluruh subdomain sudah HTTPS.',
@@ -1932,7 +1932,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Untuk langkah ketiga, yang diverifikasi peramban ada tiga hal sekaligus, dan mengetahui ketiganya membuat pesan errornya langsung bisa dibaca.',
+        'Untuk langkah ketiga, yang diverifikasi browser ada tiga hal sekaligus, dan mengetahui ketiganya membuat pesan errornya langsung bisa dibaca.',
       ),
       code(
         'text',
@@ -1986,7 +1986,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Di peramban:
+        Di browser:
 
           NET::ERR_CERT_DATE_INVALID          sertifikat kedaluwarsa
           NET::ERR_CERT_COMMON_NAME_INVALID   nama tidak cocok
@@ -2030,7 +2030,7 @@ export const lessons: LessonDraft[] = [
 
         4. HSTS dipasang terlalu cepat
 
-           Peramban MENYIMPAN kebijakan itu. Bila TLS-nya belum benar,
+           Browser MENYIMPAN kebijakan itu. Bila TLS-nya belum benar,
            pengunjung yang sudah menerimanya tidak bisa turun ke http
            untuk memperbaikinya. Uji dengan max-age kecil dulu.
         `,
@@ -2069,7 +2069,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memasang HSTS panjang sejak awal',
             'Katanya praktik yang baik',
-            'Peramban menyimpannya. Bila TLS-nya bermasalah, pengunjung tidak bisa turun ke http. Uji dengan nilai kecil dulu',
+            'Browser menyimpannya. Bila TLS-nya bermasalah, pengunjung tidak bisa turun ke http. Uji dengan nilai kecil dulu',
           ],
           [
             'Memakai `-k` saat menguji dengan `curl`',
@@ -2119,17 +2119,17 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Cache-Control',
           meaning:
-            'Header HTTP yang menentukan siapa boleh menyimpan sebuah respons dan berapa lama. Direktif yang paling sering dipakai adalah `max-age` untuk peramban, `s-maxage` untuk cache bersama seperti CDN, dan `no-store` untuk isi yang tidak boleh disimpan sama sekali.',
+            'Header HTTP yang menentukan siapa boleh menyimpan sebuah respons dan berapa lama. Direktif yang paling sering dipakai adalah `max-age` untuk browser, `s-maxage` untuk cache bersama seperti CDN, dan `no-store` untuk isi yang tidak boleh disimpan sama sekali.',
         },
         {
           term: 'immutable',
           meaning:
-            'Direktif yang menyatakan isi sebuah alamat tidak akan pernah berubah, sehingga peramban tidak perlu memeriksanya lagi selama masa berlakunya. Aman dipakai untuk berkas yang namanya memuat hash isi.',
+            'Direktif yang menyatakan isi sebuah alamat tidak akan pernah berubah, sehingga browser tidak perlu memeriksanya lagi selama masa berlakunya. Aman dipakai untuk file yang namanya memuat hash isi.',
         },
         {
           term: 'fingerprinting',
           meaning:
-            'Menyisipkan hash isi ke dalam nama berkas, misalnya `app.4f3a9c.js`. Membuat berkas baru selalu punya alamat baru, sehingga cache lama tidak perlu dihapus dan berkas lama tidak pernah tersaji keliru.',
+            'Menyisipkan hash isi ke dalam nama file, misalnya `app.4f3a9c.js`. Membuat file baru selalu punya alamat baru, sehingga cache lama tidak perlu dihapus dan file lama tidak pernah tersaji keliru.',
         },
         {
           term: 'stale-while-revalidate',
@@ -2139,7 +2139,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'ETag',
           meaning:
-            'Penanda versi sebuah respons yang dikirim server. Peramban mengirimkannya kembali pada permintaan berikutnya, dan bila isinya belum berubah server menjawab `304 Not Modified` tanpa mengirim ulang isinya.',
+            'Penanda versi sebuah respons yang dikirim server. Browser mengirimkannya kembali pada permintaan berikutnya, dan bila isinya belum berubah server menjawab `304 Not Modified` tanpa mengirim ulang isinya.',
         },
         {
           term: 'cache invalidation',
@@ -2172,7 +2172,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        # Nama berkas memuat hash isinya -> aman di-cache selamanya
+        # Nama file memuat hash isinya -> aman di-cache selamanya
         /_next/static/chunks/main-a1b2c3.js
         Cache-Control: public, max-age=31536000, immutable
         `,
@@ -2205,7 +2205,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Tiga baris di potongan pertama adalah pengaturan **setingkat rute**, dan ketiganya saling meniadakan sehingga hanya satu yang boleh dipakai per berkas. `force-static` membangun halaman sekali saat build lalu tidak pernah lagi, `revalidate = 3600` membangunnya ulang di latar belakang paling cepat sejam sekali sebagai ISR, sedangkan `force-dynamic` melewati cache sepenuhnya dan merender di setiap permintaan.',
+        'Tiga baris di potongan pertama adalah pengaturan **setingkat rute**, dan ketiganya saling meniadakan sehingga hanya satu yang boleh dipakai per file. `force-static` membangun halaman sekali saat build lalu tidak pernah lagi, `revalidate = 3600` membangunnya ulang di latar belakang paling cepat sejam sekali sebagai ISR, sedangkan `force-dynamic` melewati cache sepenuhnya dan merender di setiap permintaan.',
       ),
       p(
         "Potongan kedua bekerja **setingkat pemanggilan**, yang lebih halus dan biasanya itulah yang kamu butuhkan. `next: { revalidate: 60 }` menetapkan umur cache untuk satu permintaan data saja, `next: { tags: ['artikel'] }` memberinya label sehingga bisa dibuang berdasarkan peristiwa alih-alih waktu, sedangkan `cache: 'no-store'` mematikan cache untuk data yang harus selalu segar, misalnya saldo atau notifikasi.",
@@ -2341,7 +2341,7 @@ export const lessons: LessonDraft[] = [
         Empat tempat yang menyimpan salinan, dan masing-masing punya
         aturannya sendiri:
 
-          peramban pengunjung    Cache-Control
+          browser pengunjung     Cache-Control
           CDN                    Cache-Control + s-maxage
           cache framework        revalidate, tag
           basis data / aplikasi  cache buatan sendiri
@@ -2365,12 +2365,12 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '`max-age=60`',
-            'Peramban boleh memakainya 60 detik tanpa bertanya',
+            'Browser boleh memakainya 60 detik tanpa bertanya',
             'Aset yang berubah sesekali',
           ],
           [
             '`s-maxage=3600`',
-            'CDN boleh 1 jam; peramban ikut `max-age`',
+            'CDN boleh 1 jam; browser ikut `max-age`',
             'Halaman publik yang sama untuk semua',
           ],
           [
@@ -2381,12 +2381,12 @@ export const lessons: LessonDraft[] = [
           [
             '`immutable`',
             'Tidak akan pernah berubah, jangan pernah tanya',
-            'Berkas bernama dengan hash isinya',
+            'File bernama dengan hash isinya',
           ],
         ],
       ),
       p(
-        'Baris terakhir itu yang membuat aset statis bisa di-cache selamanya tanpa risiko, dan syaratnya ada pada nama berkasnya.',
+        'Baris terakhir itu yang membuat aset statis bisa di-cache selamanya tanpa risiko, dan syaratnya ada pada nama file-nya.',
       ),
       code(
         'text',
@@ -2397,15 +2397,15 @@ export const lessons: LessonDraft[] = [
           .next/static/chunks/25o46h8mdjlrg.js
           .next/static/vSWvY79vbpK8BjI4thMoG/_buildManifest.js
 
-        Nama berkasnya memuat penanda yang berubah bila isinya berubah.
+        Nama file-nya memuat penanda yang berubah bila isinya berubah.
         Karena itu aturannya bisa sangat agresif:
 
           /_next/static/*  -> Cache-Control: public, max-age=31536000, immutable
           halaman HTML     -> Cache-Control: no-cache  (validasi tiap kali)
 
         HTML tidak boleh di-cache lama, sebab ia yang memuat NAMA
-        berkas statis yang baru. Bila HTML-nya basi, pengunjung tetap
-        memuat berkas lama meski yang baru sudah tersedia.
+        file statis yang baru. Bila HTML-nya basi, pengunjung tetap
+        memuat file lama meski yang baru sudah tersedia.
         `,
         {
           caption:
@@ -2471,7 +2471,7 @@ export const lessons: LessonDraft[] = [
         3. Cache CDN menyajikan jawaban origin yang salah
 
            Lupa Vary: Origin pada respons CORS. Salinan untuk satu
-           origin disajikan ke origin lain, dan peramban menolaknya.
+           origin disajikan ke origin lain, dan browser menolaknya.
            Gejalanya: gagal untuk sebagian pengguna, berhasil untuk
            yang lain, berubah-ubah.
         `,
@@ -2492,7 +2492,7 @@ export const lessons: LessonDraft[] = [
           - Cache-Control: no-store terpasang di seluruh respons
             karena middleware memasangnya tanpa pandang bulu
           - Vary terlalu luas
-            Vary: User-Agent berarti satu salinan per jenis peramban
+            Vary: User-Agent berarti satu salinan per jenis browser
 
         Cara memeriksanya, dan ini yang paling langsung:
           curl -sI <url> | grep -iE 'cf-cache-status|x-vercel-cache|age'
@@ -2515,7 +2515,7 @@ export const lessons: LessonDraft[] = [
           tanpa penggabungan : 50 perhitungan
           dengan penggabungan:  1 perhitungan
 
-        Waktu dindingnya hampir sama, yaitu 122 melawan 121 ms.
+        Wall-clock time-nya hampir sama, yaitu 122 melawan 121 ms.
         Yang dihemat adalah BEBAN, bukan latensi — dan itu yang
         menentukan apakah basis datamu bertahan saat lonjakan.
         `,
@@ -2531,7 +2531,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memasang `max-age` panjang pada halaman HTML',
             'Biar cepat',
-            'HTML memuat nama berkas statis yang baru. HTML basi membuat rilis tidak pernah sampai ke pengunjung',
+            'HTML memuat nama file statis yang baru. HTML basi membuat rilis tidak pernah sampai ke pengunjung',
           ],
           [
             'Meng-cache halaman yang isinya bergantung cookie',
@@ -2574,7 +2574,7 @@ export const lessons: LessonDraft[] = [
           label: 'HTTP caching',
           href: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching',
           source: 'MDN',
-          note: 'Gambaran utuh cara peramban dan cache bersama memutuskan menyimpan',
+          note: 'Gambaran utuh cara browser dan cache bersama memutuskan menyimpan',
         },
         {
           label: 'Caching',

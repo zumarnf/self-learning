@@ -23,13 +23,20 @@ import type { DashboardData } from './page';
  * borrowed from elsewhere: an inflated statistic on a personal learning tool would be lying to
  * the only person who reads it (PRD principle 5).
  */
-export function DashboardClient({ curriculum, lessons, totals, start }: DashboardData) {
+export function DashboardClient({ tracks, curriculum, lessons, totals, starts }: DashboardData) {
   const { data, hydrated } = useLearningStore();
 
   if (!hydrated) return <DashboardSkeleton />;
 
   const overall = overallProgress(data, curriculum);
   const next = resolveContinue(data, lessons);
+  // Progress is reported for the track being walked, not the whole curriculum: "31 of 476" would
+  // tell a QA-only reader they are barely started on a path they are actually halfway through.
+  const activeTrack = tracks.find((track) => track.slug === next?.track) ?? tracks[0];
+  const trackProgress = overallProgress(
+    data,
+    curriculum.filter((category) => category.track === activeTrack?.slug),
+  );
   const streak = computeStreak(data.activity, new Date());
   const review = collectReviewList(data, lessons);
   const activity = recentActivity(data.activity, new Date(), 30);
@@ -44,7 +51,8 @@ export function DashboardClient({ curriculum, lessons, totals, start }: Dashboar
               Selamat datang kembali.
             </h1>
             <p className="tabular text-muted mt-2">
-              Kamu sudah menyelesaikan {overall.done} dari {overall.total} sub-bab.
+              Kamu sudah menyelesaikan {trackProgress.done} dari {trackProgress.total} sub-bab di
+              jalur {activeTrack?.title}.
             </p>
           </header>
 
@@ -84,9 +92,12 @@ export function DashboardClient({ curriculum, lessons, totals, start }: Dashboar
             )}
 
             <Card className="flex flex-col items-center justify-center gap-3 p-6">
-              <ProgressRing progress={overall} label="Progres keseluruhan" />
+              <ProgressRing
+                progress={trackProgress}
+                label={`Progres jalur ${activeTrack?.title}`}
+              />
               <p className="tabular text-muted text-xs">
-                {overall.done} / {overall.total} sub-bab
+                {trackProgress.done} / {trackProgress.total} sub-bab
               </p>
               <StreakBadge days={streak.current} />
             </Card>
@@ -94,38 +105,47 @@ export function DashboardClient({ curriculum, lessons, totals, start }: Dashboar
 
           <section className="mt-10">
             <h2 className="text-text font-sans text-sm font-semibold">Progres per kategori</h2>
-            <ul className="divide-border border-border mt-3 divide-y overflow-hidden rounded-lg border">
-              {curriculum.map((category) => {
-                const progress = categoryProgress(data, category);
-                return (
-                  <li key={category.slug}>
-                    <Link
-                      href={`/kelas/${category.slug}`}
-                      className="hover:bg-raised duration-fast flex items-center gap-4 px-4 py-3 transition-colors"
-                    >
-                      <span className="tabular text-faint w-4 shrink-0 text-xs">
-                        {category.order}
-                      </span>
-                      <span className="text-text w-44 shrink-0 truncate text-sm">
-                        {category.title}
-                      </span>
-                      <ProgressBar
-                        progress={progress}
-                        label={category.title}
-                        className="hidden flex-1 sm:block"
-                      />
-                      <span className="tabular text-muted w-10 shrink-0 text-right text-xs">
-                        {progress.percent}%
-                      </span>
-                      <span className="tabular text-faint hidden w-16 shrink-0 text-right text-xs sm:block">
-                        {progress.done}/{progress.total}
-                      </span>
-                      <ChevronRightIcon size={14} className="text-faint shrink-0" />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            {tracks.map((track) => (
+              <div key={track.slug} className="mt-4">
+                <h3 className="text-2xs text-faint font-medium tracking-[0.1em] uppercase">
+                  {track.title}
+                </h3>
+                <ul className="divide-border border-border mt-2 divide-y overflow-hidden rounded-lg border">
+                  {curriculum
+                    .filter((category) => category.track === track.slug)
+                    .map((category) => {
+                      const progress = categoryProgress(data, category);
+                      return (
+                        <li key={category.slug}>
+                          <Link
+                            href={`/kelas/${category.slug}`}
+                            className="hover:bg-raised duration-fast flex items-center gap-4 px-4 py-3 transition-colors"
+                          >
+                            <span className="tabular text-faint w-4 shrink-0 text-xs">
+                              {category.order}
+                            </span>
+                            <span className="text-text w-44 shrink-0 truncate text-sm">
+                              {category.title}
+                            </span>
+                            <ProgressBar
+                              progress={progress}
+                              label={category.title}
+                              className="hidden flex-1 sm:block"
+                            />
+                            <span className="tabular text-muted w-10 shrink-0 text-right text-xs">
+                              {progress.percent}%
+                            </span>
+                            <span className="tabular text-faint hidden w-16 shrink-0 text-right text-xs sm:block">
+                              {progress.done}/{progress.total}
+                            </span>
+                            <ChevronRightIcon size={14} className="text-faint shrink-0" />
+                          </Link>
+                        </li>
+                      );
+                    })}
+                </ul>
+              </div>
+            ))}
           </section>
 
           <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -167,7 +187,7 @@ export function DashboardClient({ curriculum, lessons, totals, start }: Dashboar
           </div>
         </>
       ) : (
-        <EmptyDashboard curriculum={curriculum} totals={totals} start={start} />
+        <EmptyDashboard tracks={tracks} curriculum={curriculum} totals={totals} starts={starts} />
       )}
     </div>
   );
@@ -199,58 +219,84 @@ function ActivityStrip({ activity }: { activity: { day: string; count: number }[
 
 /**
  * The empty state carries real information: what the curriculum contains and exactly where to
- * start. A dashboard full of zeroes explains nothing (FR-6.2).
+ * start. A dashboard full of zeroes explains nothing (FR-6.2). With more than one track there is
+ * no single "right" first lesson, so each track offers its own.
  */
 function EmptyDashboard({
+  tracks,
   curriculum,
   totals,
-  start,
-}: Pick<DashboardData, 'curriculum' | 'totals' | 'start'>) {
+  starts,
+}: Pick<DashboardData, 'tracks' | 'curriculum' | 'totals' | 'starts'>) {
   return (
-    <div className="mx-auto max-w-2xl py-8 text-center">
+    <div className="mx-auto max-w-3xl py-8 text-center">
       <h1 className="text-text font-sans text-2xl font-semibold tracking-tight md:text-3xl">
         Belum ada yang dimulai — itu wajar.
       </h1>
       <p className="text-muted mx-auto mt-4 max-w-prose">
-        Kurikulum ini punya {totals.categories} tahap, {totals.chapters} bab, dan {totals.lessons}{' '}
-        sub-bab, dari JavaScript dari nol sampai men-deploy aplikasi fullstack ke produksi.
+        Kurikulum ini punya {totals.tracks} jalur, {totals.chapters} bab, dan {totals.lessons}{' '}
+        sub-bab. Pilih jalur yang sesuai dengan pekerjaan yang ingin kamu tuju.
       </p>
 
-      {start ? (
-        <Card className="mt-8 p-6 text-left">
-          <Eyebrow>Titik masuk yang disarankan</Eyebrow>
-          <p className="text-muted mt-3 text-xs">
-            {start.categoryTitle} · Bab {start.chapterNumber} {start.chapterTitle}
-          </p>
-          <p className="text-text mt-1 font-sans text-lg font-medium">
-            <span className="tabular text-faint mr-2">{start.number}</span>
-            {start.title}
-          </p>
-          <p className="tabular text-faint mt-1 text-xs">± {start.minutes} menit</p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <ButtonLink variant="primary" href={`/kelas/${start.key}`}>
-              Mulai belajar
-              <ChevronRightIcon size={15} />
-            </ButtonLink>
-            <ButtonLink href="/roadmap">Lihat roadmap dulu</ButtonLink>
-          </div>
-        </Card>
-      ) : null}
+      <div className="mt-8 grid gap-4 text-left md:grid-cols-2">
+        {tracks.map((track) => {
+          const start = starts.find((lesson) => lesson.track === track.slug);
+          return (
+            <Card key={track.slug} className="flex flex-col p-6">
+              <Eyebrow>Jalur {track.title}</Eyebrow>
+              <p className="text-2xs text-faint mt-2 tracking-[0.08em] uppercase">
+                {track.tagline}
+              </p>
+              {start ? (
+                <>
+                  <p className="text-muted mt-4 text-xs">
+                    {start.categoryTitle} · Bab {start.chapterNumber} {start.chapterTitle}
+                  </p>
+                  <p className="text-text mt-1 font-sans text-lg font-medium">
+                    <span className="tabular text-faint mr-2">{start.number}</span>
+                    {start.title}
+                  </p>
+                  <p className="tabular text-faint mt-1 text-xs">± {start.minutes} menit</p>
+                </>
+              ) : null}
 
-      <ul className="mt-8 grid gap-2 text-left sm:grid-cols-2">
-        {curriculum.map((category) => (
-          <li key={category.slug}>
-            <Link
-              href={`/kelas/${category.slug}`}
-              className="border-border hover:bg-raised duration-fast flex items-baseline gap-2 rounded-md border px-3 py-2.5 transition-colors"
-            >
-              <span className="tabular text-faint text-xs">{category.order}</span>
-              <span className="text-text flex-1 text-sm">{category.title}</span>
-              <span className="tabular text-2xs text-faint">{category.lessonCount} sub-bab</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+              <ul className="mt-5 space-y-1">
+                {curriculum
+                  .filter((category) => category.track === track.slug)
+                  .map((category) => (
+                    <li key={category.slug}>
+                      <Link
+                        href={`/kelas/${category.slug}`}
+                        className="hover:bg-raised duration-fast -mx-2 flex items-baseline gap-2 rounded-md px-2 py-1.5 transition-colors"
+                      >
+                        <span className="tabular text-faint text-xs">{category.order}</span>
+                        <span className="text-text flex-1 text-sm">{category.title}</span>
+                        <span className="tabular text-2xs text-faint">
+                          {category.lessonCount} sub-bab
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+
+              {start ? (
+                <ButtonLink
+                  variant="primary"
+                  className="mt-6 self-start"
+                  href={`/kelas/${start.key}`}
+                >
+                  Mulai jalur ini
+                  <ChevronRightIcon size={15} />
+                </ButtonLink>
+              ) : null}
+            </Card>
+          );
+        })}
+      </div>
+
+      <div className="mt-6">
+        <ButtonLink href="/roadmap">Lihat roadmap dulu</ButtonLink>
+      </div>
     </div>
   );
 }

@@ -45,7 +45,11 @@ export const chapter = defineChapter({
   // (plans/revisi-studi-kasus-error-kesalahan/) — tiga bagian berjudul tetap ditambahkan tepat
   // sebelum Rangkuman di tiap sub-bab. Pesan error di dalamnya dijalankan sungguhan lebih dulu,
   // bukan ditulis dari ingatan.
-  reviewedAt: '2026-09-05',
+  // 2026-10-10: rujukan lama yang salah dibetulkan (XSS ke Bab 4, `useState` ke Frontend
+  // Intermediate Bab 4 dan 7), dan satu callout di praktik menandai bug `buatToko` tanpa
+  // `dibuatPada` sebagai bug yang sengaja dibiarkan untuk studi kasus 6.8, atas keputusan user.
+  // Perbaikan yang disarankan callout itu dijalankan dengan Node 26.5.0. Logika bab ini tidak diubah.
+  reviewedAt: '2026-10-10',
   lessons: [
     written(
       'apa-itu-javascript',
@@ -94,17 +98,17 @@ export const chapter = defineChapter({
           {
             term: 'fs',
             meaning:
-              'Singkatan *file system*, artinya **sistem berkas**. Modul **Node.js** untuk membaca, menulis, menyalin, dan menghapus berkas di komputer tempat program itu berjalan — misalnya `fs.readFileSync("data.json")`. Modul ini **sengaja tidak ada di browser**, dan itu keputusan keamanan yang penting: kalau ada, halaman web mana pun yang kamu buka bisa membaca dokumen pribadimu. Kamu akan memakainya mulai Bab Backend Basic.',
+              'Singkatan *file system*, artinya **sistem berkas**. Modul **Node.js** untuk membaca, menulis, menyalin, dan menghapus file di komputer tempat program itu berjalan — misalnya `fs.readFileSync("data.json")`. Modul ini **sengaja tidak ada di browser**, dan itu keputusan keamanan yang penting: kalau ada, halaman web mana pun yang kamu buka bisa membaca dokumen pribadimu. Kamu akan memakainya mulai Bab Backend Basic.',
           },
           {
             term: 'path',
             meaning:
-              'Artinya *jalur*. Modul **Node.js** untuk merangkai dan membedah alamat berkas dengan benar. Kelihatannya sepele sampai kamu sadar bahwa Windows memisahkan folder dengan `\\` sementara Linux dan macOS memakai `/` — merangkai alamat dengan penyambungan teks biasa akan rusak begitu programnya pindah sistem operasi. `path.join("src", "lib", "util.js")` menyerahkan urusan itu ke Node.',
+              'Artinya *jalur*. Modul **Node.js** untuk merangkai dan membedah alamat file dengan benar. Kelihatannya sepele sampai kamu sadar bahwa Windows memisahkan folder dengan `\\` sementara Linux dan macOS memakai `/` — merangkai alamat dengan penyambungan teks biasa akan rusak begitu programnya pindah sistem operasi. `path.join("src", "lib", "util.js")` menyerahkan urusan itu ke Node.',
           },
           {
             term: 'process',
             meaning:
-              'Artinya *proses*, yaitu satu program yang sedang berjalan di sistem operasi. Objek **Node.js** yang mewakili program**mu** sendiri: dari sini kamu membaca argumen baris perintah (`process.argv`), variabel lingkungan (`process.env`, tempat rahasia seperti password database disimpan), dan menghentikan program (`process.exit()`). Objek ini akan sering muncul lagi di bab Deployment.',
+              'Artinya *proses*, yaitu satu program yang sedang berjalan di sistem operasi. Objek **Node.js** yang mewakili program**mu** sendiri: dari sini kamu membaca argumen baris perintah (`process.argv`), environment variable (`process.env`, tempat rahasia seperti password database disimpan), dan menghentikan program (`process.exit()`). Objek ini akan sering muncul lagi di bab Deployment.',
           },
           {
             term: 'http',
@@ -119,7 +123,7 @@ export const chapter = defineChapter({
           {
             term: 'REPL',
             meaning:
-              'Singkatan *Read–Eval–Print Loop*, dibaca "re-pel". Empat kata itu adalah siklus kerjanya: **Read** (baca satu baris yang kamu ketik), **Eval** (jalankan), **Print** (tampilkan hasilnya), **Loop** (ulangi dari awal). Console browser adalah REPL, begitu juga perintah `node` yang dijalankan tanpa nama berkas. Kelebihannya: kamu bisa menguji satu gagasan dalam hitungan detik tanpa membuat berkas apa pun.',
+              'Singkatan *Read–Eval–Print Loop*, dibaca "re-pel". Empat kata itu adalah siklus kerjanya: **Read** (baca satu baris yang kamu ketik), **Eval** (jalankan), **Print** (tampilkan hasilnya), **Loop** (ulangi dari awal). Console browser adalah REPL, begitu juga perintah `node` yang dijalankan tanpa nama file. Kelebihannya: kamu bisa menguji satu gagasan dalam hitungan detik tanpa membuat file apa pun.',
           },
           {
             term: 'parse',
@@ -129,7 +133,7 @@ export const chapter = defineChapter({
           {
             term: 'defer',
             meaning:
-              'Artinya *menunda*. Atribut pada tag `<script>` yang menyuruh browser tetap mengunduh berkas skrip secara paralel, tapi **baru menjalankannya setelah seluruh HTML selesai dibaca**. Tanpa itu, skrip yang mencari elemen halaman sering gagal karena elemennya memang belum ada saat skrip berjalan. Skrip bertipe module sudah otomatis berperilaku seperti ini.',
+              'Artinya *menunda*. Atribut pada tag `<script>` yang menyuruh browser tetap mengunduh file skrip secara paralel, tapi **baru menjalankannya setelah seluruh HTML selesai dibaca**. Tanpa itu, skrip yang mencari elemen halaman sering gagal karena elemennya memang belum ada saat skrip berjalan. Skrip bertipe module sudah otomatis berperilaku seperti ini.',
           },
           {
             term: 'LTS',
@@ -165,7 +169,7 @@ export const chapter = defineChapter({
           'Inti bahasanya (`let`, `if`, `Array`, `Promise`) sama di ketiganya.',
         ),
         p(
-          'Ada satu cara sederhana untuk mengingat pembagiannya. Semua yang berhubungan dengan **layar, klik, dan halaman**, seperti `document`, `window`, dan `localStorage`, hanya masuk akal di browser, karena hanya di sanalah ada halaman yang dilihat orang. Sebaliknya, semua yang berhubungan dengan **berkas, folder, dan mesin**, seperti `fs`, `path`, dan `process`, hanya masuk akal di Node.js, karena di sanalah programmu benar-benar punya akses ke komputer.',
+          'Ada satu cara sederhana untuk mengingat pembagiannya. Semua yang berhubungan dengan **layar, klik, dan halaman**, seperti `document`, `window`, dan `localStorage`, hanya masuk akal di browser, karena hanya di sanalah ada halaman yang dilihat orang. Sebaliknya, semua yang berhubungan dengan **file, folder, dan mesin**, seperti `fs`, `path`, dan `process`, hanya masuk akal di Node.js, karena di sanalah programmu benar-benar punya akses ke komputer.',
         ),
         p(
           'Pembagian itu bukan kebetulan, melainkan **keputusan keamanan yang disengaja**. Kalau halaman web bisa memanggil `fs`, situs mana pun yang kamu buka, termasuk yang jahat, bisa membaca dokumen di laptopmu tanpa kamu sadari. Browser sengaja tidak menyediakan perintah itu sama sekali, dan itulah sebabnya ketiadaannya bukan kekurangan yang perlu "diakali".',
@@ -232,7 +236,7 @@ export const chapter = defineChapter({
           { filename: 'app.js' },
         ),
         p(
-          'Dua berkas ini bekerja berpasangan, dan yang menyambungkannya hanya satu baris berupa `<script type="module" src="./app.js">`. Atribut `src` menunjuk berkas JavaScript-nya, dan `./` di depannya berarti "di folder yang sama dengan berkas HTML ini". Letak tag itu di bagian bawah `<body>` juga bukan kebetulan, sebab browser membaca HTML dari atas ke bawah, jadi menaruh skrip di akhir menjamin seluruh isi halaman sudah ada saat skrip mulai berjalan. Perhatikan `app.js` sama sekali tidak menyebut `index.html`, sebab hubungannya satu arah dengan HTML yang memanggil JS. Isi `app.js` sendiri hanya menghitung selisih dua angka lalu mencetaknya lewat template literal, dan hasilnya muncul di console alih-alih di halaman karena `console.log` memang menulis ke sana.',
+          'Dua file ini bekerja berpasangan, dan yang menyambungkannya hanya satu baris berupa `<script type="module" src="./app.js">`. Atribut `src` menunjuk file JavaScript-nya, dan `./` di depannya berarti "di folder yang sama dengan file HTML ini". Letak tag itu di bagian bawah `<body>` juga bukan kebetulan, sebab browser membaca HTML dari atas ke bawah, jadi menaruh skrip di akhir menjamin seluruh isi halaman sudah ada saat skrip mulai berjalan. Perhatikan `app.js` sama sekali tidak menyebut `index.html`, sebab hubungannya satu arah dengan HTML yang memanggil JS. Isi `app.js` sendiri hanya menghitung selisih dua angka lalu mencetaknya lewat template literal, dan hasilnya muncul di console alih-alih di halaman karena `console.log` memang menulis ke sana.',
         ),
         callout(
           'warning',
@@ -259,7 +263,7 @@ export const chapter = defineChapter({
           `,
         ),
         p(
-          'Ketiga perintah ini diketik di **terminal** dan bukan di dalam berkas JavaScript, dan itu perbedaan pertama yang perlu dipegang. `node --version` bukan sekadar formalitas, sebab kalau terminal menjawab `command not found`, artinya Node.js memang belum terpasang, dan itu jauh lebih baik diketahui sekarang daripada saat kamu bingung kenapa perintah berikutnya tidak jalan. `node app.js` menjalankan seluruh isi berkas dari atas ke bawah lalu keluar, persis seperti browser menjalankan `app.js` tadi, dan bedanya di sini tidak ada halaman, tidak ada `document`, dan hasilnya tercetak langsung di terminal. `node` tanpa argumen membuka REPL, padanan console browser yang berjalan di terminal, dan cocok untuk mencoba satu-dua baris tanpa membuat berkas. Perhatikan baris berawalan `#` adalah komentar di terminal dan bukan perintah, jadi tidak perlu ikut diketik.',
+          'Ketiga perintah ini diketik di **terminal** dan bukan di dalam file JavaScript, dan itu perbedaan pertama yang perlu dipegang. `node --version` bukan sekadar formalitas, sebab kalau terminal menjawab `command not found`, artinya Node.js memang belum terpasang, dan itu jauh lebih baik diketahui sekarang daripada saat kamu bingung kenapa perintah berikutnya tidak jalan. `node app.js` menjalankan seluruh isi file dari atas ke bawah lalu keluar, persis seperti browser menjalankan `app.js` tadi, dan bedanya di sini tidak ada halaman, tidak ada `document`, dan hasilnya tercetak langsung di terminal. `node` tanpa argumen membuka REPL, padanan console browser yang berjalan di terminal, dan cocok untuk mencoba satu-dua baris tanpa membuat file. Perhatikan baris berawalan `#` adalah komentar di terminal dan bukan perintah, jadi tidak perlu ikut diketik.',
         ),
         callout(
           'info',
@@ -287,7 +291,7 @@ export const chapter = defineChapter({
           '**`Uncaught`** — artinya *tidak tertangkap*. Error ini muncul dan tidak ada satu pun kode yang bersiap menanganinya, sehingga program berhenti. Cara menangkapnya dibahas di Sub-bab 1.14.',
           '**`ReferenceError`** — jenis errornya. Nama ini sudah memberi tahu banyak: ada sebuah **nama** yang dipakai padahal tidak pernah dideklarasikan. Jenis lain yang akan sering kamu temui adalah `TypeError` (nilainya ada, tapi tipenya tidak bisa diperlakukan begitu) dan `SyntaxError` (tulisannya salah, dan program bahkan tidak sempat berjalan).',
           '**`nilai is not defined`** — nama yang bermasalah. Tersangka pertamanya hampir selalu salah ketik, atau variabel yang dideklarasikan di scope lain sehingga tidak terlihat dari sini.',
-          '**`app.js:7:15`** — berkas `app.js`, **baris 7**, **kolom 15**. Inilah titik yang harus kamu buka lebih dulu; jangan mulai menebak dari tempat lain.',
+          '**`app.js:7:15`** — file `app.js`, **baris 7**, **kolom 15**. Inilah titik yang harus kamu buka lebih dulu; jangan mulai menebak dari tempat lain.',
           '**Baris-baris di bawahnya** adalah *stack trace*. Ia menjawab pertanyaan "kenapa fungsi ini sampai dijalankan?" dengan menunjukkan rantai pemanggilnya, dari yang terbaru ke yang terlama.',
         ),
         callout(
@@ -299,15 +303,15 @@ export const chapter = defineChapter({
         divider,
         h2('Studi kasus di project nyata'),
         p(
-          'Bayangkan kamu mengerjakan toko online kecil. Halaman produk menampilkan harga dalam rupiah, dan tiap malam ada skrip yang merangkum penjualan hari itu menjadi berkas CSV untuk dikirim ke pemilik toko. Halaman produk berjalan di browser, sedangkan skrip laporan berjalan di Node.js. Keduanya harus memformat rupiah dengan cara yang sama persis, sebab kalau berbeda, angka di layar dan angka di laporan akan terlihat seperti dua angka yang berbeda padahal sumbernya satu.',
+          'Bayangkan kamu mengerjakan toko online kecil. Halaman produk menampilkan harga dalam rupiah, dan tiap malam ada skrip yang merangkum penjualan hari itu menjadi file CSV untuk dikirim ke pemilik toko. Halaman produk berjalan di browser, sedangkan skrip laporan berjalan di Node.js. Keduanya harus memformat rupiah dengan cara yang sama persis, sebab kalau berbeda, angka di layar dan angka di laporan akan terlihat seperti dua angka yang berbeda padahal sumbernya satu.',
         ),
         p(
-          'Inilah bentuk paling sering dari materi sub-bab ini di pekerjaan sungguhan. Persoalannya bukan memilih browser atau Node.js, melainkan menulis satu berkas yang aman dipakai keduanya, lalu menaruh bagian yang khusus browser dan yang khusus Node.js di berkas terpisah. Berkas bersama itu tidak boleh menyentuh `document` maupun `node:fs`, karena begitu ia menyentuh salah satunya, ia langsung berhenti bisa dipakai di sisi yang lain.',
+          'Inilah bentuk paling sering dari materi sub-bab ini di pekerjaan sungguhan. Persoalannya bukan memilih browser atau Node.js, melainkan menulis satu file yang aman dipakai keduanya, lalu menaruh bagian yang khusus browser dan yang khusus Node.js di file terpisah. File bersama itu tidak boleh menyentuh `document` maupun `node:fs`, karena begitu ia menyentuh salah satunya, ia langsung berhenti bisa dipakai di sisi yang lain.',
         ),
         code(
           'js',
           `
-          // Berkas bersama. Sengaja tidak menyentuh document maupun node:fs,
+          // File bersama. Sengaja tidak menyentuh document maupun node:fs,
           // supaya browser dan Node.js sama-sama bisa mengimpornya.
 
           const pemformat = new Intl.NumberFormat('id-ID', {
@@ -326,12 +330,12 @@ export const chapter = defineChapter({
           { filename: 'src/format-rupiah.js' },
         ),
         p(
-          'Tiga hal di berkas ini yang membuatnya aman dipakai di dua runtime sekaligus. Pertama, satu-satunya API yang dipakai adalah `Intl.NumberFormat`, dan itu bagian dari bahasa JavaScript sendiri sehingga tersedia di browser maupun Node.js. Kedua, `pemformat` dibuat satu kali di luar fungsi, bukan di dalamnya, sebab membuat objek `Intl` termasuk operasi mahal dan memanggilnya untuk tiap harga di halaman berisi seratus produk akan terasa. Ketiga, fungsinya menolak masukan yang bukan number lewat `throw` alih-alih diam-diam mengembalikan teks aneh, dan itu yang membuat kesalahan ketahuan di tempat ia dibuat bukan di tempat ia terlihat.',
+          'Tiga hal di file ini yang membuatnya aman dipakai di dua runtime sekaligus. Pertama, satu-satunya API yang dipakai adalah `Intl.NumberFormat`, dan itu bagian dari bahasa JavaScript sendiri sehingga tersedia di browser maupun Node.js. Kedua, `pemformat` dibuat satu kali di luar fungsi, bukan di dalamnya, sebab membuat objek `Intl` termasuk operasi mahal dan memanggilnya untuk tiap harga di halaman berisi seratus produk akan terasa. Ketiga, fungsinya menolak masukan yang bukan number lewat `throw` alih-alih diam-diam mengembalikan teks aneh, dan itu yang membuat kesalahan ketahuan di tempat ia dibuat bukan di tempat ia terlihat.',
         ),
         code(
           'js',
           `
-          // Hanya jalan di browser. Berkas inilah yang boleh menyentuh document.
+          // Hanya jalan di browser. File inilah yang boleh menyentuh document.
           import { formatRupiah } from './format-rupiah.js';
 
           for (const el of document.querySelectorAll('[data-harga]')) {
@@ -344,7 +348,7 @@ export const chapter = defineChapter({
         code(
           'js',
           `
-          // Hanya jalan di Node.js. Berkas inilah yang boleh menyentuh node:fs.
+          // Hanya jalan di Node.js. File inilah yang boleh menyentuh node:fs.
           import { writeFile } from 'node:fs/promises';
           import { formatRupiah } from '../src/format-rupiah.js';
 
@@ -360,15 +364,15 @@ export const chapter = defineChapter({
           { filename: 'scripts/laporan.js' },
         ),
         p(
-          'Dua berkas terakhir tidak pernah saling mengimpor, dan itu bukan kebetulan melainkan inti polanya. Yang mereka bagi hanya `format-rupiah.js` di tengah. `halaman-produk.js` mengambil angka dari atribut `data-harga` di HTML lalu menuliskannya kembali sebagai teks, sedangkan `laporan.js` mengambil angka dari array lalu menuliskannya ke berkas. Sumber data dan tujuan keluarannya berbeda total, tapi aturan formatnya satu, sehingga kalau nanti pemilik toko minta angkanya pakai koma desimal, kamu cukup mengubah satu berkas dan kedua sisi ikut berubah.',
+          'Dua file terakhir tidak pernah saling mengimpor, dan itu bukan kebetulan melainkan inti polanya. Yang mereka bagi hanya `format-rupiah.js` di tengah. `halaman-produk.js` mengambil angka dari atribut `data-harga` di HTML lalu menuliskannya kembali sebagai teks, sedangkan `laporan.js` mengambil angka dari array lalu menuliskannya ke file. Sumber data dan tujuan keluarannya berbeda total, tapi aturan formatnya satu, sehingga kalau nanti pemilik toko minta angkanya pakai koma desimal, kamu cukup mengubah satu file dan kedua sisi ikut berubah.',
         ),
         p(
-          'Perhatikan juga `await` di `laporan.js` dipakai langsung di level teratas berkas tanpa dibungkus fungsi `async`. Ini disebut top-level await dan hanya bekerja di berkas yang diperlakukan sebagai module. Di Node.js, berkas `.js` diperlakukan sebagai module kalau `package.json` terdekat memuat `"type": "module"`, atau kalau berkasnya berekstensi `.mjs`. Kalau syarat itu tidak dipenuhi, baris `import` di atasnya sudah gagal lebih dulu sebelum `await` sempat jadi masalah.',
+          'Perhatikan juga `await` di `laporan.js` dipakai langsung di level teratas file tanpa dibungkus fungsi `async`. Ini disebut top-level await dan hanya bekerja di file yang diperlakukan sebagai module. Di Node.js, file `.js` diperlakukan sebagai module kalau `package.json` terdekat memuat `"type": "module"`, atau kalau file-nya berekstensi `.mjs`. Kalau syarat itu tidak dipenuhi, baris `import` di atasnya sudah gagal lebih dulu sebelum `await` sempat jadi masalah.',
         ),
         callout(
           'tip',
           'Aturan praktis yang bisa langsung dipakai',
-          'Kalau sebuah fungsi hanya mengubah data menjadi data, taruh di berkas bersama. Kalau ia membaca atau menulis sesuatu di luar program, entah itu halaman, berkas, atau jaringan, taruh di berkas yang khusus untuk satu runtime. Pemisahan ini juga yang membuat fungsi di berkas bersama gampang diuji, sebab ia tidak butuh browser dan tidak butuh berkas apa pun untuk dijalankan.',
+          'Kalau sebuah fungsi hanya mengubah data menjadi data, taruh di file bersama. Kalau ia membaca atau menulis sesuatu di luar program, entah itu halaman, file, atau jaringan, taruh di file yang khusus untuk satu runtime. Pemisahan ini juga yang membuat fungsi di file bersama gampang diuji, sebab ia tidak butuh browser dan tidak butuh file apa pun untuk dijalankan.',
         ),
 
         h2('Saat error-nya muncul'),
@@ -386,7 +390,7 @@ export const chapter = defineChapter({
           { caption: 'Kode browser dijalankan di Node.js.' },
         ),
         p(
-          'Pesan ini persis membuktikan pembagian yang dibahas di awal sub-bab. `document` bukan bagian dari bahasa JavaScript, melainkan sesuatu yang disediakan browser, sehingga Node.js memang tidak punya nama itu sama sekali. Perhatikan jenis errornya `ReferenceError` dan bukan `TypeError`, dan itu memberi tahu bahwa namanya tidak ada sama sekali, bukan ada tapi bernilai kosong. Perbaikannya bukan menambahkan sesuatu ke Node.js, melainkan menjalankan berkas itu lewat halaman HTML di browser.',
+          'Pesan ini persis membuktikan pembagian yang dibahas di awal sub-bab. `document` bukan bagian dari bahasa JavaScript, melainkan sesuatu yang disediakan browser, sehingga Node.js memang tidak punya nama itu sama sekali. Perhatikan jenis errornya `ReferenceError` dan bukan `TypeError`, dan itu memberi tahu bahwa namanya tidak ada sama sekali, bukan ada tapi bernilai kosong. Perbaikannya bukan menambahkan sesuatu ke Node.js, melainkan menjalankan file itu lewat halaman HTML di browser.',
         ),
         code(
           'text',
@@ -399,7 +403,7 @@ export const chapter = defineChapter({
           { caption: 'Halaman dibuka dengan klik dua kali, bukan lewat server lokal.' },
         ),
         p(
-          "Bagian yang menjelaskan segalanya adalah `from origin 'null'`. Saat kamu membuka berkas HTML dengan klik dua kali, alamatnya berawalan `file://` dan browser menganggap halaman itu tidak punya asal yang jelas, sehingga aturan keamanan untuk module menolak memuatnya. Daftar protokol yang disebut di akhir pesan sudah menyiratkan perbaikannya, yaitu halamannya harus disajikan lewat `http`. Jalankan `npx serve` di folder project lalu buka alamat yang ia tampilkan, dan error ini hilang tanpa mengubah satu baris kode pun.",
+          "Bagian yang menjelaskan segalanya adalah `from origin 'null'`. Saat kamu membuka file HTML dengan klik dua kali, alamatnya berawalan `file://` dan browser menganggap halaman itu tidak punya asal yang jelas, sehingga aturan keamanan untuk module menolak memuatnya. Daftar protokol yang disebut di akhir pesan sudah menyiratkan perbaikannya, yaitu halamannya harus disajikan lewat `http`. Jalankan `npx serve` di folder project lalu buka alamat yang ia tampilkan, dan error ini hilang tanpa mengubah satu baris kode pun.",
         ),
         code(
           'text',
@@ -410,10 +414,10 @@ export const chapter = defineChapter({
           ReferenceError: require is not defined in ES module scope,
           you can use import instead
           `,
-          { caption: 'Gaya CommonJS dipakai di berkas yang sudah berstatus module.' },
+          { caption: 'Gaya CommonJS dipakai di file yang sudah berstatus module.' },
         ),
         p(
-          'Error ini muncul karena dua gaya impor yang berbeda tercampur dalam satu project. `require` adalah gaya lama Node.js yang disebut CommonJS, sedangkan `import` adalah gaya standar yang dipakai materi ini. Begitu `package.json` memuat `"type": "module"`, seluruh berkas `.js` di project itu diperlakukan sebagai module dan `require` berhenti tersedia. Pesannya bahkan sudah menyebut perbaikannya sendiri di kalimat kedua. Kalau kamu menyalin potongan kode dari tutorial lama dan bertemu error ini, ubah `require` menjadi `import` alih-alih menghapus `"type": "module"`.',
+          'Error ini muncul karena dua gaya impor yang berbeda tercampur dalam satu project. `require` adalah gaya lama Node.js yang disebut CommonJS, sedangkan `import` adalah gaya standar yang dipakai materi ini. Begitu `package.json` memuat `"type": "module"`, seluruh file `.js` di project itu diperlakukan sebagai module dan `require` berhenti tersedia. Pesannya bahkan sudah menyebut perbaikannya sendiri di kalimat kedua. Kalau kamu menyalin potongan kode dari tutorial lama dan bertemu error ini, ubah `require` menjadi `import` alih-alih menghapus `"type": "module"`.',
         ),
         code(
           'text',
@@ -432,7 +436,7 @@ export const chapter = defineChapter({
             [
               '`ReferenceError: document is not defined`',
               'Kode yang butuh halaman dijalankan di Node.js',
-              'Jalankan lewat berkas HTML di browser, dan pindahkan logika murninya ke berkas bersama',
+              'Jalankan lewat file HTML di browser, dan pindahkan logika murninya ke file bersama',
             ],
             [
               "`blocked by CORS policy` dengan `origin 'null'`",
@@ -471,9 +475,9 @@ export const chapter = defineChapter({
               'Alamatnya `file://`, sehingga tag `<script type="module">` diblokir dan tidak ada JavaScript yang jalan sama sekali',
             ],
             [
-              'Menyalin contoh `fs.readFileSync` dari tutorial Node.js ke berkas yang dimuat halaman',
+              'Menyalin contoh `fs.readFileSync` dari tutorial Node.js ke file yang dimuat halaman',
               'Kodenya jelas JavaScript, dan di video tutorialnya berjalan',
-              'Browser sengaja tidak diberi akses ke berkas di komputer pengguna, jadi `node:fs` tidak akan pernah ada di sana',
+              'Browser sengaja tidak diberi akses ke file di komputer pengguna, jadi `node:fs` tidak akan pernah ada di sana',
             ],
             [
               'Menganggap `console.log` menampilkan hasil di halaman',
@@ -503,7 +507,7 @@ export const chapter = defineChapter({
         callout(
           'warning',
           'Error merah di console tidak selalu berarti seluruh kode gagal',
-          'JavaScript berhenti pada berkas atau module yang errornya muncul, sedangkan berkas lain yang sudah berjalan tetap berjalan. Karena itu halaman bisa terlihat setengah bekerja, dan itu justru menyesatkan. Biasakan membuka Console lebih dulu sebelum menyimpulkan apa pun tentang perilaku halaman.',
+          'JavaScript berhenti pada file atau module yang errornya muncul, sedangkan file lain yang sudah berjalan tetap berjalan. Karena itu halaman bisa terlihat setengah bekerja, dan itu justru menyesatkan. Biasakan membuka Console lebih dulu sebelum menyimpulkan apa pun tentang perilaku halaman.',
         ),
         divider,
         h2('Rangkuman'),
@@ -583,7 +587,7 @@ export const chapter = defineChapter({
           {
             term: 'blok',
             meaning:
-              'Dari *block*. Apa pun yang berada di antara sepasang kurung kurawal `{` dan `}` — badan sebuah `if`, badan sebuah `for`, badan sebuah fungsi, atau bahkan kurawal yang berdiri sendiri. Istilah ini penting karena `let` dan `const` **berhenti tepat di batas blok**, sementara `var` mengabaikannya sepenuhnya. Itulah perbedaan yang membuat `var` ditinggalkan.',
+              'Dari *block*. Apa pun yang berada di antara sepasang kurung kurawal `{` dan `}` — isi sebuah `if`, isi sebuah `for`, isi sebuah fungsi, atau bahkan kurawal yang berdiri sendiri. Istilah ini penting karena `let` dan `const` **berhenti tepat di batas blok**, sementara `var` mengabaikannya sepenuhnya. Itulah perbedaan yang membuat `var` ditinggalkan.',
           },
           {
             term: 'hoisting',
@@ -593,7 +597,7 @@ export const chapter = defineChapter({
           {
             term: 'TDZ',
             meaning:
-              'Singkatan *Temporal Dead Zone*, terjemahannya **zona mati sementara**. Rentang yang dimulai dari awal sebuah blok sampai baris tempat `let` atau `const` dideklarasikan. Mengakses nama di dalam rentang itu **sengaja** dibuat melempar error, bukan mengembalikan `undefined`. Kata "temporal" (berkaitan dengan waktu) dipakai karena zona ini soal *kapan* baris dijalankan, bukan *di mana* letaknya di berkas. Ini bukan gangguan yang perlu diakali — ini fitur yang mengubah kesalahan urutan menjadi error yang langsung menunjuk barisnya.',
+              'Singkatan *Temporal Dead Zone*, terjemahannya **zona mati sementara**. Rentang yang dimulai dari awal sebuah blok sampai baris tempat `let` atau `const` dideklarasikan. Mengakses nama di dalam rentang itu **sengaja** dibuat melempar error, bukan mengembalikan `undefined`. Kata "temporal" (berkaitan dengan waktu) dipakai karena zona ini soal *kapan* baris dijalankan, bukan *di mana* letaknya di file. Ini bukan gangguan yang perlu diakali — ini fitur yang mengubah kesalahan urutan menjadi error yang langsung menunjuk barisnya.',
           },
           {
             term: 'immutable',
@@ -803,7 +807,7 @@ export const chapter = defineChapter({
           'Perhatikan keluaran kolom kiri bukan angka 3 melainkan `undefined`, dan itu yang membuat bug ini sulit dilacak pemula. Kalau pesannya menyebut angka 3, kamu akan langsung curiga pada `i`. Karena yang muncul justru `undefined`, tersangka pertama yang terpikir biasanya array `filter`, padahal array itu baik-baik saja. Ini contoh kenapa membaca gejala saja tidak cukup dan kamu perlu tahu mekanismenya.',
         ),
         p(
-          'Bagian kedua studi kasus ini menyangkut `const`. Halaman katalog yang sama biasanya punya satu objek pengaturan yang dipakai banyak berkas, dan di situlah orang keliru mengira `const` sudah cukup melindunginya.',
+          'Bagian kedua studi kasus ini menyangkut `const`. Halaman katalog yang sama biasanya punya satu objek pengaturan yang dipakai banyak file, dan di situlah orang keliru mengira `const` sudah cukup melindunginya.',
         ),
         code(
           'js',
@@ -825,7 +829,7 @@ export const chapter = defineChapter({
           { filename: 'Dua berkas yang berbagi satu objek' },
         ),
         p(
-          '`pengaturan` dideklarasikan dengan `const`, dan itu benar-benar mencegah satu hal saja, yaitu nama `pengaturan` menunjuk ke objek lain. Isi objeknya tetap bisa diubah siapa pun yang mengimpornya. Karena module di JavaScript hanya dijalankan sekali lalu hasilnya dipakai bersama, `perHalaman` yang diubah menjadi 100 di satu berkas akan terbaca 100 juga di seluruh berkas lain sampai halaman dimuat ulang. Pengguna yang menekan tombol cetak lalu kembali ke katalog akan melihat 100 produk per halaman tanpa pernah memintanya.',
+          '`pengaturan` dideklarasikan dengan `const`, dan itu benar-benar mencegah satu hal saja, yaitu nama `pengaturan` menunjuk ke objek lain. Isi objeknya tetap bisa diubah siapa pun yang mengimpornya. Karena module di JavaScript hanya dijalankan sekali lalu hasilnya dipakai bersama, `perHalaman` yang diubah menjadi 100 di satu file akan terbaca 100 juga di seluruh file lain sampai halaman dimuat ulang. Pengguna yang menekan tombol cetak lalu kembali ke katalog akan melihat 100 produk per halaman tanpa pernah memintanya.',
         ),
         code(
           'js',
@@ -848,7 +852,7 @@ export const chapter = defineChapter({
           { filename: 'Perbaikannya' },
         ),
         p(
-          '`Object.freeze` mengubah kesalahan yang tadinya diam menjadi kesalahan yang bersuara. Di berkas module, yang otomatis berjalan dalam mode strict, percobaan menulis ke objek beku melempar `TypeError` alih-alih diabaikan. Baris `render({ ...pengaturan, perHalaman: 100 })` menunjukkan pola penggantinya, yaitu membuat objek baru berisi seluruh isi objek lama dengan satu nilai ditimpa. Aslinya tidak tersentuh, dan berkas lain tetap melihat 12.',
+          '`Object.freeze` mengubah kesalahan yang tadinya diam menjadi kesalahan yang bersuara. Di file module, yang otomatis berjalan dalam mode strict, percobaan menulis ke objek beku melempar `TypeError` alih-alih diabaikan. Baris `render({ ...pengaturan, perHalaman: 100 })` menunjukkan pola penggantinya, yaitu membuat objek baru berisi seluruh isi objek lama dengan satu nilai ditimpa. Aslinya tidak tersentuh, dan file lain tetap melihat 12.',
         ),
         callout(
           'info',
@@ -871,7 +875,7 @@ export const chapter = defineChapter({
           { caption: 'Variabel `const` atau `let` dipakai sebelum barisnya dijalankan.' },
         ),
         p(
-          'Perhatikan kalimatnya berbunyi `Cannot access` dan bukan `is not defined`, dan perbedaan dua kata itu justru petunjuk terbesarnya. `is not defined` berarti namanya memang tidak ada di mana pun, sedangkan `Cannot access ... before initialization` berarti namanya ada, JavaScript sudah tahu ia akan dideklarasikan di berkas ini, tapi barisnya belum dijalankan. Inilah Temporal Dead Zone yang dibahas di atas. Perbaikannya memindahkan pemakaian ke bawah deklarasinya, bukan mengganti `const` menjadi `var`.',
+          'Perhatikan kalimatnya berbunyi `Cannot access` dan bukan `is not defined`, dan perbedaan dua kata itu justru petunjuk terbesarnya. `is not defined` berarti namanya memang tidak ada di mana pun, sedangkan `Cannot access ... before initialization` berarti namanya ada, JavaScript sudah tahu ia akan dideklarasikan di file ini, tapi barisnya belum dijalankan. Inilah Temporal Dead Zone yang dibahas di atas. Perbaikannya memindahkan pemakaian ke bawah deklarasinya, bukan mengganti `const` menjadi `var`.',
         ),
         code(
           'text',
@@ -899,7 +903,7 @@ export const chapter = defineChapter({
           { caption: 'Isi objek beku dicoba diubah di dalam module.' },
         ),
         p(
-          'Bentuk error ini yang membuat `Object.freeze` berguna. Tanpa `freeze`, baris yang sama berjalan mulus dan bugnya baru terlihat berjam-jam kemudian di bagian aplikasi yang sama sekali lain. Perlu dicatat error ini hanya muncul di mode strict, dan seluruh berkas module otomatis berada di mode strict. Kalau kamu mencoba potongan yang sama di console browser di halaman biasa, penulisannya diabaikan tanpa suara.',
+          'Bentuk error ini yang membuat `Object.freeze` berguna. Tanpa `freeze`, baris yang sama berjalan mulus dan bugnya baru terlihat berjam-jam kemudian di bagian aplikasi yang sama sekali lain. Perlu dicatat error ini hanya muncul di mode strict, dan seluruh file module otomatis berada di mode strict. Kalau kamu mencoba potongan yang sama di console browser di halaman biasa, penulisannya diabaikan tanpa suara.',
         ),
         table(
           ['Pesan error', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -961,7 +965,7 @@ export const chapter = defineChapter({
               'Fungsi handler baru berjalan setelah loop selesai, dan saat itu satu-satunya `i` yang ada sudah bernilai akhir',
             ],
             [
-              'Menaruh deklarasi variabel di paling atas berkas biar rapi',
+              'Menaruh deklarasi variabel di paling atas file biar rapi',
               'Terlihat teratur dan mirip gaya bahasa lain',
               'Jarak antara deklarasi dan pemakaiannya melebar, sehingga pembaca harus menggulir bolak-balik. Deklarasikan sedekat mungkin dengan pemakaian pertamanya',
             ],
@@ -1077,12 +1081,12 @@ export const chapter = defineChapter({
           {
             term: 'shallow / deep copy',
             meaning:
-              'Terjemahannya **salinan dangkal** dan **salinan dalam**. Salinan dangkal hanya menyalin lapisan terluar sebuah object; segala object yang bersarang di dalamnya tetap **dibagi bersama** dengan aslinya, sehingga mengubah salah satu ikut mengubah yang lain. Salinan dalam menelusuri sampai ke lapisan terdalam dan membuat semuanya baru. Pembedaan ini akan kembali muncul sebagai penyebab bug di React, jadi kenali sekarang.',
+              'Terjemahannya **salinan dangkal** dan **salinan dalam**. Shallow copy hanya menyalin lapisan terluar sebuah object; segala object yang bersarang di dalamnya tetap **dibagi bersama** dengan aslinya, sehingga mengubah salah satu ikut mengubah yang lain. Deep copy menelusuri sampai ke lapisan terdalam dan membuat semuanya baru. Pembedaan ini akan kembali muncul sebagai penyebab bug di React, jadi kenali sekarang.',
           },
           {
             term: 'structuredClone',
             meaning:
-              'Gabungan *structured* (terstruktur) dan *clone* (menggandakan). Fungsi bawaan browser dan Node.js modern yang membuat **salinan dalam** dari sebuah nilai, termasuk `Date`, `Map`, `Set`, dan bahkan struktur yang menunjuk dirinya sendiri. Ia menggantikan trik lama `JSON.parse(JSON.stringify(obj))` yang diam-diam merusak beberapa tipe data.',
+              'Gabungan *structured* (terstruktur) dan *clone* (menggandakan). Fungsi bawaan browser dan Node.js modern yang membuat **deep copy** dari sebuah nilai, termasuk `Date`, `Map`, `Set`, dan bahkan struktur yang menunjuk dirinya sendiri. Ia menggantikan trik lama `JSON.parse(JSON.stringify(obj))` yang diam-diam merusak beberapa tipe data.',
           },
           {
             term: 'obj',
@@ -1242,7 +1246,7 @@ export const chapter = defineChapter({
         callout(
           'info',
           'Analogi yang menempel',
-          'Primitif seperti fotokopi dokumen: kamu mencoret salinanmu, aslinya utuh. Reference seperti membagikan tautan ke satu dokumen bersama: siapa pun yang mengedit, semua melihat perubahannya.',
+          'Primitif seperti fotokopi dokumen: kamu mencoret salinanmu, aslinya utuh. Reference seperti membagikan link ke satu dokumen bersama: siapa pun yang mengedit, semua melihat perubahannya.',
         ),
         p(
           'Perbandingan pun mengikuti aturan yang sama, dan hasilnya sering mengejutkan pertama kali. Saat kamu membandingkan dua object dengan `===`, JavaScript **tidak melihat isinya sama sekali** — ia hanya membandingkan alamat. Dua object dengan isi yang persis identik tetap dinilai berbeda, karena keduanya menempati alamat yang berlainan:',
@@ -1269,7 +1273,7 @@ export const chapter = defineChapter({
         callout(
           'info',
           'Justru sifat ini yang dipakai React',
-          'Kelihatannya merepotkan, tapi perbandingan berdasarkan alamat itu murah sekali — cukup satu langkah, tidak peduli seberapa besar datanya. React memanfaatkannya untuk memutuskan perlu tidaknya menggambar ulang layar: kalau alamatnya sama, ia menganggap tidak ada yang berubah dan melewati pekerjaan itu.',
+          'Kelihatannya merepotkan, tapi perbandingan berdasarkan alamat itu murah sekali — cukup satu langkah, tidak peduli seberapa besar datanya. React memanfaatkannya untuk memutuskan perlu tidaknya merender ulang tampilan: kalau alamatnya sama, ia menganggap tidak ada yang berubah dan melewati pekerjaan itu.',
           'Konsekuensinya menentukan cara kamu menulis kode nanti: mengubah isi array secara langsung dengan `push` tidak mengubah alamatnya, sehingga React tidak melihat perubahan apa pun dan layar tidak ikut diperbarui. Itulah alasan sesungguhnya di balik anjuran "selalu buat salinan baru" yang akan kamu dengar berkali-kali.',
         ),
 
@@ -1282,7 +1286,7 @@ export const chapter = defineChapter({
           `
           const asli = { nama: 'Zum', alamat: { kota: 'Bandung' } };
 
-          // Salinan dangkal (shallow) — cukup untuk object satu lapis
+          // Shallow copy — cukup untuk object satu lapis
           const dangkal = { ...asli };
           dangkal.nama = 'Lain';
           console.log(asli.nama);            // 'Zum'  — aman
@@ -1290,14 +1294,14 @@ export const chapter = defineChapter({
           dangkal.alamat.kota = 'Jakarta';
           console.log(asli.alamat.kota);     // 'Jakarta' — TIDAK aman, alamat masih dibagi
 
-          // Salinan dalam (deep) — bawaan browser & Node modern
+          // Deep copy — bawaan browser & Node modern
           const dalam = structuredClone(asli);
           dalam.alamat.kota = 'Surabaya';
           console.log(asli.alamat.kota);     // 'Jakarta' — aman
           `,
         ),
         p(
-          'Contoh ini sengaja menunjukkan salinan dangkal **berhasil dulu, baru gagal**, dan urutan itu yang membuatnya berbahaya. Mengubah `dangkal.nama` tidak menyentuh `asli.nama`, karena `nama` berisi string, sebuah primitif yang ikut tersalin nilainya. Sampai di sini semuanya terasa benar. Tapi `alamat` berisi object, dan spread hanya menyalin **alamatnya**, sehingga `dangkal.alamat` dan `asli.alamat` masih menunjuk object yang sama persis, dan mengubah kotanya lewat salinan ikut mengubah aslinya. Inilah sebabnya bug seperti ini sulit dilacak, sebab kodenya terlihat benar, pengujian pada data sederhana lolos, dan kegagalannya baru muncul pada data yang kebetulan bersarang. `structuredClone` menelusuri sampai lapisan terdalam dan membuat object baru di setiap tingkat, sehingga `dalam.alamat` benar-benar terpisah.',
+          'Contoh ini sengaja menunjukkan shallow copy **berhasil dulu, baru gagal**, dan urutan itu yang membuatnya berbahaya. Mengubah `dangkal.nama` tidak menyentuh `asli.nama`, karena `nama` berisi string, sebuah primitif yang ikut tersalin nilainya. Sampai di sini semuanya terasa benar. Tapi `alamat` berisi object, dan spread hanya menyalin **alamatnya**, sehingga `dangkal.alamat` dan `asli.alamat` masih menunjuk object yang sama persis, dan mengubah kotanya lewat salinan ikut mengubah aslinya. Inilah sebabnya bug seperti ini sulit dilacak, sebab kodenya terlihat benar, pengujian pada data sederhana lolos, dan kegagalannya baru muncul pada data yang kebetulan bersarang. `structuredClone` menelusuri sampai lapisan terdalam dan membuat object baru di setiap tingkat, sehingga `dalam.alamat` benar-benar terpisah.',
         ),
         callout(
           'tip',
@@ -1558,7 +1562,7 @@ export const chapter = defineChapter({
           '`undefined` diberikan sistem, `null` diberikan kamu.',
           'Desimal tidak presisi; jangan simpan uang sebagai desimal.',
           'Primitif disalin nilainya, reference dibagikan alamatnya — ini sumber banyak bug "kok ikut berubah?".',
-          '`structuredClone` untuk salinan dalam, spread `{ ...obj }` untuk salinan dangkal.',
+          '`structuredClone` untuk deep copy, spread `{ ...obj }` untuk shallow copy.',
         ),
         references(
           {

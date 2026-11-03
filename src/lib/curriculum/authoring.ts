@@ -1,11 +1,11 @@
 import type { Block, QuizQuestion } from '@/lib/content/types';
-import type { Category, CategorySlug, Chapter, ChapterRef, Lesson } from './types';
+import type { Category, CategorySlug, Chapter, ChapterRef, Lesson, TrackSlug } from './types';
 
 /**
  * Authoring helpers for the curriculum tree.
  *
  * `index` (the 1.1 / 1.2 numbering) is assigned here rather than typed by hand in every content
- * file. Hand-numbering 440 lessons guarantees a gap or a duplicate eventually, and the integrity
+ * file. Hand-numbering hundreds of lessons guarantees a gap or a duplicate eventually, and the integrity
  * test would then fail on a mistake that never needed to be possible.
  */
 
@@ -76,6 +76,7 @@ export function defineChapter(input: ChapterInput): Chapter {
 
 type CategoryInput = {
   slug: CategorySlug;
+  track: TrackSlug;
   order: number;
   title: string;
   tagline: string;

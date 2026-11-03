@@ -59,7 +59,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'URL state',
           meaning:
-            'State yang tersimpan di alamat halaman — filter, urutan, nomor halaman, kata kunci. Ujinya satu kalimat: **apakah ini harus bisa dibagikan lewat tautan?** Kalau ya, tempatnya di URL. Filter yang hilang saat halaman di-refresh adalah bug, bukan fitur.',
+            'State yang tersimpan di alamat halaman — filter, urutan, nomor halaman, kata kunci. Ujinya satu kalimat: **apakah ini harus bisa dibagikan lewat link?** Kalau ya, tempatnya di URL. Filter yang hilang saat halaman di-refresh adalah bug, bukan fitur.',
         },
         {
           term: 'form state',
@@ -124,7 +124,7 @@ export const lessons: LessonDraft[] = [
       h2('Pertanyaan yang memisahkan kategori'),
       ol(
         '**Siapa source of truth-nya?** Kalau jawabannya "server", ini server state — bukan client state, seberapa pun ia terlihat seperti data biasa.',
-        '**Apakah harus bisa dibagikan lewat tautan?** Kalau ya, tempatnya di URL. Filter yang hilang saat halaman di-refresh adalah bug, bukan fitur.',
+        '**Apakah harus bisa dibagikan lewat link?** Kalau ya, tempatnya di URL. Filter yang hilang saat halaman di-refresh adalah bug, bukan fitur.',
         '**Berapa komponen yang benar-benar membacanya?** Kalau satu, ia lokal. State global dengan satu pembaca adalah biaya tanpa manfaat.',
         '**Apakah ia bisa dihitung dari state lain?** Kalau ya, ia bukan state sama sekali — hitung saat render.',
       ),
@@ -209,19 +209,19 @@ export const lessons: LessonDraft[] = [
             'Dibagi beberapa komponen',
             'Filter yang dipakai sidebar dan daftar',
             'Angkat ke induk bersama',
-            'Cukup satu sumber kebenaran di induk terdekat',
+            'Cukup satu source of truth di induk terdekat',
           ],
           [
             'Global dan jarang berubah',
             'Tema, bahasa, pengguna yang masuk',
             'Context',
-            'Sedikit perubahan, jadi penggambaran ulang menyeluruh tidak terasa',
+            'Sedikit perubahan, jadi re-render menyeluruh tidak terasa',
           ],
           [
             'Global dan sering berubah',
             'Keranjang, papan kolaboratif, notifikasi',
             'Pustaka store',
-            'Butuh pemilihan bagian supaya tidak semua ikut digambar ulang',
+            'Butuh pemilihan bagian supaya tidak semua ikut di-render ulang',
           ],
           [
             'Data dari server',
@@ -230,7 +230,7 @@ export const lessons: LessonDraft[] = [
             'Punya cache, kesegaran, dan penanganan gagal sendiri',
           ],
           [
-            'Bisa dibagikan lewat tautan',
+            'Bisa dibagikan lewat link',
             'Kata pencarian, halaman keberapa, urutan',
             'Alamat halaman',
             'Harus bertahan setelah muat ulang dan bisa dibagikan',
@@ -242,7 +242,7 @@ export const lessons: LessonDraft[] = [
         'Baris kelima adalah yang paling sering salah tempat, dan itu penyebab store dua puluh tiga potongan pada cerita di awal. Data dari server bukan state biasa. Ia punya salinan asli di tempat lain, bisa basi, bisa gagal dimuat, dan bisa diminta ulang. Menyimpannya di store global berarti kamu menulis sendiri seluruh cache, penandaan basi, dan penyegaran yang sudah disediakan pustaka pengambil data.',
       ),
       p(
-        'Baris terakhir adalah yang paling sering dilupakan sama sekali. Filter dan nomor halaman yang disimpan di `useState` akan hilang saat halaman dimuat ulang, tidak bisa dibagikan lewat tautan, dan tidak mengikuti tombol kembali. Alamat halaman adalah tempat penyimpanan yang sudah tersedia dan sudah dipahami setiap pengguna, dan mengabaikannya berarti membangun ulang sesuatu yang sudah ada.',
+        'Baris terakhir adalah yang paling sering dilupakan sama sekali. Filter dan nomor halaman yang disimpan di `useState` akan hilang saat halaman dimuat ulang, tidak bisa dibagikan lewat link, dan tidak mengikuti tombol kembali. Alamat halaman adalah tempat penyimpanan yang sudah tersedia dan sudah dipahami setiap pengguna, dan mengabaikannya berarti membangun ulang sesuatu yang sudah ada.',
       ),
       code(
         'text',
@@ -255,7 +255,7 @@ export const lessons: LessonDraft[] = [
         2. Apakah ia berasal dari server?
            -> Kalau ya, pakai pustaka pengambil data. Jangan salin ke store.
 
-        3. Apakah pengguna perlu bisa membagikannya lewat tautan?
+        3. Apakah pengguna perlu bisa membagikannya lewat link?
            -> Kalau ya, tempatnya alamat halaman.
 
         4. Apakah lebih dari satu komponen membacanya?
@@ -270,7 +270,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Empat pertanyaan pertama menutup sebagian besar kebutuhan.' },
       ),
       p(
-        'Yang layak diperhatikan dari urutan itu, pustaka baru muncul di langkah keenam. Lima langkah sebelumnya diselesaikan dengan hal yang sudah ada di React dan di peramban. Ini bukan sikap anti-pustaka melainkan urutan yang mencegah kamu membayar biaya perawatan untuk kemampuan yang tidak kamu butuhkan.',
+        'Yang layak diperhatikan dari urutan itu, pustaka baru muncul di langkah keenam. Lima langkah sebelumnya diselesaikan dengan hal yang sudah ada di React dan di browser. Ini bukan sikap anti-pustaka melainkan urutan yang mencegah kamu membayar biaya perawatan untuk kemampuan yang tidak kamu butuhkan.',
       ),
       callout(
         'warning',
@@ -291,10 +291,10 @@ export const lessons: LessonDraft[] = [
           ctx-A render
           ctx-B render (hanya baca b)     <- ikut, padahal b tidak berubah
         `,
-        { caption: 'Diukur sungguhan. Seluruh pembaca Context ikut digambar ulang.' },
+        { caption: 'Diukur sungguhan. Seluruh pembaca Context ikut di-render ulang.' },
       ),
       p(
-        'Komponen `ctx-B` hanya membaca `b` dan tidak pernah menyentuh `a`, dan ia tetap digambar ulang. Ini bukan bug melainkan cara kerja Context, yaitu seluruh pembacanya diberi tahu saat nilainya berubah tanpa cara memilih bagian. Untuk tema yang berubah sekali sehari itu tidak masalah. Untuk keranjang yang berubah tiap klik dan dibaca lima puluh komponen, itu penyebab kelambatan.',
+        'Komponen `ctx-B` hanya membaca `b` dan tidak pernah menyentuh `a`, dan ia tetap di-render ulang. Ini bukan bug melainkan cara kerja Context, yaitu seluruh pembacanya diberi tahu saat nilainya berubah tanpa cara memilih bagian. Untuk tema yang berubah sekali sehari itu tidak masalah. Untuk keranjang yang berubah tiap klik dan dibaca lima puluh komponen, itu penyebab kelambatan.',
       ),
       code(
         'text',
@@ -316,7 +316,7 @@ export const lessons: LessonDraft[] = [
         # Pengguna menyetel filter, lalu menyalin alamat halaman
         # dan mengirimkannya ke rekan.
 
-        # Rekan membuka tautan itu dan melihat daftar tanpa filter.
+        # Rekan membuka link itu dan melihat daftar tanpa filter.
         `,
         { caption: 'Filter disimpan di `useState`, bukan di alamat halaman.' },
       ),
@@ -343,7 +343,7 @@ export const lessons: LessonDraft[] = [
         ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
         [
           [
-            'Komponen digambar ulang untuk nilai yang tidak ia baca',
+            'Komponen di-render ulang untuk nilai yang tidak ia baca',
             'Context tidak punya pemilihan bagian',
             'Pisahkan konteksnya, atau pakai pustaka store untuk state yang sering berubah',
           ],
@@ -353,7 +353,7 @@ export const lessons: LessonDraft[] = [
             'Pakai pustaka pengambil data yang punya cache dan kesegaran',
           ],
           [
-            'Tautan yang dibagikan tidak membawa filter',
+            'Link yang dibagikan tidak membawa filter',
             'Filter disimpan di `useState`',
             'Pindahkan ke parameter alamat halaman',
           ],
@@ -390,7 +390,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai Context untuk state yang berubah tiap detik',
             'Ia sudah bawaan React',
-            'Seluruh pembacanya digambar ulang tiap perubahan, dan itu terukur',
+            'Seluruh pembacanya di-render ulang tiap perubahan, dan itu terukur',
           ],
           [
             'Menghindari pustaka sama sekali karena ingin sederhana',
@@ -400,7 +400,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menyimpan nilai yang bisa dihitung',
             'Supaya tidak dihitung ulang',
-            'Dua sumber kebenaran yang harus dijaga sinkron. Ini berlaku di store global juga, bukan hanya di `useState`',
+            'Dua source of truth yang harus dijaga sinkron. Ini berlaku di store global juga, bukan hanya di `useState`',
           ],
           [
             'Melupakan alamat halaman sebagai tempat penyimpanan',
@@ -490,7 +490,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'bundle',
           meaning:
-            'Berkas JavaScript hasil penggabungan seluruh kode aplikasimu yang harus diunduh browser. Setiap library yang ditambahkan membesarkannya, dan setiap kilobyte tambahan berarti halaman lebih lambat bisa dipakai — terutama di jaringan lambat dan perangkat murah.',
+            'File JavaScript hasil penggabungan seluruh kode aplikasimu yang harus diunduh browser. Setiap library yang ditambahkan membesarkannya, dan setiap kilobyte tambahan berarti halaman lebih lambat bisa dipakai — terutama di jaringan lambat dan perangkat murah.',
         },
         {
           term: 'unmount',
@@ -591,7 +591,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Sebuah aplikasi dasbor memasang pustaka state karena ada tiga komponen yang perlu berbagi filter tanggal. Setelah dipasang, muncul satu store, satu berkas potongan, satu berkas selektor, dan satu berkas aksi. Total empat berkas baru untuk berbagi satu object berisi dua tanggal. Ketiga komponen itu ternyata bersebelahan di pohon, dan mengangkat state ke induknya menyelesaikannya dalam enam baris.',
+        'Sebuah aplikasi dasbor memasang pustaka state karena ada tiga komponen yang perlu berbagi filter tanggal. Setelah dipasang, muncul satu store, satu file potongan, satu file selektor, dan satu file aksi. Total empat file baru untuk berbagi satu object berisi dua tanggal. Ketiga komponen itu ternyata bersebelahan di pohon, dan mengangkat state ke induknya menyelesaikannya dalam enam baris.',
       ),
       p(
         'Sebelum memasang apa pun, ada tiga jalan yang sudah tersedia di React dan sering cukup. Ketiganya dibahas di kategori ini dan layak dicoba berurutan.',
@@ -618,7 +618,7 @@ export const lessons: LessonDraft[] = [
             // ...
           }
           `,
-          notes: ['Satu dependensi, satu API baru, empat berkas'],
+          notes: ['Satu dependensi, satu API baru, empat file'],
         },
         {
           title: 'Mengangkat ke induk bersama',
@@ -640,7 +640,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Kolom kanan bukan sekadar lebih pendek. Alur datanya terlihat sepenuhnya di satu tempat, sehingga siapa pun yang membaca `PanelDasbor` langsung tahu siapa yang memiliki `rentang` dan siapa yang mengubahnya. Pada versi store, informasi itu tersebar dan harus dikumpulkan dari beberapa berkas.',
+        'Kolom kanan bukan sekadar lebih pendek. Alur datanya terlihat sepenuhnya di satu tempat, sehingga siapa pun yang membaca `PanelDasbor` langsung tahu siapa yang memiliki `rentang` dan siapa yang mengubahnya. Pada versi store, informasi itu tersebar dan harus dikumpulkan dari beberapa file.',
       ),
       code(
         'tsx',
@@ -667,10 +667,10 @@ export const lessons: LessonDraft[] = [
         { caption: 'Komposisi menyelesaikan sebagian besar kasus props berantai.' },
       ),
       p(
-        'Ini jalan keluar yang paling sering dilewatkan padahal paling sederhana. Karena elemen React hanya object seperti dibahas di Bab 6 Frontend Basic, ia bisa dibuat di tempat datanya tersedia lalu dikirim ke bawah sebagai `children`. Tiga komponen di tengah tidak perlu tahu apa pun tentang `pengguna`, dan tidak ada satu pun dependensi baru.',
+        'Ini jalan keluar yang paling sering dilewatkan padahal paling sederhana. Karena elemen React hanya object seperti dibahas di Bab 9 Frontend Basic, ia bisa dibuat di tempat datanya tersedia lalu dikirim ke bawah sebagai `children`. Tiga komponen di tengah tidak perlu tahu apa pun tentang `pengguna`, dan tidak ada satu pun dependensi baru.',
       ),
       p(
-        'Jalan ketiga adalah alamat halaman, dan ia sering menyelesaikan lebih banyak daripada yang diduga. Filter, urutan, nomor halaman, dan tab yang aktif semuanya lebih tepat di sana. Selain menghapus kebutuhan state global, ia sekaligus membuat tautannya bisa dibagikan dan tombol kembali bekerja tanpa satu baris kode tambahan.',
+        'Jalan ketiga adalah alamat halaman, dan ia sering menyelesaikan lebih banyak daripada yang diduga. Filter, urutan, nomor halaman, dan tab yang aktif semuanya lebih tepat di sana. Selain menghapus kebutuhan state global, ia sekaligus membuat link-nya bisa dibagikan dan tombol kembali bekerja tanpa satu baris kode tambahan.',
       ),
       code(
         'text',
@@ -686,7 +686,7 @@ export const lessons: LessonDraft[] = [
 
         - Yang berbagi hanya dua atau tiga komponen bersebelahan
         - Nilainya berasal dari server
-        - Nilainya bisa dibagikan lewat tautan
+        - Nilainya bisa dibagikan lewat link
         - Kamu belum mencoba mengangkat state ke induk bersama
         `,
         { caption: 'Daftar kedua jauh lebih sering benar daripada yang pertama.' },
@@ -694,7 +694,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Coba berurutan, dan berhenti begitu satu berhasil',
-        'Angkat ke induk bersama lebih dulu. Kalau jaraknya terlalu jauh, coba komposisi. Kalau nilainya layak dibagikan lewat tautan, pindahkan ke alamat. Kalau ketiganya sudah dicoba dan bentuknya justru lebih rumit, barulah pustaka. Urutan itu memastikan kamu membayar biaya perawatan hanya untuk kemampuan yang benar-benar dibutuhkan.',
+        'Angkat ke induk bersama lebih dulu. Kalau jaraknya terlalu jauh, coba komposisi. Kalau nilainya layak dibagikan lewat link, pindahkan ke alamat. Kalau ketiganya sudah dicoba dan bentuknya justru lebih rumit, barulah pustaka. Urutan itu memastikan kamu membayar biaya perawatan hanya untuk kemampuan yang benar-benar dibutuhkan.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -727,13 +727,13 @@ export const lessons: LessonDraft[] = [
         # Diukur dengan React 19: mengetik satu huruf di kotak pencarian
         # yang statenya berada di komponen halaman.
 
-        # Seluruh isi halaman digambar ulang, termasuk grafik berat
+        # Seluruh isi halaman di-render ulang, termasuk grafik berat
         # yang tidak ada hubungannya dengan pencarian.
         `,
         { caption: 'State diangkat lebih tinggi daripada yang dibutuhkan.' },
       ),
       p(
-        'React menggambar ulang komponen tempat state berubah beserta seluruh keturunannya. Mengangkat ke induk yang terlalu tinggi berarti seluruh saudara ikut terkena. Turunkan sampai induk bersama yang **sesungguhnya**, yaitu komponen terdekat yang memiliki seluruh pembacanya, dan jangan lebih tinggi dari itu.',
+        'React merender ulang komponen tempat state berubah beserta seluruh keturunannya. Mengangkat ke induk yang terlalu tinggi berarti seluruh saudara ikut terkena. Turunkan sampai induk bersama yang **sesungguhnya**, yaitu komponen terdekat yang memiliki seluruh pembacanya, dan jangan lebih tinggi dari itu.',
       ),
       code(
         'text',
@@ -765,7 +765,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Variabel modul dipakai sebagai jalan pintas state global.' },
       ),
       p(
-        'Ini jalan pintas yang paling sering diambil saat pustaka dihindari, dan ia rusak dalam dua cara sekaligus. Mengubahnya tidak memicu penggambaran ulang sehingga tampilan tidak ikut berubah, dan ia dibagi seluruh instance sehingga dua halaman yang terbuka bersamaan saling menimpa. Kalau kamu sampai di sini, pustaka store memang jawabannya.',
+        'Ini jalan pintas yang paling sering diambil saat pustaka dihindari, dan ia rusak dalam dua cara sekaligus. Mengubahnya tidak memicu re-render sehingga tampilan tidak ikut berubah, dan ia dibagi seluruh instance sehingga dua halaman yang terbuka bersamaan saling menimpa. Kalau kamu sampai di sini, pustaka store memang jawabannya.',
       ),
       table(
         ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -776,7 +776,7 @@ export const lessons: LessonDraft[] = [
             'Kelompokkan dengan `useReducer`, atau pindahkan sebagian ke Context',
           ],
           [
-            'Seluruh halaman digambar ulang untuk perubahan kecil',
+            'Seluruh halaman di-render ulang untuk perubahan kecil',
             'State diangkat lebih tinggi daripada yang dibutuhkan',
             'Turunkan ke induk bersama terdekat',
           ],
@@ -788,7 +788,7 @@ export const lessons: LessonDraft[] = [
           [
             'Tampilan tidak berubah, dan dua halaman saling mengganggu',
             'Variabel modul dipakai sebagai state global',
-            'Pakai pustaka store yang memicu penggambaran ulang',
+            'Pakai pustaka store yang memicu re-render',
           ],
           [
             'Props diteruskan lima tingkat tanpa dipakai di tengah',
@@ -818,12 +818,12 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai variabel modul sebagai jalan pintas',
             'Paling cepat dan bekerja',
-            'Tidak memicu penggambaran ulang, dan dibagi seluruh instance',
+            'Tidak memicu re-render, dan dibagi seluruh instance',
           ],
           [
             'Mengangkat seluruh state ke komponen paling atas',
             'Supaya bisa dijangkau semua',
-            'Setiap perubahan menggambar ulang seluruh pohon, dan induknya menjadi penampungan',
+            'Setiap perubahan merender ulang seluruh pohon, dan induknya menjadi penampungan',
           ],
           [
             'Memaksakan komposisi sampai bersarang berlapis',
@@ -957,7 +957,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/context/tema.tsx' },
       ),
       p(
-        'Berkas ini mengekspor **dua** hal dan menyembunyikan satu. Yang diekspor adalah `PenyediaTema` untuk dipasang di dekat akar aplikasi, dan `useTema()` untuk dipakai komponen mana pun di bawahnya. Yang sengaja **tidak** diekspor adalah `KonteksTema` itu sendiri, dan itu keputusan yang menentukan. Perhatikan `createContext` diberi nilai awal `null` dan bukan objek tema bawaan, sebab dengan begitu komponen yang dipakai tanpa Provider mendapat `null`, dan `useTema` bisa melemparkan error dengan pesan yang menyebutkan persis apa yang kurang. Kalau nilai awalnya diisi objek yang tampak masuk akal, kesalahan lupa memasang Provider akan lolos diam-diam dan muncul sebagai tema yang tidak pernah berubah, dan itu jauh lebih sulit dilacak daripada error yang berteriak.',
+        'File ini mengekspor **dua** hal dan menyembunyikan satu. Yang diekspor adalah `PenyediaTema` untuk dipasang di dekat akar aplikasi, dan `useTema()` untuk dipakai komponen mana pun di bawahnya. Yang sengaja **tidak** diekspor adalah `KonteksTema` itu sendiri, dan itu keputusan yang menentukan. Perhatikan `createContext` diberi nilai awal `null` dan bukan objek tema bawaan, sebab dengan begitu komponen yang dipakai tanpa Provider mendapat `null`, dan `useTema` bisa melemparkan error dengan pesan yang menyebutkan persis apa yang kurang. Kalau nilai awalnya diisi objek yang tampak masuk akal, kesalahan lupa memasang Provider akan lolos diam-diam dan muncul sebagai tema yang tidak pernah berubah, dan itu jauh lebih sulit dilacak daripada error yang berteriak.',
       ),
       callout(
         'info',
@@ -1079,7 +1079,7 @@ export const lessons: LessonDraft[] = [
           const [tema, setTema] = useState<'terang' | 'gelap'>('terang');
 
           // Tanpa useMemo, object baru tiap render dan seluruh pembaca
-          // digambar ulang walaupun tema tidak berubah.
+          // di-render ulang walaupun tema tidak berubah.
           // setTema dari useState sudah stabil, jadi tidak perlu di dependensi.
           const nilai = useMemo(() => ({ tema, setTema }), [tema]);
 
@@ -1096,12 +1096,12 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/tema/PenyediaTema.tsx' },
       ),
       p(
-        'Ketiga bagian itu menutup kesalahan yang paling sering sekaligus. Bawaan `null` membuat pemakaian tanpa penyedia gagal dengan jelas alih-alih bekerja dengan nilai palsu. `useMemo` mencegah penggambaran ulang menyeluruh. Dan fungsi pembaca dengan penjaga mengubah `Cannot read properties of null` menjadi pesan yang menyebut penyedianya.',
+        'Ketiga bagian itu menutup kesalahan yang paling sering sekaligus. Bawaan `null` membuat pemakaian tanpa penyedia gagal dengan jelas alih-alih bekerja dengan nilai palsu. `useMemo` mencegah re-render menyeluruh. Dan fungsi pembaca dengan penjaga mengubah `Cannot read properties of null` menjadi pesan yang menyebut penyedianya.',
       ),
       code(
         'tsx',
         `
-        // Memisahkan data dari aksi: pembaca aksi tidak ikut digambar ulang.
+        // Memisahkan data dari aksi: pembaca aksi tidak ikut di-render ulang.
         const KonteksPengguna = createContext<Pengguna | null>(null);
         const KonteksAksi = createContext<AksiAuth | null>(null);
 
@@ -1125,7 +1125,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Tombol Keluar hanya membaca aksi, jadi tidak ikut saat pengguna berubah.' },
       ),
       p(
-        'Pemisahan ini adalah pengoptimalan yang sering menentukan pada aplikasi besar, dan ia tidak butuh pustaka apa pun. Tombol Keluar di bilah navigasi hanya butuh fungsinya, dan tanpa pemisahan ia akan digambar ulang setiap kali data pengguna disegarkan. Dengan pemisahan, ia membaca konteks yang nilainya tidak pernah berubah.',
+        'Pemisahan ini adalah pengoptimalan yang sering menentukan pada aplikasi besar, dan ia tidak butuh pustaka apa pun. Tombol Keluar di navigation bar hanya butuh fungsinya, dan tanpa pemisahan ia akan di-render ulang setiap kali data pengguna disegarkan. Dengan pemisahan, ia membaca konteks yang nilainya tidak pernah berubah.',
       ),
       p(
         'Yang perlu jujur disebut, pemisahan ini punya batasnya. Untuk dua atau tiga bagian ia masuk akal, dan untuk sepuluh bagian kamu akan punya sepuluh penyedia bersarang. Pada titik itu, pustaka store yang mendukung pemilihan bagian jauh lebih tepat sebab satu store bisa dibaca sebagian tanpa membuat penyedia terpisah.',
@@ -1133,7 +1133,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Context bukan pengganti pustaka state',
-        'Ia menyelesaikan masalah **props berantai**, yaitu menyalurkan nilai ke kedalaman berapa pun tanpa melewatkannya satu per satu. Ia tidak menyelesaikan masalah **penggambaran ulang selektif**. Untuk nilai yang jarang berubah, Context sudah cukup. Untuk yang sering berubah dan dibaca banyak, pemilihan bagian adalah kebutuhan nyata.',
+        'Ia menyelesaikan masalah **props berantai**, yaitu menyalurkan nilai ke kedalaman berapa pun tanpa melewatkannya satu per satu. Ia tidak menyelesaikan masalah **re-render selektif**. Untuk nilai yang jarang berubah, Context sudah cukup. Untuk yang sering berubah dan dibaca banyak, pemilihan bagian adalah kebutuhan nyata.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -1143,7 +1143,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        # Diukur: seluruh pembaca Context digambar ulang.
+        # Diukur: seluruh pembaca Context di-render ulang.
         ctx-A render
         ctx-B render (hanya baca b)
 
@@ -1202,7 +1202,7 @@ export const lessons: LessonDraft[] = [
         ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
         [
           [
-            'Seluruh halaman digambar ulang untuk perubahan kecil',
+            'Seluruh halaman di-render ulang untuk perubahan kecil',
             'Nilai Context berupa object literal baru tiap render',
             'Bungkus dengan `useMemo`',
           ],
@@ -1239,7 +1239,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memberikan object literal sebagai nilai Context',
             'Nilainya kan sama',
-            'Rujukannya baru tiap render, sehingga seluruh pembaca digambar ulang. Ini terukur',
+            'Rujukannya baru tiap render, sehingga seluruh pembaca di-render ulang. Ini terukur',
           ],
           [
             'Memakai Context untuk state yang berubah tiap detik',
@@ -1259,7 +1259,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menaruh seluruh state aplikasi di satu Context',
             'Satu tempat untuk semuanya',
-            'Setiap perubahan apa pun menggambar ulang seluruh pembacanya',
+            'Setiap perubahan apa pun merender ulang seluruh pembacanya',
           ],
           [
             'Memakai Context untuk dua komponen bersebelahan',
@@ -1269,7 +1269,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris kedua adalah keputusan yang paling menentukan, dan sekarang kamu punya angkanya. Pengukuran di studi kasus menunjukkan Context menggambar ulang seluruh pembacanya sedangkan store berselektor hanya yang relevan. Untuk lima pembaca, selisihnya tidak terasa. Untuk lima puluh pembaca dengan perubahan tiap klik, selisihnya adalah perbedaan antara halaman yang terasa ringan dan yang terasa berat.',
+        'Baris kedua adalah keputusan yang paling menentukan, dan sekarang kamu punya angkanya. Pengukuran di studi kasus menunjukkan Context merender ulang seluruh pembacanya sedangkan store berselektor hanya yang relevan. Untuk lima pembaca, selisihnya tidak terasa. Untuk lima puluh pembaca dengan perubahan tiap klik, selisihnya adalah perbedaan antara halaman yang terasa ringan dan yang terasa berat.',
       ),
       callout(
         'tip',
@@ -1483,13 +1483,13 @@ export const lessons: LessonDraft[] = [
     ),
     callout(
       'warning',
-      'Persist + SSR = ketidakcocokan hidrasi',
+      'Persist + SSR = hydration mismatch',
       'Di Next.js, server tidak punya `localStorage`, jadi render pertama selalu memakai state kosong sementara browser langsung punya isinya. Perbedaan itu memicu hydration mismatch. Polanya sama seperti yang dipakai website ini sendiri: tampilkan skeleton sampai store selesai terhidrasi, jangan langsung menampilkan datanya.',
     ),
     divider,
     h2('Studi kasus di project nyata'),
     p(
-      'Keranjang belanja dipindahkan dari Context ke Zustand karena setiap penambahan barang membuat seluruh halaman berkedip. Setelah dipindahkan, kedipannya hilang di sebagian tempat dan tetap ada di bilah navigasi. Penyebabnya satu baris, yaitu bilah navigasi membaca seluruh store alih-alih memilih bagian yang ia butuhkan.',
+      'Keranjang belanja dipindahkan dari Context ke Zustand karena setiap penambahan barang membuat seluruh halaman berkedip. Setelah dipindahkan, kedipannya hilang di sebagian tempat dan tetap ada di navigation bar. Penyebabnya satu baris, yaitu navigation bar membaca seluruh store alih-alih memilih bagian yang ia butuhkan.',
     ),
     p(
       'Keunggulan store dibanding Context adalah **pemilihan bagian**, dan keunggulan itu hilang begitu selektornya salah. Berikut perbandingannya, diukur dengan React 19 sungguhan memakai store berbasis `useSyncExternalStore` yang mekanismenya sama.',
@@ -1533,13 +1533,13 @@ export const lessons: LessonDraft[] = [
     code(
       'tsx',
       `
-        // SALAH: membaca seluruh store. Digambar ulang untuk perubahan apa pun.
+        // SALAH: membaca seluruh store. Di-render ulang untuk perubahan apa pun.
         function BilahNavigasi() {
           const store = useKeranjang();
           return <span>{store.barang.length}</span>;
         }
 
-        // BENAR: pilih hanya yang dibaca. Hanya digambar ulang saat itu berubah.
+        // BENAR: pilih hanya yang dibaca. Hanya di-render ulang saat itu berubah.
         function BilahNavigasi() {
           const jumlah = useKeranjang((s) => s.barang.length);
           return <span>{jumlah}</span>;
@@ -1557,7 +1557,7 @@ export const lessons: LessonDraft[] = [
       { caption: 'Selektor yang mengembalikan object baru membatalkan seluruh manfaatnya.' },
     ),
     p(
-      'Jebakan ketiga adalah yang paling sering dan paling sulit dilihat, sebab kodenya terlihat rapi. Store membandingkan hasil selektor dengan `Object.is`, dan object literal baru selalu berbeda dari yang lama. Akibatnya komponennya digambar ulang pada setiap perubahan store apa pun, persis seperti membaca seluruh store. Seluruh biaya selektor dibayar dan nol penghematan.',
+      'Jebakan ketiga adalah yang paling sering dan paling sulit dilihat, sebab kodenya terlihat rapi. Store membandingkan hasil selektor dengan `Object.is`, dan object literal baru selalu berbeda dari yang lama. Akibatnya komponennya di-render ulang pada setiap perubahan store apa pun, persis seperti membaca seluruh store. Seluruh biaya selektor dibayar dan nol penghematan.',
     ),
     p(
       'Ada dua jalan keluar. Pertama, panggil selektor terpisah untuk tiap nilai, yaitu satu untuk `barang` dan satu untuk `total`. Kedua, pakai pembanding khusus yang membandingkan isi alih-alih rujukan, dan pustaka biasanya menyediakannya. Yang pertama lebih sederhana dan hampir selalu cukup.',
@@ -1580,13 +1580,13 @@ export const lessons: LessonDraft[] = [
       `
         const store = useKeranjang();      // membaca seluruh store
 
-        # Komponen digambar ulang untuk perubahan APA PUN di store,
+        # Komponen di-render ulang untuk perubahan APA PUN di store,
         # termasuk bagian yang tidak ia baca. Tidak ada error.
         `,
       { caption: 'Seluruh manfaat pemilihan bagian hilang.' },
     ),
     p(
-      'Ini persis perilaku Context yang diukur di studi kasus, yaitu seluruh pembaca ikut digambar ulang. Kalau kamu memindahkan state ke store lalu tidak merasakan perbedaan apa pun, hal pertama yang diperiksa adalah apakah selektornya benar-benar memilih. Membaca seluruh store berarti membayar biaya pustaka tanpa mendapat keunggulannya.',
+      'Ini persis perilaku Context yang diukur di studi kasus, yaitu seluruh pembaca ikut di-render ulang. Kalau kamu memindahkan state ke store lalu tidak merasakan perbedaan apa pun, hal pertama yang diperiksa adalah apakah selektornya benar-benar memilih. Membaca seluruh store berarti membayar biaya pustaka tanpa mendapat keunggulannya.',
     ),
     code(
       'text',
@@ -1594,7 +1594,7 @@ export const lessons: LessonDraft[] = [
         const { a, b } = useKeranjang((s) => ({ a: s.a, b: s.b }));
 
         # Object baru tiap panggilan selektor.
-        # Digambar ulang pada setiap perubahan store, sama seperti membaca semuanya.
+        # Di-render ulang pada setiap perubahan store, sama seperti membaca semuanya.
         `,
       { caption: 'Selektor mengembalikan object literal.' },
     ),
@@ -1628,7 +1628,7 @@ export const lessons: LessonDraft[] = [
       { caption: 'Diuji sungguhan. Server tidak punya `localStorage`.' },
     ),
     p(
-      'Ini jebakan yang khas saat store yang menyimpan isinya ke penyimpanan peramban dipakai di Next.js. Server merender dengan keadaan awal kosong, klien memuat dari penyimpanan dan mendapat isi yang berbeda, dan React melaporkan ketidakcocokan. Jalan keluarnya menunda pembacaan penyimpanan sampai komponennya terpasang, sehingga render pertama di kedua sisi sama-sama memakai nilai awal.',
+      'Ini jebakan yang khas saat store yang menyimpan isinya ke penyimpanan browser dipakai di Next.js. Server merender dengan keadaan awal kosong, klien memuat dari penyimpanan dan mendapat isi yang berbeda, dan React melaporkan ketidakcocokan. Jalan keluarnya menunda pembacaan penyimpanan sampai komponennya terpasang, sehingga render pertama di kedua sisi sama-sama memakai nilai awal.',
     ),
     table(
       ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -1639,7 +1639,7 @@ export const lessons: LessonDraft[] = [
           'Pilih hanya nilai yang dibaca komponen itu',
         ],
         [
-          'Selektor dipakai dan tetap digambar ulang terus',
+          'Selektor dipakai dan tetap di-render ulang terus',
           'Selektor mengembalikan object literal baru',
           'Panggil selektor terpisah per nilai, atau pakai pembanding isi',
         ],
@@ -1706,7 +1706,7 @@ export const lessons: LessonDraft[] = [
     callout(
       'info',
       'Bab ini tidak memasang pustaka apa pun ke project',
-      'Website ini tidak memakai pustaka state, sehingga contoh Zustand di sini ditulis mengikuti dokumentasi resminya dan tidak dijalankan di sini. Yang **diukur sungguhan** adalah perilaku React yang mendasarinya, yaitu perbandingan `Object.is` pada hasil selektor dan perbedaan penggambaran ulang antara Context dan store berselektor. Untuk API terbaru pustakanya, buka dokumentasi resmi di bagian rujukan.',
+      'Website ini tidak memakai pustaka state, sehingga contoh Zustand di sini ditulis mengikuti dokumentasi resminya dan tidak dijalankan di sini. Yang **diukur sungguhan** adalah perilaku React yang mendasarinya, yaitu perbandingan `Object.is` pada hasil selektor dan perbedaan re-render antara Context dan store berselektor. Untuk API terbaru pustakanya, buka dokumentasi resmi di bagian rujukan.',
     ),
     references(
       {
@@ -1760,7 +1760,7 @@ export const lessons: LessonDraft[] = [
       {
         term: 'slice',
         meaning:
-          'Dibaca "slais", artinya **irisan**. Satu potongan state beserta seluruh reducer dan action-nya dalam satu berkas. `createSlice` menghasilkan ketiganya sekaligus, yaitu reducer, action creator, dan tipenya, jadi tidak ada yang bisa lupa disinkronkan.',
+          'Dibaca "slais", artinya **irisan**. Satu potongan state beserta seluruh reducer dan action-nya dalam satu file. `createSlice` menghasilkan ketiganya sekaligus, yaitu reducer, action creator, dan tipenya, jadi tidak ada yang bisa lupa disinkronkan.',
       },
       {
         term: 'payload',
@@ -1904,7 +1904,7 @@ export const lessons: LessonDraft[] = [
     divider,
     h2('Studi kasus di project nyata'),
     p(
-      'Aplikasi lama memakai Redux dengan pola lama, yaitu berkas terpisah untuk tipe aksi, pembuat aksi, reducer, dan penghubung komponen. Menambah satu field ke state berarti menyunting empat berkas. Setelah dipindahkan ke Redux Toolkit, keempatnya menjadi satu berkas dan menambah field menjadi satu baris.',
+      'Aplikasi lama memakai Redux dengan pola lama, yaitu file terpisah untuk tipe aksi, pembuat aksi, reducer, dan penghubung komponen. Menambah satu field ke state berarti menyunting empat file. Setelah dipindahkan ke Redux Toolkit, keempatnya menjadi satu file dan menambah field menjadi satu baris.',
     ),
     p(
       'Redux Toolkit adalah cara resmi memakai Redux hari ini, dan sebagian besar keluhan tentang Redux berasal dari pola lama yang sudah tidak dianjurkan.',
@@ -1931,7 +1931,7 @@ export const lessons: LessonDraft[] = [
             }
           }
           `,
-        notes: ['Tiga berkas untuk satu aksi', 'Penyalinan manual di tiap cabang'],
+        notes: ['Tiga file untuk satu aksi', 'Penyalinan manual di tiap cabang'],
       },
       {
         title: 'Redux Toolkit',
@@ -1958,7 +1958,7 @@ export const lessons: LessonDraft[] = [
           export const { tambah, hapus } = keranjangSlice.actions;
           export default keranjangSlice.reducer;
           `,
-        notes: ['Satu berkas, tipe aksi dibuat otomatis', 'Immer mengurus penyalinannya'],
+        notes: ['Satu file, tipe aksi dibuat otomatis', 'Immer mengurus penyalinannya'],
       },
     ),
     p(
@@ -1982,7 +1982,7 @@ export const lessons: LessonDraft[] = [
         );
 
         // Tanpa createSelector, komponen yang memakainya
-        // digambar ulang pada setiap perubahan store.
+        // di-render ulang pada setiap perubahan store.
         `,
       { caption: 'Selektor yang menghasilkan nilai baru wajib disimpan hasilnya.' },
     ),
@@ -2008,12 +2008,12 @@ export const lessons: LessonDraft[] = [
         const barangTerpilih = useSelector((s) => s.keranjang.barang.filter((b) => b.terpilih));
 
         # Array baru tiap panggilan selektor.
-        # Komponen digambar ulang pada SETIAP perubahan store apa pun.
+        # Komponen di-render ulang pada SETIAP perubahan store apa pun.
         `,
       { caption: 'Selektor menghasilkan array baru tanpa penyimpanan hasil.' },
     ),
     p(
-      'Tidak ada error, dan gejalanya berupa komponen yang digambar ulang jauh lebih sering daripada yang masuk akal. Cara menemukannya adalah menyalakan Highlight updates di React DevTools lalu memicu perubahan di bagian store yang sama sekali tidak berhubungan. Kalau komponennya ikut berkedip, selektornya menghasilkan nilai baru. Bungkus dengan `createSelector`.',
+      'Tidak ada error, dan gejalanya berupa komponen yang di-render ulang jauh lebih sering daripada yang masuk akal. Cara menemukannya adalah menyalakan Highlight updates di React DevTools lalu memicu perubahan di bagian store yang sama sekali tidak berhubungan. Kalau komponennya ikut berkedip, selektornya menghasilkan nilai baru. Bungkus dengan `createSelector`.',
     ),
     code(
       'text',
@@ -2064,7 +2064,7 @@ export const lessons: LessonDraft[] = [
       ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
       [
         [
-          'Komponen digambar ulang untuk perubahan yang tidak relevan',
+          'Komponen di-render ulang untuk perubahan yang tidak relevan',
           'Selektor menghasilkan array atau object baru',
           'Bungkus dengan `createSelector`',
         ],
@@ -2084,7 +2084,7 @@ export const lessons: LessonDraft[] = [
           'Pakai RTK Query, atau pustaka pengambil data lain',
         ],
         [
-          'Menambah satu field menyentuh empat berkas',
+          'Menambah satu field menyentuh empat file',
           'Masih memakai pola Redux lama',
           'Pindah ke `createSlice`',
         ],
@@ -2099,9 +2099,9 @@ export const lessons: LessonDraft[] = [
       ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
       [
         [
-          'Memakai pola Redux lama dengan berkas terpisah',
+          'Memakai pola Redux lama dengan file terpisah',
           'Itu yang ada di tutorial lama',
-          'Menambah satu field menyentuh empat berkas. `createSlice` menggabungkannya',
+          'Menambah satu field menyentuh empat file. `createSlice` menggabungkannya',
         ],
         [
           'Mengira boleh mengubah state di mana saja',
@@ -2111,7 +2111,7 @@ export const lessons: LessonDraft[] = [
         [
           'Menulis selektor yang menghitung tanpa `createSelector`',
           'Selektornya kan sederhana',
-          'Ia menghasilkan nilai baru tiap panggilan, sehingga pembacanya digambar ulang terus',
+          'Ia menghasilkan nilai baru tiap panggilan, sehingga pembacanya di-render ulang terus',
         ],
         [
           'Menyimpan data server sebagai potongan biasa',
@@ -2126,7 +2126,7 @@ export const lessons: LessonDraft[] = [
         [
           'Menyimpan nilai turunan di dalam state',
           'Supaya tidak dihitung ulang',
-          'Dua sumber kebenaran yang harus dijaga di tiap reducer. Pakai selektor yang menghitung',
+          'Dua source of truth yang harus dijaga di tiap reducer. Pakai selektor yang menghitung',
         ],
       ],
     ),
@@ -2136,7 +2136,7 @@ export const lessons: LessonDraft[] = [
     callout(
       'info',
       'Contoh di sub-bab ini tidak dijalankan di project ini',
-      'Website ini tidak memakai Redux, sehingga kode di atas ditulis mengikuti dokumentasi resmi Redux Toolkit dan tidak dieksekusi di sini. Yang **diukur sungguhan** adalah perilaku React yang mendasarinya, yaitu perbandingan `Object.is` yang membuat selektor tanpa penyimpanan hasil menggambar ulang pembacanya. Untuk API terbaru, buka rujukan resmi di bawah.',
+      'Website ini tidak memakai Redux, sehingga kode di atas ditulis mengikuti dokumentasi resmi Redux Toolkit dan tidak dieksekusi di sini. Yang **diukur sungguhan** adalah perilaku React yang mendasarinya, yaitu perbandingan `Object.is` yang membuat selektor tanpa penyimpanan hasil merender ulang pembacanya. Untuk API terbaru, buka rujukan resmi di bawah.',
     ),
     references(
       {
@@ -2322,7 +2322,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Editor formulir punya empat puluh field yang tersebar di enam bagian. Disimpan sebagai satu object di store, mengetik di satu field membuat seluruh bagian digambar ulang sebab selektornya membaca object yang sama. Dipecah menjadi empat puluh potongan store terpisah, berkas storenya menjadi tiga ratus baris dan sulit dibaca.',
+        'Editor formulir punya empat puluh field yang tersebar di enam bagian. Disimpan sebagai satu object di store, mengetik di satu field membuat seluruh bagian di-render ulang sebab selektornya membaca object yang sama. Dipecah menjadi empat puluh potongan store terpisah, file storenya menjadi tiga ratus baris dan sulit dibaca.',
       ),
       p(
         'Jotai membalik arah penyusunannya. Alih-alih satu store besar yang dipecah dengan selektor, ia dimulai dari potongan-potongan kecil yang digabungkan saat dibutuhkan.',
@@ -2354,13 +2354,13 @@ export const lessons: LessonDraft[] = [
           return <input value={nama} onChange={(e) => setNama(e.currentTarget.value)} />;
         }
 
-        // Hanya membaca: tidak ikut digambar ulang saat atom LAIN berubah.
+        // Hanya membaca: tidak ikut di-render ulang saat atom LAIN berubah.
         function TombolKirim() {
           const boleh = useAtomValue(bolehKirimAtom);
           return <button disabled={!boleh}>Kirim</button>;
         }
 
-        // Hanya menulis: TIDAK digambar ulang sama sekali saat nilainya berubah.
+        // Hanya menulis: TIDAK di-render ulang sama sekali saat nilainya berubah.
         function TombolBersihkan() {
           const setNama = useSetAtom(namaAtom);
           return <button onClick={() => setNama('')}>Bersihkan</button>;
@@ -2369,7 +2369,7 @@ export const lessons: LessonDraft[] = [
         { caption: '`useSetAtom` untuk komponen yang hanya menulis, bukan membaca.' },
       ),
       p(
-        'Pembedaan tiga hook itu yang sering dilewatkan dan paling berpengaruh. `useAtom` berlangganan sekaligus menyediakan setter, sehingga komponennya digambar ulang saat nilainya berubah. `useAtomValue` hanya berlangganan. Dan `useSetAtom` hanya menyediakan setter **tanpa berlangganan sama sekali**, sehingga tombol yang hanya menulis tidak pernah digambar ulang oleh perubahan itu.',
+        'Pembedaan tiga hook itu yang sering dilewatkan dan paling berpengaruh. `useAtom` berlangganan sekaligus menyediakan setter, sehingga komponennya di-render ulang saat nilainya berubah. `useAtomValue` hanya berlangganan. Dan `useSetAtom` hanya menyediakan setter **tanpa berlangganan sama sekali**, sehingga tombol yang hanya menulis tidak pernah di-render ulang oleh perubahan itu.',
       ),
       p(
         'Atom turunan seperti `bolehKirimAtom` adalah penerapan langsung aturan nilai turunan dari bab tentang state. Ia tidak menyimpan apa pun melainkan dihitung dari atom lain, sehingga mustahil tidak sinkron. Bedanya dengan menghitung di komponen, perhitungannya hanya berjalan saat sumbernya berubah dan hasilnya dibagi seluruh pembacanya.',
@@ -2380,7 +2380,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Atom yang dibuat di dalam komponen dibuat ulang tiap render',
-        'Bentuk `const a = atom(0)` di dalam badan komponen menghasilkan atom baru pada tiap render, sehingga nilainya tidak pernah bertahan. Definisikan atom di tingkat modul. Kalau kamu memang butuh atom per instance, ada pola khusus untuk itu dan ia bukan sekadar memindahkan pemanggilannya ke dalam komponen.',
+        'Bentuk `const a = atom(0)` di dalam isi komponen menghasilkan atom baru pada tiap render, sehingga nilainya tidak pernah bertahan. Definisikan atom di tingkat modul. Kalau kamu memang butuh atom per instance, ada pola khusus untuk itu dan ia bukan sekadar memindahkan pemanggilannya ke dalam komponen.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -2398,7 +2398,7 @@ export const lessons: LessonDraft[] = [
 
         # Atom baru tiap render. Ketikan hilang setiap kali.
         `,
-        { caption: 'Atom didefinisikan di dalam badan komponen.' },
+        { caption: 'Atom didefinisikan di dalam isi komponen.' },
       ),
       p(
         'Gejalanya khas dan mudah dikenali, yaitu kotak input yang tidak bisa diketik sama sekali sebab nilainya kembali kosong pada tiap render. Ini bentuk yang sama dengan mendefinisikan komponen di dalam komponen dari bab sebelumnya, dan penyebabnya sama, yaitu identitas yang berubah tiap render. Definisikan atom di tingkat modul.',
@@ -2425,13 +2425,13 @@ export const lessons: LessonDraft[] = [
           return <button onClick={() => setNama('')}>Bersihkan</button>;
         }
 
-        # Tombol digambar ulang pada SETIAP ketikan,
+        # Tombol di-render ulang pada SETIAP ketikan,
         # padahal ia tidak menampilkan nilainya sama sekali.
         `,
         { caption: 'Berlangganan padahal hanya butuh menulis.' },
       ),
       p(
-        'Tidak ada error, dan pemborosannya tidak terlihat. `useAtom` berlangganan ke atomnya, sehingga komponennya digambar ulang setiap kali nilainya berubah walaupun ia tidak memakainya. Untuk tombol yang hanya menulis, `useSetAtom` menghilangkan langganan itu sepenuhnya. Ini pembedaan kecil yang dampaknya nyata pada formulir panjang.',
+        'Tidak ada error, dan pemborosannya tidak terlihat. `useAtom` berlangganan ke atomnya, sehingga komponennya di-render ulang setiap kali nilainya berubah walaupun ia tidak memakainya. Untuk tombol yang hanya menulis, `useSetAtom` menghilangkan langganan itu sepenuhnya. Ini pembedaan kecil yang dampaknya nyata pada formulir panjang.',
       ),
       code(
         'text',
@@ -2441,17 +2441,17 @@ export const lessons: LessonDraft[] = [
         # Diuji: localStorage di server
         # ERR :: Cannot read properties of undefined (reading 'getItem')
         `,
-        { caption: 'Diuji sungguhan. Server tidak punya penyimpanan peramban.' },
+        { caption: 'Diuji sungguhan. Server tidak punya penyimpanan browser.' },
       ),
       p(
-        'Ini jebakan yang sama dengan store lain yang menyimpan isinya, dan gejalanya sama, yaitu ketidakcocokan hidrasi kalau pembacaannya dijaga atau error kalau tidak. Jalan keluarnya menunda pembacaan penyimpanan sampai komponennya terpasang, sehingga render pertama di server dan di klien sama-sama memakai nilai awal.',
+        'Ini jebakan yang sama dengan store lain yang menyimpan isinya, dan gejalanya sama, yaitu hydration mismatch kalau pembacaannya dijaga atau error kalau tidak. Jalan keluarnya menunda pembacaan penyimpanan sampai komponennya terpasang, sehingga render pertama di server dan di klien sama-sama memakai nilai awal.',
       ),
       table(
         ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
         [
           [
             'Kotak input tidak bisa diketik',
-            'Atom dibuat di dalam badan komponen',
+            'Atom dibuat di dalam isi komponen',
             'Definisikan atom di tingkat modul',
           ],
           [
@@ -2460,12 +2460,12 @@ export const lessons: LessonDraft[] = [
             'Buat nilai baru dengan spread',
           ],
           [
-            'Komponen yang hanya menulis ikut digambar ulang',
+            'Komponen yang hanya menulis ikut di-render ulang',
             '`useAtom` dipakai, seharusnya `useSetAtom`',
             'Pakai `useSetAtom` untuk yang hanya menulis',
           ],
           [
-            'Error atau ketidakcocokan hidrasi saat dirender di server',
+            'Error atau hydration mismatch saat dirender di server',
             'Atom memuat dari penyimpanan yang tidak ada di server',
             'Tunda pembacaannya sampai komponennya terpasang',
           ],
@@ -2487,7 +2487,7 @@ export const lessons: LessonDraft[] = [
           [
             'Membuat satu atom besar berisi seluruh state',
             'Seperti store yang sudah dikenal',
-            'Kehilangan seluruh keunggulannya. Setiap perubahan menggambar ulang seluruh pembacanya',
+            'Kehilangan seluruh keunggulannya. Setiap perubahan merender ulang seluruh pembacanya',
           ],
           [
             'Mendefinisikan atom di dalam komponen',
@@ -2502,7 +2502,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menyimpan nilai turunan sebagai atom biasa',
             'Supaya tidak dihitung ulang',
-            'Dua sumber kebenaran yang harus dijaga sinkron. Pakai atom turunan',
+            'Dua source of truth yang harus dijaga sinkron. Pakai atom turunan',
           ],
           [
             'Menyimpan data server sebagai atom',
@@ -2971,7 +2971,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menyetel data cache secara manual setelah mutation',
             'Supaya langsung terlihat',
-            'Menandai basi lebih aman sebab pustaka yang memutuskan kapan mengambil ulang. Setel manual hanya untuk pembaruan optimistis',
+            'Menandai basi lebih aman sebab pustaka yang memutuskan kapan mengambil ulang. Setel manual hanya untuk optimistic update',
           ],
           [
             'Memakai `staleTime` nol untuk semua query',
@@ -3036,7 +3036,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'rollback',
           meaning:
-            'Mengembalikan tampilan ke keadaan sebelum perubahan optimistik, ketika ternyata gagal. Tanpa rollback yang benar, kegagalan meninggalkan layar yang berbohong — pengguna yakin datanya tersimpan padahal tidak.',
+            'Mengembalikan tampilan ke keadaan sebelum optimistic update, ketika ternyata gagal. Tanpa rollback yang benar, kegagalan meninggalkan layar yang berbohong — pengguna yakin datanya tersimpan padahal tidak.',
         },
         {
           term: 'queryClient',
@@ -3046,7 +3046,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'onMutate',
           meaning:
-            'Callback yang berjalan **sebelum** mutasinya dikirim. Di sinilah perubahan optimistik dilakukan. Nilai yang ia kembalikan menjadi `context` yang diterima `onError` — itulah cara snapshot lama sampai ke tempat pembatalan.',
+            'Callback yang berjalan **sebelum** mutasinya dikirim. Di sinilah optimistic update dilakukan. Nilai yang ia kembalikan menjadi `context` yang diterima `onError` — itulah cara snapshot lama sampai ke tempat pembatalan.',
         },
         {
           term: 'cancelQueries',
@@ -3061,7 +3061,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'setQueryData',
           meaning:
-            'Menulis langsung ke cache tanpa memanggil server. Inilah mekanisme yang membuat perubahan optimistik langsung terlihat. Bentuk fungsinya, yaitu `(lama) => baru`, memastikan kamu bekerja dari isi cache terkini.',
+            'Menulis langsung ke cache tanpa memanggil server. Inilah mekanisme yang membuat optimistic update langsung terlihat. Bentuk fungsinya, yaitu `(lama) => baru`, memastikan kamu bekerja dari isi cache terkini.',
         },
         {
           term: 'onSettled',
@@ -3085,7 +3085,7 @@ export const lessons: LessonDraft[] = [
           mutationFn: (id: string) => fetch(\`/api/todo/\${id}/selesai\`, { method: 'POST' }),
 
           async onMutate(id) {
-            // 1. Hentikan refetch yang sedang jalan supaya tidak menimpa perubahan optimistik.
+            // 1. Hentikan refetch yang sedang jalan supaya tidak menimpa optimistic update.
             await queryClient.cancelQueries({ queryKey: ['todo'] });
 
             // 2. Simpan snapshot untuk dikembalikan kalau gagal.
@@ -3115,7 +3115,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Enam langkah bernomor itu sebenarnya tiga pasang tanggung jawab. Langkah 1–3 di `onMutate` menyiapkan perubahan optimistik dengan menghentikan refetch yang sedang jalan, **menyimpan salinan keadaan sekarang**, lalu mengubah cache seolah servernya sudah setuju. Langkah 4–5 adalah jalur pembatalannya, sebab nilai yang di-`return` dari `onMutate` diteruskan ke `onError` sebagai `context`, dan di situlah snapshot tadi dipakai untuk memulihkan keadaan persis seperti semula. Langkah 6 di `onSettled` menutupnya untuk kedua hasil. Perhatikan `setQueryData` dipanggil dengan **bentuk fungsi** `(lama) => ...` dan bukan nilai langsung, sebab itu memastikan perubahannya dihitung dari isi cache terkini, aturan yang sama dengan `setState` bentuk fungsi. Dan `?.` pada `lama?.map` diperlukan karena cache bisa saja masih kosong saat mutasi dipicu.',
+        'Enam langkah bernomor itu sebenarnya tiga pasang tanggung jawab. Langkah 1–3 di `onMutate` menyiapkan optimistic update dengan menghentikan refetch yang sedang jalan, **menyimpan salinan keadaan sekarang**, lalu mengubah cache seolah servernya sudah setuju. Langkah 4–5 adalah jalur pembatalannya, sebab nilai yang di-`return` dari `onMutate` diteruskan ke `onError` sebagai `context`, dan di situlah snapshot tadi dipakai untuk memulihkan keadaan persis seperti semula. Langkah 6 di `onSettled` menutupnya untuk kedua hasil. Perhatikan `setQueryData` dipanggil dengan **bentuk fungsi** `(lama) => ...` dan bukan nilai langsung, sebab itu memastikan perubahannya dihitung dari isi cache terkini, aturan yang sama dengan `setState` bentuk fungsi. Dan `?.` pada `lama?.map` diperlukan karena cache bisa saja masih kosong saat mutasi dipicu.',
       ),
       callout(
         'warning',
@@ -3154,9 +3154,9 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Tombol centang pada daftar tugas memanggil server lalu memperbarui tampilan. Di jaringan kantor terasa seketika. Di jaringan seluler, pengguna mencentang lalu menunggu delapan ratus milidetik sebelum centangnya muncul, sehingga sebagian mencentang dua kali. Setelah diberi pembaruan optimistis, muncul masalah baru, yaitu saat server menolak, centangnya tetap tercentang sebab tidak ada yang mengembalikannya.',
+        'Tombol centang pada daftar tugas memanggil server lalu memperbarui tampilan. Di jaringan kantor terasa seketika. Di jaringan seluler, pengguna mencentang lalu menunggu delapan ratus milidetik sebelum centangnya muncul, sehingga sebagian mencentang dua kali. Setelah diberi optimistic update, muncul masalah baru, yaitu saat server menolak, centangnya tetap tercentang sebab tidak ada yang mengembalikannya.',
       ),
-      p('Pembaruan optimistis punya tiga bagian, dan bagian ketiga yang paling sering hilang.'),
+      p('Optimistic update punya tiga bagian, dan bagian ketiga yang paling sering hilang.'),
       code(
         'text',
         `
@@ -3242,7 +3242,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Empat tahap, dan `onSettled` yang memastikan akhirnya selaras.' },
       ),
       p(
-        'Baris `cancelQueries` di awal sering dilewatkan dan penting. Kalau ada pengambilan yang sedang berjalan, hasilnya bisa tiba setelah perubahan optimistis dan menimpanya dengan data lama dari server. Membatalkannya lebih dulu menutup celah itu. Ini race condition yang sama dengan yang dibahas di Bab 3 Frontend Basic, muncul dalam bentuk yang lebih halus.',
+        'Baris `cancelQueries` di awal sering dilewatkan dan penting. Kalau ada pengambilan yang sedang berjalan, hasilnya bisa tiba setelah optimistic update dan menimpanya dengan data lama dari server. Membatalkannya lebih dulu menutup celah itu. Ini race condition yang sama dengan yang dibahas di Bab 3 Frontend Basic, muncul dalam bentuk yang lebih halus.',
       ),
       p(
         'Tahap `onSettled` yang berjalan pada keberhasilan maupun kegagalan memastikan keadaan akhirnya selalu selaras dengan server. Tanpa itu, keberhasilan yang datanya sedikit berbeda dari dugaan optimistis akan meninggalkan tampilan yang salah. Menandai basi jauh lebih aman daripada mengandalkan tebakan optimistis sebagai kebenaran akhir.',
@@ -3297,13 +3297,13 @@ export const lessons: LessonDraft[] = [
         }
         # tanpa cancelQueries
 
-        # Pengambilan yang sedang berjalan selesai setelah perubahan optimistis
+        # Pengambilan yang sedang berjalan selesai setelah optimistic update
         # dan menimpanya dengan data lama dari server.
         `,
         { caption: 'Pengambilan yang sedang berjalan tidak dibatalkan.' },
       ),
       p(
-        'Gejalanya berupa perubahan optimistis yang muncul lalu hilang sendiri tanpa ada kegagalan apa pun. Penyebabnya permintaan yang sudah melayang sebelum perubahan dibuat, dan hasilnya tiba belakangan lalu menimpa. Membatalkannya lebih dulu di `onMutate` menutup celah itu.',
+        'Gejalanya berupa optimistic update yang muncul lalu hilang sendiri tanpa ada kegagalan apa pun. Penyebabnya permintaan yang sudah melayang sebelum perubahan dibuat, dan hasilnya tiba belakangan lalu menimpa. Membatalkannya lebih dulu di `onMutate` menutup celah itu.',
       ),
       code(
         'text',
@@ -3314,7 +3314,7 @@ export const lessons: LessonDraft[] = [
         Warning: An optimistic state update occurred outside a transition or
         action. To fix, move the update to an action, or wrap with startTransition.
         `,
-        { caption: 'Perubahan optimistis dipakai di luar Action atau transisi.' },
+        { caption: 'Optimistic update dipakai di luar Action atau transisi.' },
       ),
       p(
         'Nilai optimistis hanya berarti selama ada aksi yang sedang berjalan, sebab React membuangnya begitu aksinya selesai. Di luar aksi, tidak ada titik akhir yang jelas sehingga nilainya bisa tertinggal selamanya. Pakai `<form action={...}>`, atau bungkus dengan `startTransition`.',
@@ -3333,7 +3333,7 @@ export const lessons: LessonDraft[] = [
             'Selalu pasangkan pengembalian dengan pesan yang menjelaskan',
           ],
           [
-            'Perubahan optimistis hilang sendiri tanpa kegagalan',
+            'Optimistic update hilang sendiri tanpa kegagalan',
             'Pengambilan yang sedang berjalan menimpanya',
             'Batalkan pengambilan lebih dulu di `onMutate`',
           ],
@@ -3352,7 +3352,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Pembaruan optimistis membuat aplikasi terasa cepat dan sekaligus membuka kelas bug yang hanya muncul saat gagal, yaitu keadaan yang paling jarang diuji.',
+        'Optimistic update membuat aplikasi terasa cepat dan sekaligus membuka kelas bug yang hanya muncul saat gagal, yaitu keadaan yang paling jarang diuji.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
@@ -3375,12 +3375,12 @@ export const lessons: LessonDraft[] = [
           [
             'Lupa membatalkan pengambilan yang sedang berjalan',
             'Perubahannya kan sudah dibuat',
-            'Hasil lama tiba belakangan dan menimpa perubahan optimistis',
+            'Hasil lama tiba belakangan dan menimpa optimistic update',
           ],
           [
             'Menganggap tebakan optimistis sebagai kebenaran akhir',
             'Servernya menerima perubahannya',
-            'Server bisa mengubah nilainya, misalnya menambah stempel waktu. Selaraskan lagi setelah selesai',
+            'Server bisa mengubah nilainya, misalnya menambah timestamp. Selaraskan lagi setelah selesai',
           ],
           [
             'Menguji hanya jalur berhasil',
@@ -3414,7 +3414,7 @@ export const lessons: LessonDraft[] = [
           label: 'QueryClient — cancelQueries & setQueryData',
           href: 'https://tanstack.com/query/latest/docs/reference/QueryClient',
           source: 'TanStack Query',
-          note: 'Dua metode yang membuat perubahan optimistik tidak tertimpa refetch yang sedang jalan.',
+          note: 'Dua metode yang membuat optimistic update tidak tertimpa refetch yang sedang jalan.',
         },
         {
           label: 'useOptimistic',
@@ -3426,7 +3426,7 @@ export const lessons: LessonDraft[] = [
     ],
   ),
 
-  written('url-state', 'URL sebagai State', 21, 'State yang harus bisa dibagikan lewat tautan.', [
+  written('url-state', 'URL sebagai State', 21, 'State yang harus bisa dibagikan lewat link.', [
     p(
       'Ada satu kategori state yang hampir selalu ditaruh di tempat yang salah: **apa yang sedang dilihat pengguna**. Filter, urutan, kata kunci, halaman ke berapa, tab yang aktif. Semua itu disimpan di `useState`, dan akibatnya baru terasa saat pengguna menekan refresh — semuanya kembali ke awal.',
     ),
@@ -3435,7 +3435,7 @@ export const lessons: LessonDraft[] = [
       {
         term: 'query string',
         meaning:
-          'Bagian URL setelah tanda `?`, berisi pasangan `nama=nilai` dipisah `&` — misalnya `?kategori=buku&halaman=2`. Inilah tempat state yang harus bisa dibagikan lewat tautan disimpan.',
+          'Bagian URL setelah tanda `?`, berisi pasangan `nama=nilai` dipisah `&` — misalnya `?kategori=buku&halaman=2`. Inilah tempat state yang harus bisa dibagikan lewat link disimpan.',
       },
       {
         term: 'searchParams',
@@ -3596,12 +3596,12 @@ export const lessons: LessonDraft[] = [
     callout(
       'warning',
       'URL itu publik',
-      'Apa pun yang kamu taruh di query string akan muncul di riwayat browser, log server, dan header `Referer` saat pengguna mengeklik tautan keluar. Jangan pernah menaruh token, id sesi, atau data pribadi di sana.',
+      'Apa pun yang kamu taruh di query string akan muncul di riwayat browser, log server, dan header `Referer` saat pengguna mengeklik link keluar. Jangan pernah menaruh token, id sesi, atau data pribadi di sana.',
     ),
     divider,
     h2('Studi kasus di project nyata'),
     p(
-      'Panel admin punya filter status, rentang tanggal, kata pencarian, urutan, dan nomor halaman. Kelimanya disimpan di `useState`. Tim dukungan meminta pengguna mengirimkan tautan ke daftar yang bermasalah, dan ternyata mustahil sebab alamat halamannya selalu sama. Setelah dipindahkan ke alamat, tiga masalah lain ikut selesai tanpa satu baris kode tambahan.',
+      'Panel admin punya filter status, rentang tanggal, kata pencarian, urutan, dan nomor halaman. Kelimanya disimpan di `useState`. Tim dukungan meminta pengguna mengirimkan link ke daftar yang bermasalah, dan ternyata mustahil sebab alamat halamannya selalu sama. Setelah dipindahkan ke alamat, tiga masalah lain ikut selesai tanpa satu baris kode tambahan.',
     ),
     p(
       'Alamat halaman adalah tempat penyimpanan yang sudah tersedia, sudah dipahami setiap pengguna, dan sudah terhubung dengan tombol kembali. Empat kemampuan berikut didapat sekaligus.',
@@ -3609,7 +3609,7 @@ export const lessons: LessonDraft[] = [
     table(
       ['Kemampuan', 'Dengan `useState`', 'Dengan alamat halaman'],
       [
-        ['Tautan bisa dibagikan', 'Tidak', '**Ya**'],
+        ['Link bisa dibagikan', 'Tidak', '**Ya**'],
         ['Bertahan setelah muat ulang', 'Tidak', '**Ya**'],
         ['Tombol kembali mengembalikan keadaan', 'Tidak', '**Ya**'],
         ['Bisa dibuka di tab baru', 'Tidak', '**Ya**'],
@@ -3628,7 +3628,7 @@ export const lessons: LessonDraft[] = [
           const router = useRouter();
           const jalur = usePathname();
 
-          // DIBACA dari alamat, bukan disimpan. Satu sumber kebenaran.
+          // DIBACA dari alamat, bukan disimpan. Satu source of truth.
           const status = params.get('status') ?? '';
           const urut = bacaUrut(params.get('urut'));            // divalidasi, lihat di bawah
           const halaman = Math.max(1, Number(params.get('halaman') ?? '1') || 1);
@@ -3672,7 +3672,7 @@ export const lessons: LessonDraft[] = [
       { filename: 'src/admin/PanelPesanan.tsx' },
     ),
     p(
-      'Kotak pencarian tetap memakai state lokal, dan itu keputusan yang disengaja. Memperbarui alamat pada tiap huruf akan memenuhi riwayat peramban sehingga tombol kembali harus ditekan dua puluh kali, dan setiap perubahan alamat memicu navigasi yang lebih mahal daripada perubahan state. Alamat diperbarui setelah pengguna berhenti mengetik, memakai debounce dari Bab 1 Frontend Basic.',
+      'Kotak pencarian tetap memakai state lokal, dan itu keputusan yang disengaja. Memperbarui alamat pada tiap huruf akan memenuhi riwayat browser sehingga tombol kembali harus ditekan dua puluh kali, dan setiap perubahan alamat memicu navigasi yang lebih mahal daripada perubahan state. Alamat diperbarui setelah pengguna berhenti mengetik, memakai debounce dari Bab 1 Frontend Basic.',
     ),
     p(
       'Baris `halaman: null` pada tiap penangan filter menutup bug yang sangat sering. Kalau pengguna berada di halaman lima lalu mengganti status, hasil status baru mungkin hanya punya satu halaman sehingga daftarnya kosong. Mereset halaman setiap kali filter berubah adalah aturan yang berlaku di hampir semua daftar berpaginasi, dan menuliskannya di satu fungsi membuatnya tidak mungkin terlewat.',
@@ -3688,10 +3688,10 @@ export const lessons: LessonDraft[] = [
           return URUT_SAH.includes(mentah as Urut) ? (mentah as Urut) : 'terbaru';
         }
         `,
-      { caption: 'Siapa pun bisa mengetik apa saja di bilah alamat.' },
+      { caption: 'Siapa pun bisa mengetik apa saja di address bar.' },
     ),
     p(
-      'Ini penerapan aturan dari Bab 6 Frontend Basic, yaitu tipe TypeScript hilang saat build sehingga data dari luar tetap harus diperiksa saat berjalan. Alamat halaman adalah data dari luar, sama seperti respons server. Tautan lama yang beredar juga bisa memuat nilai yang sudah tidak didukung, dan tanpa validasi ia menghasilkan kelas CSS yang tidak ada atau pemanggilan API yang gagal.',
+      'Ini penerapan aturan dari Bab 8 Frontend Basic, yaitu tipe TypeScript hilang saat build sehingga data dari luar tetap harus diperiksa saat berjalan. Alamat halaman adalah data dari luar, sama seperti respons server. Link lama yang beredar juga bisa memuat nilai yang sudah tidak didukung, dan tanpa validasi ia menghasilkan kelas CSS yang tidak ada atau pemanggilan API yang gagal.',
     ),
     callout(
       'warning',
@@ -3701,7 +3701,7 @@ export const lessons: LessonDraft[] = [
 
     h2('Saat error-nya muncul'),
     p(
-      'Empat kegagalan berikut adalah yang paling sering, dan seluruhnya hanya muncul saat halaman dimuat ulang atau tautannya dibuka langsung.',
+      'Empat kegagalan berikut adalah yang paling sering, dan seluruhnya hanya muncul saat halaman dimuat ulang atau link-nya dibuka langsung.',
     ),
     code(
       'text',
@@ -3741,7 +3741,7 @@ export const lessons: LessonDraft[] = [
       { caption: 'Nilai alamat disalin ke state.' },
     ),
     p(
-      'Ini kesalahan menyalin props ke state dari bab tentang state, muncul kembali dengan alamat sebagai sumbernya. Argumen `useState` hanya dibaca sekali, sehingga perubahan alamat dari tombol kembali tidak pernah sampai. Baca langsung dari alamat sebagai sumber kebenaran, dan pakai state lokal hanya untuk ketikan yang belum sempat dikirim ke alamat.',
+      'Ini kesalahan menyalin props ke state dari bab tentang state, muncul kembali dengan alamat sebagai sumbernya. Argumen `useState` hanya dibaca sekali, sehingga perubahan alamat dari tombol kembali tidak pernah sampai. Baca langsung dari alamat sebagai source of truth, dan pakai state lokal hanya untuk ketikan yang belum sempat dikirim ke alamat.',
     ),
     code(
       'text',
@@ -3755,7 +3755,7 @@ export const lessons: LessonDraft[] = [
       { caption: 'Nilai dari alamat dipakai tanpa divalidasi.' },
     ),
     p(
-      'Siapa pun bisa mengetik apa saja di bilah alamat, dan tautan lama bisa memuat nilai yang sudah tidak didukung. Tanpa pemeriksaan terhadap daftar nilai yang sah, akibatnya bisa berupa gaya yang hilang, pemanggilan API yang gagal, atau pada kasus terburuk nilai yang disisipkan ke tempat yang berbahaya. Perlakukan alamat sebagai masukan yang tidak dipercaya.',
+      'Siapa pun bisa mengetik apa saja di address bar, dan link lama bisa memuat nilai yang sudah tidak didukung. Tanpa pemeriksaan terhadap daftar nilai yang sah, akibatnya bisa berupa gaya yang hilang, pemanggilan API yang gagal, atau pada kasus terburuk nilai yang disisipkan ke tempat yang berbahaya. Perlakukan alamat sebagai masukan yang tidak dipercaya.',
     ),
     table(
       ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -3773,7 +3773,7 @@ export const lessons: LessonDraft[] = [
         [
           'Kotak pencarian tidak mengikuti tombol kembali',
           'Nilai alamat disalin ke state',
-          'Baca langsung dari alamat sebagai sumber kebenaran',
+          'Baca langsung dari alamat sebagai source of truth',
         ],
         [
           'Gaya atau perilaku hilang untuk nilai tertentu',
@@ -3798,7 +3798,7 @@ export const lessons: LessonDraft[] = [
         [
           'Menyimpan filter dan halaman di `useState`',
           'Itu kan state',
-          'Tautan tidak bisa dibagikan, muat ulang mengosongkan pilihan, dan tombol kembali tidak bekerja',
+          'Link tidak bisa dibagikan, muat ulang mengosongkan pilihan, dan tombol kembali tidak bekerja',
         ],
         [
           'Memperbarui alamat pada tiap ketikan',
@@ -3808,7 +3808,7 @@ export const lessons: LessonDraft[] = [
         [
           'Memercayai nilai dari alamat',
           'Kita sendiri yang menulisnya',
-          'Siapa pun bisa mengetik apa saja, dan tautan lama bisa memuat nilai usang',
+          'Siapa pun bisa mengetik apa saja, dan link lama bisa memuat nilai usang',
         ],
         [
           'Menyimpan seluruh state di alamat',
@@ -3823,7 +3823,7 @@ export const lessons: LessonDraft[] = [
         [
           'Menguji hanya dengan mengklik, tidak dengan memuat ulang',
           'Alurnya kan sama',
-          'Seluruh masalah di sub-bab ini hanya muncul saat halaman dimuat ulang atau tautannya dibuka langsung',
+          'Seluruh masalah di sub-bab ini hanya muncul saat halaman dimuat ulang atau link-nya dibuka langsung',
         ],
       ],
     ),
@@ -3923,7 +3923,7 @@ export const lessons: LessonDraft[] = [
           body: 'Kalau ya, berhenti di sini. Pakai TanStack Query (atau SWR / RTK Query). Jangan lanjut ke pertanyaan berikutnya — data server bukan urusan store global.',
         },
         {
-          title: 'Apakah ia harus bisa dibagikan lewat tautan atau bertahan saat refresh?',
+          title: 'Apakah ia harus bisa dibagikan lewat link atau bertahan saat refresh?',
           body: 'Kalau ya, tempatnya di URL lewat `searchParams`.',
         },
         {
@@ -4052,7 +4052,7 @@ export const lessons: LessonDraft[] = [
             '**Pustaka pengambil data.** Bukan store',
             'Lanjut ke pertanyaan berikutnya',
           ],
-          ['Layak dibagikan lewat tautan?', '**Alamat halaman.** Tanpa pustaka', 'Lanjut'],
+          ['Layak dibagikan lewat link?', '**Alamat halaman.** Tanpa pustaka', 'Lanjut'],
           ['Hanya satu komponen yang membaca?', '**`useState`.** Selesai', 'Lanjut'],
           ['Pembacanya bersebelahan di pohon?', '**Angkat ke induk bersama.** Selesai', 'Lanjut'],
           ['Berubahnya jarang, misalnya tema?', '**Context.** Sudah bawaan React', 'Lanjut'],
@@ -4155,7 +4155,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        # Pengguna melaporkan: "tautan yang saya kirim tidak menampilkan
+        # Pengguna melaporkan: "link yang saya kirim tidak menampilkan
         # daftar yang sama".
 
         # Filter disimpan di store, bukan di alamat.
@@ -4192,7 +4192,7 @@ export const lessons: LessonDraft[] = [
             'Pindahkan ke store dengan pemilihan bagian',
           ],
           [
-            'Tautan tidak membawa keadaan yang sama',
+            'Link tidak membawa keadaan yang sama',
             'Nilai yang layak dibagikan disimpan di store',
             'Pindahkan ke parameter alamat',
           ],
@@ -4254,7 +4254,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Tuliskan aturannya, satu halaman sudah cukup',
-        'Satu berkas di dokumentasi project yang memetakan jenis state ke tempatnya menghemat berminggu-minggu bagi setiap orang baru. Isinya cukup lima baris, yaitu data server di mana, filter di mana, tema di mana, state lokal di mana, dan sisanya di mana. Tanpa itu, tiap orang memutuskan sendiri dan aplikasinya lambat laun memakai keempatnya untuk hal yang sama.',
+        'Satu file di dokumentasi project yang memetakan jenis state ke tempatnya menghemat berminggu-minggu bagi setiap orang baru. Isinya cukup lima baris, yaitu data server di mana, filter di mana, tema di mana, state lokal di mana, dan sisanya di mana. Tanpa itu, tiap orang memutuskan sendiri dan aplikasinya lambat laun memakai keempatnya untuk hal yang sama.',
       ),
       references(
         {
@@ -4381,13 +4381,13 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Komponen ini **berfungsi**, dan itu penting disadari sebelum membongkarnya. Tidak ada error dan tidak ada yang jelas-jelas salah tulis, sebab ia jenis kode yang lolos review dan berjalan bertahun-tahun. Yang keliru bukan barisnya melainkan **penempatannya**, sebab tujuh `useState` di sana menampung empat kategori data yang sifatnya sangat berbeda, dan semuanya diperlakukan sama. Komentar yang sudah dituliskan di kode menandai pembagiannya. `produk`/`memuat`/`gagal` adalah data server yang butuh cache dan pembatalan, `kategori`/`urutan`/`halaman` adalah keadaan yang seharusnya bisa dibagikan lewat tautan, `keranjang` perlu bertahan melewati perpindahan halaman, sedangkan `totalHarga` sebenarnya bukan state sama sekali. Hanya `filterTerbuka` yang memang milik komponen ini. Enam cacat di bawah semuanya lahir dari satu kesalahan itu.',
+        'Komponen ini **berfungsi**, dan itu penting disadari sebelum membongkarnya. Tidak ada error dan tidak ada yang jelas-jelas salah tulis, sebab ia jenis kode yang lolos review dan berjalan bertahun-tahun. Yang keliru bukan barisnya melainkan **penempatannya**, sebab tujuh `useState` di sana menampung empat kategori data yang sifatnya sangat berbeda, dan semuanya diperlakukan sama. Komentar yang sudah dituliskan di kode menandai pembagiannya. `produk`/`memuat`/`gagal` adalah data server yang butuh cache dan pembatalan, `kategori`/`urutan`/`halaman` adalah keadaan yang seharusnya bisa dibagikan lewat link, `keranjang` perlu bertahan melewati perpindahan halaman, sedangkan `totalHarga` sebenarnya bukan state sama sekali. Hanya `filterTerbuka` yang memang milik komponen ini. Enam cacat di bawah semuanya lahir dari satu kesalahan itu.',
       ),
 
       h2('Cacat yang ada di kode itu'),
       ol(
         '**Race condition.** Ganti kategori dua kali dengan cepat, dan respons pertama bisa tiba belakangan lalu menimpa yang benar.',
-        '**Filter hilang saat refresh** dan tidak bisa dibagikan lewat tautan.',
+        '**Filter hilang saat refresh** dan tidak bisa dibagikan lewat link.',
         '**`totalHarga` adalah state kedua** untuk nilai yang sudah bisa dihitung — pasti akan tidak sinkron suatu saat.',
         '**Keranjang hilang** begitu pengguna pindah halaman.',
         '**Tidak ada cache.** Kembali ke kategori yang sama berarti menembak API lagi.',
@@ -4479,7 +4479,7 @@ export const lessons: LessonDraft[] = [
       steps(
         {
           title: 'Petakan dulu, jangan sentuh kode',
-          body: 'Buat daftar seluruh potongan store beserta jenis statenya. Data server, nilai yang layak dibagikan lewat tautan, state global sungguhan, atau state yang sebenarnya lokal. Daftar ini biasanya sudah menunjukkan bahwa sebagian besarnya bukan state global sama sekali.',
+          body: 'Buat daftar seluruh potongan store beserta jenis statenya. Data server, nilai yang layak dibagikan lewat link, state global sungguhan, atau state yang sebenarnya lokal. Daftar ini biasanya sudah menunjukkan bahwa sebagian besarnya bukan state global sama sekali.',
         },
         {
           title: 'Mulai dari yang paling sedikit pemakainya',
@@ -4491,7 +4491,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Hapus yang lama sebelum lanjut',
-          body: 'Jangan menumpuk potongan lama yang sudah tidak dipakai. Cari rujukannya dengan `grep -rn "namaPotongan" src/`, dan kalau kosong hapus berkasnya. Membiarkannya berarti orang berikutnya tidak tahu mana yang benar.',
+          body: 'Jangan menumpuk potongan lama yang sudah tidak dipakai. Cari rujukannya dengan `grep -rn "namaPotongan" src/`, dan kalau kosong hapus file-nya. Membiarkannya berarti orang berikutnya tidak tahu mana yang benar.',
         },
         {
           title: 'Ulangi sampai habis, lalu cabut dependensinya',
@@ -4521,7 +4521,7 @@ export const lessons: LessonDraft[] = [
         'Menulis pengganti di sebelah yang lama terasa seperti membuat duplikat, dan itu justru yang membuat perpindahannya aman. Selama keduanya ada, tiap halaman bisa dipindahkan sendiri-sendiri dan aplikasinya tetap jalan di setiap titik. Yang menjadi utang adalah membiarkan keduanya hidup berbulan-bulan, jadi selesaikan lalu hapus yang lama.',
       ),
       p(
-        'Yang perlu diwaspadai selama perpindahan adalah **dua sumber kebenaran**. Kalau satu halaman membaca dari store lama dan halaman lain dari pustaka baru, keduanya bisa menampilkan data yang berbeda. Pindahkan seluruh pembaca satu potongan sekaligus, bukan setengah-setengah, dan jangan pernah menyalin data dari yang baru ke yang lama supaya keduanya sinkron.',
+        'Yang perlu diwaspadai selama perpindahan adalah **dua source of truth**. Kalau satu halaman membaca dari store lama dan halaman lain dari pustaka baru, keduanya bisa menampilkan data yang berbeda. Pindahkan seluruh pembaca satu potongan sekaligus, bukan setengah-setengah, dan jangan pernah menyalin data dari yang baru ke yang lama supaya keduanya sinkron.',
       ),
       callout(
         'warning',
@@ -4542,7 +4542,7 @@ export const lessons: LessonDraft[] = [
 
         # A menampilkan data lama. Tidak ada error.
         `,
-        { caption: 'Dua sumber kebenaran hidup bersamaan.' },
+        { caption: 'Dua source of truth hidup bersamaan.' },
       ),
       p(
         'Ini risiko terbesar dari perpindahan bertahap, dan pencegahannya satu aturan, yaitu pindahkan seluruh pembaca satu potongan sekaligus. Kalau sebuah potongan dibaca lima komponen, kelimanya pindah dalam satu perubahan. Yang boleh bertahap adalah antar-potongan, bukan di dalam satu potongan.',
@@ -4553,7 +4553,7 @@ export const lessons: LessonDraft[] = [
         $ npm run build
         Module not found: Can't resolve './store/pesananSlice'
 
-        # Potongan lama dihapus, dan masih ada satu berkas yang mengimpornya.
+        # Potongan lama dihapus, dan masih ada satu file yang mengimpornya.
         `,
         { caption: 'Rujukan tertinggal setelah potongan lama dihapus.' },
       ),
@@ -4639,7 +4639,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memindahkan setengah pembaca satu potongan',
             'Bertahap kan lebih aman',
-            'Dua sumber kebenaran yang bisa berbeda. Bertahap antar-potongan, bukan di dalamnya',
+            'Dua source of truth yang bisa berbeda. Bertahap antar-potongan, bukan di dalamnya',
           ],
           [
             'Menghapus yang lama tanpa memeriksa rujukan',
@@ -4664,7 +4664,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Yang kamu bawa dari bab ini ke bab berikutnya',
-        'Jenis state menentukan alatnya, bukan sebaliknya. Data server punya kebutuhan tersendiri dan bukan state biasa. Context menyelesaikan props berantai, bukan penggambaran ulang selektif. Nilai yang layak dibagikan tempatnya di alamat halaman. Bab berikutnya membahas Next.js App Router, dan di sana sebagian kebutuhan data server diselesaikan Server Component tanpa pustaka sama sekali.',
+        'Jenis state menentukan alatnya, bukan sebaliknya. Data server punya kebutuhan tersendiri dan bukan state biasa. Context menyelesaikan props berantai, bukan re-render selektif. Nilai yang layak dibagikan tempatnya di alamat halaman. Bab berikutnya membahas Next.js App Router, dan di sana sebagian kebutuhan data server diselesaikan Server Component tanpa pustaka sama sekali.',
       ),
       references(
         {

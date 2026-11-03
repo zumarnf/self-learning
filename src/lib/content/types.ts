@@ -141,11 +141,51 @@ export const OFFICIAL_DOC_HOSTS = [
   'arc42.org',
   'learn.microsoft.com',
   'docs.aws.amazon.com',
+  // Software testing — added for the QA Engineer track. ISTQB is the certification body whose
+  // glossary and syllabus define the vocabulary the track teaches (defect vs failure, boundary
+  // value analysis, severity vs priority), the same primary-source justification `sre.google`
+  // carries for SLOs. The glossary is a single-page app that answers 200 for any path, so its
+  // links are verified against its own API rather than by status code
+  // (plans/jalur-qa-engineer/verifikasi-rujukan.mjs). curl.se is curl's own documentation, used
+  // because the track tests APIs by hand with curl.
+  'istqb.org',
+  'glossary.istqb.org',
+  'curl.se',
+  // Test automation tools taught by the QA Automation category, each the vendor's own
+  // documentation and the only primary reference for its API, CLI, and configuration options.
+  'playwright.dev',
+  'docs.cypress.io',
+  // Spreadsheet applications taught by the Spreadsheet track. Each is the vendor's own help site
+  // and the only primary reference for its function syntax, menus, and limits: Microsoft Support
+  // for Excel, the Google Docs Editors Help for Sheets, and The Document Foundation's help, Calc
+  // Guide, release notes, and download page for LibreOffice Calc. Tutorial sites were rejected
+  // for the same reason personal sites were rejected above. The TDF wiki answers browser user
+  // agents with a bot challenge, so its links are verified with curl's own user agent
+  // (plans/kategori-spreadsheet/alat/cek-url.py).
+  'support.microsoft.com',
+  'support.google.com',
+  'help.libreoffice.org',
+  'books.libreoffice.org',
+  'wiki.documentfoundation.org',
+  'www.libreoffice.org',
   // Security & specifications
   'owasp.org',
   'cheatsheetseries.owasp.org',
   'www.rfc-editor.org',
   'datatracker.ietf.org',
+  // Setting up a working environment — added for the Backend Basic chapter that installs the
+  // tools before anything else is taught. Each is the primary source for exactly one claim the
+  // chapter makes, verified against the page content rather than assumed:
+  //   - Microsoft's WSL install guide, because Windows readers are sent to WSL (MDN itself calls
+  //     it "the best option for Windows in the modern day").
+  //   - GNU's Bash reference, the defining source for exit statuses 126, 127 and 128+n.
+  //   - Docker Hub's page for the official postgres image, the only primary documentation of
+  //     POSTGRES_PASSWORD and of the data path that changed in PostgreSQL 18.
+  //   - Xdebug's own docs, the step debugger PHP has no equivalent of in its manual.
+  'learn.microsoft.com',
+  'www.gnu.org',
+  'hub.docker.com',
+  'xdebug.org',
 ] as const;
 
 export type OfficialDocHost = (typeof OFFICIAL_DOC_HOSTS)[number];
@@ -206,7 +246,7 @@ export type Block =
     }
   | { kind: 'callout'; tone: CalloutTone; title?: string; body: string[] }
   // Both carry no title: the renderer supplies a fixed one, so the reader learns to recognise
-  // these two boxes by shape across all 440 lessons instead of reading a different heading each
+  // these two boxes by shape across every lesson instead of reading a different heading each
   // time.
   | { kind: 'terms'; items: TermEntry[] }
   | { kind: 'references'; items: DocReference[] }

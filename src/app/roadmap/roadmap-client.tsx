@@ -5,25 +5,24 @@ import { ProgressBar } from '@/components/learning/progress';
 import { Badge, Eyebrow, Skeleton } from '@/components/ui/primitives';
 import { categoryProgress } from '@/lib/learning/derive';
 import { useLearningStore } from '@/lib/learning/store';
-import type { RoadmapCategory } from './page';
+import type { RoadmapCategory, RoadmapTrack } from './page';
 import { formatDuration } from '@/lib/utils/format';
 import { cn } from '@/lib/utils/cn';
 
 /**
- * Roadmap: the five categories as an ordered path.
+ * Roadmap: each track's categories as an ordered path, one path per track.
  *
  * The connecting line is dashed ahead of you and solid behind — position in the path is readable
  * without counting percentages. Stages are never locked: prerequisites are advice, not a gate,
  * because an adult studying alone can decide to skip ahead.
  */
-export function RoadmapClient({ categories }: { categories: RoadmapCategory[] }) {
-  const { data, hydrated } = useLearningStore();
-  const curriculum = categories;
-
-  const currentIndex = hydrated
-    ? curriculum.findIndex((category) => categoryProgress(data, category).percent < 100)
-    : -1;
-
+export function RoadmapClient({
+  tracks,
+  categories,
+}: {
+  tracks: RoadmapTrack[];
+  categories: RoadmapCategory[];
+}) {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 md:px-8 md:py-14">
       <header>
@@ -32,12 +31,45 @@ export function RoadmapClient({ categories }: { categories: RoadmapCategory[] })
           Roadmap
         </h1>
         <p className="text-muted mt-3 max-w-prose">
-          Delapan tahap berurutan. Kamu boleh melompat, tapi tiap tahap ditulis dengan asumsi tahap
-          sebelumnya sudah dipahami.
+          Tiap jalur tersusun dari tahap yang berurutan. Kamu boleh melompat, tapi tiap tahap
+          ditulis dengan asumsi tahap sebelumnya di jalur yang sama sudah dipahami.
         </p>
       </header>
 
-      <ol className="mt-10">
+      {tracks.map((track) => (
+        <TrackPath
+          key={track.slug}
+          track={track}
+          categories={categories.filter((category) => category.track === track.slug)}
+        />
+      ))}
+    </div>
+  );
+}
+
+function TrackPath({ track, categories }: { track: RoadmapTrack; categories: RoadmapCategory[] }) {
+  const { data, hydrated } = useLearningStore();
+  const curriculum = categories;
+  const headingId = `roadmap-${track.slug}`;
+
+  // "Kamu di sini" only appears on a track the reader has actually started. Without this, a
+  // Fullstack reader would also be told they are standing at QA stage 1, a path they never chose.
+  const started =
+    hydrated && curriculum.some((category) => categoryProgress(data, category).done > 0);
+  const currentIndex = started
+    ? curriculum.findIndex((category) => categoryProgress(data, category).percent < 100)
+    : -1;
+
+  return (
+    <section aria-labelledby={headingId} className="mt-12">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <h2 id={headingId} className="text-text font-sans text-xl font-semibold tracking-tight">
+          Jalur {track.title}
+        </h2>
+        <span className="text-2xs text-faint tracking-[0.08em] uppercase">{track.tagline}</span>
+      </div>
+
+      <ol className="mt-6">
         {curriculum.map((category, index) => {
           const progress = hydrated
             ? categoryProgress(data, category)
@@ -109,6 +141,6 @@ export function RoadmapClient({ categories }: { categories: RoadmapCategory[] })
           );
         })}
       </ol>
-    </div>
+    </section>
   );
 }
