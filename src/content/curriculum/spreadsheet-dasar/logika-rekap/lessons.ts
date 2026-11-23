@@ -737,7 +737,7 @@ export const lessons: LessonDraft[] = [
         'Laporan rata-rata harga per gelas di sheet Ringkas Kopi Pagi menampilkan `#DIV/0!` untuk cabang yang belum mengirim data. Dimas menemukan fungsi `IFERROR` dan membungkus semua rumus di sheet itu, sehingga semua error berubah menjadi 0. Laporannya tampak bersih. Minggu berikutnya total penjualan cabang Bogor tertulis 0, padahal cabang itu buka dan ramai.',
       ),
       p(
-        'Penyebabnya ternyata nama fungsi yang salah ketik di rumus Bogor, yang seharusnya memunculkan `#NAME?`. `IFERROR` menelan error itu bersama `#DIV/0!` yang memang wajar. Fungsi penangan error sangat berguna, tetapi hanya bila dipakai dengan sengaja untuk error yang kamu tahu penyebabnya. Sub-bab ini membahas `IFERROR`, `IFNA` yang lebih selektif, dan fungsi IS untuk memeriksa isi sel sebelum menghitung.',
+        'Penyebabnya ternyata nama fungsi yang salah ketik di rumus Bogor, yang seharusnya memunculkan `#NAME?`. `IFERROR` menelan error itu bersama `#DIV/0!` yang memang wajar. Fungsi error handler sangat berguna, tetapi hanya bila dipakai dengan sengaja untuk error yang kamu tahu penyebabnya. Sub-bab ini membahas `IFERROR`, `IFNA` yang lebih selektif, dan fungsi IS untuk memeriksa isi sel sebelum menghitung.',
       ),
 
       terms(
@@ -780,7 +780,7 @@ export const lessons: LessonDraft[] = [
         'Dihitung di LibreOffice Calc 25.8.7 dan 24.2.7',
       ),
       p(
-        'Baris terakhir adalah masalah Dimas. `SUMM` tidak ada, dan tanpa `IFERROR` sel ini akan menampilkan `#NAME?` yang langsung memberi tahu ada salah ketik. Dengan `IFERROR`, sel menampilkan 0, angka yang tampak sah. Halaman Microsoft untuk error `#NAME?` menegaskan agar error ini diperbaiki dan tidak disembunyikan dengan fungsi penangan error seperti `IFERROR`.',
+        'Baris terakhir adalah masalah Dimas. `SUMM` tidak ada, dan tanpa `IFERROR` sel ini akan menampilkan `#NAME?` yang langsung memberi tahu ada salah ketik. Dengan `IFERROR`, sel menampilkan 0, angka yang tampak sah. Halaman Microsoft untuk error `#NAME?` menegaskan agar error ini diperbaiki dan tidak disembunyikan dengan fungsi error handler seperti `IFERROR`.',
       ),
       p(
         '`IFERROR` bisa diibaratkan peredam suara di alarm kebakaran. Ia memang menghentikan bunyi yang mengganggu saat kamu sedang memasak dan asapnya wajar. Tetapi kalau dipasang permanen, ia juga membungkam alarm saat kebakaran sungguhan. Analogi ini berhenti di sini. Alarm kebakaran hanya punya satu jenis bunyi, sedangkan spreadsheet punya tujuh jenis error yang masing-masing membawa pesan berbeda, dan `IFERROR` membungkam ketujuhnya sekaligus.',
@@ -871,14 +871,14 @@ export const lessons: LessonDraft[] = [
         'Aturannya bisa diringkas dalam satu kalimat. Sembunyikan error hanya bila kamu bisa menyebutkan penyebabnya dan penyebab itu adalah keadaan yang wajar. Kalau kamu tidak tahu kenapa sebuah error muncul, jangan disembunyikan, karena error itulah satu-satunya petunjukmu.',
       ),
 
-      h2('5. Langkah demi langkah memilih penangan error'),
+      h2('5. Langkah demi langkah memilih error handler'),
       steps(
         {
           title: 'Kenali error yang wajar',
           body: 'Tanyakan error apa yang memang boleh terjadi. Untuk lookup, `#N/A` wajar karena data bisa tidak ditemukan. Untuk pembagian rata-rata, `#DIV/0!` wajar bila belum ada data.',
         },
         {
-          title: 'Pilih penangan yang paling sempit',
+          title: 'Pilih handler yang paling sempit',
           body: 'Untuk `#N/A` saja, pakai `IFNA`. Untuk pembagian dengan nol, periksa pembaginya dengan `IF` seperti sub-bab 3.1. `IFERROR` hanya bila memang semua jenis error boleh diganti.',
         },
         {
@@ -911,7 +911,7 @@ export const lessons: LessonDraft[] = [
         'Dihitung di LibreOffice Calc 25.8.7 dan 24.2.7',
       ),
       p(
-        'Fungsi `NA()` di baris ketiga dan keempat menghasilkan `#N/A` dengan sengaja. Fungsi ini berguna untuk menguji rumus penangan error, karena kamu bisa membuat error tertentu tanpa harus menyiapkan data yang salah. Bandingkan baris keempat dan kelima untuk mengingat perbedaan `ISERR` dan `ISERROR`, yaitu hanya pada `#N/A`.',
+        'Fungsi `NA()` di baris ketiga dan keempat menghasilkan `#N/A` dengan sengaja. Fungsi ini berguna untuk menguji rumus error handler, karena kamu bisa membuat error tertentu tanpa harus menyiapkan data yang salah. Bandingkan baris keempat dan kelima untuk mengingat perbedaan `ISERR` dan `ISERROR`, yaitu hanya pada `#N/A`.',
       ),
 
       h2('Rangkuman'),
@@ -933,7 +933,7 @@ export const lessons: LessonDraft[] = [
       ),
       code('text', `=IF(F4=0;"Belum ada data";E4/F4)`),
       p(
-        'Laporan sekarang menulis Belum ada data untuk Depok, kalimat yang jujur dan bisa ditindaklanjuti, bukan angka 0 yang bisa dikira penjualan nol. Bu Rina menambahkan satu aturan di catatan file Kopi Pagi. Penangan error hanya dipakai untuk penyebab yang sudah diketahui, dan setiap pemakaiannya diberi pesan yang menyebut penyebab itu.',
+        'Laporan sekarang menulis Belum ada data untuk Depok, kalimat yang jujur dan bisa ditindaklanjuti, bukan angka 0 yang bisa dikira penjualan nol. Bu Rina menambahkan satu aturan di catatan file Kopi Pagi. Error handler hanya dipakai untuk penyebab yang sudah diketahui, dan setiap pemakaiannya diberi pesan yang menyebut penyebab itu.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -945,7 +945,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Error yang hilang, di LibreOffice Calc 25.8.7 dan 24.2.7' },
       ),
       p(
-        'Masalah di sub-bab ini sering justru tidak terlihat sebagai error, karena error-nya sudah ditelan. Kalau sebuah angka tampak terlalu kecil atau nol tanpa alasan, periksa apakah rumusnya dibungkus `IFERROR`. Hapus sementara pembungkusnya untuk melihat error aslinya.',
+        'Masalah di sub-bab ini sering justru tidak terlihat sebagai error, karena error-nya sudah ditelan. Kalau sebuah angka tampak terlalu kecil atau nol tanpa alasan, periksa apakah rumusnya dibungkus `IFERROR`. Hapus sementara wrapper-nya untuk melihat error aslinya.',
       ),
       table(
         ['Yang tampil', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -953,7 +953,7 @@ export const lessons: LessonDraft[] = [
           [
             '0 atau tanda strip yang tidak masuk akal',
             '`IFERROR` menelan error sungguhan',
-            'Lepas pembungkusnya, baca error aslinya, perbaiki sumbernya',
+            'Lepas wrapper-nya, baca error aslinya, perbaiki sumbernya',
           ],
           [
             '`#NAME?` tetap muncul walau sudah pakai `IFNA`',
@@ -1014,7 +1014,7 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'warning',
-        'Penangan error bukan penghapus error',
+        'Error handler bukan penghapus error',
         'Sebelum menulis `IFERROR`, tanyakan error apa yang kamu harapkan dan kenapa. Kalau jawabannya tidak bisa disebutkan, jangan ditulis.',
       ),
 

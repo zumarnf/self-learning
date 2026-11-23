@@ -312,7 +312,7 @@ const logikaRekap = defineChapter({
         'Data Bogor tersimpan di sheet lain',
       ],
       1,
-      'IFERROR menangkap ketujuh jenis error, termasuk `#NAME?` dari salah ketik. Microsoft menegaskan `#NAME?` harus diperbaiki, bukan disembunyikan. Lepas pembungkusnya untuk melihat error aslinya, dan pakai penangan error hanya untuk penyebab yang sudah diketahui.',
+      'IFERROR menangkap ketujuh jenis error, termasuk `#NAME?` dari salah ketik. Microsoft menegaskan `#NAME?` harus diperbaiki, bukan disembunyikan. Lepas wrapper-nya untuk melihat error aslinya, dan pakai error handler hanya untuk penyebab yang sudah diketahui.',
     ),
     q(
       'ssd3-q4',

@@ -180,18 +180,18 @@ export const exercises: Exercise[] = [
       tasks: [
         'Buat fungsi bernama `bangunPohon` yang menerima array datar berisi objek `{ id, indukId, nama }`.',
         'Kategori dengan `indukId` bernilai `null` adalah akar, yaitu kategori paling atas.',
-        'Kembalikan array berisi akar. Setiap simpul berbentuk `{ id, nama, anak }`, dengan `anak` berupa array simpul turunannya.',
-        'Simpul tanpa turunan tetap punya `anak` berupa array kosong.',
+        'Kembalikan array berisi akar. Setiap node berbentuk `{ id, nama, anak }`, dengan `anak` berupa array node turunannya.',
+        'Node tanpa turunan tetap punya `anak` berupa array kosong.',
       ],
       pitfalls: [
         'Anak bisa muncul lebih dulu daripada induknya di dalam array. Kalau kamu hanya menelusuri sekali dan berharap induk selalu sudah ada, anak itu akan hilang dari hasil.',
-        'Jangan lupa key `anak` pada simpul yang tidak punya turunan. Komponen menu biasanya memanggil `.map()` pada `anak`, dan `.map()` pada `undefined` melempar error.',
+        'Jangan lupa key `anak` pada node yang tidak punya turunan. Komponen menu biasanya memanggil `.map()` pada `anak`, dan `.map()` pada `undefined` melempar error.',
       ],
       terms: [
         {
           term: 'tree',
           meaning:
-            'Struktur data bercabang seperti silsilah keluarga. Ada simpul paling atas yang disebut root atau akar, dan setiap simpul bisa punya beberapa anak. Folder di komputermu adalah contoh tree, karena satu folder bisa berisi folder lain.',
+            'Struktur data bercabang seperti silsilah keluarga. Ada node paling atas yang disebut root atau akar, dan setiap node bisa punya beberapa anak. Folder di komputermu adalah contoh tree, karena satu folder bisa berisi folder lain.',
         },
         {
           term: 'parent_id',
@@ -201,14 +201,14 @@ export const exercises: Exercise[] = [
         {
           term: 'lookup object',
           meaning:
-            'Objek yang dipakai untuk mencari data dengan cepat berdasarkan key. Kalau semua simpul disimpan di objek dengan id sebagai key, induk dengan id 1 bisa ditemukan langsung lewat `peta[1]` tanpa menelusuri seluruh array.',
+            'Objek yang dipakai untuk mencari data dengan cepat berdasarkan key. Kalau semua node disimpan di objek dengan id sebagai key, induk dengan id 1 bisa ditemukan langsung lewat `peta[1]` tanpa menelusuri seluruh array.',
         },
       ],
     },
     rules: [
       'Wajib membuat fungsi bernama `bangunPohon`.',
-      'Setiap simpul punya key `id`, `nama`, dan `anak`.',
-      'Simpul tanpa turunan tetap punya `anak` berupa array kosong.',
+      'Setiap node punya key `id`, `nama`, dan `anak`.',
+      'Node tanpa turunan tetap punya `anak` berupa array kosong.',
     ],
     starter: `
       function bangunPohon(datar) {
@@ -216,8 +216,8 @@ export const exercises: Exercise[] = [
       }
     `,
     hints: [
-      'Dua kali penelusuran lebih mudah daripada satu. Buat dulu semua simpul, baru sambungkan.',
-      'Simpan semua simpul di objek dengan id sebagai key, supaya induknya bisa ditemukan tanpa mencari ulang.',
+      'Dua kali penelusuran lebih mudah daripada satu. Buat dulu semua node, baru sambungkan.',
+      'Simpan semua node di objek dengan id sebagai key, supaya induknya bisa ditemukan tanpa mencari ulang.',
       'Di penelusuran kedua, kalau `indukId` bernilai `null`, masukkan ke akar. Kalau tidak, masukkan ke `anak` milik induknya.',
     ],
     solution: {
@@ -243,14 +243,14 @@ export const exercises: Exercise[] = [
         }
       `,
       steps: [
-        'Penelusuran pertama membuat satu simpul `{ id, nama, anak: [] }` untuk setiap baris, lalu menyimpannya di `peta` dengan id sebagai key.',
-        'Setelah penelusuran pertama selesai, SEMUA simpul sudah ada di `peta`, apa pun urutan barisnya.',
+        'Penelusuran pertama membuat satu node `{ id, nama, anak: [] }` untuk setiap baris, lalu menyimpannya di `peta` dengan id sebagai key.',
+        'Setelah penelusuran pertama selesai, SEMUA node sudah ada di `peta`, apa pun urutan barisnya.',
         'Penelusuran kedua memeriksa `indukId` setiap baris. Yang bernilai `null` dimasukkan ke array `akar`.',
-        'Yang punya induk dimasukkan ke `anak` milik simpul induknya, yang diambil langsung dari `peta[item.indukId]`.',
-        'Karena simpul yang sama dipakai bersama, menambah anak ke simpul di `peta` otomatis ikut terlihat di dalam `akar`.',
+        'Yang punya induk dimasukkan ke `anak` milik node induknya, yang diambil langsung dari `peta[item.indukId]`.',
+        'Karena node yang sama dipakai bersama, menambah anak ke node di `peta` otomatis ikut terlihat di dalam `akar`.',
       ],
       explanation:
-        'Dua penelusuran itu disengaja. Satu penelusuran hanya bekerja kalau induk selalu muncul sebelum anaknya, dan asumsi itu benar sampai ada yang mengubah urutan `ORDER BY` di query. Membuat semua simpul lebih dulu membuat urutan data masukan tidak lagi jadi syarat.',
+        'Dua penelusuran itu disengaja. Satu penelusuran hanya bekerja kalau induk selalu muncul sebelum anaknya, dan asumsi itu benar sampai ada yang mengubah urutan `ORDER BY` di query. Membuat semua node lebih dulu membuat urutan data masukan tidak lagi jadi syarat.',
     },
     alternativeSolutions: [
       `
@@ -917,7 +917,7 @@ export const exercises: Exercise[] = [
       ],
       pitfalls: [
         'Kamu tidak tahu sedalam apa menunya, jadi `for` loop bersarang dengan jumlah tetap tidak cukup. Butuh cara yang bisa menangani kedalaman berapa pun.',
-        'Sebagian simpul terakhir tidak membawa key `anak` sama sekali. Bentuk seperti ini umum datang dari API, dan memanggil `ratakan(undefined)` akan melempar error.',
+        'Sebagian node terakhir tidak membawa key `anak` sama sekali. Bentuk seperti ini umum datang dari API, dan memanggil `ratakan(undefined)` akan melempar error.',
         'Masukkan nama induk SEBELUM nama anaknya, bukan sesudahnya.',
       ],
       terms: [
@@ -950,8 +950,8 @@ export const exercises: Exercise[] = [
     `,
     hints: [
       'Fungsi yang memanggil dirinya sendiri adalah cara paling langsung menangani kedalaman yang tidak diketahui.',
-      'Untuk setiap simpul, masukkan namanya lebih dulu, lalu ratakan anaknya.',
-      'Periksa dulu apakah simpul itu punya key `anak` sebelum menelusurinya.',
+      'Untuk setiap node, masukkan namanya lebih dulu, lalu ratakan anaknya.',
+      'Periksa dulu apakah node itu punya key `anak` sebelum menelusurinya.',
     ],
     solution: {
       code: `
@@ -968,13 +968,13 @@ export const exercises: Exercise[] = [
       `,
       steps: [
         '`hasil` menampung semua nama yang sudah dikumpulkan.',
-        'Untuk setiap simpul, namanya langsung dimasukkan ke `hasil`, sehingga induk selalu masuk lebih dulu.',
-        '`if (simpul.anak)` memeriksa apakah simpul punya turunan. Simpul yang tidak membawa key `anak` dilewati dengan aman.',
+        'Untuk setiap node, namanya langsung dimasukkan ke `hasil`, sehingga induk selalu masuk lebih dulu.',
+        '`if (simpul.anak)` memeriksa apakah node punya turunan. Node yang tidak membawa key `anak` dilewati dengan aman.',
         '`ratakan(simpul.anak)` memanggil fungsi yang sama untuk anak-anaknya. Hasilnya berupa array nama, lalu `...` menyebarkannya ke dalam `hasil`.',
-        'Rekursi berhenti dengan sendirinya ketika sampai di simpul yang tidak punya anak.',
+        'Rekursi berhenti dengan sendirinya ketika sampai di node yang tidak punya anak.',
       ],
       explanation:
-        'Rekursi di sini bukan soal kepintaran, melainkan bentuk yang paling jujur. Strukturnya memang mendefinisikan dirinya sendiri, karena menu berisi menu, jadi fungsinya boleh begitu juga. Penjagaan `if (simpul.anak)` menangani simpul terakhir yang tidak membawa key itu sama sekali.',
+        'Rekursi di sini bukan soal kepintaran, melainkan bentuk yang paling jujur. Strukturnya memang mendefinisikan dirinya sendiri, karena menu berisi menu, jadi fungsinya boleh begitu juga. Penjagaan `if (simpul.anak)` menangani node terakhir yang tidak membawa key itu sama sekali.',
     },
     alternativeSolutions: [
       `
@@ -1039,7 +1039,7 @@ export const exercises: Exercise[] = [
         ),
         nilai(
           'tanpa-kunci-anak',
-          'Simpul tanpa key anak sama sekali',
+          'Node tanpa key anak sama sekali',
           'ratakan([{ nama: "A" }, { nama: "B" }])',
           ['A', 'B'],
           {},

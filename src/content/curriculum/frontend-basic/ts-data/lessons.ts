@@ -1426,7 +1426,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Function `async` selalu mengembalikan `Promise`, dan tipe kembaliannya ditulis `Promise<Tugas[]>`, yaitu janji yang nanti berisi daftar tugas. Baris 7 lupa `await`, sehingga `janji` adalah janjinya, bukan daftarnya. TypeScript menolak `janji.length`. JavaScript mencetak `undefined` tanpa error, kesalahan klasik yang sudah dibahas di bab 3. Baris 10 memakai `await` di luar function, yang diizinkan di modul, dan hasilnya daftar sungguhan.',
+        'Function `async` selalu mengembalikan `Promise`, dan tipe kembaliannya ditulis `Promise<Tugas[]>`, yaitu Promise yang nanti berisi daftar tugas. Baris 7 lupa `await`, sehingga `janji` adalah Promise-nya, bukan daftarnya. TypeScript menolak `janji.length`. JavaScript mencetak `undefined` tanpa error, kesalahan klasik yang sudah dibahas di bab 3. Baris 10 memakai `await` di luar function, yang diizinkan di modul, dan hasilnya daftar sungguhan.',
       ),
 
       divider,
@@ -1565,7 +1565,7 @@ export const lessons: LessonDraft[] = [
           [
             'Lupa `await` pada function `async`',
             'Di kode sinkron tidak ada bedanya',
-            'Kamu memegang janji, bukan isinya. TypeScript menolaknya, JavaScript mencetak `undefined`',
+            'Kamu memegang Promise, bukan isinya. TypeScript menolaknya, JavaScript mencetak `undefined`',
           ],
           [
             'Menambah type parameter yang tidak dipakai di mana pun',

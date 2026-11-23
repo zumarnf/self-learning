@@ -361,7 +361,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'event (pemicu)',
           meaning:
-            'Peristiwa yang menjalankan workflow, ditulis di kunci `on`, misalnya `push`, `pull_request`, `schedule` untuk jadwal, dan `workflow_dispatch` untuk dijalankan manual dari antarmuka.',
+            'Event yang menjalankan workflow, ditulis di kunci `on`, misalnya `push`, `pull_request`, `schedule` untuk jadwal, dan `workflow_dispatch` untuk dijalankan manual dari antarmuka.',
         },
         {
           term: 'job',
@@ -1696,7 +1696,7 @@ export const lessons: LessonDraft[] = [
           label: 'Managing environments for deployment',
           href: 'https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments',
           source: 'GitHub Docs',
-          note: 'Aturan perlindungan lingkungan termasuk peninjau yang wajib menyetujui',
+          note: 'Aturan perlindungan lingkungan termasuk reviewer yang wajib menyetujui',
         },
         {
           label: 'OpenID Connect in cloud providers',
@@ -2255,12 +2255,12 @@ export const lessons: LessonDraft[] = [
         "Argumen kedua pada `fitur.aktif('editor-baru', pengguna)` yang membuat pola ini lebih dari sekadar sakelar hidup-mati. Karena keputusannya diambil **per pengguna**, fitur bisa dinyalakan untuk 1% dulu, lalu 10%, lalu semua — dan kalau ada yang salah, ia dimatikan tanpa menyentuh deploy sama sekali.",
       ),
       p(
-        'Perbedaannya dengan rollback biasa adalah waktu dan cakupan. Rollback deployment mengembalikan **seluruh** rilis, termasuk perbaikan lain yang ikut di dalamnya, dan butuh waktu sepanjang proses deploy. Mematikan bendera hanya mencabut satu fitur, berlaku dalam hitungan detik. Harganya sudah disebut di bab sebelumnya: tiap bendera melipatgandakan jalur kode yang harus diuji, jadi ia dipasang untuk perubahan berisiko dan dihapus begitu fiturnya permanen.',
+        'Perbedaannya dengan rollback biasa adalah waktu dan cakupan. Rollback deployment mengembalikan **seluruh** rilis, termasuk perbaikan lain yang ikut di dalamnya, dan butuh waktu sepanjang proses deploy. Mematikan flag hanya mencabut satu fitur, berlaku dalam hitungan detik. Harganya sudah disebut di bab sebelumnya: tiap flag melipatgandakan jalur kode yang harus diuji, jadi ia dipasang untuk perubahan berisiko dan dihapus begitu fiturnya permanen.',
       ),
       callout(
         'tip',
         'Ini bentuk rollback tercepat yang ada',
-        'Mematikan bendera berlaku seketika, tanpa deploy, tanpa build, tanpa risiko. Untuk fitur berisiko yang menyentuh banyak pengguna, ini jauh lebih baik daripada mengandalkan rollback deployment.',
+        'Mematikan flag berlaku seketika, tanpa deploy, tanpa build, tanpa risiko. Untuk fitur berisiko yang menyentuh banyak pengguna, ini jauh lebih baik daripada mengandalkan rollback deployment.',
       ),
 
       h2('Setelah rollback'),
@@ -2467,7 +2467,7 @@ export const lessons: LessonDraft[] = [
                           yang ikut di rilis yang sama
 
         Feature flag mengubah "rilis" dan "menyalakan" menjadi dua
-        peristiwa yang terpisah, dan itu menghapus sebagian besar
+        event yang terpisah, dan itu menghapus sebagian besar
         alasan melakukan rollback.
         `,
       ),

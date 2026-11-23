@@ -25,7 +25,7 @@ export const exercises: Exercise[] = [
     codeLang: 'jsx',
     brief: {
       situation:
-        'Kamu membuat halaman login. Kotak form login harus berada tepat di tengah layar, baik dari kiri ke kanan maupun dari atas ke bawah, di laptop maupun di ponsel. Kamu sudah menulis kotaknya, tinggal mengatur `div` pembungkusnya supaya kotak itu berada di tengah.',
+        'Kamu membuat halaman login. Kotak form login harus berada tepat di tengah layar, baik dari kiri ke kanan maupun dari atas ke bawah, di laptop maupun di ponsel. Kamu sudah menulis kotaknya, tinggal mengatur `div` wrapper-nya supaya kotak itu berada di tengah.',
       tasks: [
         'Isi atribut `className` pada `<div>` terluar di editor.',
         'Buat kotak di dalamnya berada di tengah secara horizontal DAN vertikal.',
@@ -45,7 +45,7 @@ export const exercises: Exercise[] = [
         {
           term: 'container',
           meaning:
-            'Sebutan untuk elemen pembungkus yang mengatur layout elemen di dalamnya. Pada `<div class="flex"><p>Hai</p></div>`, `div` itu adalah flex container dan `p` adalah isinya. Aturan perataan ditulis di container, bukan di elemen yang ingin dipindahkan.',
+            'Sebutan untuk elemen wrapper yang mengatur layout elemen di dalamnya. Pada `<div class="flex"><p>Hai</p></div>`, `div` itu adalah flex container dan `p` adalah isinya. Aturan perataan ditulis di container, bukan di elemen yang ingin dipindahkan.',
         },
         {
           term: 'dvh (dynamic viewport height)',
@@ -167,7 +167,7 @@ export const exercises: Exercise[] = [
       situation:
         'Halaman katalog menampilkan produk dalam bentuk kartu. Di laptop, tiga kartu berjajar dalam satu baris terlihat rapi. Tapi di ponsel yang layarnya sempit, tiga kartu sebaris membuat setiap kartu terlalu kecil untuk dibaca. Jumlah kolomnya harus menyesuaikan lebar layar.',
       tasks: [
-        'Isi atribut `className` pada `<div>` pembungkus kartu di editor.',
+        'Isi atribut `className` pada `<div>` wrapper kartu di editor.',
         'Pakai layout grid dengan jarak antar kartu.',
         'Tampilkan satu kolom di ponsel, dua kolom mulai layar sedang, dan tiga kolom mulai layar besar.',
       ],
@@ -221,7 +221,7 @@ export const exercises: Exercise[] = [
         </div>
       `,
       steps: [
-        '`grid` mengubah `div` pembungkus menjadi grid container.',
+        '`grid` mengubah `div` wrapper menjadi grid container.',
         '`grid-cols-1` menetapkan satu kolom sebagai dasar, yang berlaku di semua ukuran layar sampai ada aturan lain.',
         '`md:grid-cols-2` menimpanya menjadi dua kolom mulai lebar layar 768 piksel.',
         '`lg:grid-cols-3` menimpanya lagi menjadi tiga kolom mulai lebar layar 1024 piksel.',
@@ -264,14 +264,14 @@ export const exercises: Exercise[] = [
           </div>
         `,
         reason:
-          'Flexbox satu baris tanpa pembungkus tidak pernah turun ke baris kedua di layar yang sempit.',
+          'Flexbox satu baris tanpa wrapper tidak pernah turun ke baris kedua di layar yang sempit.',
       },
     ],
     check: mesinStruktur('js', [
       wajibStruktur(
         'pakai-grid',
         'Memakai `grid`',
-        'Belum ada class `grid` pada pembungkusnya.',
+        'Belum ada class `grid` pada wrapper-nya.',
         '[\\s"\']grid[\\s"\']',
       ),
       wajibStruktur(

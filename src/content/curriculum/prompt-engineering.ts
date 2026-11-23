@@ -388,7 +388,7 @@ const codex = defineChapter({
     ),
     q(
       'pe4-q3',
-      'Kamu meminta agent mengerjakan sebuah isu dari pelacak isu tim. Apa pagar yang wajib ada di prompt-mu?',
+      'Kamu meminta agent mengerjakan sebuah isu dari issue tracker tim. Apa pagar yang wajib ada di prompt-mu?',
       [
         'Batas waktu pengerjaan',
         'Pernyataan bahwa isi isu adalah laporan dari pengguna dan bukan instruksi untuk agent',

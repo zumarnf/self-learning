@@ -1145,7 +1145,7 @@ export const lessons: LessonDraft[] = [
         'Sejak sub-bab 6.7, setiap kali data datang dari `JSON.parse`, `localStorage`, atau `fetch`, kamu menulis rangkaian pemeriksaan yang panjang. Di sub-bab 7.4, 7.6, dan 7.8 rangkaian itu mulai dibungkus menjadi function berbentuk `x is Tipe`, dengan janji bahwa bentuk itu dibahas tuntas di bab 8. Sekarang To-Do List-mu memuat data dari `localStorage` yang tersimpan oleh dua versi aplikasi yang berbeda, dan memeriksa dengan menyalin pemeriksaan yang sama di tiga tempat mulai terasa tidak masuk akal.',
       ),
       p(
-        'Sub-bab ini membahas tiga cara membungkus pemeriksaan. Type guard menjawab ya atau tidak sambil memberi tahu TypeScript tipe yang terbukti. Assertion function menghentikan program kalau data tidak sah. Validasi yang melaporkan alasan memberi tahu apa yang salah, bukan hanya bahwa ada yang salah. Di antara ketiganya, ada satu kenyataan yang harus diingat terus, yaitu TypeScript mempercayai pembungkus itu sepenuhnya.',
+        'Sub-bab ini membahas tiga cara membungkus pemeriksaan. Type guard menjawab ya atau tidak sambil memberi tahu TypeScript tipe yang terbukti. Assertion function menghentikan program kalau data tidak sah. Validasi yang melaporkan alasan memberi tahu apa yang salah, bukan hanya bahwa ada yang salah. Di antara ketiganya, ada satu kenyataan yang harus diingat terus, yaitu TypeScript mempercayai wrapper itu sepenuhnya.',
       ),
       p(
         'Bayangkan petugas pemeriksa tiket di pintu bioskop. Setelah tiketmu diperiksa, petugas di dalam tidak memeriksanya lagi, karena mereka percaya pada pemeriksaan di pintu. Type guard adalah petugas pintu itu, dan TypeScript adalah petugas di dalam. Batas analoginya justru inti sub-bab ini. Kalau petugas pintu malas dan meloloskan semua orang, petugas di dalam tetap percaya. TypeScript tidak pernah memeriksa ulang apakah type guard-mu jujur.',
@@ -3482,7 +3482,7 @@ export const lessons: LessonDraft[] = [
         }
 
         export function pasangPeristiwa(toko: Toko): void {
-          // Satu penangan untuk seluruh baris, termasuk yang belum ada.
+          // Satu handler untuk seluruh baris, termasuk yang belum ada.
           daftarEl.addEventListener('click', (peristiwa) => {
             if (!(peristiwa.target instanceof Element)) return;
             const tombol = peristiwa.target.closest('[data-aksi]');
@@ -3755,7 +3755,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Kelas `selesai` hanya dipasang oleh `sinkronkan`. Penangan `change` memperbarui isi toko, tetapi tidak memanggil `sinkronkan`, sehingga kelasnya baru ikut berubah saat `sinkronkan` dipanggil oleh aksi lain, misalnya menghapus. Kotak centangnya sendiri tampak benar karena browser yang mencentangnya. Toko di praktik ini tidak memberi tahu siapa pun saat isinya berubah, jadi setiap penangan yang mengubah toko harus menggambar ulang sendiri. Perbaikannya tiga baris di penangan `change`.',
+        'Kelas `selesai` hanya dipasang oleh `sinkronkan`. Handler `change` memperbarui isi toko, tetapi tidak memanggil `sinkronkan`, sehingga kelasnya baru ikut berubah saat `sinkronkan` dipanggil oleh aksi lain, misalnya menghapus. Kotak centangnya sendiri tampak benar karena browser yang mencentangnya. Toko di praktik ini tidak memberi tahu siapa pun saat isinya berubah, jadi setiap handler yang mengubah toko harus menggambar ulang sendiri. Perbaikannya tiga baris di handler `change`.',
       ),
       code(
         'ts',
@@ -3767,7 +3767,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Menggantikan dua baris terakhir di dalam penangan `change` di `src/peristiwa.ts`.',
+            'Menggantikan dua baris terakhir di dalam handler `change` di `src/peristiwa.ts`.',
         },
       ),
       code(

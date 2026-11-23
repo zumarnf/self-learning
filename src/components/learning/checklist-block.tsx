@@ -60,7 +60,12 @@ export function ChecklistBlock({
                     onChange={() => togglePracticeItem(key, index)}
                     className="mt-0.5 accent-[var(--primary)]"
                   />
-                  <span className={cn('text-text flex-1', checked && 'text-faint line-through')}>
+                  <span
+                    className={cn(
+                      'text-text min-w-0 flex-1 wrap-break-word',
+                      checked && 'text-faint line-through',
+                    )}
+                  >
                     {item}
                   </span>
                 </label>

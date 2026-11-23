@@ -25,7 +25,7 @@ export const lessons: LessonDraft[] = [
     'Masalah yang dipecahkan JSX, dilihat langsung dari kode DOM yang baru saja kamu tulis di Bab 4.',
     [
       p(
-        'Di Bab 4 kamu menulis `render()` yang mengosongkan wadah lalu membangun ulang isinya. Itu bekerja — tapi ada dua masalah yang muncul begitu aplikasinya membesar.',
+        'Di Bab 4 kamu menulis `render()` yang mengosongkan container lalu membangun ulang isinya. Itu bekerja — tapi ada dua masalah yang muncul begitu aplikasinya membesar.',
       ),
 
       terms(
@@ -47,7 +47,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'render',
           meaning:
-            'Artinya **menghasilkan tampilan**. Di Bab 4 kamu menulis fungsi `render()` sendiri yang mengosongkan wadah lalu membangun ulang isinya. React mengotomatiskan proses itu — dan karena kamu sudah pernah menulisnya manual, kamu tahu persis apa yang diotomatiskan.',
+            'Artinya **menghasilkan tampilan**. Di Bab 4 kamu menulis fungsi `render()` sendiri yang mengosongkan container lalu membangun ulang isinya. React mengotomatiskan proses itu — dan karena kamu sudah pernah menulisnya manual, kamu tahu persis apa yang diotomatiskan.',
         },
         {
           term: 'Virtual DOM',
@@ -165,7 +165,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Di Bab 4 kamu membangun kartu produk dengan `createElement`, `textContent`, dan `append`. Fungsinya benar dan aman. Yang menjadi masalah muncul saat kartunya bertambah rumit, yaitu ada lencana diskon yang hanya tampil kalau ada diskon, tombol yang berubah bentuk kalau stok habis, dan daftar varian warna. Fungsi pembangunnya tumbuh menjadi enam puluh baris, dan tidak ada satu titik pun di dalamnya tempat kamu bisa melihat bentuk akhir kartunya.',
+        'Di Bab 4 kamu membangun kartu produk dengan `createElement`, `textContent`, dan `append`. Fungsinya benar dan aman. Yang menjadi masalah muncul saat kartunya bertambah rumit, yaitu ada badge diskon yang hanya tampil kalau ada diskon, tombol yang berubah bentuk kalau stok habis, dan daftar varian warna. Fungsi pembangunnya tumbuh menjadi enam puluh baris, dan tidak ada satu titik pun di dalamnya tempat kamu bisa melihat bentuk akhir kartunya.',
       ),
       p(
         'Perbandingan di bawah memakai kartu yang sama persis, dan yang berbeda hanya cara menuliskannya.',
@@ -224,7 +224,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Kedua fungsi menghasilkan susunan yang sama, dan yang berubah bukan jumlah barisnya melainkan **apa yang bisa dilihat sekilas**. Di kolom kiri, hubungan induk dan anak dinyatakan lewat pemanggilan `append` yang tersebar, sehingga pembaca harus melacaknya sendiri untuk tahu lencana itu berada di dalam kartu. Di kolom kanan, hubungan itu terlihat dari indentasi seperti pada HTML biasa.',
+        'Kedua fungsi menghasilkan susunan yang sama, dan yang berubah bukan jumlah barisnya melainkan **apa yang bisa dilihat sekilas**. Di kolom kiri, hubungan induk dan anak dinyatakan lewat pemanggilan `append` yang tersebar, sehingga pembaca harus melacaknya sendiri untuk tahu badge itu berada di dalam kartu. Di kolom kanan, hubungan itu terlihat dari indentasi seperti pada HTML biasa.',
       ),
       p(
         'Perhatikan percabangan diskonnya. Di kolom kiri ia berupa blok `if` yang memutus alur pembacaan, dan blok itu harus berada di antara pembuatan judul dan pembuatan tombol supaya urutannya benar. Di kolom kanan percabangannya berada persis di posisi tempat hasilnya akan muncul, sehingga tidak ada urutan tersembunyi yang perlu dijaga.',
@@ -431,7 +431,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Fragment',
           meaning:
-            'Terjemahannya **potongan**. Pembungkus tak terlihat yang memenuhi syarat satu elemen akar **tanpa menambah elemen apa pun ke DOM**. Ditulis singkat sebagai `<>...</>`, atau `<React.Fragment key={...}>` ketika kamu perlu memberinya `key`.',
+            'Terjemahannya **potongan**. Wrapper tak terlihat yang memenuhi syarat satu elemen akar **tanpa menambah elemen apa pun ke DOM**. Ditulis singkat sebagai `<>...</>`, atau `<React.Fragment key={...}>` ketika kamu perlu memberinya `key`.',
         },
         {
           term: 'className',
@@ -469,7 +469,7 @@ export const lessons: LessonDraft[] = [
       code(
         'jsx',
         `
-        // SALAH: dua elemen sejajar tanpa pembungkus
+        // SALAH: dua elemen sejajar tanpa wrapper
         return (
           <h1>Judul</h1>
           <p>Isi</p>
@@ -493,7 +493,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Alasannya sederhana: sebuah fungsi hanya bisa mengembalikan **satu** nilai. Fragment memberimu pembungkus tanpa menambah `<div>` yang merusak layout Grid atau Flex.',
+        'Alasannya sederhana: sebuah fungsi hanya bisa mengembalikan **satu** nilai. Fragment memberimu wrapper tanpa menambah `<div>` yang merusak layout Grid atau Flex.',
       ),
       code(
         'jsx',
@@ -509,7 +509,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Bentuk pendek `<>` tidak bisa menerima `key`.' },
       ),
       p(
-        'Fragment ada untuk satu masalah, yaitu JSX mengharuskan **satu elemen akar** padahal kadang kamu perlu mengembalikan beberapa elemen sejajar tanpa pembungkus tambahan. Contoh di atas persis kasusnya, sebab `<dt>` dan `<dd>` harus menjadi anak langsung dari `<dl>` sehingga membungkusnya dengan `<div>` akan merusak strukturnya. Fragment menyelesaikan itu karena ia **tidak menghasilkan elemen apa pun di DOM**, melainkan hanya pengelompokan bagi JSX. Keterangan di bawah kode menyebut batasannya. Bentuk pendek `<>...</>` lebih enak dibaca, tapi ia tidak bisa menerima atribut apa pun termasuk `key`. Karena merender daftar mewajibkan `key`, di dalam `map` kamu harus memakai bentuk panjang `<Fragment key={...}>` yang perlu diimpor dari React.',
+        'Fragment ada untuk satu masalah, yaitu JSX mengharuskan **satu elemen akar** padahal kadang kamu perlu mengembalikan beberapa elemen sejajar tanpa wrapper tambahan. Contoh di atas persis kasusnya, sebab `<dt>` dan `<dd>` harus menjadi anak langsung dari `<dl>` sehingga membungkusnya dengan `<div>` akan merusak strukturnya. Fragment menyelesaikan itu karena ia **tidak menghasilkan elemen apa pun di DOM**, melainkan hanya pengelompokan bagi JSX. Keterangan di bawah kode menyebut batasannya. Bentuk pendek `<>...</>` lebih enak dibaca, tapi ia tidak bisa menerima atribut apa pun termasuk `key`. Karena merender daftar mewajibkan `key`, di dalam `map` kamu harus memakai bentuk panjang `<Fragment key={...}>` yang perlu diimpor dari React.',
       ),
 
       h2('Atribut yang berubah nama'),
@@ -639,7 +639,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/pesanan/BarisPesanan.jsx' },
       ),
       p(
-        'Fragment yang ditulis sebagai tag kosong menyelesaikan masalah pertama tanpa menambah elemen apa pun ke DOM. Ini penting untuk tabel, sebab menambahkan `div` pembungkus di antara `tr` dan `td` menghasilkan HTML yang tidak sah dan tata letak tabel yang rusak. Kalau kamu butuh memberi `key` pada fragment, ada bentuk panjangnya yaitu `<Fragment key={...}>` yang perlu diimpor.',
+        'Fragment yang ditulis sebagai tag kosong menyelesaikan masalah pertama tanpa menambah elemen apa pun ke DOM. Ini penting untuk tabel, sebab menambahkan `div` wrapper di antara `tr` dan `td` menghasilkan HTML yang tidak sah dan tata letak tabel yang rusak. Kalau kamu butuh memberi `key` pada fragment, ada bentuk panjangnya yaitu `<Fragment key={...}>` yang perlu diimpor.',
       ),
       p(
         'Gaya inline ditulis sebagai **object**, bukan teks, dan itu konsekuensi langsung dari JSX yang berupa JavaScript. Nama propertinya memakai huruf kapital di tengah seperti di DOM, jadi `text-align` menjadi `textAlign`. Kurung kurawal ganda pada `style={{ ... }}` bukan sintaks khusus, melainkan satu pasang untuk menyisipkan ekspresi dan satu pasang lagi untuk object di dalamnya.',
@@ -690,7 +690,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dua elemen berdampingan tanpa satu induk.' },
       ),
       p(
-        'Alasannya bukan aturan gaya melainkan konsekuensi bahasa. Ekspresi harus menghasilkan satu nilai, dan dua elemen berdampingan adalah dua nilai. Pesan errornya bahkan menyarankan jawabannya. Pakai fragment kalau kamu tidak ingin menambah elemen ke DOM, dan pakai elemen sungguhan kalau memang butuh pembungkus untuk gaya.',
+        'Alasannya bukan aturan gaya melainkan konsekuensi bahasa. Ekspresi harus menghasilkan satu nilai, dan dua elemen berdampingan adalah dua nilai. Pesan errornya bahkan menyarankan jawabannya. Pakai fragment kalau kamu tidak ingin menambah elemen ke DOM, dan pakai elemen sungguhan kalau memang butuh wrapper untuk gaya.',
       ),
       code(
         'text',
@@ -1119,7 +1119,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Object dirender langsung, dan pesannya menyebut kuncinya.' },
       ),
       p(
-        'Pesan ini menyebut kunci object yang bermasalah, dan itu petunjuk yang langsung mengarah ke penyebabnya. Selain lupa memilih field, penyebab lain yang sering adalah object `Date` dan hasil `Promise`. Yang terakhir itu khas, yaitu memanggil fungsi `async` di dalam JSX menghasilkan janji yang bukan node React, dan pesannya akan menyebut object tanpa kunci.',
+        'Pesan ini menyebut kunci object yang bermasalah, dan itu petunjuk yang langsung mengarah ke penyebabnya. Selain lupa memilih field, penyebab lain yang sering adalah object `Date` dan hasil `Promise`. Yang terakhir itu khas, yaitu memanggil fungsi `async` di dalam JSX menghasilkan Promise yang bukan node React, dan pesannya akan menyebut object tanpa kunci.',
       ),
       code(
         'text',
@@ -1143,7 +1143,7 @@ export const lessons: LessonDraft[] = [
         Warning: You provided a \`value\` prop to a form field without an
         \`onChange\` handler. This will render a read-only field.
         `,
-        { caption: 'Kolom terkendali tanpa penangan perubahan tidak bisa diketik.' },
+        { caption: 'Kolom terkendali tanpa handler perubahan tidak bisa diketik.' },
       ),
       p(
         'Begitu kamu memberikan `value` pada kolom formulir, React mengambil alih nilainya sepenuhnya dan mengabaikan ketikan pengguna kecuali kamu memperbaruinya lewat `onChange`. Gejalanya berupa kotak input yang tidak bisa diketik sama sekali. Kalau yang kamu maksud hanya nilai awal, pakai `defaultValue`. Perbedaan keduanya dibahas lebih jauh di kategori Frontend Intermediate.',
@@ -1158,7 +1158,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '`Objects are not valid as a React child`',
-            'Object, `Date`, atau janji dirender langsung',
+            'Object, `Date`, atau Promise dirender langsung',
             'Pilih fieldnya, format lebih dulu, atau `await` di luar JSX',
           ],
           [
@@ -1204,7 +1204,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai fungsi `async` langsung sebagai isi JSX',
             'Datanya kan perlu diambil',
-            'Fungsi `async` mengembalikan janji, dan janji bukan node React. Ambil datanya di luar, lalu sisipkan hasilnya',
+            'Fungsi `async` mengembalikan Promise, dan Promise bukan node React. Ambil datanya di luar, lalu sisipkan hasilnya',
           ],
           [
             'Menaruh perhitungan panjang langsung di dalam kurung kurawal',
@@ -1224,7 +1224,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Yang dirender React dan yang tidak',
-        'Tidak dirender sama sekali, yaitu `false`, `null`, `undefined`, dan `true`. Dirender apa adanya, yaitu angka termasuk `0`, dan teks termasuk teks kosong yang tidak terlihat. Melempar error, yaitu object, `Map`, `Set`, dan janji. Mengingat kelompok pertama dan kedua sudah cukup untuk menghindari sebagian besar kejutan.',
+        'Tidak dirender sama sekali, yaitu `false`, `null`, `undefined`, dan `true`. Dirender apa adanya, yaitu angka termasuk `0`, dan teks termasuk teks kosong yang tidak terlihat. Melempar error, yaitu object, `Map`, `Set`, dan Promise. Mengingat kelompok pertama dan kedua sudah cukup untuk menghindari sebagian besar kejutan.',
       ),
       divider,
       h2('Rangkuman'),
@@ -2284,7 +2284,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Masalahnya murni soal tanda kurung siku yang punya **dua arti** di file `.tsx`, yaitu pembuka generic dan pembuka tag JSX. Di file `.ts` tidak ada JSX, jadi `<T>` tidak ambigu. Begitu file-nya `.tsx`, pengurai melihat `<T>` di posisi awal ekspresi dan menyimpulkan kamu sedang membuka elemen bernama `T`, lalu mengeluh karena tidak ada penutupnya. Koma pada `<T,>` menyelesaikannya dengan cara yang sederhana, sebab tag JSX tidak pernah memuat koma sehingga kehadirannya cukup memberi tahu pengurai bahwa ini generic. Cara kedua sering lebih enak dibaca, karena **function declaration tidak pernah ambigu** sebab `<T>` di sana muncul setelah nama fungsi alih-alih di posisi awal ekspresi. Kalau kamu bertemu error JSX yang aneh pada arrow function generic, penyebabnya hampir selalu ini.',
+        'Masalahnya murni soal tanda kurung siku yang punya **dua arti** di file `.tsx`, yaitu pembuka generic dan pembuka tag JSX. Di file `.ts` tidak ada JSX, jadi `<T>` tidak ambigu. Begitu file-nya `.tsx`, parser melihat `<T>` di posisi awal ekspresi dan menyimpulkan kamu sedang membuka elemen bernama `T`, lalu mengeluh karena tidak ada penutupnya. Koma pada `<T,>` menyelesaikannya dengan cara yang sederhana, sebab tag JSX tidak pernah memuat koma sehingga kehadirannya cukup memberi tahu parser bahwa ini generic. Cara kedua sering lebih enak dibaca, karena **function declaration tidak pernah ambigu** sebab `<T>` di sana muncul setelah nama fungsi alih-alih di posisi awal ekspresi. Kalau kamu bertemu error JSX yang aneh pada arrow function generic, penyebabnya hampir selalu ini.',
       ),
 
       h2('Konfigurasi minimum'),
@@ -2446,7 +2446,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Paket tipe untuk React belum terpasang.' },
       ),
       p(
-        'Sebagian pustaka menyertakan tipenya sendiri di dalam paketnya, dan sebagian lagi menyediakannya sebagai paket terpisah berawalan `@types`. React termasuk yang kedua, sehingga kamu perlu memasang `@types/react` dan `@types/react-dom` di samping paket utamanya. Kalau pesan ini muncul untuk pustaka lain, periksa apakah ada paket `@types` yang sepadan.',
+        'Sebagian library menyertakan tipenya sendiri di dalam paketnya, dan sebagian lagi menyediakannya sebagai paket terpisah berawalan `@types`. React termasuk yang kedua, sehingga kamu perlu memasang `@types/react` dan `@types/react-dom` di samping paket utamanya. Kalau pesan ini muncul untuk library lain, periksa apakah ada paket `@types` yang sepadan.',
       ),
       table(
         ['Pesan error', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -2609,7 +2609,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'ComponentProps',
           meaning:
-            'Pembantu untuk **meminjam tipe props elemen bawaan**: `ComponentProps<"button">` memberimu seluruh atribut tombol HTML. Sangat berguna saat membuat komponen pembungkus, agar pemakainya tetap bisa mengoper `disabled`, `type`, atau `aria-label` tanpa kamu daftarkan satu per satu.',
+            'Pembantu untuk **meminjam tipe props elemen bawaan**: `ComponentProps<"button">` memberimu seluruh atribut tombol HTML. Sangat berguna saat membuat komponen wrapper, agar pemakainya tetap bisa mengoper `disabled`, `type`, atau `aria-label` tanpa kamu daftarkan satu per satu.',
         },
         {
           term: 'rest props',
@@ -2828,7 +2828,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/komponen/Tombol.tsx' },
       ),
       p(
-        "Pola ini menyelesaikan masalah yang sangat nyata, yaitu komponen pembungkus yang selalu kekurangan satu prop. Tanpa mewarisi tipe elemennya, tiap kali seseorang butuh `aria-label`, `title`, atau `form` pada tombol, ia harus menambahkannya satu per satu ke tipe props. Dengan `ComponentPropsWithoutRef<'button'>`, seluruh atribut tombol yang sah otomatis diterima dan tetap diperiksa tipenya.",
+        "Pola ini menyelesaikan masalah yang sangat nyata, yaitu komponen wrapper yang selalu kekurangan satu prop. Tanpa mewarisi tipe elemennya, tiap kali seseorang butuh `aria-label`, `title`, atau `form` pada tombol, ia harus menambahkannya satu per satu ke tipe props. Dengan `ComponentPropsWithoutRef<'button'>`, seluruh atribut tombol yang sah otomatis diterima dan tetap diperiksa tipenya.",
       ),
       p(
         'Perhatikan `disabled={memuat || sisa.disabled}` menggabungkan dua sumber, sehingga tombol tetap mati kalau pemanggilnya menyetel `disabled` sendiri. Tanpa penggabungan itu, spread `{...sisa}` yang berada di atas akan ditimpa oleh `disabled` di bawahnya, dan prop dari pemanggil diabaikan diam-diam. Urutan spread dan prop yang ditulis sendiri menentukan siapa yang menang, dan itu sering menjadi sumber bug.',
@@ -2892,7 +2892,7 @@ export const lessons: LessonDraft[] = [
           Types of parameters 'id' and 'id' are incompatible.
             Type 'string' is not assignable to type 'number'.
         `,
-        { caption: 'Tanda tangan fungsi penangan tidak cocok.' },
+        { caption: 'Tanda tangan fungsi handler tidak cocok.' },
       ),
       p(
         'Pesan bertingkat tiga baris ini sekilas menakutkan, dan sebenarnya sangat runtut. Baris pertama menyebut kedua tipe fungsinya, baris kedua menunjuk parameter mana yang bermasalah, dan baris ketiga menyebut ketidakcocokannya. Kebiasaan membaca pesan TypeScript dari baris **paling dalam** ke luar membuat sebagian besar pesan panjang menjadi mudah dipahami.',
@@ -2917,7 +2917,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '`Types of parameters ... are incompatible`',
-            'Tanda tangan fungsi penangan berbeda',
+            'Tanda tangan fungsi handler berbeda',
             'Samakan parameternya dengan yang dinyatakan tipe props',
           ],
           [
@@ -2946,7 +2946,7 @@ export const lessons: LessonDraft[] = [
             'Seluruh pemeriksaan untuk prop itu mati, termasuk salah ketik nama fieldnya. Tulis bentuknya, atau pakai `unknown` sementara',
           ],
           [
-            'Menulis ulang seluruh atribut HTML di tipe props pembungkus',
+            'Menulis ulang seluruh atribut HTML di tipe props wrapper',
             'Supaya jelas apa yang diterima',
             'Selalu ada yang kurang, dan tiap kebutuhan baru berarti menyunting tipenya. Warisi dengan `ComponentPropsWithoutRef`',
           ],
@@ -3029,27 +3029,27 @@ export const lessons: LessonDraft[] = [
         {
           term: 'handler inline',
           meaning:
-            'Fungsi penangan yang ditulis **langsung di dalam JSX**: `onChange={(e) => ...}`. Keuntungan yang sering tidak disadari: TypeScript sudah tahu tipe `e` dari konteksnya, jadi **kamu tidak perlu menganotasi apa pun**. Anotasi baru dibutuhkan ketika fungsinya dipisah keluar dari JSX.',
+            'Fungsi handler yang ditulis **langsung di dalam JSX**: `onChange={(e) => ...}`. Keuntungan yang sering tidak disadari: TypeScript sudah tahu tipe `e` dari konteksnya, jadi **kamu tidak perlu menganotasi apa pun**. Anotasi baru dibutuhkan ketika fungsinya dipisah keluar dari JSX.',
         },
         {
           term: 'SyntheticEvent',
           meaning:
-            'Terjemahannya **peristiwa sintetis**. Pembungkus React atas peristiwa DOM asli, dibuat agar perilakunya seragam di semua browser. API-nya nyaris identik dengan yang kamu pelajari di Bab 4 — `preventDefault`, `target`, `currentTarget` semuanya ada. Peristiwa aslinya tetap bisa diambil lewat `e.nativeEvent`.',
+            'Terjemahannya **peristiwa sintetis**. Wrapper React atas event DOM asli, dibuat agar perilakunya seragam di semua browser. API-nya nyaris identik dengan yang kamu pelajari di Bab 4 — `preventDefault`, `target`, `currentTarget` semuanya ada. Event aslinya tetap bisa diambil lewat `e.nativeEvent`.',
         },
         {
           term: 'ChangeEvent',
           meaning:
-            'Tipe peristiwa untuk perubahan isi input, ditulis dengan elemennya: `ChangeEvent<HTMLInputElement>`. Menyebutkan elemennya penting — itulah yang membuat `e.target.value` dikenali sebagai `string` alih-alih error.',
+            'Tipe event untuk perubahan isi input, ditulis dengan elemennya: `ChangeEvent<HTMLInputElement>`. Menyebutkan elemennya penting — itulah yang membuat `e.target.value` dikenali sebagai `string` alih-alih error.',
         },
         {
           term: 'FormEvent',
           meaning:
-            'Tipe peristiwa pengiriman form: `FormEvent<HTMLFormElement>`. Ini tempat `e.preventDefault()` dipanggil untuk mencegah halaman dimuat ulang, persis seperti di Sub-bab 4.9.',
+            'Tipe event pengiriman form: `FormEvent<HTMLFormElement>`. Ini tempat `e.preventDefault()` dipanggil untuk mencegah halaman dimuat ulang, persis seperti di Sub-bab 4.9.',
         },
         {
           term: 'target vs currentTarget',
           meaning:
-            'Perbedaan yang sama dengan Bab 4, tapi dengan akibat tambahan di TypeScript: **`currentTarget` bertipe tepat** karena React tahu di elemen mana handler dipasang, sementara **`target` bertipe longgar** karena peristiwa bisa berasal dari elemen mana pun di dalamnya. Kalau tipenya terasa tidak cocok, biasanya kamu sebenarnya menginginkan `currentTarget`.',
+            'Perbedaan yang sama dengan Bab 4, tapi dengan akibat tambahan di TypeScript: **`currentTarget` bertipe tepat** karena React tahu di elemen mana handler dipasang, sementara **`target` bertipe longgar** karena event bisa berasal dari elemen mana pun di dalamnya. Kalau tipenya terasa tidak cocok, biasanya kamu sebenarnya menginginkan `currentTarget`.',
         },
         {
           term: 'ref',
@@ -3203,7 +3203,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Sebelum React 19, `ref` tidak bisa diterima seperti prop biasa, karena komponen fungsi harus dibungkus `forwardRef` khusus supaya bisa meneruskan ref ke elemen di dalamnya, dan itulah kenapa banyak kode lama terlihat seperti versi pertama di atas. React 19 menyederhanakannya, sebab `ref` sekarang cukup didestrukturisasi dari `props` seperti prop lain mana pun, dan komponennya ditulis sebagai fungsi biasa tanpa pembungkus tambahan. Itu mengurangi satu lapisan yang sebelumnya wajib dipahami hanya untuk meneruskan sebuah ref.',
+        'Sebelum React 19, `ref` tidak bisa diterima seperti prop biasa, karena komponen fungsi harus dibungkus `forwardRef` khusus supaya bisa meneruskan ref ke elemen di dalamnya, dan itulah kenapa banyak kode lama terlihat seperti versi pertama di atas. React 19 menyederhanakannya, sebab `ref` sekarang cukup didestrukturisasi dari `props` seperti prop lain mana pun, dan komponennya ditulis sebagai fungsi biasa tanpa wrapper tambahan. Itu mengurangi satu lapisan yang sebelumnya wajib dipahami hanya untuk meneruskan sebuah ref.',
       ),
 
       divider,
@@ -3267,12 +3267,12 @@ export const lessons: LessonDraft[] = [
         'Bentuk `useRef<HTMLInputElement>(null)` menyatakan dua hal sekaligus, yaitu elemen apa yang akan disimpan dan bahwa nilainya dimulai dari `null`. Nilai `null` itu bukan formalitas, sebab `ref` memang belum terisi sampai React memasang elemennya ke DOM. Karena itu `kotakRef.current?.focus()` dengan tanda tanya bukan kehati-hatian berlebihan melainkan satu-satunya bentuk yang benar.',
       ),
       p(
-        'Perbedaan `target` dan `currentTarget` pada peristiwa React sama dengan di DOM biasa, dan tipenya membuat perbedaan itu terasa. `currentTarget` bertipe persis elemen tempat penangan dipasang, sehingga `peristiwa.currentTarget.reset()` dikenali karena `HTMLFormElement` memang punya method itu. `target` bertipe lebih longgar sebab ia bisa berupa elemen mana pun di dalamnya, dan itu justru cerminan kenyataan.',
+        'Perbedaan `target` dan `currentTarget` pada event React sama dengan di DOM biasa, dan tipenya membuat perbedaan itu terasa. `currentTarget` bertipe persis elemen tempat handler dipasang, sehingga `peristiwa.currentTarget.reset()` dikenali karena `HTMLFormElement` memang punya method itu. `target` bertipe lebih longgar sebab ia bisa berupa elemen mana pun di dalamnya, dan itu justru cerminan kenyataan.',
       ),
       code(
         'tsx',
         `
-        // Tipe peristiwa yang paling sering dipakai, dan elemen yang menyertainya.
+        // Tipe event yang paling sering dipakai, dan elemen yang menyertainya.
         function onUbah(e: ChangeEvent<HTMLInputElement>) {
           e.currentTarget.value;      // string
         }
@@ -3289,10 +3289,10 @@ export const lessons: LessonDraft[] = [
           e.key;                      // 'Escape', 'Enter', dan seterusnya
         }
         `,
-        { caption: 'Bagian dalam kurung sudut adalah elemen tempat penangan dipasang.' },
+        { caption: 'Bagian dalam kurung sudut adalah elemen tempat handler dipasang.' },
       ),
       p(
-        'Cara termudah mengingatnya adalah dengan tidak menghafalnya. Tulis penangannya sebagai arrow function langsung di dalam JSX lebih dulu, arahkan kursor ke parameternya, dan editor akan menampilkan tipe yang tepat. Salin tipe itu kalau kamu ingin memindahkan fungsinya keluar. Ini cara yang jauh lebih cepat daripada mencari di dokumentasi, dan hasilnya selalu benar untuk versi React yang kamu pakai.',
+        'Cara termudah mengingatnya adalah dengan tidak menghafalnya. Tulis handler-nya sebagai arrow function langsung di dalam JSX lebih dulu, arahkan kursor ke parameternya, dan editor akan menampilkan tipe yang tepat. Salin tipe itu kalau kamu ingin memindahkan fungsinya keluar. Ini cara yang jauh lebih cepat daripada mencari di dokumentasi, dan hasilnya selalu benar untuk versi React yang kamu pakai.',
       ),
       callout(
         'warning',
@@ -3302,7 +3302,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Empat pesan berikut adalah yang paling sering saat mengetik peristiwa dan `ref`, dan seluruhnya menandai bug yang nyata.',
+        'Empat pesan berikut adalah yang paling sering saat mengetik event dan `ref`, dan seluruhnya menandai bug yang nyata.',
       ),
       code(
         'text',
@@ -3323,10 +3323,10 @@ export const lessons: LessonDraft[] = [
 
         error TS7006: Parameter 'e' implicitly has an 'any' type.
         `,
-        { caption: 'Penangan ditulis sebagai fungsi terpisah tanpa tipe.' },
+        { caption: 'Handler ditulis sebagai fungsi terpisah tanpa tipe.' },
       ),
       p(
-        'Kalau penangan ditulis langsung di dalam JSX sebagai arrow function, TypeScript menyimpulkan tipenya sendiri dari propnya dan kamu tidak perlu menulis apa pun. Begitu fungsinya dipindahkan keluar, hubungan itu putus dan tipenya harus dituliskan. Ini alasan praktis kenapa penangan pendek sering dibiarkan di dalam JSX, dan penangan panjang diberi tipe eksplisit saat dipindahkan.',
+        'Kalau handler ditulis langsung di dalam JSX sebagai arrow function, TypeScript menyimpulkan tipenya sendiri dari propnya dan kamu tidak perlu menulis apa pun. Begitu fungsinya dipindahkan keluar, hubungan itu putus dan tipenya harus dituliskan. Ini alasan praktis kenapa handler pendek sering dibiarkan di dalam JSX, dan handler panjang diberi tipe eksplisit saat dipindahkan.',
       ),
       code(
         'text',
@@ -3340,7 +3340,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Tipe elemennya terlalu umum.' },
       ),
       p(
-        'Properti `value` hanya ada pada elemen tertentu seperti `input`, `select`, dan `textarea`, bukan pada semua elemen. Menyebut tipe yang terlalu umum berarti kamu kehilangan properti yang khusus. Sebut tipe elemen yang sebenarnya, dan kalau satu penangan dipakai untuk beberapa jenis elemen, pakai union seperti `HTMLInputElement | HTMLTextAreaElement`.',
+        'Properti `value` hanya ada pada elemen tertentu seperti `input`, `select`, dan `textarea`, bukan pada semua elemen. Menyebut tipe yang terlalu umum berarti kamu kehilangan properti yang khusus. Sebut tipe elemen yang sebenarnya, dan kalau satu handler dipakai untuk beberapa jenis elemen, pakai union seperti `HTMLInputElement | HTMLTextAreaElement`.',
       ),
       code(
         'text',
@@ -3365,7 +3365,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             "`Parameter 'e' implicitly has an 'any' type`",
-            'Penangan dipindahkan keluar JSX tanpa tipe',
+            'Handler dipindahkan keluar JSX tanpa tipe',
             'Tuliskan tipenya, misalnya `ChangeEvent<HTMLInputElement>`',
           ],
           [
@@ -3388,7 +3388,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Peristiwa dan `ref` adalah dua tempat kode React paling sering bersentuhan langsung dengan DOM, dan sebagian besar kesalahan di bawah berasal dari membawa kebiasaan DOM biasa apa adanya.',
+        'Event dan `ref` adalah dua tempat kode React paling sering bersentuhan langsung dengan DOM, dan sebagian besar kesalahan di bawah berasal dari membawa kebiasaan DOM biasa apa adanya.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
@@ -3414,24 +3414,24 @@ export const lessons: LessonDraft[] = [
             'JSX baru berupa deskripsi. Elemennya belum ada di DOM sampai React memasangnya. Baca di dalam efek',
           ],
           [
-            'Menghafal seluruh nama tipe peristiwa',
+            'Menghafal seluruh nama tipe event',
             'Perlu ditulis setiap kali',
-            'Arahkan kursor ke parameter penangan yang ditulis di dalam JSX, dan editor menampilkan tipenya. Salin dari sana',
+            'Arahkan kursor ke parameter handler yang ditulis di dalam JSX, dan editor menampilkan tipenya. Salin dari sana',
           ],
           [
             'Memakai `MouseEvent` dari DOM alih-alih dari React',
             'Namanya sama',
-            'React memakai pembungkus peristiwanya sendiri dengan tipe berbeda. Impor dari `react`, bukan memakai tipe global',
+            'React memakai wrapper event-nya sendiri dengan tipe berbeda. Impor dari `react`, bukan memakai tipe global',
           ],
         ],
       ),
       p(
-        "Baris terakhir menghasilkan pesan error yang sangat membingungkan karena kedua tipe itu bernama sama persis. Kalau kamu melihat pesan yang menyebut `MouseEvent` tidak cocok dengan `MouseEvent`, itulah penyebabnya. Impor tipe peristiwa secara eksplisit dari `react` dengan `import type { MouseEvent } from 'react'`, dan kebingungan itu tidak akan muncul lagi.",
+        "Baris terakhir menghasilkan pesan error yang sangat membingungkan karena kedua tipe itu bernama sama persis. Kalau kamu melihat pesan yang menyebut `MouseEvent` tidak cocok dengan `MouseEvent`, itulah penyebabnya. Impor tipe event secara eksplisit dari `react` dengan `import type { MouseEvent } from 'react'`, dan kebingungan itu tidak akan muncul lagi.",
       ),
       callout(
         'tip',
         'Sebagian besar `ref` bisa dihindari, dan itu memang lebih baik',
-        'Membaca nilai formulir bisa lewat `FormData` seperti pada studi kasus. Menampilkan atau menyembunyikan bisa lewat state. Mengubah gaya bisa lewat kelas. Yang benar-benar membutuhkan `ref` tinggal sedikit, yaitu memfokuskan elemen, memutar media, mengukur ukuran, dan berinteraksi dengan pustaka non-React. Kalau kamu memakai `ref` untuk hal di luar itu, biasanya ada jalan yang lebih sesuai.',
+        'Membaca nilai formulir bisa lewat `FormData` seperti pada studi kasus. Menampilkan atau menyembunyikan bisa lewat state. Mengubah gaya bisa lewat kelas. Yang benar-benar membutuhkan `ref` tinggal sedikit, yaitu memfokuskan elemen, memutar media, mengukur ukuran, dan berinteraksi dengan library non-React. Kalau kamu memakai `ref` untuk hal di luar itu, biasanya ada jalan yang lebih sesuai.',
       ),
       divider,
       h2('Rangkuman'),
@@ -3447,13 +3447,13 @@ export const lessons: LessonDraft[] = [
           label: 'Responding to Events',
           href: 'https://react.dev/learn/responding-to-events',
           source: 'React',
-          note: 'Dasar penanganan peristiwa di React sebelum tipenya ditambahkan.',
+          note: 'Dasar penanganan event di React sebelum tipenya ditambahkan.',
         },
         {
           label: 'Common components — event props',
           href: 'https://react.dev/reference/react-dom/components/common#common-props',
           source: 'React',
-          note: 'Daftar seluruh prop peristiwa beserta tipe objek yang diterimanya.',
+          note: 'Daftar seluruh prop event beserta tipe objek yang diterimanya.',
         },
         {
           label: 'useRef',
@@ -3717,7 +3717,7 @@ export const lessons: LessonDraft[] = [
         type Kolom<T> = {
           kunci: keyof T & string;              // hanya nama field yang benar-benar ada
           judul: string;
-          gambar?: (baris: T) => ReactNode;     // pemformat opsional
+          gambar?: (baris: T) => ReactNode;     // formatter opsional
           rata?: 'kiri' | 'kanan';
         };
 
@@ -3936,7 +3936,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Materi ini punya lanjutan tersendiri',
-        'Generik pada komponen adalah pintu masuk ke bagian TypeScript yang jauh lebih dalam, yaitu tipe kondisional, mapped type, dan tipe template literal. Ketiganya sangat berguna untuk pustaka dan jarang dibutuhkan untuk kode aplikasi biasa. Kalau kamu bertemu kebutuhan yang tidak bisa diselesaikan generik sederhana, itulah saat yang tepat mempelajarinya, bukan sebelum itu.',
+        'Generik pada komponen adalah pintu masuk ke bagian TypeScript yang jauh lebih dalam, yaitu tipe kondisional, mapped type, dan tipe template literal. Ketiganya sangat berguna untuk library dan jarang dibutuhkan untuk kode aplikasi biasa. Kalau kamu bertemu kebutuhan yang tidak bisa diselesaikan generik sederhana, itulah saat yang tepat mempelajarinya, bukan sebelum itu.',
       ),
       divider,
       h2('Rangkuman'),
@@ -4153,7 +4153,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/komponen/Kartu.jsx' },
       ),
       p(
-        'Bentuk ini punya batasnya, yaitu sintaksnya jauh lebih panjang untuk tipe yang rumit, dan sebagian fitur TypeScript tidak tersedia. Untuk tipe props sederhana ia sudah cukup, dan yang lebih penting ia bisa ditambahkan file per file tanpa mengubah apa pun di konfigurasi build. Beberapa pustaka besar memilih jalur ini justru karena keluarannya tetap JavaScript murni.',
+        'Bentuk ini punya batasnya, yaitu sintaksnya jauh lebih panjang untuk tipe yang rumit, dan sebagian fitur TypeScript tidak tersedia. Untuk tipe props sederhana ia sudah cukup, dan yang lebih penting ia bisa ditambahkan file per file tanpa mengubah apa pun di konfigurasi build. Beberapa library besar memilih jalur ini justru karena keluarannya tetap JavaScript murni.',
       ),
       callout(
         'tip',
@@ -4202,13 +4202,13 @@ export const lessons: LessonDraft[] = [
         # Halaman promosi yang seharusnya selesai dua minggu:
 
         Minggu 1: menyiapkan tsconfig, eslint, dan tipe untuk tiga komponen
-        Minggu 2: memperbaiki error tipe pada pustaka animasi yang tipenya tidak lengkap
+        Minggu 2: memperbaiki error tipe pada library animasi yang tipenya tidak lengkap
         Minggu 3: mulai menulis halamannya
         `,
         { caption: 'Biaya yang tidak terbayar pada project berumur pendek.' },
       ),
       p(
-        'Kerugian arah sebaliknya juga nyata, dan ia paling terasa pada project kecil berumur pendek. Waktu penyiapan, waktu build yang lebih lama, dan pergulatan dengan tipe pustaka pihak ketiga semuanya biaya yang harus dibayar di depan. Untuk kode yang akan hidup enam minggu dan disentuh satu orang, biaya itu tidak pernah kembali.',
+        'Kerugian arah sebaliknya juga nyata, dan ia paling terasa pada project kecil berumur pendek. Waktu penyiapan, waktu build yang lebih lama, dan pergulatan dengan tipe library pihak ketiga semuanya biaya yang harus dibayar di depan. Untuk kode yang akan hidup enam minggu dan disentuh satu orang, biaya itu tidak pernah kembali.',
       ),
       table(
         ['Gejala', 'Keputusan yang keliru', 'Jalan keluarnya'],

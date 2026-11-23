@@ -132,6 +132,38 @@ function TableBlock({ block }: { block: Extract<Block, { kind: 'table' }> }) {
   );
 }
 
+/**
+ * A chart from the reader's kernel (ADR-0011).
+ *
+ * A plain `<img>` rather than `next/image`: the file is already the size the kernel drew it, the
+ * byte-for-byte rule forbids re-encoding, and `next/image` would hydrate a Client Component per
+ * chart in a renderer whose static blocks ship no JavaScript (ADR-0001). The explicit width and
+ * height, checked against the PNG by the curriculum integrity test, let the browser reserve the
+ * box before the file arrives. `max-w-full h-auto` scales the chart down on narrow screens and
+ * never up, so it is never blurrier than in the reader's own notebook.
+ */
+export function ImageBlock({ block }: { block: Extract<Block, { kind: 'image' }> }) {
+  return (
+    <figure className="not-prose my-8">
+      <div className="border-border inline-block max-w-full overflow-hidden rounded-md border">
+        {/* eslint-disable-next-line @next/next/no-img-element -- see the comment above */}
+        <img
+          src={block.src}
+          alt={block.alt}
+          width={block.width}
+          height={block.height}
+          loading="lazy"
+          decoding="async"
+          className="block h-auto max-w-full"
+        />
+      </div>
+      {block.caption ? (
+        <figcaption className="text-muted mt-2 text-xs">{parseInline(block.caption)}</figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
 async function CompareBlock({ block }: { block: Extract<Block, { kind: 'compare' }> }) {
   const [leftHtml, rightHtml] = await Promise.all([
     highlightCode(block.left.code, block.left.lang),
@@ -220,7 +252,7 @@ function TermsBlock({ block, index }: { block: Extract<Block, { kind: 'terms' }>
  * `rel="noopener noreferrer"` mandatory — the same rule `parseInline` follows for inline links
  * (.claude/rules/security.md → Frontend-Specific).
  */
-function ReferencesBlock({
+export function ReferencesBlock({
   block,
   index,
 }: {
@@ -248,16 +280,23 @@ function ReferencesBlock({
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:text-primary-hover font-sans font-medium underline decoration-[0.08em] underline-offset-[0.2em]"
+              // `wrap-break-word`: a label such as `sklearn.model_selection.RandomizedSearchCV` is
+              // wider than this box on a 375 px screen and has no break opportunity of its own.
+              className="text-primary hover:text-primary-hover font-sans font-medium wrap-break-word underline decoration-[0.08em] underline-offset-[0.2em]"
             >
               {item.label}
               <span className="sr-only"> (buka di tab baru)</span>
             </a>
+            {/* The space is the only place a long label such as
+                `numpy.random.Generator.permutation` may wrap before its publisher. JSX drops
+                whitespace across line breaks, and without it label and badge form one unbreakable
+                run that pushed a 375 px page 5 px sideways. `ml-1` plus the space keeps the gap
+                close to the former `ml-2`. */}{' '}
             {/* The publisher is stated in text, never implied by an icon alone (NFR-A4).
                 `text-muted`, not `text-faint`: this is meaningful text, and `--faint` only
                 reaches ~3.1:1 on `--raised` — below the 4.5:1 floor in
                 .claude/rules/frontend.md. */}
-            <span className="text-muted ml-2 font-sans text-xs" translate="no">
+            <span className="text-muted ml-1 font-sans text-xs" translate="no">
               {item.source}
             </span>
             {item.note ? (
@@ -342,6 +381,9 @@ async function renderBlock(block: Block, index: number): Promise<ReactNode> {
 
     case 'table':
       return <TableBlock key={index} block={block} />;
+
+    case 'image':
+      return <ImageBlock key={index} block={block} />;
 
     case 'steps':
       return (

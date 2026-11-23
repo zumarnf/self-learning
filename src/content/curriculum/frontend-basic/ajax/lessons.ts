@@ -350,7 +350,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris keempat sering baru disadari setelah pengguna mengeluh. Saat halaman berubah tanpa memuat ulang, browser tidak tahu ada sesuatu yang berubah, sehingga riwayatnya tidak bertambah. Pengguna yang menekan tombol kembali akan keluar dari aplikasi alih-alih kembali ke daftar. Untuk perubahan yang setara berpindah halaman, `history.pushState` beserta penangan `popstate` adalah bagian yang tidak bisa dilewati.',
+        'Baris keempat sering baru disadari setelah pengguna mengeluh. Saat halaman berubah tanpa memuat ulang, browser tidak tahu ada sesuatu yang berubah, sehingga riwayatnya tidak bertambah. Pengguna yang menekan tombol kembali akan keluar dari aplikasi alih-alih kembali ke daftar. Untuk perubahan yang setara berpindah halaman, `history.pushState` beserta handler `popstate` adalah bagian yang tidak bisa dilewati.',
       ),
       callout(
         'tip',
@@ -936,7 +936,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Tiga baris opsi itu bersesuaian langsung dengan bentuk mentah HTTP di sub-bab sebelumnya. `method` menjadi kata pertama baris permintaan, `headers` menjadi baris-baris `Nama: nilai`, dan `body` menjadi isi setelah baris kosong. Dua di antaranya sering dilupakan dan keduanya menghasilkan gejala yang sama. `JSON.stringify` diperlukan karena **body harus berupa teks**, sebab mengoper object mentah membuatnya diubah menjadi string `"[object Object]"` yang tentu saja bukan JSON yang sah. Header `Content-Type` diperlukan karena server tidak menebak format body, dan tanpa pengumuman itu ia tidak akan menjalankan pengurai JSON dan menganggap tidak ada data yang dikirim. Yang membuat keduanya mahal adalah **tidak ada error apa pun di sisi klien**. Kamu hanya menerima `400` tanpa penjelasan, dan penyebabnya ada di baris yang justru tidak kamu tulis.',
+        'Tiga baris opsi itu bersesuaian langsung dengan bentuk mentah HTTP di sub-bab sebelumnya. `method` menjadi kata pertama baris permintaan, `headers` menjadi baris-baris `Nama: nilai`, dan `body` menjadi isi setelah baris kosong. Dua di antaranya sering dilupakan dan keduanya menghasilkan gejala yang sama. `JSON.stringify` diperlukan karena **body harus berupa teks**, sebab mengoper object mentah membuatnya diubah menjadi string `"[object Object]"` yang tentu saja bukan JSON yang sah. Header `Content-Type` diperlukan karena server tidak menebak format body, dan tanpa pengumuman itu ia tidak akan menjalankan parser JSON dan menganggap tidak ada data yang dikirim. Yang membuat keduanya mahal adalah **tidak ada error apa pun di sisi klien**. Kamu hanya menerima `400` tanpa penjelasan, dan penyebabnya ada di baris yang justru tidak kamu tulis.',
       ),
       callout(
         'warning',
@@ -1169,7 +1169,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Response body hanya bisa mengalir sekali.' },
       ),
       p(
-        'Selain pola penanganan error yang sudah disebut, penyebab lain yang sering adalah sebuah respons diteruskan ke dua fungsi yang keduanya membacanya. Ini terjadi pada pembungkus `fetch` yang mencatat isi respons untuk keperluan debug lalu meneruskan responsnya ke pemanggil. Pencatatnya harus memakai `clone`, bukan membaca aslinya.',
+        'Selain pola penanganan error yang sudah disebut, penyebab lain yang sering adalah sebuah respons diteruskan ke dua fungsi yang keduanya membacanya. Ini terjadi pada wrapper `fetch` yang mencatat isi respons untuk keperluan debug lalu meneruskan responsnya ke pemanggil. Logger-nya harus memakai `clone`, bukan membaca aslinya.',
       ),
       code(
         'text',
@@ -1248,13 +1248,13 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Memanggil `fetch` langsung di banyak file',
-            'Satu baris saja, tidak perlu pembungkus',
-            'Pemeriksaan status, header, dan penanganan error harus diulang di tiap tempat, dan satu pun yang terlewat menjadi bug. Buat satu pembungkus, seperti di Sub-bab 5.11',
+            'Satu baris saja, tidak perlu wrapper',
+            'Pemeriksaan status, header, dan penanganan error harus diulang di tiap tempat, dan satu pun yang terlewat menjadi bug. Buat satu wrapper, seperti di Sub-bab 5.11',
           ],
           [
             'Melupakan `await` pada `respons.json()`',
             'Barisnya sudah di dalam fungsi `async`',
-            '`json()` juga mengembalikan janji, jadi tanpa `await` kamu memegang janji bukan datanya. Gejalanya `[object Promise]` atau properti yang selalu `undefined`',
+            '`json()` juga mengembalikan Promise, jadi tanpa `await` kamu memegang Promise bukan datanya. Gejalanya `[object Promise]` atau properti yang selalu `undefined`',
           ],
           [
             'Menyetel `Content-Type` untuk `FormData`',
@@ -1615,7 +1615,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Jangan tampilkan `galat.message` mentah kepada pengguna',
-        'Pesan teknis bisa memuat nama tabel, jalur file, versi pustaka, atau bagian dari kueri. Ketiganya berguna bagi penyerang dan tidak berguna bagi pengguna. Tampilkan pesan yang sudah kamu tulis sendiri untuk tiap kategori, dan simpan pesan teknisnya di log server lewat `cause`.',
+        'Pesan teknis bisa memuat nama tabel, jalur file, versi library, atau bagian dari query. Ketiganya berguna bagi penyerang dan tidak berguna bagi pengguna. Tampilkan pesan yang sudah kamu tulis sendiri untuk tiap kategori, dan simpan pesan teknisnya di log server lewat `cause`.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -1633,7 +1633,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Server 500 mengirim teks biasa, bukan JSON.' },
       ),
       p(
-        'Inilah akibat langsung dari membaca body sebelum memeriksa status. Kesalahan aslinya adalah server bermasalah, dan yang sampai ke penanganmu justru `SyntaxError` yang menyebut huruf b. Informasi bahwa statusnya 500 hilang sepenuhnya. Ini alasan pemeriksaan status selalu mendahului pembacaan body, dan bukan sebaliknya.',
+        'Inilah akibat langsung dari membaca body sebelum memeriksa status. Kesalahan aslinya adalah server bermasalah, dan yang sampai ke handler-mu justru `SyntaxError` yang menyebut huruf b. Informasi bahwa statusnya 500 hilang sepenuhnya. Ini alasan pemeriksaan status selalu mendahului pembacaan body, dan bukan sebaliknya.',
       ),
       code(
         'text',
@@ -1876,7 +1876,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan `input.files` ditelusuri dengan `for...of` meski hanya ada satu file — karena atribut `multiple` di HTML membuatnya selalu berupa koleksi, bahkan saat isinya satu. Peristiwa yang didengarkan adalah `change`, yang terpicu setelah pengguna menutup dialog pemilihan file. Keempat property yang dibaca datang **sepenuhnya dari komputer pengguna**, dan komentar pada `file.type` menandai yang paling menyesatkan: nilainya ditebak browser dari **ekstensi nama file**, bukan dari isinya. Mengganti nama `virus.exe` menjadi `foto.jpg` sudah cukup membuat `file.type` melaporkan `image/jpeg`. Karena itu keempatnya berguna untuk memberi feedback cepat kepada pengguna, dan tidak satu pun bisa dijadikan dasar keputusan keamanan.',
+        'Perhatikan `input.files` ditelusuri dengan `for...of` meski hanya ada satu file — karena atribut `multiple` di HTML membuatnya selalu berupa koleksi, bahkan saat isinya satu. Event yang didengarkan adalah `change`, yang terpicu setelah pengguna menutup dialog pemilihan file. Keempat property yang dibaca datang **sepenuhnya dari komputer pengguna**, dan komentar pada `file.type` menandai yang paling menyesatkan: nilainya ditebak browser dari **ekstensi nama file**, bukan dari isinya. Mengganti nama `virus.exe` menjadi `foto.jpg` sudah cukup membuat `file.type` melaporkan `image/jpeg`. Karena itu keempatnya berguna untuk memberi feedback cepat kepada pengguna, dan tidak satu pun bisa dijadikan dasar keputusan keamanan.',
       ),
 
       h2('Mengunggah'),
@@ -2009,7 +2009,7 @@ export const lessons: LessonDraft[] = [
       code(
         'js',
         `
-        // XMLHttpRequest, dibungkus janji, karena hanya ia yang punya kemajuan unggah.
+        // XMLHttpRequest, dibungkus Promise, karena hanya ia yang punya kemajuan unggah.
         export function unggahDenganKemajuan(alamat, formData, { sinyal, onKemajuan } = {}) {
           return new Promise((teruskan, tolak) => {
             const xhr = new XMLHttpRequest();
@@ -2038,7 +2038,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/unggah/kirim.js' },
       ),
       p(
-        'Objek `xhr.upload` adalah kuncinya, dan ia berbeda dari `xhr` itu sendiri. Peristiwa `progress` pada `xhr` melaporkan kemajuan **unduhan** respons, sedangkan pada `xhr.upload` melaporkan kemajuan **unggahan**. Salah memilih di antara keduanya menghasilkan bilah kemajuan yang melompat dari nol ke seratus dalam sekejap di akhir, dan itu kesalahan yang sangat sering.',
+        'Objek `xhr.upload` adalah kuncinya, dan ia berbeda dari `xhr` itu sendiri. Event `progress` pada `xhr` melaporkan kemajuan **unduhan** respons, sedangkan pada `xhr.upload` melaporkan kemajuan **unggahan**. Salah memilih di antara keduanya menghasilkan bilah kemajuan yang melompat dari nol ke seratus dalam sekejap di akhir, dan itu kesalahan yang sangat sering.',
       ),
       p(
         'Pemeriksaan `e.lengthComputable` diperlukan karena ukuran total tidak selalu diketahui, misalnya saat request body berupa aliran. Tanpa pemeriksaan itu, `e.total` bisa bernilai nol dan pembagiannya menghasilkan `NaN` yang membuat bilah kemajuannya hilang sama sekali.',
@@ -2107,10 +2107,10 @@ export const lessons: LessonDraft[] = [
 
         # Bilah kemajuan diam di nol lalu melompat ke seratus di akhir.
         `,
-        { caption: 'Peristiwa dipasang pada `xhr`, bukan pada `xhr.upload`.' },
+        { caption: 'Event dipasang pada `xhr`, bukan pada `xhr.upload`.' },
       ),
       p(
-        'Peristiwa `progress` pada objek `xhr` melaporkan kemajuan pengunduhan responsnya, dan respons unggahan biasanya hanya berupa JSON kecil yang selesai seketika. Karena itu bilahnya diam selama unggahan berjalan lalu melompat penuh saat responsnya tiba. Ganti menjadi `xhr.upload.addEventListener`, dan perilakunya langsung benar.',
+        'Event `progress` pada objek `xhr` melaporkan kemajuan pengunduhan responsnya, dan respons unggahan biasanya hanya berupa JSON kecil yang selesai seketika. Karena itu bilahnya diam selama unggahan berjalan lalu melompat penuh saat responsnya tiba. Ganti menjadi `xhr.upload.addEventListener`, dan perilakunya langsung benar.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -2132,7 +2132,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Bilah kemajuan diam lalu melompat ke seratus',
-            'Peristiwa dipasang pada `xhr`, bukan `xhr.upload`',
+            'Event dipasang pada `xhr`, bukan `xhr.upload`',
             "Pakai `xhr.upload.addEventListener('progress', ...)`",
           ],
           [
@@ -2537,7 +2537,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Permintaan pendahuluan dijawab, tapi methodnya tidak disebut.' },
       ),
       p(
-        'Bentuk ini menandakan server sudah menangani CORS sebagian, dan yang kurang hanya daftar methodnya. Hal yang sama terjadi untuk header, dengan pesan yang menyebut `Access-Control-Allow-Headers`. Perhatikan header kustom seperti `X-Request-Id` juga harus disebut, dan lupa menyebutnya adalah penyebab yang sering saat sebuah header baru ditambahkan ke pembungkus `fetch`.',
+        'Bentuk ini menandakan server sudah menangani CORS sebagian, dan yang kurang hanya daftar methodnya. Hal yang sama terjadi untuk header, dengan pesan yang menyebut `Access-Control-Allow-Headers`. Perhatikan header kustom seperti `X-Request-Id` juga harus disebut, dan lupa menyebutnya adalah penyebab yang sering saat sebuah header baru ditambahkan ke wrapper `fetch`.',
       ),
       code(
         'text',
@@ -2953,7 +2953,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/auth/ambil.js' },
       ),
       p(
-        'Pembagian tugasnya yang membuat pola ini aman. Token akses berumur pendek, misalnya lima belas menit, disimpan di variabel biasa yang hilang saat tab ditutup. Token penyegar yang berumur panjang disimpan di cookie `HttpOnly`, sehingga tidak pernah tersentuh JavaScript. Celah XSS paling banter mendapat token akses yang akan kedaluwarsa sebentar lagi, bukan kunci yang berlaku berminggu-minggu.',
+        'Pembagian tugasnya yang membuat pola ini aman. Token akses berumur pendek, misalnya lima belas menit, disimpan di variabel biasa yang hilang saat tab ditutup. Refresh token yang berumur panjang disimpan di cookie `HttpOnly`, sehingga tidak pernah tersentuh JavaScript. Celah XSS paling banter mendapat token akses yang akan kedaluwarsa sebentar lagi, bukan kunci yang berlaku berminggu-minggu.',
       ),
       p(
         'Baris `respons = await kirim(tokenAkses)` yang hanya dijalankan **sekali** setelah penyegaran itu disengaja. Kalau percobaan ulangnya dibuat berulang, token yang memang sudah dicabut akan memicu putaran tak berujung antara penyegaran dan pemanggilan. Batas satu kali membuat kegagalan yang sungguhan tetap sampai ke pemanggil.',
@@ -3016,7 +3016,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Tidak ada pesan apa pun, dan inilah kegagalan yang paling mahal.' },
       ),
       p(
-        'Satu baris itu cukup, dan ia bisa masuk lewat ulasan yang tidak disaring, lewat pustaka pihak ketiga yang diretas, atau lewat iklan. Karena `localStorage` bisa dibaca seluruh skrip di asal yang sama, tidak ada pemisahan sama sekali antara kodemu dan kode asing yang berhasil masuk. Tidak ada peringatan, tidak ada log, dan kamu baru tahu saat ada yang melaporkan akun mereka dipakai orang lain.',
+        'Satu baris itu cukup, dan ia bisa masuk lewat ulasan yang tidak disaring, lewat library pihak ketiga yang diretas, atau lewat iklan. Karena `localStorage` bisa dibaca seluruh skrip di asal yang sama, tidak ada pemisahan sama sekali antara kodemu dan kode asing yang berhasil masuk. Tidak ada peringatan, tidak ada log, dan kamu baru tahu saat ada yang melaporkan akun mereka dipakai orang lain.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -3094,7 +3094,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Materi ini punya kelanjutan yang jauh lebih dalam',
-        'Yang dibahas di sini hanya sisi klien. Verifikasi tanda tangan token, masa berlaku, pencabutan, rotasi token penyegar, dan deteksi pemakaian ulang semuanya adalah urusan server. Kategori Keamanan Fullstack membahasnya lengkap, dan seluruh keputusan di sub-bab ini bergantung pada server yang mengerjakan bagiannya dengan benar.',
+        'Yang dibahas di sini hanya sisi klien. Verifikasi tanda tangan token, masa berlaku, pencabutan, rotasi refresh token, dan deteksi pemakaian ulang semuanya adalah urusan server. Kategori Keamanan Fullstack membahasnya lengkap, dan seluruh keputusan di sub-bab ini bergantung pada server yang mengerjakan bagiannya dengan benar.',
       ),
       divider,
       h2('Rangkuman'),
@@ -3165,7 +3165,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'IndexedDB',
           meaning:
-            'Basis data di dalam browser yang jauh lebih mampu: kapasitas ratusan megabita, bisa menyimpan **objek, Blob, dan File** apa adanya tanpa diubah jadi teks, dan **asinkron** sehingga tidak memblokir tampilan. Harganya: API bawaannya rumit, sehingga hampir semua orang memakai pembungkus seperti `idb`.',
+            'Basis data di dalam browser yang jauh lebih mampu: kapasitas ratusan megabita, bisa menyimpan **objek, Blob, dan File** apa adanya tanpa diubah jadi teks, dan **asinkron** sehingga tidak memblokir tampilan. Harganya: API bawaannya rumit, sehingga hampir semua orang memakai wrapper seperti `idb`.',
         },
         {
           term: 'serialize',
@@ -3185,7 +3185,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'storage event',
           meaning:
-            'Peristiwa yang berbunyi ketika `localStorage` diubah **dari tab lain** pada origin yang sama. Berguna untuk menyelaraskan keadaan antar-tab — misalnya logout di satu tab ikut melogout tab lainnya. Perhatikan: ia **tidak** berbunyi di tab yang melakukan perubahan itu sendiri.',
+            'Event yang berbunyi ketika `localStorage` diubah **dari tab lain** pada origin yang sama. Berguna untuk menyelaraskan keadaan antar-tab — misalnya logout di satu tab ikut melogout tab lainnya. Perhatikan: ia **tidak** berbunyi di tab yang melakukan perubahan itu sendiri.',
         },
         {
           term: 'PII',
@@ -3290,7 +3290,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bagian yang paling sering membingungkan disebut di komentar, yaitu peristiwa `storage` **tidak terpicu di tab yang melakukan perubahan** dan hanya di tab lain. Itu disengaja, sebab tab yang mengubah sudah tahu apa yang ia ubah, jadi memberitahunya lagi hanya akan menyebabkan pekerjaan ganda. Tapi akibatnya, mencoba menguji fitur ini dengan satu tab akan selalu terlihat "tidak jalan". Objek `e` membawa keterangan lengkap. `e.key` menyebut kunci mana yang berubah, dan pemeriksaannya perlu karena listener ini menerima **semua** perubahan penyimpanan termasuk dari library lain, sedangkan `e.newValue` dan `e.oldValue` membawa isi barunya dan lamanya. Perhatikan `e.newValue` bernilai `null` ketika kuncinya dihapus, jadi fungsi yang menerimanya perlu siap menghadapi itu. Ini cara paling sederhana membuat perubahan tema atau logout langsung tercermin di semua tab yang terbuka.',
+        'Bagian yang paling sering membingungkan disebut di komentar, yaitu event `storage` **tidak terpicu di tab yang melakukan perubahan** dan hanya di tab lain. Itu disengaja, sebab tab yang mengubah sudah tahu apa yang ia ubah, jadi memberitahunya lagi hanya akan menyebabkan pekerjaan ganda. Tapi akibatnya, mencoba menguji fitur ini dengan satu tab akan selalu terlihat "tidak jalan". Objek `e` membawa keterangan lengkap. `e.key` menyebut kunci mana yang berubah, dan pemeriksaannya perlu karena listener ini menerima **semua** perubahan penyimpanan termasuk dari library lain, sedangkan `e.newValue` dan `e.oldValue` membawa isi barunya dan lamanya. Perhatikan `e.newValue` bernilai `null` ketika kuncinya dihapus, jadi fungsi yang menerimanya perlu siap menghadapi itu. Ini cara paling sederhana membuat perubahan tema atau logout langsung tercermin di semua tab yang terbuka.',
       ),
 
       h2('IndexedDB, secukupnya'),
@@ -3391,7 +3391,7 @@ export const lessons: LessonDraft[] = [
         'js',
         `
         // Masalah ketiga: menulis pada tiap ketikan menahan tampilan.
-        // localStorage bersifat SINKRON, jadi tiap penulisan memblokir utas utama.
+        // localStorage bersifat SINKRON, jadi tiap penulisan memblokir main thread.
         const simpanTertunda = buatDebounce((data) => {
           simpanDraf(penggunaId, formId, data);
           tandaSimpan.textContent = 'Tersimpan';
@@ -3417,7 +3417,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Batasnya sekitar lima megabyte per asal, dibagi seluruh isi.' },
       ),
       p(
-        'Lima megabyte terdengar banyak sampai kamu menyimpan riwayat, cache respons, dan draf sekaligus. Yang perlu diingat, kuota itu **dibagi** seluruh kunci di asal yang sama, termasuk yang ditulis pustaka pihak ketiga. Karena itu fungsi `bersihkanYangLama` pada studi kasus bukan penyempurnaan melainkan bagian dari penanganan yang benar.',
+        'Lima megabyte terdengar banyak sampai kamu menyimpan riwayat, cache respons, dan draf sekaligus. Yang perlu diingat, kuota itu **dibagi** seluruh kunci di asal yang sama, termasuk yang ditulis library pihak ketiga. Karena itu fungsi `bersihkanYangLama` pada studi kasus bukan penyempurnaan melainkan bagian dari penanganan yang benar.',
       ),
       callout(
         'danger',
@@ -3480,7 +3480,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Mengakses penyimpanan bisa melempar bahkan sebelum menulis.' },
       ),
       p(
-        'Pada sebagian pengaturan privasi, sekadar **menyentuh** `localStorage` sudah melempar, bukan hanya menulis ke sana. Karena itu pembungkus yang benar membungkus pembacaan juga, bukan hanya penulisan. Aplikasi yang tidak menanganinya akan gagal total di jendela penyamaran, dan itu jenis laporan bug yang sulit direproduksi kalau kamu tidak tahu penyebabnya.',
+        'Pada sebagian pengaturan privasi, sekadar **menyentuh** `localStorage` sudah melempar, bukan hanya menulis ke sana. Karena itu wrapper yang benar membungkus pembacaan juga, bukan hanya penulisan. Aplikasi yang tidak menanganinya akan gagal total di jendela penyamaran, dan itu jenis laporan bug yang sulit direproduksi kalau kamu tidak tahu penyebabnya.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -3543,7 +3543,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai kunci pendek seperti `data` atau `user`',
             'Pendek dan mudah diingat',
-            'Bentrok dengan pustaka lain di asal yang sama, dan menghapus milikmu sendiri jadi sulit. Pakai awalan ruang nama',
+            'Bentrok dengan library lain di asal yang sama, dan menghapus milikmu sendiri jadi sulit. Pakai awalan ruang nama',
           ],
           [
             'Mengira `sessionStorage` dibagi antar-tab',
@@ -3553,7 +3553,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir sering menjadi sumber kebingungan, dan perbedaannya bisa dimanfaatkan. Karena `localStorage` dibagi antar-tab, ada peristiwa `storage` yang dipicu di tab **lain** setiap kali nilainya berubah. Itu cara paling murah menyinkronkan keadaan antar-tab, misalnya membuat seluruh tab ikut keluar saat pengguna keluar di salah satunya. Perhatikan peristiwanya tidak dipicu di tab yang melakukan perubahannya sendiri.',
+        'Baris terakhir sering menjadi sumber kebingungan, dan perbedaannya bisa dimanfaatkan. Karena `localStorage` dibagi antar-tab, ada event `storage` yang dipicu di tab **lain** setiap kali nilainya berubah. Itu cara paling murah menyinkronkan keadaan antar-tab, misalnya membuat seluruh tab ikut keluar saat pengguna keluar di salah satunya. Perhatikan event-nya tidak dipicu di tab yang melakukan perubahannya sendiri.',
       ),
       callout(
         'tip',
@@ -3766,7 +3766,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Dua baris pertama membaca isi file **tanpa mengunggahnya ke mana pun** — semuanya terjadi di komputer pengguna, sehingga bisa dipakai untuk memvalidasi isi CSV atau menampilkan pratinjau sebelum permintaan jaringan pertama. `text()` untuk file teks, `arrayBuffer()` untuk data biner. Bagian drag-and-drop di bawahnya memuat satu keanehan yang menjebak hampir semua orang: `preventDefault()` pada `dragover` ditandai **WAJIB**, dan tanpa itu peristiwa `drop` tidak pernah terpicu sama sekali. Alasannya, perilaku bawaan browser untuk file yang diseret ke halaman adalah **membukanya sebagai halaman baru**, dan menahan perilaku itu adalah cara memberi tahu browser bahwa area ini bersedia menerima jatuhan. File yang dijatuhkan tiba di `e.dataTransfer.files`, berbentuk koleksi yang sama persis dengan `input.files` dari sub-bab unggah.',
+        'Dua baris pertama membaca isi file **tanpa mengunggahnya ke mana pun** — semuanya terjadi di komputer pengguna, sehingga bisa dipakai untuk memvalidasi isi CSV atau menampilkan pratinjau sebelum permintaan jaringan pertama. `text()` untuk file teks, `arrayBuffer()` untuk data biner. Bagian drag-and-drop di bawahnya memuat satu keanehan yang menjebak hampir semua orang: `preventDefault()` pada `dragover` ditandai **WAJIB**, dan tanpa itu event `drop` tidak pernah terpicu sama sekali. Alasannya, perilaku bawaan browser untuk file yang diseret ke halaman adalah **membukanya sebagai halaman baru**, dan menahan perilaku itu adalah cara memberi tahu browser bahwa area ini bersedia menerima jatuhan. File yang dijatuhkan tiba di `e.dataTransfer.files`, berbentuk koleksi yang sama persis dengan `input.files` dari sub-bab unggah.',
       ),
 
       h2('Memeriksa izin lebih dulu'),
@@ -3860,7 +3860,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/kurir/catat.js' },
       ),
       p(
-        'Pemilihan `visibilitychange` alih-alih `unload` bukan selera. Peristiwa `unload` tidak pernah dipicu di sebagian besar browser seluler saat pengguna berpindah aplikasi, sehingga kodemu tidak pernah berjalan justru pada perangkat tempat ia paling dibutuhkan. `visibilitychange` dengan keadaan `hidden` dipicu pada keduanya, yaitu tab ditutup maupun aplikasi dipindah ke latar.',
+        'Pemilihan `visibilitychange` alih-alih `unload` bukan selera. Event `unload` tidak pernah dipicu di sebagian besar browser seluler saat pengguna berpindah aplikasi, sehingga kodemu tidak pernah berjalan justru pada perangkat tempat ia paling dibutuhkan. `visibilitychange` dengan keadaan `hidden` dipicu pada keduanya, yaitu tab ditutup maupun aplikasi dipindah ke latar.',
       ),
       p(
         '`sendBeacon` mengembalikan boolean yang menyatakan apakah permintaannya berhasil **diantrekan**, bukan apakah ia berhasil sampai. Kamu tidak akan pernah tahu hasilnya, dan itu memang sifatnya. Ia untuk data yang boleh hilang sesekali seperti analitik, bukan untuk hal yang harus dipastikan tersimpan. Untuk yang harus dipastikan, simpan dulu ke penyimpanan lalu kirim saat halaman dibuka lagi.',
@@ -3943,7 +3943,7 @@ export const lessons: LessonDraft[] = [
 
         # Di ponsel: tidak pernah terkirim, dan tidak ada error apa pun.
         `,
-        { caption: 'Peristiwa `unload` tidak dipicu di sebagian besar browser seluler.' },
+        { caption: 'Event `unload` tidak dipicu di sebagian besar browser seluler.' },
       ),
       p(
         'Browser seluler biasanya membekukan halaman saat pengguna berpindah aplikasi, lalu membuangnya nanti tanpa pernah memicu `unload`. Selain itu, `fetch` biasa yang dimulai saat halaman ditutup akan dibatalkan sebelum sempat terkirim. Gabungan keduanya berarti data analitikmu hilang justru pada perangkat yang paling banyak dipakai. Ganti dengan `visibilitychange` dan `sendBeacon`.',
@@ -3954,7 +3954,7 @@ export const lessons: LessonDraft[] = [
           [
             '`NotAllowedError` pada clipboard',
             'Tidak dipanggil dari gerakan pengguna, atau ada `await` sebelumnya',
-            'Panggil langsung di dalam penangan klik, sebelum `await` apa pun',
+            'Panggil langsung di dalam handler klik, sebelum `await` apa pun',
           ],
           [
             '`GeolocationPositionError code 1`',
@@ -4003,7 +4003,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Memakai `unload` untuk mengirim data terakhir',
-            'Itu peristiwa saat halaman ditutup',
+            'Itu event saat halaman ditutup',
             'Tidak dipicu di ponsel, dan `fetch` di dalamnya dibatalkan. Pakai `visibilitychange` dan `sendBeacon`',
           ],
           [
@@ -4124,12 +4124,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'heartbeat',
           meaning:
-            'Terjemahannya **denyut jantung**. Pesan kecil yang dikirim berkala untuk **memastikan koneksi masih hidup**. Dibutuhkan karena koneksi yang mati diam-diam, misalnya diputus perantara jaringan, sering tidak memicu peristiwa `close` sama sekali.',
+            'Terjemahannya **denyut jantung**. Pesan kecil yang dikirim berkala untuk **memastikan koneksi masih hidup**. Dibutuhkan karena koneksi yang mati diam-diam, misalnya diputus perantara jaringan, sering tidak memicu event `close` sama sekali.',
         },
         {
           term: 'backpressure',
           meaning:
-            'Terjemahannya **tekanan balik**. Keadaan ketika pesan datang lebih cepat daripada kemampuan penerima mengolahnya. Pada aliran realtime yang ramai, ini menumpuk di memori dan akhirnya membuat tab berat — sehingga pembatasan laju perlu dipikirkan sejak awal.',
+            'Terjemahannya **tekanan balik**. Keadaan ketika pesan datang lebih cepat daripada kemampuan penerima mengolahnya. Pada aliran realtime yang ramai, ini menumpuk di memori dan akhirnya membuat tab berat — sehingga rate limiting perlu dipikirkan sejak awal.',
         },
       ),
 
@@ -4175,7 +4175,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan tidak ada satu pun kode yang **mengirim** sesuatu di sini, dan itu ciri utama Server-Sent Events. Alirannya **satu arah**, dari server ke klien saja. Untuk notifikasi, pembaruan harga, atau progres pekerjaan panjang, satu arah sudah cukup, dan pembatasan itu yang membuat SSE jauh lebih sederhana daripada WebSocket. Dua listener pertama menunjukkan bahwa server bisa memberi **nama** pada peristiwanya. `message` adalah nama bawaan, sedangkan `notifikasi` hanya terpicu untuk aliran yang secara eksplisit ditandai server dengan nama itu, sehingga satu koneksi bisa membawa beberapa jenis pesan. Bagian `error` memuat hal yang paling sering disalahpahami, yaitu `EventSource` **menyambung ulang sendiri secara otomatis**, jadi error bukan berarti koneksinya berakhir. Memeriksa `readyState === CLOSED` adalah cara membedakan gangguan sesaat dari kegagalan yang sesungguhnya. Baris `close()` tetap wajib karena tanpanya koneksi dan usaha menyambung ulangnya berjalan terus meski halamannya sudah ditinggalkan.',
+        'Perhatikan tidak ada satu pun kode yang **mengirim** sesuatu di sini, dan itu ciri utama Server-Sent Events. Alirannya **satu arah**, dari server ke klien saja. Untuk notifikasi, pembaruan harga, atau progres pekerjaan panjang, satu arah sudah cukup, dan pembatasan itu yang membuat SSE jauh lebih sederhana daripada WebSocket. Dua listener pertama menunjukkan bahwa server bisa memberi **nama** pada event-nya. `message` adalah nama bawaan, sedangkan `notifikasi` hanya terpicu untuk aliran yang secara eksplisit ditandai server dengan nama itu, sehingga satu koneksi bisa membawa beberapa jenis pesan. Bagian `error` memuat hal yang paling sering disalahpahami, yaitu `EventSource` **menyambung ulang sendiri secara otomatis**, jadi error bukan berarti koneksinya berakhir. Memeriksa `readyState === CLOSED` adalah cara membedakan gangguan sesaat dari kegagalan yang sesungguhnya. Baris `close()` tetap wajib karena tanpanya koneksi dan usaha menyambung ulangnya berjalan terus meski halamannya sudah ditinggalkan.',
       ),
 
       h2('WebSocket'),
@@ -4304,10 +4304,10 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/dasbor/aliran.js' },
       ),
       p(
-        'Keunggulan terbesar `EventSource` adalah penyambungan ulang otomatis yang sudah termasuk di dalamnya. Kalau koneksi putus, browser menunggu sebentar lalu menyambung lagi tanpa satu baris kode darimu, dan ia bahkan mengirimkan id peristiwa terakhir yang diterima lewat header `Last-Event-ID` sehingga server bisa melanjutkan dari sana. Menulis kemampuan itu sendiri di atas WebSocket memakan puluhan baris.',
+        'Keunggulan terbesar `EventSource` adalah penyambungan ulang otomatis yang sudah termasuk di dalamnya. Kalau koneksi putus, browser menunggu sebentar lalu menyambung lagi tanpa satu baris kode darimu, dan ia bahkan mengirimkan id event terakhir yang diterima lewat header `Last-Event-ID` sehingga server bisa melanjutkan dari sana. Menulis kemampuan itu sendiri di atas WebSocket memakan puluhan baris.',
       ),
       p(
-        'Perhatikan penangan `error` memeriksa `readyState` lebih dulu. Peristiwa `error` pada `EventSource` juga dipicu saat koneksi sedang disambung ulang, dan itu keadaan normal bukan kegagalan. Menampilkan pesan error setiap kali akan membuat banner berkedip tiap kali jaringan sedikit terganggu. Hanya keadaan `CLOSED` yang berarti ia benar-benar menyerah.',
+        'Perhatikan handler `error` memeriksa `readyState` lebih dulu. Event `error` pada `EventSource` juga dipicu saat koneksi sedang disambung ulang, dan itu keadaan normal bukan kegagalan. Menampilkan pesan error setiap kali akan membuat banner berkedip tiap kali jaringan sedikit terganggu. Hanya keadaan `CLOSED` yang berarti ia benar-benar menyerah.',
       ),
       code(
         'js',
@@ -4376,7 +4376,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Pesan dikirim sebelum koneksinya terbuka.' },
       ),
       p(
-        'Membuat `WebSocket` tidak langsung membuka koneksinya, sebab handshake butuh waktu. Kode yang mengirim pesan tepat setelah membuat soketnya akan selalu gagal. Jalan keluarnya dua, yaitu kirim dari dalam penangan `open`, atau antrekan pesannya lalu kirim seluruh antrean saat `open` dipicu. Yang kedua lebih baik karena pemanggilnya tidak perlu tahu keadaan koneksi.',
+        'Membuat `WebSocket` tidak langsung membuka koneksinya, sebab handshake butuh waktu. Kode yang mengirim pesan tepat setelah membuat soketnya akan selalu gagal. Jalan keluarnya dua, yaitu kirim dari dalam handler `open`, atau antrekan pesannya lalu kirim seluruh antrean saat `open` dipicu. Yang kedua lebih baik karena pemanggilnya tidak perlu tahu keadaan koneksi.',
       ),
       code(
         'text',
@@ -4390,13 +4390,13 @@ export const lessons: LessonDraft[] = [
         { caption: 'Data dari SSE dan WebSocket selalu berupa teks.' },
       ),
       p(
-        'Tidak ada error, dan nilainya `undefined` karena `e.data` adalah teks JSON bukan object. Ini sangat sering karena bentuk penanganannya mirip dengan `fetch` yang sudah menguraikan JSON-nya. Selalu `JSON.parse` lebih dulu, dan bungkus dengan `try` karena pesan yang cacat akan melempar dan mematikan penangan untuk seluruh pesan berikutnya.',
+        'Tidak ada error, dan nilainya `undefined` karena `e.data` adalah teks JSON bukan object. Ini sangat sering karena bentuk penanganannya mirip dengan `fetch` yang sudah menguraikan JSON-nya. Selalu `JSON.parse` lebih dulu, dan bungkus dengan `try` karena pesan yang cacat akan melempar dan mematikan handler untuk seluruh pesan berikutnya.',
       ),
       code(
         'text',
         `
         # Koneksi terlihat terbuka. readyState = 1. Tidak ada pesan masuk selama 20 menit.
-        # Tidak ada peristiwa 'close', tidak ada 'error'.
+        # Tidak ada event 'close', tidak ada 'error'.
         `,
         { caption: 'Koneksi mati diam-diam karena diputus proksi di tengah jalan.' },
       ),
@@ -4412,7 +4412,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Koneksi lama tidak pernah ditutup saat halaman berpindah.' },
       ),
       p(
-        'Di aplikasi satu halaman tidak ada pemuatan ulang, jadi koneksi yang dibuka tidak akan tertutup sendiri. Setiap perpindahan halaman menambah satu, dan seluruhnya tetap menerima pesan sehingga penanganmu berjalan berkali-kali untuk satu pesan yang sama. Cleanup function yang mengembalikan `sumber.close()` seperti pada studi kasus bukan penyempurnaan melainkan bagian yang wajib.',
+        'Di aplikasi satu halaman tidak ada pemuatan ulang, jadi koneksi yang dibuka tidak akan tertutup sendiri. Setiap perpindahan halaman menambah satu, dan seluruhnya tetap menerima pesan sehingga handler-mu berjalan berkali-kali untuk satu pesan yang sama. Cleanup function yang mengembalikan `sumber.close()` seperti pada studi kasus bukan penyempurnaan melainkan bagian yang wajib.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -4420,7 +4420,7 @@ export const lessons: LessonDraft[] = [
           [
             '`Still in CONNECTING state`',
             'Pesan dikirim sebelum koneksi terbuka',
-            'Kirim dari penangan `open`, atau antrekan pesannya',
+            'Kirim dari handler `open`, atau antrekan pesannya',
           ],
           [
             '`e.data.x` bernilai `undefined`',
@@ -4439,7 +4439,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Banner error berkedip terus',
-            'Peristiwa `error` pada SSE juga dipicu saat menyambung ulang',
+            'Event `error` pada SSE juga dipicu saat menyambung ulang',
             'Periksa `readyState`, dan hanya `CLOSED` yang benar-benar gagal',
           ],
         ],
@@ -4480,7 +4480,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mengirim seluruh data ulang tiap ada perubahan kecil',
             'Lebih sederhana daripada mengirim selisih',
-            'Untuk daftar besar itu boros dan membuat tampilan berkedip. Kirim peristiwa yang menyebut apa yang berubah',
+            'Untuk daftar besar itu boros dan membuat tampilan berkedip. Kirim event yang menyebut apa yang berubah',
           ],
         ],
       ),
@@ -4543,7 +4543,7 @@ export const lessons: LessonDraft[] = [
     'Satu tempat untuk base URL, timeout, retry, bentuk error, dan header.',
     [
       p(
-        'Setelah sepuluh pemanggilan `fetch` tersebar di seluruh aplikasi, kamu akan menemukan timeout yang lupa dipasang di tiga tempat dan penanganan 401 yang berbeda-beda. Satu pembungkus menyelesaikan itu — dan menjadi tempat tunggal untuk memperbaikinya.',
+        'Setelah sepuluh pemanggilan `fetch` tersebar di seluruh aplikasi, kamu akan menemukan timeout yang lupa dipasang di tiga tempat dan penanganan 401 yang berbeda-beda. Satu wrapper menyelesaikan itu — dan menjadi tempat tunggal untuk memperbaikinya.',
       ),
 
       terms(
@@ -4613,7 +4613,7 @@ export const lessons: LessonDraft[] = [
         "Kelas ini menerapkan pola `extends Error` dari bab OOP, dan tiga property tambahannya masing-masing punya pemakai yang jelas. `status` dipakai pemanggil untuk membedakan `404` dari kegagalan lain. `kode` membawa penanda dari server seperti `'EMAIL_TERPAKAI'` — jauh lebih andal untuk dicocokkan daripada teks pesan, yang bisa berubah kapan saja saat kalimatnya diperbaiki. `detail` membawa error per field, dan itulah yang membuat pesan validasi bisa ditempelkan tepat di bawah input yang bersangkutan. Destructuring `{ status, kode, detail } = {}` di parameter memakai nilai bawaan objek kosong, sehingga `new ApiError('pesan')` tanpa argumen kedua tetap sah. Yang paling berguna adalah getter `bisaDiulang`: ia menaruh keputusan \"layak diulang atau tidak\" **di dalam objek errornya sendiri**, sehingga logika retry di bagian bawah cukup bertanya alih-alih mengulang daftar status di banyak tempat.",
       ),
 
-      h2('Pembungkusnya'),
+      h2('Wrapper-nya'),
       code(
         'js',
         `
@@ -4742,7 +4742,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kapan berhenti menulis sendiri'),
       p(
-        'Pembungkus di atas cukup untuk aplikasi kecil sampai menengah. Begitu kamu butuh cache, deduplikasi permintaan yang sama, revalidasi otomatis, dan optimistic update — itu adalah **server state**, dan menulisnya sendiri berarti membangun ulang TanStack Query. Dibahas di Frontend Intermediate Bab 5.',
+        'Wrapper di atas cukup untuk aplikasi kecil sampai menengah. Begitu kamu butuh cache, deduplikasi permintaan yang sama, revalidasi otomatis, dan optimistic update — itu adalah **server state**, dan menulisnya sendiri berarti membangun ulang TanStack Query. Dibahas di Frontend Intermediate Bab 5.',
       ),
 
       divider,
@@ -4751,7 +4751,7 @@ export const lessons: LessonDraft[] = [
         'Aplikasi sudah punya empat puluh pemanggilan `fetch` tersebar di dua puluh file. Lalu datang tiga permintaan dalam satu bulan. Tambahkan header versi API di semua permintaan. Catat berapa lama tiap permintaan berjalan untuk pemantauan. Dan tangani sesi habis dengan menyegarkan token lalu mengulang sekali. Ketiganya berarti menyunting empat puluh tempat, dan satu pun yang terlewat menjadi bug yang baru ketahuan berminggu-minggu kemudian.',
       ),
       p(
-        'Inilah alasan pembungkus dibuat, dan alasannya bukan supaya kodenya lebih pendek melainkan supaya ada **satu tempat** untuk memutuskan hal yang berlaku bagi semua permintaan.',
+        'Inilah alasan wrapper dibuat, dan alasannya bukan supaya kodenya lebih pendek melainkan supaya ada **satu tempat** untuk memutuskan hal yang berlaku bagi semua permintaan.',
       ),
       code(
         'js',
@@ -4831,7 +4831,7 @@ export const lessons: LessonDraft[] = [
         'Pembagian menjadi `mentah` dan `json` bukan pemecahan asal, melainkan pemisahan dua tanggung jawab yang berbeda. Fungsi `mentah` mengurus segala yang berhubungan dengan **permintaan**, yaitu header, batas waktu, pembatalan, dan pencatatan durasi. Fungsi `json` mengurus segala yang berhubungan dengan **jawaban**, yaitu status, penyegaran sesi, dan penguraian. Pemisahan itu membuat unggahan file yang butuh respons mentah bisa memakai `mentah` langsung tanpa mengakali `json`.',
       ),
       p(
-        'Baris `if (opsi.body && !(opsi.body instanceof FormData))` menutup jebakan dari Sub-bab 5.5 sekali untuk seluruh aplikasi. Tanpa pemeriksaan itu, pembungkus yang selalu menyetel `Content-Type: application/json` akan merusak setiap unggahan file. Ini contoh keuntungan pembungkus yang paling langsung, yaitu satu jebakan ditutup di satu tempat dan tidak akan pernah muncul lagi.',
+        'Baris `if (opsi.body && !(opsi.body instanceof FormData))` menutup jebakan dari Sub-bab 5.5 sekali untuk seluruh aplikasi. Tanpa pemeriksaan itu, wrapper yang selalu menyetel `Content-Type: application/json` akan merusak setiap unggahan file. Ini contoh keuntungan wrapper yang paling langsung, yaitu satu jebakan ditutup di satu tempat dan tidak akan pernah muncul lagi.',
       ),
       p(
         'Perhatikan `denganUlang` hanya dipasang pada `ambil`, bukan pada `kirim` dan `ganti`. Ini keputusan yang disengaja dan mengikuti aturan dari Bab 3, yaitu hanya operasi yang boleh diulang tanpa efek tambahan yang layak diulang otomatis. Mengulang `POST` tanpa kunci idempoten berarti risiko pesanan ganda, jadi keputusan mengulangnya diserahkan ke pemanggil yang tahu konteksnya.',
@@ -4841,13 +4841,13 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'warning',
-        'Pembungkus yang terlalu pintar lebih buruk daripada tidak ada pembungkus',
-        'Pembungkus yang diam-diam menelan kegagalan, mengembalikan array kosong saat gagal, atau mengulang segalanya akan menyembunyikan masalah dari seluruh aplikasi sekaligus. Batasnya jelas, yaitu pembungkus boleh menyeragamkan bentuk dan menambah hal yang berlaku untuk semua, dan tidak boleh mengambil keputusan yang seharusnya milik pemanggil.',
+        'Wrapper yang terlalu pintar lebih buruk daripada tidak ada wrapper',
+        'Wrapper yang diam-diam menelan kegagalan, mengembalikan array kosong saat gagal, atau mengulang segalanya akan menyembunyikan masalah dari seluruh aplikasi sekaligus. Batasnya jelas, yaitu wrapper boleh menyeragamkan bentuk dan menambah hal yang berlaku untuk semua, dan tidak boleh mengambil keputusan yang seharusnya milik pemanggil.',
       ),
 
       h2('Saat error-nya muncul'),
       p(
-        'Pembungkus memindahkan kegagalan ke satu tempat, dan itu berarti satu kesalahan di sana berdampak ke seluruh aplikasi.',
+        'Wrapper memindahkan kegagalan ke satu tempat, dan itu berarti satu kesalahan di sana berdampak ke seluruh aplikasi.',
       ),
       code(
         'text',
@@ -4856,10 +4856,10 @@ export const lessons: LessonDraft[] = [
 
         400 Bad Request — no multipart boundary was found
         `,
-        { caption: 'Pembungkus menyetel `Content-Type` untuk semua request body.' },
+        { caption: 'Wrapper menyetel `Content-Type` untuk semua request body.' },
       ),
       p(
-        'Ini kegagalan pembungkus yang paling sering, dan ia hanya muncul pada satu jalur sehingga mudah lolos pengujian. Pemeriksaan `instanceof FormData` pada studi kasus di atas ada justru untuk ini. Perlu diingat pemeriksaannya harus memakai `instanceof` dan bukan memeriksa method HTTP-nya, sebab `POST` bisa mengirim JSON maupun file.',
+        'Ini kegagalan wrapper yang paling sering, dan ia hanya muncul pada satu jalur sehingga mudah lolos pengujian. Pemeriksaan `instanceof FormData` pada studi kasus di atas ada justru untuk ini. Perlu diingat pemeriksaannya harus memakai `instanceof` dan bukan memeriksa method HTTP-nya, sebab `POST` bisa mengirim JSON maupun file.',
       ),
       code(
         'text',
@@ -4884,7 +4884,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Tidak ada peredam saat banyak permintaan gagal bersamaan.' },
       ),
       p(
-        'Saat token kedaluwarsa, seluruh permintaan yang sedang berjalan akan menjawab 401 hampir bersamaan, dan masing-masing memicu penyegarannya sendiri. Server menerima dua puluh permintaan penyegaran untuk satu pengguna, dan sebagian di antaranya akan gagal karena token penyegar sudah dirotasi oleh yang pertama. Jalan keluarnya menyimpan janji penyegaran yang sedang berjalan lalu membiarkan seluruh pemanggil menunggu janji yang sama.',
+        'Saat token kedaluwarsa, seluruh permintaan yang sedang berjalan akan menjawab 401 hampir bersamaan, dan masing-masing memicu penyegarannya sendiri. Server menerima dua puluh permintaan penyegaran untuk satu pengguna, dan sebagian di antaranya akan gagal karena refresh token sudah dirotasi oleh yang pertama. Jalan keluarnya menyimpan Promise penyegaran yang sedang berjalan lalu membiarkan seluruh pemanggil menunggu Promise yang sama.',
       ),
       code(
         'text',
@@ -4895,17 +4895,17 @@ export const lessons: LessonDraft[] = [
 
         TypeError: Cannot read properties of null (reading 'length')
         `,
-        { caption: 'Endpoint menjawab 204, dan pembungkus mengembalikan `null`.' },
+        { caption: 'Endpoint menjawab 204, dan wrapper mengembalikan `null`.' },
       ),
       p(
-        'Ini bukan bug pembungkus melainkan kontrak yang perlu diketahui pemakainya. Pembungkus mengembalikan `null` untuk 204, dan pemanggil harus menanganinya. Pilihan lain adalah membuat pembungkus mengembalikan bentuk yang sama dengan yang diharapkan, misalnya array kosong, dan itu justru berbahaya karena menyamarkan perbedaan antara tidak ada isi dan daftar kosong. Nyatakan kontraknya di komentar, dan lebih baik lagi di tipe kalau memakai TypeScript.',
+        'Ini bukan bug wrapper melainkan kontrak yang perlu diketahui pemakainya. Wrapper mengembalikan `null` untuk 204, dan pemanggil harus menanganinya. Pilihan lain adalah membuat wrapper mengembalikan bentuk yang sama dengan yang diharapkan, misalnya array kosong, dan itu justru berbahaya karena menyamarkan perbedaan antara tidak ada isi dan daftar kosong. Nyatakan kontraknya di komentar, dan lebih baik lagi di tipe kalau memakai TypeScript.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
         [
           [
             '`no multipart boundary was found`',
-            'Pembungkus menyetel `Content-Type` untuk `FormData` juga',
+            'Wrapper menyetel `Content-Type` untuk `FormData` juga',
             'Periksa `instanceof FormData` sebelum menyetelnya',
           ],
           [
@@ -4916,7 +4916,7 @@ export const lessons: LessonDraft[] = [
           [
             'Dua puluh penyegaran sekaligus',
             'Tiap permintaan yang gagal menyegarkan sendiri-sendiri',
-            'Simpan janji penyegaran yang sedang berjalan, dan biarkan semuanya menunggu janji yang sama',
+            'Simpan Promise penyegaran yang sedang berjalan, dan biarkan semuanya menunggu Promise yang sama',
           ],
           [
             '`Cannot read properties of null`',
@@ -4933,13 +4933,13 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Pembungkus adalah tempat keputusan yang berlaku untuk seluruh aplikasi, jadi kesalahan di sini berlipat ganda dampaknya.',
+        'Wrapper adalah tempat keputusan yang berlaku untuk seluruh aplikasi, jadi kesalahan di sini berlipat ganda dampaknya.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Membuat pembungkus yang mengembalikan `null` saat gagal',
+            'Membuat wrapper yang mengembalikan `null` saat gagal',
             'Pemanggilnya jadi tidak perlu `try`',
             'Kegagalan menjadi tidak terlihat, dan pemanggil memperlakukan gangguan server sama dengan data kosong. Lempar, jangan kembalikan nilai kosong',
           ],
@@ -4954,7 +4954,7 @@ export const lessons: LessonDraft[] = [
             'Unggahan file rusak. Periksa jenis body-nya lebih dulu',
           ],
           [
-            'Membuat pembungkus yang menerima puluhan opsi',
+            'Membuat wrapper yang menerima puluhan opsi',
             'Supaya fleksibel untuk semua kebutuhan',
             'Ia menjadi sama rumitnya dengan `fetch` sekaligus punya kejutannya sendiri. Sediakan opsi yang memang dipakai, dan biarkan sisanya diteruskan apa adanya',
           ],
@@ -4964,24 +4964,24 @@ export const lessons: LessonDraft[] = [
             'Mengubah lingkungan berarti menyunting banyak file. Satu tempat, dan diberikan saat pembuatan klien',
           ],
           [
-            'Tidak menyediakan cara melewati pembungkus',
+            'Tidak menyediakan cara melewati wrapper',
             'Semua harus lewat sini supaya seragam',
             'Selalu ada satu kasus yang butuh perilaku berbeda, misalnya mengunduh file biner. Sediakan fungsi `mentah` yang mengembalikan respons apa adanya',
           ],
         ],
       ),
       p(
-        'Baris pertama layak ditegaskan karena ia terlihat seperti kemudahan dan sebenarnya memindahkan biaya. Pembungkus yang mengembalikan `null` saat gagal membuat pemanggil tidak bisa membedakan tiga keadaan yang berbeda, yaitu tidak ada data, gangguan jaringan, dan kesalahan server. Ketiganya menuntut tampilan yang berbeda, dan menyatukannya menjadi `null` berarti pengguna selalu melihat keadaan kosong bahkan saat yang terjadi adalah gangguan.',
+        'Baris pertama layak ditegaskan karena ia terlihat seperti kemudahan dan sebenarnya memindahkan biaya. Wrapper yang mengembalikan `null` saat gagal membuat pemanggil tidak bisa membedakan tiga keadaan yang berbeda, yaitu tidak ada data, gangguan jaringan, dan kesalahan server. Ketiganya menuntut tampilan yang berbeda, dan menyatukannya menjadi `null` berarti pengguna selalu melihat keadaan kosong bahkan saat yang terjadi adalah gangguan.',
       ),
       callout(
         'tip',
-        'Tanda bahwa pembungkusmu sudah cukup baik',
+        'Tanda bahwa wrapper-mu sudah cukup baik',
         'Coba jawab tiga pertanyaan ini. Kalau perlu menambah satu header ke semua permintaan, berapa file yang disunting. Kalau perlu tahu endpoint mana yang paling lambat, apakah datanya sudah ada. Dan kalau ada satu endpoint yang butuh perilaku berbeda, apakah ada jalan keluarnya tanpa mengakali. Jawaban yang baik adalah satu file, sudah, dan ada.',
       ),
       divider,
       h2('Rangkuman'),
       ul(
-        'Satu pembungkus = satu tempat untuk timeout, header, dan bentuk error.',
+        'Satu wrapper = satu tempat untuk timeout, header, dan bentuk error.',
         'Kelas `ApiError` sendiri membuat pemanggil bisa membedakan jenis kegagalan.',
         'Jangan sentuh `Content-Type` saat body-nya `FormData`.',
         '`204` tidak punya body.',
@@ -5041,7 +5041,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'skeleton',
           meaning:
-            'Terjemahannya **kerangka**. Bentuk abu-abu yang menyerupai isi sebenarnya, ditampilkan selama memuat. Keunggulannya atas pemutar berputar bukan sekadar estetika: ia **memesan ruang** dengan ukuran yang mendekati isi akhir, sehingga tata letak tidak melompat saat datanya tiba.',
+            'Terjemahannya **kerangka**. Bentuk abu-abu yang menyerupai isi sebenarnya, ditampilkan selama memuat. Keunggulannya atas spinner bukan sekadar estetika: ia **memesan ruang** dengan ukuran yang mendekati isi akhir, sehingga tata letak tidak melompat saat datanya tiba.',
         },
         {
           term: 'layout shift',
@@ -5105,12 +5105,12 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Seluruh isi wadah nanti dibangun dari data, jadi HTML ini hanya menyiapkan **bejananya**, dan justru di bejana itulah keputusan aksesibilitasnya berada. `type="search"` memberi tombol hapus bawaan dan keyboard yang sesuai di perangkat sentuh. `autocomplete="off"` dan `spellcheck="false"` mematikan dua bantuan browser yang hanya mengganggu pada kotak pencarian. Yang paling menentukan ada di `<div id="wadah">`, sebab `aria-live="polite"` menandai isinya sebagai berubah-ubah, sehingga pembaca layar mengumumkan hasil baru **tanpa memindahkan fokus** pengguna dari kotak ketik, dan nilai `polite` berarti menunggu jeda alih-alih menyela. `aria-busy` menyertainya untuk menandai bahwa isinya sedang dimuat, dan nilainya diperbarui dari JavaScript di langkah berikutnya.',
+        'Seluruh isi container nanti dibangun dari data, jadi HTML ini hanya menyiapkan **bejananya**, dan justru di bejana itulah keputusan aksesibilitasnya berada. `type="search"` memberi tombol hapus bawaan dan keyboard yang sesuai di perangkat sentuh. `autocomplete="off"` dan `spellcheck="false"` mematikan dua bantuan browser yang hanya mengganggu pada kotak pencarian. Yang paling menentukan ada di `<div id="wadah">`, sebab `aria-live="polite"` menandai isinya sebagai berubah-ubah, sehingga pembaca layar mengumumkan hasil baru **tanpa memindahkan fokus** pengguna dari kotak ketik, dan nilai `polite` berarti menunggu jeda alih-alih menyela. `aria-busy` menyertainya untuk menandai bahwa isinya sedang dimuat, dan nilainya diperbarui dari JavaScript di langkah berikutnya.',
       ),
       callout(
         'tip',
         '`aria-live` dan `aria-busy` bukan hiasan',
-        'Tanpanya, pengguna screen reader tidak tahu bahwa isi wadah baru saja berubah dari "memuat" menjadi "12 hasil". Keduanya adalah cara memberi tahu perubahan yang terjadi tanpa memindahkan fokus.',
+        'Tanpanya, pengguna screen reader tidak tahu bahwa isi container baru saja berubah dari "memuat" menjadi "12 hasil". Keduanya adalah cara memberi tahu perubahan yang terjadi tanpa memindahkan fokus.',
       ),
 
       h2('2. Satu fungsi render untuk semua keadaan'),
@@ -5248,7 +5248,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Fungsi `debounce` di sini adalah yang sama persis dari sub-bab closure, dengan timer disimpan di closure sehingga bertahan antar-pemanggilan, dan tiap ketikan baru membatalkan penundaan sebelumnya lewat `clearTimeout`. Perhatikan `cariTertunda` dibuat **sekali di luar** listener, sebab membuatnya di dalam listener akan menghasilkan timer baru tiap ketikan dan tidak ada yang pernah dibatalkan. `e.target.value.trim()` membersihkan spasi sebelum dikirim, sehingga mengetik spasi tidak memicu pencarian yang berbeda. Baris `muat('')` di akhir memuat data awal saat halaman dibuka, sebab tanpa itu pengguna disambut wadah kosong sampai ia mengetik sesuatu. Seperti disebut di kotak berikut, debounce dan pembatalan **bukan pengganti satu sama lain**, karena yang pertama mengurangi jumlah permintaan sedangkan yang kedua mengurus permintaan yang terlanjur berangkat.",
+        "Fungsi `debounce` di sini adalah yang sama persis dari sub-bab closure, dengan timer disimpan di closure sehingga bertahan antar-pemanggilan, dan tiap ketikan baru membatalkan penundaan sebelumnya lewat `clearTimeout`. Perhatikan `cariTertunda` dibuat **sekali di luar** listener, sebab membuatnya di dalam listener akan menghasilkan timer baru tiap ketikan dan tidak ada yang pernah dibatalkan. `e.target.value.trim()` membersihkan spasi sebelum dikirim, sehingga mengetik spasi tidak memicu pencarian yang berbeda. Baris `muat('')` di akhir memuat data awal saat halaman dibuka, sebab tanpa itu pengguna disambut container kosong sampai ia mengetik sesuatu. Seperti disebut di kotak berikut, debounce dan pembatalan **bukan pengganti satu sama lain**, karena yang pertama mengurangi jumlah permintaan sedangkan yang kedua mengurus permintaan yang terlanjur berangkat.",
       ),
       callout(
         'info',
@@ -5276,7 +5276,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan baris `li.append(nama, \' — \', email)`, sebab satu pemanggilan menyisipkan dua elemen **dan** satu potongan teks biasa sekaligus. Itu bentuk `append` modern dari sub-bab membuat node, dan string yang dioper ke sana selalu diperlakukan sebagai teks, jadi tanda pemisah bisa ditulis langsung tanpa perlu membuat elemen pembungkus. Dua penugasan `textContent` di atasnya adalah inti keamanannya, dan penting disadari bahwa **`pengguna.name` datang dari API, bukan dari kodemu**. Data API terasa "resmi" sehingga mudah dianggap aman, padahal isinya diketik seseorang di suatu tempat, sebab nama, biodata, dan komentar semuanya masukan pengguna yang kebetulan singgah di server lebih dulu. Memakai `innerHTML` di sini akan membuat payload `<img src=x onerror=...>` berjalan di browser pembacamu, persis skenario XSS dari bab DOM.',
+        'Perhatikan baris `li.append(nama, \' — \', email)`, sebab satu pemanggilan menyisipkan dua elemen **dan** satu potongan teks biasa sekaligus. Itu bentuk `append` modern dari sub-bab membuat node, dan string yang dioper ke sana selalu diperlakukan sebagai teks, jadi tanda pemisah bisa ditulis langsung tanpa perlu membuat elemen wrapper. Dua penugasan `textContent` di atasnya adalah inti keamanannya, dan penting disadari bahwa **`pengguna.name` datang dari API, bukan dari kodemu**. Data API terasa "resmi" sehingga mudah dianggap aman, padahal isinya diketik seseorang di suatu tempat, sebab nama, biodata, dan komentar semuanya masukan pengguna yang kebetulan singgah di server lebih dulu. Memakai `innerHTML` di sini akan membuat payload `<img src=x onerror=...>` berjalan di browser pembacamu, persis skenario XSS dari bab DOM.',
       ),
       callout(
         'warning',
@@ -5295,7 +5295,7 @@ export const lessons: LessonDraft[] = [
         'Ada timeout pada setiap permintaan',
         'Input di-debounce, dan pembatalan tetap dipasang',
         'Tidak ada satu pun `innerHTML` untuk data dari API',
-        '`aria-live` dan `aria-busy` dipasang pada wadah hasil',
+        '`aria-live` dan `aria-busy` dipasang pada container hasil',
       ),
 
       divider,
@@ -5585,8 +5585,8 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'info',
-        'Semua ini akan disediakan pustaka di kategori berikutnya',
-        'Pembatalan otomatis, penjaga respons basi, keadaan memuat dan gagal, optimistic update beserta pengembaliannya, dan cache semuanya adalah kemampuan bawaan pustaka pengambil data yang dibahas di Frontend Intermediate. Menulisnya sekali dengan tangan seperti di sini membuat pustaka itu terbaca sebagai penyingkat pekerjaan yang sudah kamu pahami, dan membuat kamu tahu apa yang harus diperiksa saat perilakunya tidak seperti dugaan.',
+        'Semua ini akan disediakan library di kategori berikutnya',
+        'Pembatalan otomatis, penjaga respons basi, keadaan memuat dan gagal, optimistic update beserta pengembaliannya, dan cache semuanya adalah kemampuan bawaan library data fetching yang dibahas di Frontend Intermediate. Menulisnya sekali dengan tangan seperti di sini membuat library itu terbaca sebagai penyingkat pekerjaan yang sudah kamu pahami, dan membuat kamu tahu apa yang harus diperiksa saat perilakunya tidak seperti dugaan.',
       ),
       divider,
       h2('Rangkuman'),

@@ -76,7 +76,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'DevTools',
           meaning:
-            'Perkakas bawaan browser yang dibuka dengan F12. Di dalamnya ada tab Network yang memperlihatkan setiap permintaan beserta isinya, tab Console yang bisa menjalankan JavaScript apa pun di halaman itu, dan tab Application yang memperlihatkan cookie dan local storage. Semua orang punya perkakas ini, termasuk pengunjung situsmu.',
+            'Tool bawaan browser yang dibuka dengan F12. Di dalamnya ada tab Network yang memperlihatkan setiap permintaan beserta isinya, tab Console yang bisa menjalankan JavaScript apa pun di halaman itu, dan tab Application yang memperlihatkan cookie dan local storage. Semua orang punya tool ini, termasuk pengunjung situsmu.',
         },
       ),
 
@@ -124,7 +124,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perintah `curl` di atas adalah seluruh serangannya. Tidak ada perkakas khusus dan tidak ada keahlian yang perlu dipelajari, karena `curl` hanya mengirim permintaan HTTP biasa, persis seperti yang dikirim browser. Server tidak punya cara untuk membedakan permintaan ini dari permintaan yang lahir di form-mu sendiri, sebab yang sampai ke server hanyalah teks permintaan, bukan riwayat bagaimana teks itu disusun.',
+        'Perintah `curl` di atas adalah seluruh serangannya. Tidak ada tool khusus dan tidak ada keahlian yang perlu dipelajari, karena `curl` hanya mengirim permintaan HTTP biasa, persis seperti yang dikirim browser. Server tidak punya cara untuk membedakan permintaan ini dari permintaan yang lahir di form-mu sendiri, sebab yang sampai ke server hanyalah teks permintaan, bukan riwayat bagaimana teks itu disusun.',
       ),
       code(
         'text',
@@ -457,7 +457,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memvalidasi di React lalu menganggap server aman',
             'Formulirnya sudah menolak',
-            'Diukur, lima muatan yang melanggar semua aturan React diterima server dengan status 201',
+            'Diukur, lima payload yang melanggar semua aturan React diterima server dengan status 201',
           ],
           [
             'Menyebar `...req.body` ke pemanggilan `update`',
@@ -1377,15 +1377,15 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Nilai 2 berasal dari dua jalur berbeda: muatan statis dan muatan yang datang lewat location.hash.',
+            'Nilai 2 berasal dari dua jalur berbeda: payload statis dan payload yang datang lewat location.hash.',
         },
       ),
       p(
         'Baris kedua adalah yang paling sering disalahpahami. Tag `<script>` yang disisipkan lewat `innerHTML` memang **tidak** berjalan, dan itu membuat banyak orang menyimpulkan bahwa memblokir kata `script` sudah cukup. Pengukuran di baris pertama menunjukkan sebaliknya, sebab `<img onerror>` tidak mengandung kata itu sama sekali dan tetap berjalan.',
       ),
-      p('Tiga jenis XSS berbeda pada **dari mana muatannya datang**, bukan pada akibatnya.'),
+      p('Tiga jenis XSS berbeda pada **dari mana payload-nya datang**, bukan pada akibatnya.'),
       table(
-        ['Jenis', 'Dari mana muatannya', 'Siapa yang terkena'],
+        ['Jenis', 'Dari mana payload-nya', 'Siapa yang terkena'],
         [
           [
             'Stored',
@@ -1400,7 +1400,7 @@ export const lessons: LessonDraft[] = [
           [
             'DOM-based',
             'Dari `location.hash`, `location.search`, atau `postMessage`, diolah JavaScript',
-            'Yang mengklik link, dan **servernya tidak pernah melihat muatannya**',
+            'Yang mengklik link, dan **servernya tidak pernah melihat payload-nya**',
           ],
         ],
       ),
@@ -1417,7 +1417,7 @@ export const lessons: LessonDraft[] = [
         <p dangerouslySetInnerHTML={{ __html: komentar.isi }} />   // BAHAYA
 
         // Bila HTML memang dibutuhkan (editor rich text), bersihkan
-        // dengan pustaka sanitasi yang dirawat, di SISI SERVER, dan
+        // dengan library sanitasi yang dirawat, di SISI SERVER, dan
         // simpan hasil bersihnya — bukan membersihkan saat merender.
 
         // Atribut juga sink. Ini tetap berbahaya meski di React:
@@ -1446,7 +1446,7 @@ export const lessons: LessonDraft[] = [
           because it violates the following Content Security Policy
           directive: "script-src 'self'".
 
-        Di log server, ketika muatan stored dikirim:
+        Di log server, ketika payload stored dikirim:
           201 POST /v1/komentar  isi=<img src=x onerror=...>  pengguna=1
           -> 201. Tidak ada yang salah dari sudut pandang server.
         `,
@@ -1513,7 +1513,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mengandalkan validasi server untuk DOM-based XSS',
             'Semua masukan kan divalidasi',
-            'Bagian setelah `#` tidak pernah dikirim ke server. Servermu tidak akan pernah melihat muatannya',
+            'Bagian setelah `#` tidak pernah dikirim ke server. Servermu tidak akan pernah melihat payload-nya',
           ],
           [
             'Menganggap `HttpOnly` menyelesaikan XSS',
@@ -2536,7 +2536,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'clickjacking',
           meaning:
-            'Serangan yang menampilkan halamanmu di dalam bingkai transparan di atas halaman penyerang. Korban merasa sedang mengeklik tombol di halaman penyerang, padahal klik itu mendarat di tombol milik halamanmu, misalnya tombol "Hapus akun" atau "Setujui pembayaran".',
+            'Serangan yang menampilkan halamanmu di dalam frame transparan di atas halaman penyerang. Korban merasa sedang mengeklik tombol di halaman penyerang, padahal klik itu mendarat di tombol milik halamanmu, misalnya tombol "Hapus akun" atau "Setujui pembayaran".',
         },
         {
           term: 'iframe',
@@ -2546,7 +2546,7 @@ export const lessons: LessonDraft[] = [
         {
           term: '`frame-ancestors`',
           meaning:
-            "Directive CSP yang menentukan siapa saja yang boleh menampilkan halamanmu di dalam bingkai. Nilai `'none'` berarti tidak boleh siapa pun. Ini pengganti modern dari `X-Frame-Options` dan lebih fleksibel karena bisa menyebut beberapa origin sekaligus.",
+            "Directive CSP yang menentukan siapa saja yang boleh menampilkan halamanmu di dalam frame. Nilai `'none'` berarti tidak boleh siapa pun. Ini pengganti modern dari `X-Frame-Options` dan lebih fleksibel karena bisa menyebut beberapa origin sekaligus.",
         },
         {
           term: 'MIME sniffing',
@@ -2586,19 +2586,19 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kunci serangannya ada pada tiga properti CSS di baris pertama. Nilai `opacity: 0` membuat bingkai benar-benar tidak terlihat, sedangkan `z-index: 2` menempatkannya **di atas** tombol umpan. Korban melihat tombol hadiah, tetapi kliknya diterima halamanmu yang tak terlihat di lapisan atas.',
+        'Kunci serangannya ada pada tiga properti CSS di baris pertama. Nilai `opacity: 0` membuat frame benar-benar tidak terlihat, sedangkan `z-index: 2` menempatkannya **di atas** tombol umpan. Korban melihat tombol hadiah, tetapi kliknya diterima halamanmu yang tak terlihat di lapisan atas.',
       ),
       p(
-        'Bagian yang belum terlihat di potongan itu adalah pekerjaan penyerang menyelaraskan posisinya. Ia membuka halamanmu lebih dulu, mencatat di koordinat mana tombol berbahaya berada, lalu menggeser bingkai memakai `top` dan `left` bernilai negatif sehingga tombol itu jatuh tepat di bawah kursor saat tombol umpannya diklik. Penyesuaian ini dilakukan sekali, dan sesudah itu halamannya bekerja untuk setiap korban.',
+        'Bagian yang belum terlihat di potongan itu adalah pekerjaan penyerang menyelaraskan posisinya. Ia membuka halamanmu lebih dulu, mencatat di koordinat mana tombol berbahaya berada, lalu menggeser frame memakai `top` dan `left` bernilai negatif sehingga tombol itu jatuh tepat di bawah kursor saat tombol umpannya diklik. Penyesuaian ini dilakukan sekali, dan sesudah itu halamannya bekerja untuk setiap korban.',
       ),
       p(
-        'Varian yang lebih halus tidak memakai tombol sama sekali, melainkan mengikuti kursor. Bingkai transparan digeser mengikuti gerakan mouse, sehingga klik pertama di mana pun pada halaman itu selalu mendarat di tombol yang diincar. Karena semua varian ini bergantung pada kemampuan menampilkan halamanmu di dalam bingkai, satu header yang menolak pembingkaian menutup seluruhnya sekaligus.',
+        'Varian yang lebih halus tidak memakai tombol sama sekali, melainkan mengikuti kursor. Frame transparan digeser mengikuti gerakan mouse, sehingga klik pertama di mana pun pada halaman itu selalu mendarat di tombol yang diincar. Karena semua varian ini bergantung pada kemampuan menampilkan halamanmu di dalam frame, satu header yang menolak pembingkaian menutup seluruhnya sekaligus.',
       ),
       p(
-        'Yang membuat serangan ini berhasil adalah sesi korban tetap aktif di dalam bingkai itu, jadi halamanmu memperlakukan kliknya sebagai tindakan sah dari pengguna yang sudah login. Tidak ada validasi input yang bisa menolongmu di sini, karena permintaannya memang benar-benar datang dari pengguna itu.',
+        'Yang membuat serangan ini berhasil adalah sesi korban tetap aktif di dalam frame itu, jadi halamanmu memperlakukan kliknya sebagai tindakan sah dari pengguna yang sudah login. Tidak ada validasi input yang bisa menolongmu di sini, karena permintaannya memang benar-benar datang dari pengguna itu.',
       ),
       p(
-        'Perbaikannya bukan di dalam aplikasi, melainkan satu baris header yang menyuruh browser menolak menampilkan halamanmu di dalam bingkai milik orang lain.',
+        'Perbaikannya bukan di dalam aplikasi, melainkan satu baris header yang menyuruh browser menolak menampilkan halamanmu di dalam frame milik orang lain.',
       ),
 
       h2('Daftar header dan tugas masing-masing'),
@@ -2730,7 +2730,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Clickjacking bekerja dengan cara yang berbeda dari serangan lain di bab ini. Tidak ada kode yang disuntikkan dan tidak ada permintaan yang dipalsukan. Yang dilakukan penyerang hanyalah memuat halamanmu di dalam bingkai, menutupinya dengan lapisan miliknya, dan membiarkan pengguna mengklik tombolmu tanpa tahu.',
+        'Clickjacking bekerja dengan cara yang berbeda dari serangan lain di bab ini. Tidak ada kode yang disuntikkan dan tidak ada permintaan yang dipalsukan. Yang dilakukan penyerang hanyalah memuat halamanmu di dalam frame, menutupinya dengan lapisan miliknya, dan membiarkan pengguna mengklik tombolmu tanpa tahu.',
       ),
       p('Pertahanannya satu baris, dan efeknya bisa dilihat langsung di browser.'),
       code(
@@ -2819,7 +2819,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Gejalanya bingkai putih kosong, dan pesannya HANYA di konsol
+        Gejalanya frame putih kosong, dan pesannya HANYA di konsol
         browser halaman induk:
 
           Refused to display 'https://app.contoh.id/' in a frame because

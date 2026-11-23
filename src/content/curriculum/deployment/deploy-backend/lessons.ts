@@ -49,7 +49,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'NODE_ENV=production',
           meaning:
-            'Nilai environment variable yang membuat Express dan banyak pustaka lain mematikan perilaku khusus pengembangan, misalnya menyajikan halaman error lengkap dan menonaktifkan cache view. Melewatkannya adalah salah satu penyebab paling umum aplikasi produksi berjalan jauh lebih lambat daripada seharusnya.',
+            'Nilai environment variable yang membuat Express dan banyak library lain mematikan perilaku khusus pengembangan, misalnya menyajikan halaman error lengkap dan menonaktifkan cache view. Melewatkannya adalah salah satu penyebab paling umum aplikasi produksi berjalan jauh lebih lambat daripada seharusnya.',
         },
         {
           term: 'reverse proxy',
@@ -155,7 +155,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "`-i max` di perintah pertama dan `instances: 'max'` di file konfigurasi adalah hal yang sama: jalankan satu proses per inti CPU. Node menjalankan JavaScript di satu utas, jadi tanpa ini server delapan inti hanya memakai seperdelapan kapasitasnya. `exec_mode: 'cluster'` yang membuat semua proses itu berbagi satu porta — pm2 membagikan koneksi masuk ke antara mereka.",
+        "`-i max` di perintah pertama dan `instances: 'max'` di file konfigurasi adalah hal yang sama: jalankan satu proses per inti CPU. Node menjalankan JavaScript di satu thread, jadi tanpa ini server delapan inti hanya memakai seperdelapan kapasitasnya. `exec_mode: 'cluster'` yang membuat semua proses itu berbagi satu porta — pm2 membagikan koneksi masuk ke antara mereka.",
       ),
       p(
         "`max_memory_restart: '500M'` adalah pengaman terhadap kebocoran memori, sebab proses yang melewati batas itu dimulai ulang sendiri, satu per satu, sehingga layanannya tetap hidup. Ia **bukan** perbaikan karena kebocorannya tetap harus dicari, tetapi ia mencegah satu proses yang bocor menghabiskan RAM server dan menjatuhkan semua yang lain.",
@@ -190,7 +190,7 @@ export const lessons: LessonDraft[] = [
         # Reload bergilir — proses lama tetap melayani sampai yang baru siap
         pm2 reload ecosystem.config.js --env production
 
-        # Pekerja antrean memuat kode sekali -> WAJIB dimulai ulang
+        # Queue worker memuat kode sekali -> WAJIB dimulai ulang
         pm2 reload antrean
 
         # Verifikasi
@@ -211,7 +211,7 @@ export const lessons: LessonDraft[] = [
         'Urutan tiga langkah tengahnya menentukan apakah deploy ini aman. Migrasi dijalankan **sebelum** `pm2 reload` karena selama reload bergilir kode lama dan baru berjalan bersamaan — skema database harus sudah bisa melayani keduanya. Ini yang menuntut pola expand–migrate–contract: migrasi yang menghapus kolom akan mematikan proses lama yang belum sempat diganti.',
       ),
       p(
-        '`pm2 reload antrean` ditulis terpisah karena pekerja antrean **memuat kode sekali** saat dimulai lalu terus menjalankannya. Tanpa baris ini, API sudah memakai versi baru sementara pekerja masih menjalankan versi lama — dan bug yang timbul dari selisih itu termasuk yang paling sulit ditelusuri. Blok `curl -fsS … || { … exit 1; }` di penutup mengubah "skrip selesai" menjadi "aplikasi terbukti sehat"; flag `-f` yang membuat status `503` dihitung sebagai kegagalan.',
+        '`pm2 reload antrean` ditulis terpisah karena queue worker **memuat kode sekali** saat dimulai lalu terus menjalankannya. Tanpa baris ini, API sudah memakai versi baru sementara worker masih menjalankan versi lama — dan bug yang timbul dari selisih itu termasuk yang paling sulit ditelusuri. Blok `curl -fsS … || { … exit 1; }` di penutup mengubah "skrip selesai" menjadi "aplikasi terbukti sehat"; flag `-f` yang membuat status `503` dihitung sebagai kegagalan.',
       ),
       callout(
         'danger',
@@ -346,7 +346,7 @@ export const lessons: LessonDraft[] = [
           - cookie ber-atribut Secure TIDAK dipasang
             -> pengguna login, permintaan berikutnya 401, sesinya
                tidak pernah bertahan, TANPA satu pun error di log
-          - pengalihan dibuat ke http:// -> perulangan pengalihan
+          - pengalihan dibuat ke http:// -> redirect loop
         `,
       ),
       code(
@@ -422,7 +422,7 @@ export const lessons: LessonDraft[] = [
            JavaScript heap out of memory
 
            Sering karena sesuatu yang tumbuh tanpa batas: cache tanpa
-           batas ukuran, pendengar peristiwa yang tidak pernah dilepas,
+           batas ukuran, event listener yang tidak pernah dilepas,
            atau interval yang tidak pernah dibersihkan.
            Diukur di bab Integrasi: dari 6 koneksi SSE, 5 yang tidak
            dibersihkan meninggalkan 25 tick yang masih menembak.
@@ -465,7 +465,7 @@ export const lessons: LessonDraft[] = [
                permintaan mendarat di proses yang tidak tahu apa-apa
 
           "Job berkala berjalan dua kali"
-            -> setiap instance menjalankan penjadwalnya sendiri
+            -> setiap instance menjalankan scheduler-nya sendiri
 
           "File unggahan kadang tidak ditemukan"
             -> disimpan di disk lokal satu instance
@@ -561,7 +561,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'route cache',
           meaning:
-            'Penggabungan seluruh definisi rute menjadi satu file siap muat. Mempercepat aplikasi dengan banyak rute, dan tidak bisa dipakai bila ada rute yang memakai closure sebagai penangannya.',
+            'Penggabungan seluruh definisi rute menjadi satu file siap muat. Mempercepat aplikasi dengan banyak rute, dan tidak bisa dipakai bila ada rute yang memakai closure sebagai handler-nya.',
         },
         {
           term: 'artisan',
@@ -605,14 +605,14 @@ export const lessons: LessonDraft[] = [
 
         composer
         nginx atau caddy
-        supervisor        # untuk pekerja antrean
+        supervisor        # untuk queue worker
         `,
       ),
       p(
         'Daftar ekstensi itu bukan saran — Laravel menolak menyala tanpa sebagian besarnya. Beberapa yang paling sering terlewat: `mbstring` untuk teks non-ASCII (nama dan alamat berbahasa Indonesia termasuk di dalamnya), `pdo_pgsql` untuk berbicara dengan PostgreSQL (ganti dengan `pdo_mysql` kalau memakai MySQL), dan `bcmath` untuk perhitungan angka presisi tinggi yang dipakai fitur uang.',
       ),
       p(
-        'Tiga baris terakhir adalah perkakas di sekitarnya, dan `supervisor` yang paling mudah dianggap opsional padahal bukan. Pekerja antrean Laravel adalah proses yang harus **terus hidup**; tanpa pengawas yang menyalakannya kembali saat ia mati, job berhenti diproses diam-diam — email tidak terkirim, ekspor tidak selesai, dan tidak ada pesan error di mana pun.',
+        'Tiga baris terakhir adalah tool di sekitarnya, dan `supervisor` yang paling mudah dianggap opsional padahal bukan. Queue worker Laravel adalah proses yang harus **terus hidup**; tanpa pengawas yang menyalakannya kembali saat ia mati, job berhenti diproses diam-diam — email tidak terkirim, ekspor tidak selesai, dan tidak ada pesan error di mana pun.',
       ),
 
       h2('Nginx'),
@@ -688,7 +688,7 @@ export const lessons: LessonDraft[] = [
         php artisan view:cache
         php artisan event:cache
 
-        # 6. Pekerja memuat kode SEKALI -> wajib dimulai ulang
+        # 6. Worker memuat kode SEKALI -> wajib dimulai ulang
         php artisan queue:restart
 
         # 7. Terima permintaan lagi
@@ -711,12 +711,12 @@ export const lessons: LessonDraft[] = [
         'Urutan langkah 4 dan 5 yang paling menentukan. Perintah `config:cache`, `route:cache`, `view:cache`, dan `event:cache` menulis versi terkompilasi dari konfigurasi dan rute ke disk — dan itu **harus** terjadi setelah kode baru ada, karena yang di-cache adalah isi kode saat itu. Menjalankannya sebelum `git checkout` berarti aplikasi berjalan dengan konfigurasi versi lama, dan gejalanya membingungkan: file sudah benar, tetapi perilakunya tidak berubah.',
       ),
       p(
-        'Langkah 6 punya alasan yang sama dengan `pm2 reload antrean` di sub-bab sebelumnya. `queue:restart` tidak mematikan pekerja seketika — ia menaruh sinyal yang dibaca pekerja **setelah** job yang sedang diproses selesai, sehingga tidak ada pekerjaan yang terputus di tengah. Langkah 7 dan 8 menutupnya: `up` mengembalikan lalu lintas, lalu `curl -fsS` membuktikan aplikasinya benar-benar menjawab sebelum skrip dinyatakan sukses.',
+        'Langkah 6 punya alasan yang sama dengan `pm2 reload antrean` di sub-bab sebelumnya. `queue:restart` tidak mematikan worker seketika — ia menaruh sinyal yang dibaca worker **setelah** job yang sedang diproses selesai, sehingga tidak ada pekerjaan yang terputus di tengah. Langkah 7 dan 8 menutupnya: `up` mengembalikan lalu lintas, lalu `curl -fsS` membuktikan aplikasinya benar-benar menjawab sebelum skrip dinyatakan sukses.',
       ),
       callout(
         'danger',
         'Langkah 6 adalah yang paling sering terlupa',
-        'Pekerja antrean memuat kode saat dijalankan dan tidak pernah memuat ulang. Setelah deploy, mereka masih menjalankan kode **lama** — menghasilkan bug yang sangat membingungkan: perbaikan sudah di-deploy, tapi job tetap gagal persis seperti sebelumnya.',
+        'Queue worker memuat kode saat dijalankan dan tidak pernah memuat ulang. Setelah deploy, mereka masih menjalankan kode **lama** — menghasilkan bug yang sangat membingungkan: perbaikan sudah di-deploy, tapi job tetap gagal persis seperti sebelumnya.',
       ),
 
       h2('Jebakan `config:cache`'),
@@ -756,7 +756,7 @@ export const lessons: LessonDraft[] = [
         'Perintah ini menyisir tiga direktori tempat pelanggaran biasanya bersembunyi, yaitu `app/`, `routes/`, dan `database/`, dan sengaja **tidak** menyertakan `config/`, karena di sanalah `env()` memang boleh. Flag `-n` mencetak nomor barisnya sehingga tiap temuan bisa langsung dibuka. Jalankan sekali sebelum deploy pertama, lalu jadikan langkah CI supaya pelanggaran baru tidak masuk diam-diam.',
       ),
 
-      h2('Pekerja antrean dengan supervisor'),
+      h2('Queue worker dengan supervisor'),
       code(
         'text',
         `
@@ -774,10 +774,10 @@ export const lessons: LessonDraft[] = [
         { filename: '/etc/supervisor/conf.d/antrean.conf' },
       ),
       p(
-        '`--max-jobs` dan `--max-time` membatasi kebocoran memori jangka panjang: pekerja berhenti sendiri secara berkala, dan supervisor menyalakannya lagi dengan kondisi bersih.',
+        '`--max-jobs` dan `--max-time` membatasi kebocoran memori jangka panjang: worker berhenti sendiri secara berkala, dan supervisor menyalakannya lagi dengan kondisi bersih.',
       ),
 
-      h2('Penjadwal'),
+      h2('Scheduler'),
       code(
         'bash',
         `
@@ -899,7 +899,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Sisi kedua yang khas Laravel adalah bahwa pekerja antrean **tidak** memuat ulang kode secara otomatis, sehingga rilis yang tidak menyertakan langkah ini meninggalkan proses yang menjalankan kode lama.',
+        'Sisi kedua yang khas Laravel adalah bahwa queue worker **tidak** memuat ulang kode secara otomatis, sehingga rilis yang tidak menyertakan langkah ini meninggalkan proses yang menjalankan kode lama.',
       ),
       code(
         'text',
@@ -907,7 +907,7 @@ export const lessons: LessonDraft[] = [
           php artisan queue:restart
 
         Perintah itu tidak mematikan apa pun secara langsung. Ia
-        menandai bahwa pekerja harus berhenti setelah menyelesaikan
+        menandai bahwa worker harus berhenti setelah menyelesaikan
         job yang sedang berjalan, lalu pengelola proses menyalakannya
         kembali dengan kode baru.
 
@@ -1019,8 +1019,8 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Melewatkan `queue:restart` setelah rilis',
-            'Pekerjanya kan jalan terus',
-            'Pekerja tetap menjalankan kode LAMA berjam-jam, dan perbaikan yang dirilis tidak berpengaruh',
+            'Worker-nya kan jalan terus',
+            'Worker tetap menjalankan kode LAMA berjam-jam, dan perbaikan yang dirilis tidak berpengaruh',
           ],
           [
             'Membiarkan `APP_DEBUG=true` di produksi',
@@ -1292,7 +1292,7 @@ export const lessons: LessonDraft[] = [
         Aritmetika yang harus dihitung SEBELUM rilis:
 
           jumlah instance aplikasi  x  ukuran pool per instance
-          + pekerja antrean x pool-nya
+          + queue worker x pool-nya
           + job berkala
           + koneksi dari alat administrasi
           + cadangan untuk superuser
@@ -1301,7 +1301,7 @@ export const lessons: LessonDraft[] = [
 
         Contoh yang sering meledak:
           10 instance x pool 10 = 100
-          4 pekerja antrean x pool 5 = 20
+          4 queue worker x pool 5 = 20
           total 120, sementara paket basis datanya mengizinkan 60.
 
         Gejalanya:
@@ -1659,7 +1659,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        '`public $withinTransaction = false;` adalah properti yang menonaktifkan pembungkusan transaksi **untuk migrasi ini saja**. Laravel membungkus setiap migrasi dalam transaksi secara default — perilaku yang biasanya kamu inginkan, karena migrasi yang gagal di tengah lalu dibatalkan seluruhnya jauh lebih baik daripada skema yang setengah berubah. Untuk `CONCURRENTLY`, justru pembungkus itu yang harus dilepas.',
+        '`public $withinTransaction = false;` adalah properti yang menonaktifkan pembungkusan transaksi **untuk migrasi ini saja**. Laravel membungkus setiap migrasi dalam transaksi secara default — perilaku yang biasanya kamu inginkan, karena migrasi yang gagal di tengah lalu dibatalkan seluruhnya jauh lebih baik daripada skema yang setengah berubah. Untuk `CONCURRENTLY`, justru wrapper itu yang harus dilepas.',
       ),
       p(
         'Perintahnya juga ditulis dengan `DB::statement()` mentah, bukan lewat `Schema::table()->index()`, karena pembangun skema Laravel tidak menyediakan opsi `CONCURRENTLY`. Ini contoh kasus ketika turun ke SQL langsung adalah pilihan yang benar — abstraksinya tidak menjangkau kebutuhan yang spesifik ke PostgreSQL.',
@@ -1735,7 +1735,7 @@ export const lessons: LessonDraft[] = [
         'Dua kasus, dua urutan yang berlawanan, dan alasannya sama: **kode mana yang harus tetap bisa berjalan**. Migrasi aditif dijalankan lebih dulu (`&&` memastikan deploy kode hanya berjalan kalau migrasinya sukses) karena kode baru membutuhkan kolom barunya; kode lama tidak terganggu oleh kolom tambahan yang tidak ia kenal.',
       ),
       p(
-        'Migrasi destruktif tidak punya urutan yang aman dalam satu rilis, dan itulah sebabnya baris keduanya berupa komentar alih-alih perintah. Syaratnya disebut eksplisit, yaitu "setelah kode yang memakai kolom lama sudah tidak ada **di mana pun**". Frasa terakhir itu mencakup lebih dari server aplikasi, sebab pekerja antrean, tugas terjadwal, dan skrip laporan juga membaca kolom yang sama, dan semuanya harus sudah diperbarui sebelum kolomnya boleh dihapus.',
+        'Migrasi destruktif tidak punya urutan yang aman dalam satu rilis, dan itulah sebabnya baris keduanya berupa komentar alih-alih perintah. Syaratnya disebut eksplisit, yaitu "setelah kode yang memakai kolom lama sudah tidak ada **di mana pun**". Frasa terakhir itu mencakup lebih dari server aplikasi, sebab queue worker, tugas terjadwal, dan skrip laporan juga membaca kolom yang sama, dan semuanya harus sudah diperbarui sebelum kolomnya boleh dihapus.',
       ),
       callout(
         'danger',
@@ -2223,7 +2223,7 @@ export const lessons: LessonDraft[] = [
             -> sesi di memori satu instance
 
           "Job berkala berjalan dua kali"
-            -> setiap instance menjalankan penjadwalnya sendiri
+            -> setiap instance menjalankan scheduler-nya sendiri
 
         Ketiganya berasal dari asumsi yang sama, yaitu bahwa hanya
         ada satu proses.

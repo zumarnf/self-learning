@@ -338,7 +338,7 @@ export const lessons: LessonDraft[] = [
       p(
         'Kecepatan adalah sifat yang diinginkan dari hash tujuan umum, dan persis itulah yang membuatnya salah untuk password. Algoritma password dirancang **lambat dengan sengaja**, dan biayanya bisa dinaikkan seiring perangkat keras menjadi lebih cepat.',
       ),
-      p('Alasan kedua adalah garam, dan efeknya terlihat langsung.'),
+      p('Alasan kedua adalah salt, dan efeknya terlihat langsung.'),
       code(
         'text',
         `
@@ -350,7 +350,7 @@ export const lessons: LessonDraft[] = [
 
           bcrypt Ana  : $2y$08$VoQiCHaXFg/3QyxEurkYk.YsKSuSGBgtPaMV/Ic17y0q61isLCype
           bcrypt Budi : $2y$08$BU3zOAAsEpa8mKxdfpdEw.h18NVVR6W.w5oTMADJKW5VUw/.JoSW.
-                              ^ garam berbeda, hash berbeda
+                              ^ salt berbeda, hash berbeda
 
         Hash identik memberi tahu penyerang bahwa keduanya memakai
         password yang sama, dan satu kali pecah membuka dua akun sekaligus.
@@ -365,11 +365,11 @@ export const lessons: LessonDraft[] = [
         $2y$12$VoQiCHaXFg/3QyxEurkYk.YsKSuSGBgtPaMV/Ic17y0q61isLCype
         └┬┘ └┬┘ └───────────┬──────────┘└──────────┬─────────────────┘
          │   │              │                      └ hash
-         │   │              └ garam, 22 karakter
+         │   │              └ salt, 22 karakter
          │   └ cost, yaitu 2^12 putaran
          └ varian algoritma
 
-        Karena cost dan garam ikut tersimpan, verifikasi tidak perlu
+        Karena cost dan salt ikut tersimpan, verifikasi tidak perlu
         kolom tambahan, dan menaikkan cost tidak merusak hash lama.
         `,
       ),
@@ -472,9 +472,9 @@ export const lessons: LessonDraft[] = [
             'Diukur, sha256 479.027 kali lebih cepat dicoba daripada bcrypt cost=12. Cepat adalah kelemahannya',
           ],
           [
-            'Menambah garam sendiri lalu tetap memakai `sha256`',
+            'Menambah salt sendiri lalu tetap memakai `sha256`',
             'Sudah bergaram, aman',
-            'Garam menutup tabel pelangi, bukan kecepatan. Keduanya harus ada, dan `password_hash` memberi keduanya',
+            'Salt menutup rainbow table, bukan kecepatan. Keduanya harus ada, dan `password_hash` memberi keduanya',
           ],
           [
             'Membuat skema hash sendiri',
@@ -755,7 +755,7 @@ export const lessons: LessonDraft[] = [
         `
         Diukur sungguhan dengan Node 26.5.0, scrypt sebagai fungsi hash:
 
-          tanpa pembatasan laju : ~350 tebakan / 10 detik
+          tanpa rate limiting : ~350 tebakan / 10 detik
             (diukur 200 ms lalu diskalakan; yang membatasi di sini
              adalah biaya scrypt itu sendiri, bukan aturan apa pun)
 
@@ -765,7 +765,7 @@ export const lessons: LessonDraft[] = [
           dengan 5 percobaan / 15 menit per akun:
             5 tebakan / 10 detik, sisanya 429
         `,
-        { caption: 'Hash lambat memperlambat penyerang. Pembatasan laju yang menghentikannya.' },
+        { caption: 'Hash lambat memperlambat penyerang. Rate limiting yang menghentikannya.' },
       ),
       p(
         'Pembatasan harus dipasang di dua sumbu, sebab masing-masing menutup serangan yang berbeda.',
@@ -824,7 +824,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Dan ada saluran kebocoran yang tidak ditutup pembatasan laju sama sekali, yaitu pesan error yang membedakan email terdaftar dari yang tidak.',
+        'Dan ada saluran kebocoran yang tidak ditutup rate limiting sama sekali, yaitu pesan error yang membedakan email terdaftar dari yang tidak.',
       ),
       code(
         'text',
@@ -1022,7 +1022,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'base64url',
           meaning:
-            'Cara menuliskan data biner memakai huruf dan angka yang aman dipakai di URL. **Bukan enkripsi**, dan ini bagian yang paling sering disalahpahami. Siapa pun bisa membaca isi payload JWT hanya dengan menyalinnya ke pengurai mana pun.',
+            'Cara menuliskan data biner memakai huruf dan angka yang aman dipakai di URL. **Bukan enkripsi**, dan ini bagian yang paling sering disalahpahami. Siapa pun bisa membaca isi payload JWT hanya dengan menyalinnya ke parser mana pun.',
         },
         {
           term: 'claim',
@@ -1074,7 +1074,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perintah satu baris itu adalah seluruh pembuktiannya. Tidak ada kunci yang dibutuhkan, tidak ada perkakas khusus, dan hasilnya langsung terbaca sebagai JSON biasa. Kalau kamu pernah ragu apakah payload JWT benar-benar terbuka, jalankan perintah ini pada token milikmu sendiri dan keraguannya selesai.',
+        'Perintah satu baris itu adalah seluruh pembuktiannya. Tidak ada kunci yang dibutuhkan, tidak ada tool khusus, dan hasilnya langsung terbaca sebagai JSON biasa. Kalau kamu pernah ragu apakah payload JWT benar-benar terbuka, jalankan perintah ini pada token milikmu sendiri dan keraguannya selesai.',
       ),
       p(
         'Yang tetap terjaga adalah bagian ketiga. Cobalah mengubah bagian peran di payload menjadi nilai lain, kodekan ulang, lalu kirim tokennya ke server. Tanda tangannya tidak lagi cocok dengan isi yang baru, sehingga verifikasi gagal. Membaca bebas dan mengubah mustahil adalah dua sifat yang berbeda, dan JWT hanya menjanjikan yang kedua.',
@@ -1543,7 +1543,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan baris terakhir kolom pertama, yaitu ketiadaan sinyal selama dua puluh sembilan hari. Itulah yang sebenarnya diperbaiki rotasi. Tanpa rotasi, tidak ada satu pun peristiwa yang membedakan penyerang dari pengguna sah, sebab keduanya memakai token yang sama dengan cara yang sama.',
+        'Perhatikan baris terakhir kolom pertama, yaitu ketiadaan sinyal selama dua puluh sembilan hari. Itulah yang sebenarnya diperbaiki rotasi. Tanpa rotasi, tidak ada satu pun event yang membedakan penyerang dari pengguna sah, sebab keduanya memakai token yang sama dengan cara yang sama.',
       ),
       p(
         'Dengan rotasi, siapa pun yang bergerak lebih dulu akan membuat token pihak lain menjadi basi, dan kemunculan token basi itulah sinyalnya. Perhatikan sinyal ini muncul pada **hari kedua**, bukan hari ketiga puluh, dan ia muncul tanpa perlu satu pun aturan deteksi yang pintar.',
@@ -1651,7 +1651,7 @@ export const lessons: LessonDraft[] = [
         'Kolom `tokenBerlakuSejak` menyelesaikan masalah access token yang sudah terlanjur terbit. Verifikasi token membandingkan waktu penerbitannya dengan nilai kolom ini, lalu menolak token apa pun yang terbit lebih dulu. Pemeriksaannya memang satu pembacaan tambahan, tetapi hanya satu nilai per pengguna dan mudah disimpan di cache.',
       ),
       p(
-        'Parameter `alasan` dicatat bersama peristiwanya supaya jejaknya bisa dibaca ulang kemudian. Ketika seseorang bertanya kenapa ia tiba-tiba diminta login ulang, catatan yang menyebut penyebabnya adalah selisih antara jawaban pasti dan tebakan.',
+        'Parameter `alasan` dicatat bersama event-nya supaya jejaknya bisa dibaca ulang kemudian. Ketika seseorang bertanya kenapa ia tiba-tiba diminta login ulang, catatan yang menyebut penyebabnya adalah selisih antara jawaban pasti dan tebakan.',
       ),
       callout(
         'danger',
@@ -2954,7 +2954,7 @@ export const lessons: LessonDraft[] = [
         'Yang terjadi ketika batas itu tersentuh juga layak diketahui, supaya kamu mengenali pesannya. Database menjawab dengan kesalahan izin seperti `permission denied for table pesanan`, dan aplikasimu melihatnya sebagai kegagalan query biasa. Kalau pesan itu muncul di produksi tanpa ada perubahan skema yang direncanakan, itu bukan gangguan yang perlu dilonggarkan izinnya, melainkan sinyal yang perlu diselidiki.',
       ),
       p(
-        'Karena itu kesalahan izin database layak masuk ke daftar peristiwa yang dicatat di sub-bab 3.5. Aplikasi yang berjalan normal tidak pernah menyentuh batas yang memang tidak dibutuhkannya, sehingga setiap sentuhan pada batas itu berarti ada sesuatu yang berjalan di luar rancangan.',
+        'Karena itu kesalahan izin database layak masuk ke daftar event yang dicatat di sub-bab 3.5. Aplikasi yang berjalan normal tidak pernah menyentuh batas yang memang tidak dibutuhkannya, sehingga setiap sentuhan pada batas itu berarti ada sesuatu yang berjalan di luar rancangan.',
       ),
       p(
         'Blok `ALTER DEFAULT PRIVILEGES` menutup masalah yang biasanya baru muncul beberapa bulan kemudian. Tanpanya, tabel yang dibuat migrasi berikutnya tidak akan bisa diakses aplikasi, dan orang yang sedang terburu-buru memperbaikinya cenderung mengambil jalan pintas dengan memberikan hak pemilik. Baris ini mencegah situasi itu lahir.',

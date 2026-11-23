@@ -2,11 +2,17 @@ import type { Curriculum, Track } from '@/lib/curriculum/types';
 import { architectureDesign } from './architecture-design';
 import { backendBasic } from './backend-basic';
 import { backendIntermediate } from './backend-intermediate';
+import { analisisData } from './analisis-data';
+import { dataScienceDasar } from './data-science-dasar';
 import { deployment } from './deployment';
 import { frontendBasic } from './frontend-basic';
 import { frontendIntermediate } from './frontend-intermediate';
 import { keamananFullstack } from './keamanan-fullstack';
+import { machineLearning } from './machine-learning';
 import { promptEngineering } from './prompt-engineering';
+import { pythonDasar } from './python-dasar';
+import { pythonMahir } from './python-mahir';
+import { pythonMenengah } from './python-menengah';
 import { qaAutomation } from './qa-automation';
 import { qaBasic } from './qa-basic';
 import { spreadsheetDasar } from './spreadsheet-dasar';
@@ -41,10 +47,24 @@ export const tracks: Track[] = [
     description:
       'Mengolah data dengan Excel, Google Sheets, dan LibreOffice Calc sampai mahir, untuk siapa pun yang bekerja dengan angka, dari admin dan keuangan sampai tester dan developer. Dimulai dari apa yang tersimpan di sebuah sel dan cara menulis rumus, lalu rekap bersyarat, teks dan tanggal, lookup, menjaga data, dynamic array, sampai PivotTable dan laporan. Kamu tidak perlu bisa memprogram.',
   },
+  {
+    slug: 'data-science',
+    title: 'Data Science',
+    tagline: 'Dari data mentah sampai model machine learning',
+    description:
+      'Mengubah data menjadi jawaban dengan Python, dari memasang alat kerja dan menulis baris kode pertama, mengolah tabel dengan pandas, membersihkan dan menggambarkan data dengan jujur, sampai membangun dan menguji model machine learning dengan scikit-learn. Semua contoh dijalankan sungguhan pada data Kopi Pagi. Kamu tidak perlu bisa memprogram untuk memulainya.',
+  },
+  {
+    slug: 'python',
+    title: 'Python',
+    tagline: 'Dari baris kode pertama sampai program yang teruji',
+    description:
+      'Belajar bahasa Python dari nol sampai mahir, mengikuti dokumentasi resminya. Dimulai dari memasang Python dan menulis script pertama, lalu nilai, alur program, struktur data, dan fungsi, berlanjut ke modul, file, exception, dan class, sampai generator, decorator, type hints, testing dengan pytest, membuat package, dan concurrency. Semua contoh dijalankan sungguhan dengan Python 3.14. Kamu tidak perlu bisa memprogram untuk memulainya.',
+  },
 ];
 
 /**
- * The curriculum: 13 categories in 3 tracks, 68 chapters, 593 lessons.
+ * The curriculum: 19 categories in 5 tracks, 96 chapters, 753 lessons (753 written).
  *
  * Within a track, the array order IS the learning order — "previous/next" and the roadmap both
  * read it directly, so reordering here reorders that path. Categories of one track stay
@@ -66,4 +86,10 @@ export const curriculum: Curriculum = [
   qaAutomation,
   spreadsheetDasar,
   spreadsheetMahir,
+  dataScienceDasar,
+  analisisData,
+  machineLearning,
+  pythonDasar,
+  pythonMenengah,
+  pythonMahir,
 ];

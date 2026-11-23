@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { cheatsheets } from '@/content/cheatsheets';
 import { glossary } from '@/content/glossary';
@@ -34,12 +36,39 @@ function collectBlocks(): { block: Block; where: string }[] {
 }
 
 describe('bentuk kurikulum', () => {
-  it('punya tiga jalur yang berisi, Fullstack Developer, QA Engineer, lalu Spreadsheet', () => {
+  it('punya lima jalur yang berisi, Fullstack Developer, QA Engineer, Spreadsheet, Data Science, lalu Python', () => {
     expect(getTracks().map((track) => track.slug)).toEqual([
       'fullstack',
       'qa-engineer',
       'spreadsheet',
+      'data-science',
+      'python',
     ]);
+  });
+
+  it('jalur Data Science dimulai dari Python untuk Data, tidak menyambung dari Spreadsheet', () => {
+    const firstDataScience = allLessons.find((l) => l.category.track === 'data-science');
+    expect(firstDataScience?.category.slug).toBe('data-science-dasar');
+    expect(getNeighbours(firstDataScience?.key ?? '').previous).toBeUndefined();
+  });
+
+  it('jalur Python dimulai dari Python Dasar, tidak menyambung dari Data Science', () => {
+    const firstPython = allLessons.find((l) => l.category.track === 'python');
+    const lastDataScience = allLessons.filter((l) => l.category.track === 'data-science').at(-1);
+    expect(firstPython?.category.slug).toBe('python-dasar');
+    expect(getNeighbours(firstPython?.key ?? '').previous).toBeUndefined();
+    expect(getNeighbours(lastDataScience?.key ?? '').next).toBeUndefined();
+  });
+
+  it('jalur Python berurutan Dasar, Menengah, lalu Mahir, dan setiap kategori menyambung dari sebelumnya', () => {
+    const kategori = curriculum.filter((c) => c.track === 'python').map((c) => c.slug);
+    expect(kategori).toEqual(['python-dasar', 'python-menengah', 'python-mahir']);
+    const lastDasar = allLessons.filter((l) => l.category.slug === 'python-dasar').at(-1);
+    const firstMenengah = allLessons.find((l) => l.category.slug === 'python-menengah');
+    expect(getNeighbours(firstMenengah?.key ?? '').previous?.key).toBe(lastDasar?.key);
+    const lastMenengah = allLessons.filter((l) => l.category.slug === 'python-menengah').at(-1);
+    const firstMahir = allLessons.find((l) => l.category.slug === 'python-mahir');
+    expect(getNeighbours(firstMahir?.key ?? '').previous?.key).toBe(lastMenengah?.key);
   });
 
   it('jalur Fullstack Developer punya sembilan kategori', () => {
@@ -152,7 +181,11 @@ describe('aturan integritas (SRS §4)', () => {
     }
   });
 
-  it('4. setiap tautan internal di materi menunjuk rute yang ada', () => {
+  /**
+   * Download links (`/data/...`) are checked against the files in public/ as well: a typo there
+   * builds and renders fine, and only fails for the reader who clicks it.
+   */
+  it('4. setiap tautan internal di materi menunjuk rute atau file yang ada', () => {
     const internalLink = /\[[^\]]+\]\((\/[^)\s]+)\)/g;
 
     for (const { block, where } of collectBlocks()) {
@@ -161,11 +194,21 @@ describe('aturan integritas (SRS §4)', () => {
       if (block.kind === 'list') texts.push(...block.items);
       if (block.kind === 'callout') texts.push(...block.body);
       if (block.kind === 'table') texts.push(...block.head, ...block.rows.flat());
+      if (block.kind === 'steps') texts.push(...block.items.flatMap((s) => [s.title, s.body]));
+      if (block.kind === 'terms') texts.push(...block.items.flatMap((t) => [t.term, t.meaning]));
 
       for (const text of texts) {
         for (const match of text.matchAll(internalLink)) {
           const href = match[1];
-          if (href === undefined || !href.startsWith('/kelas/')) continue;
+          if (href === undefined) continue;
+          if (href.startsWith('/data/')) {
+            expect(
+              existsSync(join(process.cwd(), 'public', href)),
+              `tautan unduhan mati "${href}" di ${where}`,
+            ).toBe(true);
+            continue;
+          }
+          if (!href.startsWith('/kelas/')) continue;
           const parts = href.replace(/^\/kelas\//, '').split('/');
           expect(
             validLessonKeys.has(parts.join('/')) || validChapterKeys.has(parts.join('/')),
@@ -247,6 +290,73 @@ describe('aturan konten', () => {
     }
   });
 
+  /**
+   * Python treats indentation as syntax, so a stray indent turns a correct sample into an
+   * IndentationError for every reader who copies it. Found on 2026-11-03: two pandas samples were
+   * built as `kodeBaca + <template>` with different indentation, and `dedent` could only strip the
+   * smaller of the two, leaving the second half six spaces deep.
+   *
+   * Vitest cannot run Python, so this checks the one property that broke: a logical line may only
+   * be deeper than the previous one when that line opened a block with `:` or continued with `\`.
+   * Lines inside brackets are continuations and are skipped. plans/jalur-data-science/alat/
+   * cek-python.py runs the full `ast.parse` check during writing.
+   */
+  it('blok kode Python tidak punya indentasi yang tidak terduga', () => {
+    function delta(baris: string): number {
+      let n = 0;
+      let kutip: string | null = null;
+      for (const c of baris) {
+        if (kutip) {
+          if (c === kutip) kutip = null;
+        } else if (c === '"' || c === "'") kutip = c;
+        else if (c === '#') break;
+        else if ('([{'.includes(c)) n += 1;
+        else if (')]}'.includes(c)) n -= 1;
+      }
+      return n;
+    }
+    function tanpaKomentar(baris: string): string {
+      let kutip: string | null = null;
+      for (let i = 0; i < baris.length; i += 1) {
+        const c = baris[i];
+        if (kutip) {
+          if (c === kutip) kutip = null;
+        } else if (c === '"' || c === "'") kutip = c ?? null;
+        else if (c === '#') return baris.slice(0, i);
+      }
+      return baris;
+    }
+    function indentasiTakTerduga(kode: string): string | null {
+      let kedalaman = 0;
+      let indenSebelum = 0;
+      let bolehMasuk = false;
+      let indenLogis = 0;
+      for (const baris of kode.split('\n')) {
+        if (tanpaKomentar(baris).trim() === '') continue;
+        const inden = baris.length - baris.trimStart().length;
+        if (kedalaman === 0) {
+          if (inden > indenSebelum && !bolehMasuk) return baris;
+          indenLogis = inden;
+        }
+        kedalaman = Math.max(0, kedalaman + delta(baris));
+        if (kedalaman === 0) {
+          const akhir = tanpaKomentar(baris).trimEnd();
+          bolehMasuk = akhir.endsWith(':') || akhir.endsWith('\\');
+          indenSebelum = indenLogis;
+        }
+      }
+      return null;
+    }
+
+    const temuan: string[] = [];
+    for (const { block, where } of collectBlocks()) {
+      if (block.kind !== 'code' || block.lang !== 'python') continue;
+      const baris = indentasiTakTerduga(block.code);
+      if (baris !== null) temuan.push(`${where} · ${baris.trim()}`);
+    }
+    expect(temuan, temuan.join('\n')).toEqual([]);
+  });
+
   it('sub-bab berstatus outline selalu punya minimal satu poin garis besar', () => {
     for (const location of allLessons) {
       if (location.lesson.status !== 'outline') continue;
@@ -304,6 +414,65 @@ describe('aturan konten', () => {
           `heading "${block.text}" di ${location.key} menghasilkan id kosong`,
         ).toBeGreaterThan(0);
       }
+    }
+  });
+
+  /**
+   * Lessons number their main sections "1. ...", "2. ...", and the text refers back to them as
+   * "bagian 3". Found on 2026-11-03: Python untuk Data lesson 4.5 had two sections numbered 5,
+   * added in separate edits, which no other check could see.
+   */
+  it('bagian bernomor di setiap sub-bab berurutan dari 1 tanpa ganda', () => {
+    for (const location of allLessons) {
+      if (location.lesson.status !== 'written') continue;
+
+      const numbers = location.lesson.blocks.flatMap((block) => {
+        if (block.kind !== 'heading' || block.level !== 2) return [];
+        const match = /^(\d+)\. /.exec(block.text);
+        return match ? [Number(match[1])] : [];
+      });
+      expect(numbers, `nomor bagian di ${location.key}`).toEqual(
+        numbers.map((_, index) => index + 1),
+      );
+    }
+  });
+
+  /**
+   * Image blocks (ADR-0011). The width and height are read from the PNG header and must equal what
+   * the lesson declares, because they are what the browser uses to reserve the box before the file
+   * arrives. A mismatch would distort the chart or shift the layout, and no other check sees it.
+   * The count floor keeps the test from passing because there is nothing to check.
+   */
+  it('setiap blok image menunjuk PNG lokal yang ada, dengan ukuran sama dengan file-nya', () => {
+    let banyak = 0;
+    for (const { block, where } of collectBlocks()) {
+      if (block.kind !== 'image') continue;
+      banyak += 1;
+      expect(block.src, `${where}: src gambar harus PNG lokal di /images/`).toMatch(
+        /^\/images\/[a-z0-9/-]+\.png$/,
+      );
+      const isi = readFileSync(join(process.cwd(), 'public', block.src));
+      expect(isi.subarray(1, 4).toString('latin1'), `${where}: ${block.src} bukan PNG`).toBe('PNG');
+      expect(
+        [isi.readUInt32BE(16), isi.readUInt32BE(20)],
+        `${where}: ukuran ${block.src} tidak sama dengan width dan height di materi`,
+      ).toEqual([block.width, block.height]);
+    }
+    // 2026-11-04: 33 grafik di Bab 3 Visualisasi, lalu 5 di Bab 4, lalu 4 di Machine Learning Bab 1 dan 3 di Bab 2.
+    // 2026-11-05: 2 grafik di Machine Learning Bab 3, lalu 4 di Bab 4.
+    // Turun berarti grafik hilang.
+    expect(banyak).toBeGreaterThanOrEqual(51);
+  });
+
+  /** A chart's alt text must say what the chart shows, not merely that it is a chart. */
+  it('setiap blok image punya teks alternatif yang menjelaskan isi grafiknya', () => {
+    for (const { block, where } of collectBlocks()) {
+      if (block.kind !== 'image') continue;
+      expect(
+        block.alt.trim().length,
+        `${where}: alt ${block.src} terlalu pendek`,
+      ).toBeGreaterThanOrEqual(60);
+      expect(block.alt, `${where}: alt ${block.src} sama dengan caption`).not.toBe(block.caption);
     }
   });
 
@@ -396,6 +565,42 @@ describe('istilah & rujukan resmi (ADR-0006)', () => {
         expect(
           allowedHosts.has(url.hostname),
           `${where}: host "${url.hostname}" bukan dokumentasi resmi yang diizinkan — tambahkan ke OFFICIAL_DOC_HOSTS kalau memang resmi`,
+        ).toBe(true);
+      }
+    }
+  });
+
+  /**
+   * Two allowed hosts are far broader than the reason they were allowed. pypi.org serves a page
+   * for every package ever uploaded, typosquats included (Python untuk Data lesson 1.2 installs
+   * `panda` by mistake to show exactly that), and research.google.com is all of Google Research,
+   * allowed for one Colab FAQ. On these hosts only the listed pages may be cited.
+   */
+  it('host yang diizinkan untuk halaman tertentu hanya dipakai untuk halaman itu', () => {
+    const allowedPages: Record<string, readonly string[]> = {
+      'pypi.org': [
+        'https://pypi.org/project/numpy/',
+        'https://pypi.org/project/pandas/',
+        'https://pypi.org/project/matplotlib/',
+        'https://pypi.org/project/scikit-learn/',
+        'https://pypi.org/project/scipy/',
+        'https://pypi.org/project/jupyterlab/',
+        // Python Menengah 1.4 installs exactly this release from PyPI (planning.md K15).
+        'https://pypi.org/project/pytest/9.2.0/',
+        // Python Mahir 3.2 installs exactly this release from PyPI (planning.md K3, K19).
+        'https://pypi.org/project/mypy/2.4.1/',
+      ],
+      'research.google.com': ['https://research.google.com/colaboratory/faq.html'],
+    };
+
+    for (const { block, where } of collectBlocks()) {
+      if (block.kind !== 'references') continue;
+      for (const item of block.items) {
+        const pages = allowedPages[new URL(item.href).hostname];
+        if (pages === undefined) continue;
+        expect(
+          pages.some((page) => item.href.startsWith(page)),
+          `${where}: "${item.href}" bukan halaman yang diizinkan untuk host ini`,
         ).toBe(true);
       }
     }
@@ -503,6 +708,34 @@ describe('istilah & rujukan resmi (ADR-0006)', () => {
       'spreadsheet-mahir/mengelola-data',
       'spreadsheet-mahir/dynamic-array',
       'spreadsheet-mahir/pivot-grafik-laporan',
+      'data-science-dasar/memulai-data-science',
+      'data-science-dasar/dasar-python',
+      'data-science-dasar/numpy',
+      'data-science-dasar/pandas-dasar',
+      'analisis-data/membersihkan-data',
+      'analisis-data/mengolah-data',
+      'analisis-data/visualisasi',
+      'analisis-data/statistika-eda',
+      'machine-learning/konsep-ml',
+      'machine-learning/klasifikasi',
+      'machine-learning/workflow-ml',
+      'machine-learning/ml-lanjutan',
+      'python-dasar/memulai-python',
+      'python-dasar/nilai-dan-tipe',
+      'python-dasar/alur-program',
+      'python-dasar/struktur-data',
+      'python-dasar/fungsi',
+      'python-menengah/modul-dan-lingkungan',
+      'python-menengah/exception',
+      'python-menengah/file-dan-data',
+      'python-menengah/class-dan-objek',
+      'python-menengah/alat-sehari-hari',
+      'python-mahir/iterator-dan-generator',
+      'python-mahir/decorator-dan-context-manager',
+      'python-mahir/type-hints',
+      'python-mahir/testing-pytest',
+      'python-mahir/membuat-package',
+      'python-mahir/concurrency-dan-performa',
     ];
 
     const denganTerms = lessonsWithBlock('terms');
@@ -563,7 +796,35 @@ describe('istilah & rujukan resmi (ADR-0006)', () => {
     // 2026-10-20: Spreadsheet Mahir Bab 2 Mengelola dan Menjaga Data — 6 sub-bab. Kumulatif 580.
     // 2026-10-20: Spreadsheet Mahir Bab 3 Dynamic Array dan Rumus Modern — 6 sub-bab. Kumulatif 586.
     // 2026-10-20: Spreadsheet Mahir Bab 4 PivotTable, Grafik, dan Laporan — 7 sub-bab. Kumulatif 593.
-    expect(lessonsWithBlock('references').size).toBeGreaterThanOrEqual(593);
+    // 2026-11-03: jalur Data Science, Python untuk Data Bab 1 Memulai Data Science — 5 sub-bab. Kumulatif 598.
+    // 2026-11-03: Python untuk Data Bab 2 Dasar Python untuk Data — 8 sub-bab. Kumulatif 606.
+    // 2026-11-03: Python untuk Data Bab 3 NumPy — 6 sub-bab. Kumulatif 612.
+    // 2026-11-03: Python untuk Data Bab 4 pandas Dasar — 6 sub-bab. Kumulatif 618.
+    // 2026-11-03: Analisis dan Visualisasi Data Bab 1 Membersihkan Data — 7 sub-bab. Kumulatif 625.
+    // 2026-11-04: Analisis dan Visualisasi Data Bab 2 Mengolah dan Menggabung Data — 7 sub-bab. Kumulatif 632.
+    // 2026-11-04: Analisis dan Visualisasi Data Bab 3 Visualisasi dengan matplotlib — 7 sub-bab. Kumulatif 639.
+    // 2026-11-04: Analisis dan Visualisasi Data Bab 4 Statistika dan EDA — 6 sub-bab. Kumulatif 645.
+    // 2026-11-04: Machine Learning Bab 1 Konsep dan Model Pertama — 6 sub-bab. Kumulatif 651.
+    // 2026-11-05: Machine Learning Bab 2 Klasifikasi — 6 sub-bab. Kumulatif 657.
+    // 2026-11-05: Machine Learning Bab 3 Workflow yang Jujur — 6 sub-bab. Kumulatif 663.
+    // 2026-11-05: Machine Learning Bab 4 Model Lanjutan dan Proyek Akhir — 6 sub-bab. Kumulatif 669.
+    // 2026-11-20: jalur Python, Python Dasar Bab 1 Memulai Python — 5 sub-bab. Kumulatif 674.
+    // 2026-11-20: Python Dasar Bab 2 Nilai dan Tipe Data — 6 sub-bab. Kumulatif 680.
+    // 2026-11-20: Python Dasar Bab 3 Mengatur Alur Program — 6 sub-bab. Kumulatif 686.
+    // 2026-11-20: Python Dasar Bab 4 Struktur Data — 6 sub-bab. Kumulatif 692.
+    // 2026-11-20: Python Dasar Bab 5 Fungsi — 6 sub-bab. Kumulatif 698.
+    // 2026-11-20: Python Menengah Bab 1 Modul, Package, dan Lingkungan — 5 sub-bab. Kumulatif 703.
+    // 2026-11-21: Python Menengah Bab 2 Exception — 5 sub-bab. Kumulatif 708.
+    // 2026-11-21: Python Menengah Bab 3 File dan Format Data — 6 sub-bab. Kumulatif 714.
+    // 2026-11-21: Python Menengah Bab 4 Class dan Objek — 6 sub-bab. Kumulatif 720.
+    // 2026-11-21: Python Menengah Bab 5 Alat Kerja Sehari-hari — 4 sub-bab. Kumulatif 724.
+    // 2026-11-21: Python Mahir Bab 1 Iterator dan Generator — 4 sub-bab. Kumulatif 728.
+    // 2026-11-21: Python Mahir Bab 2 Decorator dan Context Manager — 5 sub-bab. Kumulatif 733.
+    // 2026-11-21: Python Mahir Bab 3 Type Hints dan mypy — 5 sub-bab. Kumulatif 738.
+    // 2026-11-21: Python Mahir Bab 4 Testing dengan pytest — 5 sub-bab. Kumulatif 743.
+    // 2026-11-21: Python Mahir Bab 5 Membuat Package — 5 sub-bab. Kumulatif 748.
+    // 2026-11-21: Python Mahir Bab 6 Concurrency dan Performa — 5 sub-bab. Kumulatif 753.
+    expect(lessonsWithBlock('references').size).toBeGreaterThanOrEqual(753);
   });
 
   /**
@@ -589,6 +850,12 @@ describe('istilah & rujukan resmi (ADR-0006)', () => {
     { slug: 'qa-automation', jumlah: 42 },
     { slug: 'spreadsheet-dasar', jumlah: 26 },
     { slug: 'spreadsheet-mahir', jumlah: 25 },
+    { slug: 'data-science-dasar', jumlah: 25 },
+    { slug: 'analisis-data', jumlah: 27 },
+    { slug: 'machine-learning', jumlah: 24 },
+    { slug: 'python-dasar', jumlah: 29 },
+    { slug: 'python-menengah', jumlah: 26 },
+    { slug: 'python-mahir', jumlah: 29 },
   ] as const;
 
   for (const { slug, jumlah } of kategoriTuntas) {
@@ -773,15 +1040,46 @@ describe('istilah yang sudah diputuskan (plans/sapuan-istilah-menyeluruh)', () =
       [/\bpapan klip/i, 'clipboard'],
       // "nama sandi" is a codename, the one sense of sandi that is not a password.
       [/(?<!nama )\bsandi(nya)?\b/i, 'password'],
+      // Third sweep, 2026-11-11 (plans/sapuan-istilah-ketiga): agent nouns and rare phrases that
+      // hide a standard English term. Words that also have an everyday sense (peristiwa, janji,
+      // wadah, pekerja, simpul, bendera, bingkai) were replaced by hand and are not enforced here.
+      [/\butas(nya)?\b/i, 'thread'],
+      [/\bpenangan(nya|mu)?\b/i, 'handler'],
+      [/\bpustaka(nya)?\b/i, 'library'],
+      [/\bkueri(nya)?\b/i, 'query'],
+      [/\bpembungkus(nya)?\b/i, 'wrapper'],
+      [/\bpengurai(nya)?\b/i, 'parser'],
+      [/\bpenjadwal(nya)?\b/i, 'scheduler'],
+      [/\bpemformat\b/i, 'formatter'],
+      [/\bpemancar\b/i, 'emitter'],
+      [/\bpendengar(nya)?\b/i, 'listener'],
+      [/(?<!kotak )\bperkakas\b/i, 'tool'],
+      [/\bpembatasan laju/i, 'rate limiting'],
+      [/\bbatas laju/i, 'rate limit'],
+      [/\bkunci idempotensi/i, 'idempotency key'],
+      [/\btitik kegagalan tunggal/i, 'single point of failure'],
+      [/\btoken penyegar/i, 'refresh token'],
+      [/\bkumpulan koneksi/i, 'connection pool'],
+      [/\bkunci (utama|primer)\b/i, 'primary key'],
+      [/\bpemeriksa kesehatan/i, 'health check'],
+      [/\btabel pelangi/i, 'rainbow table'],
+      [/\bpemutar berputar/i, 'spinner'],
+      [/\bpelacak isu/i, 'issue tracker'],
     ];
     // "Dibaca "god objek", artinya objek dewa" teaches the phrase without bold, so a multi-word
     // phrase right after such an introduction is a gloss, not vocabulary.
     const taughtBefore = /(terjemah\w*|artinya|padanan\w*)\W{0,3}$/i;
+    // Compiled once, not once per text: building 26 RegExp objects for each of thousands of texts
+    // was most of this test's time, which had crept up to 84% of the 5 s default (2026-11-21).
+    // matchAll copies the regex, so reusing these never carries lastIndex from one text to the next.
+    const compiled = decided.map(
+      ([pattern, use]) => [new RegExp(pattern.source, 'gi'), use] as const,
+    );
     const found: string[] = [];
     for (const { text, where } of readerProse()) {
       const prose = withoutTaughtGlosses(text);
-      for (const [pattern, use] of decided) {
-        for (const match of prose.matchAll(new RegExp(pattern.source, 'gi'))) {
+      for (const [pattern, use] of compiled) {
+        for (const match of prose.matchAll(pattern)) {
           const before = prose.slice(Math.max(0, match.index - 20), match.index);
           if (match[0].includes(' ') && taughtBefore.test(before)) continue;
           const around = prose.slice(Math.max(0, match.index - 40), match.index + 50).trim();
@@ -793,11 +1091,84 @@ describe('istilah yang sudah diputuskan (plans/sapuan-istilah-menyeluruh)', () =
   });
 });
 
+describe('istilah praktisi data science (K27, plans/jalur-data-science)', () => {
+  it('jalur Data Science memakai istilah praktisi, bukan terjemahan buatan penulis', () => {
+    // Decided with the user on 2026-11-05 after "kumis" for a boxplot whisker left a beginner
+    // lost. Only this track is checked: a word such as "ambang" is ordinary Indonesian elsewhere.
+    // Glossary aliases keep the old Indonesian names on purpose, so search still finds them.
+    const track = new Set(['data-science-dasar', 'analisis-data', 'machine-learning']);
+    const sheets = new Set(
+      cheatsheets.filter((s) => s.group === 'Data Science').map((s) => `cheatsheet/${s.slug}`),
+    );
+    const texts = readerProse().filter(
+      ({ where }) => track.has(where.split('/')[0] ?? '') || sheets.has(where),
+    );
+    const add = (where: string, ...items: (string | undefined)[]) => {
+      for (const text of items) if (text) texts.push({ text, where });
+    };
+    // Sources the shared collector does not read: chart alt text, chapter quizzes and practice.
+    for (const { block, where } of collectBlocks()) {
+      if (block.kind === 'image' && track.has(where.split('/')[0] ?? '')) {
+        add(where, block.alt, block.caption);
+      }
+    }
+    for (const category of curriculum) {
+      if (!track.has(category.slug)) continue;
+      for (const chapter of category.chapters) {
+        const where = `${category.slug}/${chapter.slug}`;
+        for (const q of chapter.quiz ?? []) add(where, q.question, ...q.options, q.explanation);
+        add(where, ...(chapter.practice?.items ?? []));
+      }
+    }
+    for (const entry of glossary) {
+      if (track.has(entry.category)) add(`glosarium/${entry.term}`, entry.term, entry.definition);
+    }
+
+    const decided: [RegExp, string][] = [
+      [/\bkumis/i, 'whisker'],
+      [/\bpotret(nya)?\b/i, 'snapshot'],
+      [/\btanggal potong/i, 'cut-off date'],
+      [/\bjendela label/i, 'label window'],
+      [/\bsisa kesalahan/i, 'residual'],
+      [/\bnaik turun biasa/i, 'noise'],
+      [/\bkolom pembanding/i, 'reference category'],
+      [/\btemuan terbuka/i, 'open question'],
+      [/\bkebocoran/i, 'data leakage'],
+      [/\bpencilan/i, 'outlier'],
+      [/\bsimpangan baku/i, 'standard deviation'],
+      [/\bjarak antar ?kuartil/i, 'IQR'],
+      // In this track "selang" only ever meant a confidence interval.
+      [/\bselang(nya)?\b/i, 'confidence interval'],
+      [/\bskor[ -]z\b/i, 'z-score'],
+      [/\bambang(nya)?\b/i, 'threshold'],
+      [/\buji permutasi/i, 'permutation test'],
+      [/\brata-rata bergerak/i, 'moving average'],
+      [/\bvariabel ketiga/i, 'confounder'],
+      // "data latihan" in the NumPy chapter is practice data, not a training set.
+      [/\b(data|kesalahan|akurasi) (latih|uji)(nya)?\b/i, 'training set / test set / ... error'],
+      [/\bpohon keputusan/i, 'decision tree'],
+      [/\bkelas positif/i, 'positive class'],
+      [/\bmodel pembanding/i, 'baseline'],
+    ];
+    const found: string[] = [];
+    for (const { text, where } of texts) {
+      const prose = withoutTaughtGlosses(text);
+      for (const [pattern, use] of decided) {
+        for (const match of prose.matchAll(new RegExp(pattern.source, 'gi'))) {
+          const around = prose.slice(Math.max(0, match.index - 40), match.index + 50).trim();
+          found.push(`${where} · "${match[0]}" -> ${use} · …${around}…`);
+        }
+      }
+    }
+    expect(found, `${found.length} temuan:\n${found.slice(0, 40).join('\n')}`).toEqual([]);
+  });
+});
+
 describe('ukuran kurikulum yang dijanjikan dokumen', () => {
-  it('68 bab dan 593 sub-bab', () => {
+  it('96 bab dan 753 sub-bab', () => {
     const chapters = curriculum.reduce((total, category) => total + category.chapters.length, 0);
-    expect(chapters).toBe(68);
-    expect(allLessons.length).toBe(593);
+    expect(chapters).toBe(96);
+    expect(allLessons.length).toBe(753);
   });
 
   /**
@@ -860,8 +1231,51 @@ describe('ukuran kurikulum yang dijanjikan dokumen', () => {
     // 2026-10-20: Spreadsheet Mahir Bab 2 Mengelola dan Menjaga Data — 6 sub-bab. Total 580.
     // 2026-10-20: Spreadsheet Mahir Bab 3 Dynamic Array dan Rumus Modern — 6 sub-bab. Total 586.
     // 2026-10-20: Spreadsheet Mahir Bab 4 PivotTable, Grafik, dan Laporan — 7 sub-bab. Total 593.
+    // 2026-11-03: Python untuk Data Bab 1 Memulai Data Science — 5 sub-bab. Total 598.
+    // 2026-11-03: Python untuk Data Bab 2 Dasar Python untuk Data — 8 sub-bab. Total 606.
+    // 2026-11-03: Python untuk Data Bab 3 NumPy — 6 sub-bab. Total 612.
+    // 2026-11-03: Python untuk Data Bab 4 pandas Dasar — 6 sub-bab. Total 618.
+    // 2026-11-03: Analisis dan Visualisasi Data Bab 1 Membersihkan Data — 7 sub-bab. Total 625.
+    // 2026-11-04: Analisis dan Visualisasi Data Bab 2 Mengolah dan Menggabung Data — 7 sub-bab. Total 632.
+    // 2026-11-04: Analisis dan Visualisasi Data Bab 3 Visualisasi dengan matplotlib — 7 sub-bab. Total 639.
+    // 2026-11-04: Analisis dan Visualisasi Data sub-bab 4.1 Pusat dan Sebaran. Total 640.
+    // 2026-11-04: Analisis dan Visualisasi Data sub-bab 4.2 Distribusi dan Pencilan. Total 641.
+    // 2026-11-04: Analisis dan Visualisasi Data sub-bab 4.3 Korelasi. Total 642.
+    // 2026-11-04: Analisis dan Visualisasi Data sub-bab 4.4 Sampel dan Ketidakpastian. Total 643.
+    // 2026-11-04: Analisis dan Visualisasi Data sub-bab 4.5 Uji Hipotesis. Total 644.
+    // 2026-11-04: Analisis dan Visualisasi Data sub-bab 4.6 EDA dari Awal sampai Akhir. Kategori 2 selesai. Total 645.
+    // 2026-11-04: Machine Learning sub-bab 1.1 Apa itu Machine Learning. Total 646.
+    // 2026-11-04: Machine Learning sub-bab 1.2 Fitur dan Target. Total 647.
+    // 2026-11-04: Machine Learning sub-bab 1.3 Data Latih dan Data Uji. Total 648.
+    // 2026-11-04: Machine Learning sub-bab 1.4 Regresi Linear. Total 649.
+    // 2026-11-04: Machine Learning sub-bab 1.5 Mengukur Kesalahan Regresi. Total 650.
+    // 2026-11-04: Machine Learning sub-bab 1.6 Overfitting dan Underfitting. Bab 1 selesai. Total 651.
+    // 2026-11-04: Machine Learning sub-bab 2.1 Merumuskan Churn. Total 652.
+    // 2026-11-05: Machine Learning sub-bab 2.2 Regresi Logistik. Total 653.
+    // 2026-11-05: Machine Learning sub-bab 2.3 Akurasi yang Menipu. Total 654.
+    // 2026-11-05: Machine Learning sub-bab 2.4 Precision, Recall, dan Ambang. Total 655.
+    // 2026-11-05: Machine Learning sub-bab 2.5 Kurva ROC dan AUC. Total 656.
+    // 2026-11-05: Machine Learning sub-bab 2.6 Pohon Keputusan untuk Klasifikasi. Bab 2 selesai. Total 657.
+    // 2026-11-05: Machine Learning Bab 3 Workflow yang Jujur, sub-bab 3.1 sampai 3.6. Total 663.
+    // 2026-11-05: Machine Learning Bab 4 Model Lanjutan dan Proyek Akhir, 4.1 sampai 4.6. Total 669.
+    // 2026-11-20: jalur Python, Python Dasar Bab 1 Memulai Python, 1.1 sampai 1.5. Total 674.
+    // 2026-11-20: Python Dasar Bab 2 Nilai dan Tipe Data, 2.1 sampai 2.6. Total 680.
+    // 2026-11-20: Python Dasar Bab 3 Mengatur Alur Program, 3.1 sampai 3.6. Total 686.
+    // 2026-11-20: Python Dasar Bab 4 Struktur Data, 4.1 sampai 4.6. Total 692.
+    // 2026-11-20: Python Dasar Bab 5 Fungsi, 5.1 sampai 5.6. Python Dasar tuntas. Total 698.
+    // 2026-11-20: Python Menengah Bab 1 Modul, Package, dan Lingkungan, 1.1 sampai 1.5. Total 703.
+    // 2026-11-21: Python Menengah Bab 2 Exception, 2.1 sampai 2.5. Total 708.
+    // 2026-11-21: Python Menengah Bab 3 File dan Format Data, 3.1 sampai 3.6. Total 714.
+    // 2026-11-21: Python Menengah Bab 4 Class dan Objek, 4.1 sampai 4.6. Total 720.
+    // 2026-11-21: Python Menengah Bab 5 Alat Kerja Sehari-hari, 5.1 sampai 5.4. Python Menengah tuntas. Total 724.
+    // 2026-11-21: Python Mahir Bab 1 Iterator dan Generator, 1.1 sampai 1.4. Total 728.
+    // 2026-11-21: Python Mahir Bab 2 Decorator dan Context Manager, 2.1 sampai 2.5. Total 733.
+    // 2026-11-21: Python Mahir Bab 3 Type Hints dan mypy, 3.1 sampai 3.5. Total 738.
+    // 2026-11-21: Python Mahir Bab 4 Testing dengan pytest, 4.1 sampai 4.5. Total 743.
+    // 2026-11-21: Python Mahir Bab 5 Membuat Package, 5.1 sampai 5.5. Total 748.
+    // 2026-11-21: Python Mahir Bab 6 Concurrency dan Performa, 6.1 sampai 6.5. Python Mahir tuntas. Total 753.
     // Angka ini tidak boleh turun — penurunan berarti materi hilang.
-    expect(written).toBe(593);
+    expect(written).toBe(753);
   });
 });
 

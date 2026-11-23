@@ -268,7 +268,7 @@ export const lessons: LessonDraft[] = [
 
           "Jelaskan langkahmu, lalu beri jawabannya."
           -> penalaran dan jawaban tercampur dalam satu aliran teks
-          -> pengurai harus menebak di mana jawabannya mulai
+          -> parser harus menebak di mana jawabannya mulai
 
         Bentuk yang bisa diurai:
 
@@ -288,7 +288,7 @@ export const lessons: LessonDraft[] = [
             'Penalaran yang tidak bisa dipisahkan dari jawaban akan ikut masuk ke basis data atau ke layar pengguna.',
         },
       ),
-      p('Kenapa pemisahan itu penting bisa dilihat dari hasil pengurai yang sudah diukur.'),
+      p('Kenapa pemisahan itu penting bisa dilihat dari hasil parser yang sudah diukur.'),
       code(
         'text',
         `
@@ -416,7 +416,7 @@ export const lessons: LessonDraft[] = [
         `
         KEGAGALAN KEEMPAT: penalaran bocor ke pengguna.
 
-        Bila pengurai mengambil SELURUH keluaran alih-alih isi
+        Bila parser mengambil SELURUH keluaran alih-alih isi
         <jawaban>, penalarannya ikut tampil.
 
         Akibatnya bukan hanya buruk dipandang:
@@ -426,7 +426,7 @@ export const lessons: LessonDraft[] = [
             daripada yang dirancang antarmukanya
 
         Diuji, ekstraksi blok menaikkan kelulusan dari 1 menjadi 3
-        dari 8. Sisanya masalah ISI, bukan masalah pengurai.
+        dari 8. Sisanya masalah ISI, bukan masalah parser.
         `,
       ),
 
@@ -775,7 +775,7 @@ export const lessons: LessonDraft[] = [
 
           3 dari 8 lulus.
 
-        Lima sisanya BUKAN masalah pengurai melainkan masalah ISI,
+        Lima sisanya BUKAN masalah parser melainkan masalah ISI,
         dan masing-masing menuntut perbaikan yang berbeda.
         `,
       ),
@@ -790,7 +790,7 @@ export const lessons: LessonDraft[] = [
         1. koma di akhir, kutip tunggal
            -> JSON tidak sah menurut spesifikasi
            Perbaikan: sebutkan "JSON yang sah menurut RFC 8259",
-           dan bila tetap sering terjadi, pakai pengurai yang lebih
+           dan bila tetap sering terjadi, pakai parser yang lebih
            longgar SEBAGAI JALAN MUNDUR, bukan sebagai jalan utama.
 
         2. nilai enum di luar daftar
@@ -917,7 +917,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Perlu dinyatakan bahwa **tidak ada pemanggilan model** dalam penyusunan sub-bab ini. Seluruh delapan bentuk keluaran ditulis tangan sebagai contoh yang lazim ditemui, lalu diurai sungguhan dengan zod 4.4.3 pada Node 26.5.0. Yang diukur adalah perilaku PENGURAINYA, dan itu justru bagian yang berada di bawah kendalimu sepenuhnya.',
+        'Perlu dinyatakan bahwa **tidak ada pemanggilan model** dalam penyusunan sub-bab ini. Seluruh delapan bentuk keluaran ditulis tangan sebagai contoh yang lazim ditemui, lalu diurai sungguhan dengan zod 4.4.3 pada Node 26.5.0. Yang diukur adalah perilaku PARSER-NYA, dan itu justru bagian yang berada di bawah kendalimu sepenuhnya.',
       ),
       references(
         {
@@ -1041,7 +1041,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Yang membuat pola ini bekerja adalah langkah kedua berjalan tanpa membawa penalaran yang menghasilkan draf. Peninjau yang tidak tahu alasan di balik sebuah pilihan akan menilai hasilnya apa adanya, sedangkan peninjau yang baru saja menulisnya cenderung membenarkan pilihannya sendiri.',
+        'Yang membuat pola ini bekerja adalah langkah kedua berjalan tanpa membawa penalaran yang menghasilkan draf. Reviewer yang tidak tahu alasan di balik sebuah pilihan akan menilai hasilnya apa adanya, sedangkan reviewer yang baru saja menulisnya cenderung membenarkan pilihannya sendiri.',
       ),
       code(
         'text',
@@ -1065,10 +1065,10 @@ export const lessons: LessonDraft[] = [
         tulis LULUS SEMUA. Jangan mengusulkan perbaikan gaya
         di luar keempat kriteria itu.
         `,
-        { caption: 'Kalimat terakhir mencegah peninjau melebar menjadi penulis ulang.' },
+        { caption: 'Kalimat terakhir mencegah reviewer melebar menjadi penulis ulang.' },
       ),
       p(
-        'Kalimat terakhir menutup masalah yang sudah disinggung di sub-bab 1.8, yaitu peninjau yang diminta mencari kekurangan akan selalu menemukan kekurangan. Membatasinya pada kriteria tertulis mengubah tinjauan dari opini menjadi pemeriksaan.',
+        'Kalimat terakhir menutup masalah yang sudah disinggung di sub-bab 1.8, yaitu reviewer yang diminta mencari kekurangan akan selalu menemukan kekurangan. Membatasinya pada kriteria tertulis mengubah tinjauan dari opini menjadi pemeriksaan.',
       ),
 
       h2('Kapan rantai tidak diperlukan'),
@@ -1119,7 +1119,7 @@ export const lessons: LessonDraft[] = [
       ul(
         'Tanda perlu dipecah adalah sebagian tugas dikerjakan baik dan sisanya asal, atau perbaikan satu bagian merusak bagian lain.',
         'Pola rantai yang paling sering terbukti adalah draf, tinjau terhadap kriteria, lalu perbaiki.',
-        'Peninjau bekerja lebih baik ketika ia tidak membawa penalaran yang menghasilkan drafnya.',
+        'Reviewer bekerja lebih baik ketika ia tidak membawa penalaran yang menghasilkan drafnya.',
         'Model terbaru sudah menangani penalaran bertahap di dalam, sehingga alasan memakai rantai bergeser ke kendali dan pengamatan.',
         'Memisahkan langkah juga memungkinkan izin yang berbeda per langkah.',
         'Mulai dari satu prompt, dan pecah hanya bagian yang terbukti gagal.',
@@ -2231,10 +2231,10 @@ export const lessons: LessonDraft[] = [
 
         Diuji di bab Desain API pada mekanisme yang setara:
           POST dua kali dengan body identik -> 201, 201 -> DUA data
-          dengan kunci idempotensi, lima permintaan bersamaan
+          dengan idempotency key, lima permintaan bersamaan
             -> 201, 201, 201, 201, 201, dan SATU pembayaran lahir
 
-        Alat yang mengubah keadaan harus menerima kunci idempotensi,
+        Alat yang mengubah keadaan harus menerima idempotency key,
         atau menjadi idempoten dengan cara lain.
         `,
       ),
@@ -2272,7 +2272,7 @@ export const lessons: LessonDraft[] = [
             'Diuji, instruksi di dalam dokumen terbaca sebagai instruksi. Batasi alat yang boleh dipanggil',
           ],
           [
-            'Membuat alat yang mengubah keadaan tanpa kunci idempotensi',
+            'Membuat alat yang mengubah keadaan tanpa idempotency key',
             'Kan dipanggil sekali',
             'Diuji, dua pemanggilan identik melahirkan dua data. Pemanggilan bisa diulang karena batas waktu',
           ],
@@ -3165,7 +3165,7 @@ export const lessons: LessonDraft[] = [
             'Diuji, lima keluaran contoh menghasilkan 6/6 sampai 3/6. Satu contoh tidak membuktikan apa pun',
           ],
           [
-            'Memperbaiki prompt untuk masalah pengurai',
+            'Memperbaiki prompt untuk masalah parser',
             'Keluarannya kan salah bentuk',
             'Diuji, code fence dan kalimat pendahuluan diselesaikan sepuluh baris kode, bukan kalimat prompt',
           ],

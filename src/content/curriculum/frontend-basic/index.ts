@@ -205,7 +205,7 @@ const chapter4 = defineChapter({
         'Mempercepat CSS',
       ],
       1,
-      'Alih-alih memasang listener ke setiap baris daftar, satu listener di wadahnya sudah cukup. Elemen yang dibuat setelahnya otomatis ikut tertangani, dan jumlah listener tidak tumbuh seiring data.',
+      'Alih-alih memasang listener ke setiap baris daftar, satu listener di container-nya sudah cukup. Elemen yang dibuat setelahnya otomatis ikut tertangani, dan jumlah listener tidak tumbuh seiring data.',
     ),
     q(
       'fb4-q3',
@@ -303,7 +303,7 @@ const chapter5 = defineChapter({
       'Panggil satu REST API publik dan tangani 404 secara eksplisit',
       'Tampilkan keempat keadaan UI untuk satu daftar data',
       'Tambahkan pembatalan permintaan saat kotak pencarian diketik cepat',
-      'Buat satu fungsi pembungkus `fetch` dengan timeout dan bentuk error yang seragam',
+      'Buat satu fungsi wrapper `fetch` dengan timeout dan bentuk error yang seragam',
     ],
   },
 });

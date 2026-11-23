@@ -60,7 +60,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'connection pool',
           meaning:
-            'Kumpulan koneksi database yang dipakai bergantian, bukan dibuat baru tiap query. Membuka koneksi mahal — pool yang menyimpannya menghemat waktu itu di setiap permintaan.',
+            'Connection pool database yang dipakai bergantian, bukan dibuat baru tiap query. Membuka koneksi mahal — pool yang menyimpannya menghemat waktu itu di setiap permintaan.',
         },
         {
           term: 'connectionTimeoutMillis',
@@ -795,7 +795,7 @@ export const lessons: LessonDraft[] = [
     code(
       'ts',
       `
-      // Dipasang di penangan error terpusat.
+      // Dipasang di error handler terpusat.
       const PETA: Record<string, { status: number; kode: string }> = {
         P2002: { status: 409, kode: 'SUDAH_ADA' },
         P2025: { status: 404, kode: 'TIDAK_DITEMUKAN' },
@@ -819,7 +819,7 @@ export const lessons: LessonDraft[] = [
     code(
       'text',
       `
-      Setiap instance PrismaClient membuka KUMPULAN KONEKSI sendiri.
+      Setiap instance PrismaClient membuka CONNECTION POOL sendiri.
 
       Bentuk yang menghasilkan kehabisan koneksi:
 
@@ -842,7 +842,7 @@ export const lessons: LessonDraft[] = [
       `,
     ),
     p(
-      'Pada penempatan serverless, masalahnya berbentuk lain dan lebih keras. Setiap instance fungsi membuka kumpulan koneksinya sendiri, dan jumlah instance bisa melonjak mengikuti lalu lintas. Di situ jawabannya bukan menyimpan di global melainkan memakai penghubung koneksi di depan basis data.',
+      'Pada penempatan serverless, masalahnya berbentuk lain dan lebih keras. Setiap instance fungsi membuka connection pool-nya sendiri, dan jumlah instance bisa melonjak mengikuti lalu lintas. Di situ jawabannya bukan menyimpan di global melainkan memakai penghubung koneksi di depan basis data.',
     ),
 
     h2('Kesalahan umum pemula'),
@@ -870,7 +870,7 @@ export const lessons: LessonDraft[] = [
         [
           'Membuat `new PrismaClient()` di banyak tempat',
           'Tiap modul butuh aksesnya',
-          'Setiap instance membuka kumpulan koneksi sendiri, dan hot reload melipatgandakannya',
+          'Setiap instance membuka connection pool sendiri, dan hot reload melipatgandakannya',
         ],
         [
           'Memakai `db push` untuk mengubah skema produksi',
@@ -1118,7 +1118,7 @@ export const lessons: LessonDraft[] = [
         '`skip: 1` di baris terakhir sering dikira kekeliruan, padahal ia keharusan. Prisma memperlakukan `cursor` sebagai **item yang ditunjuk**, bukan posisi setelahnya — jadi tanpa `skip: 1`, item terakhir halaman sebelumnya akan muncul lagi sebagai item pertama halaman berikutnya. Ini bug yang tampak seperti "kadang ada yang dobel" dan sangat mudah lolos ke produksi.',
       ),
       p(
-        'Penyebaran bersyarat `...(cursor !== undefined && {...})` menangani permintaan **halaman pertama**, yang memang tidak membawa cursor. Menuliskan `cursor: { id: undefined }` akan membuat Prisma mengeluh, jadi keduanya harus benar-benar tidak ada — bukan ada dengan nilai kosong. Perhatikan pula `orderBy` menyebut **dua** kolom: `dibuatPada` sebagai kunci utama dan `id` sebagai pemecah seri, sesuai aturan urutan stabil dari sub-bab 1.5. Tanpa `id` di sana, cursor akan menunjuk posisi yang ambigu begitu ada dua baris dengan waktu yang sama.',
+        'Penyebaran bersyarat `...(cursor !== undefined && {...})` menangani permintaan **halaman pertama**, yang memang tidak membawa cursor. Menuliskan `cursor: { id: undefined }` akan membuat Prisma mengeluh, jadi keduanya harus benar-benar tidak ada — bukan ada dengan nilai kosong. Perhatikan pula `orderBy` menyebut **dua** kolom: `dibuatPada` sebagai primary key dan `id` sebagai pemecah seri, sesuai aturan urutan stabil dari sub-bab 1.5. Tanpa `id` di sana, cursor akan menunjuk posisi yang ambigu begitu ada dua baris dengan waktu yang sama.',
       ),
 
       h2('Agregasi'),
@@ -1165,7 +1165,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Tes ini mengubah N+1 dari masalah performa yang tak terlihat menjadi sesuatu yang bisa **gagal**. `prisma.$on('query', ...)` memasang pendengar pada setiap query yang benar-benar dijalankan, sehingga jumlahnya bisa dihitung — bukan diperkirakan dari membaca kode.",
+        "Tes ini mengubah N+1 dari masalah performa yang tak terlihat menjadi sesuatu yang bisa **gagal**. `prisma.$on('query', ...)` memasang listener pada setiap query yang benar-benar dijalankan, sehingga jumlahnya bisa dihitung — bukan diperkirakan dari membaca kode.",
       ),
       p(
         'Baris `jumlahQuery.n = 0` tepat sebelum permintaan adalah detail yang menentukan. Tanpa pengaturan ulang itu, hitungannya sudah terisi oleh query dari `buatCatatan` yang menyiapkan lima puluh baris data — dan ambangnya akan terlampaui bahkan pada kode yang benar. Yang ingin diukur hanyalah query dari **satu permintaan HTTP**, bukan dari penyiapannya.',
@@ -1840,7 +1840,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris pertama pantas ditegaskan karena akibatnya berlipat di bawah beban. Sebuah transaksi yang menunggu pemanggilan jaringan menahan kuncinya selama itu, dan setiap permintaan lain yang menyentuh baris yang sama ikut menunggu. Pada lalu lintas rendah ia tidak terlihat sama sekali; pada lalu lintas tinggi ia menghasilkan antrean yang memanjang sampai kumpulan koneksinya habis, dan gejalanya muncul sebagai "basis data lambat" padahal basis datanya sedang menunggu jaringan.',
+        'Baris pertama pantas ditegaskan karena akibatnya berlipat di bawah beban. Sebuah transaksi yang menunggu pemanggilan jaringan menahan kuncinya selama itu, dan setiap permintaan lain yang menyentuh baris yang sama ikut menunggu. Pada lalu lintas rendah ia tidak terlihat sama sekali; pada lalu lintas tinggi ia menghasilkan antrean yang memanjang sampai connection pool-nya habis, dan gejalanya muncul sebagai "basis data lambat" padahal basis datanya sedang menunggu jaringan.',
       ),
       references(
         {
@@ -2107,7 +2107,7 @@ export const lessons: LessonDraft[] = [
         'Blok bertanda "INTI POLANYA" adalah alasan seluruh mekanisme ini ada. Pikirkan apa artinya token yang **sudah dicabut** muncul kembali. Token hanya dicabut setelah dipakai, jadi kemunculan keduanya berarti ada dua pihak yang memegangnya, yaitu pemilik sah dan pencurinya. Server tidak bisa tahu mana yang mana, jadi ia mengambil sikap paling aman dengan mencabut **seluruh keluarga** lewat `keluargaId`. Korban terpaksa masuk ulang, dan penyerang kehilangan akses sepenuhnya.',
       ),
       p(
-        'Perhatikan `updateMany` menyaring `dicabutPada: null` — hanya token yang masih hidup yang perlu disentuh, dan itu menjaga timestamp pencabutan sebelumnya tetap utuh untuk penelusuran. `log.warn` di bawahnya mencatat `ip` beserta `keluargaId`, dan ini bukan sekadar catatan: lonjakan peristiwa ini adalah salah satu sinyal pembobolan yang paling jelas, dan ia layak memicu alert.',
+        'Perhatikan `updateMany` menyaring `dicabutPada: null` — hanya token yang masih hidup yang perlu disentuh, dan itu menjaga timestamp pencabutan sebelumnya tetap utuh untuk penelusuran. `log.warn` di bawahnya mencatat `ip` beserta `keluargaId`, dan ini bukan sekadar catatan: lonjakan event ini adalah salah satu sinyal pembobolan yang paling jelas, dan ia layak memicu alert.',
       ),
       p(
         'Rotasinya dibungkus `$transaction` supaya pencabutan token lama dan penerbitan yang baru **terjadi bersama atau tidak sama sekali**. Tanpa itu, kegagalan di antara keduanya bisa meninggalkan pengguna tanpa token yang sah sama sekali — ia tercabut tetapi tidak menerima gantinya. Perhatikan pula `terbitkanPasangan` menerima `sesi.keluargaId` yang lama, sehingga rantainya berlanjut alih-alih memulai keluarga baru.',
@@ -2142,7 +2142,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Yang wajib mencabut'),
       table(
-        ['Peristiwa', 'Yang dicabut'],
+        ['Event', 'Yang dicabut'],
         [
           ['Keluar dari perangkat ini', 'Satu sesi refresh'],
           ['Keluar dari semua perangkat', 'Semua sesi + naikkan `tokenVersi`'],
@@ -2281,7 +2281,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kegagalan kedua menyangkut pembatasan laju, dan memasangnya di tempat yang salah membuatnya tidak berguna sama sekali.',
+        'Kegagalan kedua menyangkut rate limiting, dan memasangnya di tempat yang salah membuatnya tidak berguna sama sekali.',
       ),
       code(
         'ts',
@@ -2289,7 +2289,7 @@ export const lessons: LessonDraft[] = [
         // SALAH: throttle di BELAKANG auth.
         app.use(auth);
         app.use(rateLimit({ ... }));
-        // Pembatasan lajunya hanya berlaku untuk yang SUDAH login.
+        // Rate limiting-nya hanya berlaku untuk yang SUDAH login.
         // Penyerang yang menebak password belum login, jadi ia tidak pernah dibatasi.
 
         // BENAR: khusus untuk endpoint autentikasi, batasi SEBELUM auth.
@@ -2419,7 +2419,7 @@ export const lessons: LessonDraft[] = [
           label: 'Session Management Cheat Sheet',
           href: 'https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html',
           source: 'OWASP',
-          note: 'Daftar peristiwa yang wajib mencabut sesi — termasuk ganti password.',
+          note: 'Daftar event yang wajib mencabut sesi — termasuk ganti password.',
         },
         {
           label: 'Set-Cookie — path & SameSite',
@@ -2505,7 +2505,7 @@ export const lessons: LessonDraft[] = [
         'Komentar di baris pertama benar secara harfiah: urutan ini adalah rantai ketergantungan, bukan preferensi. `trust proxy` harus lebih dulu dari apa pun yang membaca IP klien — rate limiter di baris 6 dan 7 bergantung padanya, dan memasangnya belakangan berarti keduanya membaca IP proxy alih-alih IP asli, sehingga **seluruh trafik dihitung sebagai satu pemanggil**.',
       ),
       p(
-        '`helmet` dan `cors` berada di atas parser body karena keduanya bekerja pada header dan permintaan preflight, sehingga keduanya harus menjawab sebelum ada usaha membaca isi permintaan. `express.json({ limit })` menyusul, dan letaknya sebelum rate limit disengaja karena batas ukuran menolak body raksasa **sebelum** servermu menghabiskan memori untuk menguraikannya. Pencatat permintaan di baris 5 harus di atas rate limit supaya permintaan yang **ditolak** limiter pun tetap tercatat, sebab kalau tidak, justru trafik mencurigakan yang hilang dari log.',
+        '`helmet` dan `cors` berada di atas parser body karena keduanya bekerja pada header dan permintaan preflight, sehingga keduanya harus menjawab sebelum ada usaha membaca isi permintaan. `express.json({ limit })` menyusul, dan letaknya sebelum rate limit disengaja karena batas ukuran menolak body raksasa **sebelum** servermu menghabiskan memori untuk menguraikannya. Logger permintaan di baris 5 harus di atas rate limit supaya permintaan yang **ditolak** limiter pun tetap tercatat, sebab kalau tidak, justru trafik mencurigakan yang hilang dari log.',
       ),
       p(
         'Dua baris rate limit terakhir memperlihatkan pola berjenjang: `/api` mendapat batas umum, lalu `/api/auth` mendapat batas kedua yang lebih ketat **di atasnya**. Karena `/api/auth` juga cocok dengan prefiks `/api`, keduanya berlaku sekaligus — dan yang lebih ketat yang efektif. Penampung error tetap paling akhir, karena ia menangkap kegagalan dari semua yang di atasnya.',
@@ -3300,7 +3300,7 @@ export const lessons: LessonDraft[] = [
           badan 2 KB dengan batas 1 KB
             413  {"error":"Badan permintaan terlalu besar","batasByte":1024}
 
-        Yang menentukan: pemeriksaannya dilakukan DI DALAM peristiwa 'data',
+        Yang menentukan: pemeriksaannya dilakukan DI DALAM event 'data',
         saat potongannya masih mengalir, lalu req.destroy() memutus sambungan.
 
         Memeriksanya setelah 'end' berarti seluruh data SUDAH ditampung
@@ -3362,7 +3362,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memeriksa ukuran setelah file-nya selesai diterima',
             'Pemeriksaannya kan tetap ada',
-            'Memorinya sudah terpakai. Periksa di dalam peristiwa `data`, saat masih mengalir',
+            'Memorinya sudah terpakai. Periksa di dalam event `data`, saat masih mengalir',
           ],
         ],
       ),
@@ -3545,17 +3545,17 @@ export const lessons: LessonDraft[] = [
         'Blok `pengguna === null` menangani keadaan yang pasti terjadi cepat atau lambat: pengguna sudah dihapus dalam jeda antara job dibuat dan dijalankan. Perhatikan ia `return` biasa, bukan melempar — melempar akan memicu lima kali percobaan ulang untuk sesuatu yang **tidak akan pernah berubah**. Membedakan "gagal" dari "tidak perlu dikerjakan" adalah bagian dari menulis handler yang sehat.',
       ),
       p(
-        'Dua opsi pekerja mengatur beban dari arah berbeda. `concurrency: 5` membatasi berapa job berjalan bersamaan di **proses ini**. `limiter: { max: 100, duration: 60_000 }` membatasi laju keseluruhan menjadi seratus job per menit, dan itu untuk menghormati batas rate penyedia email alih-alih melindungi servermu. Tanpanya, antrean yang menumpuk akan dilepas sekaligus dan akunmu di penyedia email bisa diblokir.',
+        'Dua opsi worker mengatur beban dari arah berbeda. `concurrency: 5` membatasi berapa job berjalan bersamaan di **proses ini**. `limiter: { max: 100, duration: 60_000 }` membatasi laju keseluruhan menjadi seratus job per menit, dan itu untuk menghormati batas rate penyedia email alih-alih melindungi servermu. Tanpanya, antrean yang menumpuk akan dilepas sekaligus dan akunmu di penyedia email bisa diblokir.',
       ),
       p(
-        'Pendengar `failed` di akhir adalah satu-satunya cara kegagalan job terlihat. Berbeda dari error di jalur HTTP yang langsung dirasakan pengguna, job yang gagal berjalan di latar dan **tidak ada yang tahu** kecuali dicatat. Perhatikan `job?.attemptsMade` ikut dicatat: angka itu membedakan "gagal sekali lalu berhasil pada percobaan kedua" dari "gagal lima kali dan menyerah" — dua peristiwa yang sangat berbeda tingkat kegentingannya.',
+        'Listener `failed` di akhir adalah satu-satunya cara kegagalan job terlihat. Berbeda dari error di jalur HTTP yang langsung dirasakan pengguna, job yang gagal berjalan di latar dan **tidak ada yang tahu** kecuali dicatat. Perhatikan `job?.attemptsMade` ikut dicatat: angka itu membedakan "gagal sekali lalu berhasil pada percobaan kedua" dari "gagal lima kali dan menyerah" — dua event yang sangat berbeda tingkat kegentingannya.',
       ),
 
       h2('Job harus idempoten'),
       callout(
         'danger',
         'Antrean memberi jaminan at-least-once, bukan exactly-once',
-        'Job bisa dijalankan lebih dari sekali: pekerja mati setelah mengerjakan tapi sebelum menandai selesai, koneksi Redis terputus, atau job diulang setelah gagal sebagian. Handler yang tidak idempoten akan mengirim email dua kali — atau, lebih buruk, memproses pembayaran dua kali.',
+        'Job bisa dijalankan lebih dari sekali: worker mati setelah mengerjakan tapi sebelum menandai selesai, koneksi Redis terputus, atau job diulang setelah gagal sebagian. Handler yang tidak idempoten akan mengirim email dua kali — atau, lebih buruk, memproses pembayaran dua kali.',
       ),
       code(
         'js',
@@ -3624,7 +3624,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Job yang mengulang selamanya adalah gangguan yang berjalan lambat',
-        'Ia menghabiskan pekerja, memenuhi log, dan menutupi job lain yang sehat. Setiap job butuh batas percobaan dan tujuan akhir yang **benar-benar dilihat orang** — antrean gagal yang tidak pernah dibuka sama saja dengan membuang pekerjaannya.',
+        'Ia menghabiskan worker, memenuhi log, dan menutupi job lain yang sehat. Setiap job butuh batas percobaan dan tujuan akhir yang **benar-benar dilihat orang** — antrean gagal yang tidak pernah dibuka sama saja dengan membuang pekerjaannya.',
       ),
 
       h2('Job berjadwal & berulang'),
@@ -3648,7 +3648,7 @@ export const lessons: LessonDraft[] = [
         "`repeat` dengan pola cron menggantikan crontab sistem, dan `jobId` tetap di sana bukan kebetulan. Tanpa id tetap, setiap kali aplikasimu start ia akan mendaftarkan jadwal baru — jalankan tiga proses, dan pembersihan tokenmu berjalan tiga kali setiap pukul 03:00. Dengan `jobId: 'bersihkan-token'`, pendaftaran kedua dan seterusnya dikenali sebagai jadwal yang sama.",
       ),
 
-      h2('Matikan pekerja dengan rapi'),
+      h2('Matikan worker dengan rapi'),
       code(
         'js',
         `
@@ -3666,13 +3666,13 @@ export const lessons: LessonDraft[] = [
         'Tanpa blok ini, setiap deploy berpotensi merusak pekerjaan yang sedang berjalan. Platform mengirim `SIGTERM` untuk meminta proses berhenti; kalau tidak ditangani, prosesnya mati **seketika** — dan job yang sedang setengah jalan berhenti di tengah, misalnya setelah kartu ditagih tetapi sebelum pesanannya ditandai lunas.',
       ),
       p(
-        '`pekerja.close()` menunggu job yang sedang berjalan **selesai** lalu berhenti mengambil yang baru. Karena sifat at-least-once, job yang belum sempat selesai akan diambil kembali oleh pekerja lain — jadi tidak ada yang hilang; yang dihindari adalah kerusakan setengah jalan. Perhatikan `SIGINT` ikut ditangani supaya perilakunya sama saat kamu menekan Ctrl+C di terminal, dan `process.exit(0)` menyatakan berhenti secara normal, bukan karena gagal.',
+        '`pekerja.close()` menunggu job yang sedang berjalan **selesai** lalu berhenti mengambil yang baru. Karena sifat at-least-once, job yang belum sempat selesai akan diambil kembali oleh worker lain — jadi tidak ada yang hilang; yang dihindari adalah kerusakan setengah jalan. Perhatikan `SIGINT` ikut ditangani supaya perilakunya sama saat kamu menekan Ctrl+C di terminal, dan `process.exit(0)` menyatakan berhenti secara normal, bukan karena gagal.',
       ),
 
       h2('Kapan kamu BELUM butuh antrean'),
       callout(
         'tip',
-        'Antrean menambah Redis, proses pekerja, dan satu sistem lagi untuk dipantau',
+        'Antrean menambah Redis, proses worker, dan satu sistem lagi untuk dipantau',
         'Untuk aplikasi kecil, `setImmediate` atau sekadar menerima bahwa permintaannya butuh dua detik sering lebih baik. Tambahkan antrean saat ada masalah nyata: permintaan yang timeout, pekerjaan yang harus bertahan melewati restart, atau batas rate pihak ketiga yang harus dihormati.',
       ),
       h2('Studi kasus di project nyata'),
@@ -3843,7 +3843,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Contoh BullMQ di sub-bab ini tidak dijalankan',
-        'BullMQ dan Redis tidak terpasang di project ini, dan aturan project melarang menambah dependency tanpa persetujuan lebih dulu (`core.md`, Dependency Version Gate). Potongan yang memakai API BullMQ disusun mengikuti dokumentasi resminya. Yang **dijalankan sungguhan** adalah mekanisme di bawahnya yang sudah diukur di bab lain, yaitu tabrakan `UNIQUE` sebagai penanda idempotensi (SQLSTATE 23505 pada PostgreSQL 16.15), perilaku transaksi dan rollback, serta pola kunci idempotensi di bawah lima permintaan bersamaan.',
+        'BullMQ dan Redis tidak terpasang di project ini, dan aturan project melarang menambah dependency tanpa persetujuan lebih dulu (`core.md`, Dependency Version Gate). Potongan yang memakai API BullMQ disusun mengikuti dokumentasi resminya. Yang **dijalankan sungguhan** adalah mekanisme di bawahnya yang sudah diukur di bab lain, yaitu tabrakan `UNIQUE` sebagai penanda idempotensi (SQLSTATE 23505 pada PostgreSQL 16.15), perilaku transaksi dan rollback, serta pola idempotency key di bawah lima permintaan bersamaan.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -3864,7 +3864,7 @@ export const lessons: LessonDraft[] = [
             'Worker bisa mengambilnya sebelum commit, dan job tetap ada bila transaksinya rollback. Pakai outbox',
           ],
           [
-            'Memakai id job sebagai kunci idempotensi',
+            'Memakai id job sebagai idempotency key',
             'Id-nya kan unik',
             'Job yang dijadwalkan ulang punya id berbeda untuk niat yang sama. Pakai identitas niatnya',
           ],
@@ -4065,7 +4065,7 @@ export const lessons: LessonDraft[] = [
         'Perhatikan urutannya, di mana database diperbarui **lebih dulu** dan cache dihapus **setelahnya**. Membalik urutan itu membuka celah, sebab antara penghapusan cache dan penulisan database, permintaan lain bisa membaca nilai lama dari database dan mengisi cache kembali dengan data yang sudah usang. Perhatikan pula `updateMany` dengan `penulisId` di `where`, sehingga pemeriksaan kepemilikan tetap di lapisan data dan `count === 0` yang menjadi penanda gagal.',
       ),
       p(
-        'Dua jenis penghapusan dipakai di sini karena dua bentuk kunci. Entri tunggal cukup `redis.del` dengan kunci yang persis. Entri daftar berpaginasi jumlahnya tak tentu, misalnya `...:daftar:42:1`, `...:42:2`, dan seterusnya, sehingga butuh pencarian berpola. Komentar di dalamnya memberi peringatan tegas, yaitu **jangan pakai `KEYS`**. Redis satu utas, dan `KEYS` memindai seluruh keyspace sambil memblokir setiap perintah lain, sehingga pada database besar itu berarti seluruh aplikasimu berhenti beberapa detik.',
+        'Dua jenis penghapusan dipakai di sini karena dua bentuk kunci. Entri tunggal cukup `redis.del` dengan kunci yang persis. Entri daftar berpaginasi jumlahnya tak tentu, misalnya `...:daftar:42:1`, `...:42:2`, dan seterusnya, sehingga butuh pencarian berpola. Komentar di dalamnya memberi peringatan tegas, yaitu **jangan pakai `KEYS`**. Redis satu thread, dan `KEYS` memindai seluruh keyspace sambil memblokir setiap perintah lain, sehingga pada database besar itu berarti seluruh aplikasimu berhenti beberapa detik.',
       ),
       p(
         '`scanStream` melakukan pekerjaan yang sama secara bertahap, mengembalikan sedikit demi sedikit (`count: 100`) sehingga Redis tetap melayani perintah lain di antaranya. Tetapi baca kalimat terakhir komentarnya baik-baik: **lebih baik merancang kunci supaya penghapusan massal tidak diperlukan sama sekali**. Menaikkan versi pada prefiks, atau menaruh TTL pendek pada entri daftar, menghilangkan kebutuhan menyisir keyspace.',
@@ -4073,7 +4073,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Jangan pernah menjalankan `KEYS` di produksi',
-        'Redis satu utas. `KEYS *` memindai seluruh keyspace dan **memblokir setiap perintah lain** sampai selesai — pada database besar itu berarti seluruh aplikasi berhenti selama beberapa detik. Pakai `SCAN` yang berjalan bertahap.',
+        'Redis satu thread. `KEYS *` memindai seluruh keyspace dan **memblokir setiap perintah lain** sampai selesai — pada database besar itu berarti seluruh aplikasi berhenti selama beberapa detik. Pakai `SCAN` yang berjalan bertahap.',
       ),
 
       h2('Cache stampede'),
@@ -4321,11 +4321,11 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Perlu disebut jujur: tanpa cache, basis datanya menerima beban penuh — siapkan batas lajunya.',
+            'Perlu disebut jujur: tanpa cache, basis datanya menerima beban penuh — siapkan rate limit-nya.',
         },
       ),
       p(
-        'Catatan pada keterangan itu bukan formalitas. Aplikasi yang selama ini berjalan karena sembilan puluh persen permintaannya dilayani cache akan mengirim seluruh beban itu ke basis data pada detik cache-nya mati. Bertahan tanpa cache berarti menyiapkan batas laju dan menerima bahwa sebagian permintaan ditolak, bukan berpura-pura bebannya sama.',
+        'Catatan pada keterangan itu bukan formalitas. Aplikasi yang selama ini berjalan karena sembilan puluh persen permintaannya dilayani cache akan mengirim seluruh beban itu ke basis data pada detik cache-nya mati. Bertahan tanpa cache berarti menyiapkan rate limit dan menerima bahwa sebagian permintaan ditolak, bukan berpura-pura bebannya sama.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -4983,15 +4983,15 @@ export const lessons: LessonDraft[] = [
         '`io.use` adalah middleware versi Socket.IO — ia berjalan sekali saat **handshake**, sebelum koneksinya diterima. Perhatikan tokennya dibaca dari `socket.handshake.auth`, bukan dari header `Authorization`: WebSocket tidak menyediakan cara memasang header sembarang dari browser, jadi klien mengirimkannya lewat objek `auth` saat menyambung.',
       ),
       p(
-        '`socket.data.penggunaId` adalah tempat menitipkan identitas — padanan `req.pengguna` di dunia HTTP. Nilainya bertahan selama koneksi hidup, dan setiap handler peristiwa membacanya dari sana alih-alih mempercayai apa pun yang dikirim klien.',
+        '`socket.data.penggunaId` adalah tempat menitipkan identitas — padanan `req.pengguna` di dunia HTTP. Nilainya bertahan selama koneksi hidup, dan setiap event handler membacanya dari sana alih-alih mempercayai apa pun yang dikirim klien.',
       ),
       p(
-        'Peringatan di bawah perlu dibaca serius karena ia membalik naluri yang terbentuk dari HTTP. Permintaan HTTP berumur milidetik, jadi memverifikasi token sekali di depan sudah memadai. Koneksi WebSocket bisa terbuka **berjam-jam** — token yang sah saat handshake bisa sudah dicabut lima menit kemudian karena logout, ganti password, atau akun dinonaktifkan, dan koneksinya tetap hidup seolah tidak terjadi apa-apa. Itulah alasan otorisasi harus diperiksa lagi **per peristiwa**, seperti pada bagian berikutnya.',
+        'Peringatan di bawah perlu dibaca serius karena ia membalik naluri yang terbentuk dari HTTP. Permintaan HTTP berumur milidetik, jadi memverifikasi token sekali di depan sudah memadai. Koneksi WebSocket bisa terbuka **berjam-jam** — token yang sah saat handshake bisa sudah dicabut lima menit kemudian karena logout, ganti password, atau akun dinonaktifkan, dan koneksinya tetap hidup seolah tidak terjadi apa-apa. Itulah alasan otorisasi harus diperiksa lagi **per event**, seperti pada bagian berikutnya.',
       ),
       callout(
         'danger',
         'Autentikasi saat koneksi tidak cukup',
-        'Koneksi WebSocket bisa terbuka berjam-jam. Token yang sah saat handshake bisa sudah dicabut lima menit kemudian — karena logout, ganti password, atau akun dinonaktifkan. Verifikasi ulang secara berkala, dan **selalu periksa otorisasi per peristiwa**, bukan sekali saat masuk.',
+        'Koneksi WebSocket bisa terbuka berjam-jam. Token yang sah saat handshake bisa sudah dicabut lima menit kemudian — karena logout, ganti password, atau akun dinonaktifkan. Verifikasi ulang secara berkala, dan **selalu periksa otorisasi per event**, bukan sekali saat masuk.',
       ),
 
       h2('Room dan otorisasinya'),
@@ -5005,7 +5005,7 @@ export const lessons: LessonDraft[] = [
           socket.join(\`pengguna:\${penggunaId}\`);
 
           socket.on('gabung-ruang', async (ruangId, balas) => {
-            // WAJIB: periksa kewenangan SETIAP peristiwa.
+            // WAJIB: periksa kewenangan SETIAP event.
             // Klien bisa mengirim ruangId apa pun.
             const boleh = await bolehAksesRuang(penggunaId, ruangId);
 
@@ -5036,7 +5036,7 @@ export const lessons: LessonDraft[] = [
         '**Room** adalah cara Socket.IO mengelompokkan koneksi. `socket.join(\`pengguna:${penggunaId}\`)` di baris awal membuat room pribadi berisi satu orang — itulah yang nanti dipakai mengirim notifikasi ke pengguna tertentu, tanpa perlu melacak socket id-nya sendiri. Perhatikan namanya berprefiks (`pengguna:`, `ruang:`) supaya dua jenis room tidak pernah bertabrakan.',
       ),
       p(
-        'Komentar pada `gabung-ruang` menyebut hal yang paling mudah tergelincir: **klien bisa mengirim `ruangId` apa pun**. Tidak ada yang menghalangi seseorang memanggil peristiwa itu dengan id ruang milik orang lain, jadi `bolehAksesRuang` bukan formalitas — ia satu-satunya yang berdiri antara penyerang dan percakapan pribadi orang lain. Ini IDOR dalam bentuk WebSocket.',
+        'Komentar pada `gabung-ruang` menyebut hal yang paling mudah tergelincir: **klien bisa mengirim `ruangId` apa pun**. Tidak ada yang menghalangi seseorang memanggil event itu dengan id ruang milik orang lain, jadi `bolehAksesRuang` bukan formalitas — ia satu-satunya yang berdiri antara penyerang dan percakapan pribadi orang lain. Ini IDOR dalam bentuk WebSocket.',
       ),
       p(
         'Handler `pesan` melakukan **dua** pemeriksaan berurutan, dan keduanya perlu. `SkemaPesan.safeParse` memvalidasi bentuknya, sebab payload socket tidak melewati satu pun middleware validasi HTTP sehingga ia harus divalidasi di sini. Lalu `bolehAksesRuang` diperiksa **lagi** walaupun sudah diperiksa saat bergabung, dan alasannya ada di komentarnya, yaitu keanggotaan bisa dicabut setelah socket bergabung sementara socket-nya tidak otomatis dikeluarkan.',
@@ -5047,7 +5047,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Payload socket adalah masukan tidak tepercaya, sama seperti body HTTP',
-        'Karena tidak melewati middleware validasi HTTP, mudah lupa memvalidasinya. Setiap handler peristiwa butuh skema, batas ukuran, dan pemeriksaan otorisasinya sendiri.',
+        'Karena tidak melewati middleware validasi HTTP, mudah lupa memvalidasinya. Setiap event handler butuh skema, batas ukuran, dan pemeriksaan otorisasinya sendiri.',
       ),
 
       h2('Beberapa proses butuh adapter'),
@@ -5087,13 +5087,13 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        '`socket.use` adalah middleware **per peristiwa** — ia berjalan setiap kali klien memancarkan sesuatu, berbeda dari `io.use` yang hanya berjalan sekali saat handshake. Kuncinya menggabungkan id pengguna dan nama peristiwa, sehingga seseorang yang membanjiri peristiwa `pesan` tidak ikut memblokir dirinya dari peristiwa lain.',
+        '`socket.use` adalah middleware **per event** — ia berjalan setiap kali klien memancarkan sesuatu, berbeda dari `io.use` yang hanya berjalan sekali saat handshake. Kuncinya menggabungkan id pengguna dan nama event, sehingga seseorang yang membanjiri event `pesan` tidak ikut memblokir dirinya dari event lain.',
       ),
       p(
-        'Rate limit di sini sering dilupakan justru karena rate limiter HTTP di sub-bab 2.6 terasa sudah menutup semuanya. Ia tidak: koneksi WebSocket dibuka **sekali**, dan setelah itu ribuan peristiwa bisa mengalir lewat koneksi yang sama tanpa menyentuh middleware Express sama sekali.',
+        'Rate limit di sini sering dilupakan justru karena rate limiter HTTP di sub-bab 2.6 terasa sudah menutup semuanya. Ia tidak: koneksi WebSocket dibuka **sekali**, dan setelah itu ribuan event bisa mengalir lewat koneksi yang sama tanpa menyentuh middleware Express sama sekali.',
       ),
       p(
-        'Perhatikan `hitung` di sini sebuah `Map` di **memori proses**, dan itu sengaja: batas per-koneksi memang hanya bermakna di proses yang memegang koneksi itu. Ini beda dari rate limit HTTP yang wajib memakai Redis. Perhatikan juga `setTimeout` yang mengurangi hitungan setelah satu detik — itu sliding window sederhana, cukup untuk menahan banjir peristiwa, meski implementasi produksi biasanya memakai algoritma token bucket yang lebih rapi.',
+        'Perhatikan `hitung` di sini sebuah `Map` di **memori proses**, dan itu sengaja: batas per-koneksi memang hanya bermakna di proses yang memegang koneksi itu. Ini beda dari rate limit HTTP yang wajib memakai Redis. Perhatikan juga `setTimeout` yang mengurangi hitungan setelah satu detik — itu sliding window sederhana, cukup untuk menahan banjir event, meski implementasi produksi biasanya memakai algoritma token bucket yang lebih rapi.',
       ),
 
       h2('Kapan WebSocket, kapan yang lebih sederhana'),
@@ -5162,7 +5162,7 @@ export const lessons: LessonDraft[] = [
       code(
         'ts',
         `
-        // SSE dengan node:http polos — tidak butuh pustaka apa pun.
+        // SSE dengan node:http polos — tidak butuh library apa pun.
         app.get('/kemajuan/:id', (req, res) => {
           res.writeHead(200, {
             'Content-Type': 'text/event-stream',
@@ -5480,7 +5480,7 @@ export const lessons: LessonDraft[] = [
         'Baris terakhir adalah yang paling penting sekaligus paling mudah dilewatkan. `konteks.run(...)` menjalankan sisa rantai permintaan **di dalam** sebuah penyimpanan yang mengikuti alur async — sehingga repository di lapisan terdalam bisa memanggil `konteks.getStore().log` dan mendapat logger yang sudah membawa `reqId`, tanpa `req` pernah dioper ke sana. Tanpa itu, satu-satunya cara `reqId` sampai ke bawah adalah mengoper `req` melewati controller dan service, yang langsung merusak batas lapisan dari sub-bab 2.1.',
       ),
       p(
-        "Perhatikan pemilihan level ditulis `res.statusCode >= 500 ? 'error' : 'info'`. Pembagian yang sama seperti pada penangan error: `5xx` adalah bugmu dan layak memicu perhatian, `4xx` adalah bagian normal melayani klien. Mencatat keduanya sebagai `error` akan menenggelamkan masalah sungguhan di antara ribuan baris \"seseorang salah ketik alamat\".",
+        "Perhatikan pemilihan level ditulis `res.statusCode >= 500 ? 'error' : 'info'`. Pembagian yang sama seperti pada error handler: `5xx` adalah bugmu dan layak memicu perhatian, `4xx` adalah bagian normal melayani klien. Mencatat keduanya sebagai `error` akan menenggelamkan masalah sungguhan di antara ribuan baris \"seseorang salah ketik alamat\".",
       ),
       callout(
         'tip',
@@ -5682,7 +5682,7 @@ export const lessons: LessonDraft[] = [
           console.log(JSON.stringify({ level: tingkat, waktu: new Date().toISOString(), ...k, ...isi }));
         }
         `,
-        { caption: 'AsyncLocalStorage adalah bawaan Node, jadi ini bukan pustaka tambahan.' },
+        { caption: 'AsyncLocalStorage adalah bawaan Node, jadi ini bukan library tambahan.' },
       ),
       p(
         'Tiga hal yang perlu diukur berbeda jenis, dan mencampurnya membuat satu pun tidak berguna.',
@@ -5693,7 +5693,7 @@ export const lessons: LessonDraft[] = [
           [
             'Log',
             '"Apa yang terjadi pada permintaan INI?"',
-            'Satu baris JSON per peristiwa, ber-requestId',
+            'Satu baris JSON per event, ber-requestId',
           ],
           [
             'Metrik',
@@ -5741,8 +5741,8 @@ export const lessons: LessonDraft[] = [
 
         BENTUK 2 — objek dicetak apa adanya
           console.log('data:', data);
-          Keluarannya multi-baris. Satu peristiwa jadi beberapa baris, dan
-          pengumpul log memperlakukannya sebagai peristiwa yang tidak berhubungan.
+          Keluarannya multi-baris. Satu event jadi beberapa baris, dan
+          pengumpul log memperlakukannya sebagai event yang tidak berhubungan.
 
         BENTUK 3 — mencatat seluruh request body
           Password, token, dan data pribadi ikut tersimpan berbulan-bulan
@@ -5750,7 +5750,7 @@ export const lessons: LessonDraft[] = [
           daripada yang bisa membaca basis data.
 
         BENTUK 4 — menulis log ke file di dalam container
-          Hilang saat container diganti, memblokir utas bila memakai Sync,
+          Hilang saat container diganti, memblokir thread bila memakai Sync,
           dan tidak terbaca pengumpul log. Tulis ke stdout.
         `,
       ),
@@ -5881,7 +5881,7 @@ export const lessons: LessonDraft[] = [
           label: 'Logging Cheat Sheet',
           href: 'https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html',
           source: 'OWASP',
-          note: 'Peristiwa yang wajib dicatat, dan daftar tegas yang tidak boleh masuk log.',
+          note: 'Event yang wajib dicatat, dan daftar tegas yang tidak boleh masuk log.',
         },
         {
           label: 'process.hrtime.bigint()',
@@ -5926,7 +5926,7 @@ export const lessons: LessonDraft[] = [
             'Keputusan desain yang penting. Menandainya wajib membuat TypeScript **diam** pada rute yang tidak memakai middleware auth — dan di situlah bug keamanan bersembunyi. Dengan opsional, setiap pembacaan memaksamu membuktikan autentikasi memang berjalan.',
         },
         {
-          term: 'type narrowing lewat pembungkus',
+          term: 'type narrowing lewat wrapper',
           meaning:
             'Pola `wajibAuth(handler)` yang memeriksa sekali lalu **menyempitkan tipenya**. Di dalam handler, `req.pengguna` dijamin ada — tanpa `!` dan tanpa pengecekan ulang yang bisa terlewat.',
         },
@@ -6027,7 +6027,7 @@ export const lessons: LessonDraft[] = [
           pengguna: NonNullable<Request['pengguna']>;
         };
 
-        // Pembungkus yang membuktikannya sekali, lalu menyempitkan tipenya
+        // Wrapper yang membuktikannya sekali, lalu menyempitkan tipenya
         export function wajibAuth(
           handler: (req: RequestTerautentikasi, res: Response) => Promise<void>,
         ) {
@@ -6051,13 +6051,13 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Pola ini menukar kenyamanan dengan jaminan. `RequestTerautentikasi` adalah tipe `Request` biasa dengan `pengguna` yang **dipastikan ada** lewat `NonNullable`, dan `wajibAuth` adalah satu-satunya pintu masuk ke tipe itu. Karena pemeriksaan `req.pengguna === undefined` terjadi di dalam pembungkus, handler di dalamnya boleh menulis `req.pengguna.id` langsung — tanpa `!` dan tanpa `if` yang diulang di setiap fungsi.',
+        'Pola ini menukar kenyamanan dengan jaminan. `RequestTerautentikasi` adalah tipe `Request` biasa dengan `pengguna` yang **dipastikan ada** lewat `NonNullable`, dan `wajibAuth` adalah satu-satunya pintu masuk ke tipe itu. Karena pemeriksaan `req.pengguna === undefined` terjadi di dalam wrapper, handler di dalamnya boleh menulis `req.pengguna.id` langsung — tanpa `!` dan tanpa `if` yang diulang di setiap fungsi.',
       ),
       p(
         'Perhatikan `req as RequestTerautentikasi` adalah satu-satunya *type assertion* di seluruh pola ini, dan letaknya **tepat setelah** pemeriksaan yang membuktikannya. Itulah bentuk assertion yang sah: bukan memaksa compiler diam, melainkan menyampaikan sesuatu yang baru saja kamu buktikan dan tidak bisa disimpulkan compiler sendiri. Bandingkan dengan menaburkan `req.pengguna!` di setiap handler — sama-sama membungkam compiler, tetapi tanpa satu pun bukti.',
       ),
       p(
-        'Blok `try/catch` dengan `next(err)` di dalamnya menangani hal terpisah: handler-nya `async`, dan pembungkus ini memastikan error dari dalamnya sampai ke penangan error terpusat. Di Express 5 hal itu sudah otomatis, tetapi menuliskannya membuat pola yang sama tetap aman dipakai di Express 4.',
+        'Blok `try/catch` dengan `next(err)` di dalamnya menangani hal terpisah: handler-nya `async`, dan wrapper ini memastikan error dari dalamnya sampai ke error handler terpusat. Di Express 5 hal itu sudah otomatis, tetapi menuliskannya membuat pola yang sama tetap aman dipakai di Express 4.',
       ),
 
       h2('Tipe dari skema validasi'),
@@ -6133,7 +6133,7 @@ export const lessons: LessonDraft[] = [
         'Dua `instanceof` di dalamnya adalah cara mempersempit `unknown` menjadi sesuatu yang aman dipakai. Urutannya juga masuk akal, yaitu yang **paling spesifik lebih dulu**. `PrismaClientKnownRequestError` dengan kode `P2002` diterjemahkan menjadi error domain milikmu, lalu `Error` biasa dicatat, lalu sisanya diteruskan. Perhatikan `err.message` baru boleh dibaca **setelah** `err instanceof Error` terbukti, sebab membacanya lebih awal akan menghasilkan `undefined` untuk sesuatu yang dilempar sebagai string.',
       ),
       p(
-        '`throw err` di akhir sama pentingnya dengan cabang-cabang di atasnya. Error yang tidak kamu kenali harus diteruskan apa adanya ke penangan terpusat, bukan ditelan — `catch` yang menangkap segalanya lalu diam mengubah kegagalan yang berisik menjadi kerusakan data yang senyap.',
+        '`throw err` di akhir sama pentingnya dengan cabang-cabang di atasnya. Error yang tidak kamu kenali harus diteruskan apa adanya ke handler terpusat, bukan ditelan — `catch` yang menangkap segalanya lalu diam mengubah kegagalan yang berisik menjadi kerusakan data yang senyap.',
       ),
 
       h2('Membangun'),
@@ -6328,7 +6328,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Menaruh titipan di satu properti sendiri juga menghindari tabrakan dengan pustaka lain.',
+            'Menaruh titipan di satu properti sendiri juga menghindari tabrakan dengan library lain.',
         },
       ),
 
@@ -6514,7 +6514,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Susunan ini adalah struktur berlapis dari sub-bab 2.1 dengan tiga tambahan yang khas project berukuran ini. `container.ts` adalah composition root, yaitu satu-satunya tempat yang merakit objek dan menyambungkan ketergantungannya. `queue/` berdiri sendiri karena pekerja adalah **proses terpisah** dari API, sehingga ia diluncurkan sendiri, diskalakan sendiri, dan dimatikan sendiri. Dan `schemas/` dipisah karena skema Zod dipakai dari dua arah, yaitu memvalidasi masukan dan menurunkan tipe lewat `z.infer`.',
+        'Susunan ini adalah struktur berlapis dari sub-bab 2.1 dengan tiga tambahan yang khas project berukuran ini. `container.ts` adalah composition root, yaitu satu-satunya tempat yang merakit objek dan menyambungkan ketergantungannya. `queue/` berdiri sendiri karena worker adalah **proses terpisah** dari API, sehingga ia diluncurkan sendiri, diskalakan sendiri, dan dimatikan sendiri. Dan `schemas/` dipisah karena skema Zod dipakai dari dua arah, yaitu memvalidasi masukan dan menurunkan tipe lewat `z.infer`.',
       ),
       p(
         'Perhatikan `test/bantuan.ts` diberi tempat tersendiri. File itu berisi factory data uji (`buatPengguna`, `buatArtikel`) yang dipakai lintas file tes — dan tanpa tempat yang jelas, kode penyiapan seperti itu cenderung disalin ke setiap file tes lalu menyimpang satu sama lain. Perhatikan pula `server.ts` disebut "listen + graceful shutdown", terpisah dari `app.ts`: pemisahan yang membuat seluruh aplikasi bisa diuji dengan Supertest tanpa membuka satu port pun.',

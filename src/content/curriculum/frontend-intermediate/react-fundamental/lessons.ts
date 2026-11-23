@@ -589,7 +589,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Butuh alamat halaman yang berbeda-beda?',
-            'Framework, atau tambahkan pustaka rute',
+            'Framework, atau tambahkan library rute',
             'Satu halaman tanpa rute, jauh lebih sederhana',
           ],
           [
@@ -694,7 +694,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Sering berarti ada dua salinan React di `node_modules`.' },
       ),
       p(
-        'Alasan nomor satu yang disebut pesannya adalah yang paling sering terjadi saat penyiapan, terutama kalau kamu memakai pustaka lokal yang punya `node_modules` sendiri. Periksa dengan `npm ls react`, dan kalau muncul lebih dari satu versi, itulah penyebabnya. Jalan keluarnya berbeda per alat, dan untuk npm biasanya lewat `overrides` di `package.json`.',
+        'Alasan nomor satu yang disebut pesannya adalah yang paling sering terjadi saat penyiapan, terutama kalau kamu memakai library lokal yang punya `node_modules` sendiri. Periksa dengan `npm ls react`, dan kalau muncul lebih dari satu versi, itulah penyebabnya. Jalan keluarnya berbeda per alat, dan untuk npm biasanya lewat `overrides` di `package.json`.',
       ),
       code(
         'text',
@@ -777,7 +777,7 @@ export const lessons: LessonDraft[] = [
             'Bisa memuat opsi yang sudah dihapus dan mode JSX lama. Mulai dari pembuat resmi',
           ],
           [
-            'Memasang pustaka rute, state, dan UI di hari pertama',
+            'Memasang library rute, state, dan UI di hari pertama',
             'Nanti pasti butuh',
             'Sebagian besar tidak pernah dipakai, dan tiap satunya kontrak jangka panjang. Pasang saat kebutuhannya nyata',
           ],
@@ -1280,7 +1280,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'spread props',
           meaning:
-            'Meneruskan seluruh sisa props sekaligus dengan `{...sisanya}`. Berguna untuk komponen pembungkus, tapi punya biaya: pembaca tidak lagi bisa melihat prop apa saja yang sebenarnya diterima hanya dengan membaca komponennya.',
+            'Meneruskan seluruh sisa props sekaligus dengan `{...sisanya}`. Berguna untuk komponen wrapper, tapi punya biaya: pembaca tidak lagi bisa melihat prop apa saja yang sebenarnya diterima hanya dengan membaca komponennya.',
         },
         {
           term: 'immutable',
@@ -1594,7 +1594,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Aksi berjalan sendiri saat halaman dimuat',
-            'Tanda kurung ikut ditulis pada penangan',
+            'Tanda kurung ikut ditulis pada handler',
             'Bungkus menjadi arrow function',
           ],
           [
@@ -2272,7 +2272,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'React hanya membandingkan `key` di antara elemen-elemen yang **dirender oleh `map` yang sama, dalam wadah yang sama**. Dua `<ul>` yang berbeda adalah dua "ruang lingkup" pencocokan yang terpisah sepenuhnya — kalau `a` dan `b` sama-sama punya item dengan `id: "1"`, React tidak akan pernah menganggap keduanya sebagai elemen yang sama, karena mereka bahkan tidak pernah dibandingkan satu sama lain.',
+        'React hanya membandingkan `key` di antara elemen-elemen yang **dirender oleh `map` yang sama, dalam container yang sama**. Dua `<ul>` yang berbeda adalah dua "ruang lingkup" pencocokan yang terpisah sepenuhnya — kalau `a` dan `b` sama-sama punya item dengan `id: "1"`, React tidak akan pernah menganggap keduanya sebagai elemen yang sama, karena mereka bahkan tidak pernah dibandingkan satu sama lain.',
       ),
 
       h2('`key` untuk memaksa reset'),
@@ -2736,7 +2736,7 @@ export const lessons: LessonDraft[] = [
             'Di dalam komponen',
             'Nilai yang benar-benar dihitung saat berjalan, misalnya posisi',
           ],
-          ['CSS Modules', 'File CSS per komponen', 'Project tanpa pustaka gaya, batasnya jelas'],
+          ['CSS Modules', 'File CSS per komponen', 'Project tanpa library gaya, batasnya jelas'],
           [
             'Tailwind',
             'File token, dipakai lewat kelas',
@@ -2777,7 +2777,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'Sesudah' },
       ),
       p(
-        'Bentuk `data-aktif={aktif || undefined}` punya satu detail yang layak diperhatikan. Nilai `undefined` membuat React **menghapus** atributnya, sedangkan `false` akan menghasilkan `data-aktif="false"` yang tetap ada di DOM. Karena pemilih CSS `[data-aktif]` mencocokkan keberadaan atributnya, membiarkan `false` berarti gayanya selalu berlaku. Ini persis jebakan atribut boolean dari Bab 4 Frontend Basic.',
+        'Bentuk `data-aktif={aktif || undefined}` punya satu detail yang layak diperhatikan. Nilai `undefined` membuat React **menghapus** atributnya, sedangkan `false` akan menghasilkan `data-aktif="false"` yang tetap ada di DOM. Karena selektor CSS `[data-aktif]` mencocokkan keberadaan atributnya, membiarkan `false` berarti gayanya selalu berlaku. Ini persis jebakan atribut boolean dari Bab 4 Frontend Basic.',
       ),
       code(
         'tsx',
@@ -2799,7 +2799,7 @@ export const lessons: LessonDraft[] = [
         'Inilah batas yang tepat untuk gaya inline, yaitu nilai yang benar-benar tidak bisa diketahui sebelum program berjalan. Lebar bilah kemajuan bergantung pada angka yang berubah terus, sehingga tidak mungkin dinyatakan sebagai kelas. Sebaliknya warna dan bentuk bilahnya tetap di CSS, sebab keduanya keputusan visual yang tidak bergantung pada data.',
       ),
       p(
-        'Perhatikan `Math.min(100, Math.max(0, persen))` yang membatasi nilainya. Tanpa itu, nilai 150 menghasilkan lebar 150 persen yang meluber keluar wadahnya, dan nilai negatif menghasilkan CSS yang tidak sah. Data yang datang dari perhitungan atau dari server tidak dijamin berada dalam rentang yang kamu harapkan, dan membatasinya di tempat pemakaian jauh lebih murah daripada menelusuri tata letak yang rusak.',
+        'Perhatikan `Math.min(100, Math.max(0, persen))` yang membatasi nilainya. Tanpa itu, nilai 150 menghasilkan lebar 150 persen yang meluber keluar container-nya, dan nilai negatif menghasilkan CSS yang tidak sah. Data yang datang dari perhitungan atau dari server tidak dijamin berada dalam rentang yang kamu harapkan, dan membatasinya di tempat pemakaian jauh lebih murah daripada menelusuri tata letak yang rusak.',
       ),
       callout(
         'warning',
@@ -2854,7 +2854,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Nilai `false` pada atribut data tetap menghasilkan atributnya.' },
       ),
       p(
-        'React menghapus atribut hanya untuk nilai `false` pada atribut boolean HTML yang sungguhan seperti `disabled`, dan atribut `data-` bukan termasuk itu. Untuk atribut data, gunakan `undefined` supaya benar-benar dihapus. Bentuk `data-aktif={aktif || undefined}` menghasilkan atribut saat aktif dan menghilangkannya saat tidak, dan itu yang dicocokkan pemilih CSS.',
+        'React menghapus atribut hanya untuk nilai `false` pada atribut boolean HTML yang sungguhan seperti `disabled`, dan atribut `data-` bukan termasuk itu. Untuk atribut data, gunakan `undefined` supaya benar-benar dihapus. Bentuk `data-aktif={aktif || undefined}` menghasilkan atribut saat aktif dan menghilangkannya saat tidak, dan itu yang dicocokkan selektor CSS.',
       ),
       code(
         'text',
@@ -2923,7 +2923,7 @@ export const lessons: LessonDraft[] = [
             "Nilai kosong menghasilkan spasi ganda dan kelas `undefined`. Kumpulkan ke array lalu `filter(Boolean).join(\\' \\')`",
           ],
           [
-            'Memakai pustaka CSS-in-JS untuk project sederhana',
+            'Memakai library CSS-in-JS untuk project sederhana',
             'Gaya dan komponen jadi di satu file',
             'Menambah biaya saat berjalan dan mempersulit rendering di server. Untuk sebagian besar kasus, kelas sudah cukup',
           ],
@@ -2935,7 +2935,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menganimasikan `width`, `height`, atau `top`',
             'Itu properti yang mengatur posisi',
-            'Keempatnya memicu perhitungan tata letak tiap bingkai. Pakai `transform` dan `opacity`, seperti diukur di Bab 4 Frontend Basic',
+            'Keempatnya memicu perhitungan tata letak tiap frame. Pakai `transform` dan `opacity`, seperti diukur di Bab 4 Frontend Basic',
           ],
         ],
       ),
@@ -3000,7 +3000,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'children',
           meaning:
-            'Prop khusus berisi **apa pun yang ditulis di antara tag pembuka dan penutup** sebuah komponen. Kekuatannya sering diremehkan: dengan `children`, komponen pembungkus **tidak perlu tahu apa pun** tentang isi yang ia bungkus.',
+            'Prop khusus berisi **apa pun yang ditulis di antara tag pembuka dan penutup** sebuah komponen. Kekuatannya sering diremehkan: dengan `children`, komponen wrapper **tidak perlu tahu apa pun** tentang isi yang ia bungkus.',
         },
         {
           term: 'ledakan prop',
@@ -3242,7 +3242,7 @@ export const lessons: LessonDraft[] = [
         'Perbedaan yang menentukan bukan panjangnya melainkan **siapa yang memutuskan isinya**. Di kolom kiri, `Dialog` harus tahu segala kemungkinan isi kakinya, sehingga tiap kebutuhan baru menjadi prop baru. Di kolom kanan, `Dialog` hanya tahu ia punya tiga area dan tidak peduli apa isinya. Menambah tombol ketiga tidak menyentuh file `Dialog` sama sekali.',
       ),
       p(
-        'Yang perlu jujur disebut, kolom kanan lebih panjang di tempat pemakaian. Itu memang harganya, dan ia sepadan justru ketika pemakaiannya beragam. Untuk dialog konfirmasi yang bentuknya selalu sama di sepuluh tempat, membuat komponen `DialogKonfirmasi` yang menerima tiga prop justru lebih tepat. Keduanya bisa hidup berdampingan, yaitu yang komposisional sebagai dasar, dan yang berprop sebagai pembungkus untuk pola yang sering berulang.',
+        'Yang perlu jujur disebut, kolom kanan lebih panjang di tempat pemakaian. Itu memang harganya, dan ia sepadan justru ketika pemakaiannya beragam. Untuk dialog konfirmasi yang bentuknya selalu sama di sepuluh tempat, membuat komponen `DialogKonfirmasi` yang menerima tiga prop justru lebih tepat. Keduanya bisa hidup berdampingan, yaitu yang komposisional sebagai dasar, dan yang berprop sebagai wrapper untuk pola yang sering berulang.',
       ),
       code(
         'tsx',
@@ -3393,7 +3393,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai komposisi untuk komponen yang bentuknya selalu sama',
             'Katanya komposisi lebih baik',
-            'Pemakainya jadi menulis sepuluh baris untuk hal yang bisa tiga prop. Sediakan pembungkus untuk pola yang sering berulang',
+            'Pemakainya jadi menulis sepuluh baris untuk hal yang bisa tiga prop. Sediakan wrapper untuk pola yang sering berulang',
           ],
           [
             'Mendefinisikan komponen di dalam komponen lain',
@@ -3413,7 +3413,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mengetik `children` sebagai `any`',
             'Isinya kan bisa apa saja',
-            '`ReactNode` sudah berarti apa saja yang bisa dirender, dan ia tetap menolak object dan janji yang memang tidak bisa',
+            '`ReactNode` sudah berarti apa saja yang bisa dirender, dan ia tetap menolak object dan Promise yang memang tidak bisa',
           ],
         ],
       ),
@@ -3498,7 +3498,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'batching',
           meaning:
-            'Terjemahannya **penggabungan**. Beberapa perubahan state yang terjadi berdekatan digabung menjadi **satu** render. Sejak React 18 ini berlaku otomatis di mana pun — termasuk di dalam `setTimeout` dan penangan Promise, yang sebelumnya tidak ikut digabung.',
+            'Terjemahannya **penggabungan**. Beberapa perubahan state yang terjadi berdekatan digabung menjadi **satu** render. Sejak React 18 ini berlaku otomatis di mana pun — termasuk di dalam `setTimeout` dan handler Promise, yang sebelumnya tidak ikut digabung.',
         },
         {
           term: 're-render',
@@ -3554,7 +3554,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kedua aturan ini menjelaskan hampir semua perilaku React yang tampak aneh. Aturan pertama tegas dan tidak melihat isi, sebab begitu **tipe** elemen di posisi yang sama berubah, React membuang seluruh subpohonnya dan membangun ulang dari nol. Pada contoh itu, `<Form />` di dalam `div` dan `<Form />` di dalam `span` **bukan komponen yang sama** bagi React meski tulisannya identik, karena pembungkusnya berubah sehingga seluruh isinya ikut dibongkar dan state di dalam form hilang. Aturan kedua adalah kebalikannya dan menjelaskan kenapa React murah, sebab tipe yang sama berarti elemen DOM-nya dipertahankan dan hanya prop yang berbeda yang diperbarui. Dari sinilah bug di kotak berikut berasal, karena komponen yang didefinisikan ulang tiap render menghasilkan **tipe** yang berbeda setiap kali sehingga aturan pertama berlaku terus-menerus.',
+        'Kedua aturan ini menjelaskan hampir semua perilaku React yang tampak aneh. Aturan pertama tegas dan tidak melihat isi, sebab begitu **tipe** elemen di posisi yang sama berubah, React membuang seluruh subpohonnya dan membangun ulang dari nol. Pada contoh itu, `<Form />` di dalam `div` dan `<Form />` di dalam `span` **bukan komponen yang sama** bagi React meski tulisannya identik, karena wrapper-nya berubah sehingga seluruh isinya ikut dibongkar dan state di dalam form hilang. Aturan kedua adalah kebalikannya dan menjelaskan kenapa React murah, sebab tipe yang sama berarti elemen DOM-nya dipertahankan dan hanya prop yang berbeda yang diperbarui. Dari sinilah bug di kotak berikut berasal, karena komponen yang didefinisikan ulang tiap render menghasilkan **tipe** yang berbeda setiap kali sehingga aturan pertama berlaku terus-menerus.',
       ),
       callout(
         'danger',
@@ -3673,7 +3673,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Yang mahal bukan React, melainkan pekerjaan di dalam komponen.' },
       ),
       p(
-        'Ini pola yang sudah muncul di Bab 1 Frontend Basic saat membahas `formatRupiah`, yaitu objek pemformat dibuat sekali di luar fungsi. Di React alasannya sama dan dampaknya lebih besar, sebab fungsi komponen dipanggil ulang jauh lebih sering daripada fungsi biasa. Aturan yang bisa dipegang, apa pun yang tidak bergantung pada props atau state layak dipindahkan ke luar komponen.',
+        'Ini pola yang sudah muncul di Bab 1 Frontend Basic saat membahas `formatRupiah`, yaitu objek formatter dibuat sekali di luar fungsi. Di React alasannya sama dan dampaknya lebih besar, sebab fungsi komponen dipanggil ulang jauh lebih sering daripada fungsi biasa. Aturan yang bisa dipegang, apa pun yang tidak bergantung pada props atau state layak dipindahkan ke luar komponen.',
       ),
       p(
         'Cara menemukan penyebab sungguhan seperti ini bukan menebak melainkan mengukur. Tab Profiler di React DevTools merekam tiap render, menyebut komponen mana yang memakan waktu, dan menyebut alasan ia di-render ulang. Sepuluh detik merekam di sana menghemat berjam-jam menebak, dan hampir selalu penyebabnya bukan yang pertama kali diduga.',
@@ -3681,7 +3681,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Jangan mengoptimalkan sebelum mengukur',
-        'Menambahkan pembungkus pengoptimalan ke seluruh komponen menambah biaya perbandingan pada tiap render, dan untuk sebagian besar komponen biaya itu lebih besar daripada penghematannya. Rekam di Profiler lebih dulu, cari komponen yang benar-benar memakan waktu, lalu perbaiki yang itu saja. Ini persis disiplin yang sama dengan pengukuran performa DOM di Bab 4 Frontend Basic.',
+        'Menambahkan wrapper pengoptimalan ke seluruh komponen menambah biaya perbandingan pada tiap render, dan untuk sebagian besar komponen biaya itu lebih besar daripada penghematannya. Rekam di Profiler lebih dulu, cari komponen yang benar-benar memakan waktu, lalu perbaiki yang itu saja. Ini persis disiplin yang sama dengan pengukuran performa DOM di Bab 4 Frontend Basic.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -3888,7 +3888,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'memo',
           meaning:
-            'Pembungkus komponen yang **melewati re-render** kalau props-nya tidak berubah. Perbandingannya dangkal, jadi ia hanya bekerja kalau props berupa object dan fungsi juga stabil — dan itulah kenapa ketiganya (`memo`, `useMemo`, `useCallback`) hampir selalu dipakai bertiga.',
+            'Wrapper komponen yang **melewati re-render** kalau props-nya tidak berubah. Perbandingannya dangkal, jadi ia hanya bekerja kalau props berupa object dan fungsi juga stabil — dan itulah kenapa ketiganya (`memo`, `useMemo`, `useCallback`) hampir selalu dipakai bertiga.',
         },
         {
           term: 'referential equality',
@@ -3946,7 +3946,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Perbandingan ini memperlihatkan apa yang sebenarnya dibayar oleh memoization manual, yaitu **kode yang lebih sulit dibaca demi optimasi yang tidak terlihat.** Kolom kanan bukan versi yang lebih lambat, melainkan versi yang sama dengan memoization yang disisipkan compiler saat build alih-alih ditulis tangan. Yang hilang dari kolom kiri layak dicatat satu per satu, yaitu array dependensi yang harus dijaga tetap benar setiap kali kode di dalamnya berubah, pembungkus `useCallback` yang mengaburkan bahwa isinya cuma satu baris, dan `memo()` di ekspor yang mudah terlupa. Ketiganya adalah pekerjaan yang tidak menambah kemampuan apa pun bagi pengguna, dan justru karena mekanis, ia jenis pekerjaan yang paling tepat diserahkan ke alat.',
+        'Perbandingan ini memperlihatkan apa yang sebenarnya dibayar oleh memoization manual, yaitu **kode yang lebih sulit dibaca demi optimasi yang tidak terlihat.** Kolom kanan bukan versi yang lebih lambat, melainkan versi yang sama dengan memoization yang disisipkan compiler saat build alih-alih ditulis tangan. Yang hilang dari kolom kiri layak dicatat satu per satu, yaitu array dependensi yang harus dijaga tetap benar setiap kali kode di dalamnya berubah, wrapper `useCallback` yang mengaburkan bahwa isinya cuma satu baris, dan `memo()` di ekspor yang mudah terlupa. Ketiganya adalah pekerjaan yang tidak menambah kemampuan apa pun bagi pengguna, dan justru karena mekanis, ia jenis pekerjaan yang paling tepat diserahkan ke alat.',
       ),
 
       h2('Syaratnya: komponenmu harus murni'),
@@ -4035,7 +4035,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Tabel pesanan di-render ulang setiap kali pengguna mengetik di kotak pencarian, dan tim menghabiskan dua hari menaburkan pembungkus pengoptimalan ke seluruh komponen. Hasilnya kode yang penuh pembungkus, satu bug baru karena daftar dependensi yang tidak lengkap, dan peningkatan kecepatan yang nyaris tidak terukur. Sebulan kemudian React Compiler dinyalakan, seluruh pembungkus itu dihapus, dan hasilnya justru lebih cepat.',
+        'Tabel pesanan di-render ulang setiap kali pengguna mengetik di kotak pencarian, dan tim menghabiskan dua hari menaburkan wrapper pengoptimalan ke seluruh komponen. Hasilnya kode yang penuh wrapper, satu bug baru karena daftar dependensi yang tidak lengkap, dan peningkatan kecepatan yang nyaris tidak terukur. Sebulan kemudian React Compiler dinyalakan, seluruh wrapper itu dihapus, dan hasilnya justru lebih cepat.',
       ),
       p(
         'Compiler mengubah pertanyaan yang perlu kamu jawab. Yang tadinya di mana harus memasang pengoptimalan, kini menjadi apakah kodeku mengikuti aturan React.',
@@ -4066,7 +4066,7 @@ export const lessons: LessonDraft[] = [
           return <Tabel kolom={kolom} onPilih={tanganiPilih} total={total} />;
           `,
           notes: [
-            'Tiga pembungkus, tiga daftar dependensi yang harus dijaga tetap benar',
+            'Tiga wrapper, tiga daftar dependensi yang harus dijaga tetap benar',
             'Daftar yang salah menghasilkan nilai basi, dan itu bug yang senyap',
           ],
         },
@@ -4265,7 +4265,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Cara memeriksa apakah compiler benar-benar bekerja',
-        'React DevTools menandai komponen yang dioptimalkan compiler dengan lencana khusus. Buka tab Components, pilih sebuah komponen, dan lihat apakah lencananya ada. Kalau sebuah komponen yang kamu harapkan dioptimalkan ternyata tidak bertanda, jalankan plugin lint pada file itu dan hampir selalu ada pelanggaran aturan di dalamnya.',
+        'React DevTools menandai komponen yang dioptimalkan compiler dengan badge khusus. Buka tab Components, pilih sebuah komponen, dan lihat apakah badge-nya ada. Kalau sebuah komponen yang kamu harapkan dioptimalkan ternyata tidak bertanda, jalankan plugin lint pada file itu dan hampir selalu ada pelanggaran aturan di dalamnya.',
       ),
       divider,
       h2('Rangkuman'),
@@ -4583,7 +4583,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Halaman profil yang baru kamu bangun bekerja. Sekarang tiga permintaan datang sekaligus, yaitu tampilkan lencana verifikasi kalau akunnya terverifikasi, tampilkan daftar keahlian yang bisa disaring, dan pastikan halamannya tetap berguna saat sebagian data tidak ada. Ketiganya menyentuh seluruh materi bab ini, dan yang ketiga adalah yang paling sering dilewati.',
+        'Halaman profil yang baru kamu bangun bekerja. Sekarang tiga permintaan datang sekaligus, yaitu tampilkan badge verifikasi kalau akunnya terverifikasi, tampilkan daftar keahlian yang bisa disaring, dan pastikan halamannya tetap berguna saat sebagian data tidak ada. Ketiganya menyentuh seluruh materi bab ini, dan yang ketiga adalah yang paling sering dilewati.',
       ),
       p(
         'Bentuk di bawah menggabungkan enam sub-bab sebelumnya menjadi satu halaman yang siap menghadapi data sungguhan.',

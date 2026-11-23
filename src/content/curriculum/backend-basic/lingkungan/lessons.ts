@@ -541,7 +541,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'npm',
           meaning:
-            'Singkatan dari *Node Package Manager*, alat yang ikut terpasang bersama Node untuk memasang pustaka, mencatat kebutuhan project di `package.json`, dan menjalankan script. Dibaca huruf per huruf. Saat kamu mengetik `npm install express`, npm mengunduh pustaka itu ke folder `node_modules` dan mencatatnya.',
+            'Singkatan dari *Node Package Manager*, alat yang ikut terpasang bersama Node untuk memasang library, mencatat kebutuhan project di `package.json`, dan menjalankan script. Dibaca huruf per huruf. Saat kamu mengetik `npm install express`, npm mengunduh library itu ke folder `node_modules` dan mencatatnya.',
         },
         {
           term: 'npx',
@@ -571,7 +571,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'package.json',
           meaning:
-            'File JSON di akar project yang menjadi kartu identitasnya. Isinya nama project, daftar pustaka yang dibutuhkan, script yang bisa dijalankan, dan aturan lain seperti `type` dan `engines`. Hampir semua perintah npm mencari file ini di direktori kerja, dan gagal bila tidak menemukannya.',
+            'File JSON di akar project yang menjadi kartu identitasnya. Isinya nama project, daftar library yang dibutuhkan, script yang bisa dijalankan, dan aturan lain seperti `type` dan `engines`. Hampir semua perintah npm mencari file ini di direktori kerja, dan gagal bila tidak menemukannya.',
         },
         {
           term: 'engines',
@@ -596,7 +596,7 @@ export const lessons: LessonDraft[] = [
             '26.11.1',
             'tidak ada',
             'Current',
-            'Terbaru, belum LTS. Pustaka mungkin belum mendukungnya',
+            'Terbaru, belum LTS. Library mungkin belum mendukungnya',
           ],
           ['24.21.0', 'Krypton', 'LTS', 'Pilihan untuk belajar dan untuk produksi'],
           ['22.23.3', 'Jod', 'LTS', 'Masih didukung, dipakai banyak project yang sudah berjalan'],
@@ -901,7 +901,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memilih versi Current karena nomornya paling besar',
             'Yang terbaru pasti yang terbaik',
-            'Versi Current belum LTS. Dokumentasi resmi menganjurkan LTS untuk produksi, dan pustaka kadang belum mendukung versi terbaru',
+            'Versi Current belum LTS. Dokumentasi resmi menganjurkan LTS untuk produksi, dan library kadang belum mendukung versi terbaru',
           ],
           [
             'Memasang Node langsung dari situs tanpa version manager',
@@ -1012,12 +1012,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Composer',
           meaning:
-            'Pengelola paket untuk PHP, padanan npm di dunia JavaScript. Ia membaca kebutuhan project dari `composer.json`, mengunduh pustaka ke folder `vendor`, dan memeriksa apakah PHP di komputermu memenuhi syarat setiap pustaka, termasuk ekstensi yang dibutuhkan. Pemeriksaan terakhir inilah yang menghasilkan pesan `it is missing from your system`.',
+            'Pengelola paket untuk PHP, padanan npm di dunia JavaScript. Ia membaca kebutuhan project dari `composer.json`, mengunduh library ke folder `vendor`, dan memeriksa apakah PHP di komputermu memenuhi syarat setiap library, termasuk ekstensi yang dibutuhkan. Pemeriksaan terakhir inilah yang menghasilkan pesan `it is missing from your system`.',
         },
         {
           term: 'composer.json dan vendor',
           meaning:
-            '`composer.json` adalah daftar kebutuhan project PHP, padanan `package.json`. Folder `vendor` adalah tempat Composer menyimpan pustaka yang diunduh, padanan `node_modules`. Folder `vendor` tidak di-commit, sebab isinya bisa dibuat ulang kapan saja dengan `composer install`.',
+            '`composer.json` adalah daftar kebutuhan project PHP, padanan `package.json`. Folder `vendor` adalah tempat Composer menyimpan library yang diunduh, padanan `node_modules`. Folder `vendor` tidak di-commit, sebab isinya bisa dibuat ulang kapan saja dengan `composer install`.',
         },
         {
           term: 'php.new',
@@ -1207,7 +1207,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Dua pelajaran keluar dari tabel itu. Pertama, Composer tidak memberikan daftar lengkap, jadi bandingkan sendiri keluaran `php -m` dengan daftar di dokumentasi sebelum mulai. Kedua, `ext-xmlwriter` bahkan **tidak ada** di daftar tiga belas ekstensi dokumentasi Laravel. Pesan lengkapnya menyebut siapa yang meminta, yaitu `phpunit/phpunit`, pustaka untuk menjalankan test yang ikut terpasang di setiap project Laravel baru. Daftar di dokumentasi adalah syarat minimum framework-nya, bukan jaminan untuk seluruh project.',
+        'Dua pelajaran keluar dari tabel itu. Pertama, Composer tidak memberikan daftar lengkap, jadi bandingkan sendiri keluaran `php -m` dengan daftar di dokumentasi sebelum mulai. Kedua, `ext-xmlwriter` bahkan **tidak ada** di daftar tiga belas ekstensi dokumentasi Laravel. Pesan lengkapnya menyebut siapa yang meminta, yaitu `phpunit/phpunit`, library untuk menjalankan test yang ikut terpasang di setiap project Laravel baru. Daftar di dokumentasi adalah syarat minimum framework-nya, bukan jaminan untuk seluruh project.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -1267,7 +1267,7 @@ export const lessons: LessonDraft[] = [
         [
           [
             '`it is missing from your system`',
-            'Ekstensi PHP yang diminta sebuah pustaka belum aktif',
+            'Ekstensi PHP yang diminta sebuah library belum aktif',
             'Bandingkan `php -m` dengan daftar dokumentasi, lalu pasang PHP lengkap lewat jalur resmi',
           ],
           [

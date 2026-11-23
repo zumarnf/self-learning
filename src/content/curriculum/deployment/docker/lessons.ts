@@ -138,7 +138,7 @@ export const lessons: LessonDraft[] = [
           Sistem di dalam image : Alpine Linux v3.24
 
         Dua versi Node yang berbeda mayor, di atas dua distribusi
-        dengan pustaka sistem yang berbeda. Kode yang sama, dua
+        dengan library sistem yang berbeda. Kode yang sama, dua
         lingkungan yang sama sekali lain.
         `,
         {
@@ -147,7 +147,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Yang dibawa container bukan hanya versi runtime. Ia membawa pustaka sistem, lokal, zona waktu, dan letak file, dan justru hal-hal itulah yang paling sering berbeda tanpa disadari.',
+        'Yang dibawa container bukan hanya versi runtime. Ia membawa library sistem, lokal, zona waktu, dan letak file, dan justru hal-hal itulah yang paling sering berbeda tanpa disadari.',
       ),
       code(
         'text',
@@ -155,7 +155,7 @@ export const lessons: LessonDraft[] = [
         Yang ikut terbawa, dan sering menjadi penyebab selisih:
 
           versi runtime            Node, PHP, Python
-          pustaka sistem           glibc versus musl di Alpine
+          library sistem           glibc versus musl di Alpine
           lokal dan zona waktu     urutan sortir, format tanggal
           alat baris perintah      versi openssl, curl, imagemagick
           peka huruf besar kecil   macOS tidak, Linux ya
@@ -941,7 +941,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Memperkecil'),
       ol(
-        '**Multi-stage build** — perkakas build tidak ikut ke image runtime.',
+        '**Multi-stage build** — tool build tidak ikut ke image runtime.',
         '**Image dasar minimal** — `alpine` atau `slim`.',
         '**`npm ci --omit=dev`** — devDependency tidak dibutuhkan saat berjalan.',
         '**`output: standalone`** di Next.js — hanya menyertakan yang benar-benar dipakai.',
@@ -1369,7 +1369,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         '`docker compose down -v` menghapus data database',
-        'Bendera `-v` menghapus volume — termasuk seluruh isi database lokalmu. Kalau kamu punya data uji yang butuh waktu menyiapkannya, ia hilang tanpa konfirmasi. Pakai `down` biasa untuk sekadar menghentikan.',
+        'Flag `-v` menghapus volume — termasuk seluruh isi database lokalmu. Kalau kamu punya data uji yang butuh waktu menyiapkannya, ia hilang tanpa konfirmasi. Pakai `down` biasa untuk sekadar menghentikan.',
       ),
 
       h2('`depends_on` saja tidak cukup'),
@@ -1848,7 +1848,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "`limits` dan `reservations` menjawab dua hal berbeda. `limits` adalah **batas atas keras**: container yang melewati `memory: 512M` dimatikan oleh kernel (OOM kill), dan yang melewati `cpus: '1.0'` diperlambat, bukan dimatikan. `reservations: memory: 256M` adalah jaminan minimum yang dipakai penjadwal untuk memutuskan apakah host masih muat menampung container ini.",
+        "`limits` dan `reservations` menjawab dua hal berbeda. `limits` adalah **batas atas keras**: container yang melewati `memory: 512M` dimatikan oleh kernel (OOM kill), dan yang melewati `cpus: '1.0'` diperlambat, bukan dimatikan. `reservations: memory: 256M` adalah jaminan minimum yang dipakai scheduler untuk memutuskan apakah host masih muat menampung container ini.",
       ),
       p(
         'Batas memori bukan sekadar pengaman untuk container itu sendiri — ia mencegah satu layanan yang bocor memori menghabiskan RAM host dan menjatuhkan **semua** layanan lain di mesin yang sama. Peringatan di bawah menjelaskan jebakan khas Node: batas dari Docker saja tidak cukup, karena V8 menyetel ukuran heap-nya dari memori host, bukan dari batas container.',
@@ -2032,7 +2032,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Jeda lima detik itu sering dianggap berlebihan dan justru bagian yang paling menentukan. Load balancer memerlukan waktu untuk melihat bahwa sebuah instance tidak lagi siap, dan tanpa jeda itu, permintaan tetap dikirim ke proses yang sudah menutup pendengarnya.',
+        'Jeda lima detik itu sering dianggap berlebihan dan justru bagian yang paling menentukan. Load balancer memerlukan waktu untuk melihat bahwa sebuah instance tidak lagi siap, dan tanpa jeda itu, permintaan tetap dikirim ke proses yang sudah menutup listener-nya.',
       ),
 
       h2('Saat error-nya muncul'),

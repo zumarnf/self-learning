@@ -66,7 +66,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'graph',
           meaning:
-            'Keluarga yang menyimpan simpul beserta hubungannya, dan dirancang untuk menelusuri hubungan itu. Contohnya Neo4j. Berguna ketika pertanyaannya berbentuk "siapa saja yang terhubung dengan siapa dalam tiga langkah", yang di SQL berarti join berlapis yang sangat mahal.',
+            'Keluarga yang menyimpan node beserta hubungannya, dan dirancang untuk menelusuri hubungan itu. Contohnya Neo4j. Berguna ketika pertanyaannya berbentuk "siapa saja yang terhubung dengan siapa dalam tiga langkah", yang di SQL berarti join berlapis yang sangat mahal.',
         },
         {
           term: 'schema (skema)',
@@ -258,7 +258,7 @@ export const lessons: LessonDraft[] = [
           ['File dan gambar', 'Object storage', 'Besar, dan tidak perlu ditanyai'],
           ['Indeks pencarian', 'Mesin pencari', 'Peringkat dan pencocokan teks'],
           ['Riwayat pesan', 'Wide-column', 'Tulis sangat banyak, baca per percakapan'],
-          ['Peristiwa untuk analitik', 'Penyimpanan kolom', 'Agregasi atas data yang sangat besar'],
+          ['Event untuk analitik', 'Penyimpanan kolom', 'Agregasi atas data yang sangat besar'],
         ],
       ),
       callout(
@@ -824,7 +824,7 @@ export const lessons: LessonDraft[] = [
           sesi di memori proses    -> pengguna keluar secara acak
           file di disk lokal       -> kadang tidak ditemukan
           job berkala              -> berjalan beberapa kali
-          pembatasan laju          -> batasnya berlipat
+          rate limiting            -> batasnya berlipat
           cache di memori          -> tidak pernah kena
           IP dan protokol          -> terbaca sebagai proxy dan http,
                                       sehingga cookie Secure tidak
@@ -861,7 +861,7 @@ export const lessons: LessonDraft[] = [
           membuat lebih banyak data muat di cache basis data.
 
         LANGKAH 2 — pisahkan peran
-          Basis data pindah ke mesinnya sendiri. Pekerja antrean
+          Basis data pindah ke mesinnya sendiri. Queue worker
           pindah ke mesinnya sendiri.
 
         LANGKAH 3 — tambah mesin untuk lapisan aplikasi
@@ -941,7 +941,7 @@ export const lessons: LessonDraft[] = [
 
         Diukur aritmetikanya:
           10 instance x pool 10 = 100 koneksi
-          + 4 pekerja antrean x pool 5 = 20
+          + 4 queue worker x pool 5 = 20
           = 120, sementara paket basis datanya mengizinkan 60
 
         Menambah instance aplikasi tidak menambah kapasitas basis
@@ -999,7 +999,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menambah mesin tanpa menyiapkan aplikasinya',
             'Tinggal dijalankan lebih banyak',
-            'Enam kelas bug muncul bersamaan: sesi, file, job, pembatasan laju, cache, dan header teruskan',
+            'Enam kelas bug muncul bersamaan: sesi, file, job, rate limiting, cache, dan header teruskan',
           ],
           [
             'Tidak menghitung akibatnya pada ketersediaan',
@@ -1009,7 +1009,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Satu pertanyaan memisahkan dua jalur itu dengan cukup tepat, dan ia bukan pertanyaan tentang beban. Apakah yang kamu butuhkan lebih banyak kapasitas, atau lebih sedikit titik kegagalan tunggal? Bila jawabannya kapasitas, memperbesar mesin hampir selalu lebih murah sampai batasnya benar-benar tercapai. Bila jawabannya ketersediaan, tidak ada mesin sebesar apa pun yang bisa menggantikan dua mesin, dan pekerjaan menyiapkan aplikasinya harus dimulai sekarang.',
+        'Satu pertanyaan memisahkan dua jalur itu dengan cukup tepat, dan ia bukan pertanyaan tentang beban. Apakah yang kamu butuhkan lebih banyak kapasitas, atau lebih sedikit single point of failure? Bila jawabannya kapasitas, memperbesar mesin hampir selalu lebih murah sampai batasnya benar-benar tercapai. Bila jawabannya ketersediaan, tidak ada mesin sebesar apa pun yang bisa menggantikan dua mesin, dan pekerjaan menyiapkan aplikasinya harus dimulai sekarang.',
       ),
       references(
         {
@@ -1324,7 +1324,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Split-brain adalah kegagalan yang paling mahal pada susunan berreplika',
-        'Ketika dua mesin sama-sama menerima penulisan, tidak ada cara otomatis menggabungkannya kembali tanpa kehilangan sebagian. Karena itu perpindahan otomatis selalu memerlukan kesepakatan mayoritas, dan karena itu pula jumlah anggota yang ganjil lebih disukai. Perkakas seperti Patroni menangani seluruh urusan ini, dan menuliskannya sendiri jauh lebih sulit daripada yang terlihat.',
+        'Ketika dua mesin sama-sama menerima penulisan, tidak ada cara otomatis menggabungkannya kembali tanpa kehilangan sebagian. Karena itu perpindahan otomatis selalu memerlukan kesepakatan mayoritas, dan karena itu pula jumlah anggota yang ganjil lebih disukai. Tool seperti Patroni menangani seluruh urusan ini, dan menuliskannya sendiri jauh lebih sulit daripada yang terlihat.',
       ),
       p(
         'Bagi aplikasi, langkah keempat berarti alamat basis data tidak boleh ditulis mati di konfigurasi satu per satu. Yang lazim dipakai adalah satu alamat perantara yang selalu menunjuk leader yang sedang aktif, misalnya lewat pooler atau lewat catatan DNS internal yang diperbarui saat perpindahan.',
@@ -1545,7 +1545,7 @@ export const lessons: LessonDraft[] = [
           ERROR: cannot execute INSERT in a read-only transaction
 
         Pesan ini BAIK. Ia muncul ketika kode yang seharusnya membaca
-        ternyata menulis, misalnya karena pustaka ORM memperbarui
+        ternyata menulis, misalnya karena library ORM memperbarui
         waktu akses terakhir, atau karena satu jalur kode memakai
         koneksi yang salah.
 
@@ -2067,9 +2067,9 @@ export const lessons: LessonDraft[] = [
 
         Aturannya: JANGAN pernah memanggil layanan luar di dalam
         transaksi. Tulis niatnya ke tabel, commit, lalu kerjakan
-        panggilannya di luar dengan kunci idempotensi.
+        panggilannya di luar dengan idempotency key.
 
-        Diuji di bab Desain API: satu kunci idempotensi, lima
+        Diuji di bab Desain API: satu idempotency key, lima
         permintaan bersamaan -> satu pembayaran yang lahir.
         `,
       ),
@@ -2499,7 +2499,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bagian waktu di depan itu penting dan sering luput. Id yang terurut menurut waktu membuat penyisipan ke index selalu terjadi di ujung, sedangkan id acak menyebar penyisipan ke seluruh index dan membuatnya jauh lebih mahal. Inilah alasan UUID versi 7 lebih disukai daripada versi 4 untuk kunci utama.',
+        'Bagian waktu di depan itu penting dan sering luput. Id yang terurut menurut waktu membuat penyisipan ke index selalu terjadi di ujung, sedangkan id acak menyebar penyisipan ke seluruh index dan membuatnya jauh lebih mahal. Inilah alasan UUID versi 7 lebih disukai daripada versi 4 untuk primary key.',
       ),
       callout(
         'warning',
@@ -2513,7 +2513,7 @@ export const lessons: LessonDraft[] = [
       ),
       ol(
         '**Sertakan calon shard key di setiap tabel.** Kolom `pengguna_id` di tabel komentar tidak memberatkan apa pun sekarang, dan ia adalah syarat mutlak nanti.',
-        '**Pakai id yang unik secara global sejak awal.** UUID versi 7 sebagai kunci utama menghilangkan seluruh urusan penerbitan id di kemudian hari.',
+        '**Pakai id yang unik secara global sejak awal.** UUID versi 7 sebagai primary key menghilangkan seluruh urusan penerbitan id di kemudian hari.',
         '**Hindari `JOIN` yang melintasi calon batas shard di hot path.** Kalau sebuah pertanyaan sudah sekarang menyeberang, ia akan menjadi masalah nanti.',
         '**Kumpulkan akses data di satu lapisan.** Ketika seluruh query melewati satu tempat, memasukkan pemilihan shard berarti mengubah satu lapisan, bukan seluruh kode.',
       ),
@@ -2593,7 +2593,7 @@ export const lessons: LessonDraft[] = [
             'Direktori',
             'Tabel pemetaan kunci ke shard',
             'Perlu memindahkan entitas tertentu',
-            'Tabel pemetaannya menjadi titik kegagalan tunggal',
+            'Tabel pemetaannya menjadi single point of failure',
           ],
         ],
       ),
@@ -2756,7 +2756,7 @@ export const lessons: LessonDraft[] = [
           label: 'PostgreSQL: UUID Type',
           href: 'https://www.postgresql.org/docs/current/datatype-uuid.html',
           source: 'PostgreSQL',
-          note: 'Tipe UUID sebagai kunci utama yang unik tanpa koordinasi.',
+          note: 'Tipe UUID sebagai primary key yang unik tanpa koordinasi.',
         },
       ),
     ],
@@ -3243,7 +3243,7 @@ export const lessons: LessonDraft[] = [
         Menjalankannya saat jam puncak berarti memperburuk keadaan
         yang justru ingin diperbaiki.
 
-        Yang menutupnya: pemindahan bertahap dengan batas laju, dan
+        Yang menutupnya: pemindahan bertahap dengan rate limit, dan
         dijadwalkan pada jam sepi — bukan dijalankan sebagai reaksi
         terhadap beban yang sedang tinggi.
         `,
@@ -3499,7 +3499,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Trigger punya satu kelebihan yang sulit ditandingi, yaitu ia tetap bekerja ketika seseorang menghapus baris lewat perkakas basis data secara langsung. Kelemahannya, logika itu tidak terlihat oleh pembaca kode aplikasi, sehingga keberadaannya harus dicatat di tempat yang dibaca orang.',
+        'Trigger punya satu kelebihan yang sulit ditandingi, yaitu ia tetap bekerja ketika seseorang menghapus baris lewat tool basis data secara langsung. Kelemahannya, logika itu tidak terlihat oleh pembaca kode aplikasi, sehingga keberadaannya harus dicatat di tempat yang dibaca orang.',
       ),
       p(
         'Apa pun cara yang dipilih, sediakan rekonsiliasi. Penyimpangan akan terjadi cepat atau lambat, dan tanpa mekanisme perbaikan angkanya akan salah selamanya.',

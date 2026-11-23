@@ -713,7 +713,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'gap vs space-y',
           meaning:
-            '`gap-4` memberi jarak antar-anak pada wadah **flex atau grid**, sementara `space-y-4` menyisipkan margin pada tiap anak kecuali yang pertama. `gap` lebih bersih dan lebih jarang mengejutkan; `space-y` berguna untuk wadah yang bukan flex maupun grid.',
+            '`gap-4` memberi jarak antar-anak pada container **flex atau grid**, sementara `space-y-4` menyisipkan margin pada tiap anak kecuali yang pertama. `gap` lebih bersih dan lebih jarang mengejutkan; `space-y` berguna untuk container yang bukan flex maupun grid.',
         },
         {
           term: 'skala warna',
@@ -1052,7 +1052,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Grid',
           meaning:
-            'Sistem tata letak **dua dimensi** — baris dan kolom sekaligus. Bedanya dengan Flexbox bukan soal mana yang lebih baru: Grid membiarkanmu menetapkan kerangkanya **dari wadah**, sementara Flexbox membiarkan isinya yang menentukan. Pilih Grid untuk galeri, dashboard, dan tata letak halaman.',
+            'Sistem tata letak **dua dimensi** — baris dan kolom sekaligus. Bedanya dengan Flexbox bukan soal mana yang lebih baru: Grid membiarkanmu menetapkan kerangkanya **dari container**, sementara Flexbox membiarkan isinya yang menentukan. Pilih Grid untuk galeri, dashboard, dan tata letak halaman.',
         },
         {
           term: 'main axis / cross axis',
@@ -1103,7 +1103,7 @@ export const lessons: LessonDraft[] = [
           ['Satu baris atau satu kolom', '**Flex**'],
           ['Baris dan kolom sekaligus', '**Grid**'],
           ['Ukuran mengikuti isi', 'Flex'],
-          ['Ukuran ditentukan wadah', 'Grid'],
+          ['Ukuran ditentukan container', 'Grid'],
           ['Kartu sejajar dengan tinggi sama', 'Grid'],
           ['Navbar, toolbar, deretan tombol', 'Flex'],
         ],
@@ -1185,7 +1185,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bagian dalam kurung siku itu adalah CSS grid biasa, dan dua fungsinya bekerja berpasangan. `minmax(240px, 1fr)` berkata "tiap kolom minimal 240px, tapi boleh melar mengisi ruang". `auto-fill` berkata "buat sebanyak mungkin kolom yang muat". Gabungannya membuat browser sendiri yang menghitung, sehingga di layar 800px muat tiga kolom, di layar 500px hanya dua, dan di ponsel satu, **tanpa satu pun breakpoint yang kamu tulis**. Perhatikan bentuk yang dipakai adalah `grid-cols-[…]` dan bukan `[grid-template-columns:…]`. Keduanya menghasilkan CSS yang sama, tetapi yang pertama lebih pendek dan mengikuti penamaan utility lain. Kelemahannya juga perlu disadari. Karena breakpoint-nya ditentukan lebar wadah, kamu kehilangan kendali atas jumlah kolom di ukuran tertentu, sehingga untuk kasus itu `md:grid-cols-2` yang eksplisit tetap lebih tepat.',
+        'Bagian dalam kurung siku itu adalah CSS grid biasa, dan dua fungsinya bekerja berpasangan. `minmax(240px, 1fr)` berkata "tiap kolom minimal 240px, tapi boleh melar mengisi ruang". `auto-fill` berkata "buat sebanyak mungkin kolom yang muat". Gabungannya membuat browser sendiri yang menghitung, sehingga di layar 800px muat tiga kolom, di layar 500px hanya dua, dan di ponsel satu, **tanpa satu pun breakpoint yang kamu tulis**. Perhatikan bentuk yang dipakai adalah `grid-cols-[…]` dan bukan `[grid-template-columns:…]`. Keduanya menghasilkan CSS yang sama, tetapi yang pertama lebih pendek dan mengikuti penamaan utility lain. Kelemahannya juga perlu disadari. Karena breakpoint-nya ditentukan lebar container, kamu kehilangan kendali atas jumlah kolom di ukuran tertentu, sehingga untuk kasus itu `md:grid-cols-2` yang eksplisit tetap lebih tepat.',
       ),
       p(
         'Kolom menyesuaikan sendiri berdasarkan ruang yang tersedia — tanpa satu pun `md:` atau `lg:`. Berguna untuk galeri kartu yang jumlahnya berubah-ubah.',
@@ -1257,13 +1257,13 @@ export const lessons: LessonDraft[] = [
         Nama file yang diuji:
           laporan-keuangan-kuartal-ketiga-2026-final-revisi.pdf
 
-        Diukur di Chrome 151, wadah w-64 = 256px:
+        Diukur di Chrome 151, container w-64 = 256px:
 
           TANPA min-w-0
-            lebar kolom teks        : 400,66px      <-- lebih lebar dari wadahnya
+            lebar kolom teks        : 400,66px      <-- lebih lebar dari container-nya
             min-width yang dihitung : auto
             isi baris melebar ke    : 475px
-            tepi kanan tombol Hapus : 476px         <-- 220px di luar wadah
+            tepi kanan tombol Hapus : 476px         <-- 220px di luar container
 
           DENGAN min-w-0
             lebar kolom teks        : 179,77px
@@ -1279,12 +1279,12 @@ export const lessons: LessonDraft[] = [
         'Penyebabnya satu aturan CSS yang jarang disebut. Sebuah flex item punya `min-width: auto` secara bawaan, dan `auto` di situ berarti **tidak boleh lebih kecil daripada isi terkecilnya**. Isi terkecil dari kolom tengah itu adalah kata terpanjang di dalamnya, dan nama file tanpa spasi seluruhnya adalah satu kata. Jadi kolom itu menolak menyempit, `flex-1` tidak bisa menahannya, dan tombolnya terdorong keluar.',
       ),
       p(
-        '`truncate` tidak menyelamatkannya karena `truncate` menempel pada `<p>`, sedangkan yang menolak menyempit adalah `<div>` pembungkusnya. Aturan `min-width: auto` menjadi nol hanya pada elemen yang **dirinya sendiri** punya `overflow` selain `visible`, dan pembungkus itu tidak punya. Karena itu `min-w-0` harus dipasang pada flex item, bukan pada teksnya.',
+        '`truncate` tidak menyelamatkannya karena `truncate` menempel pada `<p>`, sedangkan yang menolak menyempit adalah `<div>` wrapper-nya. Aturan `min-width: auto` menjadi nol hanya pada elemen yang **dirinya sendiri** punya `overflow` selain `visible`, dan wrapper itu tidak punya. Karena itu `min-w-0` harus dipasang pada flex item, bukan pada teksnya.',
       ),
       callout(
         'tip',
         'Aturan yang cukup diingat satu kali',
-        'Setiap kali sebuah flex item berisi teks yang bisa panjang, pasang `min-w-0` padanya. Kalau item itu adalah pembungkus, `min-w-0` di pembungkus dan `truncate` di teksnya, dua-duanya diperlukan. Gejala yang harus memicu ingatan ini adalah tombol atau ikon yang terdorong keluar dari kotaknya ketika datanya panjang.',
+        'Setiap kali sebuah flex item berisi teks yang bisa panjang, pasang `min-w-0` padanya. Kalau item itu adalah wrapper, `min-w-0` di wrapper dan `truncate` di teksnya, dua-duanya diperlukan. Gejala yang harus memicu ingatan ini adalah tombol atau ikon yang terdorong keluar dari kotaknya ketika datanya panjang.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -1294,7 +1294,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Empat item selebar w-24 di dalam wadah w-64, dengan flex-wrap:
+        Empat item selebar w-24 di dalam container w-64, dengan flex-wrap:
 
           <div class="flex w-64 flex-wrap space-x-4">...</div>
           <div class="flex w-64 flex-wrap gap-4">...</div>
@@ -1302,13 +1302,13 @@ export const lessons: LessonDraft[] = [
         Diukur di Chrome 151:
 
           space-x-4 + flex-wrap
-            tinggi wadah         : 54px
+            tinggi container     : 54px
             jarak antar baris    : 2,00px      <-- hanya setebal border
             margin item ke-2     : 0px / 16px
             margin item terakhir : 0px
 
           gap-4 + flex-wrap
-            tinggi wadah         : 70px
+            tinggi container     : 70px
             jarak antar baris    : 18,00px     <-- sesuai harapan
         `,
         { caption: 'Dijalankan sungguhan dan diukur di Chrome 151.' },
@@ -1330,7 +1330,7 @@ export const lessons: LessonDraft[] = [
         'Tiga akibat langsung yang perlu diketahui. Pertama, ia hanya mengatur jarak **horizontal**, jadi baris yang membungkus ke bawah tidak mendapat jarak sama sekali. Kedua, `:not(:last-child)` menghitung urutan di DOM, bukan posisi visual, sehingga item terakhir di setiap baris tampak tetap punya margin di kanannya. Ketiga, `:where()` membuat specificity aturan itu nol, sehingga `mr-*` atau `ml-*` milik anaknya sendiri akan mengalahkannya tanpa perlu apa pun.',
       ),
       p(
-        'Kesimpulan praktisnya, pakai `gap` untuk hampir semua kebutuhan jarak di flex dan grid. `space-x-*` masih berguna pada satu kasus yang cukup sempit, yaitu ketika kamu butuh jarak antaranak tapi wadahnya bukan flex maupun grid, misalnya deretan elemen inline biasa.',
+        'Kesimpulan praktisnya, pakai `gap` untuk hampir semua kebutuhan jarak di flex dan grid. `space-x-*` masih berguna pada satu kasus yang cukup sempit, yaitu ketika kamu butuh jarak antaranak tapi container-nya bukan flex maupun grid, misalnya deretan elemen inline biasa.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -1343,7 +1343,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `truncate` tanpa `min-w-0` di flex',
             '`truncate` memang untuk memotong teks',
-            'Diukur, kolomnya membengkak jadi 400,66px di wadah 256px dan tombolnya terdorong 220px ke luar. `min-w-0` wajib di flex item-nya',
+            'Diukur, kolomnya membengkak jadi 400,66px di container 256px dan tombolnya terdorong 220px ke luar. `min-w-0` wajib di flex item-nya',
           ],
           [
             'Memakai `space-x-*` bersama `flex-wrap`',
@@ -1368,12 +1368,12 @@ export const lessons: LessonDraft[] = [
           [
             'Menyusun grid responsif dengan tumpukan breakpoint',
             'Itu cara yang diajarkan',
-            '`grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]` menyesuaikan diri tanpa satu pun breakpoint, dan tidak salah ketika wadahnya sempit di layar lebar',
+            '`grid-cols-[repeat(auto-fit,minmax(16rem,1fr))]` menyesuaikan diri tanpa satu pun breakpoint, dan tidak salah ketika container-nya sempit di layar lebar',
           ],
         ],
       ),
       p(
-        'Baris terakhir mengandung sesuatu yang halus dan layak diperjelas. Breakpoint mengukur **lebar jendela**, bukan lebar wadah tempat gridmu berada. Kalau grid itu diletakkan di dalam sidebar sempit pada layar 1440px, `lg:grid-cols-3` akan tetap memecahnya menjadi tiga kolom sempit, sebab jendelanya memang lebar. Pola `auto-fit` mengukur ruang yang sebenarnya tersedia, jadi ia benar di kedua situasi.',
+        'Baris terakhir mengandung sesuatu yang halus dan layak diperjelas. Breakpoint mengukur **lebar jendela**, bukan lebar container tempat gridmu berada. Kalau grid itu diletakkan di dalam sidebar sempit pada layar 1440px, `lg:grid-cols-3` akan tetap memecahnya menjadi tiga kolom sempit, sebab jendelanya memang lebar. Pola `auto-fit` mengukur ruang yang sebenarnya tersedia, jadi ia benar di kedua situasi.',
       ),
       divider,
       h2('Rangkuman'),
@@ -1439,12 +1439,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'min-width',
           meaning:
-            'Jenis kueri media yang dipakai Tailwind: `md:` berarti "**lebar minimal** 48rem". Inilah alasan teknis kenapa arahnya harus dari kecil ke besar — tiap breakpoint menimpa yang lebih kecil, bukan sebaliknya.',
+            'Jenis media query yang dipakai Tailwind: `md:` berarti "**lebar minimal** 48rem". Inilah alasan teknis kenapa arahnya harus dari kecil ke besar — tiap breakpoint menimpa yang lebih kecil, bukan sebaliknya.',
         },
         {
           term: 'container query',
           meaning:
-            'Terjemahannya **kueri wadah**. Kemampuan sebuah komponen bereaksi terhadap **lebar wadahnya sendiri**, bukan lebar layar. Ini menyelesaikan masalah lama: kartu yang sama bisa muncul di sidebar sempit maupun kolom utama yang lebar, dan dengan media query biasa kamu tidak punya cara membedakannya.',
+            'Terjemahannya **kueri wadah**. Kemampuan sebuah komponen bereaksi terhadap **lebar container-nya sendiri**, bukan lebar layar. Ini menyelesaikan masalah lama: kartu yang sama bisa muncul di sidebar sempit maupun kolom utama yang lebar, dan dengan media query biasa kamu tidak punya cara membedakannya.',
         },
         {
           term: 'viewport',
@@ -1543,13 +1543,13 @@ export const lessons: LessonDraft[] = [
         'Blok ini sengaja hanya berisi komentar, karena yang diajarkan bukan sintaks melainkan **cara memutuskan**. Memilih breakpoint berdasarkan nama perangkat sudah tidak masuk akal sejak lama, sebab ukuran layar ponsel dan tablet saling tumpang tindih, jendela browser di desktop bisa dilebarkan sesuka hati, dan daftar perangkat berubah tiap tahun. Cara yang bertahan adalah yang disebut di baris terakhir, yaitu kecilkan jendela perlahan sambil melihat, lalu pasang breakpoint **tepat di titik desainnya mulai terlihat buruk**. Hasilnya sering tidak jatuh persis di `md` atau `lg`, dan itu tidak apa-apa, karena nilai sembarang seperti `min-[840px]:` sah dipakai justru untuk kasus ini.',
       ),
 
-      h2('Container query — responsif terhadap wadah'),
+      h2('Container query — responsif terhadap container'),
       code(
         'html',
         `
         <div class="@container">
           <div class="flex flex-col @md:flex-row">
-            <!-- bereaksi pada lebar WADAH, bukan lebar layar -->
+            <!-- bereaksi pada lebar CONTAINER, bukan lebar layar -->
           </div>
         </div>
         `,
@@ -1562,7 +1562,7 @@ export const lessons: LessonDraft[] = [
       ul(
         '**Target sentuh minimal 44×44px** — `h-11` atau `p-3` pada elemen yang bisa ditekan.',
         '**Tidak ada scroll horizontal** — periksa dengan mengecilkan jendela sampai 320px.',
-        '**Tabel dan blok kode** harus scroll di dalam wadahnya sendiri (`overflow-x-auto`), bukan mendorong halaman.',
+        '**Tabel dan blok kode** harus scroll di dalam container-nya sendiri (`overflow-x-auto`), bukan mendorong halaman.',
         '**Safe area** pada perangkat berponi: `pb-[env(safe-area-inset-bottom)]`.',
         '**Hover bukan satu-satunya jalan** — apa pun yang muncul saat hover harus punya padanan sentuh dan keyboard.',
       ),
@@ -1574,7 +1574,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Komponen yang sama, wadah yang sama-sama 286px,
+        Komponen yang sama, container yang sama-sama 286px,
         hanya lebar jendelanya yang berbeda. Diukur di Chrome 151:
 
           <div class="w-72">                       <-- 288px
@@ -1582,20 +1582,20 @@ export const lessons: LessonDraft[] = [
           </div>
 
           jendela 1400px
-            lebar wadah      : 286px
+            lebar container  : 286px
             grid-template    : 95,33px 95,33px 95,34px   <-- tiga kolom di ruang 286px
 
           jendela 500px
-            lebar wadah      : 286px                     <-- sama persis
+            lebar container  : 286px                     <-- sama persis
             grid-template    : 286px                     <-- satu kolom
         `,
         { caption: 'Dijalankan sungguhan dan diukur di Chrome 151 pada dua ukuran jendela.' },
       ),
       p(
-        'Inilah batas mendasar breakpoint yang perlu dipahami sebelum menyalahkan komponennya. `sm:` bertanya **"seberapa lebar jendelanya"**, bukan "seberapa lebar ruang yang saya punya". Komponen yang ditulis dengan breakpoint karena itu tidak bisa dipakai ulang di wadah berukuran berbeda, sebab ia mengambil keputusan berdasarkan informasi yang salah.',
+        'Inilah batas mendasar breakpoint yang perlu dipahami sebelum menyalahkan komponennya. `sm:` bertanya **"seberapa lebar jendelanya"**, bukan "seberapa lebar ruang yang saya punya". Komponen yang ditulis dengan breakpoint karena itu tidak bisa dipakai ulang di container berukuran berbeda, sebab ia mengambil keputusan berdasarkan informasi yang salah.',
       ),
       p(
-        'Container query menjawab tepat pada titik itu. Ia mengukur wadah terdekat yang menyatakan diri sebagai container, sehingga keputusannya benar di mana pun komponennya diletakkan.',
+        'Container query menjawab tepat pada titik itu. Ia mengukur container terdekat yang menyatakan diri sebagai container, sehingga keputusannya benar di mana pun komponennya diletakkan.',
       ),
       compare(
         {
@@ -1609,10 +1609,10 @@ export const lessons: LessonDraft[] = [
             // Benar di halaman utama.
             // Salah di panel samping selebar 288px.
           `,
-          notes: ['Komponen jadi terikat tempatnya', 'Harus ditulis ulang untuk wadah lain'],
+          notes: ['Komponen jadi terikat tempatnya', 'Harus ditulis ulang untuk container lain'],
         },
         {
-          title: 'Container query — mengukur wadah',
+          title: 'Container query — mengukur container',
           lang: 'tsx',
           code: `
             <div className="@container">
@@ -1639,7 +1639,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Empat baris pertama diambil langsung dari CSS yang dihasilkan Tailwind 4.3.3. Perhatikan bahwa `@sm` lebih kecil daripada `sm`, dan itu memang masuk akal, sebab sebuah wadah hampir selalu lebih sempit daripada jendela yang memuatnya.',
+        'Empat baris pertama diambil langsung dari CSS yang dihasilkan Tailwind 4.3.3. Perhatikan bahwa `@sm` lebih kecil daripada `sm`, dan itu memang masuk akal, sebab sebuah container hampir selalu lebih sempit daripada jendela yang memuatnya.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -1715,7 +1715,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `@sm:` tanpa `@container` di induknya',
             'Sudah menulis variannya',
-            'Tanpa wadah yang menyatakan diri container, tidak ada yang bisa diukur dan variannya tidak pernah aktif',
+            'Tanpa container yang menyatakan diri container, tidak ada yang bisa diukur dan variannya tidak pernah aktif',
           ],
           [
             'Menyembunyikan menu dengan `hidden md:block`',
@@ -1739,7 +1739,7 @@ export const lessons: LessonDraft[] = [
         'Mobile-first menambah; desktop-first membatalkan.',
         '`hidden` tetap merender — untuk konten berat, jangan render sama sekali.',
         'Pilih breakpoint dari titik layout mulai terlihat buruk, bukan dari nama perangkat.',
-        'Container query bereaksi pada lebar wadah, bukan lebar layar.',
+        'Container query bereaksi pada lebar container, bukan lebar layar.',
       ),
       references(
         {
@@ -1758,7 +1758,7 @@ export const lessons: LessonDraft[] = [
           label: 'Container queries',
           href: 'https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries',
           source: 'MDN',
-          note: 'Komponen yang bereaksi pada lebar wadahnya sendiri, bukan lebar layar.',
+          note: 'Komponen yang bereaksi pada lebar container-nya sendiri, bukan lebar layar.',
         },
         {
           label: 'Target Size (Minimum)',
@@ -2039,7 +2039,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Dua baris terakhir itu yang menutup kemungkinan salah tafsir. Keadaan `:hover` benar-benar aktif, dibuktikan oleh aturan CSS tulis tangan yang berhasil berlaku. Yang membuat versi Tailwind tidak aktif adalah `@media (hover: hover)`, dan pembungkus itu memang disengaja, sebab browser di perangkat sentuh dulu mempertahankan keadaan hover setelah disentuh sehingga menu melekat terbuka.',
+        'Dua baris terakhir itu yang menutup kemungkinan salah tafsir. Keadaan `:hover` benar-benar aktif, dibuktikan oleh aturan CSS tulis tangan yang berhasil berlaku. Yang membuat versi Tailwind tidak aktif adalah `@media (hover: hover)`, dan wrapper itu memang disengaja, sebab browser di perangkat sentuh dulu mempertahankan keadaan hover setelah disentuh sehingga menu melekat terbuka.',
       ),
       p(
         'Akibat praktisnya keras dan sering diabaikan. **Apa pun yang hanya bisa dicapai lewat `hover:` tidak akan pernah bisa dicapai di ponsel dan tablet.** Tombol Hapus yang hanya muncul saat kursor mendekat berarti tombol Hapus yang tidak ada di separuh perangkat penggunamu.',
@@ -2163,7 +2163,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'prefers-color-scheme',
           meaning:
-            'Kueri media yang membaca **pengaturan tema di sistem operasi** pengguna. Ini perilaku bawaan Tailwind: `dark:` otomatis mengikuti pengaturan perangkat, tanpa kamu menulis apa pun. Kelemahannya cuma satu — pengguna tidak bisa memilih tema yang berbeda dari sistemnya.',
+            'Media query yang membaca **pengaturan tema di sistem operasi** pengguna. Ini perilaku bawaan Tailwind: `dark:` otomatis mengikuti pengaturan perangkat, tanpa kamu menulis apa pun. Kelemahannya cuma satu — pengguna tidak bisa memilih tema yang berbeda dari sistemnya.',
         },
         {
           term: 'strategi class',
@@ -2396,7 +2396,7 @@ export const lessons: LessonDraft[] = [
           [
             'Gambar dan logo berlatar putih',
             'Kotak putih menyala di tengah halaman gelap',
-            'Sediakan versi kedua, atau beri `dark:bg-white/90` pada wadahnya',
+            'Sediakan versi kedua, atau beri `dark:bg-white/90` pada container-nya',
           ],
           [
             'Warna aksen yang sama untuk dua tema',
@@ -2540,7 +2540,7 @@ export const lessons: LessonDraft[] = [
           label: 'prefers-color-scheme',
           href: 'https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme',
           source: 'MDN',
-          note: 'Kueri media yang membaca pengaturan tema di sistem operasi pengguna.',
+          note: 'Media query yang membaca pengaturan tema di sistem operasi pengguna.',
         },
         {
           label: 'color-scheme',
@@ -3026,7 +3026,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Persis alasan website ini memakainya untuk kelas `prose-lesson`.' },
       ),
       p(
-        'Inilah kasus di mana `@apply` memang jawabannya, dan komentarnya menyebut syaratnya, yaitu **HTML yang bukan milikmu.** Materi di halaman ini dirender dari data menjadi `<h2>` dan `<code>` biasa, sehingga tidak ada tempat untuk menempelkan `className` karena kamu tidak menulis tag-nya satu per satu. Selektor turunan seperti `.prose-lesson h2` menyelesaikan itu dengan satu class di pembungkus, lalu seluruh elemen di dalamnya ikut tergaya. Pola yang sama berlaku untuk keluaran Markdown, konten dari CMS, dan HTML dari editor rich text. Perhatikan pembedanya bukan "apakah stylenya berulang", melainkan **apakah kamu punya akses ke elemennya**. Kalau punya, komponen selalu lebih tepat.',
+        'Inilah kasus di mana `@apply` memang jawabannya, dan komentarnya menyebut syaratnya, yaitu **HTML yang bukan milikmu.** Materi di halaman ini dirender dari data menjadi `<h2>` dan `<code>` biasa, sehingga tidak ada tempat untuk menempelkan `className` karena kamu tidak menulis tag-nya satu per satu. Selektor turunan seperti `.prose-lesson h2` menyelesaikan itu dengan satu class di wrapper, lalu seluruh elemen di dalamnya ikut tergaya. Pola yang sama berlaku untuk keluaran Markdown, konten dari CMS, dan HTML dari editor rich text. Perhatikan pembedanya bukan "apakah stylenya berulang", melainkan **apakah kamu punya akses ke elemennya**. Kalau punya, komponen selalu lebih tepat.',
       ),
 
       h2('`cva` untuk varian'),
@@ -3633,7 +3633,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Sumber selisihnya bukan kerumitan `transform` melainkan **apa yang harus dihitung ulang browser setiap frame**. Mengubah lebar sebuah wadah berarti setiap teks di dalamnya harus dipatahkan ulang jadi baris baru, dan itu pekerjaan yang berulang enam puluh kali per detik. Mengubah `transform` tidak mengubah ukuran apa pun, sehingga hasil perhitungan tata letak yang sudah ada tetap berlaku dan yang berubah hanya posisi gambarnya.',
+        'Sumber selisihnya bukan kerumitan `transform` melainkan **apa yang harus dihitung ulang browser setiap frame**. Mengubah lebar sebuah container berarti setiap teks di dalamnya harus dipatahkan ulang jadi baris baru, dan itu pekerjaan yang berulang enam puluh kali per detik. Mengubah `transform` tidak mengubah ukuran apa pun, sehingga hasil perhitungan tata letak yang sudah ada tetap berlaku dan yang berubah hanya posisi gambarnya.',
       ),
       p(
         'Karena itu ukuran keputusannya bukan "mana yang lebih cepat" melainkan **"apakah properti ini mengubah tata letak"**. Yang mengubah tata letak antara lain `width`, `height`, `padding`, `margin`, `top`, `left`, dan `font-size`. Yang tidak mengubahnya hanya dua, yaitu `transform` dan `opacity`.',
@@ -4085,7 +4085,7 @@ export const lessons: LessonDraft[] = [
         <button class="focus:ring-2">A</button>
         <button class="focus-visible:ring-2">B</button>
 
-        Diukur di Chrome 151 dengan peristiwa masukan asli
+        Diukur di Chrome 151 dengan event masukan asli
         lewat protokol DevTools, bukan dengan .focus() dari skrip:
 
           KLIK MOUSE pada A     :focus = true   :focus-visible = false   -> ADA cincin
@@ -4506,8 +4506,8 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Grid kartu jadi tiga kolom sempit di dalam sidebar',
-            'Breakpoint mengukur jendela, bukan wadah',
-            '`@container` pada wadah, `@md:` pada gridnya',
+            'Breakpoint mengukur jendela, bukan container',
+            '`@container` pada container, `@md:` pada gridnya',
           ],
           [
             'Baris kedua kartu menempel ke baris pertama',
@@ -4533,10 +4533,10 @@ export const lessons: LessonDraft[] = [
 
         Diukur di Chrome 151:
 
-          jendela 1400px   lebar wadah 286px   ->  95,33px  95,33px  95,34px
-          jendela  500px   lebar wadah 286px   ->  286px
+          jendela 1400px   lebar container 286px  ->  95,33px  95,33px  95,34px
+          jendela  500px   lebar container 286px  ->  286px
 
-        Wadahnya identik, hasilnya berbeda. Yang berubah cuma jendelanya.
+        Container-nya identik, hasilnya berbeda. Yang berubah cuma jendelanya.
         `,
         { caption: 'Dijalankan sungguhan dan diukur di Chrome 151.' },
       ),

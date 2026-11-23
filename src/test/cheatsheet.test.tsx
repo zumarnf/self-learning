@@ -94,10 +94,16 @@ describe('cheatsheet — gaya bahasa (memori prosa-tanda-baca-minim)', () => {
 describe('cheatsheet — cakupan (ratchet)', () => {
   // Numbers may go up, never down. The count that lives only in a plan drifts within weeks.
   // 2026-10-20: dua lembar Spreadsheet, 196 baris.
-  it('memuat minimal 24 lembar dan 865 baris', () => {
+  // 2026-11-03: dua lembar Data Science, 74 baris, setiap baris Python dijalankan di kernel Jupyter.
+  // 2026-11-04: dua lembar Analisis dan Visualisasi Data, 63 baris, dijalankan di kasus/cs-analisis.py.
+  // 2026-11-06: dua lembar Machine Learning, 46 baris, dibuktikan di kasus/cs-ml.py.
+  // 2026-11-20: dua lembar Python, 59 baris, dijalankan di plans/jalur-python/kasus/cs-python.py.
+  // 2026-11-21: dua lembar Python Menengah, 84 baris, dijalankan di kasus/cs-python-menengah.py.
+  // 2026-11-21: dua lembar Python Mahir, 77 baris, dijalankan di kasus/cs-python-mahir.py.
+  it('memuat minimal 36 lembar dan 1268 baris', () => {
     const baris = cheatsheets.flatMap((s) => s.sections.flatMap((x) => x.rows));
-    expect(cheatsheets.length).toBeGreaterThanOrEqual(24);
-    expect(baris.length).toBeGreaterThanOrEqual(865);
+    expect(cheatsheets.length).toBeGreaterThanOrEqual(36);
+    expect(baris.length).toBeGreaterThanOrEqual(1268);
   });
 
   it('setiap kelompok punya minimal satu lembar', () => {

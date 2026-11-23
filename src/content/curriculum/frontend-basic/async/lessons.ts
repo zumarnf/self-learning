@@ -34,7 +34,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'single-threaded',
           meaning:
-            'Terjemahannya **berutas tunggal**. *Thread* berarti utas atau jalur eksekusi. JavaScript hanya punya satu jalur, artinya ia benar-benar menjalankan **satu hal pada satu waktu**. Yang perlu diluruskan: ini **tidak** berarti JavaScript hanya bisa mengurus satu hal — pekerjaan menunggu dikerjakan oleh runtime di luar jalur itu, dan itulah seluruh isi sub-bab ini.',
+            'Terjemahannya **berutas tunggal**. *Thread* berarti jalur eksekusi. JavaScript hanya punya satu jalur, artinya ia benar-benar menjalankan **satu hal pada satu waktu**. Yang perlu diluruskan: ini **tidak** berarti JavaScript hanya bisa mengurus satu hal — pekerjaan menunggu dikerjakan oleh runtime di luar jalur itu, dan itulah seluruh isi sub-bab ini.',
         },
         {
           term: 'call stack',
@@ -49,7 +49,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Web API',
           meaning:
-            'Kumpulan kemampuan yang disediakan **browser**, bukan bahasa JavaScript. `setTimeout`, `fetch`, dan pendengar event DOM semuanya termasuk. Ini titik yang paling sering disalahpahami: mesin JavaScript hanya **menitipkan** pekerjaan ke sini lalu langsung melanjutkan baris berikutnya — pekerjaannya sendiri dikerjakan di luar, oleh browser.',
+            'Kumpulan kemampuan yang disediakan **browser**, bukan bahasa JavaScript. `setTimeout`, `fetch`, dan event listener DOM semuanya termasuk. Ini titik yang paling sering disalahpahami: mesin JavaScript hanya **menitipkan** pekerjaan ke sini lalu langsung melanjutkan baris berikutnya — pekerjaannya sendiri dikerjakan di luar, oleh browser.',
         },
         {
           term: 'libuv',
@@ -69,12 +69,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'blocking',
           meaning:
-            'Terjemahannya **memblokir**. Keadaan ketika sebuah pekerjaan menahan call stack begitu lama sehingga event loop tidak sempat memasukkan apa pun. Akibatnya terlihat langsung oleh pengguna: halaman tidak bisa di-scroll, tombol tidak merespons, animasi berhenti — karena tampilan dan JavaScript berbagi satu utas yang sama.',
+            'Terjemahannya **memblokir**. Keadaan ketika sebuah pekerjaan menahan call stack begitu lama sehingga event loop tidak sempat memasukkan apa pun. Akibatnya terlihat langsung oleh pengguna: halaman tidak bisa di-scroll, tombol tidak merespons, animasi berhenti — karena tampilan dan JavaScript berbagi satu thread yang sama.',
         },
         {
           term: 'Web Worker',
           meaning:
-            'Kemampuan browser untuk menjalankan JavaScript di **utas terpisah**, sehingga perhitungan berat tidak membekukan tampilan. Harganya: worker tidak bisa menyentuh DOM sama sekali dan hanya bisa berkomunikasi lewat pesan. Ini salah satu dari tiga jalan keluar untuk pekerjaan berat, selain memecahnya atau memindahkannya ke server.',
+            'Kemampuan browser untuk menjalankan JavaScript di **thread terpisah**, sehingga perhitungan berat tidak membekukan tampilan. Harganya: worker tidak bisa menyentuh DOM sama sekali dan hanya bisa berkomunikasi lewat pesan. Ini salah satu dari tiga jalan keluar untuk pekerjaan berat, selain memecahnya atau memindahkannya ke server.',
         },
       ),
 
@@ -250,7 +250,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Untuk pekerjaan yang benar-benar berat, Web Worker lebih tepat',
-        'Memotong pekerjaan menjaga halaman tetap responsif, tapi seluruh perhitungan tetap berebut satu utas dengan penggambaran. Kalau pekerjaannya lebih dari sekitar satu detik, pindahkan ke Web Worker yang berjalan di utas terpisah. Ongkosnya, data harus dikirim bolak-balik dan Worker tidak bisa menyentuh DOM sama sekali.',
+        'Memotong pekerjaan menjaga halaman tetap responsif, tapi seluruh perhitungan tetap berebut satu thread dengan penggambaran. Kalau pekerjaannya lebih dari sekitar satu detik, pindahkan ke Web Worker yang berjalan di thread terpisah. Ongkosnya, data harus dikirim bolak-balik dan Worker tidak bisa menyentuh DOM sama sekali.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -268,7 +268,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Tugas sinkron yang terlalu panjang, atau loop tak berujung.' },
       ),
       p(
-        'Browser menampilkan dialog itu setelah utas utama tidak menjawab selama beberapa detik. Dua penyebabnya berbeda jauh. Kalau ia akhirnya selesai sendiri, itu perhitungan berat yang perlu dipotong seperti di atas. Kalau ia tidak pernah selesai, itu loop tak berujung. Cara membedakannya, buka tab Performance di DevTools lalu rekam beberapa detik. Perhitungan berat muncul sebagai satu balok panjang dengan nama fungsimu, sedangkan loop tak berujung muncul sebagai balok yang tidak pernah berakhir.',
+        'Browser menampilkan dialog itu setelah main thread tidak menjawab selama beberapa detik. Dua penyebabnya berbeda jauh. Kalau ia akhirnya selesai sendiri, itu perhitungan berat yang perlu dipotong seperti di atas. Kalau ia tidak pernah selesai, itu loop tak berujung. Cara membedakannya, buka tab Performance di DevTools lalu rekam beberapa detik. Perhitungan berat muncul sebagai satu balok panjang dengan nama fungsimu, sedangkan loop tak berujung muncul sebagai balok yang tidak pernah berakhir.',
       ),
       code(
         'text',
@@ -344,7 +344,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Event loop paling sering disalahpahami dalam satu hal, yaitu mengira asinkron berarti berjalan bersamaan. JavaScript di browser punya satu utas untuk kodemu, dan asinkron hanya mengatur **giliran**, bukan menambah pekerja.',
+        'Event loop paling sering disalahpahami dalam satu hal, yaitu mengira asinkron berarti berjalan bersamaan. JavaScript di browser punya satu thread untuk kodemu, dan asinkron hanya mengatur **giliran**, bukan menambah pekerja.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
@@ -352,17 +352,17 @@ export const lessons: LessonDraft[] = [
           [
             'Membungkus perhitungan berat dengan `setTimeout` supaya tidak membekukan',
             'Ia jadi asinkron, jadi seharusnya tidak menghalangi',
-            'Perhitungannya tetap berjalan di utas yang sama, hanya bergeser gilirannya. Yang menolong adalah memotongnya menjadi banyak giliran, bukan menggeser satu giliran',
+            'Perhitungannya tetap berjalan di thread yang sama, hanya bergeser gilirannya. Yang menolong adalah memotongnya menjadi banyak giliran, bukan menggeser satu giliran',
           ],
           [
             'Menambah `async` pada fungsi berat supaya tidak memblokir',
             'Kata `async` terdengar seperti berjalan di latar',
-            '`async` hanya mengubah nilai kembaliannya menjadi janji. Isi fungsinya tetap berjalan sinkron sampai bertemu `await`',
+            '`async` hanya mengubah nilai kembaliannya menjadi Promise. Isi fungsinya tetap berjalan sinkron sampai bertemu `await`',
           ],
           [
             'Mengira `setTimeout(fn, 100)` berjalan tepat 100 milidetik',
             'Angkanya jelas tertulis',
-            'Itu waktu tunggu minimum sebelum masuk antrean. Kalau utas sedang sibuk, ia menunggu lebih lama',
+            'Itu waktu tunggu minimum sebelum masuk antrean. Kalau thread sedang sibuk, ia menunggu lebih lama',
           ],
           [
             'Memakai `setInterval` untuk pekerjaan yang lamanya tidak pasti',
@@ -370,9 +370,9 @@ export const lessons: LessonDraft[] = [
             'Kalau satu putaran lebih lama daripada intervalnya, putaran menumpuk dan saling tindih. Pakai `setTimeout` yang dijadwalkan ulang setelah pekerjaannya selesai',
           ],
           [
-            'Menganggap animasi CSS ikut membeku saat utas sibuk',
+            'Menganggap animasi CSS ikut membeku saat thread sibuk',
             'Semuanya kan berjalan di browser yang sama',
-            'Sebagian animasi CSS berjalan di utas komposisi dan tetap mulus. Itu sebabnya spinner CSS kadang tetap berputar padahal halaman tidak bisa diklik, dan itu justru menyesatkan pengguna',
+            'Sebagian animasi CSS berjalan di thread komposisi dan tetap mulus. Itu sebabnya spinner CSS kadang tetap berputar padahal halaman tidak bisa diklik, dan itu justru menyesatkan pengguna',
           ],
           [
             'Menyimpulkan halaman lambat dari perasaan saat mengembangkan',
@@ -386,8 +386,8 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'warning',
-        'Satu utas berarti satu bagian bisa merusak seluruh halaman',
-        'Widget pihak ketiga, pustaka grafik, dan skrip analitik semuanya berbagi utas yang sama dengan kodemu. Satu di antaranya yang melakukan perhitungan panjang akan membekukan halamanmu, dan di console errornya menunjuk file mereka bukan file-mu. Tab Performance adalah satu-satunya cara memastikan siapa yang memakai waktunya.',
+        'Satu thread berarti satu bagian bisa merusak seluruh halaman',
+        'Widget pihak ketiga, library grafik, dan skrip analitik semuanya berbagi thread yang sama dengan kodemu. Satu di antaranya yang melakukan perhitungan panjang akan membekukan halamanmu, dan di console errornya menunjuk file mereka bukan file-mu. Tab Performance adalah satu-satunya cara memastikan siapa yang memakai waktunya.',
       ),
       divider,
       h2('Rangkuman'),
@@ -427,7 +427,7 @@ export const lessons: LessonDraft[] = [
           label: 'Optimize long tasks',
           href: 'https://web.dev/articles/optimize-long-tasks',
           source: 'web.dev',
-          note: 'Panduan resmi memecah pekerjaan panjang agar utas utama tetap responsif.',
+          note: 'Panduan resmi memecah pekerjaan panjang agar main thread tetap responsif.',
         },
       ),
     ],
@@ -607,7 +607,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Tiga microtask berurutan tetap mendahului macrotask yang antre lebih dulu.' },
       ),
       p(
-        'Perhatikan `setTimeout` pertama dijadwalkan sebelum rantai janjinya, tapi ketiga microtask tetap berjalan lebih dulu. Aturannya satu kalimat, yaitu setelah satu tugas selesai, event loop menghabiskan **seluruh** antrean microtask sampai kosong sebelum mengambil tugas berikutnya. Rantai `then` yang panjang berarti antrean microtask yang panjang, dan selama antrean itu belum kosong, tidak ada penggambaran dan tidak ada macrotask yang tersentuh.',
+        'Perhatikan `setTimeout` pertama dijadwalkan sebelum rantai Promise-nya, tapi ketiga microtask tetap berjalan lebih dulu. Aturannya satu kalimat, yaitu setelah satu tugas selesai, event loop menghabiskan **seluruh** antrean microtask sampai kosong sebelum mengambil tugas berikutnya. Rantai `then` yang panjang berarti antrean microtask yang panjang, dan selama antrean itu belum kosong, tidak ada penggambaran dan tidak ada macrotask yang tersentuh.',
       ),
       code(
         'js',
@@ -694,10 +694,12 @@ export const lessons: LessonDraft[] = [
         // Di antara kedua baris itu TIDAK ada penggambaran.
         // Elemen yang diubah sebelum await tidak akan terlihat.
         `,
-        { caption: 'Menunggu janji yang sudah selesai tetap tidak memberi kesempatan menggambar.' },
+        {
+          caption: 'Menunggu Promise yang sudah selesai tetap tidak memberi kesempatan menggambar.',
+        },
       ),
       p(
-        '`await` pada nilai yang sudah tersedia tetap menunda sisanya ke antrean microtask, dan itu memang gunanya untuk menjaga urutan tetap terduga. Yang tidak ia berikan adalah kesempatan menggambar. Kalau kamu perlu perubahan DOM benar-benar terlihat sebelum pekerjaan berikutnya dimulai, tunggu dengan `setTimeout` atau dengan dua kali `requestAnimationFrame`, bukan dengan `await` pada janji kosong.',
+        '`await` pada nilai yang sudah tersedia tetap menunda sisanya ke antrean microtask, dan itu memang gunanya untuk menjaga urutan tetap terduga. Yang tidak ia berikan adalah kesempatan menggambar. Kalau kamu perlu perubahan DOM benar-benar terlihat sebelum pekerjaan berikutnya dimulai, tunggu dengan `setTimeout` atau dengan dua kali `requestAnimationFrame`, bukan dengan `await` pada Promise kosong.',
       ),
       code(
         'text',
@@ -706,11 +708,11 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Kegagalan janji yang tidak ditangkap, dilaporkan setelah antrean microtask kosong.',
+            'Kegagalan Promise yang tidak ditangkap, dilaporkan setelah antrean microtask kosong.',
         },
       ),
       p(
-        'Browser menunggu sampai antrean microtask kosong sebelum memutuskan sebuah kegagalan benar-benar tidak tertangkap, dan itu keputusan yang masuk akal karena `catch` bisa saja dipasang beberapa microtask kemudian. Efek praktisnya, pesan ini muncul terlambat dan sering tidak sejajar dengan baris yang menyebabkannya. Kalau kamu melihat error yang seakan datang dari ketiadaan, telusuri janji yang dibuat tanpa `await` dan tanpa `catch`.',
+        'Browser menunggu sampai antrean microtask kosong sebelum memutuskan sebuah kegagalan benar-benar tidak tertangkap, dan itu keputusan yang masuk akal karena `catch` bisa saja dipasang beberapa microtask kemudian. Efek praktisnya, pesan ini muncul terlambat dan sering tidak sejajar dengan baris yang menyebabkannya. Kalau kamu melihat error yang seakan datang dari ketiadaan, telusuri Promise yang dibuat tanpa `await` dan tanpa `catch`.',
       ),
       code(
         'text',
@@ -748,7 +750,7 @@ export const lessons: LessonDraft[] = [
           [
             '`Uncaught (in promise)` muncul terlambat',
             'Browser menunggu antrean microtask kosong dulu',
-            'Telusuri janji tanpa `await` dan tanpa `catch`',
+            'Telusuri Promise tanpa `await` dan tanpa `catch`',
           ],
           [
             'Urutan `console.log` tidak seperti urutan penulisan',
@@ -793,12 +795,12 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `process.nextTick` di Node.js seperti `setTimeout`',
             'Namanya terdengar seperti giliran berikutnya',
-            'Ia berjalan sebelum antrean microtask janji, sehingga rantai `nextTick` yang panjang bisa menahan seluruh event loop Node.js',
+            'Ia berjalan sebelum antrean microtask Promise, sehingga rantai `nextTick` yang panjang bisa menahan seluruh event loop Node.js',
           ],
         ],
       ),
       p(
-        'Baris terakhir khusus berlaku di Node.js, dan layak disebut karena kamu akan menemuinya di kategori Backend. Node.js punya satu antrean tambahan di depan antrean janji, dan pekerjaan yang dijadwalkan ke sana dihabiskan lebih dulu. Untuk pekerjaan biasa, pakai `queueMicrotask` yang perilakunya sama di browser dan di Node.js, sehingga satu kode berperilaku sama di kedua tempat.',
+        'Baris terakhir khusus berlaku di Node.js, dan layak disebut karena kamu akan menemuinya di kategori Backend. Node.js punya satu antrean tambahan di depan antrean Promise, dan pekerjaan yang dijadwalkan ke sana dihabiskan lebih dulu. Untuk pekerjaan biasa, pakai `queueMicrotask` yang perilakunya sama di browser dan di Node.js, sehingga satu kode berperilaku sama di kedua tempat.',
       ),
       callout(
         'tip',
@@ -995,7 +997,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Kamu diminta menambahkan unggah foto produk ke sebuah aplikasi lama. Pustaka pengolah gambar yang sudah dipakai project itu berumur bertahun-tahun dan seluruh API-nya berbasis callback, sedangkan kode barumu memakai `async` dan `await`. Alurnya empat langkah, yaitu baca file, ubah ukuran, unggah, lalu simpan alamatnya ke database. Ditulis dengan callback apa adanya, hasilnya menjorok ke kanan sampai setengah layar.',
+        'Kamu diminta menambahkan unggah foto produk ke sebuah aplikasi lama. Library pengolah gambar yang sudah dipakai project itu berumur bertahun-tahun dan seluruh API-nya berbasis callback, sedangkan kode barumu memakai `async` dan `await`. Alurnya empat langkah, yaitu baca file, ubah ukuran, unggah, lalu simpan alamatnya ke database. Ditulis dengan callback apa adanya, hasilnya menjorok ke kanan sampai setengah layar.',
       ),
       code(
         'js',
@@ -1024,12 +1026,12 @@ export const lessons: LessonDraft[] = [
         'Yang paling merugikan dari bentuk ini bukan indentasinya melainkan **pengulangan penanganan error**. Empat baris `if (galat) return ...` isinya sama persis, dan keempatnya harus diingat. Melewatkan satu saja berarti satu jalur kegagalan yang berlanjut diam-diam membawa `undefined` ke langkah berikutnya. Nama variabel `galat2`, `galat3`, dan `galat4` juga bukan pilihan gaya melainkan keharusan, sebab keempatnya berada di scope yang saling bersarang.',
       ),
       p(
-        'Perhatikan juga urutan argumen `(galat, data)`. Konvensi Node.js menaruh error di posisi pertama justru supaya ia sulit diabaikan, sebab ia adalah hal pertama yang kamu tulis saat membongkar parameter. Konvensi ini bukan aturan bahasa melainkan kesepakatan, dan pustaka yang tidak mengikutinya harus dibaca dokumentasinya lebih dulu.',
+        'Perhatikan juga urutan argumen `(galat, data)`. Konvensi Node.js menaruh error di posisi pertama justru supaya ia sulit diabaikan, sebab ia adalah hal pertama yang kamu tulis saat membongkar parameter. Konvensi ini bukan aturan bahasa melainkan kesepakatan, dan library yang tidak mengikutinya harus dibaca dokumentasinya lebih dulu.',
       ),
       code(
         'js',
         `
-        // Bungkus SEKALI di satu file, lalu seluruh aplikasi memakai janji.
+        // Bungkus SEKALI di satu file, lalu seluruh aplikasi memakai Promise.
         function janjikan(fn) {
           return (...arg) =>
             new Promise((teruskan, tolak) => {
@@ -1066,12 +1068,12 @@ export const lessons: LessonDraft[] = [
         'Fungsi `janjikan` hanya tujuh baris dan ia menyelesaikan seluruh masalah di atas sekaligus. Bentuk `(...arg)` mengumpulkan argumen apa pun yang diberikan pemanggil, lalu `fn(...arg, callback)` menyebarkannya kembali dan menambahkan callback di posisi terakhir. Itu bekerja untuk fungsi berapa pun jumlah parameternya, selama ia mengikuti dua konvensi, yaitu callback di posisi terakhir dan error di posisi pertama callback.',
       ),
       p(
-        'Hasilnya, empat pemeriksaan error berubah menjadi satu `catch`. Bukan karena error-nya berkurang, melainkan karena `await` melempar saat janjinya ditolak, dan satu `try` bisa membungkus keempat langkah sekaligus. Kalau kamu perlu tahu langkah mana yang gagal, bungkus error-nya dengan `cause` seperti dibahas di Sub-bab 1.14, sehingga pesannya menyebut langkahnya tanpa mengembalikan empat blok terpisah.',
+        'Hasilnya, empat pemeriksaan error berubah menjadi satu `catch`. Bukan karena error-nya berkurang, melainkan karena `await` melempar saat Promise-nya ditolak, dan satu `try` bisa membungkus keempat langkah sekaligus. Kalau kamu perlu tahu langkah mana yang gagal, bungkus error-nya dengan `cause` seperti dibahas di Sub-bab 1.14, sehingga pesannya menyebut langkahnya tanpa mengembalikan empat blok terpisah.',
       ),
       callout(
         'info',
-        'Node.js sudah menyediakan pembungkus ini',
-        'Untuk fungsi Node.js yang mengikuti konvensi error di depan, `util.promisify` melakukan hal yang sama dan menangani beberapa kasus khusus. Banyak modul inti Node.js bahkan sudah punya versi janjinya sendiri, misalnya `node:fs/promises`. Tulis pembungkusmu sendiri hanya untuk pustaka yang tidak menyediakannya.',
+        'Node.js sudah menyediakan wrapper ini',
+        'Untuk fungsi Node.js yang mengikuti konvensi error di depan, `util.promisify` melakukan hal yang sama dan menangani beberapa kasus khusus. Banyak modul inti Node.js bahkan sudah punya versi Promise-nya sendiri, misalnya `node:fs/promises`. Tulis wrapper-mu sendiri hanya untuk library yang tidak menyediakannya.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -1094,7 +1096,7 @@ export const lessons: LessonDraft[] = [
         { caption: '`try` di luar tidak menangkap error dari dalam callback.' },
       ),
       p(
-        'Alasannya urutan waktu. Blok `try` sudah selesai jauh sebelum callbacknya dijalankan, sebab `bacaBerkas` hanya mendaftarkan callback lalu segera kembali. Saat callbacknya akhirnya berjalan, ia berada di tugas yang sama sekali berbeda dan tidak ada `try` yang aktif di sekitarnya. Inilah salah satu alasan terkuat memindahkan kode callback ke janji, sebab `await` mengembalikan error ke alur yang bisa dibungkus `try`.',
+        'Alasannya urutan waktu. Blok `try` sudah selesai jauh sebelum callbacknya dijalankan, sebab `bacaBerkas` hanya mendaftarkan callback lalu segera kembali. Saat callbacknya akhirnya berjalan, ia berada di tugas yang sama sekali berbeda dan tidak ada `try` yang aktif di sekitarnya. Inilah salah satu alasan terkuat memindahkan kode callback ke Promise, sebab `await` mengembalikan error ke alur yang bisa dibungkus `try`.',
       ),
       code(
         'text',
@@ -1118,10 +1120,10 @@ export const lessons: LessonDraft[] = [
 
         // jumlahDipanggil bernilai 3
         `,
-        { caption: 'Callback dipanggil lebih dari sekali oleh pustaka yang tidak rapi.' },
+        { caption: 'Callback dipanggil lebih dari sekali oleh library yang tidak rapi.' },
       ),
       p(
-        'Ini masalah yang disebut penyerahan kendali, yaitu kamu menyerahkan fungsimu kepada kode lain dan kode itu yang menentukan kapan dan berapa kali ia dipanggil. Pustaka yang bermasalah bisa memanggilnya dua kali, tidak sama sekali, atau memanggilnya secara sinkron padahal kamu mengira asinkron. Janji tidak punya masalah ini sama sekali, sebab sebuah janji hanya bisa selesai satu kali dan panggilan sesudahnya diabaikan.',
+        'Ini masalah yang disebut penyerahan kendali, yaitu kamu menyerahkan fungsimu kepada kode lain dan kode itu yang menentukan kapan dan berapa kali ia dipanggil. Library yang bermasalah bisa memanggilnya dua kali, tidak sama sekali, atau memanggilnya secara sinkron padahal kamu mengira asinkron. Promise tidak punya masalah ini sama sekali, sebab sebuah Promise hanya bisa selesai satu kali dan panggilan sesudahnya diabaikan.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -1129,7 +1131,7 @@ export const lessons: LessonDraft[] = [
           [
             'Error di dalam callback tidak tertangkap `try` di luar',
             'Callback berjalan di tugas yang berbeda dari blok `try`',
-            'Bungkus jadi janji lalu pakai `await` di dalam `try`',
+            'Bungkus jadi Promise lalu pakai `await` di dalam `try`',
           ],
           [
             '`Cannot read properties of undefined` di dalam callback',
@@ -1138,18 +1140,18 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Callback berjalan lebih dari sekali',
-            'Pustaka memanggilnya berulang, dan callback tidak bisa mencegahnya',
-            'Bungkus jadi janji, sebab janji hanya bisa selesai satu kali',
+            'Library memanggilnya berulang, dan callback tidak bisa mencegahnya',
+            'Bungkus jadi Promise, sebab Promise hanya bisa selesai satu kali',
           ],
           [
             'Callback berjalan sinkron padahal diduga asinkron',
-            'Sebagian pustaka memanggilnya langsung untuk kasus cepat',
-            'Bungkus jadi janji supaya urutannya selalu asinkron dan bisa diprediksi',
+            'Sebagian library memanggilnya langsung untuk kasus cepat',
+            'Bungkus jadi Promise supaya urutannya selalu asinkron dan bisa diprediksi',
           ],
           [
             '`RangeError: Maximum call stack size exceeded` pada rantai callback',
             'Callback saling memanggil secara sinkron tanpa jeda',
-            'Sisipkan `setTimeout` nol, atau ubah menjadi janji',
+            'Sisipkan `setTimeout` nol, atau ubah menjadi Promise',
           ],
         ],
       ),
@@ -1167,24 +1169,24 @@ export const lessons: LessonDraft[] = [
             'Tanpa `return`, eksekusi melanjutkan ke baris di bawahnya dengan data kosong. Pesan gagal muncul, lalu menyusul `TypeError`',
           ],
           [
-            'Mencampur callback dan janji dalam satu fungsi',
+            'Mencampur callback dan Promise dalam satu fungsi',
             'Keduanya sama-sama asinkron',
             'Urutannya jadi sulit diikuti dan error-nya keluar lewat dua jalur berbeda. Bungkus callbacknya di batas, lalu pakai satu gaya di dalam',
           ],
           [
             'Mengembalikan nilai dari dalam callback',
             'Bentuknya sama dengan fungsi biasa',
-            'Nilai itu kembali ke pemanggil callback, yaitu pustakanya, bukan ke fungsimu. Fungsimu sudah selesai jauh sebelumnya',
+            'Nilai itu kembali ke pemanggil callback, yaitu library-nya, bukan ke fungsimu. Fungsimu sudah selesai jauh sebelumnya',
           ],
           [
             'Memakai variabel di luar callback untuk menampung hasilnya',
             'Terlihat seperti cara mengeluarkan nilainya',
-            'Baris yang membaca variabel itu berjalan sebelum callbacknya dipanggil, jadi nilainya masih kosong. Pakai janji, atau lanjutkan pekerjaannya di dalam callback',
+            'Baris yang membaca variabel itu berjalan sebelum callbacknya dipanggil, jadi nilainya masih kosong. Pakai Promise, atau lanjutkan pekerjaannya di dalam callback',
           ],
           [
-            'Membungkus fungsi yang callbacknya dipanggil berkali-kali menjadi janji',
-            'Pembungkusnya kan sudah terbukti bekerja',
-            'Janji hanya menangkap panggilan pertama, dan sisanya hilang tanpa jejak. Untuk peristiwa berulang, pakai event handler atau async iterator',
+            'Membungkus fungsi yang callbacknya dipanggil berkali-kali menjadi Promise',
+            'Wrapper-nya kan sudah terbukti bekerja',
+            'Promise hanya menangkap panggilan pertama, dan sisanya hilang tanpa jejak. Untuk event berulang, pakai event handler atau async iterator',
           ],
           [
             'Menghapus callback lama dan menulis ulang seluruh alur sekaligus',
@@ -1198,8 +1200,8 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'tip',
-        'Callback tetap bentuk yang benar untuk peristiwa berulang',
-        'Yang cocok diubah menjadi janji adalah operasi yang selesai **satu kali**, misalnya membaca file atau memanggil server. Yang tidak cocok adalah hal yang terjadi berkali-kali seperti klik, scroll, atau pesan dari WebSocket. Untuk itu, callback lewat `addEventListener` justru bentuk yang tepat, dan versi asinkronnya adalah async iterator yang dibahas di Sub-bab 3.10.',
+        'Callback tetap bentuk yang benar untuk event berulang',
+        'Yang cocok diubah menjadi Promise adalah operasi yang selesai **satu kali**, misalnya membaca file atau memanggil server. Yang tidak cocok adalah hal yang terjadi berkali-kali seperti klik, scroll, atau pesan dari WebSocket. Untuk itu, callback lewat `addEventListener` justru bentuk yang tepat, dan versi asinkronnya adalah async iterator yang dibahas di Sub-bab 3.10.',
       ),
       divider,
       h2('Rangkuman'),
@@ -1433,7 +1435,7 @@ export const lessons: LessonDraft[] = [
               if (!respons.ok) {
                 throw new Error(\`Server menjawab \${respons.status} untuk pesanan \${id}\`);
               }
-              return respons.json();          // janji, dan rantai menunggunya
+              return respons.json();          // Promise, dan rantai menunggunya
             })
             .then((data) => {
               if (!Array.isArray(data.item)) {
@@ -1442,7 +1444,7 @@ export const lessons: LessonDraft[] = [
               return data;                    // nilai biasa, diteruskan apa adanya
             })
             .then((data) =>
-              // Janji dari dalam then ikut ditunggu sebelum lanjut.
+              // Promise dari dalam then ikut ditunggu sebelum lanjut.
               ambilHargaTerkini(data.item.map((i) => i.produkId)).then((harga) => ({
                 ...data,
                 item: data.item.map((i) => ({ ...i, hargaKini: harga[i.produkId] ?? null })),
@@ -1457,10 +1459,10 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/pesanan/muat.js' },
       ),
       p(
-        'Tiga `then` di atas memperlihatkan tiga jenis nilai kembalian yang berbeda, dan ketiganya diperlakukan berbeda oleh rantai. `then` pertama mengembalikan `respons.json()` yang berupa janji, sehingga rantai menunggunya selesai lebih dulu dan `then` berikutnya menerima datanya bukan janjinya. `then` kedua mengembalikan `data` yang berupa nilai biasa, sehingga langsung diteruskan. `then` ketiga mengembalikan janji dari `ambilHargaTerkini`, dan sekali lagi rantai menunggunya.',
+        'Tiga `then` di atas memperlihatkan tiga jenis nilai kembalian yang berbeda, dan ketiganya diperlakukan berbeda oleh rantai. `then` pertama mengembalikan `respons.json()` yang berupa Promise, sehingga rantai menunggunya selesai lebih dulu dan `then` berikutnya menerima datanya bukan Promise-nya. `then` kedua mengembalikan `data` yang berupa nilai biasa, sehingga langsung diteruskan. `then` ketiga mengembalikan Promise dari `ambilHargaTerkini`, dan sekali lagi rantai menunggunya.',
       ),
       p(
-        'Aturan yang menyatukan ketiganya satu kalimat, yaitu apa pun yang kamu kembalikan dari `then` akan dibuka bungkusnya kalau ia janji. Inilah yang membuat rantai bisa datar tanpa bersarang, dan inilah yang hilang begitu satu `then` lupa menulis `return`. Bagian error di bawah menunjukkan bentuk kegagalannya.',
+        'Aturan yang menyatukan ketiganya satu kalimat, yaitu apa pun yang kamu kembalikan dari `then` akan dibuka bungkusnya kalau ia Promise. Inilah yang membuat rantai bisa datar tanpa bersarang, dan inilah yang hilang begitu satu `then` lupa menulis `return`. Bagian error di bawah menunjukkan bentuk kegagalannya.',
       ),
       p(
         'Blok `catch` di ujung menangkap kegagalan dari **tahap mana pun** di atasnya, termasuk `throw` yang kamu tulis sendiri di dalam `then`. Yang perlu diperhatikan adalah `throw galat` di dalam `catch` itu. Tanpa baris itu, `catch` dianggap sudah menyelesaikan masalahnya dan rantai berlanjut sebagai berhasil dengan nilai `undefined`. Pemanggil `muatPesanan` akan mengira semuanya baik-baik saja lalu gagal saat membaca `data.item`.',
@@ -1490,7 +1492,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Empat bentuk berikut mencakup hampir seluruh kegagalan rantai janji yang akan kamu temui.',
+        'Empat bentuk berikut mencakup hampir seluruh kegagalan rantai Promise yang akan kamu temui.',
       ),
       code(
         'text',
@@ -1504,7 +1506,7 @@ export const lessons: LessonDraft[] = [
         { caption: '`return` yang hilang membuat tahap berikutnya menerima `undefined`.' },
       ),
       p(
-        'Ini kesalahan nomor satu pada rantai janji, dan bentuknya sama persis dengan jebakan `map` di Bab 1. Arrow function berkurung kurawal tidak mengembalikan apa pun tanpa `return`, sehingga `then` berikutnya menerima `undefined`. Perhatikan errornya muncul di tahap **berikutnya**, bukan di tahap yang lupa `return`, dan itu yang membuatnya sulit dilacak. Kalau sebuah tahap hanya berisi satu ekspresi, hapus kurung kurawalnya dan masalah ini tidak bisa terjadi.',
+        'Ini kesalahan nomor satu pada rantai Promise, dan bentuknya sama persis dengan jebakan `map` di Bab 1. Arrow function berkurung kurawal tidak mengembalikan apa pun tanpa `return`, sehingga `then` berikutnya menerima `undefined`. Perhatikan errornya muncul di tahap **berikutnya**, bukan di tahap yang lupa `return`, dan itu yang membuatnya sulit dilacak. Kalau sebuah tahap hanya berisi satu ekspresi, hapus kurung kurawalnya dan masalah ini tidak bisa terjadi.',
       ),
       code(
         'text',
@@ -1581,7 +1583,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Rantai janji mudah ditulis dan mudah salah dalam cara yang tidak berbunyi. Enam baris di bawah adalah yang paling sering lolos ke produksi.',
+        'Rantai Promise mudah ditulis dan mudah salah dalam cara yang tidak berbunyi. Enam baris di bawah adalah yang paling sering lolos ke produksi.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
@@ -1589,22 +1591,22 @@ export const lessons: LessonDraft[] = [
           [
             'Menyarangkan `then` di dalam `then`',
             'Bentuknya mirip callback yang sudah dikenal',
-            'Itu membuang keuntungan terbesar janji. Kembalikan janji dalamnya, dan rantainya tetap datar',
+            'Itu membuang keuntungan terbesar Promise. Kembalikan Promise dalamnya, dan rantainya tetap datar',
           ],
           [
-            'Membungkus fungsi yang sudah mengembalikan janji dengan `new Promise`',
+            'Membungkus fungsi yang sudah mengembalikan Promise dengan `new Promise`',
             'Supaya bentuknya seragam',
-            'Ini disebut anti-pola constructor janji. Tanpa penanganan error yang teliti, kegagalannya justru hilang. Kembalikan janji aslinya',
+            'Ini disebut anti-pola constructor Promise. Tanpa penanganan error yang teliti, kegagalannya justru hilang. Kembalikan Promise aslinya',
           ],
           [
             'Memakai `then` dan `await` bercampur dalam satu fungsi',
-            'Keduanya sama-sama menangani janji',
+            'Keduanya sama-sama menangani Promise',
             'Alurnya jadi sulit dibaca dan urutan error-nya tidak jelas. Pilih satu gaya per fungsi',
           ],
           [
-            'Membuat janji tanpa mengembalikannya dari fungsi',
+            'Membuat Promise tanpa mengembalikannya dari fungsi',
             'Ia toh tetap berjalan',
-            'Pemanggil tidak punya cara menunggunya maupun menangkap kegagalannya. Selalu kembalikan janji yang kamu buat',
+            'Pemanggil tidak punya cara menunggunya maupun menangkap kegagalannya. Selalu kembalikan Promise yang kamu buat',
           ],
           [
             'Menulis `.catch(console.error)` sebagai penanganan akhir',
@@ -1619,7 +1621,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris kedua perlu dijelaskan lebih jauh karena bentuknya sangat sering muncul di kode pemula. Menulis `new Promise((teruskan) => { fetch(url).then(teruskan); })` menambah satu lapisan yang tidak menangani penolakan sama sekali, sehingga kegagalan `fetch` menghilang tanpa jejak. Kalau sebuah fungsi sudah mengembalikan janji, kembalikan saja janji itu. `new Promise` hanya untuk membungkus hal yang **belum** berupa janji, dan itu topik sub-bab berikutnya.',
+        'Baris kedua perlu dijelaskan lebih jauh karena bentuknya sangat sering muncul di kode pemula. Menulis `new Promise((teruskan) => { fetch(url).then(teruskan); })` menambah satu lapisan yang tidak menangani penolakan sama sekali, sehingga kegagalan `fetch` menghilang tanpa jejak. Kalau sebuah fungsi sudah mengembalikan Promise, kembalikan saja Promise itu. `new Promise` hanya untuk membungkus hal yang **belum** berupa Promise, dan itu topik sub-bab berikutnya.',
       ),
       callout(
         'tip',
@@ -1689,7 +1691,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'resolve',
           meaning:
-            'Fungsi yang memindahkan Promise ke keadaan berhasil sambil membawa sebuah nilai. Kalau kamu memanggilnya tanpa argumen, seperti pada `setTimeout(resolve, ms)`, nilainya `undefined`, dan itu wajar untuk janji yang gunanya cuma "beri tahu aku kalau sudah waktunya".',
+            'Fungsi yang memindahkan Promise ke keadaan berhasil sambil membawa sebuah nilai. Kalau kamu memanggilnya tanpa argumen, seperti pada `setTimeout(resolve, ms)`, nilainya `undefined`, dan itu wajar untuk Promise yang gunanya cuma "beri tahu aku kalau sudah waktunya".',
         },
         {
           term: 'reject',
@@ -1823,16 +1825,16 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Contoh `ambil(id)` menunjukkan kegunaan `Promise.resolve` yang paling sering dipakai, yaitu **menyeragamkan bentuk kembalian**. Tanpa pembungkus itu, fungsi ini kadang mengembalikan data langsung dari cache dan kadang mengembalikan promise dari `fetch`, sehingga setiap pemanggil terpaksa memeriksa dulu mana yang ia terima, dan pemeriksaan seperti itu selalu ada yang lupa. Dengan `Promise.resolve(cache)`, kedua cabang mengembalikan promise, sehingga `await ambil(id)` selalu benar tanpa peduli datanya berasal dari mana. Konsistensi ini juga membuat perilakunya bisa ditebak dari sisi waktu, sebab kedua jalur sama-sama menyelesaikan diri secara asinkron, jadi kode setelahnya tidak akan kadang berjalan seketika dan kadang tertunda, persis masalah "urutan tak terduga" yang disebut di sub-bab callback.',
+        'Contoh `ambil(id)` menunjukkan kegunaan `Promise.resolve` yang paling sering dipakai, yaitu **menyeragamkan bentuk kembalian**. Tanpa wrapper itu, fungsi ini kadang mengembalikan data langsung dari cache dan kadang mengembalikan promise dari `fetch`, sehingga setiap pemanggil terpaksa memeriksa dulu mana yang ia terima, dan pemeriksaan seperti itu selalu ada yang lupa. Dengan `Promise.resolve(cache)`, kedua cabang mengembalikan promise, sehingga `await ambil(id)` selalu benar tanpa peduli datanya berasal dari mana. Konsistensi ini juga membuat perilakunya bisa ditebak dari sisi waktu, sebab kedua jalur sama-sama menyelesaikan diri secara asinkron, jadi kode setelahnya tidak akan kadang berjalan seketika dan kadang tertunda, persis masalah "urutan tak terduga" yang disebut di sub-bab callback.',
       ),
 
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Fitur unggah foto profil butuh menampilkan pratinjau sebelum file-nya dikirim. API browser untuk membaca file, yaitu `FileReader`, berbasis peristiwa dan bukan janji. Ia punya tiga peristiwa yang bisa terjadi, yaitu selesai membaca, gagal membaca, dan dibatalkan pengguna. Ketiganya harus ditangani, dan hanya satu di antaranya yang boleh menentukan hasil akhirnya.',
+        'Fitur unggah foto profil butuh menampilkan pratinjau sebelum file-nya dikirim. API browser untuk membaca file, yaitu `FileReader`, berbasis event dan bukan Promise. Ia punya tiga event yang bisa terjadi, yaitu selesai membaca, gagal membaca, dan dibatalkan pengguna. Ketiganya harus ditangani, dan hanya satu di antaranya yang boleh menentukan hasil akhirnya.',
       ),
       p(
-        'Inilah situasi yang benar-benar membutuhkan `new Promise`, yaitu membungkus sesuatu yang belum berupa janji. Perhatikan bagaimana ketiga peristiwa itu dipetakan ke dua jalan keluar sebuah janji.',
+        'Inilah situasi yang benar-benar membutuhkan `new Promise`, yaitu membungkus sesuatu yang belum berupa Promise. Perhatikan bagaimana ketiga event itu dipetakan ke dua jalan keluar sebuah Promise.',
       ),
       code(
         'js',
@@ -1862,10 +1864,10 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/baca-berkas.js' },
       ),
       p(
-        'Dua pemeriksaan di awal sengaja diletakkan **di dalam** executor, bukan di luar sebelum `new Promise`. Alasannya konsistensi jalur kegagalan. Kalau pemeriksaan ditaruh di luar dan melempar, pemanggil harus membungkusnya dengan `try` selain memasang `catch`, yaitu dua jalur error untuk satu fungsi. Dengan menaruhnya di dalam, seluruh kegagalan keluar lewat satu pintu, yaitu penolakan janjinya.',
+        'Dua pemeriksaan di awal sengaja diletakkan **di dalam** executor, bukan di luar sebelum `new Promise`. Alasannya konsistensi jalur kegagalan. Kalau pemeriksaan ditaruh di luar dan melempar, pemanggil harus membungkusnya dengan `try` selain memasang `catch`, yaitu dua jalur error untuk satu fungsi. Dengan menaruhnya di dalam, seluruh kegagalan keluar lewat satu pintu, yaitu penolakan Promise-nya.',
       ),
       p(
-        'Baris `return` setelah tiap `tolak(...)` bukan hiasan. Memanggil `tolak` tidak menghentikan eksekusi executor, jadi tanpa `return` kode di bawahnya tetap berjalan dan `FileReader` tetap dibuat untuk file yang sudah ditolak. Janjinya memang tetap berakhir sebagai ditolak, karena panggilan sesudahnya diabaikan, tapi pekerjaan sia-sia itu tetap terjadi.',
+        'Baris `return` setelah tiap `tolak(...)` bukan hiasan. Memanggil `tolak` tidak menghentikan eksekusi executor, jadi tanpa `return` kode di bawahnya tetap berjalan dan `FileReader` tetap dibuat untuk file yang sudah ditolak. Promise-nya memang tetap berakhir sebagai ditolak, karena panggilan sesudahnya diabaikan, tapi pekerjaan sia-sia itu tetap terjadi.',
       ),
       p(
         "Ketiga event handler memetakan tiga kemungkinan ke dua jalan keluar. Hanya `onload` yang memanggil `teruskan`, sedangkan gagal dan dibatalkan sama-sama menolak dengan jenis error yang berbeda. Pemakaian `DOMException` bernama `AbortError` untuk pembatalan mengikuti konvensi browser, sehingga kode pemanggil bisa membedakannya dengan `if (e.name === 'AbortError')` persis seperti saat memakai `AbortController` di Sub-bab 3.8.",
@@ -1873,7 +1875,7 @@ export const lessons: LessonDraft[] = [
       code(
         'js',
         `
-        // Sifat yang membuat janji aman dipakai untuk membungkus peristiwa.
+        // Sifat yang membuat Promise aman dipakai untuk membungkus event.
         const p = new Promise((teruskan, tolak) => {
           teruskan('pertama');
           teruskan('kedua');            // diabaikan
@@ -1892,21 +1894,21 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Janji hanya bisa selesai sekali, dan lemparan di executor otomatis menjadi penolakan.',
+            'Promise hanya bisa selesai sekali, dan lemparan di executor otomatis menjadi penolakan.',
         },
       ),
       p(
-        'Dua sifat di atas yang membuat `new Promise` cocok untuk membungkus API berbasis peristiwa. Sifat pertama, janji hanya bisa selesai satu kali, sehingga pustaka yang memanggil callback berkali-kali tidak bisa merusak alurmu. Sifat kedua, `throw` di dalam executor otomatis berubah menjadi penolakan, sehingga kesalahan sinkron di dalamnya tidak lolos begitu saja. Perhatikan sifat kedua ini **tidak** berlaku untuk `throw` di dalam callback asinkron seperti `pembaca.onload`, dan itu dibahas di bagian error di bawah.',
+        'Dua sifat di atas yang membuat `new Promise` cocok untuk membungkus API berbasis event. Sifat pertama, Promise hanya bisa selesai satu kali, sehingga library yang memanggil callback berkali-kali tidak bisa merusak alurmu. Sifat kedua, `throw` di dalam executor otomatis berubah menjadi penolakan, sehingga kesalahan sinkron di dalamnya tidak lolos begitu saja. Perhatikan sifat kedua ini **tidak** berlaku untuk `throw` di dalam callback asinkron seperti `pembaca.onload`, dan itu dibahas di bagian error di bawah.',
       ),
       callout(
         'warning',
-        'Jangan pakai `new Promise` untuk hal yang sudah berupa janji',
-        'Menulis `new Promise((teruskan) => { fetch(url).then(teruskan); })` adalah anti-pola yang punya nama tersendiri, yaitu promise constructor antipattern. Ia menambah satu lapisan yang biasanya lupa meneruskan penolakan, sehingga kegagalan `fetch` hilang tanpa jejak. Kalau sesuatu sudah mengembalikan janji, kembalikan janji itu apa adanya.',
+        'Jangan pakai `new Promise` untuk hal yang sudah berupa Promise',
+        'Menulis `new Promise((teruskan) => { fetch(url).then(teruskan); })` adalah anti-pola yang punya nama tersendiri, yaitu promise constructor antipattern. Ia menambah satu lapisan yang biasanya lupa meneruskan penolakan, sehingga kegagalan `fetch` hilang tanpa jejak. Kalau sesuatu sudah mengembalikan Promise, kembalikan Promise itu apa adanya.',
       ),
 
       h2('Saat error-nya muncul'),
       p(
-        'Membuat janji sendiri punya beberapa cara gagal yang khas, dan yang paling berbahaya adalah janji yang tidak pernah selesai sama sekali.',
+        'Membuat Promise sendiri punya beberapa cara gagal yang khas, dan yang paling berbahaya adalah Promise yang tidak pernah selesai sama sekali.',
       ),
       code(
         'text',
@@ -1922,7 +1924,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Executor selesai tanpa memanggil `teruskan` maupun `tolak`.' },
       ),
       p(
-        'Ini kegagalan paling senyap dari seluruh materi janji. Janji yang executornya berakhir tanpa memanggil salah satu dari dua fungsi itu akan tetap berada di keadaan menunggu selamanya. Kode yang meng-`await`-nya berhenti di situ tanpa pesan, tanpa timeout, dan tanpa jejak di console. Di antarmuka, gejalanya berupa indikator memuat yang berputar tanpa akhir. Pastikan **setiap** jalur di dalam executor berakhir pada `teruskan` atau `tolak`.',
+        'Ini kegagalan paling senyap dari seluruh materi Promise. Promise yang executornya berakhir tanpa memanggil salah satu dari dua fungsi itu akan tetap berada di keadaan menunggu selamanya. Kode yang meng-`await`-nya berhenti di situ tanpa pesan, tanpa timeout, dan tanpa jejak di console. Di antarmuka, gejalanya berupa indikator memuat yang berputar tanpa akhir. Pastikan **setiap** jalur di dalam executor berakhir pada `teruskan` atau `tolak`.',
       ),
       code(
         'text',
@@ -1936,10 +1938,10 @@ export const lessons: LessonDraft[] = [
 
         Uncaught Error: bentuk data salah
         `,
-        { caption: '`throw` di dalam callback asinkron tidak ditangkap janjinya.' },
+        { caption: '`throw` di dalam callback asinkron tidak ditangkap Promise-nya.' },
       ),
       p(
-        'Perbedaannya dengan `throw` langsung di isi executor sangat penting. Janji hanya menangkap lemparan yang terjadi **selama executor berjalan**, yaitu secara sinkron. Callback `onload` berjalan jauh kemudian di tugas yang berbeda, dan pada saat itu executornya sudah lama selesai. Akibatnya janji tetap menunggu selamanya sekaligus ada error tidak tertangkap di console. Bungkus isi callback dengan `try` lalu panggil `tolak(e)` di dalam `catch`-nya.',
+        'Perbedaannya dengan `throw` langsung di isi executor sangat penting. Promise hanya menangkap lemparan yang terjadi **selama executor berjalan**, yaitu secara sinkron. Callback `onload` berjalan jauh kemudian di tugas yang berbeda, dan pada saat itu executornya sudah lama selesai. Akibatnya Promise tetap menunggu selamanya sekaligus ada error tidak tertangkap di console. Bungkus isi callback dengan `try` lalu panggil `tolak(e)` di dalam `catch`-nya.',
       ),
       code(
         'text',
@@ -1953,10 +1955,10 @@ export const lessons: LessonDraft[] = [
         await ambil();
         // Kalau fetch gagal: menunggu selamanya, plus Uncaught (in promise).
         `,
-        { caption: 'Anti-pola constructor janji yang menelan penolakan.' },
+        { caption: 'Anti-pola constructor Promise yang menelan penolakan.' },
       ),
       p(
-        'Karena `tolak` tidak pernah dipanggil, kegagalan `fetch` tidak punya jalan keluar dari janji pembungkusnya. Yang terjadi dua hal sekaligus, yaitu janji luar menunggu selamanya dan penolakan `fetch` menjadi tidak tertangani. Bentuk yang benar adalah `function ambil() { return fetch(url).then((r) => r.json()); }`, yaitu tanpa `new Promise` sama sekali.',
+        'Karena `tolak` tidak pernah dipanggil, kegagalan `fetch` tidak punya jalan keluar dari Promise wrapper-nya. Yang terjadi dua hal sekaligus, yaitu Promise luar menunggu selamanya dan penolakan `fetch` menjadi tidak tertangani. Bentuk yang benar adalah `function ambil() { return fetch(url).then((r) => r.json()); }`, yaitu tanpa `new Promise` sama sekali.',
       ),
       code(
         'text',
@@ -1970,7 +1972,7 @@ export const lessons: LessonDraft[] = [
         { caption: '`teruskan()` tanpa argumen menghasilkan `undefined`.' },
       ),
       p(
-        'Memanggil `teruskan` tanpa argumen sah dan menghasilkan janji yang berhasil dengan nilai `undefined`. Ini sering terjadi saat kamu menyalin bentuk pembungkus lalu lupa mengisi nilainya, misalnya menulis `teruskan()` alih-alih `teruskan(pembaca.result)`. Karena janjinya benar-benar berhasil, tidak ada satu pun tanda sampai nilainya dibaca di tempat lain.',
+        'Memanggil `teruskan` tanpa argumen sah dan menghasilkan Promise yang berhasil dengan nilai `undefined`. Ini sering terjadi saat kamu menyalin bentuk wrapper lalu lupa mengisi nilainya, misalnya menulis `teruskan()` alih-alih `teruskan(pembaca.result)`. Karena Promise-nya benar-benar berhasil, tidak ada satu pun tanda sampai nilainya dibaca di tempat lain.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -1981,14 +1983,14 @@ export const lessons: LessonDraft[] = [
             'Telusuri setiap `return` dan setiap percabangan di dalam executor',
           ],
           [
-            '`Uncaught Error` dari dalam callback, dan janjinya tetap menunggu',
-            '`throw` di callback asinkron tidak ditangkap janjinya',
+            '`Uncaught Error` dari dalam callback, dan Promise-nya tetap menunggu',
+            '`throw` di callback asinkron tidak ditangkap Promise-nya',
             'Bungkus isi callback dengan `try`, lalu `tolak(e)` di `catch`',
           ],
           [
             'Kegagalan bagian dalam hilang tanpa jejak',
-            'Anti-pola constructor janji yang lupa meneruskan penolakan',
-            'Hapus `new Promise`, kembalikan janji aslinya',
+            'Anti-pola constructor Promise yang lupa meneruskan penolakan',
+            'Hapus `new Promise`, kembalikan Promise aslinya',
           ],
           [
             'Nilai hasil `undefined` padahal seharusnya ada',
@@ -2005,20 +2007,20 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Membuat janji sendiri lebih jarang dibutuhkan daripada yang orang kira, dan sebagian besar kesalahan di bawah berasal dari memakainya di tempat yang tidak membutuhkannya.',
+        'Membuat Promise sendiri lebih jarang dibutuhkan daripada yang orang kira, dan sebagian besar kesalahan di bawah berasal dari memakainya di tempat yang tidak membutuhkannya.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
             'Membungkus fungsi `async` dengan `new Promise`',
-            'Supaya bentuknya seragam dengan pembungkus lain',
-            'Fungsi `async` sudah mengembalikan janji. Pembungkusnya hanya menambah lapisan yang bisa menelan penolakan',
+            'Supaya bentuknya seragam dengan wrapper lain',
+            'Fungsi `async` sudah mengembalikan Promise. Wrapper-nya hanya menambah lapisan yang bisa menelan penolakan',
           ],
           [
             'Memakai `async` pada executor, misalnya `new Promise(async (t) => ...)`',
             'Isi executornya memang perlu `await`',
-            'Kegagalan di dalam executor `async` menjadi penolakan janji yang berbeda dan tidak tertangkap. Pakai fungsi `async` biasa, tanpa `new Promise`',
+            'Kegagalan di dalam executor `async` menjadi penolakan Promise yang berbeda dan tidak tertangkap. Pakai fungsi `async` biasa, tanpa `new Promise`',
           ],
           [
             'Memanggil `teruskan` di dalam `setTimeout` tanpa jalur error',
@@ -2026,29 +2028,29 @@ export const lessons: LessonDraft[] = [
             'Benar untuk `tidur`, tapi begitu ada pekerjaan lain di dalamnya, jalur error-nya hilang. Sediakan `tolak` sejak awal',
           ],
           [
-            'Membuat janji lalu menyimpannya sebagai variabel modul',
+            'Membuat Promise lalu menyimpannya sebagai variabel modul',
             'Supaya hasilnya bisa dipakai bersama',
-            'Janji hanya berjalan sekali, jadi kegagalan pertama akan terus terulang selamanya bagi semua pemakai. Simpan fungsinya, bukan janjinya',
+            'Promise hanya berjalan sekali, jadi kegagalan pertama akan terus terulang selamanya bagi semua pemakai. Simpan fungsinya, bukan Promise-nya',
           ],
           [
-            'Menulis pembungkus baru untuk tiap fungsi callback',
+            'Menulis wrapper baru untuk tiap fungsi callback',
             'Tiap fungsi kan berbeda',
-            'Untuk pustaka yang mengikuti konvensi error di depan, satu pembungkus umum cukup untuk semuanya, seperti dibahas di Sub-bab 3.3',
+            'Untuk library yang mengikuti konvensi error di depan, satu wrapper umum cukup untuk semuanya, seperti dibahas di Sub-bab 3.3',
           ],
           [
-            'Membungkus event handler berulang dengan janji',
+            'Membungkus event handler berulang dengan Promise',
             'Bentuknya sama dengan membungkus `FileReader`',
-            'Janji selesai sekali, sehingga peristiwa kedua dan seterusnya hilang. Untuk peristiwa berulang, pakai penangan biasa atau async iterator',
+            'Promise selesai sekali, sehingga event kedua dan seterusnya hilang. Untuk event berulang, pakai handler biasa atau async iterator',
           ],
         ],
       ),
       p(
-        'Baris kedua layak diwaspadai karena editor tidak menandainya sama sekali. Bentuk `new Promise(async (teruskan, tolak) => { ... })` menghasilkan dua janji yang tidak berhubungan, yaitu janji luar yang menunggu `teruskan` dan janji dalam dari fungsi `async`. Kalau bagian dalam melempar, penolakannya menjadi milik janji dalam yang tidak dipegang siapa pun, sedangkan janji luar tetap menunggu selamanya. Kalau kamu merasa butuh `await` di dalam executor, yang sebenarnya kamu butuhkan adalah fungsi `async` biasa.',
+        'Baris kedua layak diwaspadai karena editor tidak menandainya sama sekali. Bentuk `new Promise(async (teruskan, tolak) => { ... })` menghasilkan dua Promise yang tidak berhubungan, yaitu Promise luar yang menunggu `teruskan` dan Promise dalam dari fungsi `async`. Kalau bagian dalam melempar, penolakannya menjadi milik Promise dalam yang tidak dipegang siapa pun, sedangkan Promise luar tetap menunggu selamanya. Kalau kamu merasa butuh `await` di dalam executor, yang sebenarnya kamu butuhkan adalah fungsi `async` biasa.',
       ),
       callout(
         'tip',
         'Tiga fungsi bantu yang layak ditulis sekali di tiap project',
-        'Pertama `tidur(ms)` yang membungkus `setTimeout`. Kedua `janjikan(fn)` untuk pustaka callback, seperti di Sub-bab 3.3. Ketiga `denganTimeout(janji, ms)` yang memakai `Promise.race`. Ketiganya pendek, dipakai berulang kali, dan menutup hampir seluruh kebutuhan `new Promise` di aplikasi biasa.',
+        'Pertama `tidur(ms)` yang membungkus `setTimeout`. Kedua `janjikan(fn)` untuk library callback, seperti di Sub-bab 3.3. Ketiga `denganTimeout(janji, ms)` yang memakai `Promise.race`. Ketiganya pendek, dipakai berulang kali, dan menutup hampir seluruh kebutuhan `new Promise` di aplikasi biasa.',
       ),
       divider,
       h2('Rangkuman'),
@@ -2075,7 +2077,7 @@ export const lessons: LessonDraft[] = [
           label: 'util.promisify()',
           href: 'https://nodejs.org/api/util.html#utilpromisifyoriginal',
           source: 'Node.js',
-          note: 'Versi siap pakai dari pembungkus error-first callback yang ditulis manual di sub-bab ini.',
+          note: 'Versi siap pakai dari wrapper error-first callback yang ditulis manual di sub-bab ini.',
         },
         {
           label: 'HTMLImageElement: load event',
@@ -2158,7 +2160,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Aturan pertama sering mengejutkan, karena `async function f() { return 1; }` tidak mengembalikan `1` melainkan promise yang **berisi** `1`. Kata `async` di depan sebuah fungsi otomatis membungkus apa pun yang ia kembalikan, begitu juga error yang dilemparnya, yang berubah menjadi promise yang ditolak. Konsekuensi praktisnya, memanggil fungsi `async` tanpa `await` atau `.then()` hanya memberimu janjinya dan bukan hasilnya, dan itu penyebab umum variabel yang isinya `Promise { <pending> }` alih-alih data. Aturan kedua menjelaskan dua `await` berturut-turut pada `fetch`. Yang pertama menunggu **respons tiba**, yakni statusnya dan header-nya tapi belum isinya, sedangkan yang kedua menunggu response body selesai dibaca dan diurai menjadi object. Itu bukan pemborosan, sebab keduanya memang dua tahap yang berbeda, dan pemisahan itu yang memungkinkan kamu memeriksa `res.ok` sebelum repot mengurai isinya.',
+        'Aturan pertama sering mengejutkan, karena `async function f() { return 1; }` tidak mengembalikan `1` melainkan promise yang **berisi** `1`. Kata `async` di depan sebuah fungsi otomatis membungkus apa pun yang ia kembalikan, begitu juga error yang dilemparnya, yang berubah menjadi promise yang ditolak. Konsekuensi praktisnya, memanggil fungsi `async` tanpa `await` atau `.then()` hanya memberimu Promise-nya dan bukan hasilnya, dan itu penyebab umum variabel yang isinya `Promise { <pending> }` alih-alih data. Aturan kedua menjelaskan dua `await` berturut-turut pada `fetch`. Yang pertama menunggu **respons tiba**, yakni statusnya dan header-nya tapi belum isinya, sedangkan yang kedua menunggu response body selesai dibaca dan diurai menjadi object. Itu bukan pemborosan, sebab keduanya memang dua tahap yang berbeda, dan pemisahan itu yang memungkinkan kamu memeriksa `res.ok` sebelum repot mengurai isinya.',
       ),
       callout(
         'info',
@@ -2300,7 +2302,7 @@ export const lessons: LessonDraft[] = [
         'Yang membuat fungsi ini layak dipelajari adalah **tiga perlakuan berbeda** untuk tiga jenis kegagalan, dan ketiganya ditulis dengan alat yang sama. Langkah pertama dan kedua dibiarkan melempar apa adanya, sebab kalau email sudah terpakai atau pembuatan akun gagal, tidak ada yang bisa dilanjutkan. Langkah ketiga dibungkus `try` karena kegagalannya menuntut pembersihan lebih dulu. Langkah keempat dibungkus `try` yang hanya mencatat, sebab email verifikasi bisa dikirim ulang nanti dan pendaftarannya sendiri sudah berhasil.',
       ),
       p(
-        'Langkah kelima ditulis tanpa `await`, dan itu keputusan yang disengaja bukan kelalaian. Pencatatan analitik tidak boleh menahan respons kepada pengguna, dan kegagalannya tidak boleh mempengaruhi apa pun. Yang perlu diingat, janji tanpa `await` seperti ini kegagalannya menjadi tidak tertangani, jadi fungsi `analitik.catat` sendiri wajib punya `catch` di dalamnya. Kalau tidak, ia akan menghentikan proses di Node.js.',
+        'Langkah kelima ditulis tanpa `await`, dan itu keputusan yang disengaja bukan kelalaian. Pencatatan analitik tidak boleh menahan respons kepada pengguna, dan kegagalannya tidak boleh mempengaruhi apa pun. Yang perlu diingat, Promise tanpa `await` seperti ini kegagalannya menjadi tidak tertangani, jadi fungsi `analitik.catat` sendiri wajib punya `catch` di dalamnya. Kalau tidak, ia akan menghentikan proses di Node.js.',
       ),
       p(
         "Bentuk `new Error('Gagal menyiapkan akun', { cause: penyebab })` menyimpan error asli di dalam error baru. Pesan yang sampai ke pengguna tetap ramah, sedangkan penyebab teknisnya utuh untuk log. Tanpa `cause`, kamu harus memilih antara pesan yang berguna bagi pengguna atau pesan yang berguna bagi penelusuran, dan biasanya yang dipilih salah.",
@@ -2354,7 +2356,7 @@ export const lessons: LessonDraft[] = [
         { caption: '`await` dipakai di fungsi yang tidak `async`.' },
       ),
       p(
-        'Pesannya tidak menyebut kata `await` sama sekali, dan itu yang membingungkan saat pertama kali bertemu. Yang perlu dibaca adalah **posisi tanda panahnya**, yang menunjuk tepat ke `await`. Perbaikannya menambahkan `async` di depan `function`. Perlu diingat menambahkan `async` mengubah nilai kembalian fungsi itu menjadi janji, jadi seluruh pemanggilnya juga perlu ikut menyesuaikan, dan itu sering merambat ke atas beberapa tingkat.',
+        'Pesannya tidak menyebut kata `await` sama sekali, dan itu yang membingungkan saat pertama kali bertemu. Yang perlu dibaca adalah **posisi tanda panahnya**, yang menunjuk tepat ke `await`. Perbaikannya menambahkan `async` di depan `function`. Perlu diingat menambahkan `async` mengubah nilai kembalian fungsi itu menjadi Promise, jadi seluruh pemanggilnya juga perlu ikut menyesuaikan, dan itu sering merambat ke atas beberapa tingkat.',
       ),
       code(
         'text',
@@ -2374,7 +2376,7 @@ export const lessons: LessonDraft[] = [
         { caption: '`try` tanpa `await` tidak menangkap apa pun.' },
       ),
       p(
-        'Perhatikan urutan keluarannya, yaitu pesan dari `console.log` muncul **sebelum** errornya. Tanpa `await`, `simpan()` hanya mengembalikan janji dan blok `try` langsung selesai. Kegagalannya baru terjadi setelah itu, saat tidak ada lagi `try` yang aktif. Ini salah satu bug paling sering pada kode `async`, dan karena `try`-nya terlihat ada, tinjauan kode sekilas justru meloloskannya.',
+        'Perhatikan urutan keluarannya, yaitu pesan dari `console.log` muncul **sebelum** errornya. Tanpa `await`, `simpan()` hanya mengembalikan Promise dan blok `try` langsung selesai. Kegagalannya baru terjadi setelah itu, saat tidak ada lagi `try` yang aktif. Ini salah satu bug paling sering pada kode `async`, dan karena `try`-nya terlihat ada, tinjauan kode sekilas justru meloloskannya.',
       ),
       code(
         'text',
@@ -2391,10 +2393,10 @@ export const lessons: LessonDraft[] = [
 
         TypeError: t.toFixed is not a function
         `,
-        { caption: 'Nilai kembalian fungsi `async` selalu janji.' },
+        { caption: 'Nilai kembalian fungsi `async` selalu Promise.' },
       ),
       p(
-        'Fungsi `async` **selalu** mengembalikan janji, bahkan kalau `return`-nya berupa angka biasa. Nilai `t` di atas adalah janji, dan janji tidak punya `toFixed`. Kalau kamu melihat `[object Promise]` di layar atau error seperti ini, tersangka pertamanya selalu `await` yang lupa ditulis di titik pemanggilan.',
+        'Fungsi `async` **selalu** mengembalikan Promise, bahkan kalau `return`-nya berupa angka biasa. Nilai `t` di atas adalah Promise, dan Promise tidak punya `toFixed`. Kalau kamu melihat `[object Promise]` di layar atau error seperti ini, tersangka pertamanya selalu `await` yang lupa ditulis di titik pemanggilan.',
       ),
       code(
         'text',
@@ -2408,7 +2410,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Operasi yang sebenarnya independen dijalankan berurutan.' },
       ),
       p(
-        'Ini bukan error melainkan pemborosan yang tidak berbunyi, dan ia sangat sering muncul justru karena `await` di dalam loop terbaca sangat wajar. Kalau tiap panggilan tidak bergantung pada hasil panggilan sebelumnya, bentuk yang benar adalah menjalankannya bersamaan, dan itu topik Sub-bab 3.7. Kalau memang harus berurutan, misalnya karena batas laju permintaan penyedia, bentuk ini benar dan layak diberi komentar yang menyebut alasannya.',
+        'Ini bukan error melainkan pemborosan yang tidak berbunyi, dan ia sangat sering muncul justru karena `await` di dalam loop terbaca sangat wajar. Kalau tiap panggilan tidak bergantung pada hasil panggilan sebelumnya, bentuk yang benar adalah menjalankannya bersamaan, dan itu topik Sub-bab 3.7. Kalau memang harus berurutan, misalnya karena rate limit penyedia, bentuk ini benar dan layak diberi komentar yang menyebut alasannya.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -2451,10 +2453,10 @@ export const lessons: LessonDraft[] = [
           [
             'Menambahkan `async` ke setiap fungsi untuk berjaga-jaga',
             'Tidak ada ruginya',
-            'Nilai kembaliannya berubah menjadi janji, sehingga seluruh pemanggilnya wajib menyesuaikan. Tambahkan `async` hanya kalau di dalamnya benar-benar ada `await`',
+            'Nilai kembaliannya berubah menjadi Promise, sehingga seluruh pemanggilnya wajib menyesuaikan. Tambahkan `async` hanya kalau di dalamnya benar-benar ada `await`',
           ],
           [
-            'Memakai `await` pada nilai yang bukan janji',
+            'Memakai `await` pada nilai yang bukan Promise',
             'Ia tetap bekerja dan hasilnya benar',
             'Benar, tapi ia tetap menunda sisanya ke antrean microtask tanpa alasan. Di dalam loop panjang, penundaan itu menumpuk',
           ],
@@ -2471,7 +2473,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menganggap `await` menghentikan seluruh program',
             'Baris di bawahnya memang menunggu',
-            'Yang berhenti hanya fungsi itu. Kode lain, penangan klik, dan timer tetap berjalan, dan itu sumber race condition yang dibahas di Sub-bab 3.11',
+            'Yang berhenti hanya fungsi itu. Kode lain, handler klik, dan timer tetap berjalan, dan itu sumber race condition yang dibahas di Sub-bab 3.11',
           ],
           [
             'Menaruh `await` di dalam blok `finally` untuk membersihkan',
@@ -2486,7 +2488,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Aturan tiga baris untuk `await`',
-        'Tulis `await` kalau baris berikutnya benar-benar membutuhkan hasilnya. Jangan tulis `await` di dalam loop kalau tiap putaran tidak saling bergantung. Dan kalau kamu sengaja tidak menulis `await`, pastikan janji itu punya `catch`-nya sendiri, atau tandai dengan komentar supaya pembaca berikutnya tahu itu disengaja.',
+        'Tulis `await` kalau baris berikutnya benar-benar membutuhkan hasilnya. Jangan tulis `await` di dalam loop kalau tiap putaran tidak saling bergantung. Dan kalau kamu sengaja tidak menulis `await`, pastikan Promise itu punya `catch`-nya sendiri, atau tandai dengan komentar supaya pembaca berikutnya tahu itu disengaja.',
       ),
       divider,
       h2('Rangkuman'),
@@ -2551,7 +2553,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'paralel',
           meaning:
-            'Semua pekerjaan **dimulai bersamaan**, lalu hasilnya ditunggu sekaligus. Perlu diluruskan sedikit: JavaScript tetap berutas tunggal, jadi yang benar-benar berjalan bersamaan adalah **penantiannya**, sebab jaringan dan file dikerjakan runtime di luar. Untuk pekerjaan yang menunggu, efeknya sama saja, karena total waktu turun dari jumlah semuanya menjadi sepanjang yang paling lambat.',
+            'Semua pekerjaan **dimulai bersamaan**, lalu hasilnya ditunggu sekaligus. Perlu diluruskan sedikit: JavaScript tetap single-threaded, jadi yang benar-benar berjalan bersamaan adalah **penantiannya**, sebab jaringan dan file dikerjakan runtime di luar. Untuk pekerjaan yang menunggu, efeknya sama saja, karena total waktu turun dari jumlah semuanya menjadi sepanjang yang paling lambat.',
         },
         {
           term: 'Promise.all',
@@ -2838,7 +2840,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Bentuk hasil `allSettled` berbeda dari `all`.' },
       ),
       p(
-        'Tiap anggota hasil `allSettled` adalah object pembungkus, bukan nilainya langsung. Yang berhasil punya `status` bernilai `fulfilled` dan `value`, sedangkan yang gagal punya `status` bernilai `rejected` dan `reason`. Karena tidak ada error yang dilempar, kesalahan membaca seperti ini menghasilkan `undefined` dan merambat ke tempat lain. Selalu petakan hasilnya lebih dulu sebelum dipakai.',
+        'Tiap anggota hasil `allSettled` adalah object wrapper, bukan nilainya langsung. Yang berhasil punya `status` bernilai `fulfilled` dan `value`, sedangkan yang gagal punya `status` bernilai `rejected` dan `reason`. Karena tidak ada error yang dilempar, kesalahan membaca seperti ini menghasilkan `undefined` dan merambat ke tempat lain. Selalu petakan hasilnya lebih dulu sebelum dipakai.',
       ),
       code(
         'text',
@@ -2875,7 +2877,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Nilai dari `allSettled` selalu `undefined`',
-            'Hasilnya berupa object pembungkus, bukan nilainya',
+            'Hasilnya berupa object wrapper, bukan nilainya',
             'Baca lewat `.value`, dan periksa `.status` lebih dulu',
           ],
           [
@@ -2890,7 +2892,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '`Promise.all` selesai seketika dengan hasil aneh',
-            'Fungsinya diberikan tanpa tanda kurung, jadi isinya bukan janji',
+            'Fungsinya diberikan tanpa tanda kurung, jadi isinya bukan Promise',
             'Panggil fungsinya di dalam array, yaitu `f()` bukan `f`',
           ],
         ],
@@ -2911,7 +2913,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memberikan nama fungsi tanpa tanda kurung ke `Promise.all`',
             'Bentuknya mirip memberikan callback',
-            '`Promise.all` menerima nilai, bukan fungsi. Nilai yang bukan janji langsung dianggap selesai, jadi ia selesai seketika tanpa memanggil apa pun',
+            '`Promise.all` menerima nilai, bukan fungsi. Nilai yang bukan Promise langsung dianggap selesai, jadi ia selesai seketika tanpa memanggil apa pun',
           ],
           [
             'Memakai `Promise.all` untuk operasi yang saling bergantung',
@@ -2941,7 +2943,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Pola pengelompokan untuk daftar panjang',
-        'Potong daftarnya menjadi kelompok berukuran tetap dengan `slice`, lalu jalankan `Promise.all` per kelompok di dalam `for...of`. Bentuk itu menjaga jumlah permintaan bersamaan tetap terkendali sambil tetap jauh lebih cepat daripada satu per satu, dan ia cukup pendek untuk ditulis ulang setiap kali tanpa pustaka tambahan.',
+        'Potong daftarnya menjadi kelompok berukuran tetap dengan `slice`, lalu jalankan `Promise.all` per kelompok di dalam `for...of`. Bentuk itu menjaga jumlah permintaan bersamaan tetap terkendali sambil tetap jauh lebih cepat daripada satu per satu, dan ia cukup pendek untuk ditulis ulang setiap kali tanpa library tambahan.',
       ),
       divider,
       h2('Rangkuman'),
@@ -3036,7 +3038,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'cleanup',
           meaning:
-            'Artinya **pembersihan**. Pekerjaan yang harus dilakukan ketika sesuatu berakhir — membatalkan permintaan, melepas pendengar event, menghentikan timer. Di React ini adalah fungsi yang dikembalikan dari `useEffect`, dan membatalkan `fetch` di sana mencegah pembaruan pada komponen yang sudah tidak ada.',
+            'Artinya **pembersihan**. Pekerjaan yang harus dilakukan ketika sesuatu berakhir — membatalkan permintaan, melepas event listener, menghentikan timer. Di React ini adalah fungsi yang dikembalikan dari `useEffect`, dan membatalkan `fetch` di sana mencegah pembaruan pada komponen yang sudah tidak ada.',
         },
       ),
 
@@ -3608,7 +3610,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/dengan-ulang.js' },
       ),
       p(
-        'Fungsi `bolehDiulang` adalah bagian terpenting dan paling sering dilupakan. Status 400, 401, 403, dan 404 **tidak pernah** layak diulang, sebab permintaan yang sama akan gagal dengan cara yang sama selamanya. Mengulangnya hanya memperlambat pesan kegagalan yang seharusnya langsung sampai ke pengguna. Yang layak diulang hanya kegagalan yang sifatnya sementara, yaitu kehabisan waktu, jaringan putus, 429 karena batas laju, dan 5xx.',
+        'Fungsi `bolehDiulang` adalah bagian terpenting dan paling sering dilupakan. Status 400, 401, 403, dan 404 **tidak pernah** layak diulang, sebab permintaan yang sama akan gagal dengan cara yang sama selamanya. Mengulangnya hanya memperlambat pesan kegagalan yang seharusnya langsung sampai ke pengguna. Yang layak diulang hanya kegagalan yang sifatnya sementara, yaitu kehabisan waktu, jaringan putus, 429 karena rate limit, dan 5xx.',
       ),
       p(
         'Perhitungan `dasarMs * 2 ** (percobaan - 1)` adalah backoff eksponensial, yaitu jeda yang berlipat tiap percobaan sehingga menjadi 200, 400, 800, dan seterusnya. Alasannya, kalau server sedang kewalahan, mengulang cepat justru menambah beban dan memperpanjang gangguannya. Bagian `(0.5 + Math.random() * 0.5)` adalah jitter, yaitu pengacakan yang membuat jedanya berada antara separuh dan penuh.',
@@ -3654,7 +3656,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Diulang empat kali dan tetap gagal, sebab jedanya terlalu pendek.' },
       ),
       p(
-        'Status 429 berarti kamu melebihi batas laju permintaan, dan sebagian besar penyedia menyertakan header `Retry-After` yang menyebut berapa detik harus menunggu. Kalau header itu diabaikan dan kamu memakai backoff sendiri yang jauh lebih pendek, keempat percobaan akan ditolak dengan alasan yang sama. Baca `Retry-After` dan patuhi, sebab penyedia lebih tahu kapan pintunya dibuka lagi.',
+        'Status 429 berarti kamu melebihi rate limit, dan sebagian besar penyedia menyertakan header `Retry-After` yang menyebut berapa detik harus menunggu. Kalau header itu diabaikan dan kamu memakai backoff sendiri yang jauh lebih pendek, keempat percobaan akan ditolak dengan alasan yang sama. Baca `Retry-After` dan patuhi, sebab penyedia lebih tahu kapan pintunya dibuka lagi.',
       ),
       code(
         'text',
@@ -3764,12 +3766,12 @@ export const lessons: LessonDraft[] = [
           [
             'Menaruh pengulangan di dalam fungsi yang juga membangun permintaannya',
             'Lebih ringkas jadi satu',
-            'Pengulangan menjadi sulit diuji dan sulit dimatikan. Pisahkan sebagai pembungkus umum seperti `denganUlang`',
+            'Pengulangan menjadi sulit diuji dan sulit dimatikan. Pisahkan sebagai wrapper umum seperti `denganUlang`',
           ],
         ],
       ),
       p(
-        'Baris keempat sering terjadi tanpa disadari, terutama saat memakai pustaka klien HTTP yang sudah punya pengulangan bawaan. Kalau pustakanya mengulang tiga kali dan kamu membungkusnya lagi dengan tiga kali, satu kegagalan menghasilkan sembilan permintaan. Periksa perilaku bawaan pustaka yang kamu pakai sebelum menambahkan lapisanmu sendiri, dan matikan salah satunya.',
+        'Baris keempat sering terjadi tanpa disadari, terutama saat memakai library klien HTTP yang sudah punya pengulangan bawaan. Kalau library-nya mengulang tiga kali dan kamu membungkusnya lagi dengan tiga kali, satu kegagalan menghasilkan sembilan permintaan. Periksa perilaku bawaan library yang kamu pakai sebelum menambahkan lapisanmu sendiri, dan matikan salah satunya.',
       ),
       callout(
         'tip',
@@ -3827,7 +3829,7 @@ export const lessons: LessonDraft[] = [
     'Mengolah data yang datang bertahap, tanpa menunggu semuanya lengkap.',
     [
       p(
-        'Kadang data tidak datang sekaligus: respons streaming, halaman demi halaman, atau peristiwa yang mengalir. Async iterator adalah cara standar mengonsumsinya.',
+        'Kadang data tidak datang sekaligus: respons streaming, halaman demi halaman, atau event yang mengalir. Async iterator adalah cara standar mengonsumsinya.',
       ),
 
       terms(
@@ -4041,7 +4043,7 @@ export const lessons: LessonDraft[] = [
         { caption: '`for await` dipakai pada nilai yang tidak bisa ditelusuri.' },
       ),
       p(
-        'Pesannya menyebut `async iterable`, dan itu berbeda dari `iterable` biasa. Yang bisa dipakai `for await` adalah generator asinkron, aliran, dan juga iterable biasa seperti array. Yang tidak bisa adalah angka, object biasa, dan janji tunggal. Kesalahan yang sering terjadi adalah menulis `for await (const x of ambilSemua())` padahal `ambilSemua` mengembalikan janji berisi array, dan bukan generator. Untuk kasus itu, `await` dulu janjinya baru telusuri hasilnya.',
+        'Pesannya menyebut `async iterable`, dan itu berbeda dari `iterable` biasa. Yang bisa dipakai `for await` adalah generator asinkron, aliran, dan juga iterable biasa seperti array. Yang tidak bisa adalah angka, object biasa, dan Promise tunggal. Kesalahan yang sering terjadi adalah menulis `for await (const x of ambilSemua())` padahal `ambilSemua` mengembalikan Promise berisi array, dan bukan generator. Untuk kasus itu, `await` dulu Promise-nya baru telusuri hasilnya.',
       ),
       code(
         'text',
@@ -4055,7 +4057,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Bukan error, dan hasilnya benar, tapi keduanya berjalan berurutan.' },
       ),
       p(
-        '`for await` pada array berisi janji memang bekerja dan menunggu tiap janji satu per satu. Yang perlu disadari, ia **berurutan** bukan paralel. Kalau kedua janji itu adalah panggilan jaringan yang independen, bentuk ini memakan jumlah seluruh waktunya sementara `Promise.all` hanya memakan yang terlama. Pakai `for await` kalau urutannya penting atau kalau datanya memang datang bertahap, dan pakai `Promise.all` kalau seluruhnya sudah ada dan independen.',
+        '`for await` pada array berisi Promise memang bekerja dan menunggu tiap Promise satu per satu. Yang perlu disadari, ia **berurutan** bukan paralel. Kalau kedua Promise itu adalah panggilan jaringan yang independen, bentuk ini memakan jumlah seluruh waktunya sementara `Promise.all` hanya memakan yang terlama. Pakai `for await` kalau urutannya penting atau kalau datanya memang datang bertahap, dan pakai `Promise.all` kalau seluruhnya sudah ada dan independen.',
       ),
       code(
         'text',
@@ -4096,8 +4098,8 @@ export const lessons: LessonDraft[] = [
         [
           [
             '`x is not async iterable`',
-            'Yang ditelusuri janji atau nilai biasa, bukan generator',
-            '`await` dulu janjinya, atau ubah sumbernya menjadi generator asinkron',
+            'Yang ditelusuri Promise atau nilai biasa, bukan generator',
+            '`await` dulu Promise-nya, atau ubah sumbernya menjadi generator asinkron',
           ],
           [
             'Terasa lambat padahal sudah memakai `for await`',
@@ -4130,7 +4132,7 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Memakai `for await` untuk daftar janji yang sudah lengkap',
+            'Memakai `for await` untuk daftar Promise yang sudah lengkap',
             'Bentuknya lebih terbaca daripada `Promise.all`',
             'Ia menunggu satu per satu, sehingga waktunya menjadi jumlah seluruhnya. Untuk yang sudah lengkap dan independen, `Promise.all` yang tepat',
           ],
@@ -4246,7 +4248,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'memory leak',
           meaning:
-            'Terjemahannya **kebocoran memori**. Memori yang seharusnya sudah bisa dilepas tapi tetap tertahan karena masih ada yang menunjuknya. Di kode asinkron ini sering terjadi lewat timer yang tidak pernah dihentikan atau pendengar event yang tidak pernah dilepas.',
+            'Terjemahannya **kebocoran memori**. Memori yang seharusnya sudah bisa dilepas tapi tetap tertahan karena masih ada yang menunjuknya. Di kode asinkron ini sering terjadi lewat timer yang tidak pernah dihentikan atau event listener yang tidak pernah dilepas.',
         },
         {
           term: 'error swallowing',
@@ -4477,7 +4479,7 @@ export const lessons: LessonDraft[] = [
         'Perhatikan juga `total` sekarang variabel lokal, bukan variabel modul. Ini perbaikan yang lebih dalam daripada penjaga id, sebab dua alur yang berjalan bersamaan tidak lagi berebut tempat penyimpanan yang sama. Aturan umum yang bisa dipegang, keadaan yang bisa disentuh dua alur asinkron sekaligus adalah sumber bug yang paling sulit direproduksi, dan cara termurah menghindarinya adalah tidak membuatnya menjadi bersama sejak awal.',
       ),
       p(
-        'Kata `void` di depan `catatAnalitik` adalah penanda yang bisa dibaca manusia maupun alat lint, artinya janji ini memang sengaja tidak ditunggu. Ditambah `.catch(() => {})` di belakangnya, kegagalannya tidak akan menjadi penolakan tidak tertangani. Tanpa dua penanda itu, pembaca berikutnya tidak punya cara membedakan mana yang sengaja dan mana yang lupa.',
+        'Kata `void` di depan `catatAnalitik` adalah penanda yang bisa dibaca manusia maupun alat lint, artinya Promise ini memang sengaja tidak ditunggu. Ditambah `.catch(() => {})` di belakangnya, kegagalannya tidak akan menjadi penolakan tidak tertangani. Tanpa dua penanda itu, pembaca berikutnya tidak punya cara membedakan mana yang sengaja dan mana yang lupa.',
       ),
       callout(
         'danger',
@@ -4503,7 +4505,7 @@ export const lessons: LessonDraft[] = [
         { caption: '`forEach` tidak menunggu fungsi `async` yang diberikan kepadanya.' },
       ),
       p(
-        '`forEach` memanggil fungsimu untuk tiap elemen lalu langsung lanjut, tanpa peduli fungsi itu mengembalikan janji. Hasilnya sepuluh janji melayang tanpa ada yang memegangnya, dan baris sesudah `forEach` berjalan sebelum satu pun selesai. Kalau urutannya penting, pakai `for...of` dengan `await`. Kalau tidak penting dan boleh bersamaan, pakai `await Promise.all(arr.map(...))` supaya tetap ada yang menunggunya.',
+        '`forEach` memanggil fungsimu untuk tiap elemen lalu langsung lanjut, tanpa peduli fungsi itu mengembalikan Promise. Hasilnya sepuluh Promise melayang tanpa ada yang memegangnya, dan baris sesudah `forEach` berjalan sebelum satu pun selesai. Kalau urutannya penting, pakai `for...of` dengan `await`. Kalau tidak penting dan boleh bersamaan, pakai `await Promise.all(arr.map(...))` supaya tetap ada yang menunggunya.',
       ),
       code(
         'text',
@@ -4519,7 +4521,7 @@ export const lessons: LessonDraft[] = [
         { caption: '`try` tanpa `await` tidak melindungi apa pun.' },
       ),
       p(
-        'Blok `try` hanya aktif selama kode di dalamnya berjalan. `simpan()` tanpa `await` selesai seketika dengan mengembalikan janji, jadi blok `try` sudah tutup sebelum kegagalannya terjadi. Bentuk ini sangat berbahaya karena terlihat aman saat ditinjau sekilas. Kalau sebuah fungsi `async` dipanggil di dalam `try`, hampir pasti ia butuh `await`.',
+        'Blok `try` hanya aktif selama kode di dalamnya berjalan. `simpan()` tanpa `await` selesai seketika dengan mengembalikan Promise, jadi blok `try` sudah tutup sebelum kegagalannya terjadi. Bentuk ini sangat berbahaya karena terlihat aman saat ditinjau sekilas. Kalau sebuah fungsi `async` dipanggil di dalam `try`, hampir pasti ia butuh `await`.',
       ),
       code(
         'text',
@@ -4575,7 +4577,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '`Uncaught (in promise)` tanpa baris yang jelas',
-            'Ada janji yang dibuat tanpa `await` dan tanpa `catch`',
+            'Ada Promise yang dibuat tanpa `await` dan tanpa `catch`',
             'Cari pemanggilan `async` yang hasilnya tidak dipakai sama sekali',
           ],
         ],
@@ -4614,7 +4616,7 @@ export const lessons: LessonDraft[] = [
             'Kamu kehilangan informasi langkah mana yang gagal, dan biasanya tetap ada satu pemanggilan yang lupa di-`await` di dalamnya',
           ],
           [
-            'Mengabaikan peringatan lint tentang janji yang tidak ditunggu',
+            'Mengabaikan peringatan lint tentang Promise yang tidak ditunggu',
             'Kodenya jalan',
             'Aturan seperti `no-floating-promises` justru dibuat untuk menangkap tepat kelas bug di sub-bab ini. Kalau memang sengaja, tandai dengan `void` dan beri `catch`',
           ],
@@ -4626,7 +4628,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Lima pertanyaan untuk memeriksa fungsi asinkron sebelum selesai',
-        'Apakah ada `await` di dalam loop yang sebenarnya independen. Apakah ada janji yang dibuat tanpa `await` dan tanpa `catch`. Apakah setiap pemanggilan di dalam `try` benar-benar di-`await`. Apakah ada keadaan bersama yang ditulis setelah `await`. Dan apakah ada jalan keluar kalau bagian yang menampilkannya sudah ditutup lebih dulu.',
+        'Apakah ada `await` di dalam loop yang sebenarnya independen. Apakah ada Promise yang dibuat tanpa `await` dan tanpa `catch`. Apakah setiap pemanggilan di dalam `try` benar-benar di-`await`. Apakah ada keadaan bersama yang ditulis setelah `await`. Dan apakah ada jalan keluar kalau bagian yang menampilkannya sudah ditutup lebih dulu.',
       ),
       divider,
       h2('Rangkuman'),
@@ -4922,7 +4924,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Kelompok kedua baru berangkat setelah kelompok pertama selesai.' },
       ),
       p(
-        'Ini kesalahan paralel yang paling halus, sebab kedua barisnya sendiri sudah memakai `Promise.all` dengan benar. Yang salah adalah `await` pertama menahan seluruh baris berikutnya. Aturan yang bisa dipegang, buat **seluruh** janji lebih dulu tanpa `await`, baru tunggu semuanya di satu tempat. Kalau kamu melihat dua `await Promise.all` berurutan, hampir selalu keduanya bisa digabung.',
+        'Ini kesalahan paralel yang paling halus, sebab kedua barisnya sendiri sudah memakai `Promise.all` dengan benar. Yang salah adalah `await` pertama menahan seluruh baris berikutnya. Aturan yang bisa dipegang, buat **seluruh** Promise lebih dulu tanpa `await`, baru tunggu semuanya di satu tempat. Kalau kamu melihat dua `await Promise.all` berurutan, hampir selalu keduanya bisa digabung.',
       ),
       code(
         'text',
@@ -4936,7 +4938,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Hasil `allSettled` dibaca tanpa memeriksa statusnya.' },
       ),
       p(
-        "Kalau baris pemetaan `ulasan.status === 'fulfilled' ? ulasan.value : []` dilupakan, yang tersimpan di field `ulasan` adalah object pembungkus `{ status, reason }` dan bukan arraynya. Pemakainya lalu membaca `.length` dari sesuatu yang tidak punya `length`. Perhatikan nilai cadangannya berupa array kosong, bukan `null`, sehingga pemakainya bisa langsung memetakannya tanpa pemeriksaan tambahan.",
+        "Kalau baris pemetaan `ulasan.status === 'fulfilled' ? ulasan.value : []` dilupakan, yang tersimpan di field `ulasan` adalah object wrapper `{ status, reason }` dan bukan arraynya. Pemakainya lalu membaca `.length` dari sesuatu yang tidak punya `length`. Perhatikan nilai cadangannya berupa array kosong, bukan `null`, sehingga pemakainya bisa langsung memetakannya tanpa pemeriksaan tambahan.",
       ),
       code(
         'text',
@@ -4960,7 +4962,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Sinyal dari `finally` membatalkan pengulangan yang sedang berjalan.' },
       ),
       p(
-        'Kalau `kendali.abort()` di `finally` dijalankan sementara masih ada percobaan ulang yang tertunda dalam jeda, percobaan itu akan langsung gagal dengan `AbortError`. Pada contoh di atas hal ini tidak terjadi karena `finally` baru berjalan setelah seluruh `await` selesai. Ia menjadi masalah kalau kamu memindahkan `abort` ke tempat lain, misalnya ke penangan `catch` yang berjalan lebih awal. Urutan antara pembatalan dan pengulangan perlu diperiksa setiap kali keduanya dipakai bersama.',
+        'Kalau `kendali.abort()` di `finally` dijalankan sementara masih ada percobaan ulang yang tertunda dalam jeda, percobaan itu akan langsung gagal dengan `AbortError`. Pada contoh di atas hal ini tidak terjadi karena `finally` baru berjalan setelah seluruh `await` selesai. Ia menjadi masalah kalau kamu memindahkan `abort` ke tempat lain, misalnya ke handler `catch` yang berjalan lebih awal. Urutan antara pembatalan dan pengulangan perlu diperiksa setiap kali keduanya dipakai bersama.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -4968,7 +4970,7 @@ export const lessons: LessonDraft[] = [
           [
             'Waktu total sama dengan jumlah kelompok, bukan yang terlama',
             'Kelompok kedua baru dibuat setelah kelompok pertama ditunggu',
-            'Buat seluruh janji lebih dulu, baru tunggu di satu tempat',
+            'Buat seluruh Promise lebih dulu, baru tunggu di satu tempat',
           ],
           [
             '`Cannot read properties of undefined` pada hasil pelengkap',
@@ -5038,7 +5040,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Bab berikutnya melanjutkan dari titik ini',
-        'Seluruh pola di sub-bab ini, yaitu paralel untuk yang independen, kegagalan sebagian yang tetap ditampilkan, pembatalan saat berpindah, dan angka waktu yang bisa diukur, akan muncul lagi di Frontend Intermediate sebagai bagian bawaan pustaka pengambil data. Memahami bentuk manualnya lebih dulu membuat pustaka itu terbaca sebagai penyingkat, bukan sebagai sihir.',
+        'Seluruh pola di sub-bab ini, yaitu paralel untuk yang independen, kegagalan sebagian yang tetap ditampilkan, pembatalan saat berpindah, dan angka waktu yang bisa diukur, akan muncul lagi di Frontend Intermediate sebagai bagian bawaan library data fetching. Memahami bentuk manualnya lebih dulu membuat library itu terbaca sebagai penyingkat, bukan sebagai sihir.',
       ),
       divider,
       h2('Rangkuman'),

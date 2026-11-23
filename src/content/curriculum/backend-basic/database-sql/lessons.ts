@@ -903,7 +903,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan pada PostgreSQL 16.15 dengan 300.000 baris pesanan.' },
       ),
       p(
-        'Tiga angka di situ yang layak dibaca, dan yang paling menjelaskan justru bukan waktunya. `Rows Removed by Filter: 150000` berarti PostgreSQL membaca seratus lima puluh ribu baris **per pekerja** lalu membuang hampir semuanya untuk menemukan satu baris. `Buffers: shared hit=2206` berarti 2206 halaman memori disentuh, dibandingkan dengan 7 pada versi ber-index. Selisih waktunya sekitar 227 kali, dan yang lebih penting, selisih itu **tumbuh seiring jumlah baris** sedangkan versi ber-index hampir tidak berubah.',
+        'Tiga angka di situ yang layak dibaca, dan yang paling menjelaskan justru bukan waktunya. `Rows Removed by Filter: 150000` berarti PostgreSQL membaca seratus lima puluh ribu baris **per worker** lalu membuang hampir semuanya untuk menemukan satu baris. `Buffers: shared hit=2206` berarti 2206 halaman memori disentuh, dibandingkan dengan 7 pada versi ber-index. Selisih waktunya sekitar 227 kali, dan yang lebih penting, selisih itu **tumbuh seiring jumlah baris** sedangkan versi ber-index hampir tidak berubah.',
       ),
       p('Index bukan barang gratis, dan biayanya juga bisa diukur.'),
       code(
@@ -2546,7 +2546,7 @@ export const lessons: LessonDraft[] = [
         'Inilah bentuk yang akan paling sering kamu tulis di aplikasi nyata, yaitu "daftar semua X beserta jumlah Y-nya", dan ia menggabungkan dua pelajaran sebelumnya. `LEFT JOIN` memastikan pengguna tanpa catatan tetap muncul, sedangkan `COUNT(c.id)` memastikan angkanya `0` dan bukan `1`, sebab pada baris Citra kolom `c.id` bernilai `NULL` dan `COUNT` melewati `NULL`. Menukarnya dengan `COUNT(*)` akan menghitung baris kosong itu sebagai satu catatan, yang salah tanpa error apa pun.',
       ),
       p(
-        '`GROUP BY p.id, p.nama` menyebut dua kolom, dan `p.id` di depan bukan kelebihan. Kalau kamu hanya mengelompokkan menurut `p.nama`, dua pengguna berbeda yang kebetulan bernama sama akan dilebur menjadi satu baris dengan hitungan yang tercampur. Mengelompokkan menurut kunci primer menjamin satu kelompok benar-benar satu pengguna; `p.nama` ikut disebut semata-mata agar boleh ditampilkan di `SELECT`.',
+        '`GROUP BY p.id, p.nama` menyebut dua kolom, dan `p.id` di depan bukan kelebihan. Kalau kamu hanya mengelompokkan menurut `p.nama`, dua pengguna berbeda yang kebetulan bernama sama akan dilebur menjadi satu baris dengan hitungan yang tercampur. Mengelompokkan menurut primary key menjamin satu kelompok benar-benar satu pengguna; `p.nama` ikut disebut semata-mata agar boleh ditampilkan di `SELECT`.',
       ),
       callout(
         'tip',
@@ -2681,7 +2681,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Selain itu, `sum` pada kelompok yang seluruh nilainya `NULL` menghasilkan `NULL`, bukan nol, dan itu merambat ke perhitungan berikutnya. Sebuah `sum(total) * 1.11` untuk pelanggan tanpa pesanan menghasilkan `NULL`, dan kalau angka itu ditampilkan apa adanya, pengguna melihat kolom kosong alih-alih nol. Pembungkus `coalesce(sum(total), 0)` menutupnya dalam satu langkah.',
+        'Selain itu, `sum` pada kelompok yang seluruh nilainya `NULL` menghasilkan `NULL`, bukan nol, dan itu merambat ke perhitungan berikutnya. Sebuah `sum(total) * 1.11` untuk pelanggan tanpa pesanan menghasilkan `NULL`, dan kalau angka itu ditampilkan apa adanya, pengguna melihat kolom kosong alih-alih nol. Wrapper `coalesce(sum(total), 0)` menutupnya dalam satu langkah.',
       ),
 
       h2('Kesalahan umum pemula'),

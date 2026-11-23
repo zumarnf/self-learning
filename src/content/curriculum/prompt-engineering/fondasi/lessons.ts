@@ -356,7 +356,7 @@ export const lessons: LessonDraft[] = [
             -> lebih baik menurut siapa, dan dibandingkan apa?
 
           instruksi yang saling bertentangan
-            "jangan menambah dependency" + "pakai pustaka X"
+            "jangan menambah dependency" + "pakai library X"
             -> salah satunya pasti dilanggar, dan yang dilanggar
                tidak dapat diperkirakan
 
@@ -821,7 +821,7 @@ export const lessons: LessonDraft[] = [
 
           3 dari 8 lulus.
 
-        Lima sisanya BUKAN masalah pengurai melainkan masalah ISI:
+        Lima sisanya BUKAN masalah parser melainkan masalah ISI:
           koma di akhir dan kutip tunggal   -> JSON tidak sah
           nilai enum di luar daftar         -> isi salah
           field tambahan                    -> bentuk tidak sesuai
@@ -1280,7 +1280,7 @@ export const lessons: LessonDraft[] = [
         `
         Instruksi yang saling bertentangan:
 
-          "jangan menambah dependency" + "pakai pustaka X"
+          "jangan menambah dependency" + "pakai library X"
           "harus sangat cepat" + "harus sangat teliti"
           "jangan ubah bentuk respons" + "tambahkan field baru"
 
@@ -2239,7 +2239,7 @@ export const lessons: LessonDraft[] = [
         'Begitu prompt-mu memuat lebih dari satu jenis isi, muncul masalah baru yang tidak ada saat prompt-nya masih satu kalimat. Model menerima semuanya sebagai satu aliran teks, dan ia harus menebak sendiri bagian mana yang instruksi, bagian mana yang bahan yang harus diolah, dan bagian mana yang contoh.',
       ),
       p(
-        'Kalau kamu pernah mendapati model membalas isi dokumen yang kamu tempel alih-alih menjalankan perintahmu, kamu sudah bertemu masalah ini. Penyelesaiannya sederhana dan tidak butuh alat apa pun, yaitu menandai tiap bagian dengan pembungkus yang jelas.',
+        'Kalau kamu pernah mendapati model membalas isi dokumen yang kamu tempel alih-alih menjalankan perintahmu, kamu sudah bertemu masalah ini. Penyelesaiannya sederhana dan tidak butuh alat apa pun, yaitu menandai tiap bagian dengan wrapper yang jelas.',
       ),
 
       terms(
@@ -3520,7 +3520,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kegagalan keempat menyangkut bentuk keluarannya, dan ia sering dikira masalah model padahal masalah pengurai.',
+        'Kegagalan keempat menyangkut bentuk keluarannya, dan ia sering dikira masalah model padahal masalah parser.',
       ),
       code(
         'text',
@@ -3534,7 +3534,7 @@ export const lessons: LessonDraft[] = [
 
           3 dari 8 lulus
 
-        Lima sisanya BUKAN masalah pengurai:
+        Lima sisanya BUKAN masalah parser:
           koma di akhir, kutip tunggal   -> JSON tidak sah
           nilai enum di luar daftar      -> isi salah
           field tambahan                 -> bentuk tidak sesuai

@@ -318,7 +318,7 @@ const manualTesting = defineChapter({
       'Temukan sendiri error JavaScript tombol Hapus lewat Console, lalu buktikan akibatnya lewat tab Network',
       'Untuk setiap aturan di form pendaftaran, kirim pelanggarannya langsung ke server dan catat mana yang ikut ditolak',
       'Uji R3.5 dengan dua akun untuk setiap endpoint pesanan, termasuk yang tidak dibahas di sub-bab 3.5',
-      'Tulis lima query pemeriksa kesehatan data dan jalankan setelah sesi ujimu',
+      'Tulis lima query health check data dan jalankan setelah sesi ujimu',
       'Selesaikan satu pesanan hanya dengan keyboard di aplikasi lain yang sering kamu pakai, lalu catat di mana kamu tertahan',
     ],
   },

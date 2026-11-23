@@ -719,7 +719,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             '1:10 atau lebih tulis',
-            'Telemetri perangkat, pencatatan peristiwa',
+            'Telemetri perangkat, pencatatan event',
             'Cache hampir tidak berguna, penyimpanan yang kuat menulis lebih penting',
           ],
         ],
@@ -1713,7 +1713,7 @@ export const lessons: LessonDraft[] = [
           ],
           ['Redis', 'sekitar 100.000 operasi per detik', 'Untuk GET dan SET sederhana'],
           [
-            'Simpul antrean',
+            'Node antrean',
             '10.000 sampai 100.000 pesan per detik',
             'Bergantung pada ukuran pesan dan jaminan pengiriman',
           ],
@@ -3024,7 +3024,7 @@ export const lessons: LessonDraft[] = [
         berharga daripada ketepatan sesaat pada angka yang sifatnya hiasan.
 
         6. ALTERNATIF YANG DITOLAK
-        - Tabel peristiwa terpisah lalu dijumlahkan saat baca. Ditolak karena
+        - Tabel event terpisah lalu dijumlahkan saat baca. Ditolak karena
           menambah 50 juta baris per tahun untuk angka yang tidak pernah
           dipertanyakan ketepatannya.
         - Layanan analitik pihak ketiga. Ditolak karena angkanya harus tampil di
@@ -3056,7 +3056,7 @@ export const lessons: LessonDraft[] = [
       ul(
         '**Bagian 3 dirujuk oleh bagian 5.** Keputusan dibenarkan dengan angka yang sudah disepakati sebelumnya, bukan dengan pendapat. Ini yang membuat keputusannya bisa diperiksa orang lain.',
         '**Bagian 5 memuat pembanding.** Satu pilihan tanpa pembanding tidak bisa dinilai, karena pembaca tidak tahu apa yang sudah dipertimbangkan.',
-        '**Bagian 6 mencatat yang ditolak.** Tanpa ini, seseorang akan mengusulkan tabel peristiwa terpisah lagi dalam tiga bulan.',
+        '**Bagian 6 mencatat yang ditolak.** Tanpa ini, seseorang akan mengusulkan tabel event terpisah lagi dalam tiga bulan.',
         '**Bagian 7 mengaku kehilangan data.** Kalimat "Redis mati berarti kehilangan hitungan" ditulis terbuka, sehingga tidak ada yang terkejut ketika itu benar-benar terjadi.',
         '**Bagian 8 punya pemicu terukur.** "Bila jumlah tulisan melewati 500.000" bisa dipantau, sedangkan "nanti kalau sudah besar" tidak.',
       ),
@@ -3099,7 +3099,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Menutup bab ini'),
       p(
-        'Sampai di sini kamu punya seluruh perkakas untuk memulai sebuah desain, yaitu kosakata untuk menyebut bagian-bagiannya, urutan kerja yang menjaga perhatian tetap seimbang, aritmetika untuk mengubah pengguna menjadi angka, angka latensi untuk menilai apa yang mungkin, dan cara menghitung ketersediaan sebuah rantai.',
+        'Sampai di sini kamu punya seluruh tool untuk memulai sebuah desain, yaitu kosakata untuk menyebut bagian-bagiannya, urutan kerja yang menjaga perhatian tetap seimbang, aritmetika untuk mengubah pengguna menjadi angka, angka latensi untuk menilai apa yang mungkin, dan cara menghitung ketersediaan sebuah rantai.',
       ),
       p(
         'Yang belum kamu punya adalah katalog blok yang bisa dipasang, dan itulah isi Bab 2. Setiap blok di sana akan diperkenalkan dengan pola yang sama, yaitu masalah apa yang diselesaikannya, kapan ia mulai dibutuhkan, wujud konkretnya di stack yang sudah kamu pakai, dan harga yang harus dibayar untuk memasangnya.',

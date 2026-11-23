@@ -186,7 +186,7 @@ export const lessons: LessonDraft[] = [
                                         │ mengambil pekerjaan
                                         ▼
                               ┌────────────────────┐
-                              │  Pekerja Latar     │  <- unit rilis kedua
+                              │  Background Worker │  <- unit rilis kedua
                               │  [Node.js]         │     (email, laporan, PDF)
                               └────────────────────┘
 
@@ -194,7 +194,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Gambar ini yang memperlihatkan bahwa sistem ini modular monolith ditambah satu pekerja latar.',
+            'Gambar ini yang memperlihatkan bahwa sistem ini modular monolith ditambah satu background worker.',
         },
       ),
       p(
@@ -1166,10 +1166,10 @@ export const lessons: LessonDraft[] = [
         [diagram konteks](./01-konteks.md) · [diagram container](./02-container.md)
 
         - **API Toko** [Express]. Seluruh aturan bisnis, modular monolith enam modul.
-        - **Pekerja Latar** [Node.js]. Email, laporan, dan PDF. Unit rilis terpisah
+        - **Background Worker** [Node.js]. Email, laporan, dan PDF. Unit rilis terpisah
           karena pekerjaannya panjang dan tidak boleh menahan jalur permintaan.
         - **Basis Data** [PostgreSQL]. Satu database, satu schema per modul.
-        - **Antrean** [Redis + BullMQ]. Penghubung API dan pekerja latar.
+        - **Antrean** [Redis + BullMQ]. Penghubung API dan background worker.
 
         ## 5. Keputusan
 
@@ -1886,7 +1886,7 @@ export const lessons: LessonDraft[] = [
         ['Sifat yang diukur', 'Cara mengukurnya', 'Ambang yang lazim'],
         [
           ['Arah ketergantungan', 'Telusuri impor, kelompokkan per lapisan', 'Nol pelanggaran'],
-          ['Siklus', 'Telusuri graf, cari simpul yang kembali', 'Nol'],
+          ['Siklus', 'Telusuri graf, cari node yang kembali', 'Nol'],
           ['Ukuran file', 'Baca ukuran file', 'Ambang yang disepakati'],
           ['Waktu pemeriksaan', 'Ukur durasi tiap langkah', 'Diukur: type-check 2.403 ms'],
           [
@@ -2373,7 +2373,7 @@ export const lessons: LessonDraft[] = [
                           pemanggilan fungsi menjadi panggilan jaringan
                           DI SATU TEMPAT
           fitur baru   -> feature flag, sehingga "dirilis" dan
-                          "dinyalakan" menjadi dua peristiwa terpisah
+                          "dinyalakan" menjadi dua event terpisah
         `,
       ),
       p(
@@ -3291,14 +3291,14 @@ export const lessons: LessonDraft[] = [
           - Video diserahkan ke object storage dan CDN. Aplikasi hanya menerbitkan
             link bertanda tangan berumur pendek, tidak pernah menyalurkan bytes-nya.
             Beban bandwidth-nya keluar dari aplikasi tanpa memecah apa pun.
-          - Pembuatan PDF dipindahkan ke pekerja antrean di dalam unit rilis yang sama.
+          - Pembuatan PDF dipindahkan ke queue worker di dalam unit rilis yang sama.
             Ia keluar dari jalur permintaan tanpa menjadi layanan tersendiri.
 
         Runner-up: modular monolith plus satu layanan sertifikat.
         Yang memisahkan: pertanyaan 1 dijawab tidak, sehingga layanan terpisah hanya
         menambah pipeline dan pemantauan tanpa membeli kemandirian rilis yang dibutuhkan.
 
-        Cara menjalankan: container, satu image untuk API, satu image untuk pekerja.
+        Cara menjalankan: container, satu image untuk API, satu image untuk worker.
         Beban rata pada jam belajar, jadi serverless tidak menguntungkan.
 
         Ditinjau ulang kalau:
@@ -3378,7 +3378,7 @@ export const lessons: LessonDraft[] = [
                              │ mengambil       │ peserta mengunduh
                              ▼ pekerjaan       │ LANGSUNG dari sini
                   ┌────────────────────┐       │
-                  │ Pekerja Latar      │───────┘
+                  │ Background Worker  │───────┘
                   │ [Node.js]          │  mengunggah hasil
                   │ PDF, email, laporan │
                   └────────────────────┘

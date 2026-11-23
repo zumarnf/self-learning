@@ -483,7 +483,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menggabungkan objek dengan fungsi merge sendiri',
             'Cuma menyalin field',
-            'Diukur, `__proto__` dari muatan pengguna mencemari SELURUH objek polos di proses itu',
+            'Diukur, `__proto__` dari payload pengguna mencemari SELURUH objek polos di proses itu',
           ],
           [
             'Memvalidasi sesudah datanya dipakai',
@@ -595,7 +595,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Langkah ketiga adalah tempat kerentanannya benar-benar lahir. Sesudah teks tergabung, tidak ada satu pun perkakas yang bisa memisahkannya kembali, termasuk database yang menerimanya. Karena itu pertahanan yang benar bekerja **sebelum** langkah ini, bukan sesudahnya.',
+        'Langkah ketiga adalah tempat kerentanannya benar-benar lahir. Sesudah teks tergabung, tidak ada satu pun tool yang bisa memisahkannya kembali, termasuk database yang menerimanya. Karena itu pertahanan yang benar bekerja **sebelum** langkah ini, bukan sesudahnya.',
       ),
       code(
         'sql',
@@ -1422,7 +1422,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Gabungan yang menutup paling banyak dengan usaha paling sedikit ada tiga, yaitu nama file dibuat server, isinya di-encode ulang, dan hasilnya disajikan dari domain terpisah dengan `Content-Disposition: attachment` beserta `nosniff`. Ketiganya tidak memerlukan pustaka khusus, dan ketiganya menutup kelas kerentanan yang berbeda-beda: penimpaan file, eksekusi isi, dan penyalahgunaan origin.',
+        'Gabungan yang menutup paling banyak dengan usaha paling sedikit ada tiga, yaitu nama file dibuat server, isinya di-encode ulang, dan hasilnya disajikan dari domain terpisah dengan `Content-Disposition: attachment` beserta `nosniff`. Ketiganya tidak memerlukan library khusus, dan ketiganya menutup kelas kerentanan yang berbeda-beda: penimpaan file, eksekusi isi, dan penyalahgunaan origin.',
       ),
       references(
         {
@@ -1601,7 +1601,7 @@ export const lessons: LessonDraft[] = [
         'Baris yang dihapus adalah bentuk yang lahir dari niat menyederhanakan, yaitu memanggil layanan pembayaran langsung dari browser supaya tidak perlu menulis endpoint sendiri. Harga penyederhanaan itu adalah kunci rahasia yang kini tertulis di dalam file JavaScript yang bisa diunduh siapa saja.',
       ),
       p(
-        'Bentuk penggantinya menambah satu endpoint di servermu, dan endpoint itulah yang memegang kunci rahasianya. Pekerjaan tambahannya kecil, dan sebagai imbalannya kamu memperoleh tempat untuk memeriksa izin, membatasi laju, dan mencatat peristiwanya. Ketiganya tidak mungkin dilakukan bila browser berbicara langsung ke layanan pembayaran.',
+        'Bentuk penggantinya menambah satu endpoint di servermu, dan endpoint itulah yang memegang kunci rahasianya. Pekerjaan tambahannya kecil, dan sebagai imbalannya kamu memperoleh tempat untuk memeriksa izin, membatasi laju, dan mencatat event-nya. Ketiganya tidak mungkin dilakukan bila browser berbicara langsung ke layanan pembayaran.',
       ),
       p(
         'Perhatikan `pk_live_` dan `sk_live_` pada contoh pembayaran. Banyak layanan sengaja memberi awalan berbeda antara kunci publik dan kunci rahasia justru supaya kekeliruan ini mudah terlihat saat ditinjau. Manfaatkan pola itu ketika membaca kode orang lain.',
@@ -1887,7 +1887,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'audit log',
           meaning:
-            'Catatan peristiwa yang berarti secara keamanan, bukan catatan teknis untuk mencari bug. Isinya menjawab siapa melakukan apa terhadap objek mana dan kapan. Berbeda dari log aplikasi biasa yang isinya lebih banyak soal jalannya program.',
+            'Catatan event yang berarti secara keamanan, bukan catatan teknis untuk mencari bug. Isinya menjawab siapa melakukan apa terhadap objek mana dan kapan. Berbeda dari log aplikasi biasa yang isinya lebih banyak soal jalannya program.',
         },
         {
           term: 'empat unsur wajib',
@@ -1926,9 +1926,9 @@ export const lessons: LessonDraft[] = [
         },
       ),
 
-      h2('Peristiwa yang wajib dicatat'),
+      h2('Event yang wajib dicatat'),
       table(
-        ['Peristiwa', 'Kenapa penting', 'Yang dicari nanti'],
+        ['Event', 'Kenapa penting', 'Yang dicari nanti'],
         [
           [
             'Login berhasil dan gagal',
@@ -1982,7 +1982,7 @@ export const lessons: LessonDraft[] = [
         'Baris bertanda panah adalah satu-satunya baris yang benar-benar berarti di seluruh potongan itu, dan ia tidak akan pernah ada bila kamu hanya mencatat kegagalan. Empat puluh sembilan kegagalan berturut-turut hanyalah gangguan yang gagal, sedangkan kegagalan yang berakhir dengan keberhasilan adalah akun yang baru saja jatuh.',
       ),
       p(
-        'Baris terakhir menunjukkan kenapa perubahan pengaturan akun juga masuk daftar wajib catat. Penggantian email tujuh detik sesudah login yang mencurigakan adalah langkah baku pengambilalihan, sebab penyerang ingin memutus jalur pemulihan korban sebelum korban sadar. Tiga jenis peristiwa yang berbeda baru bercerita ketika ketiganya ada di satu tempat.',
+        'Baris terakhir menunjukkan kenapa perubahan pengaturan akun juga masuk daftar wajib catat. Penggantian email tujuh detik sesudah login yang mencurigakan adalah langkah baku pengambilalihan, sebab penyerang ingin memutus jalur pemulihan korban sebelum korban sadar. Tiga jenis event yang berbeda baru bercerita ketika ketiganya ada di satu tempat.',
       ),
       p(
         'Baris keempat layak diperlakukan berbeda dari yang lain. Pemakaian ulang refresh token hampir tidak punya penjelasan yang tidak berbahaya, sehingga kemunculannya sendiri sudah cukup menjadi alasan memberi peringatan, tanpa perlu menunggu pola atau ambang tertentu.',
@@ -2165,7 +2165,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Peristiwa yang wajib masuk ke audit log adalah yang berhubungan dengan identitas dan kewenangan, bukan yang berhubungan dengan kesalahan teknis.',
+        'Event yang wajib masuk ke audit log adalah yang berhubungan dengan identitas dan kewenangan, bukan yang berhubungan dengan kesalahan teknis.',
       ),
       code(
         'text',
@@ -2368,13 +2368,13 @@ export const lessons: LessonDraft[] = [
           label: 'Logging Vocabulary Cheat Sheet',
           href: 'https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html',
           source: 'OWASP',
-          note: 'Penamaan peristiwa keamanan yang konsisten sehingga bisa dicari lintas layanan.',
+          note: 'Penamaan event keamanan yang konsisten sehingga bisa dicari lintas layanan.',
         },
         {
           label: 'A09:2021 — Security Logging and Monitoring Failures',
           href: 'https://owasp.org/Top10/A09_2021-Security_Logging_and_Monitoring_Failures/',
           source: 'OWASP',
-          note: 'Peristiwa yang wajib dicatat beserta pola yang layak diberi alert.',
+          note: 'Event yang wajib dicatat beserta pola yang layak diberi alert.',
         },
       ),
     ],
@@ -2609,7 +2609,7 @@ export const lessons: LessonDraft[] = [
         'CORS memakai daftar origin persis yang dibaca dari environment',
         'Endpoint sensitif dibatasi lajunya per akun dan per IP',
         'Tidak ada rahasia di kode maupun di bundel browser',
-        'Peristiwa keamanan tercatat dengan aktor, aksi, objek, dan waktu',
+        'Event keamanan tercatat dengan aktor, aksi, objek, dan waktu',
         'Minimal satu tes membuktikan jalur yang seharusnya ditolak memang ditolak',
       ),
       p(
@@ -2674,7 +2674,7 @@ export const lessons: LessonDraft[] = [
           [
             '2 → 4',
             'Apakah endpoint ini bisa dipanggil tanpa membuka halamannya?',
-            'Diukur, lima muatan yang melanggar semua aturan React diterima dengan status 201',
+            'Diukur, lima payload yang melanggar semua aturan React diterima dengan status 201',
           ],
           [
             '4 otorisasi',
@@ -2736,7 +2736,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Ada satu detail pada hasil itu yang mengajarkan cara membacanya. Butir pembatasan laju menerima `404`, bukan `429`, dan itu **bukan** karena pembatasannya bekerja. Servernya memang tidak punya pembatasan sama sekali, dan `404` yang muncul justru kebocoran enumerasi dari butir lain yang menampakkan dirinya lagi. Satu kelemahan sering terlihat di beberapa tempat sekaligus.',
+        'Ada satu detail pada hasil itu yang mengajarkan cara membacanya. Butir rate limiting menerima `404`, bukan `429`, dan itu **bukan** karena pembatasannya bekerja. Servernya memang tidak punya pembatasan sama sekali, dan `404` yang muncul justru kebocoran enumerasi dari butir lain yang menampakkan dirinya lagi. Satu kelemahan sering terlihat di beberapa tempat sekaligus.',
       ),
       p(
         'Skrip seperti ini juga bisa gagal karena alasan yang tidak ada hubungannya dengan keamanan, dan mengenali bedanya menghemat banyak waktu.',

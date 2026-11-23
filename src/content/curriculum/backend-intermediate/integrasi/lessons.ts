@@ -188,7 +188,7 @@ export const lessons: LessonDraft[] = [
         'Baris `const { data, error }` adalah bagian yang paling mengubah kebiasaan. `openapi-fetch` **tidak melempar** untuk respons gagal; ia mengembalikan keduanya sebagai union, dan hanya satu yang terisi. TypeScript lalu memaksamu memeriksa `error` sebelum boleh menyentuh `data` — sesuatu yang `fetch` biasa tidak lakukan, sehingga unhappy path gampang terlupa sampai ia muncul di produksi.',
       ),
       p(
-        '`data.data.judul` yang terlihat berulang bukan salah ketik. `data` yang pertama adalah body respons secara keseluruhan, dan `data` yang kedua adalah kunci pembungkus dari kontrak `{ data, meta }` di sub-bab 1.4. Perhatikan pula `credentials: \'include\'` di konfigurasi klien: tanpa itu, cookie sesi tidak ikut terkirim pada permintaan lintas origin — dan itu penyebab paling umum "kenapa API-nya selalu menjawab 401 padahal saya sudah login".',
+        '`data.data.judul` yang terlihat berulang bukan salah ketik. `data` yang pertama adalah body respons secara keseluruhan, dan `data` yang kedua adalah kunci wrapper dari kontrak `{ data, meta }` di sub-bab 1.4. Perhatikan pula `credentials: \'include\'` di konfigurasi klien: tanpa itu, cookie sesi tidak ikut terkirim pada permintaan lintas origin — dan itu penyebab paling umum "kenapa API-nya selalu menjawab 401 padahal saya sudah login".',
       ),
 
       h2('Kalau tidak memakai OpenAPI'),
@@ -266,7 +266,7 @@ export const lessons: LessonDraft[] = [
           ['Angka besar', 'String, bukan number (di atas 2^53 JavaScript merusaknya)'],
           ['Uang', 'Integer satuan terkecil, atau string desimal'],
           ['Nilai kosong', '`null` atau field dihilangkan — pilih satu'],
-          ['Pembungkus', '`{ data, meta }` — putuskan di endpoint pertama'],
+          ['Wrapper', '`{ data, meta }` — putuskan di endpoint pertama'],
         ],
       ),
       callout(
@@ -1536,7 +1536,7 @@ export const lessons: LessonDraft[] = [
               isi = await res.json();
             } catch {
               // Server bisa menjawab HTML (halaman error proxy) atau kosong.
-              // Jangan sampai pengurai yang gagal menutupi error aslinya.
+              // Jangan sampai parser yang gagal menutupi error aslinya.
               isi = undefined;
             }
 
@@ -1557,7 +1557,7 @@ export const lessons: LessonDraft[] = [
         'Kelas ini mengubah error API dari "sesuatu yang bentuknya entah apa" menjadi objek yang **bisa dicabangkan**. Perhatikan `status` dan `kode` disimpan terpisah: `status` adalah kode HTTP yang menentukan tindakan umum, sementara `kode` adalah penanda stabil dari sub-bab 1.4 yang membedakan dua kegagalan berbeda pada status yang sama — `SALDO_TIDAK_CUKUP` dan `PRODUK_HABIS` sama-sama `409`, tetapi pesannya ke pengguna berbeda.',
       ),
       p(
-        'Blok `try/catch` di sekitar `res.json()` menangani hal yang sering dilupakan: **respons error tidak selalu JSON**. Gateway yang timeout, halaman error dari proxy, atau rate limiter di lapisan infrastruktur sering menjawab HTML atau bahkan kosong. Tanpa `try`, pengurai yang gagal akan melempar `SyntaxError` dan **menutupi error aslinya** — pengguna melihat "Unexpected token <" alih-alih "server sedang bermasalah".',
+        'Blok `try/catch` di sekitar `res.json()` menangani hal yang sering dilupakan: **respons error tidak selalu JSON**. Gateway yang timeout, halaman error dari proxy, atau rate limiter di lapisan infrastruktur sering menjawab HTML atau bahkan kosong. Tanpa `try`, parser yang gagal akan melempar `SyntaxError` dan **menutupi error aslinya** — pengguna melihat "Unexpected token <" alih-alih "server sedang bermasalah".',
       ),
       p(
         "Rangkaian `typeof e?.kode === 'string' ? ... : ...` mungkin terlihat berlebihan, tetapi ia menerapkan prinsip yang sama seperti validasi respons di sub-bab 3.1, yaitu body error pun datang dari jaringan dan bentuknya tidak dijamin. Setiap field diperiksa tipenya, dan nilai cadangan disediakan, misalnya `HTTP_500` sebagai kode kalau servernya tidak mengirim apa-apa. Perhatikan `requestId` diambil dari **header** `X-Request-Id` dan bukan dari body, sebab header tetap ada bahkan ketika body-nya kosong atau rusak, jadi jejak penelusurannya tidak ikut hilang.",
@@ -2348,7 +2348,7 @@ export const lessons: LessonDraft[] = [
 
           Optimistic update menyentuh TIGA tempat:
             - daftar catatan
-            - jumlah di lencana
+            - jumlah di badge
             - detail yang sedang dibuka
 
           Pembalikan hanya mengembalikan yang pertama. Dua sisanya
@@ -2427,7 +2427,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Karena itu tombol "coba lagi" pada pembuatan data harus memakai kunci idempotensi, dan bentuknya sudah diukur.',
+        'Karena itu tombol "coba lagi" pada pembuatan data harus memakai idempotency key, dan bentuknya sudah diukur.',
       ),
       code(
         'text',
@@ -2484,7 +2484,7 @@ export const lessons: LessonDraft[] = [
             'Jawaban lambat menimpa hasil yang lebih baru. Pakai penanda urutan atau `AbortController`',
           ],
           [
-            'Menyediakan tombol coba lagi untuk `POST` tanpa kunci idempotensi',
+            'Menyediakan tombol coba lagi untuk `POST` tanpa idempotency key',
             'Kan cuma mencoba lagi',
             'Diukur, dua `POST` identik melahirkan dua data. Kunci dibuat klien, sekali per niat',
           ],
@@ -2688,7 +2688,7 @@ export const lessons: LessonDraft[] = [
         'Komentar pertama menjelaskan kenapa kode ini terlihat kuno di tengah `fetch`: **`fetch` belum bisa melaporkan kemajuan unggah**. Ia bisa melaporkan kemajuan unduhan lewat stream, tetapi arah sebaliknya belum tersedia di browser mana pun. Selama itu belum berubah, `XMLHttpRequest` adalah satu-satunya pilihan untuk progress bar unggahan yang jujur.',
       ),
       p(
-        'Perhatikan pendengarnya dipasang pada `xhr.upload`, bukan `xhr`. Keduanya berbeda: `xhr.upload` melaporkan byte yang **dikirim**, sedangkan `xhr` sendiri melaporkan byte yang **diterima** sebagai balasan. Memasangnya di objek yang salah menghasilkan progress bar yang melompat dari 0 ke 100 di akhir. Dan `e.lengthComputable` diperiksa lebih dulu karena total ukurannya tidak selalu diketahui — bila `false`, tampilkan indikator tak tentu, bukan persentase yang mengarang angka.',
+        'Perhatikan listener-nya dipasang pada `xhr.upload`, bukan `xhr`. Keduanya berbeda: `xhr.upload` melaporkan byte yang **dikirim**, sedangkan `xhr` sendiri melaporkan byte yang **diterima** sebagai balasan. Memasangnya di objek yang salah menghasilkan progress bar yang melompat dari 0 ke 100 di akhir. Dan `e.lengthComputable` diperiksa lebih dulu karena total ukurannya tidak selalu diketahui — bila `false`, tampilkan indikator tak tentu, bukan persentase yang mengarang angka.',
       ),
       p(
         "Baris `signal.addEventListener('abort', () => xhr.abort())` yang menyambungkan tombol \"batal\" ke pengiriman sesungguhnya. Tanpa itu, menutup dialog hanya menyembunyikan progres sementara byte-nya tetap mengalir. Perhatikan pembatalan lalu ditolak sebagai `DOMException` bernama `AbortError` — nama yang sama persis dengan yang dihasilkan `fetch`, sehingga `tanganiKesalahan` dari sub-bab 3.4 mengenalinya sebagai `{ jenis: 'diam' }` dan tidak menampilkannya sebagai kegagalan.",
@@ -2857,7 +2857,7 @@ export const lessons: LessonDraft[] = [
         // Ia bisa melaporkan kemajuan UNDUHAN lewat response.body,
         // tapi tidak ada yang setara untuk arah sebaliknya.
 
-        // Yang bisa: XMLHttpRequest, yang memang punya peristiwa progress.
+        // Yang bisa: XMLHttpRequest, yang memang punya event progress.
         function unggah(berkas: File, onKemajuan: (persen: number) => void) {
           return new Promise<Respons>((selesai, gagal) => {
             const xhr = new XMLHttpRequest();
@@ -3106,12 +3106,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'celah saat terputus',
           meaning:
-            'Peristiwa yang terjadi selama koneksi mati dan tidak pernah terkirim. Menyambung ulang saja tidak menutupnya — setelah tersambung, data harus **diambil ulang** lewat HTTP.',
+            'Event yang terjadi selama koneksi mati dan tidak pernah terkirim. Menyambung ulang saja tidak menutupnya — setelah tersambung, data harus **diambil ulang** lewat HTTP.',
         },
         {
           term: 'idempoten di sisi penerima',
           meaning:
-            'Menangani peristiwa yang sama dua kali tanpa efek ganda. Setelah menyambung ulang, pesan yang sama bisa tiba lagi — periksa `id` sebelum menambahkannya ke daftar.',
+            'Menangani event yang sama dua kali tanpa efek ganda. Setelah menyambung ulang, pesan yang sama bisa tiba lagi — periksa `id` sebelum menambahkannya ke daftar.',
         },
         {
           term: '`aria-live`',
@@ -3202,10 +3202,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'SSE (Server-Sent Events) adalah jalur **satu arah** dari server ke klien, dan itu yang membuatnya jauh lebih sederhana daripada WebSocket untuk notifikasi. `EventSource` juga menyambung ulang sendiri saat koneksi putus — kamu tidak perlu menulis logika reconnect sama sekali, dan itulah alasan pendengar `error` di sini hanya menyetel indikator koneksi, bukan mencoba menyambung ulang.',
+        'SSE (Server-Sent Events) adalah jalur **satu arah** dari server ke klien, dan itu yang membuatnya jauh lebih sederhana daripada WebSocket untuk notifikasi. `EventSource` juga menyambung ulang sendiri saat koneksi putus — kamu tidak perlu menulis logika reconnect sama sekali, dan itulah alasan listener `error` di sini hanya menyetel indikator koneksi, bukan mencoba menyambung ulang.',
       ),
       p(
-        'Komentar di dalam pendengar `notifikasi` menegakkan prinsip yang sama seperti di sub-bab 3.1: **payload dari server tetap masukan yang perlu divalidasi**. `e.data` datang sebagai string dan diurai `JSON.parse`, jadi bentuknya sama sekali tidak dijamin. Perhatikan `if (!data.success) return` — payload yang tidak sesuai kontrak diabaikan, bukan dimasukkan ke cache dan meledak beberapa komponen kemudian.',
+        'Komentar di dalam listener `notifikasi` menegakkan prinsip yang sama seperti di sub-bab 3.1: **payload dari server tetap masukan yang perlu divalidasi**. `e.data` datang sebagai string dan diurai `JSON.parse`, jadi bentuknya sama sekali tidak dijamin. Perhatikan `if (!data.success) return` — payload yang tidak sesuai kontrak diabaikan, bukan dimasukkan ke cache dan meledak beberapa komponen kemudian.',
       ),
       p(
         'Baris `return () => es.close()` adalah pembersihan yang tidak boleh dilewatkan. Tanpa itu, setiap kali komponennya dilepas dan dipasang lagi, misalnya berpindah halaman lalu kembali, koneksi lama tetap terbuka dan yang baru ditambahkan di atasnya. Setelah beberapa kali, satu pengguna memegang lima koneksi ke servermu, dan setiap notifikasi masuk ke cache lima kali.',
@@ -3254,7 +3254,7 @@ export const lessons: LessonDraft[] = [
         'Token dikirim lewat `auth: { token }` — bukan header, karena WebSocket dari browser tidak menyediakan cara memasang header sembarang. Ini sisi klien dari `socket.handshake.auth` yang dibaca `io.use` di sub-bab 2.11. Perhatikan `connect_error` menangani keadaan yang sangat khas WebSocket: koneksi bisa terbuka berjam-jam, jadi token yang sah saat handshake bisa **kedaluwarsa di tengah jalan** dan menyebabkan penyambungan ulang ditolak.',
       ),
       p(
-        'Blok pencegah duplikat di dalam `setQueryData` menutup masalah yang lahir dari penyambungan ulang otomatis. Setelah koneksi pulih, server bisa saja mengirim ulang peristiwa yang sudah pernah kamu terima — dan tanpa `lama.some((p) => p.id === ...)`, pesan yang sama muncul dua kali di layar. Perhatikan pemeriksaannya memakai `id`, bukan membandingkan isi: dua pesan dengan teks sama dari orang berbeda adalah hal wajar.',
+        'Blok pencegah duplikat di dalam `setQueryData` menutup masalah yang lahir dari penyambungan ulang otomatis. Setelah koneksi pulih, server bisa saja mengirim ulang event yang sudah pernah kamu terima — dan tanpa `lama.some((p) => p.id === ...)`, pesan yang sama muncul dua kali di layar. Perhatikan pemeriksaannya memakai `id`, bukan membandingkan isi: dua pesan dengan teks sama dari orang berbeda adalah hal wajar.',
       ),
       p(
         'Perhatikan pula `SkemaPesan.safeParse` dipakai lagi di sini, sama seperti pada SSE. Dan `[ruangId, queryClient]` sebagai dependensi memastikan koneksi lama ditutup lalu diganti saat pengguna berpindah ruang — tanpa `ruangId` di sana, ia akan tetap mendengarkan ruang lama sementara layarnya sudah menampilkan ruang baru.',
@@ -3262,7 +3262,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Setelah menyambung ulang, kamu bisa kehilangan pesan',
-        'Koneksi terputus tiga puluh detik berarti tiga puluh detik peristiwa yang tidak diterima. Menyambung ulang saja tidak cukup — setelah tersambung, **ambil ulang** data lewat HTTP untuk menutup celahnya. Klien realtime yang tidak melakukan ini akan menampilkan data yang diam-diam tidak lengkap.',
+        'Koneksi terputus tiga puluh detik berarti tiga puluh detik event yang tidak diterima. Menyambung ulang saja tidak cukup — setelah tersambung, **ambil ulang** data lewat HTTP untuk menutup celahnya. Klien realtime yang tidak melakukan ini akan menampilkan data yang diam-diam tidak lengkap.',
       ),
       code(
         'ts',
@@ -3274,10 +3274,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Tiga baris ini menutup celah yang paling mudah luput dari perhatian. Peristiwa `connect` menyala **setiap kali** tersambung — termasuk penyambungan ulang setelah koneksi sempat putus. Dan selama putus, peristiwa yang dipancarkan server tidak sampai ke mana-mana: koneksi tiga puluh detik yang terputus berarti tiga puluh detik pesan yang hilang.',
+        'Tiga baris ini menutup celah yang paling mudah luput dari perhatian. Event `connect` menyala **setiap kali** tersambung — termasuk penyambungan ulang setelah koneksi sempat putus. Dan selama putus, event yang dipancarkan server tidak sampai ke mana-mana: koneksi tiga puluh detik yang terputus berarti tiga puluh detik pesan yang hilang.',
       ),
       p(
-        'Menyambung ulang saja **tidak** memperbaikinya, sebab pesan yang terlewat tidak dikirim ulang. Yang menutup celahnya adalah `invalidateQueries`, yang memaksa pengambilan ulang lewat HTTP biasa, sebab source of truth-nya tetap database dan bukan aliran peristiwa. Perhatikan polanya, realtime dipakai untuk **kecepatan**, HTTP tetap dipakai untuk **kelengkapan**. Klien realtime yang hanya mengandalkan aliran peristiwa akan menampilkan data yang diam-diam tidak lengkap, dan tidak ada satu pun error yang memberi tahu.',
+        'Menyambung ulang saja **tidak** memperbaikinya, sebab pesan yang terlewat tidak dikirim ulang. Yang menutup celahnya adalah `invalidateQueries`, yang memaksa pengambilan ulang lewat HTTP biasa, sebab source of truth-nya tetap database dan bukan event stream. Perhatikan polanya, realtime dipakai untuk **kecepatan**, HTTP tetap dipakai untuk **kelengkapan**. Klien realtime yang hanya mengandalkan event stream akan menampilkan data yang diam-diam tidak lengkap, dan tidak ada satu pun error yang memberi tahu.',
       ),
 
       h2('Indikator koneksi'),
@@ -3313,7 +3313,7 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Diukur sungguhan: server node:http menutup aliran setelah 2 peristiwa,
+        Diukur sungguhan: server node:http menutup aliran setelah 2 event,
         halaman dibuka di Chrome 149, ditunggu 4 detik.
 
         YANG DILIHAT HALAMAN
@@ -3336,7 +3336,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Dua hal penting terbaca di situ. Pertama, `readyState=0` berarti **CONNECTING**, bukan CLOSED, jadi peristiwa `error` pada SSE bukan tanda menyerah melainkan tanda sedang menyambung ulang. Kedua, browser mengirim `Last-Event-ID` berisi id peristiwa terakhir yang ia terima, dan itulah yang membuat server bisa mengirim ulang yang terlewat.',
+        'Dua hal penting terbaca di situ. Pertama, `readyState=0` berarti **CONNECTING**, bukan CLOSED, jadi event `error` pada SSE bukan tanda menyerah melainkan tanda sedang menyambung ulang. Kedua, browser mengirim `Last-Event-ID` berisi id event terakhir yang ia terima, dan itulah yang membuat server bisa mengirim ulang yang terlewat.',
       ),
       code(
         'ts',
@@ -3435,7 +3435,7 @@ export const lessons: LessonDraft[] = [
         //     tetap hidup dan MENYAMBUNG ULANG selamanya di latar belakang
 
         // Pada pengukurannya, EventSource kedua ini menambah koneksi
-        // nomor 2, 4, dan 6 ke server tanpa satu pun pendengar peristiwa.
+        // nomor 2, 4, dan 6 ke server tanpa satu pun event listener.
         `,
         {
           caption:
@@ -3494,14 +3494,14 @@ export const lessons: LessonDraft[] = [
             'Diabaikan diam-diam, tidak melempar. Server menerima `authorization: null`',
           ],
           [
-            'Menganggap peristiwa `error` SSE berarti gagal total',
+            'Menganggap event `error` SSE berarti gagal total',
             'Namanya error',
             '`readyState=0` berarti sedang menyambung ulang. Jangan bangun logika penyambung ulang sendiri di atasnya',
           ],
           [
-            'Tidak memberi `id` pada peristiwa SSE',
+            'Tidak memberi `id` pada event SSE',
             'Datanya kan terkirim',
-            'Tanpa `id`, `Last-Event-ID` kosong dan peristiwa yang terlewat saat putus hilang selamanya',
+            'Tanpa `id`, `Last-Event-ID` kosong dan event yang terlewat saat putus hilang selamanya',
           ],
           [
             'Mengandalkan CORS untuk melindungi WebSocket',
@@ -3556,7 +3556,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'kontrak identik',
           meaning:
-            'Dua backend berbeda yang menjawab dengan **bentuk yang sama persis**: pembungkus, penamaan field, bentuk error, dan kode status. Bila frontend bisa berpindah di antara keduanya tanpa perubahan, kontraknya terbukti nyata.',
+            'Dua backend berbeda yang menjawab dengan **bentuk yang sama persis**: wrapper, penamaan field, bentuk error, dan kode status. Bila frontend bisa berpindah di antara keduanya tanpa perubahan, kontraknya terbukti nyata.',
         },
         {
           term: 'klien API terpusat',
@@ -3606,7 +3606,7 @@ export const lessons: LessonDraft[] = [
         {
           term: '`curl`',
           meaning:
-            'Perkakas baris perintah untuk memanggil HTTP tanpa browser. Cara tercepat membuktikan bahwa dua backend benar-benar menjawab dengan bentuk yang sama.',
+            'Tool command line untuk memanggil HTTP tanpa browser. Cara tercepat membuktikan bahwa dua backend benar-benar menjawab dengan bentuk yang sama.',
         },
       ),
 
@@ -3638,7 +3638,7 @@ export const lessons: LessonDraft[] = [
       steps(
         {
           title: '1. Samakan kontraknya lebih dulu',
-          body: 'Sebelum menulis satu baris frontend, pastikan kedua backend menjawab dengan bentuk yang sama: pembungkus `{ data, meta }`, bentuk error yang sama, dan penamaan field yang sama. Uji dengan `curl` ke keduanya dan bandingkan keluarannya.',
+          body: 'Sebelum menulis satu baris frontend, pastikan kedua backend menjawab dengan bentuk yang sama: wrapper `{ data, meta }`, bentuk error yang sama, dan penamaan field yang sama. Uji dengan `curl` ke keduanya dan bandingkan keluarannya.',
         },
         {
           title: '2. Hasilkan tipe dari OpenAPI',

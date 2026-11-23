@@ -394,7 +394,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Studi kasus di project nyata'),
       p(
-        'Titik kegagalan tunggal adalah komponen yang bila mati menjatuhkan seluruh sistem. Menemukannya tidak memerlukan alat khusus, hanya satu pertanyaan yang diajukan pada setiap kotak di diagram.',
+        'Single point of failure adalah komponen yang bila mati menjatuhkan seluruh sistem. Menemukannya tidak memerlukan alat khusus, hanya satu pertanyaan yang diajukan pada setiap kotak di diagram.',
       ),
       code(
         'text',
@@ -428,7 +428,7 @@ export const lessons: LessonDraft[] = [
       code(
         'ts',
         `
-        // Cache sebagai titik kegagalan tunggal:
+        // Cache sebagai single point of failure:
         const hasil = await cache.get(kunci);     // melempar bila mati
         if (hasil) return hasil;
 
@@ -610,7 +610,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Ada satu latihan yang menjawab hampir seluruh isi sub-bab ini, dan ia bisa dijadwalkan seperti pekerjaan biasa. Matikan satu komponen di lingkungan yang bukan produksi, satu per satu, lalu catat apa yang terjadi dan berapa lama sampai pulih. Daftar hasilnya adalah peta titik kegagalan tunggal yang sesungguhnya, dan ia hampir selalu berbeda dari peta yang dibayangkan sebelum percobaannya dijalankan.',
+        'Ada satu latihan yang menjawab hampir seluruh isi sub-bab ini, dan ia bisa dijadwalkan seperti pekerjaan biasa. Matikan satu komponen di lingkungan yang bukan produksi, satu per satu, lalu catat apa yang terjadi dan berapa lama sampai pulih. Daftar hasilnya adalah peta single point of failure yang sesungguhnya, dan ia hampir selalu berbeda dari peta yang dibayangkan sebelum percobaannya dijalankan.',
       ),
       references(
         {
@@ -648,7 +648,7 @@ export const lessons: LessonDraft[] = [
     'Empat angka yang cukup untuk mengetahui sistem sehat atau tidak, dan cara memakainya.',
     [
       p(
-        'Kategori Deployment sudah memasang perkakas pemantauan, pelacakan error, dan log terpusat. Sub-bab ini menjawab pertanyaan yang tidak dijawab di sana, yaitu dari sekian banyak angka yang bisa diukur, **angka mana yang benar-benar perlu dilihat** dan pada angka berapa seseorang harus dibangunkan.',
+        'Kategori Deployment sudah memasang tool pemantauan, pelacakan error, dan log terpusat. Sub-bab ini menjawab pertanyaan yang tidak dijawab di sana, yaitu dari sekian banyak angka yang bisa diukur, **angka mana yang benar-benar perlu dilihat** dan pada angka berapa seseorang harus dibangunkan.',
       ),
       p(
         'Jawabannya jauh lebih sedikit daripada yang biasanya dipasang. Empat angka per layanan sudah cukup untuk mengetahui ada masalah, dan sisanya berguna untuk mencari tahu masalahnya di mana.',
@@ -683,7 +683,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'metrics, logs, dan traces',
           meaning:
-            'Tiga bentuk data pengamatan. Metrik adalah angka sepanjang waktu, murah disimpan, dan menjawab "apakah ada masalah". Log adalah catatan peristiwa, dan menjawab "apa yang terjadi". Jejak adalah perjalanan satu permintaan melintasi komponen, dan menjawab "di mana waktunya habis".',
+            'Tiga bentuk data pengamatan. Metrik adalah angka sepanjang waktu, murah disimpan, dan menjawab "apakah ada masalah". Log adalah catatan event, dan menjawab "apa yang terjadi". Jejak adalah perjalanan satu permintaan melintasi komponen, dan menjawab "di mana waktunya habis".',
         },
         {
           term: 'alert on symptoms',
@@ -1262,9 +1262,9 @@ export const lessons: LessonDraft[] = [
             'Bahkan bisa turun sampai nol untuk antrean yang jarang terpakai',
           ],
           [
-            'Simpul cache',
+            'Node cache',
             'Terbatas',
-            'Menambah simpul memindahkan kunci, jadi pakai consistent hashing',
+            'Menambah node memindahkan kunci, jadi pakai consistent hashing',
           ],
           ['Read replica basis data', 'Terbatas', 'Butuh waktu lama untuk menyalin data awal'],
           [
@@ -1275,7 +1275,7 @@ export const lessons: LessonDraft[] = [
           [
             'Layanan sambungan realtime',
             'Terbatas',
-            'Menambah simpul tidak memindahkan sambungan yang sudah ada',
+            'Menambah node tidak memindahkan sambungan yang sudah ada',
           ],
         ],
       ),
@@ -1421,7 +1421,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Kedua, layanan pihak ketiga'),
       p(
-        'Menggandakan salinan berarti menggandakan laju panggilan ke layanan luar, dan layanan luar biasanya punya batas laju. Autoscaling yang tidak menyadari batas itu akan mengubah lonjakan lalu lintas menjadi banjir kode 429 dari mitramu.',
+        'Menggandakan salinan berarti menggandakan laju panggilan ke layanan luar, dan layanan luar biasanya punya rate limit. Autoscaling yang tidak menyadari batas itu akan mengubah lonjakan lalu lintas menjadi banjir kode 429 dari mitramu.',
       ),
       h2('Ketiga, cache di dalam proses'),
       p(
@@ -1485,7 +1485,7 @@ export const lessons: LessonDraft[] = [
         Aritmetika yang harus dihitung SEBELUM autoscaling dinyalakan:
 
           10 instance x pool 10 = 100 koneksi
-          + 4 pekerja antrean x pool 5 = 20
+          + 4 queue worker x pool 5 = 20
           = 120 koneksi
 
         Sementara paket basis datanya mengizinkan 60.
@@ -1550,7 +1550,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris keempat pantas ditegaskan. Untuk pekerja antrean, metrik yang benar bukan CPU melainkan panjang antrean, atau lebih baik lagi umur pesan tertua di dalamnya.',
+        'Baris keempat pantas ditegaskan. Untuk queue worker, metrik yang benar bukan CPU melainkan panjang antrean, atau lebih baik lagi umur pesan tertua di dalamnya.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -1666,9 +1666,9 @@ export const lessons: LessonDraft[] = [
             'Satu bug yang memakan CPU membuatnya menambah tanpa henti. Tagihannya terlihat di akhir bulan',
           ],
           [
-            'Menskala pekerja antrean berdasarkan CPU',
+            'Menskala queue worker berdasarkan CPU',
             'CPU kan metrik bebannya',
-            'Pekerja yang menunggu I/O punya CPU rendah meski antreannya menumpuk. Pakai panjang antrean',
+            'Worker yang menunggu I/O punya CPU rendah meski antreannya menumpuk. Pakai panjang antrean',
           ],
           [
             'Mengandalkan autoscaling untuk lonjakan mendadak',
@@ -1677,7 +1677,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Menambah paralelisme saat masalahnya pertentangan',
-            'Lebih banyak pekerja kan lebih cepat',
+            'Lebih banyak worker kan lebih cepat',
             'Diukur pada project ini, mengurangi worker dari 3 menjadi 2 yang menyelesaikannya',
           ],
         ],
@@ -2358,7 +2358,7 @@ export const lessons: LessonDraft[] = [
           Body    { "url": "https://contoh.com/artikel/panjang" }
           201     { "kode": "aB3xY9z", "pendek": "https://s.id/aB3xY9z" }
           400     alamat tidak sah
-          429     melewati batas laju
+          429     melewati rate limit
 
         GET /{kode}
           302     Location: <alamat asli>
@@ -2386,7 +2386,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Pertanyaan pilihan penyimpanan dijawab langsung oleh pola aksesnya. Sembilan puluh sembilan persen operasinya adalah mengambil satu baris berdasarkan kunci utamanya, dan itu adalah bentuk yang paling cocok untuk penyimpanan key-value seperti yang dibahas di sub-bab [memilih SQL atau NoSQL](/kelas/system-design/skala-data/sql-atau-nosql). Tabel di atas ditulis sebagai SQL karena bentuknya paling mudah dibaca, dan pada skala tiga puluh tiga terabita penyimpanan key-value yang bisa di-shard adalah pilihan yang lebih tepat.',
+        'Pertanyaan pilihan penyimpanan dijawab langsung oleh pola aksesnya. Sembilan puluh sembilan persen operasinya adalah mengambil satu baris berdasarkan primary key-nya, dan itu adalah bentuk yang paling cocok untuk penyimpanan key-value seperti yang dibahas di sub-bab [memilih SQL atau NoSQL](/kelas/system-design/skala-data/sql-atau-nosql). Tabel di atas ditulis sebagai SQL karena bentuknya paling mudah dibaca, dan pada skala tiga puluh tiga terabita penyimpanan key-value yang bisa di-shard adalah pilihan yang lebih tepat.',
       ),
 
       h2('Langkah 3, deep dive pada dua hal yang menentukan'),
@@ -2591,7 +2591,7 @@ export const lessons: LessonDraft[] = [
 
         YANG BELUM DIBAHAS
         - Penyaringan alamat berbahaya sebelum pengalihan.
-        - Batas laju pembuatan per akun. Dibahas di sub-bab berikutnya.
+        - Rate limit pembuatan per akun. Dibahas di sub-bab berikutnya.
         `,
       ),
       callout(
@@ -2780,7 +2780,7 @@ export const lessons: LessonDraft[] = [
         baris penghitung pada setiap klik menjadikan baris itu
         penghambat seluruh sistem.
 
-        Menutupnya: jangan hitung secara sinkron. Tulis peristiwa
+        Menutupnya: jangan hitung secara sinkron. Tulis event
         kliknya ke antrean atau ke log, lalu agregasikan berkala.
         Statistik klik adalah data yang boleh terlambat.
         `,
@@ -3799,7 +3799,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Celebrity problem yang tersisa'),
       p(
-        'Aturan gabungan sudah menyelesaikan write amplification, dan masih ada satu hotspot yang tersisa. Kunci `tulisan-terbaru:` milik akun dengan sepuluh juta pengikut akan dibaca sangat sering, dan seluruh pembacaan itu jatuh ke satu simpul Redis.',
+        'Aturan gabungan sudah menyelesaikan write amplification, dan masih ada satu hotspot yang tersisa. Kunci `tulisan-terbaru:` milik akun dengan sepuluh juta pengikut akan dibaca sangat sering, dan seluruh pembacaan itu jatuh ke satu node Redis.',
       ),
       p(
         'Jawabannya adalah cache dua tingkat dari sub-bab [ketika cache justru jadi masalah](/kelas/system-design/blok-penyusun/masalah-cache), yaitu menyimpan daftar tulisan terbaru akun besar di memori proses selama beberapa detik.',
@@ -3823,7 +3823,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Tiga detik keterlambatan tambahan masih jauh di dalam batas lima detik yang dinyatakan pada langkah satu, dan tiga detik itu menghilangkan hampir seluruh pembacaan berulang ke satu simpul yang panas.',
+        'Tiga detik keterlambatan tambahan masih jauh di dalam batas lima detik yang dinyatakan pada langkah satu, dan tiga detik itu menghilangkan hampir seluruh pembacaan berulang ke satu node yang panas.',
       ),
 
       h2('Empat hal yang mudah luput'),
@@ -4022,7 +4022,7 @@ export const lessons: LessonDraft[] = [
 
         Menutupnya: pecah penghitungnya menjadi beberapa baris yang
         dipilih acak saat menulis, lalu jumlahkan saat membaca.
-        Atau lebih sederhana: tulis peristiwanya ke antrean dan
+        Atau lebih sederhana: tulis event-nya ke antrean dan
         agregasikan berkala, sebab jumlah suka boleh terlambat.
         `,
       ),

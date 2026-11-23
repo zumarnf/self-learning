@@ -267,7 +267,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Lapisan tampilan masih mengambil datanya sendiri.' },
       ),
       p(
-        'Tidak ada error, dan seluruh manfaat pemisahannya hilang. Tandanya jelas, yaitu kalau kamu tidak bisa merender komponen tampilan hanya dengan memberikan props, ia belum benar-benar terpisah. Uji cepatnya, coba tulis satu pemanggilan komponen itu di file terpisah tanpa penyedia apa pun. Kalau gagal, ada ketergantungan yang belum diangkat.',
+        'Tidak ada error, dan seluruh manfaat pemisahannya hilang. Tandanya jelas, yaitu kalau kamu tidak bisa merender komponen tampilan hanya dengan memberikan props, ia belum benar-benar terpisah. Uji cepatnya, coba tulis satu pemanggilan komponen itu di file terpisah tanpa provider apa pun. Kalau gagal, ada ketergantungan yang belum diangkat.',
       ),
       code(
         'text',
@@ -290,12 +290,12 @@ export const lessons: LessonDraft[] = [
           return <table>{pengguna.peran === 'admin' ? ... : ...}</table>;
         }
 
-        // Menguji komponen ini butuh membungkusnya dengan penyedia auth.
+        // Menguji komponen ini butuh membungkusnya dengan provider auth.
         `,
         { caption: 'Ketergantungan pada konteks membuat komponen tidak berdiri sendiri.' },
       ),
       p(
-        'Membaca konteks di dalam komponen tampilan menciptakan ketergantungan yang tidak terlihat dari tipe propsnya. Siapa pun yang memakainya harus tahu bahwa penyedia auth wajib ada di atasnya, dan tidak ada satu pun tanda tentang itu. Untuk komponen yang dimaksudkan dipakai ulang, terima nilainya lewat props supaya seluruh kebutuhannya tertulis di satu tempat.',
+        'Membaca konteks di dalam komponen tampilan menciptakan ketergantungan yang tidak terlihat dari tipe propsnya. Siapa pun yang memakainya harus tahu bahwa provider auth wajib ada di atasnya, dan tidak ada satu pun tanda tentang itu. Untuk komponen yang dimaksudkan dipakai ulang, terima nilainya lewat props supaya seluruh kebutuhannya tertulis di satu tempat.',
       ),
       code(
         'text',
@@ -326,7 +326,7 @@ export const lessons: LessonDraft[] = [
             'Jadikan opsional, dan jangan render bagiannya kalau tidak ada',
           ],
           [
-            'Komponen gagal saat dirender tanpa penyedia',
+            'Komponen gagal saat dirender tanpa provider',
             'Ketergantungan tersembunyi pada konteks',
             'Terima nilainya lewat props',
           ],
@@ -358,7 +358,7 @@ export const lessons: LessonDraft[] = [
           [
             'Membaca konteks di dalam komponen tampilan',
             'Nilainya kan tersedia',
-            'Ketergantungan itu tidak terlihat dari tipe props, dan siapa pun yang memakainya harus tahu penyedianya wajib ada',
+            'Ketergantungan itu tidak terlihat dari tipe props, dan siapa pun yang memakainya harus tahu provider-nya wajib ada',
           ],
           [
             'Menjadikan seluruh prop wajib',
@@ -609,7 +609,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Halaman detail produk dipindahkan ke App Router. Bundel JavaScript yang dikirim ke pengguna turun dari 340 kilobyte menjadi 90 kilobyte hanya karena tiga komponen tidak lagi ikut terkirim. Ketiganya adalah pemformat tanggal, syntax highlighter, dan pengurai markdown, yang seluruhnya hanya menghasilkan HTML dan tidak pernah menanggapi klik apa pun.',
+        'Halaman detail produk dipindahkan ke App Router. Bundel JavaScript yang dikirim ke pengguna turun dari 340 kilobyte menjadi 90 kilobyte hanya karena tiga komponen tidak lagi ikut terkirim. Ketiganya adalah formatter tanggal, syntax highlighter, dan parser markdown, yang seluruhnya hanya menghasilkan HTML dan tidak pernah menanggapi klik apa pun.',
       ),
       p(
         'Yang menentukan sebuah komponen boleh tetap di server bukan seberapa rumit ia melainkan **apakah ia butuh berinteraksi dengan pengguna**. Tabel di bawah adalah cara memutuskannya tanpa menebak.',
@@ -619,7 +619,7 @@ export const lessons: LessonDraft[] = [
         [
           ['`useState` atau `useReducer`', '**Ya**', 'State hidup di browser'],
           ['`useEffect`', '**Ya**', 'Efek berjalan setelah dipasang di DOM'],
-          ['`onClick`, `onChange`, penangan apa pun', '**Ya**', 'Peristiwa terjadi di browser'],
+          ['`onClick`, `onChange`, handler apa pun', '**Ya**', 'Event terjadi di browser'],
           ['API browser: `window`, `localStorage`', '**Ya**', 'Tidak ada di server'],
           [
             'Membaca database langsung',
@@ -627,7 +627,7 @@ export const lessons: LessonDraft[] = [
             'Kredensial tidak boleh ke klien',
           ],
           ['Memformat tanggal atau angka', 'Tidak', 'Hasilnya HTML statis'],
-          ['Mengurai markdown', 'Tidak', 'Pustakanya berat dan hasilnya statis'],
+          ['Mengurai markdown', 'Tidak', 'Library-nya berat dan hasilnya statis'],
         ],
         'Bawaannya Server Component. Naik ke klien hanya saat ada alasan dari kolom kiri.',
       ),
@@ -635,7 +635,7 @@ export const lessons: LessonDraft[] = [
         'tsx',
         `
         // Server Component. Tidak ada 'use client', dan itu bawaannya.
-        // Pustaka markdown TIDAK ikut ke bundel klien.
+        // Library markdown TIDAK ikut ke bundel klien.
         import { uraiMarkdown } from 'pustaka-markdown-berat';
 
         export default async function HalamanProduk({ params }: { params: { id: string } }) {
@@ -686,13 +686,13 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/app/produk/[id]/TombolKeranjang.tsx' },
       ),
       p(
-        'Pola yang terbentuk di sini disebut mendorong klien ke bawah, yaitu batas `use client` diletakkan sedekat mungkin dengan bagian yang benar-benar interaktif. Kalau `use client` ditaruh di halaman, seluruh isinya termasuk pustaka markdown ikut terkirim ke browser. Dengan menaruhnya hanya di tombol, yang terkirim hanya tombolnya.',
+        'Pola yang terbentuk di sini disebut mendorong klien ke bawah, yaitu batas `use client` diletakkan sedekat mungkin dengan bagian yang benar-benar interaktif. Kalau `use client` ditaruh di halaman, seluruh isinya termasuk library markdown ikut terkirim ke browser. Dengan menaruhnya hanya di tombol, yang terkirim hanya tombolnya.',
       ),
       p(
-        'Perhatikan pustaka markdown diimpor di Server Component, dan itu yang membuat penghematan 250 kilobyte pada cerita di awal. Pustaka yang hanya dipakai untuk menghasilkan HTML tidak punya alasan berada di browser. Ini keputusan yang tidak mungkin diambil tanpa pemisahan server dan klien, dan itulah manfaat terbesarnya.',
+        'Perhatikan library markdown diimpor di Server Component, dan itu yang membuat penghematan 250 kilobyte pada cerita di awal. Library yang hanya dipakai untuk menghasilkan HTML tidak punya alasan berada di browser. Ini keputusan yang tidak mungkin diambil tanpa pemisahan server dan klien, dan itulah manfaat terbesarnya.',
       ),
       p(
-        'Bagian `db.produk.findUnique` yang dipanggil langsung di komponen adalah hal yang mustahil sebelumnya. Karena kodenya tidak pernah sampai ke browser, kredensial database dan seluruh kueri tetap di server. Yang perlu diingat, ini juga berarti kesalahan menaruh kode server di Client Component menjadi kebocoran yang nyata, dan itu dibahas di bagian error.',
+        'Bagian `db.produk.findUnique` yang dipanggil langsung di komponen adalah hal yang mustahil sebelumnya. Karena kodenya tidak pernah sampai ke browser, kredensial database dan seluruh query tetap di server. Yang perlu diingat, ini juga berarti kesalahan menaruh kode server di Client Component menjadi kebocoran yang nyata, dan itu dibahas di bagian error.',
       ),
       callout(
         'danger',
@@ -840,7 +840,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Cara memeriksa apa yang benar-benar terkirim ke browser',
-        'Buka tab Network, saring file JavaScript, lalu cari nama pustaka yang kamu curigai. Kalau pustaka pengurai markdown muncul di sana, ia ikut terkirim padahal seharusnya tidak. Next.js juga menyediakan bundle analyzer yang menampilkan ukuran tiap modul, dan itu cara paling cepat menemukan `use client` yang terlalu tinggi.',
+        'Buka tab Network, saring file JavaScript, lalu cari nama library yang kamu curigai. Kalau library parser markdown muncul di sana, ia ikut terkirim padahal seharusnya tidak. Next.js juga menyediakan bundle analyzer yang menampilkan ukuran tiap modul, dan itu cara paling cepat menemukan `use client` yang terlalu tinggi.',
       ),
       references(
         {
@@ -1041,7 +1041,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Halaman dasbor punya bilah samping yang bisa dibuka tutup, dan di dalamnya ada daftar menu yang datanya diambil dari database. Karena bilah sampingnya butuh state, seseorang menambahkan `use client` di file-nya. Bundel halaman itu naik 180 kilobyte, sebab seluruh komponen di dalamnya termasuk daftar menu ikut terkirim ke browser beserta pustaka ikon yang dipakainya.',
+        'Halaman dasbor punya bilah samping yang bisa dibuka tutup, dan di dalamnya ada daftar menu yang datanya diambil dari database. Karena bilah sampingnya butuh state, seseorang menambahkan `use client` di file-nya. Bundel halaman itu naik 180 kilobyte, sebab seluruh komponen di dalamnya termasuk daftar menu ikut terkirim ke browser beserta library ikon yang dipakainya.',
       ),
       p(
         'Yang perlu dipahami, `use client` bukan penanda satu komponen melainkan **penanda batas**. Seluruh yang berada di bawahnya dalam pohon impor ikut menjadi kode klien.',
@@ -1055,10 +1055,10 @@ export const lessons: LessonDraft[] = [
           └─ Sidebar.tsx  'use client'   <- BATAS. Mulai dari sini ke bawah:
                ├─ MenuItem.tsx           <- ikut jadi Client, walau tanpa 'use client'
                ├─ IkonPanah.tsx          <- ikut
-               └─ pustaka-ikon           <- ikut, seluruh pustakanya
+               └─ pustaka-ikon           <- ikut, seluruh library-nya
 
         Menambahkan 'use client' di satu file menarik SELURUH pohon impornya
-        ke browser, termasuk pustaka pihak ketiga.
+        ke browser, termasuk library pihak ketiga.
         `,
         { caption: 'Batas menular ke bawah lewat impor, bukan lewat posisi di JSX.' },
       ),
@@ -1114,7 +1114,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'Sesudah' },
       ),
       p(
-        'Perbedaannya satu, yaitu `DaftarMenu` tidak lagi diimpor oleh `Sidebar` melainkan dikirim sebagai `children` dari Server Component. Karena elemennya dibuat di server, yang sampai ke browser hanya hasil render-nya, bukan kodenya. Pustaka ikon yang dipakainya juga tidak ikut. Ini pola yang paling penting di seluruh sub-bab ini, dan namanya menyisipkan server ke dalam klien.',
+        'Perbedaannya satu, yaitu `DaftarMenu` tidak lagi diimpor oleh `Sidebar` melainkan dikirim sebagai `children` dari Server Component. Karena elemennya dibuat di server, yang sampai ke browser hanya hasil render-nya, bukan kodenya. Library ikon yang dipakainya juga tidak ikut. Ini pola yang paling penting di seluruh sub-bab ini, dan namanya menyisipkan server ke dalam klien.',
       ),
       p(
         'Perlu ditegaskan `Sidebar` tetap Client Component dan tetap punya state. Yang berubah hanya dari mana isinya berasal. Ini juga berarti `children` yang diterimanya sudah berupa elemen jadi yang tidak bisa ia sentuh isinya, dan itu memang batas yang benar. Client Component tidak perlu tahu apa pun tentang isi yang ia bungkus.',
@@ -1162,13 +1162,13 @@ export const lessons: LessonDraft[] = [
         'use client';
         import { format } from 'pustaka-tanggal-berat';   // 90 KB
 
-        // Tidak ada error. Pustaka 90 KB ikut ke browser
+        // Tidak ada error. Library 90 KB ikut ke browser
         // untuk memformat satu tanggal.
         `,
-        { caption: 'Pustaka berat ikut terbawa lewat impor di Client Component.' },
+        { caption: 'Library berat ikut terbawa lewat impor di Client Component.' },
       ),
       p(
-        'Tidak ada error dan tidak ada peringatan, dan satu-satunya cara menemukannya adalah memeriksa bundel. Kalau pemformatannya tidak bergantung pada interaksi, lakukan di Server Component lalu kirim hasilnya sebagai teks. Kalau memang harus di klien, misalnya karena bergantung pada zona waktu pengguna, cari pustaka yang lebih ringan atau pakai `Intl` bawaan browser.',
+        'Tidak ada error dan tidak ada peringatan, dan satu-satunya cara menemukannya adalah memeriksa bundel. Kalau pemformatannya tidak bergantung pada interaksi, lakukan di Server Component lalu kirim hasilnya sebagai teks. Kalau memang harus di klien, misalnya karena bergantung pada zona waktu pengguna, cari library yang lebih ringan atau pakai `Intl` bawaan browser.',
       ),
       code(
         'text',
@@ -1199,7 +1199,7 @@ export const lessons: LessonDraft[] = [
             'Turunkan batasnya ke komponen interaktif terkecil',
           ],
           [
-            'Pustaka berat ikut ke browser',
+            'Library berat ikut ke browser',
             'Diimpor dari Client Component',
             'Pindahkan pemakaiannya ke server, atau cari yang lebih ringan',
           ],
@@ -1239,9 +1239,9 @@ export const lessons: LessonDraft[] = [
             'Komponen yang butuh state jadi rusak. Jalan keluarnya membalik penyusunan lewat `children`',
           ],
           [
-            'Mengimpor pustaka berat di Client Component',
+            'Mengimpor library berat di Client Component',
             'Ia dibutuhkan komponen itu',
-            'Seluruh pustakanya ikut ke browser. Periksa apakah pemakaiannya bisa dipindah ke server',
+            'Seluruh library-nya ikut ke browser. Periksa apakah pemakaiannya bisa dipindah ke server',
           ],
           [
             'Membuat satu Client Component besar untuk seluruh bagian interaktif',
@@ -1336,7 +1336,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'React.Children.map',
           meaning:
-            'API lama untuk menelusuri `children` dan menyuntikkan props ke dalamnya. **Jangan dipakai untuk pola ini**: ia rusak begitu ada elemen pembungkus di antaranya, misalnya sebuah `<div>` atau `<hr />`. Context bekerja sedalam apa pun pohonnya.',
+            'API lama untuk menelusuri `children` dan menyuntikkan props ke dalamnya. **Jangan dipakai untuk pola ini**: ia rusak begitu ada elemen wrapper di antaranya, misalnya sebuah `<div>` atau `<hr />`. Context bekerja sedalam apa pun pohonnya.',
         },
         {
           term: 'role="region"',
@@ -1437,7 +1437,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/components/ui/accordion.tsx' },
       ),
       p(
-        'Inilah yang membuat compound component bekerja, yaitu **Context dipakai secara lokal** dan bukan sebagai state global. `Accordion` menyimpan daftar panel yang terbuka lalu membagikannya ke seluruh keturunannya, sehingga `Accordion.Trigger` bisa mengetahui statusnya tanpa satu pun prop dioper, dan pemanggil bebas menyusun apa pun di antaranya. Perhatikan `bolehBanyakTerbuka` tidak disimpan di context melainkan **dibaca di dalam `alihkan`**, sebab baris `return bolehBanyakTerbuka ? [...lama, nilai] : [nilai]` adalah seluruh perbedaan antara accordion yang membuka banyak panel dan yang hanya satu. Fungsi `pakaiAccordion(komponen)` di atasnya menerapkan pola hook pembungkus dari Bab 5, dengan satu tambahan yang cerdas, yaitu ia menerima nama komponen sehingga pesan errornya menyebut persis bagian mana yang salah tempat.',
+        'Inilah yang membuat compound component bekerja, yaitu **Context dipakai secara lokal** dan bukan sebagai state global. `Accordion` menyimpan daftar panel yang terbuka lalu membagikannya ke seluruh keturunannya, sehingga `Accordion.Trigger` bisa mengetahui statusnya tanpa satu pun prop dioper, dan pemanggil bebas menyusun apa pun di antaranya. Perhatikan `bolehBanyakTerbuka` tidak disimpan di context melainkan **dibaca di dalam `alihkan`**, sebab baris `return bolehBanyakTerbuka ? [...lama, nilai] : [nilai]` adalah seluruh perbedaan antara accordion yang membuka banyak panel dan yang hanya satu. Fungsi `pakaiAccordion(komponen)` di atasnya menerapkan pola hook wrapper dari Bab 5, dengan satu tambahan yang cerdas, yaitu ia menerima nama komponen sehingga pesan errornya menyebut persis bagian mana yang salah tempat.',
       ),
       code(
         'tsx',
@@ -1479,14 +1479,14 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan bahwa ada **dua** context di sini, bukan satu, dan keduanya menjawab pertanyaan berbeda. `Konteks` (dari blok kode sebelumnya) menjawab "daftar id mana saja yang sedang terbuka, dan bagaimana mengubahnya", dan dibaca oleh `Accordion.Trigger` serta `Accordion.Content`. `KonteksItem` menjawab pertanyaan yang lebih sempit, yaitu "item **mana** yang sedang dibicarakan di titik pohon ini", dan nilainya cuma satu string, di-set oleh `Accordion.Item`, lalu dibaca `useContext(KonteksItem)!` oleh `Trigger` dan `Content` yang ada di dalamnya. Tanda seru setelah `useContext(KonteksItem)` adalah **non-null assertion** TypeScript, karena penulisnya menjamin nilainya tidak akan pernah `null` di sini, karena `Trigger` dan `Content` menurut definisi API selalu dipasang di dalam `Accordion.Item`. Fungsi `pakaiAccordion(\'Trigger\')` yang muncul di awal `Trigger` dan `Content` adalah pembungkus `useContext(Konteks)` yang sama seperti `useTabs()` di sub-bab compound component sebelumnya, dan parameter string di dalamnya dipakai untuk menyebut nama komponen yang benar dalam pesan error kalau Provider-nya lupa dipasang.',
+        'Perhatikan bahwa ada **dua** context di sini, bukan satu, dan keduanya menjawab pertanyaan berbeda. `Konteks` (dari blok kode sebelumnya) menjawab "daftar id mana saja yang sedang terbuka, dan bagaimana mengubahnya", dan dibaca oleh `Accordion.Trigger` serta `Accordion.Content`. `KonteksItem` menjawab pertanyaan yang lebih sempit, yaitu "item **mana** yang sedang dibicarakan di titik pohon ini", dan nilainya cuma satu string, di-set oleh `Accordion.Item`, lalu dibaca `useContext(KonteksItem)!` oleh `Trigger` dan `Content` yang ada di dalamnya. Tanda seru setelah `useContext(KonteksItem)` adalah **non-null assertion** TypeScript, karena penulisnya menjamin nilainya tidak akan pernah `null` di sini, karena `Trigger` dan `Content` menurut definisi API selalu dipasang di dalam `Accordion.Item`. Fungsi `pakaiAccordion(\'Trigger\')` yang muncul di awal `Trigger` dan `Content` adalah wrapper `useContext(Konteks)` yang sama seperti `useTabs()` di sub-bab compound component sebelumnya, dan parameter string di dalamnya dipakai untuk menyebut nama komponen yang benar dalam pesan error kalau Provider-nya lupa dipasang.',
       ),
 
       h2('Detail yang membedakan implementasi bagus dan asal jadi'),
       ol(
         '**Pesan error yang menyebut nama komponennya.** `<Accordion.Trigger> harus berada di dalam <Accordion>` jauh lebih menolong daripada `Cannot read property of null`.',
         '**Atribut ARIA ikut dikelola komponen.** `aria-expanded` dan `aria-controls` bukan tanggung jawab pemanggil — kalau diserahkan, ia akan lupa.',
-        '**Jangan memakai `React.Children.map` untuk menyuntik props.** Cara itu rusak begitu ada elemen pembungkus di antaranya. Context bekerja sedalam apa pun pohonnya.',
+        '**Jangan memakai `React.Children.map` untuk menyuntik props.** Cara itu rusak begitu ada elemen wrapper di antaranya. Context bekerja sedalam apa pun pohonnya.',
       ),
 
       h2('Biayanya'),
@@ -1496,7 +1496,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Komponen `Tab` menerima array berisi label dan isi. Setelah dipakai di enam tempat, permintaan mulai datang. Satu tab butuh lencana angka di sebelah labelnya. Satu tab butuh ikon. Satu tab butuh dinonaktifkan dengan alasan yang ditampilkan saat kursor diarahkan. Tiap permintaan menambah field baru di array, dan setelah setahun bentuk arraynya punya sebelas field yang tidak pernah dipakai bersamaan.',
+        'Komponen `Tab` menerima array berisi label dan isi. Setelah dipakai di enam tempat, permintaan mulai datang. Satu tab butuh badge angka di sebelah labelnya. Satu tab butuh ikon. Satu tab butuh dinonaktifkan dengan alasan yang ditampilkan saat kursor diarahkan. Tiap permintaan menambah field baru di array, dan setelah setahun bentuk arraynya punya sebelas field yang tidak pernah dipakai bersamaan.',
       ),
       p(
         'Compound component membalik arah keputusannya, yaitu alih-alih komponen menebak seluruh kemungkinan isi label, pemakainya yang menyusunnya.',
@@ -1664,7 +1664,7 @@ export const lessons: LessonDraft[] = [
           </div>
         </Tab>
 
-        // Bekerja. Konteks menembus pembungkus apa pun.
+        // Bekerja. Konteks menembus wrapper apa pun.
         // Tapi role="tablist" sekarang hilang dari struktur.
         `,
         { caption: 'Konteks menembus, dan struktur ARIA tidak ikut.' },
@@ -1742,7 +1742,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `cloneElement` untuk menyuntikkan props ke anak',
             'Lebih langsung daripada konteks',
-            'Rapuh sebab bergantung pada bentuk anak yang tidak kamu kendalikan, dan rusak begitu ada pembungkus di antaranya. Pakai konteks',
+            'Rapuh sebab bergantung pada bentuk anak yang tidak kamu kendalikan, dan rusak begitu ada wrapper di antaranya. Pakai konteks',
           ],
           [
             'Mengekspor konteksnya',
@@ -1903,12 +1903,12 @@ export const lessons: LessonDraft[] = [
 
       h2('Kapan render props masih menang atas custom hook'),
       p(
-        'Sebagian besar kasus "berbagi logika" sekarang lebih baik ditulis sebagai custom hook. Tetapi render props tetap unggul untuk satu hal, yaitu ketika komponennya juga **merender sesuatu** seperti struktur, pembungkus, atau perilaku DOM, dan bukan sekadar menghitung nilai.',
+        'Sebagian besar kasus "berbagi logika" sekarang lebih baik ditulis sebagai custom hook. Tetapi render props tetap unggul untuk satu hal, yaitu ketika komponennya juga **merender sesuatu** seperti struktur, wrapper, atau perilaku DOM, dan bukan sekadar menghitung nilai.',
       ),
       code(
         'tsx',
         `
-        // Komponen ini merender elemen pengamat DAN memberi statusnya.
+        // Komponen ini merender elemen observer DAN memberi statusnya.
         // Custom hook tidak bisa merender apa pun.
         <SaatTerlihat>
           {(terlihat) => <img src={terlihat ? asli : placeholder} alt="" />}
@@ -1916,7 +1916,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Contoh ini tepat sasaran karena `SaatTerlihat` melakukan **dua** hal yang tidak bisa dipisahkan, sebab ia memasang `IntersectionObserver` sebagai logika sekaligus merender elemen yang diamati observer itu. Custom hook bisa mengerjakan bagian pertama, tapi tidak bisa merender elemen apa pun, sehingga pemakainya tetap harus menyiapkan ref dan elemennya sendiri. Dengan render props, keduanya datang sepaket, karena komponen menyediakan elemen dan pengamatnya lalu **menyerahkan hasilnya** ke fungsi yang kamu tulis. Perhatikan fungsi itu menerima `terlihat` sebagai argumen dan bebas memakainya untuk apa saja. Di sini ia memilih antara gambar asli dan placeholder, tetapi bisa juga menjalankan animasi atau memuat data. Komponen tidak pernah menentukan tampilannya, sebab ia hanya menyediakan informasi.',
+        'Contoh ini tepat sasaran karena `SaatTerlihat` melakukan **dua** hal yang tidak bisa dipisahkan, sebab ia memasang `IntersectionObserver` sebagai logika sekaligus merender elemen yang diamati observer itu. Custom hook bisa mengerjakan bagian pertama, tapi tidak bisa merender elemen apa pun, sehingga pemakainya tetap harus menyiapkan ref dan elemennya sendiri. Dengan render props, keduanya datang sepaket, karena komponen menyediakan elemen dan observer-nya lalu **menyerahkan hasilnya** ke fungsi yang kamu tulis. Perhatikan fungsi itu menerima `terlihat` sebagai argumen dan bebas memakainya untuk apa saja. Di sini ia memilih antara gambar asli dan placeholder, tetapi bisa juga menjalankan animasi atau memuat data. Komponen tidak pernah menentukan tampilannya, sebab ia hanya menyediakan informasi.',
       ),
       table(
         ['Kebutuhan', 'Pilihan'],
@@ -2043,7 +2043,7 @@ export const lessons: LessonDraft[] = [
         'Yang perlu jujur disebut, hari ini kebutuhan seperti ini lebih sering diselesaikan dengan **custom hook** daripada render props. Bentuk `const alat = usePemilih(item, ambilId)` lebih pendek, tidak menambah satu tingkat bersarang, dan tidak menciptakan komponen tambahan di pohon. Render props tetap punya tempatnya, dan itu dibahas di bagian terakhir sub-bab ini.',
       ),
       p(
-        'Render props masih menang pada satu hal, yaitu ketika yang dibagi bukan sekadar logika melainkan juga **struktur**. Komponen yang perlu membungkus anaknya dengan elemen tertentu, memasang pengamat ukuran pada pembungkus itu, lalu memberi tahu ukurannya ke anak, tidak bisa diganti custom hook begitu saja. Di situ render props masih bentuk yang paling langsung.',
+        'Render props masih menang pada satu hal, yaitu ketika yang dibagi bukan sekadar logika melainkan juga **struktur**. Komponen yang perlu membungkus anaknya dengan elemen tertentu, memasang observer ukuran pada wrapper itu, lalu memberi tahu ukurannya ke anak, tidak bisa diganti custom hook begitu saja. Di situ render props masih bentuk yang paling langsung.',
       ),
       callout(
         'info',
@@ -2115,7 +2115,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Fungsi baru tiap render membuat pengoptimalan anak tidak berlaku.' },
       ),
       p(
-        'Fungsi yang ditulis langsung di JSX adalah object baru pada tiap render, sehingga komponen anak yang dioptimalkan tetap menganggap propnya berubah. Pada project yang mengaktifkan React Compiler, ini biasanya ditangani otomatis. Tanpa compiler, kalau anaknya memang berat, ini salah satu alasan memilih custom hook yang tidak menciptakan fungsi pembungkus sama sekali.',
+        'Fungsi yang ditulis langsung di JSX adalah object baru pada tiap render, sehingga komponen anak yang dioptimalkan tetap menganggap propnya berubah. Pada project yang mengaktifkan React Compiler, ini biasanya ditangani otomatis. Tanpa compiler, kalau anaknya memang berat, ini salah satu alasan memilih custom hook yang tidak menciptakan fungsi wrapper sama sekali.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -2188,12 +2188,12 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris pertama layak dijadikan aturan praktis. Kalau yang kamu bagi hanya nilai dan fungsi, custom hook hampir selalu lebih baik. Kalau yang kamu bagi juga mencakup elemen pembungkus, misalnya komponen yang mengukur lebarnya sendiri lalu memberi tahu anaknya, render props masih bentuk yang paling langsung sebab hook tidak bisa merender apa pun.',
+        'Baris pertama layak dijadikan aturan praktis. Kalau yang kamu bagi hanya nilai dan fungsi, custom hook hampir selalu lebih baik. Kalau yang kamu bagi juga mencakup elemen wrapper, misalnya komponen yang mengukur lebarnya sendiri lalu memberi tahu anaknya, render props masih bentuk yang paling langsung sebab hook tidak bisa merender apa pun.',
       ),
       callout(
         'tip',
         'Sediakan keduanya kalau memang berguna',
-        'Tidak ada yang melarang mengekspor `usePemilih` sebagai hook sekaligus `Pemilih` sebagai komponen yang dibangun di atasnya. Pemakai yang butuh logikanya saja memakai hook, dan yang butuh pembungkus memakai komponennya. Biayanya beberapa baris, dan pemakainya mendapat bentuk yang paling cocok untuk kasusnya.',
+        'Tidak ada yang melarang mengekspor `usePemilih` sebagai hook sekaligus `Pemilih` sebagai komponen yang dibangun di atasnya. Pemakai yang butuh logikanya saja memakai hook, dan yang butuh wrapper memakai komponennya. Biayanya beberapa baris, dan pemakainya mendapat bentuk yang paling cocok untuk kasusnya.',
       ),
       references(
         {
@@ -2273,7 +2273,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'spread props (`{...props}`)',
           meaning:
-            'Meneruskan seluruh props yang diterima pembungkus ke komponen di dalamnya. Praktis, tapi ia juga penyebab masalah "sumber prop tidak terlihat": membaca komponen anak, kamu tidak tahu sebuah prop datang dari mana tanpa menelusuri rantai pembungkusnya.',
+            'Meneruskan seluruh props yang diterima wrapper ke komponen di dalamnya. Praktis, tapi ia juga penyebab masalah "sumber prop tidak terlihat": membaca komponen anak, kamu tidak tahu sebuah prop datang dari mana tanpa menelusuri rantai wrapper-nya.',
         },
       ),
 
@@ -2308,7 +2308,7 @@ export const lessons: LessonDraft[] = [
       ol(
         '**Nama komponen hilang di React DevTools.** Pohon komponen berisi `Unknown` atau `Anonymous` kecuali kamu mengatur `displayName` sendiri.',
         '**Tabrakan nama prop.** Dua HOC yang sama-sama menyuntik prop `data` akan saling menimpa tanpa peringatan.',
-        '**Sumber prop tidak terlihat.** Membaca komponen anak, kamu tidak tahu prop itu datang dari mana — harus menelusuri rantai pembungkusnya.',
+        '**Sumber prop tidak terlihat.** Membaca komponen anak, kamu tidak tahu prop itu datang dari mana — harus menelusuri rantai wrapper-nya.',
         '**Wrapper hell.** `withAuth(withTheme(withRouter(withData(Komponen))))` menambah empat lapis di pohon DOM dan di DevTools.',
         '**Tipe TypeScript jadi rumit.** Menyimpulkan tipe melalui beberapa lapisan HOC sering berakhir dengan `any`.',
       ),
@@ -2345,12 +2345,12 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Komentar di kolom kiri menyebut keluhan yang paling nyata, yaitu `user` muncul sebagai prop **tanpa ada yang mengopernya di call site**. Untuk tahu dari mana ia datang, pembaca harus membuka `withAuth`, dan kalau ada dua HOC bertumpuk, ia harus membuka keduanya sambil menebak mana yang menyuntikkan prop yang mana. Masalahnya bertambah saat dua HOC kebetulan menyuntikkan prop bernama sama, sebab yang terluar menang secara diam-diam. Kolom kanan menghapus seluruh kelas masalah itu karena `useSesi()` **terlihat di dalam komponen**, tepat di baris yang memakainya. Perhatikan keuntungan kedua yang mudah terlewat, yaitu penanganan `memuat` dan `!user` kini berada di komponen itu sendiri sebagai early return biasa, alih-alih tersembunyi di dalam pembungkus yang perilakunya sama untuk semua komponen yang ia bungkus.',
+        'Komentar di kolom kiri menyebut keluhan yang paling nyata, yaitu `user` muncul sebagai prop **tanpa ada yang mengopernya di call site**. Untuk tahu dari mana ia datang, pembaca harus membuka `withAuth`, dan kalau ada dua HOC bertumpuk, ia harus membuka keduanya sambil menebak mana yang menyuntikkan prop yang mana. Masalahnya bertambah saat dua HOC kebetulan menyuntikkan prop bernama sama, sebab yang terluar menang secara diam-diam. Kolom kanan menghapus seluruh kelas masalah itu karena `useSesi()` **terlihat di dalam komponen**, tepat di baris yang memakainya. Perhatikan keuntungan kedua yang mudah terlewat, yaitu penanganan `memuat` dan `!user` kini berada di komponen itu sendiri sebagai early return biasa, alih-alih tersembunyi di dalam wrapper yang perilakunya sama untuk semua komponen yang ia bungkus.',
       ),
 
       h2('Yang masih pantas jadi HOC'),
       p(
-        'Ada satu kategori yang tidak bisa digantikan hook, karena hook tidak bisa merender apa pun di sekitar komponen: pembungkus yang benar-benar **menambah elemen**. `React.memo` sendiri adalah HOC. Begitu juga pembungkus error boundary dan beberapa integrasi analitik. Di luar itu, pilih custom hook.',
+        'Ada satu kategori yang tidak bisa digantikan hook, karena hook tidak bisa merender apa pun di sekitar komponen: wrapper yang benar-benar **menambah elemen**. `React.memo` sendiri adalah HOC. Begitu juga wrapper error boundary dan beberapa integrasi analitik. Di luar itu, pilih custom hook.',
       ),
       callout(
         'tip',
@@ -2360,10 +2360,10 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Aplikasi lama punya lima belas halaman yang harus memeriksa izin sebelum ditampilkan. Solusinya berupa pembungkus bernama `denganIzin` yang membungkus tiap halaman. Setahun kemudian ada halaman yang dibungkus tiga pembungkus sekaligus, yaitu izin, pelacakan analitik, dan tema. Saat ada bug, jejak errornya menampilkan tiga nama pembungkus dan tidak satu pun nama komponen aslinya.',
+        'Aplikasi lama punya lima belas halaman yang harus memeriksa izin sebelum ditampilkan. Solusinya berupa wrapper bernama `denganIzin` yang membungkus tiap halaman. Setahun kemudian ada halaman yang dibungkus tiga wrapper sekaligus, yaitu izin, pelacakan analitik, dan tema. Saat ada bug, jejak errornya menampilkan tiga nama wrapper dan tidak satu pun nama komponen aslinya.',
       ),
       p(
-        'Higher-order component adalah fungsi yang menerima komponen lalu mengembalikan komponen baru. Ia masih ditemui di kode lama dan di beberapa pustaka, dan hampir selalu ada bentuk yang lebih baik untuk kode baru.',
+        'Higher-order component adalah fungsi yang menerima komponen lalu mengembalikan komponen baru. Ia masih ditemui di kode lama dan di beberapa library, dan hampir selalu ada bentuk yang lebih baik untuk kode baru.',
       ),
       code(
         'tsx',
@@ -2394,7 +2394,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/hoc/denganIzin.tsx' },
       ),
       p(
-        'Baris `displayName` adalah yang paling sering dilupakan dan paling terasa saat menelusuri bug. Tanpa itu, seluruh komponen yang dibungkus muncul sebagai `Terbungkus` di React DevTools dan di jejak error, sehingga lima belas halaman terlihat identik. Dengan format yang menyertakan nama aslinya, pembungkusnya terlihat sekaligus komponen aslinya tetap terbaca.',
+        'Baris `displayName` adalah yang paling sering dilupakan dan paling terasa saat menelusuri bug. Tanpa itu, seluruh komponen yang dibungkus muncul sebagai `Terbungkus` di React DevTools dan di jejak error, sehingga lima belas halaman terlihat identik. Dengan format yang menyertakan nama aslinya, wrapper-nya terlihat sekaligus komponen aslinya tetap terbaca.',
       ),
       code(
         'tsx',
@@ -2433,12 +2433,12 @@ export const lessons: LessonDraft[] = [
         'Keuntungan lain yang sering menentukan adalah tipe. HOC yang generik menuntut manipulasi tipe yang rumit supaya props aslinya tetap terbaca, dan tiga HOC bertumpuk sering membuat type inference-nya menyerah. Komponen penjaga tidak punya masalah itu sebab ia tidak menyentuh tipe apa pun milik anaknya.',
       ),
       p(
-        'Perlu disebut bahwa HOC belum mati sepenuhnya. Ia masih tepat untuk hal yang benar-benar harus membungkus komponen dari luar tanpa mengubah kodenya, misalnya pembungkus pelacakan error dari pustaka pihak ketiga, atau `memo` dan `forwardRef` yang memang berbentuk HOC. Yang sudah digantikan adalah pemakaiannya untuk berbagi logika, dan penggantinya custom hook.',
+        'Perlu disebut bahwa HOC belum mati sepenuhnya. Ia masih tepat untuk hal yang benar-benar harus membungkus komponen dari luar tanpa mengubah kodenya, misalnya wrapper pelacakan error dari library pihak ketiga, atau `memo` dan `forwardRef` yang memang berbentuk HOC. Yang sudah digantikan adalah pemakaiannya untuk berbagi logika, dan penggantinya custom hook.',
       ),
       callout(
         'warning',
         'HOC bertumpuk membuat penelusuran bug jauh lebih sulit',
-        'Tiga pembungkus berarti tiga lapisan tambahan di pohon komponen, tiga nama di jejak error, dan tiga tempat props bisa berubah tanpa terlihat. Kalau kamu menemukan komponen yang dibungkus lebih dari satu HOC, hampir selalu ada bentuk yang lebih langsung, yaitu custom hook untuk logikanya dan komponen pembungkus untuk strukturnya.',
+        'Tiga wrapper berarti tiga lapisan tambahan di pohon komponen, tiga nama di jejak error, dan tiga tempat props bisa berubah tanpa terlihat. Kalau kamu menemukan komponen yang dibungkus lebih dari satu HOC, hampir selalu ada bentuk yang lebih langsung, yaitu custom hook untuk logikanya dan komponen wrapper untuk strukturnya.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -2455,7 +2455,7 @@ export const lessons: LessonDraft[] = [
           <Terbungkus>
             <Terbungkus>
         `,
-        { caption: 'Tiga pembungkus, dan tidak satu pun nama aslinya terlihat.' },
+        { caption: 'Tiga wrapper, dan tidak satu pun nama aslinya terlihat.' },
       ),
       p(
         'Tidak ada error, dan menelusuri bug menjadi jauh lebih lambat. Kamu tidak bisa tahu komponen mana yang sedang dilihat, dan jejak error pun sama tidak berguna. Menyetel `displayName` dengan format yang menyertakan nama aslinya adalah satu baris yang mengubah pengalaman debugging secara nyata.',
@@ -2495,7 +2495,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Tipe props asli hilang setelah dibungkus.' },
       ),
       p(
-        'Ini terjadi kalau HOC tidak menuliskan generiknya dengan benar. Bentuk `<P extends object>(Komponen: ComponentType<P>) => (props: P) => ...` pada studi kasus menjaga tipenya tetap mengalir. Tanpa itu, seluruh keamanan tipe hilang tepat di titik pemakaian, dan itu salah satu alasan terkuat memilih komponen pembungkus untuk kode baru.',
+        'Ini terjadi kalau HOC tidak menuliskan generiknya dengan benar. Bentuk `<P extends object>(Komponen: ComponentType<P>) => (props: P) => ...` pada studi kasus menjaga tipenya tetap mengalir. Tanpa itu, seluruh keamanan tipe hilang tepat di titik pemakaian, dan itu salah satu alasan terkuat memilih komponen wrapper untuk kode baru.',
       ),
       code(
         'text',
@@ -2506,7 +2506,7 @@ export const lessons: LessonDraft[] = [
 
         // ref tidak sampai ke tombol aslinya. Nilainya tetap null.
         `,
-        { caption: '`ref` tidak diteruskan otomatis lewat pembungkus.' },
+        { caption: '`ref` tidak diteruskan otomatis lewat wrapper.' },
       ),
       p(
         'Atribut `ref` bukan prop biasa dan tidak ikut dalam `{...props}` pada React versi lama. Di React 19 `ref` sudah bisa diteruskan sebagai prop biasa untuk komponen fungsi, dan itu menghilangkan sebagian masalahnya. Untuk HOC yang harus mendukung versi lama, `forwardRef` diperlukan dan itu satu lapisan lagi yang mudah terlewat.',
@@ -2515,7 +2515,7 @@ export const lessons: LessonDraft[] = [
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
         [
           [
-            'DevTools menampilkan nama pembungkus, bukan komponen aslinya',
+            'DevTools menampilkan nama wrapper, bukan komponen aslinya',
             '`displayName` tidak disetel',
             'Setel dengan format yang menyertakan nama aslinya',
           ],
@@ -2527,7 +2527,7 @@ export const lessons: LessonDraft[] = [
           [
             "`Property 'x' does not exist on type 'IntrinsicAttributes'`",
             'Generik HOC tidak menjaga tipe props asli',
-            'Tulis generiknya dengan benar, atau pakai komponen pembungkus',
+            'Tulis generiknya dengan benar, atau pakai komponen wrapper',
           ],
           [
             '`ref` tidak sampai ke elemen aslinya',
@@ -2575,7 +2575,7 @@ export const lessons: LessonDraft[] = [
             'Props yang muncul entah dari mana membuat komponennya sulit dipahami dan sulit diuji',
           ],
           [
-            'Membuang HOC dari pustaka pihak ketiga yang memang berbentuk HOC',
+            'Membuang HOC dari library pihak ketiga yang memang berbentuk HOC',
             'Katanya HOC sudah usang',
             '`memo` dan `forwardRef` memang berbentuk HOC dan tetap tepat. Yang digantikan adalah pemakaiannya untuk berbagi logika',
           ],
@@ -2587,7 +2587,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Cara memutuskan pengganti yang tepat',
-        'Kalau HOC-mu hanya menyediakan nilai dan fungsi, ganti dengan custom hook. Kalau ia merender sesuatu di sekitar komponennya, misalnya penjaga izin atau pembungkus tata letak, ganti dengan komponen biasa yang menerima `children`. Kalau ia melakukan keduanya, pisahkan menjadi hook untuk logikanya dan komponen untuk strukturnya.',
+        'Kalau HOC-mu hanya menyediakan nilai dan fungsi, ganti dengan custom hook. Kalau ia merender sesuatu di sekitar komponennya, misalnya penjaga izin atau wrapper tata letak, ganti dengan komponen biasa yang menerima `children`. Kalau ia melakukan keduanya, pisahkan menjadi hook untuk logikanya dan komponen untuk strukturnya.',
       ),
       references(
         {
@@ -2606,7 +2606,7 @@ export const lessons: LessonDraft[] = [
           label: 'Manipulating the DOM with Refs',
           href: 'https://react.dev/learn/manipulating-the-dom-with-refs',
           source: 'React',
-          note: 'Meneruskan `ref` melewati pembungkus — hal kedua yang paling sering dilupakan penulis HOC.',
+          note: 'Meneruskan `ref` melewati wrapper — hal kedua yang paling sering dilupakan penulis HOC.',
         },
         {
           label: 'React Developer Tools',
@@ -2632,7 +2632,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'custom hook',
           meaning:
-            'Fungsi biasa yang namanya diawali `use` dan boleh memanggil hook lain. Itu **seluruh** definisinya — tidak ada API khusus, tidak ada pendaftaran, tidak ada pembungkus. Kesederhanaan itulah yang membuatnya menggantikan HOC dan render props.',
+            'Fungsi biasa yang namanya diawali `use` dan boleh memanggil hook lain. Itu **seluruh** definisinya — tidak ada API khusus, tidak ada pendaftaran, tidak ada wrapper. Kesederhanaan itulah yang membuatnya menggantikan HOC dan render props.',
         },
         {
           term: 'berbagi logika, bukan state',
@@ -2675,7 +2675,7 @@ export const lessons: LessonDraft[] = [
       code(
         'ts',
         `
-        // Satu fungsi, tanpa komponen pembungkus.
+        // Satu fungsi, tanpa komponen wrapper.
         export function useUkuranJendela() {
           const [ukuran, setUkuran] = useState({ lebar: 0, tinggi: 0 });
 
@@ -2694,7 +2694,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bandingkan dengan `withAuth` di sub-bab sebelumnya, sebab HOC menghasilkan **komponen baru** yang membungkus komponen lain, sementara `useUkuranJendela` hanyalah fungsi yang mengembalikan **nilai**. Tidak ada lapisan tambahan di pohon komponen, dan tidak ada `props` yang perlu diteruskan lewat `{...props}`, sehingga komponen yang memakainya cukup memanggil `const { lebar } = useUkuranJendela()` seperti memanggil `useState`. Effect di dalamnya mengukur ulang setiap kali jendela berubah ukuran, dan fungsi yang dikembalikan (`() => window.removeEventListener(...)`) memastikan pendengar `resize` itu dilepas saat komponen yang memakai hook ini dilepas, yaitu pola cleanup yang sama dengan Bab 7. Karena logikanya berdiri sendiri di luar komponen mana pun, hook yang sama bisa dipanggil dari sepuluh komponen berbeda tanpa satu pun perlu tahu bagaimana ia bekerja di dalamnya.',
+        'Bandingkan dengan `withAuth` di sub-bab sebelumnya, sebab HOC menghasilkan **komponen baru** yang membungkus komponen lain, sementara `useUkuranJendela` hanyalah fungsi yang mengembalikan **nilai**. Tidak ada lapisan tambahan di pohon komponen, dan tidak ada `props` yang perlu diteruskan lewat `{...props}`, sehingga komponen yang memakainya cukup memanggil `const { lebar } = useUkuranJendela()` seperti memanggil `useState`. Effect di dalamnya mengukur ulang setiap kali jendela berubah ukuran, dan fungsi yang dikembalikan (`() => window.removeEventListener(...)`) memastikan listener `resize` itu dilepas saat komponen yang memakai hook ini dilepas, yaitu pola cleanup yang sama dengan Bab 7. Karena logikanya berdiri sendiri di luar komponen mana pun, hook yang sama bisa dipanggil dari sepuluh komponen berbeda tanpa satu pun perlu tahu bagaimana ia bekerja di dalamnya.',
       ),
 
       h2('Yang dibagi adalah logika, bukan state'),
@@ -2774,7 +2774,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Kenapa ada `terhidrasi`',
-        'Di SSR, render pertama di server selalu memakai nilai awal karena `localStorage` tidak ada di sana. Kalau komponen langsung menampilkan data tersimpan, React akan melaporkan hydration mismatch. Bendera `terhidrasi` memberi komponen cara menampilkan skeleton sampai nilainya benar-benar tersedia — pola yang dipakai website ini.',
+        'Di SSR, render pertama di server selalu memakai nilai awal karena `localStorage` tidak ada di sana. Kalau komponen langsung menampilkan data tersimpan, React akan melaporkan hydration mismatch. Flag `terhidrasi` memberi komponen cara menampilkan skeleton sampai nilainya benar-benar tersedia — pola yang dipakai website ini.',
       ),
 
       h2('Aturan menulis custom hook yang baik'),
@@ -2868,7 +2868,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Empat puluh baris logika menjadi satu baris pemanggilan.' },
       ),
       p(
-        'Yang perlu ditegaskan, custom hook membagi **logika**, bukan state. Empat halaman yang memanggil `usePencarian` masing-masing punya `kata` dan `keadaan` sendiri yang sepenuhnya terpisah. Ini sering disalahpahami, yaitu orang mengira memanggil hook yang sama berarti berbagi nilai yang sama. Untuk berbagi nilai antar-komponen, yang dibutuhkan konteks atau pustaka state, bukan custom hook.',
+        'Yang perlu ditegaskan, custom hook membagi **logika**, bukan state. Empat halaman yang memanggil `usePencarian` masing-masing punya `kata` dan `keadaan` sendiri yang sepenuhnya terpisah. Ini sering disalahpahami, yaitu orang mengira memanggil hook yang sama berarti berbagi nilai yang sama. Untuk berbagi nilai antar-komponen, yang dibutuhkan konteks atau library state, bukan custom hook.',
       ),
       p(
         'Aturan penamaan berawalan `use` bukan sekadar konvensi. Plugin lint React memakai nama itu untuk mengenali fungsi yang boleh memanggil hook dan untuk memeriksa aturan hook di dalamnya. Fungsi bernama `ambilPencarian` yang memanggil `useState` di dalamnya tidak akan diperiksa, sehingga pelanggaran aturan hook di sana lolos tanpa peringatan.',
@@ -2970,7 +2970,7 @@ export const lessons: LessonDraft[] = [
           [
             'Dua komponen mengira berbagi state lewat hook yang sama',
             'Custom hook membagi logika, bukan state',
-            'Pakai konteks atau pustaka state untuk berbagi nilai',
+            'Pakai konteks atau library state untuk berbagi nilai',
           ],
         ],
       ),
@@ -3020,7 +3020,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Custom hook bisa diuji tanpa merender komponen',
-        'Pustaka pengujian React menyediakan cara memanggil hook di dalam lingkungan uji tanpa membuat komponen pembungkus. Karena logika di dalamnya terpisah dari tampilan, mengujinya jauh lebih cepat dan lebih sedikit yang perlu disiapkan. Ini salah satu keuntungan nyata memindahkan logika ke hook.',
+        'Library pengujian React menyediakan cara memanggil hook di dalam lingkungan uji tanpa membuat komponen wrapper. Karena logika di dalamnya terpisah dari tampilan, mengujinya jauh lebih cepat dan lebih sedikit yang perlu disiapkan. Ini salah satu keuntungan nyata memindahkan logika ke hook.',
       ),
       references(
         {
@@ -3284,7 +3284,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Satu komponen, dua cara pakai, dan pemanggil yang memilih.' },
       ),
       p(
-        'Pola ini dipakai hampir seluruh pustaka komponen besar, dan alasannya sama, yaitu tidak mungkin menebak kebutuhan seluruh pemakai. Pemakai yang hanya butuh kolom tanggal biasa tidak perlu membuat state, dan pemakai yang butuh mengendalikannya bisa. Biayanya sekitar sepuluh baris di dalam komponen, dan itu terbayar begitu ada pemakai kedua dengan kebutuhan berbeda.',
+        'Pola ini dipakai hampir seluruh library komponen besar, dan alasannya sama, yaitu tidak mungkin menebak kebutuhan seluruh pemakai. Pemakai yang hanya butuh kolom tanggal biasa tidak perlu membuat state, dan pemakai yang butuh mengendalikannya bisa. Biayanya sekitar sepuluh baris di dalam komponen, dan itu terbayar begitu ada pemakai kedua dengan kebutuhan berbeda.',
       ),
       callout(
         'warning',
@@ -3352,7 +3352,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Terkendali tanpa cara mengubahnya.' },
       ),
       p(
-        'Ini peringatan React yang sudah dibahas di bab tentang state, muncul kembali lewat komponen pembungkus. Untuk komponen dua mode, ada pilihan desain yang bisa diambil, yaitu menandai `onUbah` sebagai wajib saat `nilai` diberikan. TypeScript bisa menegakkan itu lewat union tipe props, sehingga kesalahan ini ditolak sebelum dijalankan.',
+        'Ini peringatan React yang sudah dibahas di bab tentang state, muncul kembali lewat komponen wrapper. Untuk komponen dua mode, ada pilihan desain yang bisa diambil, yaitu menandai `onUbah` sebagai wajib saat `nilai` diberikan. TypeScript bisa menegakkan itu lewat union tipe props, sehingga kesalahan ini ditolak sebelum dijalankan.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -3400,7 +3400,7 @@ export const lessons: LessonDraft[] = [
           [
             'Hanya menyediakan mode terkendali',
             'Satu source of truth, lebih bersih',
-            'Pemakai yang hanya butuh kolom biasa terpaksa membuat state dan penangan. Untuk komponen yang dipakai luas, ini beban yang nyata',
+            'Pemakai yang hanya butuh kolom biasa terpaksa membuat state dan handler. Untuk komponen yang dipakai luas, ini beban yang nyata',
           ],
           [
             'Memakai `null` sebagai penanda mode',
@@ -3425,7 +3425,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris kedua sering luput dipertimbangkan karena mode terkendali terdengar lebih benar. Untuk komponen yang dipakai di dua puluh tempat, memaksa setiap pemakai membuat state dan penangan berarti empat puluh baris tambahan yang tersebar. Menyediakan mode tak terkendali sebagai bawaan membuat pemakaian termudah tetap satu baris.',
+        'Baris kedua sering luput dipertimbangkan karena mode terkendali terdengar lebih benar. Untuk komponen yang dipakai di dua puluh tempat, memaksa setiap pemakai membuat state dan handler berarti empat puluh baris tambahan yang tersebar. Menyediakan mode tak terkendali sebagai bawaan membuat pemakaian termudah tetap satu baris.',
       ),
       callout(
         'tip',
@@ -3708,7 +3708,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Type inference gagal pada komponen kustom yang generik.' },
       ),
       p(
-        'Tipe polimorfik bekerja baik untuk elemen HTML dan bisa menyerah pada komponen kustom yang sendirinya generik. Gejalanya bukan error melainkan hilangnya bantuan, yaitu editor berhenti melengkapi dan salah ketik tidak lagi ditolak. Kalau itu terjadi, sebutkan tipenya secara manual dengan `<Kotak<typeof Tautan> ... />`, atau buat pembungkus khusus untuk komponen itu.',
+        'Tipe polimorfik bekerja baik untuk elemen HTML dan bisa menyerah pada komponen kustom yang sendirinya generik. Gejalanya bukan error melainkan hilangnya bantuan, yaitu editor berhenti melengkapi dan salah ketik tidak lagi ditolak. Kalau itu terjadi, sebutkan tipenya secara manual dengan `<Kotak<typeof Tautan> ... />`, atau buat wrapper khusus untuk komponen itu.',
       ),
       code(
         'text',
@@ -3739,7 +3739,7 @@ export const lessons: LessonDraft[] = [
           [
             'Editor berhenti melengkapi props',
             'Type inference gagal pada komponen kustom generik',
-            'Sebutkan tipenya manual, atau buat pembungkus khusus',
+            'Sebutkan tipenya manual, atau buat wrapper khusus',
           ],
           [
             'Tombol mengirim formulir tanpa diminta',
@@ -4040,7 +4040,7 @@ export const lessons: LessonDraft[] = [
           componentDidCatch: gagal render
           render: Tertangkap: gagal render        <- fallback tampil
 
-        Komponen melempar di dalam penangan onClick:
+        Komponen melempar di dalam handler onClick:
           setelah klik: batas TIDAK aktif         <- error LOLOS ke luar
         `,
         { caption: 'Diukur sungguhan. Error boundary hanya menangkap error saat render.' },
@@ -4106,7 +4106,7 @@ export const lessons: LessonDraft[] = [
         'Menaruh satu batas per widget adalah keputusan yang paling menentukan. Satu batas di akar aplikasi memang menangkap segalanya, dan hasilnya seluruh halaman diganti pesan error. Batas per bagian membuat kerusakan berhenti di bagian itu, dan lima widget lain tetap berguna. Aturan praktisnya, taruh batas di tiap tempat yang kegagalannya masih menyisakan halaman yang berguna.',
       ),
       p(
-        'Pasangan `Suspense` dan `BatasGalat` menutup dua keadaan yang berbeda. `Suspense` menangani bagian yang **sedang** dimuat, dan `BatasGalat` menangani bagian yang **gagal**. Keduanya bekerja lewat mekanisme yang sama, yaitu komponen melempar sesuatu saat render, dan yang membedakan adalah apa yang dilempar. Janji ditangkap `Suspense`, dan error ditangkap error boundary.',
+        'Pasangan `Suspense` dan `BatasGalat` menutup dua keadaan yang berbeda. `Suspense` menangani bagian yang **sedang** dimuat, dan `BatasGalat` menangani bagian yang **gagal**. Keduanya bekerja lewat mekanisme yang sama, yaitu komponen melempar sesuatu saat render, dan yang membedakan adalah apa yang dilempar. Promise ditangkap `Suspense`, dan error ditangkap error boundary.',
       ),
       p(
         'Fungsi `ulang` yang dikirim ke fallback memberi pengguna jalan keluar. Tanpa itu, satu kegagalan sementara membuat widget itu mati sampai halaman dimuat ulang. Menyetel `galat` kembali menjadi `null` membuat React mencoba merender anaknya lagi, dan untuk kegagalan jaringan sesaat itu sering langsung berhasil.',
@@ -4134,7 +4134,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Error boundary tidak menangkap error dari event handler.' },
       ),
       p(
-        'Ini batas yang paling sering menimbulkan kesalahpahaman, dan alasannya masuk akal. Error saat render membuat React tidak tahu apa yang harus digambar, sehingga ia butuh tampilan pengganti. Error di event handler terjadi setelah semuanya tergambar, sehingga tidak ada yang perlu diganti. Bungkus isi penanganmu dengan `try`, lalu setel state error sendiri.',
+        'Ini batas yang paling sering menimbulkan kesalahpahaman, dan alasannya masuk akal. Error saat render membuat React tidak tahu apa yang harus digambar, sehingga ia butuh tampilan pengganti. Error di event handler terjadi setelah semuanya tergambar, sehingga tidak ada yang perlu diganti. Bungkus isi handler-mu dengan `try`, lalu setel state error sendiri.',
       ),
       code(
         'text',
@@ -4148,7 +4148,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Error dari kode asinkron di dalam efek juga lolos.' },
       ),
       p(
-        'Efek berjalan setelah commit, dan error yang dilempar dari dalam janji di sana tidak melewati jalur render. Untuk pengambilan data di dalam efek, tangkap errornya lalu simpan sebagai state, dan lempar saat render kalau kamu memang ingin error boundary yang menanganinya. Bentuk `if (galat) throw galat;` di isi komponen adalah pola yang dipakai sebagian pustaka untuk itu.',
+        'Efek berjalan setelah commit, dan error yang dilempar dari dalam Promise di sana tidak melewati jalur render. Untuk pengambilan data di dalam efek, tangkap errornya lalu simpan sebagai state, dan lempar saat render kalau kamu memang ingin error boundary yang menanganinya. Bentuk `if (galat) throw galat;` di isi komponen adalah pola yang dipakai sebagian library untuk itu.',
       ),
       code(
         'text',
@@ -4163,7 +4163,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Error boundary wajib berupa komponen kelas.' },
       ),
       p(
-        'Ini satu-satunya tempat di React modern yang masih mewajibkan komponen kelas. Tidak ada hook yang bisa menangkap error dari anaknya, dan itu keterbatasan yang disadari tim React. Jalan keluarnya menulis satu komponen kelas sekali lalu memakainya di mana-mana, atau memakai pustaka yang sudah menyediakannya.',
+        'Ini satu-satunya tempat di React modern yang masih mewajibkan komponen kelas. Tidak ada hook yang bisa menangkap error dari anaknya, dan itu keterbatasan yang disadari tim React. Jalan keluarnya menulis satu komponen kelas sekali lalu memakainya di mana-mana, atau memakai library yang sudah menyediakannya.',
       ),
       code(
         'text',
@@ -4182,9 +4182,9 @@ export const lessons: LessonDraft[] = [
         ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
         [
           [
-            'Error dari penangan klik tidak tertangkap',
+            'Error dari handler klik tidak tertangkap',
             'Error boundary hanya menangkap error saat render',
-            'Bungkus isi penangan dengan `try`, lalu setel state error',
+            'Bungkus isi handler dengan `try`, lalu setel state error',
           ],
           [
             'Error dari `useEffect` lolos ke console',
@@ -4194,7 +4194,7 @@ export const lessons: LessonDraft[] = [
           [
             'Tidak bisa membuat batas dengan komponen fungsi',
             'Tidak ada hook yang setara',
-            'Tulis satu komponen kelas, atau pakai pustaka',
+            'Tulis satu komponen kelas, atau pakai library',
           ],
           [
             'Satu kegagalan menjatuhkan seluruh halaman',
@@ -4224,7 +4224,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mengira batas menangkap error dari event handler',
             'Ia kan menangkap error',
-            'Hanya error saat render. Untuk penangan, pakai `try` yang kamu tulis sendiri',
+            'Hanya error saat render. Untuk handler, pakai `try` yang kamu tulis sendiri',
           ],
           [
             'Menampilkan pesan teknis di fallback',
@@ -4445,15 +4445,15 @@ export const lessons: LessonDraft[] = [
         `,
     ),
     p(
-      'Untuk dialog sederhana, `<dialog>` sering lebih baik daripada portal buatan sendiri — ia dirender di *top layer* browser sehingga bebas dari seluruh masalah `z-index` dan `overflow` di atas. Portal tetap diperlukan untuk hal yang bukan dialog: tooltip, dropdown, dan toast yang perlu keluar dari pembungkusnya.',
+      'Untuk dialog sederhana, `<dialog>` sering lebih baik daripada portal buatan sendiri — ia dirender di *top layer* browser sehingga bebas dari seluruh masalah `z-index` dan `overflow` di atas. Portal tetap diperlukan untuk hal yang bukan dialog: tooltip, dropdown, dan toast yang perlu keluar dari wrapper-nya.',
     ),
     divider,
     h2('Studi kasus di project nyata'),
     p(
-      'Tabel produk punya menu aksi di tiap baris. Menunya terpotong di tepi bawah tabel, sebab wadah tabelnya memakai `overflow: auto` supaya bisa digulir mendatar. Solusi pertama menaikkan `z-index` menjadi 9999, dan menunya tetap terpotong. Solusi kedua menghapus `overflow`, dan tabelnya tidak lagi bisa digulir di ponsel.',
+      'Tabel produk punya menu aksi di tiap baris. Menunya terpotong di tepi bawah tabel, sebab container tabelnya memakai `overflow: auto` supaya bisa digulir mendatar. Solusi pertama menaikkan `z-index` menjadi 9999, dan menunya tetap terpotong. Solusi kedua menghapus `overflow`, dan tabelnya tidak lagi bisa digulir di ponsel.',
     ),
     p(
-      'Menaikkan `z-index` tidak menolong karena masalahnya bukan urutan tumpukan melainkan **pemotongan oleh induk**. Elemen anak tidak bisa keluar dari wadah yang memotong isinya, berapa pun nilai `z-index`-nya.',
+      'Menaikkan `z-index` tidak menolong karena masalahnya bukan urutan tumpukan melainkan **pemotongan oleh induk**. Elemen anak tidak bisa keluar dari container yang memotong isinya, berapa pun nilai `z-index`-nya.',
     ),
     code(
       'tsx',
@@ -4483,7 +4483,7 @@ export const lessons: LessonDraft[] = [
 
           if (!terbuka || !posisi) return null;
 
-          // Dirender ke body, di luar wadah yang memotong.
+          // Dirender ke body, di luar container yang memotong.
           return createPortal(
             <div
               role="menu"
@@ -4499,10 +4499,10 @@ export const lessons: LessonDraft[] = [
       { filename: 'src/ui/MenuAksi.tsx' },
     ),
     p(
-      'Portal memindahkan elemennya ke tempat lain di DOM, dan yang tetap adalah posisinya di pohon React. Ini pembedaan yang menentukan, sebab konteks tetap mengalir, peristiwa tetap merambat naik lewat pohon React, dan komponennya tetap menjadi anak dari induk aslinya. Yang berpindah hanya letaknya di DOM sungguhan.',
+      'Portal memindahkan elemennya ke tempat lain di DOM, dan yang tetap adalah posisinya di pohon React. Ini pembedaan yang menentukan, sebab konteks tetap mengalir, event tetap merambat naik lewat pohon React, dan komponennya tetap menjadi anak dari induk aslinya. Yang berpindah hanya letaknya di DOM sungguhan.',
     ),
     p(
-      'Karena posisinya kini absolut terhadap halaman, ia tidak lagi ikut bergerak saat wadahnya digulir. Itu sebabnya penangan `scroll` dipasang dengan opsi `capture: true`, yaitu supaya ia juga menangkap guliran dari wadah di dalam halaman bukan hanya guliran halaman. Tanpa itu, menunya akan tertinggal di tempat saat pengguna menggulir tabelnya.',
+      'Karena posisinya kini absolut terhadap halaman, ia tidak lagi ikut bergerak saat container-nya digulir. Itu sebabnya handler `scroll` dipasang dengan opsi `capture: true`, yaitu supaya ia juga menangkap guliran dari container di dalam halaman bukan hanya guliran halaman. Tanpa itu, menunya akan tertinggal di tempat saat pengguna menggulir tabelnya.',
     ),
     p(
       'Perlu ditegaskan, untuk dialog modal kamu **tidak** membutuhkan portal sama sekali. Elemen `dialog` yang dibuka dengan `showModal` sudah naik ke lapisan teratas browser, di luar seluruh konteks penumpukan dan di luar seluruh pemotongan. Portal diperlukan untuk hal yang bukan modal, yaitu menu, tooltip, dan popover yang harus menempel pada elemen tertentu.',
@@ -4515,7 +4515,7 @@ export const lessons: LessonDraft[] = [
         Dialog modal              -> tidak. Pakai <dialog> dengan showModal.
         Menu yang menempel        -> ya, kalau induknya memotong isinya.
         Tooltip                   -> ya, dengan alasan yang sama.
-        Toast di pojok layar      -> ya, atau taruh wadahnya di akar sejak awal.
+        Toast di pojok layar      -> ya, atau taruh container-nya di akar sejak awal.
         Dropdown di dalam form    -> ya, kalau formnya punya overflow.
         Elemen yang tidak dipotong -> tidak. Portal menambah kerumitan tanpa manfaat.
         `,
@@ -4551,7 +4551,7 @@ export const lessons: LessonDraft[] = [
 
         Error: Target container is not a DOM element.
         `,
-      { caption: 'Wadah tujuan tidak ditemukan.' },
+      { caption: 'Container tujuan tidak ditemukan.' },
     ),
     p(
       'Pesannya sama dengan yang muncul saat memasang React ke elemen yang tidak ada, dan penyebabnya juga sama. Elemen `#portal-root` belum ada di HTML, atau kodenya berjalan sebelum elemen itu dibaca. Memakai `document.body` menghindari seluruh masalah ini sebab ia selalu ada, dan itu pilihan yang cukup untuk sebagian besar kasus.',
@@ -4564,10 +4564,10 @@ export const lessons: LessonDraft[] = [
 
         // Menu tetap di posisi lama, melayang di tengah layar.
         `,
-      { caption: 'Posisi tidak diperbarui saat wadahnya digulir.' },
+      { caption: 'Posisi tidak diperbarui saat container-nya digulir.' },
     ),
     p(
-      'Karena elemennya tidak lagi berada di dalam wadah yang digulir, ia tidak ikut bergerak. Penangan `scroll` dengan `capture: true` menangkap guliran dari wadah mana pun di halaman, dan itu yang menutupnya. Pilihan lain yang lebih tahan adalah menutup menunya begitu ada guliran, dan itu perilaku yang dipakai banyak aplikasi karena lebih sederhana.',
+      'Karena elemennya tidak lagi berada di dalam container yang digulir, ia tidak ikut bergerak. Handler `scroll` dengan `capture: true` menangkap guliran dari container mana pun di halaman, dan itu yang menutupnya. Pilihan lain yang lebih tahan adalah menutup menunya begitu ada guliran, dan itu perilaku yang dipakai banyak aplikasi karena lebih sederhana.',
     ),
     code(
       'text',
@@ -4577,12 +4577,12 @@ export const lessons: LessonDraft[] = [
         </div>
 
         // Mengklik menu MENUTUP menu itu sendiri.
-        // Peristiwa merambat lewat pohon React, bukan pohon DOM.
+        // Event merambat lewat pohon React, bukan pohon DOM.
         `,
-      { caption: 'Peristiwa dari portal tetap merambat ke induk React-nya.' },
+      { caption: 'Event dari portal tetap merambat ke induk React-nya.' },
     ),
     p(
-      'Ini perilaku yang sering mengejutkan dan sebenarnya konsisten. Portal memindahkan elemennya di DOM dan tidak memindahkannya di pohon React, sehingga peristiwa tetap merambat ke induk React aslinya. Untuk penangan klik di luar, ini berarti pemeriksaan `contains` terhadap DOM tidak cukup, sebab menunya secara DOM berada di `body`. Periksa juga apakah targetnya berada di dalam elemen menunya sendiri.',
+      'Ini perilaku yang sering mengejutkan dan sebenarnya konsisten. Portal memindahkan elemennya di DOM dan tidak memindahkannya di pohon React, sehingga event tetap merambat ke induk React aslinya. Untuk handler klik di luar, ini berarti pemeriksaan `contains` terhadap DOM tidak cukup, sebab menunya secara DOM berada di `body`. Periksa juga apakah targetnya berada di dalam elemen menunya sendiri.',
     ),
     table(
       ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -4604,7 +4604,7 @@ export const lessons: LessonDraft[] = [
         ],
         [
           'Klik di dalam menu menutup menunya',
-          'Peristiwa merambat lewat pohon React, bukan DOM',
+          'Event merambat lewat pohon React, bukan DOM',
           'Periksa apakah target berada di dalam elemen menunya',
         ],
         [
@@ -4633,9 +4633,9 @@ export const lessons: LessonDraft[] = [
           'Elemen `dialog` dengan `showModal` sudah naik ke lapisan teratas browser. Portal menambah kerumitan tanpa manfaat',
         ],
         [
-          'Mengira peristiwa tidak merambat dari portal',
+          'Mengira event tidak merambat dari portal',
           'Elemennya kan pindah ke body',
-          'Ia berpindah di DOM, tidak di pohon React. Peristiwa tetap merambat ke induk React aslinya',
+          'Ia berpindah di DOM, tidak di pohon React. Event tetap merambat ke induk React aslinya',
         ],
         [
           'Melupakan pengelolaan fokus',
@@ -4660,7 +4660,7 @@ export const lessons: LessonDraft[] = [
     callout(
       'info',
       'Konteks tetap mengalir lewat portal',
-      'Komponen di dalam portal tetap bisa membaca konteks dari induk React-nya, termasuk tema, penyedia auth, dan penyedia rute. Ini konsekuensi langsung dari posisinya yang tidak berubah di pohon React, dan ia sering menjadi alasan memilih portal alih-alih merender ke `body` secara manual lewat DOM.',
+      'Komponen di dalam portal tetap bisa membaca konteks dari induk React-nya, termasuk tema, provider auth, dan provider rute. Ini konsekuensi langsung dari posisinya yang tidak berubah di pohon React, dan ia sering menjadi alasan memilih portal alih-alih merender ke `body` secara manual lewat DOM.',
     ),
     references(
       {

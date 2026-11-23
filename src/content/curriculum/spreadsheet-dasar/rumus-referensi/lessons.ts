@@ -539,7 +539,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Hasil di LibreOffice Calc 25.8.7 dan 24.2.7' },
       ),
       p(
-        '`#NAME?` muncul karena tidak ada fungsi bernama SUMM. Halaman Microsoft untuk error ini menyebut salah ketik nama fungsi sebagai penyebab utama, dan menegaskan agar error ini diperbaiki, bukan disembunyikan dengan fungsi penangan error. `#NULL!` muncul karena spasi di antara dua range yang tidak beririsan. Ganti spasinya dengan titik koma bila maksudmu menjumlah kedua range.',
+        '`#NAME?` muncul karena tidak ada fungsi bernama SUMM. Halaman Microsoft untuk error ini menyebut salah ketik nama fungsi sebagai penyebab utama, dan menegaskan agar error ini diperbaiki, bukan disembunyikan dengan fungsi error handler. `#NULL!` muncul karena spasi di antara dua range yang tidak beririsan. Ganti spasinya dengan titik koma bila maksudmu menjumlah kedua range.',
       ),
       table(
         ['Yang tampil', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -2083,7 +2083,7 @@ export const lessons: LessonDraft[] = [
         'Dua yang paling sering kamu temui adalah `#DIV/0!` dan `#N/A`. Halaman Microsoft menyebut `#DIV/0!` muncul saat angka dibagi nol, termasuk saat rumus merujuk sel yang berisi 0 atau kosong. `#N/A` umumnya berarti rumus tidak menemukan yang dicarinya, dan penyebab paling umumnya adalah fungsi lookup seperti `VLOOKUP` yang tidak menemukan nilai yang dicari. Keduanya sering bukan kesalahan rumus, melainkan data yang belum lengkap.',
       ),
       p(
-        '`#NAME?` berbeda. Halaman Microsoft untuk error ini menyebutnya tanda ada yang harus diperbaiki di penulisan rumus, dan menegaskan agar tidak memakai fungsi penangan error seperti `IFERROR` untuk menyembunyikannya. Bab 3 membahas kapan menyembunyikan error itu sah dan kapan berbahaya.',
+        '`#NAME?` berbeda. Halaman Microsoft untuk error ini menyebutnya tanda ada yang harus diperbaiki di penulisan rumus, dan menegaskan agar tidak memakai fungsi error handler seperti `IFERROR` untuk menyembunyikannya. Bab 3 membahas kapan menyembunyikan error itu sah dan kapan berbahaya.',
       ),
 
       h2('2. Kode Err khas LibreOffice'),

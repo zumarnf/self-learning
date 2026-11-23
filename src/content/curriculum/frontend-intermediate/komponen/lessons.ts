@@ -106,7 +106,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Tiga bagian kecil di sini mengerjakan hampir seluruh pekerjaannya. `ComponentProps<'button'>` mewarisi **seluruh** prop `<button>` bawaan, mulai dari `type`, `disabled`, semua handler, sampai semua atribut ARIA, sehingga kelima prop di baris pemakaian bekerja tanpa satu pun ditulis di tipenya. Rest `...sisa` meneruskan semuanya ke elemen aslinya, jadi komponen ini tidak pernah menjadi penghalang seperti diperingatkan di kotak berikut. Dan `className` sengaja **dikeluarkan dari `...sisa`** lalu digabung lewat `cn(KELAS[varian], className)`. Kalau ia ikut tersebar, `className` dari pemanggil akan menimpa kelas varian sepenuhnya alih-alih menambahinya. Pola tiga langkah ini, yaitu warisi, keluarkan yang perlu digabung, lalu teruskan sisanya, berlaku untuk hampir semua komponen pembungkus elemen HTML.",
+        "Tiga bagian kecil di sini mengerjakan hampir seluruh pekerjaannya. `ComponentProps<'button'>` mewarisi **seluruh** prop `<button>` bawaan, mulai dari `type`, `disabled`, semua handler, sampai semua atribut ARIA, sehingga kelima prop di baris pemakaian bekerja tanpa satu pun ditulis di tipenya. Rest `...sisa` meneruskan semuanya ke elemen aslinya, jadi komponen ini tidak pernah menjadi penghalang seperti diperingatkan di kotak berikut. Dan `className` sengaja **dikeluarkan dari `...sisa`** lalu digabung lewat `cn(KELAS[varian], className)`. Kalau ia ikut tersebar, `className` dari pemanggil akan menimpa kelas varian sepenuhnya alih-alih menambahinya. Pola tiga langkah ini, yaitu warisi, keluarkan yang perlu digabung, lalu teruskan sisanya, berlaku untuk hampir semua komponen wrapper elemen HTML.",
       ),
       callout(
         'warning',
@@ -187,7 +187,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Tim memutuskan membuat pustaka komponen internal. Enam bulan kemudian ada empat komponen kartu yang berbeda, tiga tombol, dan dua kotak input, semuanya karena orang tidak menemukan yang sudah ada atau menemukannya lalu merasa tidak cocok. Yang membedakan pustaka yang dipakai dari pustaka yang diabaikan bukan kelengkapannya melainkan apakah orang bisa memakainya tanpa membaca kodenya.',
+        'Tim memutuskan membuat library komponen internal. Enam bulan kemudian ada empat komponen kartu yang berbeda, tiga tombol, dan dua kotak input, semuanya karena orang tidak menemukan yang sudah ada atau menemukannya lalu merasa tidak cocok. Yang membedakan library yang dipakai dari library yang diabaikan bukan kelengkapannya melainkan apakah orang bisa memakainya tanpa membaca kodenya.',
       ),
       p(
         'Sebuah komponen yang layak dipakai ulang punya empat bagian yang bisa diperiksa satu per satu, dan bagian keempat adalah yang paling sering hilang.',
@@ -240,7 +240,7 @@ export const lessons: LessonDraft[] = [
         'Bagian keempat itu yang menentukan apakah komponenmu akan dipakai atau disalin. Selalu ada satu kebutuhan yang tidak kamu duga, misalnya seseorang butuh `id` untuk menautkan, atau `data-testid` untuk pengujian, atau satu kelas tambahan untuk jarak. Tanpa jalan keluar, ia akan menyalin komponenmu dan mengubah salinannya, dan sejak itu ada dua kartu yang harus dirawat.',
       ),
       p(
-        'Perhatikan `judul` bertipe `ReactNode`, bukan `string`. Ini keputusan kecil yang berdampak besar. Dengan `string`, seseorang yang butuh judul berisi ikon atau lencana harus menyalin komponennya. Dengan `ReactNode`, ia cukup mengirim elemen. Biayanya nol, dan ia menutup satu alasan menyalin.',
+        'Perhatikan `judul` bertipe `ReactNode`, bukan `string`. Ini keputusan kecil yang berdampak besar. Dengan `string`, seseorang yang butuh judul berisi ikon atau badge harus menyalin komponennya. Dengan `ReactNode`, ia cukup mengirim elemen. Biayanya nol, dan ia menutup satu alasan menyalin.',
       ),
       p(
         'Penggabungan `className` di baris tengah juga bagian dari jalan keluar. Urutannya menentukan, yaitu kelas dari pemanggil ditaruh terakhir supaya ia bisa menimpa saat memang diinginkan. Sebaliknya `{...sisa}` ditaruh sebelum `className` supaya nilai yang kamu susun tidak tertimpa oleh `className` mentah dari `sisa`, dan itu jebakan yang sudah dibahas di bab sebelumnya.',
@@ -371,7 +371,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mengetik prop teks sebagai `string`',
             'Isinya kan teks',
-            'Yang butuh ikon atau lencana di dalamnya harus menyalin. `ReactNode` menutup itu tanpa biaya',
+            'Yang butuh ikon atau badge di dalamnya harus menyalin. `ReactNode` menutup itu tanpa biaya',
           ],
           [
             'Membungkus segalanya dengan `div`',
@@ -391,7 +391,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris kedua adalah pembeda antara pustaka komponen yang hidup dan yang mati. Komponen tanpa jalan keluar memaksa setiap kebutuhan baru melewati pemiliknya, dan pada tim yang sibuk itu berarti orang memilih menyalin. Meneruskan atribut elemen dengan `ComponentPropsWithoutRef` dan menggabungkan `className` adalah dua baris yang menutup sebagian besar alasan menyalin.',
+        'Baris kedua adalah pembeda antara library komponen yang hidup dan yang mati. Komponen tanpa jalan keluar memaksa setiap kebutuhan baru melewati pemiliknya, dan pada tim yang sibuk itu berarti orang memilih menyalin. Meneruskan atribut elemen dengan `ComponentPropsWithoutRef` dan menggabungkan `className` adalah dua baris yang menutup sebagian besar alasan menyalin.',
       ),
       callout(
         'info',
@@ -471,7 +471,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'loading state',
           meaning:
-            'Keadaan tombol saat aksinya sedang berjalan. Dua kewajibannya sering terlupakan: **nonaktifkan tombolnya** agar tidak terkirim dua kali, dan **umumkan perubahannya** lewat `aria-busy` atau teks — karena pemutar berputar tidak berarti apa-apa bagi pembaca layar.',
+            'Keadaan tombol saat aksinya sedang berjalan. Dua kewajibannya sering terlupakan: **nonaktifkan tombolnya** agar tidak terkirim dua kali, dan **umumkan perubahannya** lewat `aria-busy` atau teks — karena spinner tidak berarti apa-apa bagi pembaca layar.',
         },
         {
           term: 'asChild',
@@ -626,7 +626,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Tombol Simpan pada formulir panjang harus mati selama permintaan berjalan, menampilkan indikator, tetap bisa difokus keyboard, dan mengumumkan perubahannya ke pembaca layar. Versi pertama memakai `div` dengan penangan klik supaya tampilannya bebas diatur. Pengguna keyboard melaporkan tombolnya tidak bisa ditekan sama sekali, dan pengguna pembaca layar tidak mendengar apa pun saat menekannya.',
+        'Tombol Simpan pada formulir panjang harus mati selama permintaan berjalan, menampilkan indikator, tetap bisa difokus keyboard, dan mengumumkan perubahannya ke pembaca layar. Versi pertama memakai `div` dengan handler klik supaya tampilannya bebas diatur. Pengguna keyboard melaporkan tombolnya tidak bisa ditekan sama sekali, dan pengguna pembaca layar tidak mendengar apa pun saat menekannya.',
       ),
       p('Berikut buktinya, diukur di Chromium sungguhan.'),
       code(
@@ -640,7 +640,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Elemen `div` tidak bisa difokus, dan Enter tidak memicu apa pun.' },
       ),
       p(
-        'Nilai `tabIndex` bernilai minus satu berarti elemen itu tidak ikut dalam urutan Tab, dan pemanggilan `focus()` pun tidak berhasil. Akibatnya pengguna yang tidak memakai mouse tidak punya cara mencapai tombol itu. Membangunnya kembali menuntut `tabIndex={0}`, penangan `onKeyDown` untuk Enter dan spasi, `role="button"`, dan penanganan keadaan mati. Elemen `button` memberi keempatnya gratis.',
+        'Nilai `tabIndex` bernilai minus satu berarti elemen itu tidak ikut dalam urutan Tab, dan pemanggilan `focus()` pun tidak berhasil. Akibatnya pengguna yang tidak memakai mouse tidak punya cara mencapai tombol itu. Membangunnya kembali menuntut `tabIndex={0}`, handler `onKeyDown` untuk Enter dan spasi, `role="button"`, dan penanganan keadaan mati. Elemen `button` memberi keempatnya gratis.',
       ),
       code(
         'tsx',
@@ -1271,7 +1271,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir menghasilkan pengalaman yang membingungkan bagi pengguna pembaca layar, yaitu mereka mendengar pesan error untuk kolom yang tampak baik-baik saja. Cara menyediakan ruang tanpa menyembunyikan teks adalah memberi tinggi minimum pada wadah pesannya, sehingga tata letak tetap stabil dan pesannya benar-benar tidak ada saat tidak diperlukan.',
+        'Baris terakhir menghasilkan pengalaman yang membingungkan bagi pengguna pembaca layar, yaitu mereka mendengar pesan error untuk kolom yang tampak baik-baik saja. Cara menyediakan ruang tanpa menyembunyikan teks adalah memberi tinggi minimum pada container pesannya, sehingga tata letak tetap stabil dan pesannya benar-benar tidak ada saat tidak diperlukan.',
       ),
       callout(
         'tip',
@@ -1515,7 +1515,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Skeleton diberi `aria-hidden` supaya tidak dibacakan sebagai konten kosong; wadahnya yang memakai `aria-busy` dan `aria-live` untuk mengumumkan perubahan.',
+        'Skeleton diberi `aria-hidden` supaya tidak dibacakan sebagai konten kosong; container-nya yang memakai `aria-busy` dan `aria-live` untuk mengumumkan perubahan.',
       ),
 
       h2('Kapan skeleton bukan jawabannya'),
@@ -1550,7 +1550,7 @@ export const lessons: LessonDraft[] = [
           );
         }
 
-        // Wadahnya yang mengumumkan keadaannya, bukan tiap skeleton.
+        // Container-nya yang mengumumkan keadaannya, bukan tiap skeleton.
         export function DaftarProduk({ keadaan }: { keadaan: Keadaan<Produk[]> }) {
           if (keadaan.status === 'memuat') {
             return (
@@ -1565,7 +1565,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/produk/KartuSkeleton.tsx' },
       ),
       p(
-        'Atribut `aria-hidden` pada tiap skeleton dan `role="status"` pada wadahnya adalah pembagian yang penting. Tanpa `aria-hidden`, pembaca layar akan mengumumkan dua belas kotak kosong yang tidak berarti apa-apa. Dengan `role="status"` dan `aria-label` di wadahnya, ia mengumumkan satu kalimat yang berguna, yaitu sedang memuat produk. Satu pengumuman, bukan dua belas.',
+        'Atribut `aria-hidden` pada tiap skeleton dan `role="status"` pada container-nya adalah pembagian yang penting. Tanpa `aria-hidden`, pembaca layar akan mengumumkan dua belas kotak kosong yang tidak berarti apa-apa. Dengan `role="status"` dan `aria-label` di container-nya, ia mengumumkan satu kalimat yang berguna, yaitu sedang memuat produk. Satu pengumuman, bukan dua belas.',
       ),
       p(
         'Pemakaian `key={i}` di sini adalah salah satu dari sedikit kasus di mana indeks memang tepat. Daftar skeleton tidak pernah diurutkan, tidak pernah disaring, tidak pernah dihapus di tengah, dan tidak ada satu pun elemen di dalamnya yang menyimpan keadaan. Ketiga syarat dari Sub-bab 2.6 terpenuhi sekaligus, dan tidak ada id yang bisa dipakai sebab datanya memang belum ada.',
@@ -1633,7 +1633,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Skeleton ikut dibacakan sebagai isi yang berarti.' },
       ),
       p(
-        'Tidak ada error, dan pengalamannya sangat mengganggu bagi pengguna pembaca layar. Yang mereka dengar adalah deretan elemen kosong tanpa penjelasan apa pun. Sembunyikan seluruh skeleton dari accessibility tree dengan `aria-hidden`, lalu sediakan satu pengumuman di wadahnya yang menjelaskan apa yang sedang terjadi.',
+        'Tidak ada error, dan pengalamannya sangat mengganggu bagi pengguna pembaca layar. Yang mereka dengar adalah deretan elemen kosong tanpa penjelasan apa pun. Sembunyikan seluruh skeleton dari accessibility tree dengan `aria-hidden`, lalu sediakan satu pengumuman di container-nya yang menjelaskan apa yang sedang terjadi.',
       ),
       code(
         'text',
@@ -1671,7 +1671,7 @@ export const lessons: LessonDraft[] = [
           [
             'Pembaca layar mengumumkan belasan elemen kosong',
             'Skeleton tidak disembunyikan dari accessibility tree',
-            'Beri `aria-hidden`, dan satu `role="status"` di wadahnya',
+            'Beri `aria-hidden`, dan satu `role="status"` di container-nya',
           ],
           [
             'Layar berkedip pada pemuatan cepat',
@@ -1716,7 +1716,7 @@ export const lessons: LessonDraft[] = [
           [
             'Membiarkan skeleton dibacakan pembaca layar',
             'Ia kan bagian dari halaman',
-            'Isinya tidak berarti apa-apa. Sembunyikan dengan `aria-hidden`, dan umumkan sekali di wadahnya',
+            'Isinya tidak berarti apa-apa. Sembunyikan dengan `aria-hidden`, dan umumkan sekali di container-nya',
           ],
           [
             'Menganimasikan `background-position` pada puluhan elemen',
@@ -1744,7 +1744,7 @@ export const lessons: LessonDraft[] = [
         'Card memakai composition; props yang meledak adalah tandanya salah rancang.',
         'Kartu yang bisa diklik: satu `<a>` asli + overlay `after:inset-0`.',
         'Skeleton wajib memesan tinggi yang menyamai hasil akhirnya.',
-        'Skeleton `aria-hidden`; wadahnya yang memakai `aria-busy`.',
+        'Skeleton `aria-hidden`; container-nya yang memakai `aria-busy`.',
         'Jangan pakai skeleton untuk operasi yang hampir selalu instan.',
       ),
       references(
@@ -2071,10 +2071,10 @@ export const lessons: LessonDraft[] = [
         'Perbedaan `showModal` dan `show` menentukan segalanya. Hanya `showModal` yang menjebak fokus, menampilkan latar gelap, dan membuat isi di belakangnya tidak bisa disentuh. Method `show` menampilkan dialog tanpa satu pun dari ketiganya, dan memakainya berarti membangun ulang seluruh perilaku itu sendiri. Kalau dialogmu terasa tidak menjebak fokus, hal pertama yang diperiksa adalah method mana yang dipanggil.',
       ),
       p(
-        'Penangan `onCancel` menutup laporan kedua. Browser sudah menutup dialog saat Escape ditekan, dan tanpa penangan itu state React tetap menganggapnya terbuka sehingga dialognya tidak bisa dibuka lagi. Memanggil `preventDefault` lalu menutup lewat state membuat satu jalur penutupan yang konsisten, dan `onClose` menangkap seluruh cara penutupan lainnya.',
+        'Handler `onCancel` menutup laporan kedua. Browser sudah menutup dialog saat Escape ditekan, dan tanpa handler itu state React tetap menganggapnya terbuka sehingga dialognya tidak bisa dibuka lagi. Memanggil `preventDefault` lalu menutup lewat state membuat satu jalur penutupan yang konsisten, dan `onClose` menangkap seluruh cara penutupan lainnya.',
       ),
       p(
-        'Penangan klik pada area gelap memakai perbandingan `e.target === ref.current`, dan itu bekerja karena latar gelapnya secara teknis adalah bagian dari elemen dialog itu sendiri. Klik di dalam isi dialog menghasilkan target berupa elemen di dalamnya, sehingga perbandingannya salah dan dialognya tidak ikut tertutup. Ini pola yang lebih sederhana daripada memakai `contains`, dan hanya berlaku untuk elemen `dialog`.',
+        'Handler klik pada area gelap memakai perbandingan `e.target === ref.current`, dan itu bekerja karena latar gelapnya secara teknis adalah bagian dari elemen dialog itu sendiri. Klik di dalam isi dialog menghasilkan target berupa elemen di dalamnya, sehingga perbandingannya salah dan dialognya tidak ikut tertutup. Ini pola yang lebih sederhana daripada memakai `contains`, dan hanya berlaku untuk elemen `dialog`.',
       ),
       callout(
         'info',
@@ -2108,7 +2108,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Browser menutup dialog, dan state React masih menganggapnya terbuka.' },
       ),
       p(
-        'Karena `terbuka` di state masih bernilai benar, efeknya menyimpulkan tidak ada yang perlu diubah dan `showModal` tidak dipanggil lagi. Dialognya seolah rusak. Penangan `onCancel` dan `onClose` menyinkronkan state dengan kenyataan, dan tanpa keduanya seluruh penutupan yang dilakukan browser akan membuat state menyimpang.',
+        'Karena `terbuka` di state masih bernilai benar, efeknya menyimpulkan tidak ada yang perlu diubah dan `showModal` tidak dipanggil lagi. Dialognya seolah rusak. Handler `onCancel` dan `onClose` menyinkronkan state dengan kenyataan, dan tanpa keduanya seluruh penutupan yang dilakukan browser akan membuat state menyimpang.',
       ),
       code(
         'text',
@@ -2189,7 +2189,7 @@ export const lessons: LessonDraft[] = [
             'Tidak menjebak fokus dan tidak menampilkan latar gelap. Seluruh keunggulan elemen `dialog` hilang',
           ],
           [
-            'Melupakan penangan `onClose`',
+            'Melupakan handler `onClose`',
             'State sudah diatur tombol tutup',
             'Escape dan penutupan lain dari browser membuat state menyimpang, dan dialog tidak bisa dibuka lagi',
           ],
@@ -2297,7 +2297,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'role="tablist"',
           meaning:
-            'Trio peran yang wajib lengkap: `tablist` untuk wadahnya, `tab` untuk tiap tombol, `tabpanel` untuk isinya. Ketiganya diikat `aria-controls` dan `aria-labelledby` sehingga pembaca layar tahu tab mana mengendalikan panel mana.',
+            'Trio peran yang wajib lengkap: `tablist` untuk container-nya, `tab` untuk tiap tombol, `tabpanel` untuk isinya. Ketiganya diikat `aria-controls` dan `aria-labelledby` sehingga pembaca layar tahu tab mana mengendalikan panel mana.',
         },
         {
           term: 'aria-selected',
@@ -2352,7 +2352,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Tipe `Ctx` menyimpan tiga hal, dan yang ketiga paling mudah terlewat gunanya. `aktif` dan `setAktif` adalah state yang dibagikan seperti biasa, tapi `baseId` ada untuk **menghubungkan tab dengan panelnya** lewat `aria-controls` dan `aria-labelledby`. Karena satu halaman bisa memuat beberapa `Tabs`, id-nya harus unik per instance — itulah kenapa `useId` diimpor di baris pertama. Fungsi `useTabs()` di bawahnya menerapkan pola hook pembungkus yang sudah berulang di bab ini, dan `createContext<Ctx | null>(null)` dengan nilai awal `null` adalah pasangannya: nilai awal itu sengaja dibuat mustahil agar pemakaian di luar `<Tabs>` bisa dikenali dan dilaporkan dengan kalimat yang menyebutkan masalahnya.',
+        'Tipe `Ctx` menyimpan tiga hal, dan yang ketiga paling mudah terlewat gunanya. `aktif` dan `setAktif` adalah state yang dibagikan seperti biasa, tapi `baseId` ada untuk **menghubungkan tab dengan panelnya** lewat `aria-controls` dan `aria-labelledby`. Karena satu halaman bisa memuat beberapa `Tabs`, id-nya harus unik per instance — itulah kenapa `useId` diimpor di baris pertama. Fungsi `useTabs()` di bawahnya menerapkan pola hook wrapper yang sudah berulang di bab ini, dan `createContext<Ctx | null>(null)` dengan nilai awal `null` adalah pasangannya: nilai awal itu sengaja dibuat mustahil agar pemakaian di luar `<Tabs>` bisa dikenali dan dilaporkan dengan kalimat yang menyebutkan masalahnya.',
       ),
       callout(
         'tip',
@@ -2650,7 +2650,7 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Panah kiri dan kanan tidak bekerja',
-            'Peran ARIA dipasang tanpa penangan keyboard',
+            'Peran ARIA dipasang tanpa handler keyboard',
             'Tambahkan `onKeyDown` dengan pola roving tabindex',
           ],
           [
@@ -2684,7 +2684,7 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Memasang `role="tab"` tanpa penangan panah',
+            'Memasang `role="tab"` tanpa handler panah',
             'Perannya sudah benar',
             'Peran adalah janji tentang perilaku. Pengguna yang mendengar tab akan mencoba panah dan terjebak',
           ],
@@ -2956,7 +2956,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Halaman bantuan berisi dua puluh pertanyaan yang sering diajukan, masing-masing bisa dibuka untuk melihat jawabannya. Versi pertama dibangun dari `div` dengan penangan klik dan state terbuka. Setelah dipasang, muncul tiga masalah. Pencarian bawaan browser dengan Ctrl+F tidak menemukan teks di dalam jawaban yang tertutup. Pengguna keyboard tidak bisa membukanya. Dan mencetak halaman hanya menghasilkan daftar pertanyaan tanpa satu pun jawaban.',
+        'Halaman bantuan berisi dua puluh pertanyaan yang sering diajukan, masing-masing bisa dibuka untuk melihat jawabannya. Versi pertama dibangun dari `div` dengan handler klik dan state terbuka. Setelah dipasang, muncul tiga masalah. Pencarian bawaan browser dengan Ctrl+F tidak menemukan teks di dalam jawaban yang tertutup. Pengguna keyboard tidak bisa membukanya. Dan mencetak halaman hanya menghasilkan daftar pertanyaan tanpa satu pun jawaban.',
       ),
       p(
         'Ketiganya diselesaikan elemen `details` yang sudah disediakan HTML, dan berikut buktinya di Chromium sungguhan.',
@@ -3025,12 +3025,12 @@ export const lessons: LessonDraft[] = [
         'Versi kedua dipakai hanya kalau aturan satu terbuka memang diperlukan. Perhatikan `onToggle` dipicu **setelah** browser mengubah keadaannya, bukan sebelum, sehingga ia berbeda dari `onChange` pada kolom formulir. Membaca `e.currentTarget.open` memberi keadaan yang baru, dan menyetel state berdasarkan itu menjaga keduanya tetap sinkron.',
       ),
       p(
-        'Perlu diketahui elemen `summary` sudah bisa difokus dan sudah menanggapi Enter serta spasi secara bawaan. Menambahkan `tabIndex` atau penangan keyboard sendiri padanya justru bisa merusak perilaku bawaannya. Ini pola yang berulang di seluruh bab ini, yaitu elemen bawaan memberi banyak hal gratis, dan menambahinya sering menghilangkan sebagian.',
+        'Perlu diketahui elemen `summary` sudah bisa difokus dan sudah menanggapi Enter serta spasi secara bawaan. Menambahkan `tabIndex` atau handler keyboard sendiri padanya justru bisa merusak perilaku bawaannya. Ini pola yang berulang di seluruh bab ini, yaitu elemen bawaan memberi banyak hal gratis, dan menambahinya sering menghilangkan sebagian.',
       ),
       callout(
         'warning',
         'Menganimasikan `details` butuh pertimbangan tambahan',
-        'Browser tidak menganimasikan buka dan tutup `details` secara bawaan, dan menganimasikan `height` memicu perhitungan tata letak tiap bingkai seperti diukur di Bab 4 Frontend Basic. Properti CSS `interpolate-size` dan `content-visibility` mulai menyediakan jalan yang lebih baik, dan dukungannya masih berbeda antar-browser. Periksa dukungannya sebelum mengandalkannya.',
+        'Browser tidak menganimasikan buka dan tutup `details` secara bawaan, dan menganimasikan `height` memicu perhitungan tata letak tiap frame seperti diukur di Bab 4 Frontend Basic. Properti CSS `interpolate-size` dan `content-visibility` mulai menyediakan jalan yang lebih baik, dan dukungannya masih berbeda antar-browser. Periksa dukungannya sebelum mengandalkannya.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -3071,13 +3071,13 @@ export const lessons: LessonDraft[] = [
         `
         <summary tabIndex={0} onKeyDown={tanganiEnter}>{pertanyaan}</summary>
 
-        // Enter memicu penangan DAN perilaku bawaan.
+        // Enter memicu handler DAN perilaku bawaan.
         // Akordeon terbuka lalu langsung tertutup lagi.
         `,
         { caption: 'Perilaku bawaan ditambahi, bukan digantikan.' },
       ),
       p(
-        'Elemen `summary` sudah menanggapi Enter dan spasi, sehingga menambahkan penangan sendiri menghasilkan dua reaksi untuk satu penekanan. Gejalanya berupa akordeon yang berkedip terbuka lalu tertutup. Aturan yang bisa dipegang, jangan menambahkan perilaku keyboard pada elemen yang sudah punya, dan periksa dulu apa yang sudah disediakan sebelum menambah apa pun.',
+        'Elemen `summary` sudah menanggapi Enter dan spasi, sehingga menambahkan handler sendiri menghasilkan dua reaksi untuk satu penekanan. Gejalanya berupa akordeon yang berkedip terbuka lalu tertutup. Aturan yang bisa dipegang, jangan menambahkan perilaku keyboard pada elemen yang sudah punya, dan periksa dulu apa yang sudah disediakan sebelum menambah apa pun.',
       ),
       code(
         'text',
@@ -3107,8 +3107,8 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Terbuka lalu langsung tertutup saat Enter',
-            'Penangan keyboard ditambahkan pada `summary`',
-            'Hapus penanganmu, sebab perilakunya sudah bawaan',
+            'Handler keyboard ditambahkan pada `summary`',
+            'Hapus handler-mu, sebab perilakunya sudah bawaan',
           ],
           [
             'Halaman lambat menjadi interaktif',
@@ -3117,7 +3117,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Pengguna keyboard tidak bisa membuka',
-            'Dibangun dari `div` tanpa `tabIndex` dan penangan',
+            'Dibangun dari `div` tanpa `tabIndex` dan handler',
             'Pakai `details` dan `summary`',
           ],
         ],
@@ -3141,7 +3141,7 @@ export const lessons: LessonDraft[] = [
             'Browser sudah mengurusnya. Menambah state berarti menambah tempat yang bisa tidak sinkron tanpa manfaat apa pun',
           ],
           [
-            'Menambahkan `tabIndex` dan penangan keyboard pada `summary`',
+            'Menambahkan `tabIndex` dan handler keyboard pada `summary`',
             'Supaya bisa dipakai keyboard',
             'Ia sudah bisa. Menambahinya menghasilkan reaksi ganda',
           ],
@@ -3158,7 +3158,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menganimasikan tinggi tanpa memikirkan biayanya',
             'Supaya terasa halus',
-            'Menganimasikan `height` memicu perhitungan tata letak tiap bingkai. Untuk dua puluh butir sekaligus ini terasa',
+            'Menganimasikan `height` memicu perhitungan tata letak tiap frame. Untuk dua puluh butir sekaligus ini terasa',
           ],
         ],
       ),
@@ -3354,12 +3354,12 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Ada **dua tingkat pengumuman** di sini, dan keduanya perlu. Wadah luar memakai `aria-live="polite"` dan, sesuai komentarnya, harus sudah ada di DOM sejak awal meski daftarnya kosong, sebab pembaca layar hanya memantau wilayah yang sudah ia kenali. Tiap toast lalu diberi `role` sendiri sesuai nadanya, yaitu `status` untuk kabar biasa yang boleh menunggu dan `alert` untuk kegagalan yang **menyela** pembacaan berjalan. Perbedaan itu penting karena menyela pengguna untuk pesan "Tersimpan" sama menganggunya seperti tidak mengumumkan kegagalan sama sekali. `aria-atomic="false"` melengkapinya, sebab hanya toast yang baru muncul yang dibacakan, bukan seluruh isi wadah diulang dari awal. Perhatikan juga tombol tutupnya memakai ikon ber-`aria-hidden` berpasangan dengan `<span className="sr-only">`, karena ikon tidak punya nama yang bisa dibacakan, jadi namanya disediakan teks tersembunyi.',
+        'Ada **dua tingkat pengumuman** di sini, dan keduanya perlu. Container luar memakai `aria-live="polite"` dan, sesuai komentarnya, harus sudah ada di DOM sejak awal meski daftarnya kosong, sebab pembaca layar hanya memantau wilayah yang sudah ia kenali. Tiap toast lalu diberi `role` sendiri sesuai nadanya, yaitu `status` untuk kabar biasa yang boleh menunggu dan `alert` untuk kegagalan yang **menyela** pembacaan berjalan. Perbedaan itu penting karena menyela pengguna untuk pesan "Tersimpan" sama menganggunya seperti tidak mengumumkan kegagalan sama sekali. `aria-atomic="false"` melengkapinya, sebab hanya toast yang baru muncul yang dibacakan, bukan seluruh isi container diulang dari awal. Perhatikan juga tombol tutupnya memakai ikon ber-`aria-hidden` berpasangan dengan `<span className="sr-only">`, karena ikon tidak punya nama yang bisa dibacakan, jadi namanya disediakan teks tersembunyi.',
       ),
       callout(
         'danger',
         'Wilayah live harus ada di DOM sebelum isinya muncul',
-        'Kalau `aria-live` baru ditambahkan bersamaan dengan pesannya, sebagian screen reader **tidak mengumumkannya sama sekali** — mereka hanya memantau wilayah yang sudah ada. Render wadahnya sejak awal, meski kosong.',
+        'Kalau `aria-live` baru ditambahkan bersamaan dengan pesannya, sebagian screen reader **tidak mengumumkannya sama sekali** — mereka hanya memantau wilayah yang sudah ada. Render container-nya sejak awal, meski kosong.',
       ),
 
       h2('Durasi dan kapan tidak boleh hilang'),
@@ -3445,7 +3445,7 @@ export const lessons: LessonDraft[] = [
       code(
         'tsx',
         `
-        // Wadahnya dipasang SEKALI di akar aplikasi, dan tidak pernah dilepas.
+        // Container-nya dipasang SEKALI di akar aplikasi, dan tidak pernah dilepas.
         // Wilayah live harus SUDAH ADA di DOM sebelum isinya berubah,
         // kalau tidak, pembaca layar tidak mengumumkan apa pun.
         export function WadahToast({ daftar, onTutup }: WadahProps) {
@@ -3480,10 +3480,10 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/ui/WadahToast.tsx' },
       ),
       p(
-        'Dua wadah terpisah adalah bagian yang paling sering keliru. Nilai `aria-live` tidak bisa diubah setelah wilayahnya dibuat dan diharapkan langsung berlaku, sehingga satu wadah yang nilainya berganti-ganti tidak bekerja dengan andal. Memisahkan sejak awal membuat pesan biasa menunggu giliran, sedangkan error memotong bacaan yang sedang berlangsung.',
+        'Dua container terpisah adalah bagian yang paling sering keliru. Nilai `aria-live` tidak bisa diubah setelah wilayahnya dibuat dan diharapkan langsung berlaku, sehingga satu container yang nilainya berganti-ganti tidak bekerja dengan andal. Memisahkan sejak awal membuat pesan biasa menunggu giliran, sedangkan error memotong bacaan yang sedang berlangsung.',
       ),
       p(
-        'Kalimat bahwa wadahnya harus sudah ada di DOM sebelum isinya berubah itu bukan detail kecil. Kalau kamu merender wadah `aria-live` **bersamaan** dengan pesan pertamanya, sebagian pembaca layar tidak mengumumkan apa pun sebab wilayah itu baru saja lahir. Pasang wadah kosongnya di akar aplikasi sejak awal, lalu isinya yang berubah.',
+        'Kalimat bahwa container-nya harus sudah ada di DOM sebelum isinya berubah itu bukan detail kecil. Kalau kamu merender container `aria-live` **bersamaan** dengan pesan pertamanya, sebagian pembaca layar tidak mengumumkan apa pun sebab wilayah itu baru saja lahir. Pasang container kosongnya di akar aplikasi sejak awal, lalu isinya yang berubah.',
       ),
       code(
         'tsx',
@@ -3531,7 +3531,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/ui/Toast.tsx' },
       ),
       p(
-        'Penangan `onMouseEnter` dan `onFocus` yang menghentikan hitung mundur menutup masalah yang sangat nyata. Pengguna yang sedang membaca pemberitahuan panjang atau sedang mengarahkan kursor ke tombol di dalamnya akan kehilangan keduanya kalau waktunya habis. Ini termasuk kriteria WCAG tentang isi yang bergerak, yaitu pengguna harus bisa menghentikan atau memperpanjangnya.',
+        'Handler `onMouseEnter` dan `onFocus` yang menghentikan hitung mundur menutup masalah yang sangat nyata. Pengguna yang sedang membaca pemberitahuan panjang atau sedang mengarahkan kursor ke tombol di dalamnya akan kehilangan keduanya kalau waktunya habis. Ini termasuk kriteria WCAG tentang isi yang bergerak, yaitu pengguna harus bisa menghentikan atau memperpanjangnya.',
       ),
       p(
         'Tombol tutup diberi `aria-label` karena isinya hanya tanda silang, dan itu bukan teks yang berarti bagi pembaca layar. Ini bentuk yang sama dengan tombol ikon di sub-bab tombol, dan ia muncul lagi di sini karena tombol tutup adalah salah satu tombol ikon yang paling sering dipakai sekaligus paling sering lupa diberi nama.',
@@ -3551,13 +3551,13 @@ export const lessons: LessonDraft[] = [
         `
         {toast ? <div role="status">{toast.pesan}</div> : null}
 
-        // Wadah dan isinya muncul BERSAMAAN.
+        // Container dan isinya muncul BERSAMAAN.
         // Sebagian pembaca layar tidak mengumumkan apa pun.
         `,
         { caption: 'Wilayah live baru lahir bersama isinya.' },
       ),
       p(
-        'Pembaca layar mengamati perubahan **di dalam** wilayah live yang sudah ada. Kalau wilayahnya sendiri yang baru muncul, tidak ada perubahan yang teramati. Perbaikannya merender wadah kosongnya sejak awal di akar aplikasi, lalu hanya isinya yang berubah. Ini kesalahan yang tidak terlihat sama sekali secara visual, sebab kotaknya tetap muncul di layar.',
+        'Pembaca layar mengamati perubahan **di dalam** wilayah live yang sudah ada. Kalau wilayahnya sendiri yang baru muncul, tidak ada perubahan yang teramati. Perbaikannya merender container kosongnya sejak awal di akar aplikasi, lalu hanya isinya yang berubah. Ini kesalahan yang tidak terlihat sama sekali secara visual, sebab kotaknya tetap muncul di layar.',
       ),
       code(
         'text',
@@ -3604,7 +3604,7 @@ export const lessons: LessonDraft[] = [
           [
             'Pembaca layar tidak mengumumkan apa pun',
             'Wilayah live lahir bersama isinya',
-            'Render wadah kosongnya sejak awal di akar aplikasi',
+            'Render container kosongnya sejak awal di akar aplikasi',
           ],
           [
             'Bacaan pengguna terpotong untuk pesan biasa',
@@ -3637,9 +3637,9 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Merender wadah `aria-live` hanya saat ada pesan',
+            'Merender container `aria-live` hanya saat ada pesan',
             'Tidak perlu elemen kosong di DOM',
-            'Pembaca layar tidak mengumumkan apa pun sebab wilayahnya baru lahir. Render wadah kosongnya sejak awal',
+            'Pembaca layar tidak mengumumkan apa pun sebab wilayahnya baru lahir. Render container kosongnya sejak awal',
           ],
           [
             'Memakai `role="alert"` untuk semua pemberitahuan',
@@ -3680,7 +3680,7 @@ export const lessons: LessonDraft[] = [
       h2('Rangkuman'),
       ul(
         '`role="alert"` untuk kegagalan (menyela), `role="status"` untuk sisanya.',
-        'Wadah `aria-live` harus ada di DOM sejak awal, meski kosong.',
+        'Container `aria-live` harus ada di DOM sejak awal, meski kosong.',
         'Pesan yang membawa informasi penting tidak boleh hilang sendiri.',
         'Jeda timer saat hover dan fokus.',
         'Batasi jumlah yang tampil bersamaan.',
@@ -3690,7 +3690,7 @@ export const lessons: LessonDraft[] = [
           label: 'ARIA live regions',
           href: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions',
           source: 'MDN',
-          note: 'Perbedaan `polite` dan `assertive`, dan kenapa wadahnya harus ada di DOM sejak awal.',
+          note: 'Perbedaan `polite` dan `assertive`, dan kenapa container-nya harus ada di DOM sejak awal.',
         },
         {
           label: 'role="status"',
@@ -3764,7 +3764,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'responsif untuk tabel',
           meaning:
-            'Tabel tidak bisa dibuat responsif dengan cara biasa. Dua pendekatan yang sah: **gulir mendatar** di dalam wadahnya sendiri (dengan `tabIndex={0}` agar bisa digulir keyboard), atau **berubah bentuk menjadi daftar kartu** di layar kecil.',
+            'Tabel tidak bisa dibuat responsif dengan cara biasa. Dua pendekatan yang sah: **gulir mendatar** di dalam container-nya sendiri (dengan `tabIndex={0}` agar bisa digulir keyboard), atau **berubah bentuk menjadi daftar kartu** di layar kecil.',
         },
       ),
 
@@ -3943,7 +3943,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Di layar kecil'),
       ul(
-        '**Scroll horizontal di dalam wadahnya** (`scroll-x` + `min-w-*`) — jangan biarkan halaman ikut bergeser.',
+        '**Scroll horizontal di dalam container-nya** (`scroll-x` + `min-w-*`) — jangan biarkan halaman ikut bergeser.',
         'Atau ubah jadi daftar kartu di bawah `md:` — tiap baris jadi satu kartu dengan label kolom di dalamnya.',
         'Jangan menyembunyikan kolom penting tanpa cara melihatnya kembali.',
       ),
@@ -3961,7 +3961,7 @@ export const lessons: LessonDraft[] = [
         `
         export function TabelPesanan({ data, urut, onUrut }: Props) {
           return (
-            // Pembungkus yang bisa digulir, dan bisa difokus keyboard.
+            // Wrapper yang bisa digulir, dan bisa difokus keyboard.
             <div className="tabel-gulir" tabIndex={0} role="region" aria-label="Tabel pesanan">
               <table>
                 <caption className="sr-only">
@@ -4027,7 +4027,7 @@ export const lessons: LessonDraft[] = [
         'Elemen `th` dengan `scope="row"` pada nomor pesanan sering dilewatkan padahal sangat berpengaruh. Ia menandai kolom mana yang menjadi penanda tiap baris, sehingga pembaca layar bisa mengumumkan konteks saat pengguna berpindah sel. Tanpa itu, pengguna mendengar deretan angka tanpa tahu angka itu milik pesanan yang mana.',
       ),
       p(
-        'Pembungkus yang bisa digulir diberi `tabIndex={0}` supaya pengguna keyboard bisa menggulirnya, dan itu menutup laporan keempat. Elemen yang bisa digulir tapi tidak punya isi yang bisa difokus tidak bisa digulir dengan panah keyboard. Atribut `role="region"` beserta namanya membuatnya juga muncul sebagai tempat yang bisa dituju pengguna pembaca layar.',
+        'Wrapper yang bisa digulir diberi `tabIndex={0}` supaya pengguna keyboard bisa menggulirnya, dan itu menutup laporan keempat. Elemen yang bisa digulir tapi tidak punya isi yang bisa difokus tidak bisa digulir dengan panah keyboard. Atribut `role="region"` beserta namanya membuatnya juga muncul sebagai tempat yang bisa dituju pengguna pembaca layar.',
       ),
       code(
         'tsx',
@@ -4047,7 +4047,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Ukur dulu di tab Performance sebelum memilih jalan keluarnya.' },
       ),
       p(
-        'Kalimat terakhir itu yang paling sering keliru. Orang menaburkan pembungkus pengoptimalan ke komponen baris lalu heran halamannya tetap lambat. Biaya membuat lima belas ribu elemen DOM tidak berkurang sedikit pun oleh pengoptimalan render. Yang menolong hanya mengurangi jumlah elemennya, dan paginasi adalah cara termudah yang juga lebih enak dipakai.',
+        'Kalimat terakhir itu yang paling sering keliru. Orang menaburkan wrapper pengoptimalan ke komponen baris lalu heran halamannya tetap lambat. Biaya membuat lima belas ribu elemen DOM tidak berkurang sedikit pun oleh pengoptimalan render. Yang menolong hanya mengurangi jumlah elemennya, dan paginasi adalah cara termudah yang juga lebih enak dipakai.',
       ),
       p(
         'Laporan kedua, yaitu centang yang berpindah saat diurutkan, adalah bug `key` yang sudah dibahas di Sub-bab 2.6. Kalau `key` memakai indeks, mengurutkan mengubah posisi sehingga React menyimpulkan baris di posisi nol berubah isinya dan mempertahankan elemennya beserta keadaan centangnya. Memakai id pesanan menutupnya sepenuhnya.',
@@ -4055,7 +4055,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Jangan membangun tabel dari `div` dengan `role="table"`',
-        'Sebagian pustaka menyarankan itu supaya tata letaknya lebih bebas. Konsekuensinya, seluruh perilaku navigasi tabel di pembaca layar harus dibangun ulang lewat `role` yang lengkap dan hampir selalu ada yang terlewat. Elemen `table` sungguhan memberi navigasi antar-sel, pengumuman kepala kolom, dan hitungan baris secara bawaan.',
+        'Sebagian library menyarankan itu supaya tata letaknya lebih bebas. Konsekuensinya, seluruh perilaku navigasi tabel di pembaca layar harus dibangun ulang lewat `role` yang lengkap dan hampir selalu ada yang terlewat. Elemen `table` sungguhan memberi navigasi antar-sel, pengumuman kepala kolom, dan hitungan baris secara bawaan.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -4083,7 +4083,7 @@ export const lessons: LessonDraft[] = [
         // Pengguna keyboard tidak bisa mengurutkan.
         // Pembaca layar tidak tahu kolom ini bisa diklik.
         `,
-        { caption: 'Penangan klik dipasang pada `th`, bukan pada tombol di dalamnya.' },
+        { caption: 'Handler klik dipasang pada `th`, bukan pada tombol di dalamnya.' },
       ),
       p(
         'Elemen `th` bukan elemen interaktif, sehingga ia tidak bisa difokus dan tidak menanggapi Enter. Ini bentuk yang sama dengan memakai `div` sebagai tombol dari sub-bab tombol. Perbaikannya menaruh `button` di dalam `th`, dan itu juga yang membuat pembaca layar mengumumkannya sebagai tombol yang bisa ditekan.',
@@ -4106,14 +4106,14 @@ export const lessons: LessonDraft[] = [
         'text',
         `
         // Tabel lebih lebar dari layar ponsel.
-        // Pembungkusnya punya overflow-x: auto, tanpa tabIndex.
+        // Wrapper-nya punya overflow-x: auto, tanpa tabIndex.
 
         // Pengguna keyboard tidak bisa menggulirnya ke kanan.
         `,
         { caption: 'Area yang bisa digulir tidak bisa difokus.' },
       ),
       p(
-        'Browser hanya menggulir area yang sedang mendapat fokus atau yang berisi elemen terfokus. Kalau seluruh isi tabelmu berupa teks tanpa elemen yang bisa difokus, tidak ada cara mencapai area gulirnya dengan keyboard. Menambahkan `tabIndex={0}` pada pembungkusnya menyelesaikannya, dan menambahkan `role="region"` beserta nama membuatnya juga bisa dituju pengguna pembaca layar.',
+        'Browser hanya menggulir area yang sedang mendapat fokus atau yang berisi elemen terfokus. Kalau seluruh isi tabelmu berupa teks tanpa elemen yang bisa difokus, tidak ada cara mencapai area gulirnya dengan keyboard. Menambahkan `tabIndex={0}` pada wrapper-nya menyelesaikannya, dan menambahkan `role="region"` beserta nama membuatnya juga bisa dituju pengguna pembaca layar.',
       ),
       table(
         ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -4125,7 +4125,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Kolom tidak bisa diurutkan dengan keyboard',
-            'Penangan klik dipasang pada `th`',
+            'Handler klik dipasang pada `th`',
             'Taruh `button` di dalam `th`',
           ],
           [
@@ -4135,7 +4135,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Tabel terpotong dan tidak bisa digulir keyboard',
-            'Pembungkus gulir tidak bisa difokus',
+            'Wrapper gulir tidak bisa difokus',
             'Tambahkan `tabIndex={0}` dan `role="region"` beserta nama',
           ],
           [
@@ -4268,7 +4268,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'composition',
           meaning:
-            'Cara ketiga, dan biasanya yang paling ampuh: **oper komponennya, bukan bendera**. `withHeader` dan `headerTitle` digantikan `<Modal.Header>Judul</Modal.Header>`. Kebutuhan baru cukup ditulis sebagai isi, tanpa satu pun prop tambahan.',
+            'Cara ketiga, dan biasanya yang paling ampuh: **oper komponennya, bukan flag**. `withHeader` dan `headerTitle` digantikan `<Modal.Header>Judul</Modal.Header>`. Kebutuhan baru cukup ditulis sebagai isi, tanpa satu pun prop tambahan.',
         },
         {
           term: 'pecah jadi dua komponen',
@@ -4647,7 +4647,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris kelima layak diperhatikan supaya perbaikannya tidak berlebihan. Union hanya tepat untuk prop yang benar-benar **saling meniadakan**. Memaksa `bisaTutup` dan `penuh` menjadi satu union akan menghalangi kombinasi yang sah, yaitu peringatan yang bisa ditutup sekaligus selebar wadahnya. Ujinya sederhana, yaitu tanyakan apakah kedua nilai itu bisa benar bersamaan dan masuk akal.',
+        'Baris kelima layak diperhatikan supaya perbaikannya tidak berlebihan. Union hanya tepat untuk prop yang benar-benar **saling meniadakan**. Memaksa `bisaTutup` dan `penuh` menjadi satu union akan menghalangi kombinasi yang sah, yaitu peringatan yang bisa ditutup sekaligus selebar container-nya. Ujinya sederhana, yaitu tanyakan apakah kedua nilai itu bisa benar bersamaan dan masuk akal.',
       ),
       callout(
         'info',
@@ -4899,7 +4899,7 @@ export const lessons: LessonDraft[] = [
         'Tombol berikon punya `sr-only`; semua ikon `aria-hidden`',
         'Dialog: `Esc` menutup dan fokus kembali ke pemicu',
         'Tabs: panah kiri/kanan berpindah, hanya tab aktif yang bisa di-Tab',
-        'Toast: `role="alert"` untuk gagal, wadah `aria-live` ada sejak awal',
+        'Toast: `role="alert"` untuk gagal, container `aria-live` ada sejak awal',
         'Tabel memakai `<table>` asli dengan `scope` dan `<caption>`',
         'Halaman sandbox dibuat, dan tinggi kontrol benar-benar sejajar',
         'Seluruh set diuji dengan keyboard saja, tanpa menyentuh mouse',
@@ -4908,7 +4908,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Tim sepakat membuat pustaka komponen internal. Enam bulan kemudian ada empat komponen kartu, tiga tombol, dan dua kotak input, semuanya karena orang tidak menemukan yang sudah ada atau menemukannya lalu merasa tidak cocok. Pustaka itu tidak gagal karena komponennya kurang bagus, melainkan karena tidak ada yang menjawab tiga pertanyaan dasar sebelum orang mulai memakainya.',
+        'Tim sepakat membuat library komponen internal. Enam bulan kemudian ada empat komponen kartu, tiga tombol, dan dua kotak input, semuanya karena orang tidak menemukan yang sudah ada atau menemukannya lalu merasa tidak cocok. Library itu tidak gagal karena komponennya kurang bagus, melainkan karena tidak ada yang menjawab tiga pertanyaan dasar sebelum orang mulai memakainya.',
       ),
       table(
         ['Pertanyaan', 'Kalau tidak dijawab', 'Cara menjawabnya'],
@@ -4986,12 +4986,12 @@ export const lessons: LessonDraft[] = [
         'Tiga lapisan ini punya pembagian yang jelas. Token menyimpan nilai visual, primitif membungkus satu elemen, dan pola menggabungkan primitif untuk kebutuhan yang berulang. Lapisan pola sering dilewatkan, padahal ia yang mencegah sepuluh orang menyusun dialog konfirmasi dengan urutan tombol yang berbeda-beda. Pola dibuat **setelah** bentuk yang sama muncul tiga kali, bukan sebelum itu.',
       ),
       p(
-        'Perhatikan `DialogKonfirmasi` dibangun **di atas** `Dialog`, bukan menggantikannya. Yang butuh dialog dengan isi khusus tetap memakai `Dialog` langsung. Ini pola berlapis yang membuat pustaka tetap luwes, yaitu ada jalan pintas untuk kebutuhan yang umum dan ada jalan penuh untuk yang tidak umum. Pustaka yang hanya menyediakan jalan pintas akan disalin begitu ada kebutuhan di luar dugaan.',
+        'Perhatikan `DialogKonfirmasi` dibangun **di atas** `Dialog`, bukan menggantikannya. Yang butuh dialog dengan isi khusus tetap memakai `Dialog` langsung. Ini pola berlapis yang membuat library tetap luwes, yaitu ada jalan pintas untuk kebutuhan yang umum dan ada jalan penuh untuk yang tidak umum. Library yang hanya menyediakan jalan pintas akan disalin begitu ada kebutuhan di luar dugaan.',
       ),
       code(
         'text',
         `
-        File yang membuat pustaka komponen dipakai, bukan diabaikan:
+        File yang membuat library komponen dipakai, bukan diabaikan:
 
         src/ui/
           index.ts           <- satu titik impor, supaya mudah ditemukan
@@ -5015,13 +5015,13 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'warning',
-        'Pustaka komponen adalah kontrak, dan kontrak sulit diubah',
+        'Library komponen adalah kontrak, dan kontrak sulit diubah',
         'Begitu sebuah komponen dipakai di dua puluh tempat, mengubah nama prop berarti menyunting dua puluh file. Karena itu tahan diri membuat komponen bersama sampai ada dua pemakai nyata dengan kebutuhan yang benar-benar sama. Menyalin dua kali lalu menyatukan setelah perbedaannya terlihat hampir selalu menghasilkan bentuk yang lebih baik daripada merancangnya di depan.',
       ),
 
       h2('Saat error-nya muncul'),
       p(
-        'Kegagalan pustaka komponen jarang berupa pesan error. Yang muncul adalah tanda-tanda bahwa orang berhenti memakainya.',
+        'Kegagalan library komponen jarang berupa pesan error. Yang muncul adalah tanda-tanda bahwa orang berhenti memakainya.',
       ),
       code(
         'text',
@@ -5035,7 +5035,7 @@ export const lessons: LessonDraft[] = [
         # Empat belas tempat menyusun kartu sendiri.
         # Tiga tempat memakai komponen bersama.
         `,
-        { caption: 'Tanda paling jelas bahwa pustakanya tidak dipakai.' },
+        { caption: 'Tanda paling jelas bahwa library-nya tidak dipakai.' },
       ),
       p(
         'Perbandingan seperti ini bisa dijalankan kapan saja dan langsung memberi gambaran. Kalau jumlah tempat yang menyusun sendiri jauh lebih besar daripada yang memakai komponen bersama, ada satu dari tiga pertanyaan di awal yang belum terjawab. Yang paling sering adalah pertanyaan ketiga, yaitu tidak ada jalan keluar sehingga orang menyalin.',
@@ -5113,7 +5113,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Pustaka komponen gagal bukan karena teknisnya sulit melainkan karena keputusan yang diambil di awal, dan sebagian besar baris di bawah adalah keputusan itu.',
+        'Library komponen gagal bukan karena teknisnya sulit melainkan karena keputusan yang diambil di awal, dan sebagian besar baris di bawah adalah keputusan itu.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
@@ -5145,7 +5145,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Melarang orang menyusun komponennya sendiri',
-            'Supaya pustakanya dipakai',
+            'Supaya library-nya dipakai',
             'Larangan tanpa jalan keluar hanya memindahkan penyalinan ke tempat yang lebih tersembunyi. Sediakan jalannya, dan sediakan cara mengusulkan perubahan',
           ],
         ],

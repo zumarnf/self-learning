@@ -347,7 +347,7 @@ export const lessons: LessonDraft[] = [
         [
           ['Bentuk `written()` dan `Block`', '82 dari 116 (71%)', 'Ya, sangat'],
           ['Struktur direktori `content/`', 'Seluruh file kurikulum', 'Ya'],
-          ['Pustaka ikon yang dipakai', '16 file', 'Sedang'],
+          ['Library ikon yang dipakai', '16 file', 'Sedang'],
           ['Warna dan token desain', 'File gaya saja', 'Tidak'],
           ['Isi satu sub-bab', '1 file', 'Tidak'],
         ],
@@ -412,7 +412,7 @@ export const lessons: LessonDraft[] = [
         Biaya memperlakukan keputusan murah sebagai keputusan mahal:
 
           - rapat untuk memutuskan nama variabel
-          - dokumen untuk memilih pustaka yang dipakai satu file
+          - dokumen untuk memilih library yang dipakai satu file
           - abstraksi untuk sesuatu yang punya satu pemakai
 
         Uji yang cukup andal: hitung berapa file yang harus berubah
@@ -809,7 +809,7 @@ export const lessons: LessonDraft[] = [
           ],
           ['Batas modul dan arah ketergantungan', 'Setiap file yang menyeberanginya', 'Mahal'],
           ['Bentuk fungsi dengan fan-in tinggi', 'Diukur, 82 dari 116 file', 'Mahal'],
-          ['Pustaka pihak ketiga di satu lapisan', 'Lapisan itu saja', 'Sedang'],
+          ['Library pihak ketiga di satu lapisan', 'Lapisan itu saja', 'Sedang'],
           ['Isi satu fungsi', 'Fungsi itu', 'Murah'],
         ],
       ),
@@ -874,7 +874,7 @@ export const lessons: LessonDraft[] = [
 
           nama fungsi
           struktur satu file
-          pustaka yang dipakai di satu tempat
+          library yang dipakai di satu tempat
           bentuk satu komponen
 
         Untuk semuanya, mencoba lalu mengubah lebih murah daripada
@@ -1565,7 +1565,7 @@ export const lessons: LessonDraft[] = [
           [
             'Cohesion kebetulan',
             'Isinya tidak berhubungan sama sekali',
-            'File `utils.ts` berisi format tanggal, hitung pajak, dan pembungkus fetch',
+            'File `utils.ts` berisi format tanggal, hitung pajak, dan wrapper fetch',
             'Paling tidak sehat',
           ],
         ],
@@ -1575,7 +1575,7 @@ export const lessons: LessonDraft[] = [
         'Baris terakhir itu punya gejala yang khas dan mudah dikenali. File `utils.ts` hampir selalu menjadi file yang paling sering muncul di konflik merge, karena setiap orang menambahkan sesuatu ke sana. Ia juga file yang paling banyak diimpor di seluruh project, sehingga afferent coupling-nya paling tinggi sekaligus isinya paling tidak padu. Kombinasi itu yang membuatnya sulit diubah.',
       ),
       p(
-        'Perbaikannya bukan melarang `utils`. Perbaikannya adalah memindahkan setiap isinya ke tempat yang memang memilikinya. Fungsi format tanggal pindah ke modul yang menampilkan tanggal. Fungsi hitung pajak pindah ke modul pembayaran. Pembungkus fetch pindah ke lapisan yang bicara ke luar. Yang tersisa di `utils` biasanya tinggal sedikit sekali dan memang benar-benar umum.',
+        'Perbaikannya bukan melarang `utils`. Perbaikannya adalah memindahkan setiap isinya ke tempat yang memang memilikinya. Fungsi format tanggal pindah ke modul yang menampilkan tanggal. Fungsi hitung pajak pindah ke modul pembayaran. Wrapper fetch pindah ke lapisan yang bicara ke luar. Yang tersisa di `utils` biasanya tinggal sedikit sekali dan memang benar-benar umum.',
       ),
 
       h2('Coupling yang tidak terlihat di kode'),
@@ -2969,7 +2969,7 @@ export const lessons: LessonDraft[] = [
 
         Yang TIDAK pantas dibalik:
           - fungsi utilitas murni
-          - pustaka yang tidak mungkin diganti
+          - library yang tidak mungkin diganti
           - hal yang punya satu implementasi dan akan tetap begitu
 
         Diukur pada project ini: src/lib/utils/cn.ts punya fan-in 16
@@ -3024,7 +3024,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai kerangka injeksi ketergantungan sejak awal',
             'Nanti pasti dibutuhkan',
-            'Parameter fungsi sudah menyelesaikan sebagian besar kasus tanpa satu pun pustaka',
+            'Parameter fungsi sudah menyelesaikan sebagian besar kasus tanpa satu pun library',
           ],
           [
             'Menganggap pembalikan menjamin bisa ganti implementasi',

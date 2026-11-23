@@ -671,9 +671,9 @@ export const lessons: LessonDraft[] = [
             'Paling umum. Data dibutuhkan sekarang dan pemanggil menunggu jawabannya',
           ],
           [
-            'Peristiwa internal',
+            'Event internal',
             'Modul pesanan memancarkan `PesananDibayar`, modul lain mendengarkan',
-            'Ketika pemancar tidak perlu tahu siapa yang peduli, dan pekerjaannya boleh terjadi setelahnya',
+            'Ketika emitter tidak perlu tahu siapa yang peduli, dan pekerjaannya boleh terjadi setelahnya',
           ],
           [
             'Salinan data yang sengaja disimpan',
@@ -778,7 +778,7 @@ export const lessons: LessonDraft[] = [
         'Modular monolith adalah satu unit rilis dengan batas internal yang ditegakkan sungguhan.',
         'Ada tiga tingkat penegakan, dan tingkat linter adalah titik yang paling sepadan untuk sebagian besar project.',
         'Batas kode saja tidak cukup. Kepemilikan data dipisahkan lewat schema per modul atau awalan nama tabel.',
-        'Modul bicara lewat panggilan ke permukaan publik, lewat peristiwa internal, atau lewat salinan data yang memang fakta historis.',
+        'Modul bicara lewat panggilan ke permukaan publik, lewat event internal, atau lewat salinan data yang memang fakta historis.',
         'Test arsitektur menutup celah yang tidak tertangkap konfigurasi linter.',
         'Bentuk ini tetap menguntungkan bahkan kalau pemecahan tidak pernah terjadi, dan itu yang membedakannya dari memecah lebih awal.',
       ),
@@ -1420,7 +1420,7 @@ export const lessons: LessonDraft[] = [
           - port dinamai mengikuti tabelnya, bukan kemampuannya
 
         Uji: bisakah seluruh lapisan domain dipindahkan ke project
-        lain tanpa membawa satu pun pustaka pihak ketiga?
+        lain tanpa membawa satu pun library pihak ketiga?
 
         Bila jawabannya tidak, pembalikannya belum terjadi.
         `,
@@ -1492,7 +1492,7 @@ export const lessons: LessonDraft[] = [
           [
             'Membiarkan entitas domain memuat dekorator ORM',
             'Praktis, satu kelas saja',
-            'Domainnya kini bergantung pada pustaka. Uji: bisakah dipindah tanpa membawa pustaka apa pun?',
+            'Domainnya kini bergantung pada library. Uji: bisakah dipindah tanpa membawa library apa pun?',
           ],
           [
             'Membuat port dengan satu implementasi selamanya',
@@ -2859,7 +2859,7 @@ export const lessons: LessonDraft[] = [
            transactional outbox: tulis niatnya ke tabel DI
            DALAM transaksi yang sama, lalu kirim dari tabel itu.
 
-           Diuji di bab Desain API: satu kunci idempotensi, lima
+           Diuji di bab Desain API: satu idempotency key, lima
            permintaan bersamaan -> satu pembayaran yang lahir.
 
         3. Kegagalan layanan baru menjatuhkan monolit
@@ -3021,7 +3021,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'edge (tepi jaringan)',
           meaning:
-            'Titik penyajian yang tersebar dekat dengan pengguna, sama seperti simpul CDN pada sub-bab [DNS dan CDN](/kelas/system-design/blok-penyusun/dns-dan-cdn). Dibaca "ej". Menjalankan kode di edge berarti kode itu dieksekusi di titik terdekat dengan pengguna, sehingga jarak jaringannya jauh lebih pendek.',
+            'Titik penyajian yang tersebar dekat dengan pengguna, sama seperti node CDN pada sub-bab [DNS dan CDN](/kelas/system-design/blok-penyusun/dns-dan-cdn). Dibaca "ej". Menjalankan kode di edge berarti kode itu dieksekusi di titik terdekat dengan pengguna, sehingga jarak jaringannya jauh lebih pendek.',
         },
         {
           term: 'stateless (tanpa keadaan)',
@@ -3102,7 +3102,7 @@ export const lessons: LessonDraft[] = [
           [
             'Pekerjaan yang berjalan lama, misalnya beberapa menit',
             'Perlu diperiksa',
-            'Ada batas waktu eksekusi. Pekerjaan panjang lebih cocok berupa job antrean di pekerja yang selalu menyala',
+            'Ada batas waktu eksekusi. Pekerjaan panjang lebih cocok berupa job antrean di worker yang selalu menyala',
           ],
           [
             'Butuh sambungan tetap, misalnya WebSocket',
@@ -3209,7 +3209,7 @@ export const lessons: LessonDraft[] = [
       ),
       ol(
         'Pemicu bawaan penyedia, misalnya fungsi yang otomatis berjalan saat file diunggah ke penyimpanan miliknya.',
-        'Antrean, notifikasi, dan penjadwal milik penyedia yang bentuk pesannya khas.',
+        'Antrean, notifikasi, dan scheduler milik penyedia yang bentuk pesannya khas.',
         'Autentikasi dan manajemen identitas yang menempel pada ekosistemnya.',
         'Konfigurasi infrastruktur yang ditulis dengan format khusus penyedia itu.',
       ),

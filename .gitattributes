@@ -1,0 +1,4 @@
+# The Kopi Pagi CSVs are locked byte for byte by src/test/dataset-kopi-pagi.test.ts. Never let
+# Git rewrite their line endings on checkout (core.autocrlf on Windows), or the hash test fails
+# on a clean clone even though nobody changed the data.
+public/data/** -text

@@ -87,6 +87,18 @@ export function table(head: string[], rows: string[][], caption?: string): Block
     : { kind: 'table', head, rows, caption };
 }
 
+export function image(
+  src: string,
+  alt: string,
+  width: number,
+  height: number,
+  caption?: string,
+): Extract<Block, { kind: 'image' }> {
+  return caption === undefined
+    ? { kind: 'image', src, alt, width, height }
+    : { kind: 'image', src, alt, width, height, caption };
+}
+
 export function steps(...items: { title: string; body: string }[]): Block {
   return { kind: 'steps', items };
 }

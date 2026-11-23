@@ -159,7 +159,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Tiga contoh itu memperlihatkan bahwa `map` selalu melakukan hal yang sama, yaitu menjalankan fungsimu sekali untuk **tiap** elemen, lalu menyusun hasilnya jadi array baru dengan panjang yang persis sama. Yang berubah hanya bentuk hasilnya, karena contoh pertama angka jadi angka, contoh kedua object jadi teks (`u.nama`), contoh ketiga object jadi object yang lebih kaya. Dua hal kecil layak dicatat. Angka aneh `27750.000000000004` bukan kesalahan `map`, melainkan sifat bilangan pecahan di komputer yang tidak bisa menyimpan `0,11` dengan tepat. Untuk uang, pembulatan dilakukan saat menampilkan, bukan disimpan. Lalu perhatikan tanda kurung di `(u) => ({ ...u, ... })`, sebab tanpa kurung pembungkusnya, JavaScript membaca `{` sebagai awal blok kode, bukan awal object, dan hasilnya array berisi `undefined`.',
+        'Tiga contoh itu memperlihatkan bahwa `map` selalu melakukan hal yang sama, yaitu menjalankan fungsimu sekali untuk **tiap** elemen, lalu menyusun hasilnya jadi array baru dengan panjang yang persis sama. Yang berubah hanya bentuk hasilnya, karena contoh pertama angka jadi angka, contoh kedua object jadi teks (`u.nama`), contoh ketiga object jadi object yang lebih kaya. Dua hal kecil layak dicatat. Angka aneh `27750.000000000004` bukan kesalahan `map`, melainkan sifat bilangan pecahan di komputer yang tidak bisa menyimpan `0,11` dengan tepat. Untuk uang, pembulatan dilakukan saat menampilkan, bukan disimpan. Lalu perhatikan tanda kurung di `(u) => ({ ...u, ... })`, sebab tanpa kurung wrapper-nya, JavaScript membaca `{` sebagai awal blok kode, bukan awal object, dan hasilnya array berisi `undefined`.',
       ),
       callout(
         'danger',
@@ -828,7 +828,7 @@ export const lessons: LessonDraft[] = [
         'Perbaikannya menyebut lapisan bersarang secara eksplisit setelah kedua spread. Urutannya penting, sebab kunci yang ditulis belakangan menang, jadi `notifikasi` yang kamu tulis sendiri menimpa `notifikasi` yang datang dari `...dariPengguna`. Di dalamnya pola yang sama diulang satu tingkat lebih dalam. Cara ini terlihat bertele-tele, dan itu memang harga yang dibayar untuk kejelasan. Kalau struktur pengaturanmu punya empat atau lima lapis, itu justru pertanda strukturnya perlu diratakan, bukan pertanda kamu butuh library penggabung.',
       ),
       p(
-        'Bagian kedua studi kasus ini soal membaca data yang bentuknya tidak kamu kendalikan. Respons API sering punya lapisan pembungkus, dan sebagian field boleh kosong.',
+        'Bagian kedua studi kasus ini soal membaca data yang bentuknya tidak kamu kendalikan. Respons API sering punya lapisan wrapper, dan sebagian field boleh kosong.',
       ),
       code(
         'js',
@@ -1695,7 +1695,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/faktur.js' },
       ),
       p(
-        "Tiga pemformat berbeda dipakai untuk tiga jenis nilai, dan tidak satu pun ditulis manual. `Intl.DateTimeFormat` dengan `id-ID` menghasilkan nama bulan berbahasa Indonesia tanpa kamu perlu menyediakan daftar nama bulan sendiri. `Intl.NumberFormat` dengan `currency: 'IDR'` memberi awalan `Rp` dan pemisah ribuan berupa titik, sesuai kebiasaan penulisan Indonesia. `padStart(3, '0')` mengubah angka 4 menjadi teks `004`, dan `String(4)` di depannya diperlukan karena `padStart` hanya ada pada teks bukan pada angka.",
+        "Tiga formatter berbeda dipakai untuk tiga jenis nilai, dan tidak satu pun ditulis manual. `Intl.DateTimeFormat` dengan `id-ID` menghasilkan nama bulan berbahasa Indonesia tanpa kamu perlu menyediakan daftar nama bulan sendiri. `Intl.NumberFormat` dengan `currency: 'IDR'` memberi awalan `Rp` dan pemisah ribuan berupa titik, sesuai kebiasaan penulisan Indonesia. `padStart(3, '0')` mengubah angka 4 menjadi teks `004`, dan `String(4)` di depannya diperlukan karena `padStart` hanya ada pada teks bukan pada angka.",
       ),
       callout(
         'warning',

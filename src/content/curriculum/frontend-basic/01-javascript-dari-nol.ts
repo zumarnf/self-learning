@@ -1447,7 +1447,7 @@ export const chapter = defineChapter({
           { caption: 'Nilainya bukan array, walaupun namanya terdengar seperti array.' },
         ),
         p(
-          'Error ini muncul ketika sebuah nilai diperlakukan sebagai array padahal bukan. Tersangka paling sering adalah respons server yang membungkus datanya, misalnya server mengirim `{ data: [...] }` sedangkan kodemu langsung memanggil `.map` pada objek pembungkusnya. Tersangka kedua adalah nilainya masih `undefined` karena datanya belum sampai. Cetak nilainya lebih dulu dengan `console.log(daftar)` sebelum menebak, dan ingat `typeof []` menghasilkan `object` sehingga `typeof` tidak bisa dipakai untuk memeriksa ini. Yang benar adalah `Array.isArray(daftar)`.',
+          'Error ini muncul ketika sebuah nilai diperlakukan sebagai array padahal bukan. Tersangka paling sering adalah respons server yang membungkus datanya, misalnya server mengirim `{ data: [...] }` sedangkan kodemu langsung memanggil `.map` pada objek wrapper-nya. Tersangka kedua adalah nilainya masih `undefined` karena datanya belum sampai. Cetak nilainya lebih dulu dengan `console.log(daftar)` sebelum menebak, dan ingat `typeof []` menghasilkan `object` sehingga `typeof` tidak bisa dipakai untuk memeriksa ini. Yang benar adalah `Array.isArray(daftar)`.',
         ),
         code(
           'text',

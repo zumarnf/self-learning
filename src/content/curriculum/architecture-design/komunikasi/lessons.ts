@@ -80,7 +80,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'cascading failure',
           meaning:
-            'Kegagalan yang merambat dari satu bagian ke bagian lain sampai seluruh sistem ikut jatuh. Dibaca "keskeiding feilyur", artinya kegagalan beruntun seperti air terjun bertingkat. Cara merambatnya begini. Layanan C melambat, sehingga layanan B yang memanggilnya ikut menahan sambungan, sehingga sambungan B habis, sehingga layanan A yang memanggil B ikut gagal. Rantai panggilan sinkron adalah jalur perambatan yang paling umum, dan sub-bab [titik kegagalan tunggal](/kelas/system-design/keandalan-studi-kasus/titik-kegagalan-tunggal) sudah membahas cara memutusnya.',
+            'Kegagalan yang merambat dari satu bagian ke bagian lain sampai seluruh sistem ikut jatuh. Dibaca "keskeiding feilyur", artinya kegagalan beruntun seperti air terjun bertingkat. Cara merambatnya begini. Layanan C melambat, sehingga layanan B yang memanggilnya ikut menahan sambungan, sehingga sambungan B habis, sehingga layanan A yang memanggil B ikut gagal. Rantai panggilan sinkron adalah jalur perambatan yang paling umum, dan sub-bab [single point of failure](/kelas/system-design/keandalan-studi-kasus/titik-kegagalan-tunggal) sudah membahas cara memutusnya.',
         },
       ),
 
@@ -256,7 +256,7 @@ export const lessons: LessonDraft[] = [
         'Kalau jawabannya asinkron, ada empat hal yang wajib ada. Sub-bab [antrean pesan](/kelas/system-design/blok-penyusun/antrean-pesan) sudah membahas mekanismenya, jadi di sini fokusnya pada apa yang membuat sebuah pemakaian antrean layak disebut selesai.',
       ),
       ol(
-        '**Pengerjaan yang aman diulang.** Antrean menjamin pesan sampai minimal sekali, bukan tepat sekali. Pekerja harus menghasilkan keadaan yang sama meskipun dijalankan dua kali.',
+        '**Pengerjaan yang aman diulang.** Antrean menjamin pesan sampai minimal sekali, bukan tepat sekali. Worker harus menghasilkan keadaan yang sama meskipun dijalankan dua kali.',
         '**Retry dengan jeda yang membesar.** Mengulang seketika saat penerima sedang bermasalah hanya menambah beban. Jeda yang membesar memberi waktu pulih.',
         '**Tujuan akhir untuk yang gagal terus.** Pesan yang gagal berkali-kali dipindahkan ke dead letter, dan ada orang yang benar-benar melihatnya.',
         '**Pemantauan panjang antrean.** Antrean yang tumbuh terus adalah gangguan yang berjalan lambat, dan tanpa alert ia baru ketahuan dari keluhan pengguna.',
@@ -264,7 +264,7 @@ export const lessons: LessonDraft[] = [
       code(
         'ts',
         `
-        // Pekerja yang aman diulang, memakai penanda sekali pakai.
+        // Worker yang aman diulang, memakai penanda sekali pakai.
         // Menjalankan pesan yang sama dua kali menghasilkan satu email, bukan dua.
 
         export async function kerjakanKirimEmail(pekerjaan: { idPesanan: string }) {
@@ -283,7 +283,7 @@ export const lessons: LessonDraft[] = [
         {
           filename: 'src/notifikasi/pekerja-email.ts',
           caption:
-            'Tanpa penanda ini, pekerja yang mati setelah mengirim tetapi sebelum menyatakan selesai akan mengirim ulang.',
+            'Tanpa penanda ini, worker yang mati setelah mengirim tetapi sebelum menyatakan selesai akan mengirim ulang.',
         },
       ),
 
@@ -302,7 +302,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Kerjakan di belakang',
-          body: 'Pekerja mengambil pekerjaan dari antrean, mengerjakannya, lalu memperbarui status baris tadi. Kegagalan di sini diulang, dan yang tetap gagal berakhir di dead letter dengan status yang bisa dilihat pengguna.',
+          body: 'Worker mengambil pekerjaan dari antrean, mengerjakannya, lalu memperbarui status baris tadi. Kegagalan di sini diulang, dan yang tetap gagal berakhir di dead letter dengan status yang bisa dilihat pengguna.',
         },
         {
           title: 'Beri tahu atau biarkan ditanya',
@@ -391,7 +391,7 @@ export const lessons: LessonDraft[] = [
       code(
         'ts',
         `
-        // Pengiriman dijamin PALING SEDIKIT sekali, sebab pekerja
+        // Pengiriman dijamin PALING SEDIKIT sekali, sebab worker
         // bisa mati SESUDAH bekerja dan SEBELUM menandai selesai.
         // Karena itu handler harus idempoten.
         async function kirimSurelPesanan(pesan: { pesananId: number }) {
@@ -479,13 +479,13 @@ export const lessons: LessonDraft[] = [
 
            pesan A: "ubah nama menjadi Ana"
            pesan B: "ubah nama menjadi Budi"
-           Dengan beberapa pekerja paralel, B bisa selesai lebih dulu.
+           Dengan beberapa worker paralel, B bisa selesai lebih dulu.
            Hasil akhirnya "Ana", padahal yang terakhir diminta "Budi".
 
         3. Pesan membawa SALINAN data yang sudah basi
 
            pesan dibuat  : {"pesananId": 42, "total": 150000}
-           pekerja jalan : 3 jam kemudian
+           worker jalan : 3 jam kemudian
            kenyataannya  : pesanan 42 sudah dibatalkan
 
            Kirim ID, dan baca keadaan TERBARU saat dijalankan.
@@ -524,12 +524,12 @@ export const lessons: LessonDraft[] = [
           [
             'Menulis handler antrean yang tidak idempoten',
             'Kan hanya dikirim sekali',
-            'Pengiriman dijamin PALING SEDIKIT sekali. Pekerja yang mati sesudah bekerja membuatnya diulang',
+            'Pengiriman dijamin PALING SEDIKIT sekali. Worker yang mati sesudah bekerja membuatnya diulang',
           ],
           [
             'Mengandalkan urutan pesan',
             'Masuknya kan berurutan',
-            'Beberapa pekerja paralel menyelesaikannya dengan urutan berbeda. Pakai partisi atau nomor versi',
+            'Beberapa worker paralel menyelesaikannya dengan urutan berbeda. Pakai partisi atau nomor versi',
           ],
           [
             'Memantau panjang antrean saja',
@@ -1149,22 +1149,22 @@ export const lessons: LessonDraft[] = [
         {
           term: 'command (perintah)',
           meaning:
-            'Permintaan agar sesuatu dikerjakan, dinamai dengan kata kerja perintah, misalnya `KirimEmailKonfirmasi`. Dibaca "komand". Ini cara pertama tadi, yaitu menelepon orang tertentu. Perintah punya satu penerima yang jelas dan bisa ditolak, sedangkan event punya nol sampai banyak pendengar dan tidak bisa ditolak karena ia hanya menyatakan yang sudah terjadi. Kamu bisa menolak permintaan tolong, tetapi kamu tidak bisa menolak kenyataan bahwa hari ini seseorang berulang tahun.',
+            'Permintaan agar sesuatu dikerjakan, dinamai dengan kata kerja perintah, misalnya `KirimEmailKonfirmasi`. Dibaca "komand". Ini cara pertama tadi, yaitu menelepon orang tertentu. Perintah punya satu penerima yang jelas dan bisa ditolak, sedangkan event punya nol sampai banyak listener dan tidak bisa ditolak karena ia hanya menyatakan yang sudah terjadi. Kamu bisa menolak permintaan tolong, tetapi kamu tidak bisa menolak kenyataan bahwa hari ini seseorang berulang tahun.',
         },
         {
           term: 'publisher dan subscriber',
           meaning:
-            'Pemancar dan pendengar. Dibaca "pablisyer" dan "sabskraiber", artinya penerbit dan pelanggan, persis seperti hubungan koran dan pembacanya. Penerbit mencetak tanpa tahu siapa saja yang membeli, dan pembaca berlangganan tanpa perlu izin penerbit. Yang paling penting untuk diperhatikan, keduanya **tidak pernah saling mengimpor** di kode. Modul notifikasi mengimpor tipe event dari modul pesanan, tetapi modul pesanan tidak pernah tahu modul notifikasi ada.',
+            'Emitter dan listener. Dibaca "pablisyer" dan "sabskraiber", artinya penerbit dan pelanggan, persis seperti hubungan koran dan pembacanya. Penerbit mencetak tanpa tahu siapa saja yang membeli, dan pembaca berlangganan tanpa perlu izin penerbit. Yang paling penting untuk diperhatikan, keduanya **tidak pernah saling mengimpor** di kode. Modul notifikasi mengimpor tipe event dari modul pesanan, tetapi modul pesanan tidak pernah tahu modul notifikasi ada.',
         },
         {
           term: 'event notification',
           meaning:
-            'Bentuk paling ringan, yaitu event hanya membawa identitas dan sedikit keterangan, lalu pendengar mengambil sendiri detail yang ia butuhkan. Dibaca "ivent notifikeisyen". Dalam analogi papan pengumuman, isinya cuma "pesanan nomor 812 sudah dibayar", sehingga siapa pun yang butuh detail harus mencarinya sendiri. Kelebihannya pesannya kecil dan tidak cepat basi karena isinya sedikit, kekurangannya pendengar tetap harus memanggil balik pemancar sehingga ikatannya belum benar-benar lepas.',
+            'Bentuk paling ringan, yaitu event hanya membawa identitas dan sedikit keterangan, lalu listener mengambil sendiri detail yang ia butuhkan. Dibaca "ivent notifikeisyen". Dalam analogi papan pengumuman, isinya cuma "pesanan nomor 812 sudah dibayar", sehingga siapa pun yang butuh detail harus mencarinya sendiri. Kelebihannya pesannya kecil dan tidak cepat basi karena isinya sedikit, kekurangannya listener tetap harus memanggil balik emitter sehingga ikatannya belum benar-benar lepas.',
         },
         {
           term: 'event-carried state transfer',
           meaning:
-            'Bentuk yang membawa cukup data di dalam event sehingga pendengar tidak perlu memanggil balik siapa pun. Dibaca "ivent karid steit transfer", artinya event yang membawa serta keadaannya. Isi pengumumannya menjadi "pesanan nomor 812 sudah dibayar, oleh pembeli Budi, senilai 250 ribu, berisi dua barang ini". Kelebihannya pendengar benar-benar mandiri. Kekurangannya pesannya lebih besar, dan isinya adalah **potret pada detik itu**, bukan keadaan terkini, sehingga kalau kemudian datanya berubah pendengar tidak tahu.',
+            'Bentuk yang membawa cukup data di dalam event sehingga listener tidak perlu memanggil balik siapa pun. Dibaca "ivent karid steit transfer", artinya event yang membawa serta keadaannya. Isi pengumumannya menjadi "pesanan nomor 812 sudah dibayar, oleh pembeli Budi, senilai 250 ribu, berisi dua barang ini". Kelebihannya listener benar-benar mandiri. Kekurangannya pesannya lebih besar, dan isinya adalah **potret pada detik itu**, bukan keadaan terkini, sehingga kalau kemudian datanya berubah listener tidak tahu.',
         },
         {
           term: 'event sourcing',
@@ -1210,7 +1210,7 @@ export const lessons: LessonDraft[] = [
           ],
         },
         {
-          title: 'Mengumumkan peristiwa',
+          title: 'Mengumumkan event',
           lang: 'ts',
           code: `
             export async function selesaikanPembayaran(idPesanan: string) {
@@ -1227,7 +1227,7 @@ export const lessons: LessonDraft[] = [
           notes: [
             'Fungsi ini hanya tahu urusannya sendiri',
             'Kebutuhan keenam ditambahkan tanpa menyentuh file ini',
-            'Kegagalan pendengar tidak membatalkan pembayaran',
+            'Kegagalan listener tidak membatalkan pembayaran',
           ],
         },
       ),
@@ -1237,7 +1237,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Kelonggaran ini ada harganya, dan harganya nyata',
-        'Kolom kanan lebih sulit dibaca dalam satu hal penting, yaitu tidak ada satu tempat pun yang memberi tahu apa saja yang terjadi setelah pembayaran. Untuk mengetahuinya kamu harus mencari seluruh pendengar `PesananDibayar`. Sub-bab ini akan menutup dengan cara mengurangi rasa sakit itu, tetapi ia tidak pernah hilang sepenuhnya.',
+        'Kolom kanan lebih sulit dibaca dalam satu hal penting, yaitu tidak ada satu tempat pun yang memberi tahu apa saja yang terjadi setelah pembayaran. Untuk mengetahuinya kamu harus mencari seluruh listener `PesananDibayar`. Sub-bab ini akan menutup dengan cara mengurangi rasa sakit itu, tetapi ia tidak pernah hilang sepenuhnya.',
       ),
 
       h2('Event bukan perintah yang disamarkan'),
@@ -1255,12 +1255,12 @@ export const lessons: LessonDraft[] = [
           ['Artinya', 'Fakta yang sudah terjadi', 'Permintaan agar sesuatu terjadi'],
           [
             'Penerimanya',
-            'Nol sampai banyak, pemancar tidak tahu',
+            'Nol sampai banyak, emitter tidak tahu',
             'Tepat satu, pengirim tahu siapa',
           ],
           ['Bisa ditolak?', 'Tidak. Ia sudah terjadi', 'Bisa. Penerima boleh menolak'],
           [
-            'Pemancar tahu akibatnya?',
+            'Emitter tahu akibatnya?',
             'Tidak, dan itu memang tujuannya',
             'Ya, ia meminta akibat tertentu',
           ],
@@ -1273,7 +1273,7 @@ export const lessons: LessonDraft[] = [
         'Event bernama `KirimEmail` adalah perintah yang menyamar, dan ia mengembalikan coupling yang tadinya ingin dilepas.',
       ),
       p(
-        'Uji cepatnya begini. Kalau kamu bisa memancarkan pesan itu dan tidak ada satu pun pendengar, lalu keadaan itu **wajar saja**, ia event. Kalau tidak adanya pendengar berarti ada pekerjaan yang tidak dikerjakan, ia perintah, dan perintah lebih baik dikirim ke tujuan yang jelas.',
+        'Uji cepatnya begini. Kalau kamu bisa memancarkan pesan itu dan tidak ada satu pun listener, lalu keadaan itu **wajar saja**, ia event. Kalau tidak adanya listener berarti ada pekerjaan yang tidak dikerjakan, ia perintah, dan perintah lebih baik dikirim ke tujuan yang jelas.',
       ),
 
       h2('Tiga tingkat isi event'),
@@ -1283,14 +1283,14 @@ export const lessons: LessonDraft[] = [
       code(
         'ts',
         `
-        // Tingkat 1 — notifikasi. Paling kecil, pendengar mengambil sendiri.
+        // Tingkat 1 — notifikasi. Paling kecil, listener mengambil sendiri.
         type PesananDibayarRingan = {
           jenis: 'PesananDibayar';
           idPesanan: string;
           terjadiPada: string;
         };
 
-        // Tingkat 2 — membawa keadaan. Pendengar tidak perlu memanggil balik.
+        // Tingkat 2 — membawa keadaan. Listener tidak perlu memanggil balik.
         type PesananDibayarBerisi = {
           jenis: 'PesananDibayar';
           idPesanan: string;
@@ -1315,14 +1315,14 @@ export const lessons: LessonDraft[] = [
           [
             'Notifikasi',
             'Pesan kecil, tidak mudah basi, tidak membocorkan banyak data',
-            'Pendengar tetap harus memanggil balik, sehingga coupling tidak benar-benar lepas',
-            'Pendengar berada dekat dan pemanggilan baliknya murah',
+            'Listener tetap harus memanggil balik, sehingga coupling tidak benar-benar lepas',
+            'Listener berada dekat dan pemanggilan baliknya murah',
           ],
           [
             'Membawa keadaan',
-            'Pendengar mandiri penuh, tidak ada panggilan balik',
-            'Pesan lebih besar, isinya potret saat itu, dan perubahan bentuknya menyentuh semua pendengar',
-            'Pendengar terpisah jauh, atau data yang dibawa memang fakta historis',
+            'Listener mandiri penuh, tidak ada panggilan balik',
+            'Pesan lebih besar, isinya potret saat itu, dan perubahan bentuknya menyentuh semua listener',
+            'Listener terpisah jauh, atau data yang dibawa memang fakta historis',
           ],
           [
             'Event sourcing',
@@ -1357,8 +1357,8 @@ export const lessons: LessonDraft[] = [
 
         export async function pancarkan<T extends { jenis: string }>(event: T) {
           for (const fn of pendengar.get(event.jenis) ?? []) {
-            // Pendengar dijalankan lewat antrean, bukan langsung, supaya kegagalan
-            // salah satunya tidak menggagalkan pemancar dan bisa diulang.
+            // Listener dijalankan lewat antrean, bukan langsung, supaya kegagalan
+            // salah satunya tidak menggagalkan emitter dan bisa diulang.
             await antrean.tambah('tangani-event', { event, namaPendengar: fn.name });
           }
         }
@@ -1366,11 +1366,11 @@ export const lessons: LessonDraft[] = [
         {
           filename: 'src/bersama/bus.ts',
           caption:
-            'Menjalankan pendengar lewat antrean adalah bagian yang membuat kelonggaran ikatannya nyata.',
+            'Menjalankan listener lewat antrean adalah bagian yang membuat kelonggaran ikatannya nyata.',
         },
       ),
       p(
-        'Baris tentang antrean itu bukan hiasan. Kalau pendengar dipanggil langsung di dalam `pancarkan`, kamu hanya memindahkan daftar panggilan dari satu fungsi ke satu map, dan kegagalan salah satu pendengar tetap menggagalkan pemancar. Manfaat sesungguhnya baru muncul ketika pendengar berjalan terpisah dan kegagalannya bisa diulang sendiri.',
+        'Baris tentang antrean itu bukan hiasan. Kalau listener dipanggil langsung di dalam `pancarkan`, kamu hanya memindahkan daftar panggilan dari satu fungsi ke satu map, dan kegagalan salah satu listener tetap menggagalkan emitter. Manfaat sesungguhnya baru muncul ketika listener berjalan terpisah dan kegagalannya bisa diulang sendiri.',
       ),
       code(
         'ts',
@@ -1419,18 +1419,18 @@ export const lessons: LessonDraft[] = [
         {
           filename: 'src/bersama/daftar-event.ts',
           caption:
-            'Komentar di atas tiap event menyebutkan siapa pemancarnya, karena itu yang paling sulit dicari nanti.',
+            'Komentar di atas tiap event menyebutkan siapa emitter-nya, karena itu yang paling sulit dicari nanti.',
         },
       ),
 
       h2('Rangkuman'),
       ul(
         'Event membalik arah pengetahuan, sehingga menambah kelakuan baru berhenti menyentuh kode lama.',
-        'Event menyatakan fakta yang sudah terjadi. Kalau tidak adanya pendengar berarti ada pekerjaan yang terlewat, itu perintah, bukan event.',
+        'Event menyatakan fakta yang sudah terjadi. Kalau tidak adanya listener berarti ada pekerjaan yang terlewat, itu perintah, bukan event.',
         'Tiga tingkat isinya yaitu notifikasi, membawa keadaan, dan event sourcing. Tingkat kedua paling sering tepat.',
         'Bentuk ini tidak menuntut teknologi khusus. Bus sederhana di dalam satu aplikasi sudah memberi hampir seluruh manfaatnya.',
-        'Pendengar dijalankan lewat antrean, supaya kegagalannya tidak menggagalkan pemancar dan bisa diulang.',
-        'Kelemahannya adalah alur yang tersebar. Ditutup dengan daftar event terpusat, id korelasi, dan dokumentasi pendengar.',
+        'Listener dijalankan lewat antrean, supaya kegagalannya tidak menggagalkan emitter dan bisa diulang.',
+        'Kelemahannya adalah alur yang tersebar. Ditutup dengan daftar event terpusat, id korelasi, dan dokumentasi listener.',
       ),
 
       h2('Studi kasus di project nyata'),
@@ -1467,27 +1467,27 @@ export const lessons: LessonDraft[] = [
         'text',
         `
         Diuji sungguhan di bab Laravel Lanjutan dengan PHP 8.3.6,
-        tiga pendengar untuk satu peristiwa:
+        tiga listener untuk satu event:
 
-          TANPA isolasi, pendengar kedua melempar:
+          TANPA isolasi, listener kedua melempar:
             hanya "surel" yang berjalan
             "audit" dan "perbaruiIndeks" TIDAK PERNAH dijalankan
 
-          DENGAN isolasi per pendengar:
+          DENGAN isolasi per listener:
             "surel" dan "audit" berjalan
             hanya "perbaruiIndeks" yang gagal
 
-        Tanpa isolasi, satu pendengar yang gagal menghentikan sisanya,
+        Tanpa isolasi, satu listener yang gagal menghentikan sisanya,
         dan catatan audit tidak pernah ditulis.
         `,
       ),
       p(
-        'Biaya kedua menyangkut penjaminan pengiriman, dan ia menentukan cara menulis setiap pendengar.',
+        'Biaya kedua menyangkut penjaminan pengiriman, dan ia menentukan cara menulis setiap listener.',
       ),
       code(
         'ts',
         `
-        // Event dikirim PALING SEDIKIT sekali. Pendengar yang mati
+        // Event dikirim PALING SEDIKIT sekali. Listener yang mati
         // sesudah bekerja dan sebelum menandai selesai akan dijalankan
         // ulang.
         async function padaPesananDibuat(e: { pesananId: number }) {
@@ -1549,14 +1549,14 @@ export const lessons: LessonDraft[] = [
         `
         1. Event terbit, tidak ada yang mendengarkan
 
-           Nama event diubah, atau pendengar lupa didaftarkan.
+           Nama event diubah, atau listener lupa didaftarkan.
            Pengirim tidak tahu, sebab ia memang tidak pernah tahu
            siapa yang mendengarkan.
 
            Gejalanya: "notifikasinya tidak terkirim sejak Selasa",
            dilaporkan pengguna, bukan oleh sistem.
 
-        2. Pendengar gagal diam-diam
+        2. Listener gagal diam-diam
 
            try { await kerjakan(e); } catch { /* abaikan */ }
 
@@ -1566,7 +1566,7 @@ export const lessons: LessonDraft[] = [
         3. Urutan yang diasumsikan padahal tidak dijamin
 
            PesananDibuat lalu PesananDibatalkan.
-           Dengan beberapa pekerja paralel, yang kedua bisa diproses
+           Dengan beberapa worker paralel, yang kedua bisa diproses
            lebih dulu, dan pembatalan atas pesanan yang belum ada
            akan gagal — lalu pesanannya tetap aktif.
 
@@ -1587,7 +1587,7 @@ export const lessons: LessonDraft[] = [
           {"pesanan_row": { ...seluruh kolom tabel pesanan... }}
 
         Setiap perubahan skema tabel pesanan kini memutus seluruh
-        pendengar. Kontraknya menjadi tabel, bukan peristiwa.
+        listener. Kontraknya menjadi tabel, bukan event.
 
         Event yang BENAR ditulis sebagai FAKTA yang sudah terjadi:
           {
@@ -1615,7 +1615,7 @@ export const lessons: LessonDraft[] = [
         Di arsitektur event, rantainya terputus di setiap batas.
 
         Yang menutupnya: correlation ID yang ikut di dalam SETIAP
-        event, dan ikut ke setiap baris log pendengarnya.
+        event, dan ikut ke setiap baris log listener-nya.
 
           {"event":"PesananDibuat","jejak":"req_ezj2c4in", ...}
 
@@ -1632,9 +1632,9 @@ export const lessons: LessonDraft[] = [
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
         [
           [
-            'Menulis pendengar yang tidak idempoten',
+            'Menulis listener yang tidak idempoten',
             'Event-nya kan sekali terbit',
-            'Pengiriman dijamin PALING SEDIKIT sekali. Pendengar yang mati sesudah bekerja akan diulang',
+            'Pengiriman dijamin PALING SEDIKIT sekali. Listener yang mati sesudah bekerja akan diulang',
           ],
           [
             'Menerbitkan event di luar transaksi',
@@ -1642,19 +1642,19 @@ export const lessons: LessonDraft[] = [
             'Proses yang mati di antaranya membuat pesanan ada tanpa event. Pakai transactional outbox',
           ],
           [
-            'Menjalankan semua pendengar dalam satu jalur',
+            'Menjalankan semua listener dalam satu jalur',
             'Lebih sederhana',
-            'Diuji, satu pendengar yang gagal menghentikan sisanya, dan audit tidak pernah ditulis',
+            'Diuji, satu listener yang gagal menghentikan sisanya, dan audit tidak pernah ditulis',
           ],
           [
             'Memasukkan seluruh baris tabel ke dalam event',
-            'Biar pendengar tidak perlu query',
-            'Kontraknya menjadi skema tabel. Setiap perubahan kolom memutus seluruh pendengar',
+            'Biar listener tidak perlu query',
+            'Kontraknya menjadi skema tabel. Setiap perubahan kolom memutus seluruh listener',
           ],
           [
             'Mengandalkan urutan event',
             'Terbitnya kan berurutan',
-            'Pekerja paralel memprosesnya dengan urutan berbeda. Pakai partisi per entitas atau nomor versi',
+            'Worker paralel memprosesnya dengan urutan berbeda. Pakai partisi per entitas atau nomor versi',
           ],
           [
             'Tidak menyertakan correlation ID',
@@ -1677,7 +1677,7 @@ export const lessons: LessonDraft[] = [
           label: 'Publisher-Subscriber pattern',
           href: 'https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber',
           source: 'Microsoft',
-          note: 'Bentuk dasar pemancar dan pendengar beserta hal yang harus diputuskan saat memakainya.',
+          note: 'Bentuk dasar emitter dan listener beserta hal yang harus diputuskan saat memakainya.',
         },
         {
           label: 'Event Sourcing pattern',
@@ -1854,7 +1854,7 @@ export const lessons: LessonDraft[] = [
         {
           filename: 'src/pesanan/pendengar-produk.ts',
           caption:
-            'Klausa `WHERE` di akhir membuat pendengar ini aman diulang sekaligus tahan terhadap urutan yang kacau.',
+            'Klausa `WHERE` di akhir membuat listener ini aman diulang sekaligus tahan terhadap urutan yang kacau.',
         },
       ),
       p(
@@ -1868,7 +1868,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Rekonsiliasi, karena salinan pasti menyimpang'),
       p(
-        'Semua cara di atas punya satu sifat yang sama, yaitu **salinan pasti menyimpang cepat atau lambat**. Event bisa hilang, pendengar bisa mati saat memproses, dan pernah ada saat ketika kode pendengarnya salah. Yang membedakan sistem sehat dari sistem yang diam-diam salah adalah adanya pemeriksaan berkala.',
+        'Semua cara di atas punya satu sifat yang sama, yaitu **salinan pasti menyimpang cepat atau lambat**. Event bisa hilang, listener bisa mati saat memproses, dan pernah ada saat ketika kode listener-nya salah. Yang membedakan sistem sehat dari sistem yang diam-diam salah adalah adanya pemeriksaan berkala.',
       ),
       code(
         'sql',
@@ -2381,13 +2381,13 @@ export const lessons: LessonDraft[] = [
         {
           filename: 'src/bersama/pengirim-outbox.ts',
           caption:
-            'Pengirim ini boleh mengirim satu pesan dua kali. Itu sebabnya pendengarnya wajib aman diulang.',
+            'Pengirim ini boleh mengirim satu pesan dua kali. Itu sebabnya listener-nya wajib aman diulang.',
         },
       ),
       callout(
         'info',
         'Outbox memberi jaminan minimal sekali, bukan tepat sekali',
-        'Kalau pengirim mati setelah memancarkan tetapi sebelum menandai terkirim, pesan itu akan dikirim lagi. Itu bukan cacat yang bisa diperbaiki, melainkan sifat yang harus diterima. Karena itu setiap pendengar wajib idempoten, persis seperti pekerja antrean di sub-bab 3.1.',
+        'Kalau pengirim mati setelah memancarkan tetapi sebelum menandai terkirim, pesan itu akan dikirim lagi. Itu bukan cacat yang bisa diperbaiki, melainkan sifat yang harus diterima. Karena itu setiap listener wajib idempoten, persis seperti queue worker di sub-bab 3.1.',
       ),
 
       h2('Saga, dan langkah pembatal yang menyertainya'),
@@ -2506,11 +2506,11 @@ export const lessons: LessonDraft[] = [
             'Satu pihak yang memimpin',
             'Tersebar, tiap langkah bereaksi pada event',
           ],
-          ['Membaca alur utuh', 'Mudah, ada di satu file', 'Sulit, harus mengumpulkan pendengar'],
+          ['Membaca alur utuh', 'Mudah, ada di satu file', 'Sulit, harus mengumpulkan listener'],
           [
             'Menambah langkah',
             'Menyentuh pemimpinnya',
-            'Menambah pendengar baru tanpa menyentuh yang lama',
+            'Menambah listener baru tanpa menyentuh yang lama',
           ],
           [
             'Ikatan antar bagian',
@@ -2541,7 +2541,7 @@ export const lessons: LessonDraft[] = [
         'Transaksi database hilang begitu data tidak lagi berada di satu tempat.',
         'Langkah nol adalah memeriksa apakah kedua data itu memang harus terpisah. Menyatukan lebih murah daripada membangun saga.',
         'Masalah penulisan ganda ditutup outbox, yaitu menyimpan niat mengirim di transaksi yang sama dengan perubahan datanya.',
-        'Outbox memberi jaminan minimal sekali, sehingga pendengarnya wajib aman diulang.',
+        'Outbox memberi jaminan minimal sekali, sehingga listener-nya wajib aman diulang.',
         'Saga adalah rangkaian langkah beserta pembatalnya. Menulis pembatal dan mengujinya adalah bagian yang paling sering dilewati.',
         'Saga membuat keadaan tengah terlihat, sehingga status antara harus dirancang jujur dan ditampilkan apa adanya.',
       ),
@@ -2595,10 +2595,10 @@ export const lessons: LessonDraft[] = [
           await t.kotakKeluar.create({ data: { jenis: 'tagih', penggunaId, jumlah: 100_000 } });
         });
         // Proses terpisah membaca outbox dan memanggil
-        // layanan pembayaran, dengan kunci idempotensi.
+        // layanan pembayaran, dengan idempotency key.
         `,
       ),
-      p('Kunci idempotensi itu bagian yang menutup pengulangan, dan bentuknya sudah diukur.'),
+      p('Idempotency key itu bagian yang menutup pengulangan, dan bentuknya sudah diukur.'),
       code(
         'text',
         `
@@ -2748,7 +2748,7 @@ export const lessons: LessonDraft[] = [
             'Transaksi tidak mencakup panggilan jaringan. Uang berpindah tanpa catatannya tersimpan',
           ],
           [
-            'Menyediakan tombol coba lagi tanpa kunci idempotensi',
+            'Menyediakan tombol coba lagi tanpa idempotency key',
             'Kan cuma mengulang',
             'Diuji, dua `POST` identik melahirkan dua data. Dengan satu kunci, lima permintaan -> satu hasil',
           ],
@@ -3345,7 +3345,7 @@ export const lessons: LessonDraft[] = [
             'Satu halaman butuh enam permintaan berurutan, dan di jaringan seluler itu terasa lambat',
           ],
           [
-            'Pembatasan laju tidak menyeluruh',
+            'Rate limiting tidak menyeluruh',
             'Tiap layanan membatasi sendiri, sehingga tidak ada yang tahu total permintaan satu pengguna',
           ],
         ],
@@ -3494,7 +3494,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Bahaya yang perlu diawasi'),
       ol(
-        '**Gerbang menjadi titik kegagalan tunggal.** Semua permintaan lewat sana, sehingga ia wajib digandakan dan wajib punya health check. Sub-bab [titik kegagalan tunggal](/kelas/system-design/keandalan-studi-kasus/titik-kegagalan-tunggal) berlaku penuh di sini.',
+        '**Gerbang menjadi single point of failure.** Semua permintaan lewat sana, sehingga ia wajib digandakan dan wajib punya health check. Sub-bab [single point of failure](/kelas/system-design/keandalan-studi-kasus/titik-kegagalan-tunggal) berlaku penuh di sini.',
         '**Gerbang menjadi tempat menumpuk logika.** Dimulai dari satu penyesuaian kecil untuk satu klien, dan setahun kemudian gerbang berisi aturan bisnis yang tidak dimiliki siapa pun.',
         '**Gerbang menjadi penghambat rilis.** Kalau setiap penambahan endpoint butuh perubahan di gerbang yang dimiliki tim lain, kamu baru saja mengembalikan masalah saling menunggu yang ingin dihilangkan.',
         '**Logika yang sama disalin ke tiap BFF.** Tiga BFF yang masing-masing menghitung total harga dengan caranya sendiri akan berbeda hasilnya. Perhitungan itu milik layanan, bukan milik BFF.',
@@ -3507,7 +3507,7 @@ export const lessons: LessonDraft[] = [
         'Otorisasi kasar boleh di gerbang, otorisasi atas data tertentu tetap di lapisan data.',
         'BFF ada bukan karena bentuk respons, melainkan karena siapa yang boleh mengubahnya.',
         'Server Component dan route handler Next.js sudah menjalankan peran BFF dalam bentuk paling ringan.',
-        'Awasi empat bahaya yaitu titik kegagalan tunggal, logika menumpuk, penghambat rilis, dan logika yang disalin ke tiap BFF.',
+        'Awasi empat bahaya yaitu single point of failure, logika menumpuk, penghambat rilis, dan logika yang disalin ke tiap BFF.',
       ),
 
       h2('Studi kasus di project nyata'),
@@ -3521,7 +3521,7 @@ export const lessons: LessonDraft[] = [
           ['Yang dikerjakan', 'Hal lintas potong yang seragam', 'Perakitan data khusus klien itu'],
           [
             'Contoh tugas',
-            'TLS, pembatasan laju, autentikasi, log',
+            'TLS, rate limiting, autentikasi, log',
             'Menggabungkan beberapa panggilan menjadi satu',
           ],
           ['Siapa pemiliknya', 'Tim platform', 'Tim yang memiliki klien itu'],
@@ -3589,7 +3589,7 @@ export const lessons: LessonDraft[] = [
         `
         Bagaimana gerbang menjadi god object:
 
-          bulan 1 : hanya meneruskan, plus pembatasan laju
+          bulan 1 : hanya meneruskan, plus rate limiting
           bulan 3 : "kecil saja, tambahkan penggabungan dua endpoint"
           bulan 6 : "sekalian filter hasilnya di sini"
           bulan 9 : aturan bisnis ada di gerbang, dan tidak ada yang
@@ -3639,7 +3639,7 @@ export const lessons: LessonDraft[] = [
         Dan yang sering terjadi: kode perakitan yang sama disalin
         ke setiap BFF, lalu menyimpang satu per satu.
 
-        Yang menutupnya: pustaka bersama untuk perakitan, dan BFF
+        Yang menutupnya: library bersama untuk perakitan, dan BFF
         hanya untuk klien yang kebutuhannya BENAR-BENAR berbeda.
         Dua klien dengan kebutuhan yang mirip berbagi satu BFF.
         `,

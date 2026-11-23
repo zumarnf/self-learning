@@ -49,22 +49,22 @@ export const lessons: LessonDraft[] = [
         {
           term: 'libuv',
           meaning:
-            'Library C yang menangani operasi I/O di **luar** utas JavaScript. Ia yang membuat Node bisa menunggu ribuan operasi sekaligus tanpa menghentikan kodemu. Nama `uv` dari *unicorn velociraptor* — bercandaan penulisnya, bukan singkatan teknis.',
+            'Library C yang menangani operasi I/O di **luar** thread JavaScript. Ia yang membuat Node bisa menunggu ribuan operasi sekaligus tanpa menghentikan kodemu. Nama `uv` dari *unicorn velociraptor* — bercandaan penulisnya, bukan singkatan teknis.',
         },
         {
           term: 'single-threaded',
           meaning:
-            'Node menjalankan kodemu di **satu utas**. Yang membuatnya tetap sanggup melayani ribuan koneksi bukan jumlah utasnya, melainkan cara ia menangani penantian: operasi I/O diserahkan ke sistem, dan utasnya lanjut mengerjakan hal lain.',
+            'Node menjalankan kodemu di **satu thread**. Yang membuatnya tetap sanggup melayani ribuan koneksi bukan jumlah thread-nya, melainkan cara ia menangani penantian: operasi I/O diserahkan ke sistem, dan thread-nya lanjut mengerjakan hal lain.',
         },
         {
           term: 'blocking',
           meaning:
-            'Kode yang menahan utas sampai selesai. Konsekuensi terbesar Node ada di sini: satu `for` loop yang berjalan tiga detik membuat **setiap** permintaan lain menunggu tiga detik — bukan hanya milik pemicunya. Ini beda terbesar dari model satu-proses-per-permintaan seperti PHP.',
+            'Kode yang menahan thread sampai selesai. Konsekuensi terbesar Node ada di sini: satu `for` loop yang berjalan tiga detik membuat **setiap** permintaan lain menunggu tiga detik — bukan hanya milik pemicunya. Ini beda terbesar dari model satu-proses-per-permintaan seperti PHP.',
         },
         {
           term: 'event loop',
           meaning:
-            'Putaran yang mengambil callback dari antrean dan menjalankannya **saat call stack kosong**. Ia bukan penjadwal paralel: ia mengerjakan satu hal pada satu waktu, hanya saja tidak pernah menganggur menunggu I/O.',
+            'Putaran yang mengambil callback dari antrean dan menjalankannya **saat call stack kosong**. Ia bukan scheduler paralel: ia mengerjakan satu hal pada satu waktu, hanya saja tidak pernah menganggur menunggu I/O.',
         },
         {
           term: 'LTS',
@@ -100,21 +100,21 @@ export const lessons: LessonDraft[] = [
         ],
       ),
 
-      h2('Satu utas, tapi tidak memblokir'),
+      h2('Satu thread, tapi tidak memblokir'),
       p(
-        'Node menjalankan kodemu di **satu utas**. Yang membuatnya tetap sanggup melayani ribuan koneksi adalah cara ia menangani penantian: operasi I/O diserahkan ke sistem, dan utasnya lanjut mengerjakan hal lain sampai hasilnya siap.',
+        'Node menjalankan kodemu di **satu thread**. Yang membuatnya tetap sanggup melayani ribuan koneksi adalah cara ia menangani penantian: operasi I/O diserahkan ke sistem, dan thread-nya lanjut mengerjakan hal lain sampai hasilnya siap.',
       ),
       code(
         'text',
         `
         ┌───────────────────────────┐
-        │  Call Stack (satu utas)   │
+        │  Call Stack (satu thread) │
         └────────────┬──────────────┘
                      │ operasi I/O diserahkan
                      ▼
         ┌───────────────────────────┐
         │  libuv / OS               │  baca file, query DB,
-        │  (berjalan di luar utas)  │  panggil API
+        │  (berjalan di luar thread)│  panggil API
         └────────────┬──────────────┘
                      │ selesai -> callback masuk antrean
                      ▼
@@ -125,12 +125,12 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Kotak tengah adalah kunci yang membuat diagram ini masuk akal, yaitu libuv yang **berjalan di luar utas** kodemu. Ketika kamu memanggil query database, utasmu tidak duduk menunggu jawabannya, sebab permintaannya diserahkan ke libuv dan utasmu langsung bebas melayani permintaan berikutnya. Saat jawabannya tiba, callback-nya tidak langsung dijalankan melainkan **masuk antrean**, dan event loop baru mengambilnya ketika call stack sudah kosong. Kata "saat call stack kosong" itulah yang menjelaskan peringatan berikutnya, sebab selama kodemu masih berjalan tidak ada satu pun callback yang bisa dijemput, sepanjang apa pun antreannya.',
+        'Kotak tengah adalah kunci yang membuat diagram ini masuk akal, yaitu libuv yang **berjalan di luar thread** kodemu. Ketika kamu memanggil query database, thread-mu tidak duduk menunggu jawabannya, sebab permintaannya diserahkan ke libuv dan thread-mu langsung bebas melayani permintaan berikutnya. Saat jawabannya tiba, callback-nya tidak langsung dijalankan melainkan **masuk antrean**, dan event loop baru mengambilnya ketika call stack sudah kosong. Kata "saat call stack kosong" itulah yang menjelaskan peringatan berikutnya, sebab selama kodemu masih berjalan tidak ada satu pun callback yang bisa dijemput, sepanjang apa pun antreannya.',
       ),
       callout(
         'danger',
         'Satu perhitungan berat memblokir SEMUA pengguna',
-        'Karena hanya ada satu utas, satu `for` loop yang berjalan tiga detik membuat **setiap** permintaan lain menunggu tiga detik — bukan hanya milik pemicunya. Ini perbedaan terbesar dari model satu-proses-per-permintaan seperti PHP. Pekerjaan berat harus dipindahkan ke worker thread, ke proses terpisah, atau ke antrean job.',
+        'Karena hanya ada satu thread, satu `for` loop yang berjalan tiga detik membuat **setiap** permintaan lain menunggu tiga detik — bukan hanya milik pemicunya. Ini perbedaan terbesar dari model satu-proses-per-permintaan seperti PHP. Pekerjaan berat harus dipindahkan ke worker thread, ke proses terpisah, atau ke antrean job.',
       ),
       code(
         'js',
@@ -147,10 +147,10 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bandingkan apa yang sebenarnya dilakukan utas pada kedua kasus. Pada `hitungBerat`, sepuluh miliar putaran `for` berjalan **di dalam** utasmu; selama itu call stack tidak pernah kosong, jadi event loop tidak bisa menjemput satu pun callback dan seluruh permintaan lain menggantung. Pada baris terakhir, `await` menyerahkan pembacaan file ke libuv dan **melepaskan** utasnya — kodemu berhenti di titik itu, tetapi Node bebas melayani permintaan lain sampai file-nya siap.',
+        'Bandingkan apa yang sebenarnya dilakukan thread pada kedua kasus. Pada `hitungBerat`, sepuluh miliar putaran `for` berjalan **di dalam** thread-mu; selama itu call stack tidak pernah kosong, jadi event loop tidak bisa menjemput satu pun callback dan seluruh permintaan lain menggantung. Pada baris terakhir, `await` menyerahkan pembacaan file ke libuv dan **melepaskan** thread-nya — kodemu berhenti di titik itu, tetapi Node bebas melayani permintaan lain sampai file-nya siap.',
       ),
       p(
-        'Pelajarannya bukan "hindari operasi lambat", melainkan bedakan **menunggu** dari **bekerja**. Menunggu jaringan, disk, atau database sama sekali tidak masalah walau memakan detik, karena utasnya dilepas. Yang berbahaya adalah pekerjaan CPU yang berjalan lama di utas utama — perulangan raksasa, pengolahan gambar, kompresi, hash yang sengaja lambat seperti bcrypt dengan cost tinggi. Untuk itu pindahkan ke worker thread, proses terpisah, atau antrean job, sesuai peringatan di atas.',
+        'Pelajarannya bukan "hindari operasi lambat", melainkan bedakan **menunggu** dari **bekerja**. Menunggu jaringan, disk, atau database sama sekali tidak masalah walau memakan detik, karena thread-nya dilepas. Yang berbahaya adalah pekerjaan CPU yang berjalan lama di main thread — perulangan raksasa, pengolahan gambar, kompresi, hash yang sengaja lambat seperti bcrypt dengan cost tinggi. Untuk itu pindahkan ke worker thread, proses terpisah, atau antrean job, sesuai peringatan di atas.',
       ),
 
       h2('Versi Node'),
@@ -225,7 +225,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Kalimat "Node itu satu utas tapi tidak memblokir" sering diulang tanpa pernah dilihat akibatnya. Berikut ukurannya pada server Node 26.5.0 sungguhan, dengan satu endpoint yang mengerjakan hashing password secara **sinkron** dan satu endpoint yang tidak mengerjakan apa-apa.',
+        'Kalimat "Node itu satu thread tapi tidak memblokir" sering diulang tanpa pernah dilihat akibatnya. Berikut ukurannya pada server Node 26.5.0 sungguhan, dengan satu endpoint yang mengerjakan hashing password secara **sinkron** dan satu endpoint yang tidak mengerjakan apa-apa.',
       ),
       code(
         'text',
@@ -245,7 +245,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan dengan Node 26.5.0 dan fetch bawaannya.' },
       ),
       p(
-        'Lima permintaan yang seharusnya selesai dalam belasan milidetik masing-masing mengambil tujuh puluh empat milidetik, dan tidak satu pun di antaranya melakukan pekerjaan berat. Mereka hanya **antre**, sebab satu-satunya utas yang bisa melayani mereka sedang sibuk menghitung hash. Inilah arti sebenarnya dari satu utas, dan inilah kegagalan yang paling mahal di Node.',
+        'Lima permintaan yang seharusnya selesai dalam belasan milidetik masing-masing mengambil tujuh puluh empat milidetik, dan tidak satu pun di antaranya melakukan pekerjaan berat. Mereka hanya **antre**, sebab satu-satunya thread yang bisa melayani mereka sedang sibuk menghitung hash. Inilah arti sebenarnya dari satu thread, dan inilah kegagalan yang paling mahal di Node.',
       ),
       p(
         'Sekarang endpoint yang sama, hanya diganti ke versi asinkron yang melempar pekerjaannya ke thread pool.',
@@ -268,13 +268,13 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Pekerjaan beratnya sama-sama butuh tujuh puluh tiga milidetik, dan itu tidak bisa dihindari. Yang berubah adalah **siapa yang ikut menunggunya**. Pada versi sinkron, seluruh aplikasi berhenti. Pada versi asinkron, perhitungannya dikerjakan di thread pool libuv sementara utas utama tetap bebas menerima dan menjawab permintaan lain.',
+        'Pekerjaan beratnya sama-sama butuh tujuh puluh tiga milidetik, dan itu tidak bisa dihindari. Yang berubah adalah **siapa yang ikut menunggunya**. Pada versi sinkron, seluruh aplikasi berhenti. Pada versi asinkron, perhitungannya dikerjakan di thread pool libuv sementara main thread tetap bebas menerima dan menjawab permintaan lain.',
       ),
       p(
-        'Karena itu pertanyaan yang harus diajukan pada setiap pemanggilan di dalam handler bukan "apakah ini cepat" melainkan **"apakah ini menahan utasnya"**. Daftar berikut adalah yang paling sering menahan tanpa disadari.',
+        'Karena itu pertanyaan yang harus diajukan pada setiap pemanggilan di dalam handler bukan "apakah ini cepat" melainkan **"apakah ini menahan thread-nya"**. Daftar berikut adalah yang paling sering menahan tanpa disadari.',
       ),
       table(
-        ['Yang menahan utas', 'Gantinya', 'Cara mengenalinya'],
+        ['Yang menahan thread', 'Gantinya', 'Cara mengenalinya'],
         [
           ['`fs.readFileSync`', '`fs.promises.readFile`', 'Akhiran `Sync` pada nama fungsinya'],
           [
@@ -330,7 +330,7 @@ export const lessons: LessonDraft[] = [
             res.end('ok');
           });
 
-        TANPA penangan unhandledRejection:
+        TANPA handler unhandledRejection:
 
           Error: Gagal mengambil data pesanan
               at Server.<anonymous> (.../lempar2.mjs:3:41)
@@ -346,9 +346,9 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Perhatikan bahwa yang mati bukan satu permintaan melainkan prosesnya. Di sebuah server yang sedang melayani lima puluh pengguna, satu error yang tidak tertangkap pada satu permintaan memutus kelima puluh sambungan sekaligus. Ini perbedaan besar dari bahasa yang menjalankan tiap permintaan di utasnya sendiri, dan ia konsekuensi langsung dari model satu utas.',
+        'Perhatikan bahwa yang mati bukan satu permintaan melainkan prosesnya. Di sebuah server yang sedang melayani lima puluh pengguna, satu error yang tidak tertangkap pada satu permintaan memutus kelima puluh sambungan sekaligus. Ini perbedaan besar dari bahasa yang menjalankan tiap permintaan di thread-nya sendiri, dan ia konsekuensi langsung dari model satu thread.',
       ),
-      p('Yang lebih menjebak adalah bentuknya ketika penangan pengaman sudah dipasang.'),
+      p('Yang lebih menjebak adalah bentuknya ketika handler pengaman sudah dipasang.'),
       code(
         'text',
         `
@@ -373,7 +373,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Sebagian besar kesalahan di tahap ini berasal dari membawa cara berpikir bahasa lain, yang setiap permintaannya berjalan di utas sendiri.',
+        'Sebagian besar kesalahan di tahap ini berasal dari membawa cara berpikir bahasa lain, yang setiap permintaannya berjalan di thread sendiri.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
@@ -391,7 +391,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mengira `async` membuat kode berjalan paralel',
             'Namanya asinkron',
-            '`async` hanya memungkinkan menunggu tanpa menahan. Perhitungan di dalamnya tetap di utas yang sama',
+            '`async` hanya memungkinkan menunggu tanpa menahan. Perhitungan di dalamnya tetap di thread yang sama',
           ],
           [
             'Membiarkan handler async melempar tanpa ditangkap',
@@ -411,7 +411,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris ketiga pantas ditegaskan karena kesalahpahaman ini bertahan lama. Menambahkan `async` pada sebuah fungsi tidak memindahkannya ke utas lain dan tidak membuatnya lebih cepat. Yang diberikannya adalah kemampuan **berhenti sejenak** di titik `await` sehingga utasnya bisa mengerjakan hal lain sambil menunggu jawaban dari luar, misalnya database atau jaringan. Perulangan sejuta iterasi di dalam fungsi `async` tetap menahan utasnya persis seperti tanpa `async`.',
+        'Baris ketiga pantas ditegaskan karena kesalahpahaman ini bertahan lama. Menambahkan `async` pada sebuah fungsi tidak memindahkannya ke thread lain dan tidak membuatnya lebih cepat. Yang diberikannya adalah kemampuan **berhenti sejenak** di titik `await` sehingga thread-nya bisa mengerjakan hal lain sambil menunggu jawaban dari luar, misalnya database atau jaringan. Perulangan sejuta iterasi di dalam fungsi `async` tetap menahan thread-nya persis seperti tanpa `async`.',
       ),
       references(
         {
@@ -424,7 +424,7 @@ export const lessons: LessonDraft[] = [
           label: "Don't Block the Event Loop",
           href: 'https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop',
           source: 'Node.js',
-          note: 'Panduan resmi memindahkan pekerjaan berat keluar dari utas utama.',
+          note: 'Panduan resmi memindahkan pekerjaan berat keluar dari main thread.',
         },
         {
           label: 'package.json — dependencies & engines',
@@ -908,7 +908,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        "Perhatikan setiap rute menuntut **dua** pemeriksaan yang harus ditulis lengkap: `req.method` dan `url.pathname`. Lupa memeriksa method berarti `DELETE /api/catatan` ikut dijawab oleh penangan `GET`. Baris `new URL(...)` juga tidak bisa dilewati — `req.url` berisi jalur beserta query string mentah (`/api/catatan?halaman=2`), jadi tanpa diurai lebih dulu, perbandingan `=== '/api/catatan'` akan gagal begitu ada query di belakangnya.",
+        "Perhatikan setiap rute menuntut **dua** pemeriksaan yang harus ditulis lengkap: `req.method` dan `url.pathname`. Lupa memeriksa method berarti `DELETE /api/catatan` ikut dijawab oleh handler `GET`. Baris `new URL(...)` juga tidak bisa dilewati — `req.url` berisi jalur beserta query string mentah (`/api/catatan?halaman=2`), jadi tanpa diurai lebih dulu, perbandingan `=== '/api/catatan'` akan gagal begitu ada query di belakangnya.",
       ),
       p(
         'Bagian regex adalah inti keluhannya. Untuk sesuatu yang di Express cukup ditulis `/api/catatan/:id`, di sini kamu harus menyusun `/^\\/api\\/catatan\\/(\\d+)$/` sendiri, mengingat `^` dan `$` agar tidak cocok separuh jalan, lalu mengambil hasil tangkapannya lewat `cocok[1]` yang selalu berupa **string** sehingga perlu `Number(...)`. Sekarang bayangkan lima belas rute dengan pola berbeda: itulah pekerjaan berulang yang diambil alih Express. Fungsi `kirimJson` di bawah adalah contoh kecil hal yang sama — ia lahir hanya untuk menghindari pengulangan `writeHead` dan `JSON.stringify` di setiap cabang, dan Express menyediakannya sebagai `res.json()`.',
@@ -1103,8 +1103,8 @@ export const lessons: LessonDraft[] = [
         // Tidak ada req.on('error', ...)
 
         // Ketika klien memutus sambungan di tengah unggahan — jaringan seluler
-        // terputus, tab ditutup, aplikasi dimatikan — peristiwa 'error' terpancar.
-        // Tanpa penangan, ia menjadi uncaught exception dan MEMATIKAN PROSES,
+        // terputus, tab ditutup, aplikasi dimatikan — event 'error' terpancar.
+        // Tanpa handler, ia menjadi uncaught exception dan MEMATIKAN PROSES,
         // persis seperti yang diukur di sub-bab runtime.
         `,
         {
@@ -1122,7 +1122,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menampung seluruh body lalu memeriksa ukurannya',
             'Pemeriksaannya kan tetap ada',
-            'Memorinya sudah terlanjur terpakai. Periksa di dalam peristiwa `data`, saat masih mengalir',
+            'Memorinya sudah terlanjur terpakai. Periksa di dalam event `data`, saat masih mengalir',
           ],
           [
             'Lupa `return` setelah mengirim respons',
@@ -1137,7 +1137,7 @@ export const lessons: LessonDraft[] = [
           [
             "Tidak memasang `req.on('error')`",
             'Errornya kan di klien',
-            'Sambungan yang putus di tengah unggahan memancarkan error di server. Tanpa penangan, prosesnya mati',
+            'Sambungan yang putus di tengah unggahan memancarkan error di server. Tanpa handler, prosesnya mati',
           ],
           [
             'Mempercayai `Content-Type` dari klien',
@@ -1152,7 +1152,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        "Baris terakhir menghubungkan kembali ke pengukuran di bab Fondasi, yaitu `new URL('https://a.id/berkas/../../etc/passwd').pathname` menghasilkan `/etc/passwd` setelah dinormalisasi. Normalisasi itu merapikan bentuknya dan tidak menghalangi apa pun, jadi menggabungkan hasilnya ke jalur folder tetap membuka isi file yang seharusnya tidak terjangkau. Layani file statis lewat pustaka yang memang dirancang untuk itu, atau lewat daftar nama yang diizinkan.",
+        "Baris terakhir menghubungkan kembali ke pengukuran di bab Fondasi, yaitu `new URL('https://a.id/berkas/../../etc/passwd').pathname` menghasilkan `/etc/passwd` setelah dinormalisasi. Normalisasi itu merapikan bentuknya dan tidak menghalangi apa pun, jadi menggabungkan hasilnya ke jalur folder tetap membuka isi file yang seharusnya tidak terjangkau. Layani file statis lewat library yang memang dirancang untuk itu, atau lewat daftar nama yang diizinkan.",
       ),
       references(
         {
@@ -2071,7 +2071,7 @@ export const lessons: LessonDraft[] = [
         'Sebuah middleware hanyalah fungsi dengan tiga argumen, yaitu `req`, `res`, dan `next`. Argumen ketiga itulah yang membedakannya dari handler biasa, sebab ia bukan data melainkan **tombol lanjut**. Selama `next()` belum dipanggil, permintaan berhenti di fungsi ini, dan begitu dipanggil, Express meneruskannya ke middleware atau rute berikutnya dalam antrean. Karena itu aturannya mutlak, yaitu setiap jalur keluar harus mengirim respons **atau** memanggil `next()`, tepat satu di antaranya.',
       ),
       p(
-        "Perhatikan pencatatan waktunya tidak ditulis sebelum `next()`, melainkan didaftarkan pada `res.on('finish')`. Alasannya sama seperti pada server mentah di Bab 2: `next()` tidak menunggu handler selesai, sehingga baris yang ditulis langsung setelahnya akan berjalan sebelum respons benar-benar terkirim — `res.statusCode` masih 200 bawaan, dan selisih waktunya nyaris nol. Peristiwa `finish` menyala saat respons sudah tuntas dikirim, dan hanya di situlah kedua angka itu bermakna.",
+        "Perhatikan pencatatan waktunya tidak ditulis sebelum `next()`, melainkan didaftarkan pada `res.on('finish')`. Alasannya sama seperti pada server mentah di Bab 2: `next()` tidak menunggu handler selesai, sehingga baris yang ditulis langsung setelahnya akan berjalan sebelum respons benar-benar terkirim — `res.statusCode` masih 200 bawaan, dan selisih waktunya nyaris nol. Event `finish` menyala saat respons sudah tuntas dikirim, dan hanya di situlah kedua angka itu bermakna.",
       ),
       callout(
         'danger',
@@ -2091,7 +2091,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Urutan lima baris ini bukan selera, melainkan rantai ketergantungan. `express.json()` harus paling awal karena middleware sesudahnya membaca `req.body`; pasang ia setelah router, dan handler-mu menerima `undefined`. Pencatat diletakkan lebih awal supaya permintaan yang **ditolak** auth pun tetap tercatat — pindahkan ke bawah, dan justru permintaan mencurigakan yang hilang dari log. `autentikasi` dipasang dengan prefiks `/api` sehingga hanya menjaga rute API, bukan halaman publik atau `/health`. Penangan error selalu terakhir, karena ia menampung error dari semua yang di atasnya.',
+        'Urutan lima baris ini bukan selera, melainkan rantai ketergantungan. `express.json()` harus paling awal karena middleware sesudahnya membaca `req.body`; pasang ia setelah router, dan handler-mu menerima `undefined`. Logger diletakkan lebih awal supaya permintaan yang **ditolak** auth pun tetap tercatat — pindahkan ke bawah, dan justru permintaan mencurigakan yang hilang dari log. `autentikasi` dipasang dengan prefiks `/api` sehingga hanya menjaga rute API, bukan halaman publik atau `/health`. Error handler selalu terakhir, karena ia menampung error dari semua yang di atasnya.',
       ),
       compare(
         {
@@ -2264,10 +2264,10 @@ export const lessons: LessonDraft[] = [
         { caption: 'Ditulis dan dijalankan sungguhan dengan node:http pada Node 26.5.0.' },
       ),
       p(
-        'Baris `const adalahPenangananError = l.fn.length === 4` adalah jawaban atas pertanyaan yang selalu muncul, yaitu bagaimana Express tahu sebuah fungsi adalah penangan error. Jawabannya, ia menghitung **jumlah parameter yang dideklarasikan**. Fungsi berargumen empat dianggap penangan error, dan fungsi berargumen tiga dianggap middleware biasa. Tidak ada penanda lain, dan tidak ada konfigurasi.',
+        'Baris `const adalahPenangananError = l.fn.length === 4` adalah jawaban atas pertanyaan yang selalu muncul, yaitu bagaimana Express tahu sebuah fungsi adalah error handler. Jawabannya, ia menghitung **jumlah parameter yang dideklarasikan**. Fungsi berargumen empat dianggap error handler, dan fungsi berargumen tiga dianggap middleware biasa. Tidak ada penanda lain, dan tidak ada konfigurasi.',
       ),
       p(
-        'Konsekuensinya keras dan sering menjebak. Sebuah penangan error yang ditulis `(err, req, res)` tanpa `next` punya tiga parameter, jadi Express memperlakukannya sebagai middleware biasa dan **tidak pernah memanggilnya saat ada error**. Parameter `next` yang tidak dipakai itu tetap harus ditulis.',
+        'Konsekuensinya keras dan sering menjebak. Sebuah error handler yang ditulis `(err, req, res)` tanpa `next` punya tiga parameter, jadi Express memperlakukannya sebagai middleware biasa dan **tidak pernah memanggilnya saat ada error**. Parameter `next` yang tidak dipakai itu tetap harus ditulis.',
       ),
       code(
         'text',
@@ -2277,7 +2277,7 @@ export const lessons: LessonDraft[] = [
           B: autentikasi
           C: rute  (menjawab, atau memanggil next(error))
           D: middleware biasa setelah rute
-          E: penangan error, 4 argumen
+          E: error handler, 4 argumen
 
         GET /ok     -> 200 ok
             A: log masuk
@@ -2289,7 +2289,7 @@ export const lessons: LessonDraft[] = [
             A: log masuk
             B: autentikasi
             C: rute
-            E: penangan error (4 argumen)
+            E: error handler (4 argumen)
             (D DILEWATI)
         `,
         {
@@ -2354,7 +2354,7 @@ export const lessons: LessonDraft[] = [
       code(
         'ts',
         `
-        // SALAH: rute dipasang sebelum pengurai request body.
+        // SALAH: rute dipasang sebelum parser request body.
         app.use('/v1/pesanan', rutePesanan);   // <- di sini req.body masih undefined
         app.use(express.json());
 
@@ -2374,7 +2374,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Baris terakhir pantas ditegaskan. Penangan error dipasang paling akhir bukan karena kerapian melainkan karena rantainya dijalankan berurutan. Penangan error yang dipasang sebelum rute tidak akan pernah menerima error dari rute itu, sebab pada saat error terjadi, posisinya di dalam rantai sudah terlewati.',
+        'Baris terakhir pantas ditegaskan. Error handler dipasang paling akhir bukan karena kerapian melainkan karena rantainya dijalankan berurutan. Error handler yang dipasang sebelum rute tidak akan pernah menerima error dari rute itu, sebab pada saat error terjadi, posisinya di dalam rantai sudah terlewati.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -2395,12 +2395,12 @@ export const lessons: LessonDraft[] = [
             '`res.json` tidak menghentikan fungsi. Hasilnya `ERR_HTTP_HEADERS_SENT` di handler berikutnya',
           ],
           [
-            'Menulis penangan error dengan tiga argumen',
+            'Menulis error handler dengan tiga argumen',
             '`next` tidak dipakai',
             'Diuji sungguhan, Express mengenalinya dari jumlah argumen. Tiga argumen = middleware biasa, tidak pernah menerima error',
           ],
           [
-            'Memasang penangan error sebelum rute',
+            'Memasang error handler sebelum rute',
             'Supaya siap lebih dulu',
             'Rantai berjalan berurutan, jadi posisinya sudah terlewati saat error terjadi. Pasang paling akhir',
           ],
@@ -2412,12 +2412,12 @@ export const lessons: LessonDraft[] = [
           [
             'Menitipkan data dengan menambah properti sembarang ke `req`',
             'Praktis dan berhasil',
-            'Bisa bentrok dengan properti bawaan atau pustaka lain. Pakai satu properti milikmu sendiri, misalnya `req.konteks`',
+            'Bisa bentrok dengan properti bawaan atau library lain. Pakai satu properti milikmu sendiri, misalnya `req.konteks`',
           ],
         ],
       ),
       p(
-        'Baris terakhir punya alasan yang jarang disebut. Objek `req` milik Node, dan Express serta setiap pustaka pihak ketiga menambahkan properti ke sana. Menulis `req.user` terlihat wajar sampai sebuah pustaka autentikasi lain memakai nama yang sama dengan bentuk isi yang berbeda, dan bug yang dihasilkannya muncul jauh dari tempat penyebabnya. Menaruh seluruh titipanmu di bawah satu properti, misalnya `req.konteks.pengguna`, menghapus kemungkinan itu sepenuhnya.',
+        'Baris terakhir punya alasan yang jarang disebut. Objek `req` milik Node, dan Express serta setiap library pihak ketiga menambahkan properti ke sana. Menulis `req.user` terlihat wajar sampai sebuah library autentikasi lain memakai nama yang sama dengan bentuk isi yang berbeda, dan bug yang dihasilkannya muncul jauh dari tempat penyebabnya. Menaruh seluruh titipanmu di bawah satu properti, misalnya `req.konteks.pengguna`, menghapus kemungkinan itu sepenuhnya.',
       ),
       references(
         {
@@ -2619,7 +2619,7 @@ export const lessons: LessonDraft[] = [
         "Middleware ini menangkap dua error yang dilempar `express.json()` dan menerjemahkannya menjadi jawaban yang tepat. `SyntaxError` dengan properti `body` menandakan isi yang dikirim bukan JSON yang sah — kesalahan **klien**, jadi `400`, bukan `500` yang akan membunyikan alarm pemantauanmu untuk sesuatu yang berjalan normal. `err.type === 'entity.too.large'` menandakan batas `limit` yang kamu pasang tadi bekerja, dan status `413` memberitahu klien secara spesifik bahwa yang salah adalah ukurannya, bukan isinya.",
       ),
       p(
-        'Baris `next(err)` di ujung adalah bagian yang paling mudah terlupa. Error yang bukan salah satu dari kedua jenis di atas **harus** diteruskan ke penangan error berikutnya; menghilangkan baris itu membuat semua error lain tertelan diam-diam dan permintaannya menggantung sampai timeout. Perhatikan `next` dipanggil dengan argumen — `next(err)` berarti "lanjutkan ke penanganan error", berbeda dari `next()` kosong yang berarti "lanjutkan ke middleware biasa berikutnya".',
+        'Baris `next(err)` di ujung adalah bagian yang paling mudah terlupa. Error yang bukan salah satu dari kedua jenis di atas **harus** diteruskan ke error handler berikutnya; menghilangkan baris itu membuat semua error lain tertelan diam-diam dan permintaannya menggantung sampai timeout. Perhatikan `next` dipanggil dengan argumen — `next(err)` berarti "lanjutkan ke penanganan error", berbeda dari `next()` kosong yang berarti "lanjutkan ke middleware biasa berikutnya".',
       ),
       callout(
         'tip',
@@ -2728,12 +2728,12 @@ export const lessons: LessonDraft[] = [
         'Baris "tanpa Content-Type" memuat temuan yang berguna, yaitu ternyata headernya tetap ada dan berisi `text/plain`, sebab `fetch` mengisinya sendiri ketika body-nya string. Jadi pengujian "tanpa header" dengan alat yang berbeda bisa memberi hasil yang berbeda, dan itu alasan menguji juga dengan `curl` yang mengirim persis apa yang ditulis.',
       ),
       p(
-        'Di Express, empat dari lima keadaan itu ditangani `express.json()`, dan kegagalannya muncul sebagai error yang dilempar ke rantai. Karena itu ia harus ditangkap di penangan error terpusat, bukan dibiarkan.',
+        'Di Express, empat dari lima keadaan itu ditangani `express.json()`, dan kegagalannya muncul sebagai error yang dilempar ke rantai. Karena itu ia harus ditangkap di error handler terpusat, bukan dibiarkan.',
       ),
       code(
         'ts',
         `
-        // Penangan error yang menerjemahkan kegagalan express.json()
+        // Error handler yang menerjemahkan kegagalan express.json()
         // menjadi respons yang bisa dipahami klien.
         app.use((err, req, res, next) => {
           // Badan bukan JSON yang sah.
@@ -3021,7 +3021,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan `hapusCatatan` di service melempar `KesalahanTidakBerhak` alih-alih memanggil `res.status(403)`. Itulah wujud nyata janji "tidak tahu req/res", sebab service menyatakan **apa yang salah** sedangkan controller, atau penangan error terpusat, yang menerjemahkannya menjadi status HTTP. Karena itu fungsi yang sama bisa dipanggil dari skrip perawatan atau job terjadwal tanpa objek `res` sama sekali. Perhatikan pula ia mengembalikan `false` untuk catatan yang tidak ada dan **melempar** untuk yang bukan miliknya, dua keadaan berbeda yang layak dijawab berbeda.',
+        'Perhatikan `hapusCatatan` di service melempar `KesalahanTidakBerhak` alih-alih memanggil `res.status(403)`. Itulah wujud nyata janji "tidak tahu req/res", sebab service menyatakan **apa yang salah** sedangkan controller, atau error handler terpusat, yang menerjemahkannya menjadi status HTTP. Karena itu fungsi yang sama bisa dipanggil dari skrip perawatan atau job terjadwal tanpa objek `res` sama sekali. Perhatikan pula ia mengembalikan `false` untuk catatan yang tidak ada dan **melempar** untuk yang bukan miliknya, dua keadaan berbeda yang layak dijawab berbeda.',
       ),
       p(
         'Di repository, komentar "pertahanan kedua terhadap IDOR" menjelaskan sesuatu yang mudah dikira berlebihan: pemilik sudah diperiksa di service, mengapa `penulis_id` diperiksa lagi di `WHERE`? Karena pemeriksaan di lapisan data adalah yang **tidak bisa dilewati**. Satu pemanggilan baru yang lupa melewati service akan tetap aman, dan `rowCount > 0` menjadi bukti apakah barisnya benar-benar terhapus. Perhatikan juga seluruh nilai dikirim sebagai parameter `$1`, `$2`, `$3` — tidak ada satu pun yang disisipkan ke dalam teks query, sesuai aturan di sub-bab 3.10. Query-nya juga menutup `ORDER BY` dengan `id DESC` sebagai pemecah seri, dan menyaring `dihapus_pada IS NULL` karena skemanya memakai soft delete.',
@@ -3303,7 +3303,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'bentuk respons seragam',
           meaning:
-            'Satu bentuk untuk seluruh API — `{ data, meta }` untuk sukses, `{ error: { kode, pesan, field } }` untuk gagal. Nilainya bagi klien: satu penangan error untuk semua endpoint, bukan satu per endpoint.',
+            'Satu bentuk untuk seluruh API — `{ data, meta }` untuk sukses, `{ error: { kode, pesan, field } }` untuk gagal. Nilainya bagi klien: satu error handler untuk semua endpoint, bukan satu per endpoint.',
         },
         {
           term: 'kebocoran lewat SELECT *',
@@ -3506,7 +3506,7 @@ export const lessons: LessonDraft[] = [
           "requestId": "9546c1ef-e2d1-4d18-9f01"  // untuk menemukan barisnya di log
         }
 
-        // Keberhasilan — datanya di akar, tanpa pembungkus yang tidak perlu.
+        // Keberhasilan — datanya di akar, tanpa wrapper yang tidak perlu.
         { "id": 2, "judul": "Belanja", "selesai": false }
 
         // Untuk daftar, sertakan keterangan paginasinya:
@@ -3534,7 +3534,7 @@ export const lessons: LessonDraft[] = [
         // Yang membacanya dan menyimpulkan SEHAT:
         //   - cache browser dan CDN, yang menyimpan jawaban ini sebagai hasil sah
         //   - load balancer dan health check
-        //   - pustaka percobaan ulang, yang tidak akan mencoba lagi
+        //   - library percobaan ulang, yang tidak akan mencoba lagi
         //   - sistem pemantauan, yang melaporkan tingkat error nol
         //   - fetch di sisi klien, yang r.ok-nya bernilai true
         //
@@ -3677,7 +3677,7 @@ export const lessons: LessonDraft[] = [
             'Turunan `Error` yang membawa informasi tambahan — status, kode, dan boleh-tidaknya ditampilkan. Ia yang membuat service bisa **melempar makna** (`KesalahanTidakDitemukan`) tanpa tahu apa pun soal HTTP.',
         },
         {
-          term: 'bendera tampilkan',
+          term: 'flag tampilkan',
           meaning:
             'Penanda apakah pesan error boleh dikirim ke klien apa adanya. Ia memisahkan kegagalan yang **memang bagian dari kontrak** (validasi, tidak ditemukan) dari **bug**, yang pesannya bisa memuat nama tabel atau jalur file.',
         },
@@ -3689,7 +3689,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'res.headersSent',
           meaning:
-            'Bernilai `true` kalau jawaban **sudah mulai dikirim**. Menulis status lagi setelah itu akan melempar error baru di dalam penangan error. Karena itu penangan menyerahkannya ke Express dengan `next(err)`.',
+            'Bernilai `true` kalau jawaban **sudah mulai dikirim**. Menulis status lagi setelah itu akan melempar error baru di dalam error handler. Karena itu handler menyerahkannya ke Express dengan `next(err)`.',
         },
         {
           term: '4xx dicatat ringkas, 5xx dicatat lengkap',
@@ -3759,7 +3759,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Bendera `tampilkan` itulah yang memisahkan kegagalan yang **memang bagian dari kontrak** (validasi, tidak ditemukan) dari **bug** yang pesannya tidak boleh keluar.',
+        'Flag `tampilkan` itulah yang memisahkan kegagalan yang **memang bagian dari kontrak** (validasi, tidak ditemukan) dari **bug** yang pesannya tidak boleh keluar.',
       ),
 
       h2('Melempar dari service'),
@@ -3780,7 +3780,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perhatikan service ini tidak menyebut angka status satu kali pun — ia hanya melempar `KesalahanTidakDitemukan`, dan penangan terpusat nanti yang menerjemahkannya. Itulah yang menjaga janji "service tidak tahu HTTP" sekaligus membuat pemetaan status terkumpul di satu tempat, bukan tersebar di puluhan handler yang bisa saling tidak konsisten.',
+        'Perhatikan service ini tidak menyebut angka status satu kali pun — ia hanya melempar `KesalahanTidakDitemukan`, dan handler terpusat nanti yang menerjemahkannya. Itulah yang menjaga janji "service tidak tahu HTTP" sekaligus membuat pemetaan status terkumpul di satu tempat, bukan tersebar di puluhan handler yang bisa saling tidak konsisten.',
       ),
       p(
         'Bagian paling penting adalah komentarnya, yaitu catatan milik orang lain dijawab **404, bukan 403**. Sekilas `403 Tidak berhak` terasa lebih jujur, tetapi ia membocorkan satu fakta, bahwa catatan dengan id itu memang ada. Penyerang tinggal mencoba id berurutan dan memetakan mana yang terpakai, hanya dari beda kode statusnya. Dengan menjawab `404` untuk keduanya, "tidak ada" dan "bukan milikmu" menjadi tidak bisa dibedakan dari luar. Pilih pola ini untuk data yang keberadaannya sendiri bersifat privat, sedangkan untuk sumber daya yang memang publik dan hanya aksinya yang dibatasi, `403` tetap jawaban yang tepat.',
@@ -3944,7 +3944,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Ketiadaan `try/catch` di baris terakhir adalah perubahan besar dari Express 4. Di Express 4, error yang dilempar dari fungsi `async` **tidak** sampai ke penangan error dan permintaannya menggantung, sehingga setiap handler async harus dibungkus. Express 5 menangkap promise yang ditolak dan meneruskannya ke rantai error dengan sendirinya.',
+        'Ketiadaan `try/catch` di baris terakhir adalah perubahan besar dari Express 4. Di Express 4, error yang dilempar dari fungsi `async` **tidak** sampai ke error handler dan permintaannya menggantung, sehingga setiap handler async harus dibungkus. Express 5 menangkap promise yang ditolak dan meneruskannya ke rantai error dengan sendirinya.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -3966,13 +3966,13 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Dijalankan sungguhan dengan Node 26.5.0. Inilah yang terjadi di Express 4 tanpa pembungkus.',
+            'Dijalankan sungguhan dengan Node 26.5.0. Inilah yang terjadi di Express 4 tanpa wrapper.',
         },
       ),
       p(
         'Kliennya tidak menerima `500` melainkan **tidak menerima apa pun**, dan menunggu sampai batas waktunya habis. Bagi pengguna, halaman yang berputar tiga puluh detik lalu gagal jauh lebih buruk daripada pesan gagal yang muncul seketika.',
       ),
-      p('Tanpa penangan `unhandledRejection`, akibatnya lebih keras lagi.'),
+      p('Tanpa handler `unhandledRejection`, akibatnya lebih keras lagi.'),
       code(
         'text',
         `
@@ -3990,7 +3990,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Penangan error terpusatnya sendiri punya beberapa kewajiban yang mudah terlewat, dan tiap barisnya menjawab satu kegagalan nyata.',
+        'Error handler terpusatnya sendiri punya beberapa kewajiban yang mudah terlewat, dan tiap barisnya menjawab satu kegagalan nyata.',
       ),
       code(
         'ts',
@@ -4000,7 +4000,7 @@ export const lessons: LessonDraft[] = [
         app.use((err, req, res, next) => {
           const requestId = req.konteks?.requestId;
 
-          // 1. Respons sudah terkirim sebagian? Serahkan ke penangan bawaan Express,
+          // 1. Respons sudah terkirim sebagian? Serahkan ke handler bawaan Express,
           //    yang akan memutus sambungannya. Mencoba menjawab lagi menghasilkan
           //    ERR_HTTP_HEADERS_SENT dan menutupi error aslinya.
           if (res.headersSent) return next(err);
@@ -4030,7 +4030,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Ada satu kelas kegagalan yang **tidak** bisa dijangkau penangan ini, yaitu error yang terjadi di luar siklus permintaan, misalnya di dalam `setInterval`, di dalam job latar, atau pada peristiwa aliran. Untuk itu jaring pengaman tingkat proses tetap diperlukan.',
+        'Ada satu kelas kegagalan yang **tidak** bisa dijangkau handler ini, yaitu error yang terjadi di luar siklus permintaan, misalnya di dalam `setInterval`, di dalam job latar, atau pada event aliran. Untuk itu jaring pengaman tingkat proses tetap diperlukan.',
       ),
       code(
         'ts',
@@ -4065,7 +4065,7 @@ export const lessons: LessonDraft[] = [
             'Tiga puluh bentuk respons yang tidak seragam. Lempar error bermakna, tangani di satu tempat',
           ],
           [
-            'Menulis penangan error dengan tiga argumen',
+            'Menulis error handler dengan tiga argumen',
             '`next` tidak dipakai',
             'Diuji sungguhan, Express mengenalinya dari jumlah argumen. Tiga argumen tidak pernah menerima error',
           ],
@@ -4450,7 +4450,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Inilah arti gagal cepat. Proses yang menolak menyala karena satu variabel hilang jauh lebih murah daripada proses yang menyala, dinyatakan sehat oleh pemeriksa kesehatan, menerima lalu lintas, lalu gagal pada permintaan pertama yang menyentuh bagian itu. Yang kedua terlihat seperti bug aplikasi, dan penelusurannya dimulai dari tempat yang salah.',
+        'Inilah arti gagal cepat. Proses yang menolak menyala karena satu variabel hilang jauh lebih murah daripada proses yang menyala, dinyatakan sehat oleh health check, menerima lalu lintas, lalu gagal pada permintaan pertama yang menyentuh bagian itu. Yang kedua terlihat seperti bug aplikasi, dan penelusurannya dimulai dari tempat yang salah.',
       ),
       p('Satu jebakan `z.coerce` perlu diketahui, dan ia diukur sungguhan.'),
       code(
@@ -4741,7 +4741,7 @@ export const lessons: LessonDraft[] = [
         '`log.child({ reqId })` membuat logger turunan yang **selalu** menyertakan `reqId` di setiap baris yang ditulis darinya. Karena logger ini dititipkan sebagai `req.log`, seluruh controller dan middleware sesudahnya cukup memanggil `req.log.info(...)` tanpa pernah mengulang id-nya — dan tidak ada baris yang bisa lupa menyertakannya.',
       ),
       p(
-        "Dua detail terakhir sering ditanyakan. `process.hrtime.bigint()` dipakai alih-alih `Date.now()` karena ia jam beresolusi nanodetik yang **tidak terpengaruh** penyesuaian waktu sistem — pembagian `/ 1e6` mengubahnya menjadi milidetik. Dan pemilihan level ditulis sebagai `res.statusCode >= 500 ? 'error' : 'info'`, mengikuti pembagian yang sama seperti pada penangan error: `5xx` adalah masalahmu dan layak memicu perhatian, sedangkan `4xx` adalah bagian normal dari melayani klien.",
+        "Dua detail terakhir sering ditanyakan. `process.hrtime.bigint()` dipakai alih-alih `Date.now()` karena ia jam beresolusi nanodetik yang **tidak terpengaruh** penyesuaian waktu sistem — pembagian `/ 1e6` mengubahnya menjadi milidetik. Dan pemilihan level ditulis sebagai `res.statusCode >= 500 ? 'error' : 'info'`, mengikuti pembagian yang sama seperti pada error handler: `5xx` adalah masalahmu dan layak memicu perhatian, sedangkan `4xx` adalah bagian normal dari melayani klien.",
       ),
 
       h2('Level dan kapan memakainya'),
@@ -4751,7 +4751,7 @@ export const lessons: LessonDraft[] = [
           ['`fatal`', 'Aplikasi harus berhenti'],
           ['`error`', 'Operasi gagal dan butuh perhatian — 5xx, kegagalan tak terduga'],
           ['`warn`', 'Aneh tapi tertangani — 4xx, retry, batas hampir tercapai'],
-          ['`info`', 'Peristiwa normal — permintaan selesai, server menyala'],
+          ['`info`', 'Event normal — permintaan selesai, server menyala'],
           ['`debug`', 'Detail untuk pengembangan — tidak dinyalakan di produksi'],
         ],
       ),
@@ -4848,8 +4848,7 @@ export const lessons: LessonDraft[] = [
         });
         `,
         {
-          caption:
-            'Peristiwa finish dipilih karena ia terpancar setelah respons benar-benar terkirim.',
+          caption: 'Event finish dipilih karena ia terpancar setelah respons benar-benar terkirim.',
         },
       ),
 
@@ -4869,8 +4868,8 @@ export const lessons: LessonDraft[] = [
         BENTUK 2 — objek dicetak apa adanya
           console.log('data:', data);
 
-          Menghasilkan keluaran multi-baris. Satu peristiwa jadi beberapa baris,
-          dan sistem pengumpul log memperlakukannya sebagai beberapa peristiwa
+          Menghasilkan keluaran multi-baris. Satu event jadi beberapa baris,
+          dan sistem pengumpul log memperlakukannya sebagai beberapa event
           yang tidak berhubungan.
 
         BENTUK 3 — mencatat seluruh request body
@@ -4883,7 +4882,7 @@ export const lessons: LessonDraft[] = [
         BENTUK 4 — menulis log ke file di dalam container
           fs.appendFileSync('/app/log/app.log', baris);
 
-          File-nya hilang saat container diganti, memblokir utas karena Sync,
+          File-nya hilang saat container diganti, memblokir thread karena Sync,
           dan tidak terbaca oleh sistem pengumpul log. Tulis ke stdout.
         `,
       ),
@@ -4911,7 +4910,7 @@ export const lessons: LessonDraft[] = [
           return nilai;
         }
 
-        // Dipakai sekali, di middleware pencatat — bukan di tiap handler.
+        // Dipakai sekali, di middleware logger — bukan di tiap handler.
         logger.info({ requestId, body: sensor(req.body) });
         `,
         {
@@ -4958,7 +4957,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mencatat di awal handler, bukan di akhir',
             'Supaya pasti tercatat',
-            'Status dan durasinya belum ada pada saat itu. Catat pada peristiwa `finish`',
+            'Status dan durasinya belum ada pada saat itu. Catat pada event `finish`',
           ],
         ],
       ),
@@ -4982,7 +4981,7 @@ export const lessons: LessonDraft[] = [
           label: 'process.hrtime.bigint()',
           href: 'https://nodejs.org/api/process.html#processhrtimebigint',
           source: 'Node.js',
-          note: 'Pengukur durasi beresolusi tinggi yang dipakai contoh pencatat permintaan.',
+          note: 'Pengukur durasi beresolusi tinggi yang dipakai contoh logger permintaan.',
         },
         {
           label: 'crypto.randomUUID()',
@@ -5319,7 +5318,7 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Kunci bertitik ini cocok dengan penamaan field di sebagian besar pustaka formulir.',
+            'Kunci bertitik ini cocok dengan penamaan field di sebagian besar library formulir.',
         },
       ),
 
@@ -5382,7 +5381,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan dengan zod 4.4.3.' },
       ),
       p(
-        'Batas `.max(100)` pada `limit` itu bukan kerewelan melainkan kontrol ketersediaan. Tanpanya, satu permintaan dengan `?limit=1000000` memaksa server membaca sejuta baris dari database lalu menyusunnya jadi JSON, dan itu menahan utasnya persis seperti yang diukur pada sub-bab runtime.',
+        'Batas `.max(100)` pada `limit` itu bukan kerewelan melainkan kontrol ketersediaan. Tanpanya, satu permintaan dengan `?limit=1000000` memaksa server membaca sejuta baris dari database lalu menyusunnya jadi JSON, dan itu menahan thread-nya persis seperti yang diukur pada sub-bab runtime.',
       ),
       p(
         'Menempatkan validasinya sebagai middleware membuat setiap rute memakainya dengan satu baris.',
@@ -5443,11 +5442,11 @@ export const lessons: LessonDraft[] = [
           [
             'Tidak membatasi `limit` pada endpoint daftar',
             'Penggunanya tidak akan minta sebanyak itu',
-            '`?limit=1000000` memaksa membaca sejuta baris dan menahan utasnya. Batas adalah kontrol ketersediaan',
+            '`?limit=1000000` memaksa membaca sejuta baris dan menahan thread-nya. Batas adalah kontrol ketersediaan',
           ],
           [
             'Menulis validasi sebagai rangkaian `if` di handler',
-            'Tidak perlu pustaka tambahan',
+            'Tidak perlu library tambahan',
             'Berhenti di kesalahan pertama, tidak tahu indeks array, dan tersebar di setiap handler',
           ],
           [
@@ -5812,7 +5811,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: '2. Kerangka aplikasi',
-          body: 'Rakit `app.js` dengan helmet, batas body, pencatat, rate limit, dan penanganError. Uji `/health` sebelum menulis satu pun endpoint bisnis.',
+          body: 'Rakit `app.js` dengan helmet, batas body, logger, rate limit, dan penanganError. Uji `/health` sebelum menulis satu pun endpoint bisnis.',
         },
         {
           title: '3. Repository, dengan otorisasi di query',
@@ -5928,7 +5927,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Lima keputusan di dalamnya masing-masing menjawab sesuatu yang sudah diukur. Paginasi memakai keyset karena `OFFSET 250000` terbukti membaca 250.020 baris untuk memberi dua puluh. `PATCH` dipakai alih-alih `PUT` karena `PUT` terbukti mengosongkan field yang tidak dikirim. `DELETE` menjawab `204` dua kali karena idempotensi terbukti menjadi syarat agar percobaan ulang aman. Kepemilikan dibatasi di dalam query karena membandingkannya setelah data diambil bukan kontrol akses. Dan tidak ada `try/catch` karena Express 5 meneruskan penolakan promise ke penangan terpusat.',
+        'Lima keputusan di dalamnya masing-masing menjawab sesuatu yang sudah diukur. Paginasi memakai keyset karena `OFFSET 250000` terbukti membaca 250.020 baris untuk memberi dua puluh. `PATCH` dipakai alih-alih `PUT` karena `PUT` terbukti mengosongkan field yang tidak dikirim. `DELETE` menjawab `204` dua kali karena idempotensi terbukti menjadi syarat agar percobaan ulang aman. Kepemilikan dibatasi di dalam query karena membandingkannya setelah data diambil bukan kontrol akses. Dan tidak ada `try/catch` karena Express 5 meneruskan penolakan promise ke handler terpusat.',
       ),
 
       h2('Saat error-nya muncul'),

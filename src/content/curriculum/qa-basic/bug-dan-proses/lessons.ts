@@ -1145,7 +1145,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Daftar perbaikan dari developer tersedia',
-            'Query pemeriksa kesehatan data tidak menghasilkan baris',
+            'Query health check data tidak menghasilkan baris',
           ],
           [
             'Requirement versi 1.3 tidak berubah sejak rencana dibuat',
@@ -1203,7 +1203,7 @@ export const lessons: LessonDraft[] = [
                         2. regression pesanan, decision table dan state transition
                         3. regression pendaftaran, EP dan BVA
                         4. hak akses dua akun, tampilan ponsel dan keyboard
-                        5. query pemeriksa kesehatan data
+                        5. query health check data
           Selesai jika: semua test risiko tinggi dijalankan, tidak ada bug kritis
                         atau tinggi terbuka, query pemeriksa bersih
 
@@ -2105,9 +2105,9 @@ export const lessons: LessonDraft[] = [
         'R-02 kini lulus, sehingga laporan regression ongkir bisa ditutup. Laporan itu ditutup oleh Rina setelah confirmation test-nya lulus, bukan oleh developer saat mengirim perbaikan, sama seperti alur di sub-bab 4.3.',
       ),
 
-      h2('Langkah 3, query pemeriksa kesehatan data'),
+      h2('Langkah 3, query health check data'),
       p(
-        'Setelah suite selesai, Rina menjalankan kelima query pemeriksa kesehatan data dari sub-bab 3.6 ditambah query oracle ongkir. Langkah ini sengaja dikerjakan sebelum langkah 4, karena langkah 4 akan mengubah data dengan sengaja.',
+        'Setelah suite selesai, Rina menjalankan kelima query health check data dari sub-bab 3.6 ditambah query oracle ongkir. Langkah ini sengaja dikerjakan sebelum langkah 4, karena langkah 4 akan mengubah data dengan sengaja.',
       ),
       code(
         'bash',
@@ -2212,7 +2212,7 @@ export const lessons: LessonDraft[] = [
             'Menurut severity masih ada 5, menurut priority masih ada 4',
           ],
           [
-            'Query pemeriksa kesehatan data tidak menghasilkan baris',
+            'Query health check data tidak menghasilkan baris',
             'Tercapai, dengan catatan',
             'Bersih setelah suite. Bug stok dari buku di dua baris masih bisa membuat stok minus',
           ],
@@ -2272,7 +2272,7 @@ export const lessons: LessonDraft[] = [
         'Daftar periksa laporan penutup',
         'Versi yang diuji dicatat dan sudah dipastikan lewat endpoint versi',
         'Seluruh regression suite dijalankan di versi akhir, bukan hanya test untuk perubahan terakhir',
-        'Query pemeriksa kesehatan data dijalankan sebelum pengecekan yang sengaja mengubah data',
+        'Query health check data dijalankan sebelum pengecekan yang sengaja mengubah data',
         'Setiap bug yang ditunda dicek ulang di versi akhir',
         'Setiap exit criteria dinilai satu per satu dengan buktinya',
         'Exit criteria yang tidak tercapai ditulis terang di ringkasan',
@@ -2385,7 +2385,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Dua kejadian saat mengecek ulang bug yang ditunda bisa merusak sesi kalau urutannya salah. Yang pertama terjadi pada query pemeriksa kesehatan data.',
+        'Dua kejadian saat mengecek ulang bug yang ditunda bisa merusak sesi kalau urutannya salah. Yang pertama terjadi pada query health check data.',
       ),
       code(
         'text',

@@ -133,7 +133,7 @@ export const lessons: LessonDraft[] = [
         'Keempat variabel ini adalah perbedaan yang **memang harus ada** — kebalikan dari daftar sebelumnya yang harus diseragamkan. `APP_DEBUG=false` di produksi menutup kebocoran terbesar: halaman error mode debug menampilkan stack trace, potongan kode, dan pada beberapa versi isi environment beserta kredensial database. Satu error yang sengaja dipicu sudah cukup untuk mendapat semuanya.',
       ),
       p(
-        '`LOG_LEVEL` berbeda karena kebutuhannya berbeda: di pengembangan kamu ingin melihat segalanya, di produksi `debug` akan membanjiri penyimpanan log dan menenggelamkan peristiwa yang benar-benar penting. Dan `NODE_ENV=production` bukan sekadar penanda — banyak library memakai nilai itu untuk menyalakan jalur cepat dan mematikan pemeriksaan yang hanya berguna saat mengembangkan.',
+        '`LOG_LEVEL` berbeda karena kebutuhannya berbeda: di pengembangan kamu ingin melihat segalanya, di produksi `debug` akan membanjiri penyimpanan log dan menenggelamkan event yang benar-benar penting. Dan `NODE_ENV=production` bukan sekadar penanda — banyak library memakai nilai itu untuk menyalakan jalur cepat dan mematikan pemeriksaan yang hanya berguna saat mengembangkan.',
       ),
       p(
         'Komentar berhuruf besar pada `MAIL_MAILER` menandai kecelakaan yang tidak bisa dibatalkan, dan bahayanya lebih halus daripada yang terlihat. Bukan hanya "jangan kirim email uji ke pengguna" — satu seeder yang memicu notifikasi, atau satu tes yang lupa `Notification::fake()`, bisa mengirim **ribuan** email ke alamat sungguhan sekaligus. Email yang sudah terkirim tidak bisa ditarik.',
@@ -244,7 +244,7 @@ export const lessons: LessonDraft[] = [
           Sistem di dalam image: Alpine Linux v3.24
 
         "Jalan di laptop saya" sering berarti "jalan pada versi Node
-        yang berbeda, di atas pustaka sistem yang berbeda".
+        yang berbeda, di atas library sistem yang berbeda".
         `,
       ),
 
@@ -423,7 +423,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'NODE_ENV',
           meaning:
-            'Environment variable konvensional di ekosistem Node.js yang bernilai `development`, `production`, atau `test`. Banyak pustaka mengubah perilakunya berdasarkan nilai ini, misalnya React membuang pemeriksaan pengembangan saat bernilai `production`. Jebakannya, menyetel nilai ini lebih awal dari yang kamu kira bisa membuat pemasangan dependensi melewatkan `devDependencies` yang masih dibutuhkan proses build.',
+            'Environment variable konvensional di ekosistem Node.js yang bernilai `development`, `production`, atau `test`. Banyak library mengubah perilakunya berdasarkan nilai ini, misalnya React membuang pemeriksaan pengembangan saat bernilai `production`. Jebakannya, menyetel nilai ini lebih awal dari yang kamu kira bisa membuat pemasangan dependensi melewatkan `devDependencies` yang masih dibutuhkan proses build.',
         },
       ),
 
@@ -517,7 +517,7 @@ export const lessons: LessonDraft[] = [
         4. Build                     dengan env lingkungan TUJUAN
         5. Migrasi database          sebelum kode baru menerima trafik
         6. Deploy artefak
-        7. Restart pekerja antrean   queue:restart
+        7. Restart queue worker      queue:restart
         8. Verifikasi
         `,
       ),
@@ -531,12 +531,12 @@ export const lessons: LessonDraft[] = [
         'Langkah 5 diletakkan **sebelum** kode baru menerima trafik, dan itu urutan yang menentukan. Kode baru yang berjalan di atas skema lama akan gagal mencari kolom yang belum ada. Perhatikan ini menuntut migrasinya bersifat **aditif** dengan menambah kolom alih-alih menghapus, sesuai pola expand–migrate–contract. Migrasi yang menghapus kolom harus menunggu rilis berikutnya, setelah tidak ada lagi kode yang memakainya.',
       ),
       p(
-        'Langkah 7 yang paling sering terlupa, dan alasannya ada di peringatan berikut: pekerja antrean memuat kode **sekali** saat dijalankan. Tanpa `queue:restart`, pekerja lama tetap menjalankan kode lama — sehingga perbaikan yang sudah rilis tetap gagal dengan cara yang persis sama, dan tidak ada yang tampak salah di kodenya.',
+        'Langkah 7 yang paling sering terlupa, dan alasannya ada di peringatan berikut: queue worker memuat kode **sekali** saat dijalankan. Tanpa `queue:restart`, worker lama tetap menjalankan kode lama — sehingga perbaikan yang sudah rilis tetap gagal dengan cara yang persis sama, dan tidak ada yang tampak salah di kodenya.',
       ),
       callout(
         'danger',
         'Langkah 7 sangat sering terlupa',
-        'Pekerja antrean memuat kode **sekali** saat dijalankan. Setelah deploy, pekerja lama masih menjalankan kode lama sampai dimulai ulang — menghasilkan bug yang membingungkan: perbaikan sudah di-deploy tapi job tetap gagal dengan cara yang sama.',
+        'Queue worker memuat kode **sekali** saat dijalankan. Setelah deploy, worker lama masih menjalankan kode lama sampai dimulai ulang — menghasilkan bug yang membingungkan: perbaikan sudah di-deploy tapi job tetap gagal dengan cara yang sama.',
       ),
 
       h2('Artefak build tidak boleh memuat rahasia'),
@@ -599,7 +599,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Akibat praktisnya jelas. Nilai yang perlu bisa diubah tanpa rilis, misalnya feature flag atau ambang pembatasan laju, harus dibaca **di dalam** fungsi yang berjalan per permintaan, bukan di tingkat modul.',
+        'Akibat praktisnya jelas. Nilai yang perlu bisa diubah tanpa rilis, misalnya feature flag atau ambang rate limiting, harus dibaca **di dalam** fungsi yang berjalan per permintaan, bukan di tingkat modul.',
       ),
       code(
         'text',
@@ -1327,7 +1327,7 @@ export const lessons: LessonDraft[] = [
         'Empat baris ini melakukan seluruh yang dilakukan Certbot **plus** konfigurasi Nginx sekaligus. Caddy menerbitkan sertifikat, memasangnya, mengalihkan HTTP ke HTTPS, dan memperbaruinya otomatis — tanpa satu pun baris tambahan. Itu bukan hanya lebih ringkas: ia menghapus kelas kesalahan konfigurasi TLS yang harus ditulis manual di Nginx.',
       ),
       p(
-        'Perhatikan tidak ada penyebutan sertifikat, port 443, maupun `redirect` di mana pun. Caddy menyimpulkannya dari kenyataan bahwa blok ini dinamai sebuah **domain**. Harganya: kendali yang lebih sedikit atas detail TLS, dan satu perkakas lagi yang perlu dipahami tim. Untuk project yang tidak butuh penyetelan khusus, pertukaran itu hampir selalu menguntungkan.',
+        'Perhatikan tidak ada penyebutan sertifikat, port 443, maupun `redirect` di mana pun. Caddy menyimpulkannya dari kenyataan bahwa blok ini dinamai sebuah **domain**. Harganya: kendali yang lebih sedikit atas detail TLS, dan satu tool lagi yang perlu dipahami tim. Untuk project yang tidak butuh penyetelan khusus, pertukaran itu hampir selalu menguntungkan.',
       ),
       p(
         'Peringatan berikutnya tetap berlaku untuk kedua pendekatan. Sertifikat kedaluwarsa bukan peringatan kecil — **browser menolak memuat situsnya sama sekali**, dan gangguannya total. Pembaruan otomatis memang biasanya bekerja; yang tidak boleh diandalkan adalah asumsi bahwa ia masih bekerja. Pasang pemantauan yang memberi tahu tiga puluh hari sebelum kedaluwarsa, sehingga kegagalannya ketahuan saat masih ada waktu memperbaikinya.',
@@ -1633,7 +1633,7 @@ export const lessons: LessonDraft[] = [
     'Lapisan di depan aplikasi, dan apa yang ia ambil alih.',
     [
       p(
-        'Aplikasi Node atau PHP-FPM jarang menghadap internet langsung. Di depannya ada reverse proxy yang mengambil alih TLS, kompresi, file statis, dan pembatasan laju — hal-hal yang tidak perlu dikerjakan aplikasimu.',
+        'Aplikasi Node atau PHP-FPM jarang menghadap internet langsung. Di depannya ada reverse proxy yang mengambil alih TLS, kompresi, file statis, dan rate limiting — hal-hal yang tidak perlu dikerjakan aplikasimu.',
       ),
 
       terms(
@@ -1660,7 +1660,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'X-Forwarded-Proto',
           meaning:
-            'Header yang memberi tahu aplikasi bahwa permintaan aslinya memakai `https`, meski yang sampai ke aplikasi berupa `http`. Tanpa membacanya, pengalihan yang dibuat aplikasi bisa mengarah balik ke `http` dan menghasilkan perulangan pengalihan.',
+            'Header yang memberi tahu aplikasi bahwa permintaan aslinya memakai `https`, meski yang sampai ke aplikasi berupa `http`. Tanpa membacanya, pengalihan yang dibuat aplikasi bisa mengarah balik ke `http` dan menghasilkan redirect loop.',
         },
         {
           term: 'trust proxy',
@@ -1925,7 +1925,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Hal itu punya akibat langsung pada pembatasan laju. Pembatas yang menghitung per IP sementara IP-nya dibaca dari header palsu tidak membatasi apa pun, sebab penyerang cukup mengganti nilainya pada setiap permintaan.',
+        'Hal itu punya akibat langsung pada rate limiting. Pembatas yang menghitung per IP sementara IP-nya dibaca dari header palsu tidak membatasi apa pun, sebab penyerang cukup mengganti nilainya pada setiap permintaan.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -2009,13 +2009,13 @@ export const lessons: LessonDraft[] = [
           - pengguna keluar sendiri secara acak
             -> sesi disimpan di memori proses. Pindahkan ke penyimpanan
                bersama, atau pakai sesi bertanda tangan di cookie
-          - pembatasan laju tidak berfungsi seperti seharusnya
+          - rate limiting tidak berfungsi seperti seharusnya
             -> hitungannya per instance, jadi batas sebenarnya berlipat
                sebanyak jumlah instance
           - file yang baru diunggah kadang tidak ditemukan
             -> disimpan di disk lokal satu instance. Pakai object storage
           - job berkala berjalan beberapa kali
-            -> setiap instance menjalankan penjadwalnya sendiri
+            -> setiap instance menjalankan scheduler-nya sendiri
         `,
       ),
 

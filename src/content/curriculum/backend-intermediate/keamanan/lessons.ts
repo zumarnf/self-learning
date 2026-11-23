@@ -55,7 +55,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'IDOR',
           meaning:
-            '**Insecure Direct Object Reference** — id sumber daya dipakai langsung dari input pengguna tanpa memeriksa kepemilikan. Menaikkan `/faktur/1042` menjadi `/faktur/1043` adalah serangan lengkapnya; tidak butuh perkakas apa pun.',
+            '**Insecure Direct Object Reference** — id sumber daya dipakai langsung dari input pengguna tanpa memeriksa kepemilikan. Menaikkan `/faktur/1042` menjadi `/faktur/1043` adalah serangan lengkapnya; tidak butuh tool apa pun.',
         },
         {
           term: 'escalation vertikal',
@@ -700,7 +700,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         '`Math.random()` tidak boleh untuk apa pun yang bersifat keamanan',
-        'Ia tidak dirancang kriptografis — keluarannya bisa diprediksi dari beberapa nilai sebelumnya. Token reset password, id sesi, dan kunci idempotensi yang dibuat dengannya bisa ditebak. Selalu `crypto.randomBytes()` atau `crypto.randomUUID()`.',
+        'Ia tidak dirancang kriptografis — keluarannya bisa diprediksi dari beberapa nilai sebelumnya. Token reset password, id sesi, dan idempotency key yang dibuat dengannya bisa ditebak. Selalu `crypto.randomBytes()` atau `crypto.randomUUID()`.',
       ),
 
       h2('Studi kasus di project nyata'),
@@ -727,7 +727,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Angka-angka ini mesin-spesifik. Yang tidak berubah adalah urutan besarannya.' },
       ),
       p(
-        'Alasan kedua kenapa hash tujuan umum tidak boleh dipakai adalah **garam**, dan efeknya terlihat langsung.',
+        'Alasan kedua kenapa hash tujuan umum tidak boleh dipakai adalah **salt**, dan efeknya terlihat langsung.',
       ),
       code(
         'text',
@@ -740,7 +740,7 @@ export const lessons: LessonDraft[] = [
 
           bcrypt Ana  : $2y$08$VoQiCHaXFg/3QyxEurkYk.YsKSuSGBgtPaMV/Ic17y0q61isLCype
           bcrypt Budi : $2y$08$BU3zOAAsEpa8mKxdfpdEw.h18NVVR6W.w5oTMADJKW5VUw/.JoSW.
-                                ^ garamnya berbeda, jadi hash-nya berbeda
+                                ^ salt-nya berbeda, jadi hash-nya berbeda
 
         Hash sha256 yang identik memberi tahu penyerang bahwa keduanya
         memakai password yang sama, dan satu kali pecah membuka dua akun.
@@ -871,9 +871,9 @@ export const lessons: LessonDraft[] = [
             'Diukur, sha256 479.027 kali lebih cepat dicoba daripada bcrypt cost=12. Cepat adalah kelemahannya',
           ],
           [
-            'Menambahkan garam sendiri lalu memakai `sha256`',
+            'Menambahkan salt sendiri lalu memakai `sha256`',
             'Kan sudah bergaram',
-            'Garam menutup tabel pelangi, bukan kecepatan. `password_hash` mengurus garam DAN biaya sekaligus',
+            'Salt menutup rainbow table, bukan kecepatan. `password_hash` mengurus salt DAN biaya sekaligus',
           ],
           [
             'Menaruh data sensitif di dalam payload JWT',
@@ -1517,7 +1517,7 @@ export const lessons: LessonDraft[] = [
           ],
           ['Kupon tanpa batas pemakaian per akun', 'Bisa dipakai berulang lewat akun baru'],
           ['Harga dikirim dari klien', 'Klien bisa mengirim harga berapa pun'],
-          ['Ekspor tanpa batas laju', 'Satu akun bisa menarik seluruh basis data'],
+          ['Ekspor tanpa rate limit', 'Satu akun bisa menarik seluruh basis data'],
           ['Undangan tanpa kedaluwarsa', 'Link lama tetap memberi akses selamanya'],
         ],
       ),
@@ -2163,7 +2163,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             "`frame-ancestors 'none'`",
-            'Melarang halamanmu dimuat di dalam bingkai situs lain',
+            'Melarang halamanmu dimuat di dalam frame situs lain',
             'Clickjacking: tombolmu ditumpuk di bawah halaman penyerang',
           ],
           [
@@ -3015,7 +3015,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Manajemen sesi'),
       table(
-        ['Peristiwa', 'Yang harus terjadi'],
+        ['Event', 'Yang harus terjadi'],
         [
           ['Login berhasil', 'Regenerasi ID sesi'],
           ['Keluar', 'Cabut di **server**, bukan hanya hapus cookie'],
@@ -3152,9 +3152,9 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        TANPA PEMBATASAN LAJU — diukur, lalu diskalakan
+        TANPA RATE LIMITING — diukur, lalu diskalakan
 
-          tanpa pembatasan laju : ~350 tebakan / 10 detik
+          tanpa rate limiting : ~350 tebakan / 10 detik
             (diukur 200 ms lalu diskalakan; batasnya di sini adalah
              biaya scrypt itu sendiri, bukan aturan apa pun)
 
@@ -3167,7 +3167,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Pembatasan lajunya harus dipasang di dua sumbu sekaligus, sebab masing-masing menutup serangan yang berbeda.',
+        'Rate limiting-nya harus dipasang di dua sumbu sekaligus, sebab masing-masing menutup serangan yang berbeda.',
       ),
       code(
         'text',
@@ -3311,7 +3311,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'webhook',
           meaning:
-            'Permintaan HTTP yang **dikirim layanan lain ke servermu** saat suatu peristiwa terjadi — misalnya "pembayaran berhasil". Ia endpoint publik, jadi asalnya harus dibuktikan, bukan dipercaya.',
+            'Permintaan HTTP yang **dikirim layanan lain ke servermu** saat suatu event terjadi — misalnya "pembayaran berhasil". Ia endpoint publik, jadi asalnya harus dibuktikan, bukan dipercaya.',
         },
         {
           term: 'HMAC',
@@ -3331,12 +3331,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'at-least-once',
           meaning:
-            'Jaminan pengiriman yang berarti sebuah peristiwa bisa tiba **lebih dari sekali**. Semua pengirim webhook besar memakainya — jadi penangannya wajib idempoten.',
+            'Jaminan pengiriman yang berarti sebuah event bisa tiba **lebih dari sekali**. Semua pengirim webhook besar memakainya — jadi handler-nya wajib idempoten.',
         },
         {
           term: 'idempoten',
           meaning:
-            'Menjalankan operasi yang sama dua kali menghasilkan keadaan akhir yang sama dengan sekali. Untuk webhook, wujudnya adalah mengklaim id peristiwa sebelum memprosesnya.',
+            'Menjalankan operasi yang sama dua kali menghasilkan keadaan akhir yang sama dengan sekali. Untuk webhook, wujudnya adalah mengklaim id event sebelum memprosesnya.',
         },
         {
           term: 'digest (image digest)',
@@ -3447,7 +3447,7 @@ export const lessons: LessonDraft[] = [
         'Pemeriksaan `umur > 300` menutup **replay attack**. Tanpa itu, permintaan sah yang pernah disadap, entah dari log proxy, dari riwayat, atau dari mana pun, bisa dikirim ulang berkali-kali dengan tanda tangan yang tetap valid selamanya, karena tanda tangan hanya membuktikan keaslian isi, bukan kesegarannya. Perhatikan `timestamp` ikut masuk ke perhitungan HMAC (`${timestamp}.${req.rawBody}`), sebab kalau tidak, penyerang tinggal mengganti header timestamp-nya sendiri.',
       ),
       p(
-        '`timingSafeEqual` di akhir memakai alasan yang sama seperti pada OTP, sebab perbandingan `===` berhenti di karakter pertama yang berbeda, dan selisih waktunya bisa diukur untuk menebak tanda tangan yang benar karakter demi karakter. Perhatikan `a.length !== b.length` diperiksa lebih dulu dengan `||`, karena `timingSafeEqual` melempar untuk panjang yang berbeda, dan hubung-singkat itu mencegah pengecualiannya. Dan `log.warn` mencatat setiap kegagalan, sebab lonjakan tanda tangan tidak sah adalah sinyal seseorang sedang mencoba memalsukan peristiwa.',
+        '`timingSafeEqual` di akhir memakai alasan yang sama seperti pada OTP, sebab perbandingan `===` berhenti di karakter pertama yang berbeda, dan selisih waktunya bisa diukur untuk menebak tanda tangan yang benar karakter demi karakter. Perhatikan `a.length !== b.length` diperiksa lebih dulu dengan `||`, karena `timingSafeEqual` melempar untuk panjang yang berbeda, dan hubung-singkat itu mencegah pengecualiannya. Dan `log.warn` mencatat setiap kegagalan, sebab lonjakan tanda tangan tidak sah adalah sinyal seseorang sedang mencoba memalsukan event.',
       ),
       callout(
         'danger',
@@ -3477,15 +3477,15 @@ export const lessons: LessonDraft[] = [
         'Komentar pembuka menyebut sifat yang menentukan seluruh rancangan ini, yaitu pengirim webhook memakai jaminan **at-least-once**. Kalau jawabanmu lambat, gagal, atau koneksinya putus sebelum sampai, mereka mengirim ulang, dan itu perilaku yang benar dari sisi mereka alih-alih bug. Konsekuensinya, handler webhook **wajib** aman dijalankan berulang, persis seperti handler job di sub-bab 2.8.',
       ),
       p(
-        '`klaimPeristiwaWebhook` mengerjakan pemeriksaan dan penandaan dalam **satu operasi atomik** — biasanya `INSERT` yang mengandalkan batasan `UNIQUE` pada `idPeristiwa`. Itu penting karena dua pengiriman ulang bisa tiba benar-benar bersamaan; pola "cek dulu, lalu tulis" punya jendela di antaranya, dan di jendela itulah keduanya sama-sama menyimpulkan peristiwanya belum pernah diproses.',
+        '`klaimPeristiwaWebhook` mengerjakan pemeriksaan dan penandaan dalam **satu operasi atomik** — biasanya `INSERT` yang mengandalkan batasan `UNIQUE` pada `idPeristiwa`. Itu penting karena dua pengiriman ulang bisa tiba benar-benar bersamaan; pola "cek dulu, lalu tulis" punya jendela di antaranya, dan di jendela itulah keduanya sama-sama menyimpulkan event-nya belum pernah diproses.',
       ),
       p(
-        'Perhatikan duplikat dijawab **`200`**, bukan `409` atau error. Ini berlawanan dengan naluri karena duplikat terasa seperti sesuatu yang layak ditolak, tetapi status `4xx`/`5xx` akan membuat pengirim mencoba lagi untuk peristiwa yang **sudah berhasil** kamu proses, dan pengulangannya tidak akan pernah berhenti. Duplikat yang terdeteksi bukan kegagalan melainkan hasil yang benar, dan `200` yang menyatakannya.',
+        'Perhatikan duplikat dijawab **`200`**, bukan `409` atau error. Ini berlawanan dengan naluri karena duplikat terasa seperti sesuatu yang layak ditolak, tetapi status `4xx`/`5xx` akan membuat pengirim mencoba lagi untuk event yang **sudah berhasil** kamu proses, dan pengulangannya tidak akan pernah berhenti. Duplikat yang terdeteksi bukan kegagalan melainkan hasil yang benar, dan `200` yang menyatakannya.',
       ),
       callout(
         'warning',
         'Jawab `200` untuk duplikat, bukan error',
-        'Menjawab `4xx` atau `5xx` membuat pengirim mencoba lagi — untuk peristiwa yang sudah berhasil kamu proses. Duplikat yang terdeteksi bukan kegagalan; ia hasil yang benar.',
+        'Menjawab `4xx` atau `5xx` membuat pengirim mencoba lagi — untuk event yang sudah berhasil kamu proses. Duplikat yang terdeteksi bukan kegagalan; ia hasil yang benar.',
       ),
 
       h2('Jangan deserialisasi data tidak tepercaya'),
@@ -3623,7 +3623,7 @@ export const lessons: LessonDraft[] = [
 
         Perhatikan urutannya. unserialize GAGAL, dan __destruct
         TETAP BERJALAN — objeknya sempat dibangun sebagian sebelum
-        pengurainya menyerah.
+        parser-nya menyerah.
 
         Artinya: kegagalan unserialize BUKAN jaminan bahwa tidak
         ada kode yang berjalan.
@@ -3694,7 +3694,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menganggap `unserialize` yang gagal berarti aman',
             'Kan errornya muncul',
-            'Diukur, `__destruct` TETAP berjalan meski pengurainya gagal di tengah',
+            'Diukur, `__destruct` TETAP berjalan meski parser-nya gagal di tengah',
           ],
           [
             'Menghapus lockfile saat `npm ci` mengeluh',
@@ -3768,7 +3768,7 @@ export const lessons: LessonDraft[] = [
             '**Log** mencatat apa yang terjadi di sistem untuk keperluan diagnosis. **Audit log** khusus mencatat siapa melakukan apa terhadap objek mana — ia bukti, bukan alat debug.',
         },
         {
-          term: 'peristiwa keamanan',
+          term: 'event keamanan',
           meaning:
             'Kejadian yang bernilai untuk investigasi: login berhasil/gagal, penolakan otorisasi, perubahan izin, aksi admin, ekspor data. Daftarnya ditentukan **sebelum** insiden, bukan sesudah.',
         },
@@ -3828,7 +3828,7 @@ export const lessons: LessonDraft[] = [
       table(
         ['Kegagalan', 'Akibat'],
         [
-          ['Peristiwa keamanan tidak dicatat', 'Tidak ada jejak untuk diselidiki'],
+          ['Event keamanan tidak dicatat', 'Tidak ada jejak untuk diselidiki'],
           ['Log hanya di disk instance', 'Hilang bersama instance yang dibuang'],
           ['Tidak ada alert', 'Serangan berlangsung berbulan-bulan'],
           ['Log memuat rahasia', 'Log itu sendiri jadi target'],
@@ -3914,7 +3914,7 @@ export const lessons: LessonDraft[] = [
       h2('Alert yang tidak melelahkan'),
       ol(
         'Beri ambang yang masuk akal — satu login gagal itu normal.',
-        'Kelompokkan peristiwa serupa, jangan satu alert per kejadian.',
+        'Kelompokkan event serupa, jangan satu alert per kejadian.',
         'Setiap alert harus punya tindakan yang jelas; kalau tidak ada, jangan buat alertnya.',
         'Tinjau berkala dan matikan yang selalu palsu.',
       ),
@@ -3942,7 +3942,7 @@ export const lessons: LessonDraft[] = [
       code(
         'bash',
         `
-        # Picu peristiwa yang seharusnya memunculkan alert
+        # Picu event yang seharusnya memunculkan alert
         for i in $(seq 1 30); do
           curl -s -o /dev/null -X POST localhost:3000/api/auth/masuk \\
             -H 'Content-Type: application/json' \\
@@ -3953,7 +3953,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Perulangan ini **meniru serangan penebakan password** — tiga puluh percobaan gagal terhadap satu akun, persis pola "kegagalan login beruntun satu akun" di tabel di atas. Yang diuji bukan apakah servermu menolak (itu sudah pasti), melainkan apakah **rantai pemantauannya sampai ke ujung**: peristiwa tercatat, aturan alert cocok, notifikasi terkirim, dan seseorang benar-benar menerimanya.',
+        'Perulangan ini **meniru serangan penebakan password** — tiga puluh percobaan gagal terhadap satu akun, persis pola "kegagalan login beruntun satu akun" di tabel di atas. Yang diuji bukan apakah servermu menolak (itu sudah pasti), melainkan apakah **rantai pemantauannya sampai ke ujung**: event tercatat, aturan alert cocok, notifikasi terkirim, dan seseorang benar-benar menerimanya.',
       ),
       p(
         'Rantai itu punya banyak titik putus yang **tidak bergejala**. Aturan alert bisa salah tulis nama field. Saluran Slack bisa diarsipkan. Kunci integrasi bisa kedaluwarsa. Ambang bisa disetel terlalu tinggi saat seseorang mencoba mengurangi kebisingan. Semuanya diam sampai hari kamu benar-benar membutuhkannya — dan hari itu bukan waktu yang tepat untuk menemukan bahwa alertnya tidak pernah bekerja.',
@@ -4179,7 +4179,7 @@ export const lessons: LessonDraft[] = [
           label: 'A09:2021 — Security Logging and Monitoring Failures',
           href: 'https://owasp.org/Top10/A09_2021-Security_Logging_and_Monitoring_Failures/',
           source: 'OWASP',
-          note: 'Peristiwa yang wajib dicatat dan pola yang layak diberi alert.',
+          note: 'Event yang wajib dicatat dan pola yang layak diberi alert.',
         },
         {
           label: 'Logging Cheat Sheet',
@@ -4191,7 +4191,7 @@ export const lessons: LessonDraft[] = [
           label: 'Logging Vocabulary Cheat Sheet',
           href: 'https://cheatsheetseries.owasp.org/cheatsheets/Logging_Vocabulary_Cheat_Sheet.html',
           source: 'OWASP',
-          note: 'Penamaan peristiwa keamanan yang konsisten sehingga bisa dicari lintas layanan.',
+          note: 'Penamaan event keamanan yang konsisten sehingga bisa dicari lintas layanan.',
         },
         {
           label: 'XI. Logs — Treat logs as event streams',
@@ -4663,7 +4663,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'secret scanner',
           meaning:
-            'Perkakas seperti gitleaks atau secretlint yang mencari pola rahasia di kode. Dipasang sebagai pre-commit hook dan gerbang CI, ia menangkap kebocoran **sebelum** ter-push.',
+            'Tool seperti gitleaks atau secretlint yang mencari pola rahasia di kode. Dipasang sebagai pre-commit hook dan gerbang CI, ia menangkap kebocoran **sebelum** ter-push.',
         },
         {
           term: '`server-only`',
@@ -5115,7 +5115,7 @@ export const lessons: LessonDraft[] = [
         {
           term: '`jq`',
           meaning:
-            "Perkakas baris perintah untuk menyaring JSON. `jq '[.data[].penulisId] | unique'` langsung membuktikan apakah endpoint daftar membocorkan data pengguna lain.",
+            "Tool command line untuk menyaring JSON. `jq '[.data[].penulisId] | unique'` langsung membuktikan apakah endpoint daftar membocorkan data pengguna lain.",
         },
         {
           term: '`%{time_total}`',
@@ -5434,7 +5434,7 @@ export const lessons: LessonDraft[] = [
         'Webhook memverifikasi tanda tangan dari body mentah, dan idempoten',
         '`npm audit` / `composer audit` bersih untuk dependency produksi',
         'Secret scanner berjalan dan tidak menemukan apa pun',
-        'Peristiwa keamanan tercatat, terpusat, dan punya alert yang sudah diuji',
+        'Event keamanan tercatat, terpusat, dan punya alert yang sudah diuji',
         'Temuan ditulis dan diurutkan berdasarkan dampak, termasuk yang diterima sadar',
       ),
 
@@ -5470,7 +5470,7 @@ export const lessons: LessonDraft[] = [
              = "$(curl -s -o /dev/null -w '%{http_code}' -X POST "$BASE/v1/masuk?surel=tiada@contoh.id")" ] \\
              && echo sama || echo beda )"
 
-        # 3. Pembatasan laju — percobaan ketujuh harus ditolak
+        # 3. Rate limiting — percobaan ketujuh harus ditolak
         periksa "pembatasan laju login" 429 \\
           "$(for i in 1 2 3 4 5 6 7; do
                curl -s -o /dev/null -w '%{http_code}' -X POST "$BASE/v1/masuk?surel=uji@contoh.id"; echo;
@@ -5533,7 +5533,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Ada satu detail di baris ketiga yang layak diperhatikan. Pada versi rentan, pemeriksaan pembatasan laju menerima `404`, bukan `429`, dan itu **bukan** karena pembatasannya bekerja. Servernya memang tidak punya pembatasan sama sekali, dan `404` yang muncul itu justru kebocoran enumerasi dari butir nomor dua yang menampakkan dirinya lagi di butir lain. Satu kelemahan sering terlihat di beberapa tempat sekaligus, dan itu sebabnya membaca kolom `dapat=` lebih penting daripada sekadar menghitung jumlah temuan.',
+        'Ada satu detail di baris ketiga yang layak diperhatikan. Pada versi rentan, pemeriksaan rate limiting menerima `404`, bukan `429`, dan itu **bukan** karena pembatasannya bekerja. Servernya memang tidak punya pembatasan sama sekali, dan `404` yang muncul itu justru kebocoran enumerasi dari butir nomor dua yang menampakkan dirinya lagi di butir lain. Satu kelemahan sering terlihat di beberapa tempat sekaligus, dan itu sebabnya membaca kolom `dapat=` lebih penting daripada sekadar menghitung jumlah temuan.',
       ),
 
       h2('Saat error-nya muncul'),

@@ -1320,7 +1320,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Mempersempit saat nama yang sama muncul dua kali'),
       p(
-        'Formulir Daftar akun dan Masuk sama-sama punya kolom Email dan Password. Cara mempersempitnya sama dengan test katalog, cari dulu wadahnya, lalu cari kolom di dalamnya. Wadah yang dilihat pengguna adalah kotak yang berjudul Daftar akun.',
+        'Formulir Daftar akun dan Masuk sama-sama punya kolom Email dan Password. Cara mempersempitnya sama dengan test katalog, cari dulu container-nya, lalu cari kolom di dalamnya. Container yang dilihat pengguna adalah kotak yang berjudul Daftar akun.',
       ),
       code(
         'ts',
@@ -1463,7 +1463,7 @@ export const lessons: LessonDraft[] = [
           [
             "`strict mode violation: getByLabel('Email') resolved to 2 elements`",
             'Label yang sama dipakai di dua formulir',
-            'Persempit dengan wadahnya, misalnya `section` berjudul Daftar akun',
+            'Persempit dengan container-nya, misalnya `section` berjudul Daftar akun',
           ],
           [
             "`strict mode violation: getByRole('button', { name: 'Tambah' }) resolved to 4 elements`",
@@ -1611,7 +1611,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'tests/daftar.spec.ts' },
       ),
       p(
-        "Email dibuat unik dengan `Date.now()`, seperti di sub-bab 1.6, dan disimpan di variabel `email` karena dipakai dua kali, saat mengisi formulir dan saat memeriksa pesan. Wadah `daftar` mempersempit pencarian ke kotak Daftar akun, sesuai sub-bab 2.4. Kolom Umur diisi dengan teks `'20'` karena `fill` selalu mengetik teks, sama seperti pengguna yang mengetik di keyboard.",
+        "Email dibuat unik dengan `Date.now()`, seperti di sub-bab 1.6, dan disimpan di variabel `email` karena dipakai dua kali, saat mengisi formulir dan saat memeriksa pesan. Container `daftar` mempersempit pencarian ke kotak Daftar akun, sesuai sub-bab 2.4. Kolom Umur diisi dengan teks `'20'` karena `fill` selalu mengetik teks, sama seperti pengguna yang mengetik di keyboard.",
       ),
       p(
         'Pesan dibaca dengan `page.locator(\'#pesan-daftar\')`, locator CSS berdasarkan id. Ini pengecualian yang disengaja dari urutan di sub-bab 2.4. Paragraf pesan itu tidak punya peran dan namanya berubah-ubah, sehingga `getByRole` tidak bisa menunjuknya. Alternatifnya `getByText` dengan teks yang diharapkan, tetapi kalau pesannya ternyata berbeda, locator itu hanya bisa berkata "tidak ditemukan". Dengan menunjuk paragrafnya, kegagalan menyebut teks yang sebenarnya tampil, dan sub-bab 2.8 memanfaatkannya.',

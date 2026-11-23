@@ -360,9 +360,9 @@ export const lessons: LessonDraft[] = [
             -> tersimpan di disk instance A, diminta lewat instance B
 
           "Job berkala berjalan dua kali"
-            -> setiap instance menjalankan penjadwalnya sendiri
+            -> setiap instance menjalankan scheduler-nya sendiri
 
-          "Pembatasan laju tidak berfungsi seperti seharusnya"
+          "Rate limiting tidak berfungsi seperti seharusnya"
             -> hitungannya per instance, jadi batas sebenarnya
                berlipat sebanyak jumlah instance
 
@@ -388,8 +388,8 @@ export const lessons: LessonDraft[] = [
           - cookie ber-atribut Secure TIDAK dipasang
             -> pengguna login, permintaan berikutnya 401, dan TIDAK
                ADA satu pun error di log
-          - pengalihan dibuat ke http:// -> perulangan pengalihan
-          - pembatasan laju per IP membatasi PROXY, bukan pengunjung
+          - pengalihan dibuat ke http:// -> redirect loop
+          - rate limiting per IP membatasi PROXY, bukan pengunjung
         `,
       ),
       code(
@@ -700,7 +700,7 @@ export const lessons: LessonDraft[] = [
             'Invalidasi lewat API',
             'Panggil API purge milik penyedia CDN',
             'Bisa untuk apa pun, termasuk HTML',
-            'Butuh perkakas, dan penyebarannya butuh waktu beberapa detik sampai menit',
+            'Butuh tool, dan penyebarannya butuh waktu beberapa detik sampai menit',
           ],
         ],
       ),
@@ -1407,8 +1407,8 @@ export const lessons: LessonDraft[] = [
           - cookie ber-atribut Secure TIDAK dipasang
             -> pengguna login, permintaan berikutnya 401, sesinya
                tidak pernah bertahan, TANPA satu pun error di log
-          - pengalihan ke http:// -> perulangan pengalihan
-          - pembatasan laju per IP membatasi PROXY, bukan pengunjung
+          - pengalihan ke http:// -> redirect loop
+          - rate limiting per IP membatasi PROXY, bukan pengunjung
         `,
       ),
       code(
@@ -1607,9 +1607,9 @@ export const lessons: LessonDraft[] = [
             'Redis dengan operasi atomik',
           ],
           [
-            'Penjadwal `setInterval`',
+            'Scheduler `setInterval`',
             'Pekerjaan berkala berjalan tiga kali',
-            'Satu penjadwal terpisah atau kunci terdistribusi',
+            'Satu scheduler terpisah atau kunci terdistribusi',
           ],
           [
             'Sambungan WebSocket',
@@ -1711,12 +1711,12 @@ export const lessons: LessonDraft[] = [
         ['Cara', 'Bagaimana', 'Cocok ketika'],
         [
           [
-            'Penjadwal terpisah',
+            'Scheduler terpisah',
             'Satu proses khusus yang hanya menjalankan tugas berkala',
             'Paling sederhana dan paling sering benar',
           ],
           [
-            'Penjadwal berulang milik antrean',
+            'Scheduler berulang milik antrean',
             'BullMQ atau Horizon menjadwalkan pekerjaan, satu worker mengerjakannya',
             'Sudah ada antrean di sistemmu',
           ],
@@ -1802,7 +1802,7 @@ export const lessons: LessonDraft[] = [
       ul(
         '**Database** memang stateful, dan itulah pekerjaannya. Ia diskalakan dengan cara yang berbeda, dan itu isi Bab 3.',
         '**Cache** menyimpan state, tetapi state yang boleh hilang, sehingga ia bisa diganti kapan saja.',
-        '**Layanan sambungan realtime** memegang sambungan yang tidak bisa dipindahkan, jadi yang diskalakan adalah jumlah simpulnya, bukan sifatnya.',
+        '**Layanan sambungan realtime** memegang sambungan yang tidak bisa dipindahkan, jadi yang diskalakan adalah jumlah node-nya, bukan sifatnya.',
         '**Worker antrean** boleh menyimpan kemajuan sebuah pekerjaan selama pekerjaan itu bisa diulang dari awal bila prosesnya mati.',
       ),
       p(
@@ -1826,9 +1826,9 @@ export const lessons: LessonDraft[] = [
             -> tersimpan di disk instance A, diminta lewat instance B
 
           "Job berkala berjalan dua kali"
-            -> setiap instance menjalankan penjadwalnya sendiri
+            -> setiap instance menjalankan scheduler-nya sendiri
 
-          "Pembatasan laju tidak berfungsi"
+          "Rate limiting tidak berfungsi"
             -> hitungannya per instance, jadi batas sebenarnya
                berlipat sebanyak jumlah instance
 
@@ -1879,7 +1879,7 @@ export const lessons: LessonDraft[] = [
       code(
         'ts',
         `
-        // SALAH: setiap instance menjalankan penjadwalnya sendiri.
+        // SALAH: setiap instance menjalankan scheduler-nya sendiri.
         setInterval(kirimLaporanHarian, 24 * 60 * 60 * 1000);
         // Sepuluh instance -> sepuluh laporan terkirim.
 
@@ -1919,7 +1919,7 @@ export const lessons: LessonDraft[] = [
             -> tiap instance punya isi berbeda; pengguna melihat
                data yang berbeda tergantung instance mana
 
-          penghitung pembatasan laju
+          penghitung rate limiting
             -> batas sebenarnya berlipat sebanyak jumlah instance
 
           koneksi WebSocket
@@ -1998,7 +1998,7 @@ export const lessons: LessonDraft[] = [
             'Setiap instance menjalankannya. Sepuluh instance mengirim sepuluh laporan',
           ],
           [
-            'Menghitung pembatasan laju di memori',
+            'Menghitung rate limiting di memori',
             'Paling cepat',
             'Batas sebenarnya berlipat sebanyak jumlah instance. Pakai penghitung bersama',
           ],
@@ -2219,7 +2219,7 @@ export const lessons: LessonDraft[] = [
         '**Beri awalan yang menyatakan jenisnya**, misalnya `tulisan:`, `pengguna:`, `daftar:`. Awalan membuat penghapusan berkelompok dan pemeriksaan menjadi mungkin.',
         '**Sertakan nomor versi**, misalnya `tulisan:v1:`. Ketika bentuk datanya berubah, naikkan versinya dan seluruh isi lama menjadi tidak terpakai dengan sendirinya, tanpa perlu menghapus apa pun.',
         '**Sertakan seluruh hal yang memengaruhi hasil.** Kalau hasilnya berbeda per pengguna, id pengguna harus ada di kunci. Kalau berbeda per bahasa, bahasanya harus ada.',
-        '**Jangan pernah memasukkan data rahasia ke dalam kunci**, karena kunci sering muncul di log dan di perkakas pemantauan.',
+        '**Jangan pernah memasukkan data rahasia ke dalam kunci**, karena kunci sering muncul di log dan di tool pemantauan.',
       ),
       compare(
         {
@@ -2699,7 +2699,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'hot key',
           meaning:
-            'Satu kunci yang menerima porsi lalu lintas yang jauh lebih besar daripada kunci lain, misalnya tulisan yang sedang viral. Masalahnya muncul ketika cachenya tersebar di beberapa simpul, karena seluruh lalu lintas untuk kunci itu jatuh ke satu simpul saja sementara simpul lain menganggur.',
+            'Satu kunci yang menerima porsi lalu lintas yang jauh lebih besar daripada kunci lain, misalnya tulisan yang sedang viral. Masalahnya muncul ketika cachenya tersebar di beberapa node, karena seluruh lalu lintas untuk kunci itu jatuh ke satu node saja sementara node lain menganggur.',
         },
         {
           term: 'cache penetration',
@@ -2834,16 +2834,16 @@ export const lessons: LessonDraft[] = [
 
       h2('Masalah kedua, hot key'),
       p(
-        'Ketika cache tersebar di beberapa simpul, kunci dipetakan ke simpul berdasarkan hasil hitungan. Selama lalu lintasnya merata, pembagiannya juga merata. Masalah muncul ketika satu kunci menjadi jauh lebih panas daripada yang lain.',
+        'Ketika cache tersebar di beberapa node, kunci dipetakan ke node berdasarkan hasil hitungan. Selama lalu lintasnya merata, pembagiannya juga merata. Masalah muncul ketika satu kunci menjadi jauh lebih panas daripada yang lain.',
       ),
       code(
         'text',
         `
-        Simpul 1    2.000 operasi/detik   berisi kunci tulisan yang sedang viral
-        Simpul 2      120 operasi/detik
-        Simpul 3      140 operasi/detik
+        Node 1      2.000 operasi/detik   berisi kunci tulisan yang sedang viral
+        Node 2        120 operasi/detik
+        Node 3        140 operasi/detik
 
-        Simpul 1 menjadi bottleneck, dua simpul lain menganggur.
+        Node 1 menjadi bottleneck, dua node lain menganggur.
         `,
       ),
       p('Ada tiga jawaban, dan yang pertama paling sering cukup.'),
@@ -2862,7 +2862,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Read replica pada cache',
-            'Beberapa salinan simpul yang sama melayani baca',
+            'Beberapa salinan node yang sama melayani baca',
             'Perlu dukungan dari pemasangan Redis-nya',
           ],
         ],
@@ -3008,7 +3008,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Hot key',
-            'Satu simpul cache jauh lebih sibuk daripada yang lain',
+            'Satu node cache jauh lebih sibuk daripada yang lain',
             'Cache di dalam proses, atau menggandakan kunci',
           ],
           [
@@ -3299,7 +3299,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'antrean dan pub/sub',
           meaning:
-            'Dua model penyaluran yang berbeda. Pada antrean, satu pesan dikerjakan **satu** consumer saja, cocok untuk pekerjaan. Pada pub/sub, satu pesan diterima **semua** pelanggan, cocok untuk pemberitahuan peristiwa. Salah memilih model menghasilkan pekerjaan yang berjalan berkali-kali atau pemberitahuan yang hanya sampai ke satu pihak.',
+            'Dua model penyaluran yang berbeda. Pada antrean, satu pesan dikerjakan **satu** consumer saja, cocok untuk pekerjaan. Pada pub/sub, satu pesan diterima **semua** pelanggan, cocok untuk pemberitahuan event. Salah memilih model menghasilkan pekerjaan yang berjalan berkali-kali atau pemberitahuan yang hanya sampai ke satu pihak.',
         },
         {
           term: 'at-least-once',
@@ -3567,7 +3567,7 @@ export const lessons: LessonDraft[] = [
           [
             'Dipakai untuk',
             'Pekerjaan yang harus dikerjakan sekali',
-            'Peristiwa yang perlu diketahui banyak pihak',
+            'Event yang perlu diketahui banyak pihak',
           ],
           [
             'Menambah consumer berarti',
@@ -3582,7 +3582,7 @@ export const lessons: LessonDraft[] = [
         'Kesalahan khas yang muncul dari salah pilih, yaitu memakai pub/sub untuk mengirim email lalu menambah worker kedua, dan tiba-tiba semua pengguna menerima dua email. Gejala itu terlihat seperti bug pada kode email, padahal penyebabnya ada pada pemilihan model penyaluran.',
       ),
       p(
-        'Ada juga model ketiga yang menggabungkan keduanya, yaitu log terdistribusi seperti Apache Kafka. Di sana pesan disimpan berurutan dan tidak dihapus setelah dibaca, sehingga beberapa kelompok consumer bisa membaca aliran yang sama secara mandiri, dan sebuah kelompok bisa mengulang pembacaan dari titik mana pun. Model itu sangat berguna untuk aliran peristiwa berskala besar, dan ia menambah beban operasional yang tidak sepadan untuk aplikasi berukuran wajar.',
+        'Ada juga model ketiga yang menggabungkan keduanya, yaitu log terdistribusi seperti Apache Kafka. Di sana pesan disimpan berurutan dan tidak dihapus setelah dibaca, sehingga beberapa kelompok consumer bisa membaca aliran yang sama secara mandiri, dan sebuah kelompok bisa mengulang pembacaan dari titik mana pun. Model itu sangat berguna untuk event stream berskala besar, dan ia menambah beban operasional yang tidak sepadan untuk aplikasi berukuran wajar.',
       ),
 
       h2('Memantau antrean'),
@@ -3697,11 +3697,11 @@ export const lessons: LessonDraft[] = [
         `
         Kenapa "tepat sekali" hampir mustahil:
 
-          pekerja mengambil pesan
-          pekerja menyelesaikan pekerjaannya
-          pekerja MATI sebelum sempat menandai selesai
+          worker mengambil pesan
+          worker menyelesaikan pekerjaannya
+          worker MATI sebelum sempat menandai selesai
           -> antrean tidak pernah menerima konfirmasi
-          -> pesan dikirim ulang ke pekerja lain
+          -> pesan dikirim ulang ke worker lain
           -> pekerjaannya berjalan DUA KALI
 
         Tidak ada cara menghindarinya tanpa transaksi terdistribusi,
@@ -3748,10 +3748,10 @@ export const lessons: LessonDraft[] = [
 
            Artinya laju masuk melebihi laju keluar. Penyebabnya
            salah satu dari:
-             - pekerjanya mati dan tidak ada yang menyadarinya
-             - pekerjanya terlalu sedikit
+             - worker-nya mati dan tidak ada yang menyadarinya
+             - worker-nya terlalu sedikit
              - satu jenis pekerjaan menjadi jauh lebih lambat
-             - pekerjanya terus gagal dan pesannya diulang terus
+             - worker-nya terus gagal dan pesannya diulang terus
 
            Ini metrik yang HARUS dipantau, dan ambangnya bukan
            panjang antreannya melainkan ARAHNYA: tumbuh 30 menit
@@ -3764,7 +3764,7 @@ export const lessons: LessonDraft[] = [
            tidak ada email yang terkirim selama berjam-jam.
 
            Menutupnya: antrean TERPISAH per jenis pekerjaan, dengan
-           pekerja yang terpisah pula.
+           worker yang terpisah pula.
         `,
       ),
       p(
@@ -3778,7 +3778,7 @@ export const lessons: LessonDraft[] = [
         Bila penyebabnya permanen (data rusak, bug, sumber daya
         yang sudah dihapus), pengulangan tidak akan pernah berhasil.
         Yang terjadi:
-          - pekerja sibuk mengulang pesan yang tidak mungkin berhasil
+          - worker sibuk mengulang pesan yang tidak mungkin berhasil
           - pekerjaan lain menunggu
           - log dipenuhi error yang sama
           - biaya naik tanpa satu pun hasil
@@ -3803,11 +3803,11 @@ export const lessons: LessonDraft[] = [
         KEGAGALAN KEEMPAT: pesan yang menunjuk data yang sudah berubah.
 
           pesan dibuat  : {"pesananId": 42, "total": 150000}
-          pekerja jalan : 3 jam kemudian
+          worker jalan : 3 jam kemudian
           kenyataannya  : pesanan 42 sudah dibatalkan
 
-        Bila pesannya membawa SALINAN data, pekerja bekerja dengan
-        data basi. Bila pesannya hanya membawa ID, pekerja membaca
+        Bila pesannya membawa SALINAN data, worker bekerja dengan
+        data basi. Bila pesannya hanya membawa ID, worker membaca
         keadaan TERBARU.
 
           {"pesananId": 42}          <- lebih aman
@@ -3827,7 +3827,7 @@ export const lessons: LessonDraft[] = [
           pesan A: "ubah nama menjadi Ana"
           pesan B: "ubah nama menjadi Budi"
 
-          Dengan beberapa pekerja paralel, B bisa selesai lebih dulu.
+          Dengan beberapa worker paralel, B bisa selesai lebih dulu.
           Hasil akhirnya "Ana", padahal yang terakhir diminta "Budi".
 
         Antrean umumnya TIDAK menjamin urutan lintas pesan. Bila
@@ -3848,7 +3848,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menulis pekerjaan yang tidak idempoten',
             'Kan hanya dikirim sekali',
-            'Pengiriman dijamin PALING SEDIKIT sekali. Pekerja yang mati sesudah bekerja membuatnya diulang',
+            'Pengiriman dijamin PALING SEDIKIT sekali. Worker yang mati sesudah bekerja membuatnya diulang',
           ],
           [
             'Memakai satu antrean untuk semua jenis pekerjaan',
@@ -3867,18 +3867,18 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Menyertakan salinan data di dalam pesan',
-            'Biar pekerja tidak perlu query lagi',
-            'Pekerja bekerja dengan data basi. Kirim ID, dan baca keadaan terbaru saat dijalankan',
+            'Biar worker tidak perlu query lagi',
+            'Worker bekerja dengan data basi. Kirim ID, dan baca keadaan terbaru saat dijalankan',
           ],
           [
             'Mengandalkan urutan pesan',
             'Kan masuknya berurutan',
-            'Beberapa pekerja paralel menyelesaikannya dengan urutan berbeda. Pakai partisi atau nomor versi',
+            'Beberapa worker paralel menyelesaikannya dengan urutan berbeda. Pakai partisi atau nomor versi',
           ],
         ],
       ),
       p(
-        'Ada satu metrik yang lebih berguna daripada semua metrik antrean lainnya, dan ia sering tidak dipasang. Bukan panjang antreannya, melainkan **umur pesan tertua di dalamnya**. Panjang antrean yang besar dengan pekerja yang cepat tidak berbahaya, sementara antrean pendek yang pesan tertuanya sudah menunggu empat jam berarti ada sesuatu yang macet. Angka kedua itulah yang benar-benar mewakili pengalaman orang yang menunggu hasilnya.',
+        'Ada satu metrik yang lebih berguna daripada semua metrik antrean lainnya, dan ia sering tidak dipasang. Bukan panjang antreannya, melainkan **umur pesan tertua di dalamnya**. Panjang antrean yang besar dengan worker yang cepat tidak berbahaya, sementara antrean pendek yang pesan tertuanya sudah menunggu empat jam berarti ada sesuatu yang macet. Angka kedua itulah yang benar-benar mewakili pengalaman orang yang menunggu hasilnya.',
       ),
       references(
         {
@@ -3919,13 +3919,13 @@ export const lessons: LessonDraft[] = [
     'consistent-hashing',
     'Consistent Hashing',
     19,
-    'Cara membagi kunci ke banyak simpul tanpa mengacak semuanya saat jumlah simpulnya berubah.',
+    'Cara membagi kunci ke banyak node tanpa mengacak semuanya saat jumlah node-nya berubah.',
     [
       p(
-        'Sub-bab penutup bab ini membahas satu teknik yang muncul di banyak tempat sekaligus, yaitu di kelompok cache, di pembagian database, di pengarahan CDN, dan di pemilihan server oleh load balancer. Teknik itu menjawab satu pertanyaan yang terlihat sepele, yaitu bagaimana memutuskan kunci ini disimpan di simpul yang mana.',
+        'Sub-bab penutup bab ini membahas satu teknik yang muncul di banyak tempat sekaligus, yaitu di kelompok cache, di pembagian database, di pengarahan CDN, dan di pemilihan server oleh load balancer. Teknik itu menjawab satu pertanyaan yang terlihat sepele, yaitu bagaimana memutuskan kunci ini disimpan di node yang mana.',
       ),
       p(
-        'Jawaban naif untuk pertanyaan itu bekerja dengan baik sampai jumlah simpulnya berubah, dan pada saat itu ia gagal dengan cara yang cukup buruk untuk menjatuhkan sistem.',
+        'Jawaban naif untuk pertanyaan itu bekerja dengan baik sampai jumlah node-nya berubah, dan pada saat itu ia gagal dengan cara yang cukup buruk untuk menjatuhkan sistem.',
       ),
 
       terms(
@@ -3937,65 +3937,65 @@ export const lessons: LessonDraft[] = [
         {
           term: 'pembagian modulo',
           meaning:
-            'Cara paling sederhana memetakan hash ke simpul, yaitu `simpul = hash(kunci) % jumlah_simpul`. Bekerja sempurna selama jumlah simpulnya tetap, dan runtuh begitu jumlahnya berubah karena hasil pembagiannya berubah untuk hampir semua kunci.',
+            'Cara paling sederhana memetakan hash ke node, yaitu `simpul = hash(kunci) % jumlah_simpul`. Bekerja sempurna selama jumlah node-nya tetap, dan runtuh begitu jumlahnya berubah karena hasil pembagiannya berubah untuk hampir semua kunci.',
         },
         {
           term: 'consistent hashing',
           meaning:
-            'Cara memetakan kunci ke simpul sedemikian rupa sehingga penambahan atau pengurangan satu simpul hanya memindahkan sebagian kecil kunci, bukan hampir semuanya. Dibaca "konsisten hesying". Gagasannya menempatkan simpul dan kunci pada satu lingkaran angka yang sama.',
+            'Cara memetakan kunci ke node sedemikian rupa sehingga penambahan atau pengurangan satu node hanya memindahkan sebagian kecil kunci, bukan hampir semuanya. Dibaca "konsisten hesying". Gagasannya menempatkan node dan kunci pada satu lingkaran angka yang sama.',
         },
         {
           term: 'hash ring',
           meaning:
-            'Rentang seluruh nilai hash yang dibayangkan melingkar, yaitu nilai tertinggi bersebelahan dengan nilai nol. Simpul ditempatkan pada titik-titik di lingkaran itu, dan setiap kunci menjadi milik simpul pertama yang ditemukan bila berjalan searah jarum jam dari posisi kunci itu.',
+            'Rentang seluruh nilai hash yang dibayangkan melingkar, yaitu nilai tertinggi bersebelahan dengan nilai nol. Node ditempatkan pada titik-titik di lingkaran itu, dan setiap kunci menjadi milik node pertama yang ditemukan bila berjalan searah jarum jam dari posisi kunci itu.',
         },
         {
           term: 'virtual node (vnode)',
           meaning:
-            'Menempatkan satu simpul fisik pada banyak titik di ring, bukan satu titik. Disebut juga vnode. Tujuannya membuat pembagian menjadi merata, karena dengan sedikit titik saja pembagiannya bisa sangat timpang secara kebetulan.',
+            'Menempatkan satu node fisik pada banyak titik di ring, bukan satu titik. Disebut juga vnode. Tujuannya membuat pembagian menjadi merata, karena dengan sedikit titik saja pembagiannya bisa sangat timpang secara kebetulan.',
         },
         {
           term: 'rebalancing',
           meaning:
-            'Perpindahan data yang terjadi ketika susunan simpul berubah. Dibaca "ribalensing". Ukuran keberhasilan sebuah skema pembagian adalah seberapa sedikit data yang harus berpindah saat rebalancing, dan di situlah consistent hashing jauh mengungguli modulo.',
+            'Perpindahan data yang terjadi ketika susunan node berubah. Dibaca "ribalensing". Ukuran keberhasilan sebuah skema pembagian adalah seberapa sedikit data yang harus berpindah saat rebalancing, dan di situlah consistent hashing jauh mengungguli modulo.',
         },
       ),
 
       h2('Kenapa modulo gagal'),
       p(
-        'Mulai dari cara yang paling wajar. Ada tiga simpul cache dan kunci dibagi dengan sisa pembagian.',
+        'Mulai dari cara yang paling wajar. Ada tiga node cache dan kunci dibagi dengan sisa pembagian.',
       ),
       code(
         'text',
         `
-        simpul = hash(kunci) % 3
+        node = hash(kunci) % 3
 
-        kunci "tulisan:a"  hash 1001  ->  1001 % 3 = 2  -> simpul 2
-        kunci "tulisan:b"  hash 1002  ->  1002 % 3 = 0  -> simpul 0
-        kunci "tulisan:c"  hash 1003  ->  1003 % 3 = 1  -> simpul 1
+        kunci "tulisan:a"  hash 1001  ->  1001 % 3 = 2  -> node 2
+        kunci "tulisan:b"  hash 1002  ->  1002 % 3 = 0  -> node 0
+        kunci "tulisan:c"  hash 1003  ->  1003 % 3 = 1  -> node 1
         `,
       ),
-      p('Sekarang tambahkan satu simpul sehingga jumlahnya menjadi empat.'),
+      p('Sekarang tambahkan satu node sehingga jumlahnya menjadi empat.'),
       code(
         'text',
         `
-        simpul = hash(kunci) % 4
+        node = hash(kunci) % 4
 
-        kunci "tulisan:a"  hash 1001  ->  1001 % 4 = 1  -> simpul 1  (berubah)
-        kunci "tulisan:b"  hash 1002  ->  1002 % 4 = 2  -> simpul 2  (berubah)
-        kunci "tulisan:c"  hash 1003  ->  1003 % 4 = 3  -> simpul 3  (berubah)
+        kunci "tulisan:a"  hash 1001  ->  1001 % 4 = 1  -> node 1    (berubah)
+        kunci "tulisan:b"  hash 1002  ->  1002 % 4 = 2  -> node 2    (berubah)
+        kunci "tulisan:c"  hash 1003  ->  1003 % 4 = 3  -> node 3    (berubah)
         `,
       ),
       p(
-        'Ketiganya berpindah. Secara umum, mengubah jumlah simpul dari N menjadi N tambah satu membuat sekitar N dibagi N tambah satu bagian dari seluruh kunci berpindah tempat. Untuk tiga simpul menjadi empat, itu berarti sekitar tiga perempat kunci.',
+        'Ketiganya berpindah. Secara umum, mengubah jumlah node dari N menjadi N tambah satu membuat sekitar N dibagi N tambah satu bagian dari seluruh kunci berpindah tempat. Untuk tiga node menjadi empat, itu berarti sekitar tiga perempat kunci.',
       ),
       p(
         'Akibatnya berbeda menurut apa yang dibagi. Untuk kelompok cache, seluruh kunci yang berpindah menjadi miss sekaligus, sehingga beban database melonjak persis seperti cold cache yang dibahas di sub-bab sebelumnya. Untuk database yang di-shard, akibatnya jauh lebih parah, karena datanya benar-benar harus dipindahkan secara fisik sebelum sistem bisa berjalan lagi.',
       ),
       callout(
         'danger',
-        'Menambah simpul cache pada jam sibuk dengan modulo bisa menjatuhkan sistem',
-        'Menambah satu simpul terasa seperti tindakan yang menambah kapasitas. Dengan modulo, tindakan itu justru membuang tiga perempat isi cache pada saat yang sama, sehingga beban database melonjak berkali-kali lipat tepat ketika kamu menambah kapasitas karena sedang kewalahan. Ini contoh khas perbaikan yang memperburuk keadaan.',
+        'Menambah node cache pada jam sibuk dengan modulo bisa menjatuhkan sistem',
+        'Menambah satu node terasa seperti tindakan yang menambah kapasitas. Dengan modulo, tindakan itu justru membuang tiga perempat isi cache pada saat yang sama, sehingga beban database melonjak berkali-kali lipat tepat ketika kamu menambah kapasitas karena sedang kewalahan. Ini contoh khas perbaikan yang memperburuk keadaan.',
       ),
 
       h2('Gagasan hash ring'),
@@ -4015,14 +4015,14 @@ export const lessons: LessonDraft[] = [
              \\                     /
               ------- S2 ----------
 
-        Aturan: sebuah kunci menjadi milik simpul PERTAMA yang ditemukan
+        Aturan: sebuah kunci menjadi milik node PERTAMA yang ditemukan
         bila berjalan searah jarum jam dari posisi kunci itu.
         `,
       ),
       steps(
         {
-          title: 'Tempatkan simpul di ring',
-          body: 'Hitung hash dari nama tiap simpul, misalnya `cache-1`, lalu tempatkan pada posisi hasil hash itu.',
+          title: 'Tempatkan node di ring',
+          body: 'Hitung hash dari nama tiap node, misalnya `cache-1`, lalu tempatkan pada posisi hasil hash itu.',
         },
         {
           title: 'Tempatkan kunci di ring',
@@ -4030,11 +4030,11 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Berjalan searah jarum jam',
-          body: 'Simpul pertama yang ditemui adalah pemilik kunci itu. Aturan ini tidak menyebut jumlah simpul sama sekali, dan di situlah letak kekuatannya.',
+          body: 'Node pertama yang ditemui adalah pemilik kunci itu. Aturan ini tidak menyebut jumlah node sama sekali, dan di situlah letak kekuatannya.',
         },
       ),
       p(
-        'Karena aturannya tidak menyebut jumlah simpul, penambahan simpul tidak mengubah pemilik kunci mana pun kecuali kunci yang kebetulan berada tepat sebelum simpul baru itu.',
+        'Karena aturannya tidak menyebut jumlah node, penambahan node tidak mengubah pemilik kunci mana pun kecuali kunci yang kebetulan berada tepat sebelum node baru itu.',
       ),
       code(
         'text',
@@ -4056,7 +4056,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kenapa virtual node dibutuhkan'),
       p(
-        'Dengan hanya beberapa simpul, penempatan mereka di ring bisa sangat tidak merata secara kebetulan.',
+        'Dengan hanya beberapa node, penempatan mereka di ring bisa sangat tidak merata secara kebetulan.',
       ),
       code(
         'text',
@@ -4072,7 +4072,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Jawabannya adalah menempatkan tiap simpul fisik pada banyak titik. Alih-alih menghitung hash dari `cache-1` saja, hitung juga hash dari `cache-1#0` sampai `cache-1#149`, lalu tempatkan seluruhnya. Dengan ratusan titik per simpul, sebaran kepemilikan menjadi jauh lebih merata karena hukum bilangan besar mulai bekerja.',
+        'Jawabannya adalah menempatkan tiap node fisik pada banyak titik. Alih-alih menghitung hash dari `cache-1` saja, hitung juga hash dari `cache-1#0` sampai `cache-1#149`, lalu tempatkan seluruhnya. Dengan ratusan titik per node, sebaran kepemilikan menjadi jauh lebih merata karena hukum bilangan besar mulai bekerja.',
       ),
       code(
         'js',
@@ -4128,14 +4128,14 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Angka 150 pada `jumlahVirtual` bukan angka keramat, melainkan nilai yang lazim dipakai karena memberi sebaran yang cukup merata tanpa membuat daftar titiknya terlalu besar. Dengan sepuluh simpul, daftar itu berisi seribu lima ratus titik, dan pencarian biner atas seribu lima ratus titik memakan waktu yang tidak berarti.',
+        'Angka 150 pada `jumlahVirtual` bukan angka keramat, melainkan nilai yang lazim dipakai karena memberi sebaran yang cukup merata tanpa membuat daftar titiknya terlalu besar. Dengan sepuluh node, daftar itu berisi seribu lima ratus titik, dan pencarian biner atas seribu lima ratus titik memakan waktu yang tidak berarti.',
       ),
 
       h2('Membuktikan bahwa ia benar-benar lebih baik'),
       code(
         'js',
         `
-        // Bandingkan berapa banyak kunci yang berpindah saat simpul bertambah.
+        // Bandingkan berapa banyak kunci yang berpindah saat node bertambah.
         const kunci = Array.from({ length: 100_000 }, (_, i) => 'kunci:' + i);
 
         // Modulo
@@ -4157,14 +4157,14 @@ export const lessons: LessonDraft[] = [
       table(
         ['Perubahan', 'Modulo', 'Consistent hashing'],
         [
-          ['3 simpul menjadi 4', 'sekitar 75 persen kunci berpindah', 'sekitar 25 persen'],
-          ['4 simpul menjadi 5', 'sekitar 80 persen', 'sekitar 20 persen'],
-          ['10 simpul menjadi 11', 'sekitar 91 persen', 'sekitar 9 persen'],
-          ['100 simpul menjadi 101', 'sekitar 99 persen', 'sekitar 1 persen'],
+          ['3 node menjadi 4', 'sekitar 75 persen kunci berpindah', 'sekitar 25 persen'],
+          ['4 node menjadi 5', 'sekitar 80 persen', 'sekitar 20 persen'],
+          ['10 node menjadi 11', 'sekitar 91 persen', 'sekitar 9 persen'],
+          ['100 node menjadi 101', 'sekitar 99 persen', 'sekitar 1 persen'],
         ],
       ),
       p(
-        'Perhatikan arah kedua kolomnya. Pada modulo, semakin besar sistemnya semakin buruk akibat penambahan satu simpul. Pada consistent hashing, semakin besar sistemnya semakin kecil akibatnya. Sifat itulah yang membuat teknik ini menjadi dasar hampir semua sistem penyimpanan terdistribusi.',
+        'Perhatikan arah kedua kolomnya. Pada modulo, semakin besar sistemnya semakin buruk akibat penambahan satu node. Pada consistent hashing, semakin besar sistemnya semakin kecil akibatnya. Sifat itulah yang membuat teknik ini menjadi dasar hampir semua sistem penyimpanan terdistribusi.',
       ),
 
       h2('Di mana ia sudah dipakai tanpa kamu menuliskannya'),
@@ -4173,16 +4173,16 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Redis Cluster',
-            'Memakai 16.384 hash slot yang dibagikan ke simpul, gagasan yang sama dengan virtual node',
+            'Memakai 16.384 hash slot yang dibagikan ke node, gagasan yang sama dengan virtual node',
           ],
-          ['Cassandra dan DynamoDB', 'Token ring untuk menentukan simpul pemilik sebuah partisi'],
-          ['Kelompok Memcached', 'Library klien memilih simpul dengan hash ring'],
+          ['Cassandra dan DynamoDB', 'Token ring untuk menentukan node pemilik sebuah partisi'],
+          ['Kelompok Memcached', 'Library klien memilih node dengan hash ring'],
           ['CDN', 'Memilih server edge yang menyimpan sebuah objek'],
           ['Nginx', 'Direktif `hash ... consistent` pada blok upstream'],
         ],
       ),
       p(
-        'Baris pertama layak dicatat. Redis Cluster tidak menempatkan simpul langsung di ring, melainkan membagi rentang menjadi 16.384 potongan tetap yang disebut hash slot, lalu membagikan potongan itu ke simpul. Hasilnya setara, dengan kelebihan tambahan bahwa perpindahan bisa dilakukan per potongan secara terkendali, dan itu jauh lebih mudah dioperasikan.',
+        'Baris pertama layak dicatat. Redis Cluster tidak menempatkan node langsung di ring, melainkan membagi rentang menjadi 16.384 potongan tetap yang disebut hash slot, lalu membagikan potongan itu ke node. Hasilnya setara, dengan kelebihan tambahan bahwa perpindahan bisa dilakukan per potongan secara terkendali, dan itu jauh lebih mudah dioperasikan.',
       ),
       code(
         'text',
@@ -4206,7 +4206,7 @@ export const lessons: LessonDraft[] = [
         'Hampir tidak pernah. Kalau kamu memakai Redis Cluster, ia sudah menanganinya. Kalau kamu memakai Nginx untuk mengarahkan ke kelompok cache, satu kata pada konfigurasi sudah cukup. Kalau kamu memakai basis data terdistribusi, pembagiannya sudah ada di dalamnya.',
       ),
       p(
-        'Nilai sub-bab ini bukan pada penerapannya, melainkan pada **kemampuan mengenali kapan pembagian menjadi masalah**. Ketika kamu melihat konfigurasi yang membagi dengan modulo, atau ketika penambahan satu simpul cache membuat beban database melonjak, kamu sekarang tahu apa yang sedang terjadi dan tahu nama solusinya.',
+        'Nilai sub-bab ini bukan pada penerapannya, melainkan pada **kemampuan mengenali kapan pembagian menjadi masalah**. Ketika kamu melihat konfigurasi yang membagi dengan modulo, atau ketika penambahan satu node cache membuat beban database melonjak, kamu sekarang tahu apa yang sedang terjadi dan tahu nama solusinya.',
       ),
       p(
         'Teknik ini juga menjadi pijakan langsung untuk Bab 3, karena pemilihan shard pada database memakai pertanyaan yang persis sama, hanya dengan taruhan yang jauh lebih besar. Memindahkan isi cache berarti beberapa menit dengan hit ratio rendah, sedangkan memindahkan isi database berarti memindahkan data sungguhan yang harus tetap benar sepanjang perpindahannya.',
@@ -4326,7 +4326,7 @@ export const lessons: LessonDraft[] = [
            membuat kunci yang mirip mendarat berdekatan, dan ring-nya
            menggumpal.
 
-        3. Daftar simpulnya BERBEDA antar klien
+        3. Daftar node-nya BERBEDA antar klien
 
            Klien A tahu ada 5 server, klien B masih tahu 4.
            Keduanya menghitung ring yang berbeda, dan menaruh kunci
@@ -4335,11 +4335,11 @@ export const lessons: LessonDraft[] = [
            Gejalanya: cache miss yang tidak masuk akal, dan data yang
            "hilang lalu muncul lagi".
 
-        4. Urutan penambahan simpul mengubah hasilnya
+        4. Urutan penambahan node mengubah hasilnya
 
-           Bila posisi vnode dihitung dari INDEKS simpul dan bukan
+           Bila posisi vnode dihitung dari INDEKS node dan bukan
            dari NAMANYA, menambah server di tengah daftar menggeser
-           semuanya. Pakai nama simpul sebagai masukan hash.
+           semuanya. Pakai nama node sebagai masukan hash.
         `,
       ),
       p(
@@ -4348,15 +4348,15 @@ export const lessons: LessonDraft[] = [
       code(
         'text',
         `
-        Saat sebuah simpul ditambahkan, tidak semua klien
+        Saat sebuah node ditambahkan, tidak semua klien
         mengetahuinya pada detik yang sama.
 
-          detik 0  : simpul baru menyala
+          detik 0  : node baru menyala
           detik 0-30: sebagian klien memakai ring LAMA,
                       sebagian memakai ring BARU
 
         Selama jendela itu, kunci yang sama bisa ditulis ke satu
-        simpul dan dibaca dari simpul lain.
+        node dan dibaca dari node lain.
 
         Untuk CACHE, itu berarti cache miss sementara — tidak fatal.
         Untuk PENYIMPANAN, itu berarti data yang tidak ditemukan,
@@ -4364,7 +4364,7 @@ export const lessons: LessonDraft[] = [
 
         Karena itu consistent hashing di sisi klien cocok untuk
         cache, dan penyimpanan sungguhan memerlukan lapisan yang
-        menyepakati keanggotaan simpul secara terkoordinasi.
+        menyepakati keanggotaan node secara terkoordinasi.
         `,
         {
           caption:
@@ -4418,19 +4418,19 @@ export const lessons: LessonDraft[] = [
             'Diukur, sebarannya lebih buruk daripada modulo. Yang ia beli adalah kestabilan, bukan kerataan',
           ],
           [
-            'Menghitung posisi vnode dari indeks simpul',
+            'Menghitung posisi vnode dari indeks node',
             'Sama saja dengan namanya',
-            'Menambah simpul di tengah daftar menggeser semuanya. Pakai NAMA simpul sebagai masukan hash',
+            'Menambah node di tengah daftar menggeser semuanya. Pakai NAMA node sebagai masukan hash',
           ],
           [
             'Memakainya untuk penyimpanan tanpa koordinasi keanggotaan',
             'Kan pemetaannya stabil',
-            'Klien yang daftar simpulnya berbeda menaruh kunci di tempat berbeda. Untuk cache itu miss, untuk penyimpanan itu data hilang',
+            'Klien yang daftar node-nya berbeda menaruh kunci di tempat berbeda. Untuk cache itu miss, untuk penyimpanan itu data hilang',
           ],
           [
             'Berharap ia menyelesaikan hotspot',
             'Kan membagi beban',
-            'Diukur, kunci yang sangat panas tetap mendarat di satu simpul. Ubah kuncinya, atau salin datanya',
+            'Diukur, kunci yang sangat panas tetap mendarat di satu node. Ubah kuncinya, atau salin datanya',
           ],
         ],
       ),
@@ -4442,7 +4442,7 @@ export const lessons: LessonDraft[] = [
           label: 'Redis: Cluster specification',
           href: 'https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/',
           source: 'Redis',
-          note: 'Penjelasan resmi 16.384 hash slot dan cara potongan dipindahkan antar simpul.',
+          note: 'Penjelasan resmi 16.384 hash slot dan cara potongan dipindahkan antar node.',
         },
         {
           label: 'Cassandra: Dynamo-style architecture',

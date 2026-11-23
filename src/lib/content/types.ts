@@ -28,6 +28,12 @@ export const CODE_LANGUAGES = [
   'php',
   'yaml',
   'diff',
+  // Added for the Data Science track, whose every sample is Python. Shiki ships the grammar, so
+  // this costs one more grammar in the server-side highlighter and nothing in the client bundle.
+  'python',
+  // Added for Python Mahir 5, whose package is configured in pyproject.toml (K20 in
+  // plans/jalur-python/planning.md). Shiki ships this grammar too, server side only.
+  'toml',
   'text',
 ] as const;
 
@@ -168,6 +174,53 @@ export const OFFICIAL_DOC_HOSTS = [
   'books.libreoffice.org',
   'wiki.documentfoundation.org',
   'www.libreoffice.org',
+  // Data Science track (plans/jalur-data-science/planning.md, K9). Each entry is the project's own
+  // documentation and the only primary reference for its API and behaviour: Python's docs,
+  // downloads, and packaging guides, the Python Package Index that names every installable
+  // package, the libraries the track teaches, and the Jupyter projects that run the notebooks.
+  // research.google.com is here for exactly one page, Google's own Colab FAQ, because the track
+  // mentions Colab only as far as its vendor documents it. Tutorial sites were rejected for the
+  // same reason personal sites were rejected above.
+  'docs.python.org',
+  'www.python.org',
+  'packaging.python.org',
+  'pypi.org',
+  'pandas.pydata.org',
+  'numpy.org',
+  'matplotlib.org',
+  // SciPy's own reference, added with the first lesson that calls it (Analisis Data 4.5). The
+  // statistical tests there are documented nowhere else by their maintainers.
+  'docs.scipy.org',
+  'scikit-learn.org',
+  // joblib's own reference, added with the lesson that saves a model (Machine Learning 4.5).
+  // dump and load are documented by their maintainers only there.
+  'joblib.readthedocs.io',
+  'jupyterlab.readthedocs.io',
+  'docs.jupyter.org',
+  'jupyter-server.readthedocs.io',
+  'ipython.readthedocs.io',
+  'research.google.com',
+  // Python track (plans/jalur-python/planning.md, K11), added with the first lesson that cites each.
+  // Both are the Python Software Foundation's own sites, the same publisher as docs.python.org:
+  // peps.python.org is where PEPs, including PEP 20 and PEP 8, are published, and
+  // devguide.python.org is the only primary source for the support status of each Python series
+  // and for the packages a source build on Ubuntu needs.
+  'peps.python.org',
+  'devguide.python.org',
+  // Python Mahir 3 (type hints), added with the first lesson that cites each. typing.python.org is
+  // the Python typing council's own documentation and specification of the type system, and
+  // mypy.readthedocs.io is the reference of mypy 2.4.1, the type checker the lessons run (K3).
+  'typing.python.org',
+  'mypy.readthedocs.io',
+  // Python Mahir 4 (testing), pytest's own documentation for pytest 9.2.0, the release the lessons
+  // run (K3). Fixtures, parametrize, monkeypatch, and the exit codes are documented nowhere else.
+  'docs.pytest.org',
+  // Python Mahir 5 (packaging). build.pypa.io and pip.pypa.io are the Python Packaging Authority's
+  // documentation of build 1.6.1 and pip, the frontends the lessons run, and hatch.pypa.io is the
+  // only reference for Hatchling 1.33.0, the build backend the user chose (K20).
+  'build.pypa.io',
+  'hatch.pypa.io',
+  'pip.pypa.io',
   // Security & specifications
   'owasp.org',
   'cheatsheetseries.owasp.org',
@@ -251,6 +304,9 @@ export type Block =
   | { kind: 'terms'; items: TermEntry[] }
   | { kind: 'references'; items: DocReference[] }
   | { kind: 'table'; head: string[]; rows: string[][]; caption?: string }
+  // A chart exactly as the reader's kernel drew it (ADR-0011): a local PNG copied byte for byte,
+  // with its real pixel size so the browser reserves the box before the file arrives.
+  | { kind: 'image'; src: string; alt: string; width: number; height: number; caption?: string }
   | { kind: 'steps'; items: { title: string; body: string }[] }
   | { kind: 'compare'; left: ComparePane; right: ComparePane }
   | { kind: 'quiz'; id: string; questions: QuizQuestion[] }

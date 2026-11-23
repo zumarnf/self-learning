@@ -1227,7 +1227,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Loop yang memanggil server harus punya jeda dan batas',
-        'Loop di atas memanggil server secepat server menjawab. Untuk API yang punya batas laju permintaan, kamu perlu menambahkan jeda kecil di antara halaman. Loop tanpa batas yang memanggil server juga bisa terlihat seperti serangan dari sisi penyedia API, dan alamatmu bisa diblokir. Batas dan jeda bukan kesopanan melainkan syarat.',
+        'Loop di atas memanggil server secepat server menjawab. Untuk API yang punya rate limit, kamu perlu menambahkan jeda kecil di antara halaman. Loop tanpa batas yang memanggil server juga bisa terlihat seperti serangan dari sisi penyedia API, dan alamatmu bisa diblokir. Batas dan jeda bukan kesopanan melainkan syarat.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -1363,7 +1363,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris ketiga adalah kesalahan yang paling sering muncul begitu kamu masuk ke Bab 5 tentang asinkron, jadi ada baiknya diingat sejak sekarang. `forEach` menerima fungsi lalu menjalankannya untuk tiap elemen tanpa peduli fungsi itu mengembalikan janji atau tidak. Akibatnya `await` di dalamnya memang menunggu, tapi `forEach` sudah lanjut ke elemen berikutnya tanpa menunggu satu pun. Kalau kamu butuh urutan, satu-satunya bentuk yang benar adalah `for...of` dengan `await` di dalamnya.',
+        'Baris ketiga adalah kesalahan yang paling sering muncul begitu kamu masuk ke Bab 5 tentang asinkron, jadi ada baiknya diingat sejak sekarang. `forEach` menerima fungsi lalu menjalankannya untuk tiap elemen tanpa peduli fungsi itu mengembalikan Promise atau tidak. Akibatnya `await` di dalamnya memang menunggu, tapi `forEach` sudah lanjut ke elemen berikutnya tanpa menunggu satu pun. Kalau kamu butuh urutan, satu-satunya bentuk yang benar adalah `for...of` dengan `await` di dalamnya.',
       ),
       callout(
         'tip',
@@ -1660,7 +1660,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Aplikasi yang kamu kerjakan menampilkan uang dan tanggal di banyak tempat, yaitu di daftar pesanan, di halaman faktur, di email, dan di laporan yang diunduh. Kalau tiap tempat memanggil `Intl.NumberFormat` sendiri dengan pengaturannya sendiri, cepat atau lambat akan ada satu tempat yang menampilkan `Rp240000` tanpa titik sementara tempat lain menampilkannya dengan benar. Solusinya membuat satu fungsi yang menghasilkan sekumpulan pemformat siap pakai.',
+        'Aplikasi yang kamu kerjakan menampilkan uang dan tanggal di banyak tempat, yaitu di daftar pesanan, di halaman faktur, di email, dan di laporan yang diunduh. Kalau tiap tempat memanggil `Intl.NumberFormat` sendiri dengan pengaturannya sendiri, cepat atau lambat akan ada satu tempat yang menampilkan `Rp240000` tanpa titik sementara tempat lain menampilkannya dengan benar. Solusinya membuat satu fungsi yang menghasilkan sekumpulan formatter siap pakai.',
       ),
       code(
         'js',
@@ -2219,7 +2219,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Debounce dan throttle menyelesaikan masalah yang berbeda',
-        'Debounce menunggu sampai kegiatan berhenti, jadi cocok untuk kotak pencarian dan penyimpanan otomatis. Throttle menjalankan paling banyak sekali dalam rentang waktu tertentu, jadi cocok untuk peristiwa scroll dan resize yang memang perlu direspons terus tapi tidak perlu setiap kali. Keduanya sama-sama dibangun dari closure.',
+        'Debounce menunggu sampai kegiatan berhenti, jadi cocok untuk kotak pencarian dan penyimpanan otomatis. Throttle menjalankan paling banyak sekali dalam rentang waktu tertentu, jadi cocok untuk event scroll dan resize yang memang perlu direspons terus tapi tidak perlu setiap kali. Keduanya sama-sama dibangun dari closure.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -2312,7 +2312,7 @@ export const lessons: LessonDraft[] = [
           [
             'Nilai yang seharusnya tersimpan selalu kembali ke awal',
             'Variabelnya dideklarasikan di dalam fungsi yang dikembalikan, bukan di luarnya',
-            'Pindahkan deklarasinya ke fungsi pembungkus supaya ia bertahan antar-pemanggilan',
+            'Pindahkan deklarasinya ke fungsi wrapper supaya ia bertahan antar-pemanggilan',
           ],
         ],
       ),
@@ -2337,7 +2337,7 @@ export const lessons: LessonDraft[] = [
           [
             'Mendeklarasikan variabel penampung di dalam fungsi yang dikembalikan',
             'Terlihat lebih rapi karena dekat dengan pemakaiannya',
-            'Ia dibuat ulang tiap pemanggilan, sehingga tidak ada yang tersimpan. Variabel yang harus bertahan diletakkan di fungsi pembungkusnya',
+            'Ia dibuat ulang tiap pemanggilan, sehingga tidak ada yang tersimpan. Variabel yang harus bertahan diletakkan di fungsi wrapper-nya',
           ],
           [
             'Membuat fungsi baru di dalam render atau di dalam loop tanpa perlu',
@@ -2351,7 +2351,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Memakai variabel global untuk menyimpan keadaan antar-pemanggilan',
-            'Lebih cepat ditulis daripada membuat fungsi pembungkus',
+            'Lebih cepat ditulis daripada membuat fungsi wrapper',
             'Siapa pun bisa menimpanya, dan dua bagian aplikasi yang memakainya akan saling merusak. Closure memberi ruang simpan yang sama tanpa terbuka ke luar',
           ],
         ],

@@ -162,7 +162,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'info',
         'Konsekuensi praktisnya',
-        'Library berat yang hanya dipakai untuk menampilkan sesuatu, misalnya pemformat tanggal, parser Markdown, dan penyorot sintaks, bisa dipakai di Server Component tanpa menambah satu byte pun ke bundle browser. Website ini memakai Shiki (penyorot kode) persis dengan cara itu.',
+        'Library berat yang hanya dipakai untuk menampilkan sesuatu, misalnya formatter tanggal, parser Markdown, dan penyorot sintaks, bisa dipakai di Server Component tanpa menambah satu byte pun ke bundle browser. Website ini memakai Shiki (penyorot kode) persis dengan cara itu.',
       ),
       divider,
       h2('Studi kasus di project nyata'),
@@ -452,7 +452,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'layout.tsx',
           meaning:
-            'Pembungkus bersama untuk sebuah segmen dan seluruh turunannya. Sifat pentingnya: ia **tidak di-render ulang** saat pengguna berpindah antar anaknya. Itu sebabnya sidebar di website ini tidak melompat kembali ke atas saat kamu ganti sub-bab.',
+            'Wrapper bersama untuk sebuah segmen dan seluruh turunannya. Sifat pentingnya: ia **tidak di-render ulang** saat pengguna berpindah antar anaknya. Itu sebabnya sidebar di website ini tidak melompat kembali ke atas saat kamu ganti sub-bab.',
         },
         {
           term: 'template.tsx',
@@ -486,10 +486,7 @@ export const lessons: LessonDraft[] = [
         ['File', 'Peran'],
         [
           ['`page.tsx`', 'Membuat rute bisa diakses publik. **Tanpa ini, folder bukan halaman.**'],
-          [
-            '`layout.tsx`',
-            'Pembungkus bersama; **tidak di-render ulang** saat pindah antar anaknya',
-          ],
+          ['`layout.tsx`', 'Wrapper bersama; **tidak di-render ulang** saat pindah antar anaknya'],
           ['`loading.tsx`', 'Otomatis menjadi Suspense boundary untuk segmen ini'],
           ['`error.tsx`', 'Otomatis menjadi Error Boundary (wajib Client Component)'],
           ['`not-found.tsx`', 'Ditampilkan saat `notFound()` dipanggil'],
@@ -604,7 +601,7 @@ export const lessons: LessonDraft[] = [
           ['`page.tsx`', 'Membuat rute yang bisa diakses publik', 'Ya, untuk sebuah rute'],
           [
             '`layout.tsx`',
-            'Pembungkus yang **tidak** di-render ulang saat rute anaknya berganti',
+            'Wrapper yang **tidak** di-render ulang saat rute anaknya berganti',
             'Satu di akar',
           ],
           ['`loading.tsx`', 'Batas Suspense otomatis untuk rute itu', 'Tidak'],
@@ -622,12 +619,12 @@ export const lessons: LessonDraft[] = [
         'text',
         `
         app/
-          layout.tsx              -> pembungkus SELURUH aplikasi
+          layout.tsx              -> wrapper SELURUH aplikasi
           page.tsx                -> rute /
           loading.tsx             -> tampilan memuat untuk /
 
           (toko)/                 -> GRUP: tidak muncul di alamat
-            layout.tsx            -> pembungkus khusus halaman toko
+            layout.tsx            -> wrapper khusus halaman toko
             produk/
               page.tsx            -> rute /produk
               [id]/
@@ -733,7 +730,7 @@ export const lessons: LessonDraft[] = [
             'Tambahkan keduanya di `app/layout.tsx`',
           ],
           [
-            'State di pembungkus hilang tiap navigasi',
+            'State di wrapper hilang tiap navigasi',
             'File-nya `template.tsx`, bukan `layout.tsx`',
             'Ganti ke `layout.tsx`',
           ],
@@ -1055,7 +1052,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'app/produk/[id]/page.tsx' },
       ),
       p(
-        'Bahwa `params` berupa janji adalah perubahan yang menyandung banyak orang saat memutakhirkan dari versi lama. Alasannya, Next.js perlu bisa mulai merender sebelum seluruh informasi permintaan tersedia. Konsekuensinya, komponen halaman yang memakainya wajib `async` dan nilainya wajib di-`await`.',
+        'Bahwa `params` berupa Promise adalah perubahan yang menyandung banyak orang saat memutakhirkan dari versi lama. Alasannya, Next.js perlu bisa mulai merender sebelum seluruh informasi permintaan tersedia. Konsekuensinya, komponen halaman yang memakainya wajib `async` dan nilainya wajib di-`await`.',
       ),
       p(
         'Fungsi `generateStaticParams` menentukan alamat mana yang dibangun sebagai HTML statis saat build. Tanpa itu, seluruh alamat dinamis dirender saat diminta. Dengan itu, produk yang sudah ada saat build tersaji seketika dari file statis. Ini salah satu keputusan performa terbesar di App Router, dan ia hanya beberapa baris.',
@@ -1155,7 +1152,7 @@ export const lessons: LessonDraft[] = [
         [
           [
             '`params.id` bernilai `undefined`',
-            '`params` adalah janji di Next.js 15 ke atas',
+            '`params` adalah Promise di Next.js 15 ke atas',
             'Jadikan komponennya `async`, lalu `await params`',
           ],
           [
@@ -1191,7 +1188,7 @@ export const lessons: LessonDraft[] = [
           [
             'Membaca `params` tanpa `await`',
             'Dulu bisa langsung',
-            'Sejak Next.js 15 ia janji. Komponennya wajib `async`',
+            'Sejak Next.js 15 ia Promise. Komponennya wajib `async`',
           ],
           [
             'Memakai intercepting route untuk dialog biasa',
@@ -1291,7 +1288,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'cache() dari React',
           meaning:
-            'Pembungkus yang memberi fungsi **non-`fetch`** perilaku deduplikasi yang sama — misalnya query database. Tanpanya, tiga komponen yang memanggil query yang sama menghasilkan tiga query sungguhan.',
+            'Wrapper yang memberi fungsi **non-`fetch`** perilaku deduplikasi yang sama — misalnya query database. Tanpanya, tiga komponen yang memanggil query yang sama menghasilkan tiga query sungguhan.',
         },
         {
           term: 'select',
@@ -1508,7 +1505,7 @@ export const lessons: LessonDraft[] = [
         'Selisihnya bukan kecepatan jaringan melainkan **jumlah perjalanan bolak-balik**. Kolom kiri butuh browser mengunduh dan menjalankan bundel lebih dulu sebelum permintaan datanya bahkan dimulai. Kolom kanan mengambil datanya di server yang biasanya berada satu jaringan dengan databasenya, lalu mengirim hasilnya sekaligus.',
       ),
       p(
-        'Yang tidak terlihat dari perbandingan itu adalah keamanannya. Pada kolom kanan, `db.pesanan.findUnique` dipanggil di kode yang tidak pernah sampai ke browser, sehingga kredensial database dan bentuk kuerinya tetap di server. Pada kolom kiri, kamu wajib membuat endpoint API terlebih dahulu, dan endpoint itu sendiri harus memeriksa siapa pemanggilnya.',
+        'Yang tidak terlihat dari perbandingan itu adalah keamanannya. Pada kolom kanan, `db.pesanan.findUnique` dipanggil di kode yang tidak pernah sampai ke browser, sehingga kredensial database dan bentuk query-nya tetap di server. Pada kolom kiri, kamu wajib membuat endpoint API terlebih dahulu, dan endpoint itu sendiri harus memeriksa siapa pemanggilnya.',
       ),
       code(
         'tsx',
@@ -2366,7 +2363,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Formulir tambah produk di panel admin memanggil endpoint API lewat `fetch`. Alurnya lima bagian, yaitu endpoint di `route.ts`, validasi di sana, penangan `onSubmit` di klien, state untuk sedang mengirim, dan penanganan error. Setelah dipindahkan ke Server Action, tiga di antaranya hilang dan formulirnya tetap bekerja bahkan sebelum JavaScript selesai dimuat.',
+        'Formulir tambah produk di panel admin memanggil endpoint API lewat `fetch`. Alurnya lima bagian, yaitu endpoint di `route.ts`, validasi di sana, handler `onSubmit` di klien, state untuk sedang mengirim, dan penanganan error. Setelah dipindahkan ke Server Action, tiga di antaranya hilang dan formulirnya tetap bekerja bahkan sebelum JavaScript selesai dimuat.',
       ),
       p(
         'Server Action adalah fungsi yang ditulis di server tapi bisa dipanggil langsung dari komponen klien. Yang menghubungkan keduanya adalah penanda `use server`.',
@@ -2475,7 +2472,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan. Seluruh ekspor di file `use server` wajib `async`.' },
       ),
       p(
-        'Aturan ini berlaku untuk **setiap** fungsi yang diekspor dari file bertanda `use server`, bukan hanya yang dipakai sebagai aksi. Alasannya, pemanggilannya melewati jaringan sehingga hasilnya selalu berupa janji. Kalau kamu punya fungsi bantu yang tidak perlu `async`, pindahkan ke file lain yang tidak bertanda.',
+        'Aturan ini berlaku untuk **setiap** fungsi yang diekspor dari file bertanda `use server`, bukan hanya yang dipakai sebagai aksi. Alasannya, pemanggilannya melewati jaringan sehingga hasilnya selalu berupa Promise. Kalau kamu punya fungsi bantu yang tidak perlu `async`, pindahkan ke file lain yang tidak bertanda.',
       ),
       code(
         'text',
@@ -2647,7 +2644,7 @@ export const lessons: LessonDraft[] = [
       {
         term: 'NextResponse',
         meaning:
-          'Pembungkus `Response` bawaan web dengan tambahan dari Next.js. `NextResponse.json(data, { status: 201 })` menyusun body JSON beserta status code-nya sekaligus — bentuk yang paling sering kamu tulis di route handler.',
+          'Wrapper `Response` bawaan web dengan tambahan dari Next.js. `NextResponse.json(data, { status: 201 })` menyusun body JSON beserta status code-nya sekaligus — bentuk yang paling sering kamu tulis di route handler.',
       },
       {
         term: 'status code',
@@ -2904,7 +2901,7 @@ export const lessons: LessonDraft[] = [
       { filename: 'app/api/pesanan/route.ts' },
     ),
     p(
-      'Baris `where: { penggunaId: sesi.penggunaId }` adalah pertahanan terhadap IDOR yang dibahas di `security.md`. Tanpa itu, pengguna yang mengubah parameter di alamat bisa membaca pesanan milik orang lain. Aturannya tegas, yaitu setiap kueri di-scope ke pemilik yang berhak, dan id yang datang dari klien tidak pernah cukup sebagai bukti kepemilikan.',
+      'Baris `where: { penggunaId: sesi.penggunaId }` adalah pertahanan terhadap IDOR yang dibahas di `security.md`. Tanpa itu, pengguna yang mengubah parameter di alamat bisa membaca pesanan milik orang lain. Aturannya tegas, yaitu setiap query di-scope ke pemilik yang berhak, dan id yang datang dari klien tidak pernah cukup sebagai bukti kepemilikan.',
     ),
     p(
       'Status 422 dengan `field` yang menyebut kolom bermasalah adalah bentuk respons kegagalan yang berguna, dan ia dibahas di Bab 5 Frontend Basic. Klien bisa langsung menyorot kolom yang salah tanpa menebak. Bandingkan dengan status 400 berbadan kosong yang memaksa klien menampilkan pesan umum yang tidak menolong siapa pun.',
@@ -2925,7 +2922,7 @@ export const lessons: LessonDraft[] = [
     callout(
       'warning',
       'Route Handler tidak otomatis aman hanya karena ada di dalam `app`',
-      'Ia endpoint HTTP publik yang bisa dipanggil siapa pun dengan alat apa pun. Seluruh aturan `security.md` berlaku penuh, yaitu autentikasi, otorisasi, validasi skema, pembatasan laju, dan scope kueri ke pemiliknya. Tidak ada satu pun yang disediakan Next.js secara otomatis.',
+      'Ia endpoint HTTP publik yang bisa dipanggil siapa pun dengan alat apa pun. Seluruh aturan `security.md` berlaku penuh, yaitu autentikasi, otorisasi, validasi skema, rate limiting, dan scope query ke pemiliknya. Tidak ada satu pun yang disediakan Next.js secara otomatis.',
     ),
 
     h2('Saat error-nya muncul'),
@@ -2982,7 +2979,7 @@ export const lessons: LessonDraft[] = [
       { caption: 'Tidak ada pesan apa pun, dan inilah kegagalan paling mahal.' },
     ),
     p(
-      'Ini IDOR, dan ia tidak menghasilkan satu pun tanda. Id yang datang dari klien bukan bukti kepemilikan, ia hanya masukan. Yang benar adalah membaca id pengguna dari **sesi** yang sudah diverifikasi, bukan dari parameter. Aturan `security.md` menyebutnya tegas, yaitu setiap kueri di-scope ke pemilik yang berhak.',
+      'Ini IDOR, dan ia tidak menghasilkan satu pun tanda. Id yang datang dari klien bukan bukti kepemilikan, ia hanya masukan. Yang benar adalah membaca id pengguna dari **sesi** yang sudah diverifikasi, bukan dari parameter. Aturan `security.md` menyebutnya tegas, yaitu setiap query di-scope ke pemilik yang berhak.',
     ),
     table(
       ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -3045,12 +3042,12 @@ export const lessons: LessonDraft[] = [
         [
           'Mengembalikan pesan error teknis ke klien',
           'Supaya jelas apa yang salah',
-          'Pesan teknis bisa membocorkan nama tabel dan struktur kueri. Kirim pesan umum, catat detailnya di log server',
+          'Pesan teknis bisa membocorkan nama tabel dan struktur query. Kirim pesan umum, catat detailnya di log server',
         ],
         [
           'Tidak membatasi laju permintaan',
           'Belum ada yang menyalahgunakan',
-          'Endpoint publik tanpa batas laju adalah undangan. Aturan `security.md` mewajibkannya, terutama untuk autentikasi',
+          'Endpoint publik tanpa rate limit adalah undangan. Aturan `security.md` mewajibkannya, terutama untuk autentikasi',
         ],
       ],
     ),
@@ -3325,7 +3322,7 @@ export const lessons: LessonDraft[] = [
       { caption: 'Modul Node dipakai di runtime Edge.' },
     ),
     p(
-      'Middleware berjalan di runtime yang jauh lebih terbatas daripada Node.js penuh. Modul seperti `fs`, `path`, dan sebagian `crypto` tidak tersedia. Kalau kamu butuh verifikasi token yang memakai kriptografi, pakai pustaka yang mendukung runtime Edge, atau pindahkan verifikasinya ke halaman yang berjalan di Node.js.',
+      'Middleware berjalan di runtime yang jauh lebih terbatas daripada Node.js penuh. Modul seperti `fs`, `path`, dan sebagian `crypto` tidak tersedia. Kalau kamu butuh verifikasi token yang memakai kriptografi, pakai library yang mendukung runtime Edge, atau pindahkan verifikasinya ke halaman yang berjalan di Node.js.',
     ),
     code(
       'text',
@@ -3369,7 +3366,7 @@ export const lessons: LessonDraft[] = [
         [
           '`The edge runtime does not support Node.js ... module`',
           'Modul Node dipakai di runtime Edge',
-          'Pakai pustaka yang mendukung Edge, atau pindahkan ke halaman',
+          'Pakai library yang mendukung Edge, atau pindahkan ke halaman',
         ],
         [
           '`ERR_TOO_MANY_REDIRECTS`',
@@ -4079,7 +4076,7 @@ export const lessons: LessonDraft[] = [
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Halaman beranda toko memuat dua belas gambar produk, satu font kustom, dan satu pustaka grafik. Diukur di ponsel kelas menengah dengan jaringan lambat, halamannya butuh lebih dari empat detik sebelum gambar utamanya tampil, dan isi halaman melompat tiga kali saat gambar-gambarnya selesai dimuat. Ketiga masalah punya jawaban bawaan di Next.js yang tidak butuh satu pun pustaka tambahan.',
+        'Halaman beranda toko memuat dua belas gambar produk, satu font kustom, dan satu library grafik. Diukur di ponsel kelas menengah dengan jaringan lambat, halamannya butuh lebih dari empat detik sebelum gambar utamanya tampil, dan isi halaman melompat tiga kali saat gambar-gambarnya selesai dimuat. Ketiga masalah punya jawaban bawaan di Next.js yang tidak butuh satu pun library tambahan.',
       ),
       code(
         'tsx',
@@ -4144,7 +4141,7 @@ export const lessons: LessonDraft[] = [
       code(
         'tsx',
         `
-        // Pustaka berat: muat hanya saat benar-benar dipakai.
+        // Library berat: muat hanya saat benar-benar dipakai.
         import dynamic from 'next/dynamic';
 
         const Grafik = dynamic(() => import('./Grafik'), {
@@ -4162,7 +4159,7 @@ export const lessons: LessonDraft[] = [
           );
         }
         `,
-        { caption: 'Pustaka grafiknya tidak ikut di bundel awal.' },
+        { caption: 'Library grafiknya tidak ikut di bundel awal.' },
       ),
       callout(
         'warning',
@@ -4184,7 +4181,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Komponen gambar mewajibkan ukurannya disebutkan.' },
       ),
       p(
-        'Kewajiban ini disengaja, sebab tanpa ukuran browser tidak bisa menyediakan ruang dan tata letaknya melompat. Kalau ukurannya memang tidak diketahui, ada prop `fill` yang membuat gambarnya mengisi wadah dengan posisi relatif. Yang tidak disediakan adalah cara merender gambar tanpa informasi ukuran sama sekali, dan itu memang batas yang benar.',
+        'Kewajiban ini disengaja, sebab tanpa ukuran browser tidak bisa menyediakan ruang dan tata letaknya melompat. Kalau ukurannya memang tidak diketahui, ada prop `fill` yang membuat gambarnya mengisi container dengan posisi relatif. Yang tidak disediakan adalah cara merender gambar tanpa informasi ukuran sama sekali, dan itu memang batas yang benar.',
       ),
       code(
         'text',
@@ -4856,7 +4853,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Komentarnya menyebut hal yang paling mudah terlewat, yaitu `global-error.tsx` **menggantikan root layout** alih-alih berada di dalamnya, sehingga ia wajib merender `<html>` dan `<body>` sendiri. Itu masuk akal begitu kamu tahu kapan ia dipakai, sebab ia hanya muncul ketika **root layout itu sendiri yang gagal**, dan pada saat itu tidak ada pembungkus apa pun yang bisa diandalkan. Konsekuensinya, isinya harus sesederhana mungkin, karena navigasi, tema, dan provider apa pun sudah tidak tersedia. Perhatikan juga ia menerima `reset` tapi tidak menampilkan `error.message`, konsisten dengan aturan sebelumnya. Dan seperti `error.tsx`, ia wajib Client Component karena tombolnya butuh `onClick`.',
+        'Komentarnya menyebut hal yang paling mudah terlewat, yaitu `global-error.tsx` **menggantikan root layout** alih-alih berada di dalamnya, sehingga ia wajib merender `<html>` dan `<body>` sendiri. Itu masuk akal begitu kamu tahu kapan ia dipakai, sebab ia hanya muncul ketika **root layout itu sendiri yang gagal**, dan pada saat itu tidak ada wrapper apa pun yang bisa diandalkan. Konsekuensinya, isinya harus sesederhana mungkin, karena navigasi, tema, dan provider apa pun sudah tidak tersedia. Perhatikan juga ia menerima `reset` tapi tidak menampilkan `error.message`, konsisten dengan aturan sebelumnya. Dan seperti `error.tsx`, ia wajib Client Component karena tombolnya butuh `onClick`.',
       ),
 
       h2('`not-found.tsx` dan `notFound()`'),
@@ -5003,7 +5000,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Jangan menampilkan pesan error asli kepada pengguna',
-        'Di produksi Next.js sudah menyembunyikannya, dan di pengembangan ia terlihat penuh. Kalau kamu menampilkan `error.message` mentah, pesan yang bocor bisa memuat nama tabel, jalur file, atau bagian kueri. Tampilkan pesan yang kamu tulis sendiri, dan kirim detailnya ke pemantauan lewat `digest`.',
+        'Di produksi Next.js sudah menyembunyikannya, dan di pengembangan ia terlihat penuh. Kalau kamu menampilkan `error.message` mentah, pesan yang bocor bisa memuat nama tabel, jalur file, atau bagian query. Tampilkan pesan yang kamu tulis sendiri, dan kirim detailnya ke pemantauan lewat `digest`.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -5058,7 +5055,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Pesan error asli ditampilkan ke pengguna.' },
       ),
       p(
-        'Di produksi Next.js sudah menggantinya dengan pesan umum dan `digest`, sehingga risikonya berkurang. Yang tetap berbahaya adalah kebiasaannya, sebab pesan error yang kamu lempar sendiri **tidak** disembunyikan. Melempar `new Error(\`Kueri gagal: ${sql}\`)` berarti kuerinya bisa sampai ke pengguna. Tampilkan pesan yang kamu tulis untuk pengguna, dan simpan detailnya di log.',
+        'Di produksi Next.js sudah menggantinya dengan pesan umum dan `digest`, sehingga risikonya berkurang. Yang tetap berbahaya adalah kebiasaannya, sebab pesan error yang kamu lempar sendiri **tidak** disembunyikan. Melempar `new Error(\`Query gagal: ${sql}\`)` berarti query-nya bisa sampai ke pengguna. Tampilkan pesan yang kamu tulis untuk pengguna, dan simpan detailnya di log.',
       ),
       table(
         ['Pesan atau gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -5782,7 +5779,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/auth/sesi.ts' },
       ),
       p(
-        'Pembungkusan dengan `cache` dari React menyelesaikan masalah yang muncul begitu pemeriksaan sesi dipakai di banyak tempat. Tanpa itu, halaman yang memeriksanya di layout, di halaman, dan di tiga komponen akan menjalankan verifikasi lima kali termasuk lima kueri database. Dengan itu, hanya sekali per render dan sisanya memakai hasil yang sama.',
+        'Pembungkusan dengan `cache` dari React menyelesaikan masalah yang muncul begitu pemeriksaan sesi dipakai di banyak tempat. Tanpa itu, halaman yang memeriksanya di layout, di halaman, dan di tiga komponen akan menjalankan verifikasi lima kali termasuk lima query database. Dengan itu, hanya sekali per render dan sisanya memakai hasil yang sama.',
       ),
       p(
         'Pemeriksaan pencabutan adalah bagian yang sering dilewatkan. Token yang tanda tangannya sah dan belum kedaluwarsa bisa saja sudah tidak berlaku, misalnya karena penggunanya keluar, mengganti password, atau akunnya dinonaktifkan. Tanpa memeriksanya, seseorang yang tokennya tersalin tetap bisa masuk sampai token itu kedaluwarsa sendiri.',
@@ -5845,13 +5842,13 @@ export const lessons: LessonDraft[] = [
         const sesi = await bacaSesi();       // dipanggil di layout
         // ...dan di page, dan di tiga komponen
 
-        # Lima verifikasi, lima kueri database, untuk satu permintaan.
+        # Lima verifikasi, lima query database, untuk satu permintaan.
         # Tidak ada error. Halamannya lambat.
         `,
         { caption: 'Pemeriksaan sesi tidak dibungkus cache.' },
       ),
       p(
-        'Tidak ada error, dan biayanya berupa halaman yang lebih lambat dan beban database yang berlipat. Fungsi `cache` dari React menyelesaikannya dengan satu pembungkus, dan cakupannya tepat, yaitu satu render permintaan. Ini berbeda dari cache lintas permintaan yang justru berbahaya untuk data sesi.',
+        'Tidak ada error, dan biayanya berupa halaman yang lebih lambat dan beban database yang berlipat. Fungsi `cache` dari React menyelesaikannya dengan satu wrapper, dan cakupannya tepat, yaitu satu render permintaan. Ini berbeda dari cache lintas permintaan yang justru berbahaya untuk data sesi.',
       ),
       code(
         'text',
@@ -5890,14 +5887,14 @@ export const lessons: LessonDraft[] = [
             'Verifikasi tanda tangan dan pencabutan di lapisan data',
           ],
           [
-            'Halaman lambat, banyak kueri sesi',
+            'Halaman lambat, banyak query sesi',
             'Pemeriksaan sesi tidak dibungkus `cache`',
             'Bungkus dengan `cache` dari React',
           ],
           [
             'Pengguna bisa menghapus data milik orang lain',
             'Id dari klien dianggap bukti kepemilikan',
-            'Tambahkan `penggunaId` dari sesi ke kondisi kueri',
+            'Tambahkan `penggunaId` dari sesi ke kondisi query',
           ],
           [
             'Sesi bisa dicuri lewat XSS',
@@ -5946,13 +5943,13 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Menulis sistem autentikasi sendiri dari nol',
-            'Supaya paham dan tidak tergantung pustaka',
-            'Hashing, rotasi token, dan CSRF punya banyak detail yang mudah salah. Pakai pustaka yang teruji',
+            'Supaya paham dan tidak tergantung library',
+            'Hashing, rotasi token, dan CSRF punya banyak detail yang mudah salah. Pakai library yang teruji',
           ],
         ],
       ),
       p(
-        'Baris terakhir layak dipertimbangkan serius. Autentikasi punya banyak detail yang tidak terlihat sampai ada yang mencarinya, yaitu perbandingan waktu tetap, pembatasan percobaan masuk, rotasi token penyegar, deteksi pemakaian ulang, dan penanganan CSRF. Menulisnya sendiri untuk belajar sepenuhnya bagus, dan memakainya di produksi tanpa pengalaman keamanan adalah risiko yang tidak sepadan.',
+        'Baris terakhir layak dipertimbangkan serius. Autentikasi punya banyak detail yang tidak terlihat sampai ada yang mencarinya, yaitu perbandingan waktu tetap, pembatasan percobaan masuk, rotasi refresh token, deteksi pemakaian ulang, dan penanganan CSRF. Menulisnya sendiri untuk belajar sepenuhnya bagus, dan memakainya di produksi tanpa pengalaman keamanan adalah risiko yang tidak sepadan.',
       ),
       callout(
         'info',
@@ -6170,7 +6167,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Tabel ini menjawab sebagian besar pertanyaan performa sebelum rilis.' },
       ),
       p(
-        'Kolom First Load JS adalah angka yang paling sering diabaikan dan paling menentukan pengalaman di jaringan lambat. Kalau satu rute jauh lebih besar dari yang lain, hampir selalu ada `use client` yang terlalu tinggi sehingga menarik pustaka berat ke bundel. Membandingkannya antar-rilis menangkap penurunan sebelum pengguna merasakannya.',
+        'Kolom First Load JS adalah angka yang paling sering diabaikan dan paling menentukan pengalaman di jaringan lambat. Kalau satu rute jauh lebih besar dari yang lain, hampir selalu ada `use client` yang terlalu tinggi sehingga menarik library berat ke bundel. Membandingkannya antar-rilis menangkap penurunan sebelum pengguna merasakannya.',
       ),
       code(
         'text',
@@ -6214,7 +6211,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'app/api/sehat/route.ts' },
       ),
       p(
-        'Endpoint kesehatan yang hanya mengembalikan status tanpa memeriksa apa pun memberi rasa aman yang keliru. Yang berguna adalah yang benar-benar menyentuh ketergantungan utamanya, misalnya satu kueri ringan ke database. Penanda `force-dynamic` diperlukan supaya ia tidak di-cache, sebab endpoint kesehatan yang di-cache selalu mengembalikan status lama.',
+        'Endpoint kesehatan yang hanya mengembalikan status tanpa memeriksa apa pun memberi rasa aman yang keliru. Yang berguna adalah yang benar-benar menyentuh ketergantungan utamanya, misalnya satu query ringan ke database. Penanda `force-dynamic` diperlukan supaya ia tidak di-cache, sebab endpoint kesehatan yang di-cache selalu mengembalikan status lama.',
       ),
       callout(
         'danger',
@@ -6556,7 +6553,7 @@ export const lessons: LessonDraft[] = [
         'tsx',
         `
         // Server Component. Tidak ada 'use client' di sini,
-        // sehingga pustaka pemformat dan kueri database tidak ikut ke browser.
+        // sehingga library formatter dan query database tidak ikut ke browser.
         import { Suspense } from 'react';
 
         export const revalidate = 3600;      // katalog disegarkan tiap jam
@@ -6632,7 +6629,7 @@ export const lessons: LessonDraft[] = [
         'Pengambilan data sengaja berada **di dalam** `HasilProduk`, bukan di komponen halaman. Ini aturan dari sub-bab streaming yang paling sering dilanggar. Kalau `await cariProduk` ditulis di komponen halaman lalu hasilnya dikirim sebagai props, batas Suspensenya tidak pernah aktif dan seluruh halaman menunggu.',
       ),
       p(
-        'Validasi `searchParams` mengikuti aturan dari sub-bab batas server dan klien, yaitu alamat halaman adalah masukan yang tidak dipercaya. Pemotongan `slice(0, 100)` pada kata pencarian mencegah kueri yang sangat panjang, dan `bacaKategori` mencocokkan nilainya terhadap daftar yang sah. Keduanya murah dan menutup kelas masalah yang tidak berbunyi.',
+        'Validasi `searchParams` mengikuti aturan dari sub-bab batas server dan klien, yaitu alamat halaman adalah masukan yang tidak dipercaya. Pemotongan `slice(0, 100)` pada kata pencarian mencegah query yang sangat panjang, dan `bacaKategori` mencocokkan nilainya terhadap daftar yang sah. Keduanya murah dan menutup kelas masalah yang tidak berbunyi.',
       ),
       code(
         'tsx',
@@ -6684,7 +6681,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Setiap keputusan di halaman ini bisa disebutkan alasannya',
-        'Halaman Server Component supaya pustaka berat tidak ikut ke browser. Filter di alamat supaya bisa dibagikan. `PanelFilter` Client Component supaya ketikan terasa seketika. Dua Suspense terpisah supaya rekomendasi yang lambat tidak menahan hasil. Error boundary hanya di rekomendasi sebab hanya bagian itu yang boleh gagal. Kalau ada keputusan yang tidak bisa kamu sebutkan alasannya, itu tempat yang layak diperiksa ulang.',
+        'Halaman Server Component supaya library berat tidak ikut ke browser. Filter di alamat supaya bisa dibagikan. `PanelFilter` Client Component supaya ketikan terasa seketika. Dua Suspense terpisah supaya rekomendasi yang lambat tidak menahan hasil. Error boundary hanya di rekomendasi sebab hanya bagian itu yang boleh gagal. Kalau ada keputusan yang tidak bisa kamu sebutkan alasannya, itu tempat yang layak diperiksa ulang.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -6702,7 +6699,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Dijalankan sungguhan. Satu penanda merusak tiga hal sekaligus.' },
       ),
       p(
-        'Menambahkan penanda itu ke halaman merusak tiga hal sekaligus. Metadata ditolak sehingga buildnya gagal, pengambilan data pindah ke browser sehingga pengguna melihat keadaan kosong, dan pustaka berat ikut ke bundel. Pisahkan bagian interaktifnya menjadi komponen kecil seperti `PanelFilter`, dan biarkan halamannya tetap Server Component.',
+        'Menambahkan penanda itu ke halaman merusak tiga hal sekaligus. Metadata ditolak sehingga buildnya gagal, pengambilan data pindah ke browser sehingga pengguna melihat keadaan kosong, dan library berat ikut ke bundel. Pisahkan bagian interaktifnya menjadi komponen kecil seperti `PanelFilter`, dan biarkan halamannya tetap Server Component.',
       ),
       code(
         'text',
@@ -6744,14 +6741,14 @@ export const lessons: LessonDraft[] = [
         # Alamat: /produk?kategori=<script>alert(1)</script>&halaman=abc
 
         # Tanpa validasi:
-        # - kategori masuk ke kueri database apa adanya
+        # - kategori masuk ke query database apa adanya
         # - Number('abc') = NaN, dan Math.max(1, NaN) = NaN
         # - offset menjadi NaN, dan daftarnya kosong
         `,
         { caption: 'Nilai dari alamat dipakai tanpa diperiksa.' },
       ),
       p(
-        'Alamat halaman adalah masukan dari luar, dan aturan `security.md` berlaku penuh. Nilai `NaN` pada nomor halaman menghasilkan daftar kosong tanpa error, dan nilai kategori yang tidak divalidasi masuk ke kueri. Cocokkan terhadap daftar yang sah, batasi panjangnya, dan pastikan angkanya benar-benar angka. Ketiganya beberapa baris dan menutup kelas masalah yang tidak berbunyi.',
+        'Alamat halaman adalah masukan dari luar, dan aturan `security.md` berlaku penuh. Nilai `NaN` pada nomor halaman menghasilkan daftar kosong tanpa error, dan nilai kategori yang tidak divalidasi masuk ke query. Cocokkan terhadap daftar yang sah, batasi panjangnya, dan pastikan angkanya benar-benar angka. Ketiganya beberapa baris dan menutup kelas masalah yang tidak berbunyi.',
       ),
       table(
         ['Gejala', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -6794,7 +6791,7 @@ export const lessons: LessonDraft[] = [
           [
             'Menambahkan `use client` ke halaman supaya bisa pakai hook',
             'Errornya hilang',
-            'Metadata ditolak, pengambilan data pindah ke browser, dan pustaka berat ikut ke bundel',
+            'Metadata ditolak, pengambilan data pindah ke browser, dan library berat ikut ke bundel',
           ],
           [
             'Menunggu seluruh data di komponen halaman',

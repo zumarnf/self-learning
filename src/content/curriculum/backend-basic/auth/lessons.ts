@@ -608,12 +608,12 @@ export const lessons: LessonDraft[] = [
         'Selisih antara SHA-256 dan scrypt di mesin ini sekitar **36.000 kali**. Artinya, bila basis datamu bocor, penyerang yang memakai satu mesin biasa bisa menguji 1,27 juta tebakan per detik terhadap hash SHA-256, dan hanya 35 tebakan per detik terhadap hash scrypt. Dengan perangkat keras khusus, angka pertama naik berkali-kali lipat lagi sementara angka kedua naik jauh lebih sedikit, sebab scrypt sengaja dirancang boros memori.',
       ),
       p(
-        'Baris keempat di tabel itu yang paling sering disalahpahami. Menambahkan salt ke SHA-256 **tidak memperlambat apa pun**, yaitu 1.228.039 melawan 1.270.049 hash per detik, selisihnya hanya derau pengukuran. Salt mengerjakan pekerjaan yang berbeda, yaitu memastikan dua orang bersandi sama menghasilkan hash berbeda sehingga tabel pelangi tidak bisa dipakai. Ia tidak pernah dimaksudkan untuk memperlambat penebakan, dan tidak melakukannya.',
+        'Baris keempat di tabel itu yang paling sering disalahpahami. Menambahkan salt ke SHA-256 **tidak memperlambat apa pun**, yaitu 1.228.039 melawan 1.270.049 hash per detik, selisihnya hanya derau pengukuran. Salt mengerjakan pekerjaan yang berbeda, yaitu memastikan dua orang bersandi sama menghasilkan hash berbeda sehingga rainbow table tidak bisa dipakai. Ia tidak pernah dimaksudkan untuk memperlambat penebakan, dan tidak melakukannya.',
       ),
       table(
         ['Yang dikerjakan', 'Salt', 'Faktor biaya (N, iterasi)'],
         [
-          ['Menggagalkan tabel pelangi', 'Ya', 'Tidak'],
+          ['Menggagalkan rainbow table', 'Ya', 'Tidak'],
           ['Menggagalkan penebakan massal', 'Tidak', 'Ya'],
           ['Membuat dua password sama jadi hash berbeda', 'Ya', 'Tidak'],
           ['Bisa disimpan terbuka bersama hash-nya', 'Ya', 'Ya — memang harus'],
@@ -1462,7 +1462,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Ketiganya dijalankan sungguhan dengan node:crypto pada Node 26.5.0.' },
       ),
       p(
-        'Serangan kedua layak diperhatikan tersendiri karena ia menunjukkan kesalahan yang bentuknya sangat halus. Pustaka JWT yang membaca `alg` **dari dalam token** lalu memilih cara verifikasi berdasarkan nilai itu menyerahkan keputusan keamanan kepada pihak yang dicurigai. Yang benar adalah server menentukan sendiri algoritma yang diterimanya, dan menolak token apa pun yang menyebut algoritma lain.',
+        'Serangan kedua layak diperhatikan tersendiri karena ia menunjukkan kesalahan yang bentuknya sangat halus. Library JWT yang membaca `alg` **dari dalam token** lalu memilih cara verifikasi berdasarkan nilai itu menyerahkan keputusan keamanan kepada pihak yang dicurigai. Yang benar adalah server menentukan sendiri algoritma yang diterimanya, dan menolak token apa pun yang menyebut algoritma lain.',
       ),
       p(
         'Bentuk lain dari serangan yang sama bernama **algorithm confusion**, dan ia lebih berbahaya lagi. Ketika sebuah sistem memakai kunci publik dan privat, penyerang bisa mengganti `alg` dari `RS256` menjadi `HS256`, lalu menandatangani token dengan **kunci publik** yang memang terbuka untuk siapa pun. Verifikasi yang percaya pada `alg` akan memeriksanya sebagai HMAC memakai kunci publik itu, dan tanda tangannya cocok.',
@@ -1890,12 +1890,12 @@ export const lessons: LessonDraft[] = [
         'Perlu disebut jujur bahwa tenggang itu **melonggarkan** deteksi. Penyerang yang memakai token curian dalam sepuluh detik pertama setelah pemiliknya menukarkannya tidak akan terdeteksi. Pertukarannya masuk akal karena jendela sepuluh detik itu sangat sempit, sedangkan logout palsu yang dihasilkan tanpa tenggang terjadi setiap hari dan membuat pengguna kehilangan kepercayaan.',
       ),
       p(
-        'Kelompok kegagalan kedua adalah pencabutan yang tidak lengkap. Ada beberapa peristiwa yang **wajib** mencabut seluruh token seorang pengguna, dan melewatkan satu saja meninggalkan lubang.',
+        'Kelompok kegagalan kedua adalah pencabutan yang tidak lengkap. Ada beberapa event yang **wajib** mencabut seluruh token seorang pengguna, dan melewatkan satu saja meninggalkan lubang.',
       ),
       code(
         'text',
         `
-        Peristiwa yang WAJIB mencabut seluruh refresh token milik pengguna:
+        Event yang WAJIB mencabut seluruh refresh token milik pengguna:
 
           ganti password       -> yang paling sering dilupakan, dan paling penting:
                                   orang mengganti password TEPAT KARENA curiga dibobol
@@ -2025,7 +2025,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'catat penolakan otorisasi',
           meaning:
-            'Setiap `403` yang terjadi layak dicatat sebagai **peristiwa keamanan**. Lonjakan penolakan dari satu pengguna adalah tanda seseorang sedang memetakan apa yang bisa ia sentuh — sinyal yang hilang kalau tidak dicatat.',
+            'Setiap `403` yang terjadi layak dicatat sebagai **event keamanan**. Lonjakan penolakan dari satu pengguna adalah tanda seseorang sedang memetakan apa yang bisa ia sentuh — sinyal yang hilang kalau tidak dicatat.',
         },
         {
           term: 'jangan taruh peran di JWT tanpa rencana',
@@ -2360,7 +2360,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris terakhir pantas ditegaskan karena nilainya baru terasa saat dibutuhkan. Satu penolakan akses adalah kejadian biasa, misalnya pengguna membuka link lama. Tiga ratus penolakan dalam lima menit dari satu akun, terhadap tiga ratus id yang berurutan, adalah seseorang yang sedang mencoba IDOR satu per satu. Yang membedakan keduanya bukan peristiwanya melainkan polanya, dan pola hanya terlihat kalau setiap peristiwanya dicatat beserta aktor, tindakan, objek, dan waktunya.',
+        'Baris terakhir pantas ditegaskan karena nilainya baru terasa saat dibutuhkan. Satu penolakan akses adalah kejadian biasa, misalnya pengguna membuka link lama. Tiga ratus penolakan dalam lima menit dari satu akun, terhadap tiga ratus id yang berurutan, adalah seseorang yang sedang mencoba IDOR satu per satu. Yang membedakan keduanya bukan event-nya melainkan polanya, dan pola hanya terlihat kalau setiap event-nya dicatat beserta aktor, tindakan, objek, dan waktunya.',
       ),
       references(
         {
@@ -2385,7 +2385,7 @@ export const lessons: LessonDraft[] = [
           label: 'Logging Cheat Sheet',
           href: 'https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html',
           source: 'OWASP',
-          note: 'Penolakan otorisasi sebagai peristiwa keamanan yang wajib dicatat dan dipantau.',
+          note: 'Penolakan otorisasi sebagai event keamanan yang wajib dicatat dan dipantau.',
         },
       ),
     ],
@@ -3106,7 +3106,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Saat error-nya muncul'),
       p(
-        'Pembatasan laju punya satu keputusan yang menentukan apakah ia melindungi atau justru menjadi senjata, yaitu **backoff** atau **penguncian keras**. Berikut simulasi penyerang yang menebak password satu akun, dengan backoff eksponensial.',
+        'Rate limiting punya satu keputusan yang menentukan apakah ia melindungi atau justru menjadi senjata, yaitu **backoff** atau **penguncian keras**. Berikut simulasi penyerang yang menebak password satu akun, dengan backoff eksponensial.',
       ),
       code(
         'text',
@@ -3156,7 +3156,7 @@ export const lessons: LessonDraft[] = [
         'Karena itu backoff lebih disukai, sebab ia memperlambat penyerang **tanpa memberinya kemampuan mengunci korban**. Penguncian keras masih punya tempat, yaitu sebagai lapisan terakhir dengan ambang yang jauh lebih tinggi dan disertai jalan pemulihan mandiri lewat email.',
       ),
       p(
-        'Pembatasan laju juga harus dipasang pada **dua sumbu sekaligus**, dan memasang satu saja meninggalkan lubang yang besar.',
+        'Rate limiting juga harus dipasang pada **dua sumbu sekaligus**, dan memasang satu saja meninggalkan lubang yang besar.',
       ),
       code(
         'text',
@@ -3680,7 +3680,7 @@ export const lessons: LessonDraft[] = [
         });
 
         // Batas atas 200 itu bukan kerewelan melainkan kontrol ketersediaan:
-        // scrypt atas masukan sepanjang satu megabyte menahan utasnya, dan
+        // scrypt atas masukan sepanjang satu megabyte menahan thread-nya, dan
         // di bab Express sudah diukur apa akibatnya bagi permintaan lain.
         `,
         {
@@ -3789,17 +3789,17 @@ export const lessons: LessonDraft[] = [
           [
             'Tidak membatasi panjang maksimum password',
             'Makin panjang makin aman',
-            'scrypt atas masukan sangat panjang menahan utasnya. Batas atas adalah kontrol ketersediaan',
+            'scrypt atas masukan sangat panjang menahan thread-nya. Batas atas adalah kontrol ketersediaan',
           ],
           [
             'Menulis autentikasi sendiri untuk project produksi',
             'Sudah paham cara kerjanya',
-            'Memahami mekanismenya justru yang membuatmu bisa menilai pustaka. Untuk produksi, pakai yang sudah teruji',
+            'Memahami mekanismenya justru yang membuatmu bisa menilai library. Untuk produksi, pakai yang sudah teruji',
           ],
         ],
       ),
       p(
-        'Baris terakhir pantas menjadi penutup bab ini, dan ia tidak membatalkan seluruh isi bab. Menulis autentikasi sendiri adalah cara terbaik memahami apa yang sebenarnya dilindungi, dan pemahaman itu yang membuatmu bisa menilai apakah sebuah pustaka memasang perlindungannya dengan benar. Untuk project yang dipakai orang lain, pakailah pustaka yang sudah teruji, lalu **periksa sendiri** delapan hal yang diukur di bab ini, sebab pustaka pun bisa dipasang dengan konfigurasi yang membatalkan perlindungannya.',
+        'Baris terakhir pantas menjadi penutup bab ini, dan ia tidak membatalkan seluruh isi bab. Menulis autentikasi sendiri adalah cara terbaik memahami apa yang sebenarnya dilindungi, dan pemahaman itu yang membuatmu bisa menilai apakah sebuah library memasang perlindungannya dengan benar. Untuk project yang dipakai orang lain, pakailah library yang sudah teruji, lalu **periksa sendiri** delapan hal yang diukur di bab ini, sebab library pun bisa dipasang dengan konfigurasi yang membatalkan perlindungannya.',
       ),
       references(
         {

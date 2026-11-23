@@ -31,7 +31,7 @@ export const lessons: LessonDraft[] = [
     'PHP hari ini, bukan PHP yang kamu dengar sepuluh tahun lalu.',
     [
       p(
-        'PHP punya reputasi yang dibentuk versi 5.x: tanpa tipe, penuh fungsi global yang tidak konsisten, dan mudah ditulis sembarangan. PHP 8.3 adalah bahasa yang berbeda — bertipe, cepat, dan punya perkakas yang matang.',
+        'PHP punya reputasi yang dibentuk versi 5.x: tanpa tipe, penuh fungsi global yang tidak konsisten, dan mudah ditulis sembarangan. PHP 8.3 adalah bahasa yang berbeda — bertipe, cepat, dan punya tool yang matang.',
       ),
 
       terms(
@@ -202,7 +202,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
 
-      h2('Perkakas wajib'),
+      h2('Tool wajib'),
       code(
         'bash',
         `
@@ -474,7 +474,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'artisan',
           meaning:
-            'Perkakas baris perintah Laravel. Hampir semua pekerjaan berulang punya perintahnya — membuat controller, menjalankan migrasi, membersihkan cache. Dibahas tuntas di sub-bab 5.13.',
+            'Tool command line Laravel. Hampir semua pekerjaan berulang punya perintahnya — membuat controller, menjalankan migrasi, membersihkan cache. Dibahas tuntas di sub-bab 5.13.',
         },
         {
           term: 'public/',
@@ -1608,7 +1608,7 @@ export const lessons: LessonDraft[] = [
 
         // Dua akibat yang sering tidak disadari:
         //
-        // 1. throttle DI BELAKANG auth berarti pembatasan lajunya hanya berlaku
+        // 1. throttle DI BELAKANG auth berarti rate limiting-nya hanya berlaku
         //    untuk yang SUDAH login. Endpoint login sendiri butuh throttle
         //    yang berjalan SEBELUM autentikasi — kalau tidak, penebakan password
         //    tidak pernah terbatasi sama sekali.
@@ -1620,7 +1620,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Diukur di bab auth: tanpa backoff, 24 jam cukup untuk ratusan ribu tebakan.' },
       ),
       p(
-        'Catatan tentang `throttle` di atas layak ditegaskan karena akibatnya besar dan penyebabnya sepele. Pembatasan laju yang dipasang di belakang autentikasi hanya membatasi pengguna yang sudah masuk, sedangkan yang perlu dibatasi justru penyerang yang **belum** masuk dan sedang menebak password.',
+        'Catatan tentang `throttle` di atas layak ditegaskan karena akibatnya besar dan penyebabnya sepele. Rate limiting yang dipasang di belakang autentikasi hanya membatasi pengguna yang sudah masuk, sedangkan yang perlu dibatasi justru penyerang yang **belum** masuk dan sedang menebak password.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -1648,7 +1648,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memasang `throttle` di belakang `auth`',
             'Urutannya terasa wajar',
-            'Pembatasan lajunya tidak berlaku untuk yang belum login, yaitu justru penyerang yang menebak password',
+            'Rate limiting-nya tidak berlaku untuk yang belum login, yaitu justru penyerang yang menebak password',
           ],
           [
             'Menulis logika di dalam closure rute',
@@ -2356,7 +2356,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'danger',
         'Aturan yang tidak punya pengecualian praktis',
-        'Jangan pernah memasukkan data yang berasal dari pengguna ke dalam `{!! !!}`. Kalau memang butuh HTML dari pengguna, misalnya isi artikel dari editor rich text, bersihkan dulu dengan pustaka sanitasi yang memakai daftar tag yang diizinkan, lalu simpan hasil bersihnya. Menyaring sendiri dengan mencari kata `<script>` selalu bisa dilewati, sebab bentuk serangannya jauh lebih banyak daripada yang bisa didaftar siapa pun.',
+        'Jangan pernah memasukkan data yang berasal dari pengguna ke dalam `{!! !!}`. Kalau memang butuh HTML dari pengguna, misalnya isi artikel dari editor rich text, bersihkan dulu dengan library sanitasi yang memakai daftar tag yang diizinkan, lalu simpan hasil bersihnya. Menyaring sendiri dengan mencari kata `<script>` selalu bisa dilewati, sebab bentuk serangannya jauh lebih banyak daripada yang bisa didaftar siapa pun.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -4369,7 +4369,7 @@ export const lessons: LessonDraft[] = [
         {
           term: '422 otomatis',
           meaning:
-            'Kalau validasi gagal, Laravel langsung menjawab `422` dengan bentuk `{ message, errors: { field: [...] } }` — tanpa kamu menulis apa pun. Bentuk itu konsisten di seluruh aplikasi, jadi klien cukup menulis satu penangan.',
+            'Kalau validasi gagal, Laravel langsung menjawab `422` dengan bentuk `{ message, errors: { field: [...] } }` — tanpa kamu menulis apa pun. Bentuk itu konsisten di seluruh aplikasi, jadi klien cukup menulis satu handler.',
         },
       ),
 
@@ -4577,7 +4577,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Batas max pada array dan string itu kontrol ketersediaan, bukan kerewelan.' },
       ),
       p(
-        'Batas `max` pada `item` dan `catatan` layak ditegaskan karena fungsinya sering disalahpahami sebagai pembatasan pengguna. Ia sebenarnya perlindungan terhadap ketersediaan, dan alasannya sudah diukur di bab Express, yaitu satu permintaan yang memaksa server mengerjakan pekerjaan sangat besar menahan utasnya dan membuat seluruh permintaan lain menunggu.',
+        'Batas `max` pada `item` dan `catatan` layak ditegaskan karena fungsinya sering disalahpahami sebagai pembatasan pengguna. Ia sebenarnya perlindungan terhadap ketersediaan, dan alasannya sudah diukur di bab Express, yaitu satu permintaan yang memaksa server mengerjakan pekerjaan sangat besar menahan thread-nya dan membuat seluruh permintaan lain menunggu.',
       ),
       p(
         'Bagian `item.*.produk` menunjukkan kemampuan yang paling membedakan validasi berskema dari rangkaian `if` yang ditulis tangan, yaitu **letak kesalahannya ikut disebutkan**. Bentuk yang sama sudah diukur dengan zod di bab Express.',
@@ -4821,7 +4821,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'wrap',
           meaning:
-            'Pembungkus `"data"` di sekeliling respons. Laravel memasangnya secara default — dan itu sesuai anjuran Bab 2: jangan mengirim array telanjang, karena menambahkan metadata nanti jadi perubahan yang memutus klien.',
+            'Wrapper `"data"` di sekeliling respons. Laravel memasangnya secara default — dan itu sesuai anjuran Bab 2: jangan mengirim array telanjang, karena menambahkan metadata nanti jadi perubahan yang memutus klien.',
         },
         {
           term: 'penamaan field API',
@@ -5127,12 +5127,12 @@ export const lessons: LessonDraft[] = [
         Resource tunggal        -> { "data": { ... } }
         Resource koleksi        -> { "data": [ ... ] }
         Resource + paginate()   -> { "data": [...], "links": {...}, "meta": {...} }
-        Model apa adanya        -> { ... }     <- TANPA pembungkus "data"
+        Model apa adanya        -> { ... }     <- TANPA wrapper "data"
 
         Empat bentuk berbeda dari satu API yang sama, tergantung cara
         endpoint-nya ditulis. Klien harus menulis empat penanganan berbeda.
 
-        Putuskan SATU bentuk untuk seluruh API, lalu tegakkan. Bila pembungkus
+        Putuskan SATU bentuk untuk seluruh API, lalu tegakkan. Bila wrapper
         "data" tidak diinginkan, matikan sekali di service provider —
         jangan sebagian endpoint memakainya dan sebagian tidak.
         `,
@@ -5174,7 +5174,7 @@ export const lessons: LessonDraft[] = [
             'Diukur, `9007199254740993` menjadi `...992` di klien JavaScript. Kirim sebagai string',
           ],
           [
-            'Memakai bentuk pembungkus yang berbeda antar-endpoint',
+            'Memakai bentuk wrapper yang berbeda antar-endpoint',
             'Masing-masing sudah benar',
             'Klien harus menulis beberapa penanganan berbeda. Putuskan satu bentuk, tegakkan di seluruh API',
           ],
@@ -5212,64 +5212,59 @@ export const lessons: LessonDraft[] = [
     ],
   ),
 
-  written(
-    'artisan-tinker',
-    'Artisan & Tinker',
-    15,
-    'Perkakas baris perintah yang dipakai setiap hari.',
-    [
-      terms(
-        {
-          term: 'Artisan',
-          meaning:
-            'Perkakas baris perintah Laravel. Hampir setiap pekerjaan berulang punya perintahnya — membuat file, menjalankan migrasi, membersihkan cache. Menjalankan `php artisan` tanpa argumen menampilkan seluruh daftarnya.',
-        },
-        {
-          term: 'make:*',
-          meaning:
-            'Keluarga perintah yang menghasilkan kerangka file di tempat yang benar dengan namespace yang benar. Nilainya bukan menghemat ketikan melainkan **menegakkan konvensi** — file selalu berakhir di folder yang diharapkan framework.',
-        },
-        {
-          term: '-mfs',
-          meaning:
-            'Gabungan flag pada `make:model`: **m**igration, **f**actory, **s**eeder sekaligus. Satu perintah menghasilkan empat file yang memang hampir selalu dibutuhkan bersamaan.',
-        },
-        {
-          term: 'route:list',
-          meaning:
-            'Menampilkan **seluruh rute yang benar-benar terdaftar** beserta middleware-nya. Selain untuk orientasi, ia alat audit keamanan: rute yang seharusnya terlindungi tapi kolom middleware-nya kosong adalah endpoint terbuka.',
-        },
-        {
-          term: 'Tinker',
-          meaning:
-            'REPL dengan **seluruh aplikasi termuat** — model, service, konfigurasi. Kamu bisa memanggil kode aplikasimu langsung tanpa membuat rute uji. Padanan `node --experimental-repl-await` yang tahu isi projectmu.',
-        },
-        {
-          term: 'artisan about',
-          meaning:
-            'Ringkasan lingkungan yang sedang berjalan: versi PHP dan Laravel, driver cache, koneksi database, dan status debug. Perintah pertama yang dijalankan saat sesuatu berperilaku tidak seperti dugaan.',
-        },
-        {
-          term: 'config:cache',
-          meaning:
-            'Menggabungkan seluruh file `config/` menjadi satu file cache — mempercepat boot di produksi. **Jebakannya**: setelah di-cache, `env()` di luar file config mengembalikan `null`. Karena itu `env()` hanya boleh dipanggil di dalam `config/`.',
-        },
-        {
-          term: 'perintah kustom',
-          meaning:
-            'Kelas buatanmu sendiri yang bisa dipanggil lewat artisan. Ia tempat yang tepat untuk pekerjaan terjadwal dan pemeliharaan — dan ia bisa memanggil **service** yang sama dengan controller, kalau lapisannya kamu jaga bersih.',
-        },
-        {
-          term: 'jangan jalankan di produksi tanpa berpikir',
-          meaning:
-            'Beberapa perintah bersifat merusak: `migrate:fresh`, `db:wipe`, `migrate:rollback`. Laravel meminta konfirmasi di produksi — dan konfirmasi itu ada karena alasan yang nyata.',
-        },
-      ),
+  written('artisan-tinker', 'Artisan & Tinker', 15, 'Tool command line yang dipakai setiap hari.', [
+    terms(
+      {
+        term: 'Artisan',
+        meaning:
+          'Tool command line Laravel. Hampir setiap pekerjaan berulang punya perintahnya — membuat file, menjalankan migrasi, membersihkan cache. Menjalankan `php artisan` tanpa argumen menampilkan seluruh daftarnya.',
+      },
+      {
+        term: 'make:*',
+        meaning:
+          'Keluarga perintah yang menghasilkan kerangka file di tempat yang benar dengan namespace yang benar. Nilainya bukan menghemat ketikan melainkan **menegakkan konvensi** — file selalu berakhir di folder yang diharapkan framework.',
+      },
+      {
+        term: '-mfs',
+        meaning:
+          'Gabungan flag pada `make:model`: **m**igration, **f**actory, **s**eeder sekaligus. Satu perintah menghasilkan empat file yang memang hampir selalu dibutuhkan bersamaan.',
+      },
+      {
+        term: 'route:list',
+        meaning:
+          'Menampilkan **seluruh rute yang benar-benar terdaftar** beserta middleware-nya. Selain untuk orientasi, ia alat audit keamanan: rute yang seharusnya terlindungi tapi kolom middleware-nya kosong adalah endpoint terbuka.',
+      },
+      {
+        term: 'Tinker',
+        meaning:
+          'REPL dengan **seluruh aplikasi termuat** — model, service, konfigurasi. Kamu bisa memanggil kode aplikasimu langsung tanpa membuat rute uji. Padanan `node --experimental-repl-await` yang tahu isi projectmu.',
+      },
+      {
+        term: 'artisan about',
+        meaning:
+          'Ringkasan lingkungan yang sedang berjalan: versi PHP dan Laravel, driver cache, koneksi database, dan status debug. Perintah pertama yang dijalankan saat sesuatu berperilaku tidak seperti dugaan.',
+      },
+      {
+        term: 'config:cache',
+        meaning:
+          'Menggabungkan seluruh file `config/` menjadi satu file cache — mempercepat boot di produksi. **Jebakannya**: setelah di-cache, `env()` di luar file config mengembalikan `null`. Karena itu `env()` hanya boleh dipanggil di dalam `config/`.',
+      },
+      {
+        term: 'perintah kustom',
+        meaning:
+          'Kelas buatanmu sendiri yang bisa dipanggil lewat artisan. Ia tempat yang tepat untuk pekerjaan terjadwal dan pemeliharaan — dan ia bisa memanggil **service** yang sama dengan controller, kalau lapisannya kamu jaga bersih.',
+      },
+      {
+        term: 'jangan jalankan di produksi tanpa berpikir',
+        meaning:
+          'Beberapa perintah bersifat merusak: `migrate:fresh`, `db:wipe`, `migrate:rollback`. Laravel meminta konfirmasi di produksi — dan konfirmasi itu ada karena alasan yang nyata.',
+      },
+    ),
 
-      h2('Perintah yang sering dipakai'),
-      code(
-        'bash',
-        `
+    h2('Perintah yang sering dipakai'),
+    code(
+      'bash',
+      `
         php artisan serve
         php artisan route:list --path=catatan
         php artisan migrate
@@ -5288,24 +5283,24 @@ export const lessons: LessonDraft[] = [
         php artisan about
         php artisan config:show database
         `,
-      ),
-      p(
-        'Perintah `make:` bukan sekadar penghemat ketikan, sebab ia menempatkan file di folder yang benar dengan namespace yang benar sehingga autoload Composer langsung menemukannya tanpa `dump-autoload`. Perhatikan opsi-opsinya. `-mfs` pada `make:model` sekaligus membuat migration, factory, dan seeder. `--api` pada `make:controller` menghasilkan lima method tanpa `create` dan `edit` yang hanya berguna untuk formulir HTML. Dan `--model=Catatan` mengisi type-hint route model binding-nya sejak awal.',
-      ),
-      p(
-        'Dua perintah diagnosis di akhir jarang disebut tetapi sangat menolong. `php artisan about` merangkum versi PHP dan Laravel, driver database, driver cache, serta apakah konfigurasi sedang di-cache — jawaban cepat untuk "kenapa perilakunya berbeda di sini". `config:show database` menampilkan konfigurasi yang **benar-benar berlaku** setelah semua lapisan digabung, bukan apa yang kamu kira tertulis di `.env`.',
-      ),
+    ),
+    p(
+      'Perintah `make:` bukan sekadar penghemat ketikan, sebab ia menempatkan file di folder yang benar dengan namespace yang benar sehingga autoload Composer langsung menemukannya tanpa `dump-autoload`. Perhatikan opsi-opsinya. `-mfs` pada `make:model` sekaligus membuat migration, factory, dan seeder. `--api` pada `make:controller` menghasilkan lima method tanpa `create` dan `edit` yang hanya berguna untuk formulir HTML. Dan `--model=Catatan` mengisi type-hint route model binding-nya sejak awal.',
+    ),
+    p(
+      'Dua perintah diagnosis di akhir jarang disebut tetapi sangat menolong. `php artisan about` merangkum versi PHP dan Laravel, driver database, driver cache, serta apakah konfigurasi sedang di-cache — jawaban cepat untuk "kenapa perilakunya berbeda di sini". `config:show database` menampilkan konfigurasi yang **benar-benar berlaku** setelah semua lapisan digabung, bukan apa yang kamu kira tertulis di `.env`.',
+    ),
 
-      h2('Tinker — REPL dengan seluruh aplikasi termuat'),
-      code(
-        'bash',
-        `
+    h2('Tinker — REPL dengan seluruh aplikasi termuat'),
+    code(
+      'bash',
+      `
         php artisan tinker
         `,
-      ),
-      code(
-        'php',
-        `
+    ),
+    code(
+      'php',
+      `
         >>> User::count()
         = 21
 
@@ -5321,23 +5316,23 @@ export const lessons: LessonDraft[] = [
         >>> Hash::make('rahasia')
         = "$2y$12$..."
         `,
-      ),
-      p(
-        'Tinker adalah REPL dengan **seluruh aplikasimu sudah termuat** — model, konfigurasi, koneksi database, dan facade semuanya siap pakai. Nilainya bukan sekadar menjalankan potongan PHP, melainkan bisa mencoba sesuatu tanpa membuat rute, controller, dan permintaan HTTP hanya untuk memeriksa satu hal.',
-      ),
-      p(
-        'Perhatikan tiga pemakaian yang berbeda sifatnya. Dua baris pertama adalah **pemeriksaan**, yaitu menghitung baris dan menelusuri relasi lewat `$u->catatan()`. Baris `factory()->count(5)->create(...)` adalah **penyiapan data**, cara tercepat mengisi tabel untuk mencoba paginasi tanpa mengubah seeder. Dan `toRawSql()` adalah **penelusuran**, di mana keluarannya memuat `deleted_at is null` yang tidak pernah kamu tulis. Itu bukti trait `SoftDeletes` benar-benar bekerja, hal yang tidak bisa kamu lihat dari kodenya saja.',
-      ),
-      callout(
-        'danger',
-        'Tinker di produksi menjalankan perintah sungguhan',
-        'Tidak ada konfirmasi dan tidak ada pembatalan. Satu `Catatan::truncate()` yang salah ketik menghapus seluruh tabel seketika. Kalau harus memakainya di produksi, jalankan `SELECT` dulu untuk memastikan cakupannya sebelum menjalankan apa pun yang mengubah data.',
-      ),
+    ),
+    p(
+      'Tinker adalah REPL dengan **seluruh aplikasimu sudah termuat** — model, konfigurasi, koneksi database, dan facade semuanya siap pakai. Nilainya bukan sekadar menjalankan potongan PHP, melainkan bisa mencoba sesuatu tanpa membuat rute, controller, dan permintaan HTTP hanya untuk memeriksa satu hal.',
+    ),
+    p(
+      'Perhatikan tiga pemakaian yang berbeda sifatnya. Dua baris pertama adalah **pemeriksaan**, yaitu menghitung baris dan menelusuri relasi lewat `$u->catatan()`. Baris `factory()->count(5)->create(...)` adalah **penyiapan data**, cara tercepat mengisi tabel untuk mencoba paginasi tanpa mengubah seeder. Dan `toRawSql()` adalah **penelusuran**, di mana keluarannya memuat `deleted_at is null` yang tidak pernah kamu tulis. Itu bukti trait `SoftDeletes` benar-benar bekerja, hal yang tidak bisa kamu lihat dari kodenya saja.',
+    ),
+    callout(
+      'danger',
+      'Tinker di produksi menjalankan perintah sungguhan',
+      'Tidak ada konfirmasi dan tidak ada pembatalan. Satu `Catatan::truncate()` yang salah ketik menghapus seluruh tabel seketika. Kalau harus memakainya di produksi, jalankan `SELECT` dulu untuk memastikan cakupannya sebelum menjalankan apa pun yang mengubah data.',
+    ),
 
-      h2('Cache konfigurasi — dan jebakannya'),
-      code(
-        'bash',
-        `
+    h2('Cache konfigurasi — dan jebakannya'),
+    code(
+      'bash',
+      `
         # Untuk produksi: mempercepat setiap permintaan
         php artisan config:cache
         php artisan route:cache
@@ -5346,21 +5341,21 @@ export const lessons: LessonDraft[] = [
         # Saat pengembangan: bersihkan
         php artisan optimize:clear
         `,
-      ),
-      p(
-        'Ketiga perintah `:cache` memampatkan hal yang jarang berubah menjadi satu file siap pakai, sehingga Laravel tidak perlu membaca puluhan file konfigurasi dan file rute di **setiap** permintaan. Bedanya nyata di produksi, dan itulah sebabnya ketiganya masuk ke langkah deploy. Sebaliknya, jangan menjalankannya saat mengembangkan: hasil cache tidak ikut berubah ketika kamu menyunting konfigurasi atau rute, dan kamu akan menghabiskan waktu bingung mengapa perubahanmu tidak berpengaruh.',
-      ),
-      p(
-        '`optimize:clear` adalah tombol pembatalnya — ia membersihkan semua cache di atas sekaligus. Jadikan perintah ini refleks pertama saat perubahanmu "tidak muncul", dan perhatikan konsekuensi terpenting dari `config:cache` dijelaskan di peringatan berikut: setelah cache aktif, fungsi `env()` di luar folder `config/` mengembalikan `null`.',
-      ),
-      callout(
-        'warning',
-        'Setelah `config:cache`, `env()` mengembalikan `null`',
-        "Ini jebakan Laravel yang paling sering menjatuhkan deploy. Begitu konfigurasi di-cache, fungsi `env()` **hanya** boleh dipanggil dari dalam file `config/*.php`. Memanggilnya di controller, model, atau service akan mengembalikan `null` di produksi — padahal bekerja sempurna di lokal. Selalu pakai `config('nama.kunci')` di luar folder config.",
-      ),
-      code(
-        'php',
-        `
+    ),
+    p(
+      'Ketiga perintah `:cache` memampatkan hal yang jarang berubah menjadi satu file siap pakai, sehingga Laravel tidak perlu membaca puluhan file konfigurasi dan file rute di **setiap** permintaan. Bedanya nyata di produksi, dan itulah sebabnya ketiganya masuk ke langkah deploy. Sebaliknya, jangan menjalankannya saat mengembangkan: hasil cache tidak ikut berubah ketika kamu menyunting konfigurasi atau rute, dan kamu akan menghabiskan waktu bingung mengapa perubahanmu tidak berpengaruh.',
+    ),
+    p(
+      '`optimize:clear` adalah tombol pembatalnya — ia membersihkan semua cache di atas sekaligus. Jadikan perintah ini refleks pertama saat perubahanmu "tidak muncul", dan perhatikan konsekuensi terpenting dari `config:cache` dijelaskan di peringatan berikut: setelah cache aktif, fungsi `env()` di luar folder `config/` mengembalikan `null`.',
+    ),
+    callout(
+      'warning',
+      'Setelah `config:cache`, `env()` mengembalikan `null`',
+      "Ini jebakan Laravel yang paling sering menjatuhkan deploy. Begitu konfigurasi di-cache, fungsi `env()` **hanya** boleh dipanggil dari dalam file `config/*.php`. Memanggilnya di controller, model, atau service akan mengembalikan `null` di produksi — padahal bekerja sempurna di lokal. Selalu pakai `config('nama.kunci')` di luar folder config.",
+    ),
+    code(
+      'php',
+      `
         // config/layanan.php
         return [
             'pembayaran' => [
@@ -5372,18 +5367,18 @@ export const lessons: LessonDraft[] = [
         $kunci = config('layanan.pembayaran.kunci');   // BENAR
         $kunci = env('KUNCI_PEMBAYARAN');              // null setelah config:cache
         `,
-      ),
-      p(
-        "Aturannya bisa diringkas satu kalimat, yaitu `env()` **hanya** boleh muncul di dalam file `config/*.php` dan di mana pun selain itu pakai `config('...')`. Alasannya ada pada cara `config:cache` bekerja, sebab ia mengevaluasi seluruh file config sekali lalu menyimpan hasilnya, dan setelah itu file `.env` tidak dibaca lagi. Fungsi `config()` membaca dari hasil cache tersebut sehingga tetap benar, sedangkan `env()` mencari file yang tidak lagi dibaca dan mengembalikan `null`.",
-      ),
-      p(
-        'Yang membuat ini menjatuhkan begitu banyak deploy adalah kodenya bekerja **sempurna di lokal**, karena di sana cache tidak menyala. Gejalanya baru muncul di produksi, sebagai koneksi yang gagal atau kunci API yang kosong — jauh dari baris yang menyebabkannya. Perhatikan pola file config di atas sekaligus memberi keuntungan lain: nama environment variable hanya disebut di satu tempat, jadi menggantinya nanti tidak perlu menyisir seluruh kode.',
-      ),
+    ),
+    p(
+      "Aturannya bisa diringkas satu kalimat, yaitu `env()` **hanya** boleh muncul di dalam file `config/*.php` dan di mana pun selain itu pakai `config('...')`. Alasannya ada pada cara `config:cache` bekerja, sebab ia mengevaluasi seluruh file config sekali lalu menyimpan hasilnya, dan setelah itu file `.env` tidak dibaca lagi. Fungsi `config()` membaca dari hasil cache tersebut sehingga tetap benar, sedangkan `env()` mencari file yang tidak lagi dibaca dan mengembalikan `null`.",
+    ),
+    p(
+      'Yang membuat ini menjatuhkan begitu banyak deploy adalah kodenya bekerja **sempurna di lokal**, karena di sana cache tidak menyala. Gejalanya baru muncul di produksi, sebagai koneksi yang gagal atau kunci API yang kosong — jauh dari baris yang menyebabkannya. Perhatikan pola file config di atas sekaligus memberi keuntungan lain: nama environment variable hanya disebut di satu tempat, jadi menggantinya nanti tidak perlu menyisir seluruh kode.',
+    ),
 
-      h2('Membuat perintah sendiri'),
-      code(
-        'php',
-        `
+    h2('Membuat perintah sendiri'),
+    code(
+      'php',
+      `
         // php artisan make:command BersihkanCatatanTerhapus
         final class BersihkanCatatanTerhapus extends Command
         {
@@ -5404,17 +5399,17 @@ export const lessons: LessonDraft[] = [
             }
         }
         `,
-      ),
-      p(
-        'Perintah seperti ini bisa dijadwalkan. Perhatikan bahwa ia memanggil model langsung — inilah keuntungan menjaga aturan bisnis di luar controller: ia bisa dipakai dari HTTP maupun dari baris perintah.',
-      ),
-      h2('Studi kasus di project nyata'),
-      p(
-        'Artisan dan Tinker paling berguna bukan untuk membuat file melainkan untuk **menjawab pertanyaan tentang aplikasi yang sedang berjalan**. Tiga perintah berikut menjawab tiga pertanyaan yang paling sering muncul saat menelusuri masalah.',
-      ),
-      code(
-        'text',
-        `
+    ),
+    p(
+      'Perintah seperti ini bisa dijadwalkan. Perhatikan bahwa ia memanggil model langsung — inilah keuntungan menjaga aturan bisnis di luar controller: ia bisa dipakai dari HTTP maupun dari baris perintah.',
+    ),
+    h2('Studi kasus di project nyata'),
+    p(
+      'Artisan dan Tinker paling berguna bukan untuk membuat file melainkan untuk **menjawab pertanyaan tentang aplikasi yang sedang berjalan**. Tiga perintah berikut menjawab tiga pertanyaan yang paling sering muncul saat menelusuri masalah.',
+    ),
+    code(
+      'text',
+      `
         php artisan route:list --path=pesanan
           -> Rute apa yang sebenarnya terdaftar, method apa, middleware apa,
              dan controller mana yang menanganinya. Menjawab
@@ -5429,13 +5424,13 @@ export const lessons: LessonDraft[] = [
           -> REPL dengan seluruh aplikasi termuat. Menjawab pertanyaan tentang
              DATA tanpa menulis satu pun endpoint sementara.
         `,
-      ),
-      p(
-        'Perintah kedua menjawab kelas masalah yang paling sering membuang waktu, yaitu perubahan kode yang tidak berpengaruh sama sekali karena versi lamanya masih di-cache.',
-      ),
-      code(
-        'text',
-        `
+    ),
+    p(
+      'Perintah kedua menjawab kelas masalah yang paling sering membuang waktu, yaitu perubahan kode yang tidak berpengaruh sama sekali karena versi lamanya masih di-cache.',
+    ),
+    code(
+      'text',
+      `
         Gejala                                   Yang di-cache      Perintahnya
         ---------------------------------------  -----------------  --------------------------
         Rute baru menghasilkan 404               route:cache        php artisan route:clear
@@ -5446,16 +5441,16 @@ export const lessons: LessonDraft[] = [
         Satu perintah yang membersihkan semuanya sekaligus:
           php artisan optimize:clear
         `,
-      ),
-      p(
-        'Baris kedua memuat jebakan yang layak diketahui sebelum ditemui. Begitu `config:cache` dijalankan, Laravel **berhenti membaca file `.env` sama sekali** dan hanya memakai nilai yang sudah tersimpan di cache. Jadi memanggil `env()` di luar file konfigurasi akan mengembalikan `null` di produksi, meski variabelnya jelas ada. Aturan yang menutupnya, `env()` hanya boleh dipanggil di dalam file `config/`, dan seluruh kode lain membaca lewat `config()`.',
-      ),
-      p(
-        'Tinker sendiri paling berharga untuk memeriksa hal yang sulit dilihat dari luar, terutama **query yang sebenarnya dijalankan**.',
-      ),
-      code(
-        'php',
-        `
+    ),
+    p(
+      'Baris kedua memuat jebakan yang layak diketahui sebelum ditemui. Begitu `config:cache` dijalankan, Laravel **berhenti membaca file `.env` sama sekali** dan hanya memakai nilai yang sudah tersimpan di cache. Jadi memanggil `env()` di luar file konfigurasi akan mengembalikan `null` di produksi, meski variabelnya jelas ada. Aturan yang menutupnya, `env()` hanya boleh dipanggil di dalam file `config/`, dan seluruh kode lain membaca lewat `config()`.',
+    ),
+    p(
+      'Tinker sendiri paling berharga untuk memeriksa hal yang sulit dilihat dari luar, terutama **query yang sebenarnya dijalankan**.',
+    ),
+    code(
+      'php',
+      `
         // Melihat SQL-nya tanpa menjalankannya:
         >>> Pesanan::with('pelanggan')->where('status', 'baru')->toSql();
         => "select * from \\"pesanan\\" where \\"status\\" = ?"
@@ -5474,19 +5469,19 @@ export const lessons: LessonDraft[] = [
         >>> count(DB::getQueryLog());
         => 2
         `,
-        { caption: 'Angka 101 melawan 2 itu bukti yang bisa dilihat, bukan dugaan.' },
-      ),
-      p(
-        'Selisih 101 melawan 2 itu adalah bentuk Laravel dari apa yang sudah diukur waktunya di bab database, yaitu 1.000 query terpisah memakan 53 milidetik melawan 3 milidetik untuk satu query, pada koneksi lokal. Di basis data yang berada di zona lain, selisih yang sama menjadi hitungan detik.',
-      ),
+      { caption: 'Angka 101 melawan 2 itu bukti yang bisa dilihat, bukan dugaan.' },
+    ),
+    p(
+      'Selisih 101 melawan 2 itu adalah bentuk Laravel dari apa yang sudah diukur waktunya di bab database, yaitu 1.000 query terpisah memakan 53 milidetik melawan 3 milidetik untuk satu query, pada koneksi lokal. Di basis data yang berada di zona lain, selisih yang sama menjadi hitungan detik.',
+    ),
 
-      h2('Saat error-nya muncul'),
-      p(
-        'Ada satu kelas kecelakaan yang khas Tinker, dan penyebabnya bukan perintahnya melainkan **di mana ia dijalankan**.',
-      ),
-      code(
-        'text',
-        `
+    h2('Saat error-nya muncul'),
+    p(
+      'Ada satu kelas kecelakaan yang khas Tinker, dan penyebabnya bukan perintahnya melainkan **di mana ia dijalankan**.',
+    ),
+    code(
+      'text',
+      `
         >>> Pesanan::where('status', 'batal')->delete();
         => 48211
 
@@ -5502,16 +5497,16 @@ export const lessons: LessonDraft[] = [
           >>> Pesanan::where('status', 'batal')->count()
           => 48211                 <-- lalu hitung dulu dengan syarat yang SAMA
         `,
-      ),
-      p(
-        'Urutan itu sama persis dengan yang berlaku untuk `UPDATE` dan `DELETE` di bab database, yaitu jalankan `count()` dengan syarat yang sama sebelum menjalankan perubahannya. Di sana angkanya sudah diukur, yaitu `UPDATE` tanpa `WHERE` menyentuh 5000 baris sedangkan yang dengan `WHERE` menyentuh 1.',
-      ),
-      p(
-        'Kelompok kesalahan kedua adalah perintah yang aman di komputer sendiri dan merusak di produksi.',
-      ),
-      code(
-        'text',
-        `
+    ),
+    p(
+      'Urutan itu sama persis dengan yang berlaku untuk `UPDATE` dan `DELETE` di bab database, yaitu jalankan `count()` dengan syarat yang sama sebelum menjalankan perubahannya. Di sana angkanya sudah diukur, yaitu `UPDATE` tanpa `WHERE` menyentuh 5000 baris sedangkan yang dengan `WHERE` menyentuh 1.',
+    ),
+    p(
+      'Kelompok kesalahan kedua adalah perintah yang aman di komputer sendiri dan merusak di produksi.',
+    ),
+    code(
+      'text',
+      `
         BERBAHAYA di produksi:
 
           php artisan migrate:fresh     menghapus SELURUH tabel lalu membangun ulang
@@ -5529,81 +5524,80 @@ export const lessons: LessonDraft[] = [
         antrean menjalankan kode LAMA sampai ia dimulai ulang, sehingga
         bug yang baru diperbaiki tetap terjadi di job latar.
         `,
-      ),
-      p(
-        'Baris terakhir itu bug yang sangat sulit ditelusuri karena gejalanya bertentangan dengan fakta. Kode sudah diperbaiki, deploy sudah berhasil, halamannya sudah benar, dan job latarnya tetap menghasilkan hasil lama. Penyebabnya, proses worker sudah berjalan sejak sebelum deploy dan memegang kode lama di memorinya.',
-      ),
+    ),
+    p(
+      'Baris terakhir itu bug yang sangat sulit ditelusuri karena gejalanya bertentangan dengan fakta. Kode sudah diperbaiki, deploy sudah berhasil, halamannya sudah benar, dan job latarnya tetap menghasilkan hasil lama. Penyebabnya, proses worker sudah berjalan sejak sebelum deploy dan memegang kode lama di memorinya.',
+    ),
 
-      h2('Kesalahan umum pemula'),
-      p(
-        'Perkakas terasa seperti hal yang bisa dipelajari sambil jalan, dan yang terjadi tanpanya adalah penelusuran dengan cara menebak.',
-      ),
-      table(
-        ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
+    h2('Kesalahan umum pemula'),
+    p(
+      'Tool terasa seperti hal yang bisa dipelajari sambil jalan, dan yang terjadi tanpanya adalah penelusuran dengan cara menebak.',
+    ),
+    table(
+      ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
+      [
         [
-          [
-            'Menjalankan perintah yang mengubah data di Tinker tanpa memeriksa environment',
-            'Terminalnya kan terminal saya',
-            'Satu sesi yang tertinggal terhubung ke produksi cukup. Periksa `app()->environment()` dulu',
-          ],
-          [
-            'Menghapus atau mengubah tanpa `count()` lebih dulu',
-            'Syaratnya sudah benar',
-            'Diukur di bab database, `UPDATE` tanpa `WHERE` menyentuh 5000 baris. Hitung dulu dengan syarat yang sama',
-          ],
-          [
-            'Memanggil `env()` di luar file `config/`',
-            'Nilainya kan dari `.env`',
-            'Setelah `config:cache`, `.env` tidak dibaca lagi dan hasilnya `null` di produksi. Pakai `config()`',
-          ],
-          [
-            'Menelusuri "perubahan tidak muncul" dengan membaca ulang kode',
-            'Pasti ada yang salah di kodenya',
-            'Empat jenis cache bisa jadi penyebabnya. Jalankan `optimize:clear` dulu, baru menelusuri',
-          ],
-          [
-            'Tidak menjalankan `queue:restart` setelah deploy',
-            'Kodenya sudah terganti',
-            'Worker yang sudah berjalan memegang kode lama di memori sampai dimulai ulang',
-          ],
-          [
-            'Menduga ada N+1 tanpa menghitungnya',
-            'Terlihat seperti N+1',
-            '`DB::enableQueryLog()` dan `count(DB::getQueryLog())` menjawabnya dalam dua baris',
-          ],
+          'Menjalankan perintah yang mengubah data di Tinker tanpa memeriksa environment',
+          'Terminalnya kan terminal saya',
+          'Satu sesi yang tertinggal terhubung ke produksi cukup. Periksa `app()->environment()` dulu',
         ],
-      ),
-      p(
-        'Baris terakhir pantas dijadikan kebiasaan karena ia mengubah dugaan menjadi angka dalam hitungan detik. Sebelum mengoptimalkan apa pun, hitung dulu berapa query yang benar-benar dijalankan satu permintaan. Kadang jawabannya adalah dua, dan yang lambat ternyata hal lain sepenuhnya. Mengoptimalkan berdasarkan dugaan menghabiskan waktu pada bagian yang tidak bermasalah, dan meninggalkan yang bermasalah tetap di tempatnya.',
-      ),
-      references(
-        {
-          label: 'Artisan Console',
-          href: 'https://laravel.com/docs/13.x/artisan',
-          source: 'Laravel',
-          note: 'Seluruh perintah bawaan beserta cara membuat perintah sendiri.',
-        },
-        {
-          label: 'Tinker',
-          href: 'https://laravel.com/docs/13.x/artisan#tinker',
-          source: 'Laravel',
-          note: 'REPL dengan aplikasi termuat, beserta batasan yang perlu diketahui.',
-        },
-        {
-          label: 'Configuration — Caching & env()',
-          href: 'https://laravel.com/docs/13.x/configuration#configuration-caching',
-          source: 'Laravel',
-          note: 'Peringatan resmi bahwa `env()` mengembalikan `null` setelah `config:cache`.',
-        },
-        {
-          label: 'Task Scheduling',
-          href: 'https://laravel.com/docs/13.x/scheduling',
-          source: 'Laravel',
-          note: 'Menjadwalkan perintah kustom seperti contoh pembersih catatan di atas.',
-        },
-      ),
-    ],
-  ),
+        [
+          'Menghapus atau mengubah tanpa `count()` lebih dulu',
+          'Syaratnya sudah benar',
+          'Diukur di bab database, `UPDATE` tanpa `WHERE` menyentuh 5000 baris. Hitung dulu dengan syarat yang sama',
+        ],
+        [
+          'Memanggil `env()` di luar file `config/`',
+          'Nilainya kan dari `.env`',
+          'Setelah `config:cache`, `.env` tidak dibaca lagi dan hasilnya `null` di produksi. Pakai `config()`',
+        ],
+        [
+          'Menelusuri "perubahan tidak muncul" dengan membaca ulang kode',
+          'Pasti ada yang salah di kodenya',
+          'Empat jenis cache bisa jadi penyebabnya. Jalankan `optimize:clear` dulu, baru menelusuri',
+        ],
+        [
+          'Tidak menjalankan `queue:restart` setelah deploy',
+          'Kodenya sudah terganti',
+          'Worker yang sudah berjalan memegang kode lama di memori sampai dimulai ulang',
+        ],
+        [
+          'Menduga ada N+1 tanpa menghitungnya',
+          'Terlihat seperti N+1',
+          '`DB::enableQueryLog()` dan `count(DB::getQueryLog())` menjawabnya dalam dua baris',
+        ],
+      ],
+    ),
+    p(
+      'Baris terakhir pantas dijadikan kebiasaan karena ia mengubah dugaan menjadi angka dalam hitungan detik. Sebelum mengoptimalkan apa pun, hitung dulu berapa query yang benar-benar dijalankan satu permintaan. Kadang jawabannya adalah dua, dan yang lambat ternyata hal lain sepenuhnya. Mengoptimalkan berdasarkan dugaan menghabiskan waktu pada bagian yang tidak bermasalah, dan meninggalkan yang bermasalah tetap di tempatnya.',
+    ),
+    references(
+      {
+        label: 'Artisan Console',
+        href: 'https://laravel.com/docs/13.x/artisan',
+        source: 'Laravel',
+        note: 'Seluruh perintah bawaan beserta cara membuat perintah sendiri.',
+      },
+      {
+        label: 'Tinker',
+        href: 'https://laravel.com/docs/13.x/artisan#tinker',
+        source: 'Laravel',
+        note: 'REPL dengan aplikasi termuat, beserta batasan yang perlu diketahui.',
+      },
+      {
+        label: 'Configuration — Caching & env()',
+        href: 'https://laravel.com/docs/13.x/configuration#configuration-caching',
+        source: 'Laravel',
+        note: 'Peringatan resmi bahwa `env()` mengembalikan `null` setelah `config:cache`.',
+      },
+      {
+        label: 'Task Scheduling',
+        href: 'https://laravel.com/docs/13.x/scheduling',
+        source: 'Laravel',
+        note: 'Menjadwalkan perintah kustom seperti contoh pembersih catatan di atas.',
+      },
+    ),
+  ]),
 
   written(
     'praktik-crud-laravel',
@@ -6095,7 +6089,7 @@ export const lessons: LessonDraft[] = [
           DELETE kedua    -> 204     <- keadaan yang diminta SUDAH tercapai
 
         Menjawab 404 pada percobaan kedua merusak idempotensi, dan akibatnya
-        nyata: pustaka yang mencoba ulang otomatis saat jaringan gagal akan
+        nyata: library yang mencoba ulang otomatis saat jaringan gagal akan
         melaporkan kegagalan padahal penghapusannya berhasil.
         `,
       ),

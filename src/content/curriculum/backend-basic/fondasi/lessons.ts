@@ -532,7 +532,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Cara paling jujur mempelajari HTTP adalah berhenti memakai pustaka apa pun dan mengirim bytenya sendiri lewat socket. Berikut permintaan dan jawaban yang benar-benar melintas di kabel, diambil dari sebuah server catatan kecil yang ditulis dengan `node:http` polos.',
+        'Cara paling jujur mempelajari HTTP adalah berhenti memakai library apa pun dan mengirim bytenya sendiri lewat socket. Berikut permintaan dan jawaban yang benar-benar melintas di kabel, diambil dari sebuah server catatan kecil yang ditulis dengan `node:http` polos.',
       ),
       code(
         'text',
@@ -558,11 +558,11 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Dijalankan sungguhan lewat net.connect ke server Node 26.5.0, tanpa pustaka HTTP di sisi klien.',
+            'Dijalankan sungguhan lewat net.connect ke server Node 26.5.0, tanpa library HTTP di sisi klien.',
         },
       ),
       p(
-        'Angka `24` dan `0` yang mengapit response body itu bukan bagian datanya. Ia muncul karena server tidak menyetel `Content-Length`, sehingga Node beralih ke `Transfer-Encoding: chunked` yang mengirim data dalam potongan berukuran diumumkan lebih dulu dalam heksadesimal. Angka `24` heksadesimal sama dengan 36 desimal, dan itu memang panjang JSON di bawahnya. Potongan `0` menandai bahwa tidak ada potongan lagi. Ini bagian HTTP yang biasanya tidak pernah terlihat karena pustaka menyembunyikannya, dan berguna dikenali ketika suatu hari kamu membaca respons mentah dan bingung dari mana angka-angka itu datang.',
+        'Angka `24` dan `0` yang mengapit response body itu bukan bagian datanya. Ia muncul karena server tidak menyetel `Content-Length`, sehingga Node beralih ke `Transfer-Encoding: chunked` yang mengirim data dalam potongan berukuran diumumkan lebih dulu dalam heksadesimal. Angka `24` heksadesimal sama dengan 36 desimal, dan itu memang panjang JSON di bawahnya. Potongan `0` menandai bahwa tidak ada potongan lagi. Ini bagian HTTP yang biasanya tidak pernah terlihat karena library menyembunyikannya, dan berguna dikenali ketika suatu hari kamu membaca respons mentah dan bingung dari mana angka-angka itu datang.',
       ),
       p(
         'Perbandingan berikut menunjukkan bahwa method dan status code bukan sekadar label, melainkan **janji tentang perilaku** yang diikuti perantara di jalur, mulai dari cache sampai proxy.',
@@ -713,7 +713,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Baris kedua adalah yang paling merugikan dalam jangka panjang, dan alasannya bukan soal kerapian. Status code dibaca oleh hal-hal yang tidak pernah membaca response body, yaitu cache browser, CDN, load balancer, pustaka percobaan ulang, dan sistem pemantauan. Ketika sebuah kegagalan dibungkus `200`, seluruh lapisan itu melaporkan aplikasimu sehat sepenuhnya, dan grafik kesalahan tetap datar meski penggunanya tidak bisa melakukan apa pun.',
+        'Baris kedua adalah yang paling merugikan dalam jangka panjang, dan alasannya bukan soal kerapian. Status code dibaca oleh hal-hal yang tidak pernah membaca response body, yaitu cache browser, CDN, load balancer, library percobaan ulang, dan sistem pemantauan. Ketika sebuah kegagalan dibungkus `200`, seluruh lapisan itu melaporkan aplikasimu sehat sepenuhnya, dan grafik kesalahan tetap datar meski penggunanya tidak bisa melakukan apa pun.',
       ),
       references(
         {
@@ -909,7 +909,7 @@ export const lessons: LessonDraft[] = [
       ),
       h2('Studi kasus di project nyata'),
       p(
-        'Endpoint pencarian produk adalah tempat ketiga cara menitipkan data bertemu sekaligus, dan juga tempat kesalahan penanganannya paling cepat terasa. Berikut satu URL nyata dibongkar oleh `new URL()` bawaan Node, tanpa pustaka apa pun.',
+        'Endpoint pencarian produk adalah tempat ketiga cara menitipkan data bertemu sekaligus, dan juga tempat kesalahan penanganannya paling cepat terasa. Berikut satu URL nyata dibongkar oleh `new URL()` bawaan Node, tanpa library apa pun.',
       ),
       code(
         'text',
@@ -1547,7 +1547,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'bentuk error yang konsisten',
           meaning:
-            'Satu bentuk body error untuk **semua** kegagalan, misalnya `{ "error": { "kode", "pesan", "field" } }`. Nilainya bagi klien: ia bisa menulis satu penangan error, bukan satu per endpoint.',
+            'Satu bentuk body error untuk **semua** kegagalan, misalnya `{ "error": { "kode", "pesan", "field" } }`. Nilainya bagi klien: ia bisa menulis satu error handler, bukan satu per endpoint.',
         },
       ),
 
@@ -1654,7 +1654,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Array telanjang di tingkat atas menyulitkan penambahan metadata nanti — begitu klien sudah mengharapkan array, menambahkan pembungkus menjadi perubahan yang memutus mereka.',
+        'Array telanjang di tingkat atas menyulitkan penambahan metadata nanti — begitu klien sudah mengharapkan array, menambahkan wrapper menjadi perubahan yang memutus mereka.',
       ),
       h2('Studi kasus di project nyata'),
       p(
@@ -1698,7 +1698,7 @@ export const lessons: LessonDraft[] = [
             'Kuncinya hilang seluruhnya',
             'Pakai `null` bila memang ingin menyatakan kosong',
           ],
-          ['`Date`', 'String ISO 8601', 'Ubah kembali di penerima, atau pakai pustaka tanggal'],
+          ['`Date`', 'String ISO 8601', 'Ubah kembali di penerima, atau pakai library tanggal'],
           ['`Set`, `Map`', '`{}` — isinya musnah', 'Ubah jadi array lebih dulu'],
           [
             '`NaN`, `Infinity`',
@@ -2576,7 +2576,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Inilah yang dimaksud gagal cepat. Proses yang menolak menyala karena satu variabel hilang jauh lebih murah daripada proses yang menyala, dinyatakan sehat oleh pemeriksa kesehatan, menerima lalu lintas, lalu gagal pada permintaan pertama yang menyentuh bagian itu. Yang kedua terlihat seperti bug aplikasi, dan penelusurannya dimulai dari tempat yang salah.',
+        'Inilah yang dimaksud gagal cepat. Proses yang menolak menyala karena satu variabel hilang jauh lebih murah daripada proses yang menyala, dinyatakan sehat oleh health check, menerima lalu lintas, lalu gagal pada permintaan pertama yang menyentuh bagian itu. Yang kedua terlihat seperti bug aplikasi, dan penelusurannya dimulai dari tempat yang salah.',
       ),
       callout(
         'danger',
@@ -2657,7 +2657,7 @@ export const lessons: LessonDraft[] = [
 
   written(
     'tooling-backend',
-    'Perkakas: `curl`, Postman, dan membaca log',
+    'Tool: `curl`, Postman, dan membaca log',
     18,
     'Tiga alat yang dipakai setiap hari untuk memastikan, bukan menebak.',
     [
@@ -2908,7 +2908,7 @@ export const lessons: LessonDraft[] = [
           next();
         });
         `,
-        { caption: 'Dicatat pada peristiwa finish, supaya status dan durasinya sudah pasti.' },
+        { caption: 'Dicatat pada event finish, supaya status dan durasinya sudah pasti.' },
       ),
 
       h2('Saat error-nya muncul'),
@@ -2949,7 +2949,7 @@ export const lessons: LessonDraft[] = [
         'Nomor empat memuat keputusan yang mengikat. Respons `500` mengembalikan `requestId` tetapi **tidak** mengembalikan stack trace maupun pesan asli errornya. Pesan asli bisa memuat nama tabel, jalur file di server, potongan query, atau bagian dari data pengguna lain, dan semuanya adalah keterangan yang tidak perlu diketahui klien. Yang rinci tinggal di log server, yang keluar hanya id untuk menemukannya.',
       ),
       p(
-        'Bendera `-w` layak dikenal karena ia menjawab pertanyaan "lambatnya di bagian mana" tanpa alat tambahan.',
+        'Flag `-w` layak dikenal karena ia menjawab pertanyaan "lambatnya di bagian mana" tanpa alat tambahan.',
       ),
       code(
         'text',
@@ -2970,7 +2970,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kesalahan umum pemula'),
       p(
-        'Perkakas terasa seperti hal yang bisa dipelajari nanti. Yang terjadi tanpanya adalah penelusuran bug dengan cara menebak, dan menebak jauh lebih lambat daripada belajar tiga bendera `curl`.',
+        'Tool terasa seperti hal yang bisa dipelajari nanti. Yang terjadi tanpanya adalah penelusuran bug dengan cara menebak, dan menebak jauh lebih lambat daripada belajar tiga flag `curl`.',
       ),
       table(
         ['Yang sering dilakukan', 'Kenapa terasa benar', 'Yang sebenarnya terjadi'],
@@ -3061,7 +3061,7 @@ export const lessons: LessonDraft[] = [
             'Panel DevTools yang menampilkan setiap permintaan yang dikirim browser beserta header, body, status, dan waktunya. Yang akan kamu buktikan di langkah 2: isinya **persis sama** dengan keluaran `curl` — browser hanyalah klien HTTP biasa.',
         },
         {
-          term: 'middleware pencatat',
+          term: 'middleware logger',
           meaning:
             'Fungsi yang dijalankan untuk **setiap** permintaan sebelum handler-nya, dipakai di sini untuk mencetak apa yang masuk dan apa yang keluar. Ia dibahas tuntas di Bab 4; di sini ia sekadar alat untuk melihat.',
         },
@@ -3116,7 +3116,7 @@ export const lessons: LessonDraft[] = [
         const app = express();
         app.use(express.json({ limit: '10kb' }));   // batas ukuran body
 
-        // Middleware pencatat: tampilkan setiap permintaan yang masuk
+        // Middleware logger: tampilkan setiap permintaan yang masuk
         app.use((req, res, next) => {
           req.id = crypto.randomUUID().slice(0, 8);
           const mulai = Date.now();
@@ -3164,7 +3164,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'server.js' },
       ),
       p(
-        "File ini sengaja mentah tanpa Route, Controller, maupun Service seperti sub-bab 2.5, supaya seluruh perjalanan satu permintaan muat dalam satu layar dan bisa kamu telusuri utuh. Bagian yang paling layak diperhatikan adalah middleware pencatat, sebab ia memberi setiap permintaan sebuah `req.id` acak 8 karakter, mencetak baris `-->` saat masuk, lalu mencetak baris `<--` di dalam `res.on('finish')`. Kenapa harus di dalam `finish` dan bukan langsung setelahnya? Karena respons dikirim **belakangan** setelah handler selesai bekerja, dan hanya pada peristiwa itulah `res.statusCode` sudah final dan selisih `Date.now() - mulai` benar-benar mewakili durasi permintaan.",
+        "File ini sengaja mentah tanpa Route, Controller, maupun Service seperti sub-bab 2.5, supaya seluruh perjalanan satu permintaan muat dalam satu layar dan bisa kamu telusuri utuh. Bagian yang paling layak diperhatikan adalah middleware logger, sebab ia memberi setiap permintaan sebuah `req.id` acak 8 karakter, mencetak baris `-->` saat masuk, lalu mencetak baris `<--` di dalam `res.on('finish')`. Kenapa harus di dalam `finish` dan bukan langsung setelahnya? Karena respons dikirim **belakangan** setelah handler selesai bekerja, dan hanya pada event itulah `res.statusCode` sudah final dan selisih `Date.now() - mulai` benar-benar mewakili durasi permintaan.",
       ),
       p(
         "Tiga handler-nya memperlihatkan tiga status yang berbeda dan alasannya masing-masing. `GET /api/catatan/:id` menjawab `404` ketika `find` mengembalikan `undefined`, sebab sumber daya yang diminta memang tidak ada. `POST` menjawab `422` ketika `judul` kosong, karena permintaannya sah sebagai JSON tetapi **isinya** tidak lolos aturan. Dan pada pembuatan yang berhasil ia menjawab `201` plus header `Location` berisi alamat catatan yang baru lahir, sehingga klien tahu ke mana harus melihat tanpa perlu menebak. Perhatikan pula `express.json({ limit: '10kb' })` di baris atas, sebab tanpa batas itu siapa pun bisa mengirim body 500 MB dan menghabiskan memori servermu. Batas ukuran adalah pertahanan pertama, bukan detail opsional.",

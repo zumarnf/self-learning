@@ -119,8 +119,8 @@ export function QuizBlock({
               id={`${domId}-${question.id}`}
               className={cn('px-5 py-4', isMissing && 'bg-warning-fill')}
             >
-              <fieldset>
-                <legend className="text-text font-sans text-sm font-medium">
+              <fieldset className="min-w-0">
+                <legend className="text-text max-w-full font-sans text-sm font-medium wrap-break-word">
                   <span className="tabular text-faint mr-2">{questionIndex + 1}.</span>
                   {question.question}
                 </legend>
@@ -157,7 +157,7 @@ export function QuizBlock({
                           onChange={() => choose(question.id, optionIndex)}
                           className="mt-1 accent-[var(--primary)]"
                         />
-                        <span className="text-text flex-1">{option}</span>
+                        <span className="text-text min-w-0 flex-1 wrap-break-word">{option}</span>
                         {isAnswer ? (
                           <span className="text-2xs text-accent flex shrink-0 items-center gap-1 font-semibold">
                             <CheckIcon size={13} />

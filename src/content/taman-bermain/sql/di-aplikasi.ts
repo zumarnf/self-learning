@@ -1107,7 +1107,7 @@ export const exercises: Exercise[] = [
         {
           term: 'connection pool',
           meaning:
-            'Kumpulan koneksi database yang dibuka sekali lalu dipakai bergantian oleh banyak request. `pool.connect()` meminjam satu koneksi, dan `client.release()` mengembalikannya supaya bisa dipinjam request berikutnya.',
+            'Connection pool database yang dibuka sekali lalu dipakai bergantian oleh banyak request. `pool.connect()` meminjam satu koneksi, dan `client.release()` mengembalikannya supaya bisa dipinjam request berikutnya.',
         },
         {
           term: 'CHECK constraint',

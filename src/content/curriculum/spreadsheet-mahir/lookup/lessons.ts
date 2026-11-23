@@ -2229,7 +2229,7 @@ export const lessons: LessonDraft[] = [
         'Dihitung di LibreOffice Calc 25.8.7 dan 24.2.7',
       ),
       p(
-        'Dua baris pertama adalah inti sub-bab ini dalam bentuk paling singkat. Rumus yang sama, dengan pembungkus yang berbeda, memberi pesan yang menyesatkan atau error yang jujur. Pilih `IFNA` untuk lookup, dan biarkan error lain tetap tampil supaya kesalahan rumus tidak tersembunyi di balik pesan yang terdengar wajar.',
+        'Dua baris pertama adalah inti sub-bab ini dalam bentuk paling singkat. Rumus yang sama, dengan wrapper yang berbeda, memberi pesan yang menyesatkan atau error yang jujur. Pilih `IFNA` untuk lookup, dan biarkan error lain tetap tampil supaya kesalahan rumus tidak tersembunyi di balik pesan yang terdengar wajar.',
       ),
 
       h2('Rangkuman'),

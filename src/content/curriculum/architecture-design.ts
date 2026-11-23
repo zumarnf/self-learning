@@ -67,10 +67,10 @@ const fondasi = defineChapter({
   quiz: [
     q(
       'ad1-q1',
-      'Sebuah tim memutuskan memakai library kecil untuk memformat tanggal, dipakai di tiga tempat lewat satu fungsi pembungkus. Apakah ini keputusan arsitektur?',
+      'Sebuah tim memutuskan memakai library kecil untuk memformat tanggal, dipakai di tiga tempat lewat satu fungsi wrapper. Apakah ini keputusan arsitektur?',
       [
         'Ya, karena setiap pilihan library adalah keputusan arsitektur',
-        'Bukan, karena membatalkannya hanya berarti mengubah satu file pembungkus',
+        'Bukan, karena membatalkannya hanya berarti mengubah satu file wrapper',
         'Ya, karena library adalah ketergantungan luar',
         'Bukan, karena library kecil tidak pernah penting',
       ],
@@ -295,7 +295,7 @@ const komunikasi = defineChapter({
       'Sebuah fungsi menyimpan status pesanan ke database lalu memancarkan event ke antrean. Prosesnya mati tepat di antara keduanya. Apa akibatnya dan apa penawarnya?',
       [
         'Tidak ada akibat, karena database sudah menyimpan statusnya',
-        'Pesanan tercatat dibayar tetapi tidak ada pendengar yang tahu, sehingga email dan poin tidak pernah terjadi. Penawarnya outbox, yaitu menyimpan niat mengirim di transaksi yang sama',
+        'Pesanan tercatat dibayar tetapi tidak ada listener yang tahu, sehingga email dan poin tidak pernah terjadi. Penawarnya outbox, yaitu menyimpan niat mengirim di transaksi yang sama',
         'Antrean akan mendeteksi pesan yang hilang dan mengirimnya ulang',
         'Database akan membatalkan penyimpanan karena event gagal dipancarkan',
       ],
@@ -322,7 +322,7 @@ const komunikasi = defineChapter({
       'Daftar seluruh panggilan ke luar di kodemu, lalu tandai mana yang benar-benar butuh jawabannya sekarang',
       'Tambahkan timeout dan keputusan sadar saat gagal pada satu panggilan yang belum punya keduanya',
       'Periksa skema validasi respons di kodemu, dan longgarkan yang menolak field asing tanpa alasan',
-      'Ubah satu rangkaian pemanggilan langsung sesudah sebuah aksi menjadi satu event beserta pendengarnya',
+      'Ubah satu rangkaian pemanggilan langsung sesudah sebuah aksi menjadi satu event beserta listener-nya',
       'Cari satu tabel yang ditulis lebih dari satu modul, lalu tetapkan pemiliknya dan sediakan permukaan resminya',
       'Pasang tabel outbox untuk satu alur yang sekarang menyimpan data lalu memancarkan pesan',
     ],

@@ -2501,7 +2501,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Masalah kedua yang diselesaikannya lebih halus. Agent yang baru saja menulis sebuah perubahan cenderung membenarkan pilihannya sendiri ketika diminta meninjau. Peninjau yang berjalan di ruang terpisah hanya melihat hasilnya beserta kriteria yang kamu berikan, tanpa penalaran yang menghasilkan perubahan itu, sehingga ia menilai apa adanya.',
+        'Masalah kedua yang diselesaikannya lebih halus. Agent yang baru saja menulis sebuah perubahan cenderung membenarkan pilihannya sendiri ketika diminta meninjau. Reviewer yang berjalan di ruang terpisah hanya melihat hasilnya beserta kriteria yang kamu berikan, tanpa penalaran yang menghasilkan perubahan itu, sehingga ia menilai apa adanya.',
       ),
       code(
         'text',
@@ -2525,7 +2525,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Kamu juga bisa mendefinisikan subagent tetap sebagai file di folder `.claude/agents/`, lengkap dengan perannya, alat yang boleh ia pakai, dan model yang menjalankannya. Pembatasan alat di situ punya nilai keamanan, yaitu peninjau yang hanya boleh membaca memang tidak bisa mengubah apa pun, dan itu jaminan yang tidak bergantung pada instruksi.',
+        'Kamu juga bisa mendefinisikan subagent tetap sebagai file di folder `.claude/agents/`, lengkap dengan perannya, alat yang boleh ia pakai, dan model yang menjalankannya. Pembatasan alat di situ punya nilai keamanan, yaitu reviewer yang hanya boleh membaca memang tidak bisa mengubah apa pun, dan itu jaminan yang tidak bergantung pada instruksi.',
       ),
 
       h2('Hook, yaitu hal yang dijamin terjadi'),
@@ -2863,7 +2863,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'adversarial review (tinjauan lawan)',
           meaning:
-            'Langkah peninjauan yang dijalankan pihak lain dengan konteks bersih, bertugas mencari kekurangan dan bukan membenarkan. Dijalankan lewat subagent supaya peninjau tidak membawa penalaran yang menghasilkan perubahannya. Perlu pagar, karena peninjau yang diminta mencari kekurangan akan selalu menemukan sesuatu.',
+            'Langkah peninjauan yang dijalankan pihak lain dengan konteks bersih, bertugas mencari kekurangan dan bukan membenarkan. Dijalankan lewat subagent supaya reviewer tidak membawa penalaran yang menghasilkan perubahannya. Perlu pagar, karena reviewer yang diminta mencari kekurangan akan selalu menemukan sesuatu.',
         },
       ),
 
@@ -2889,10 +2889,10 @@ export const lessons: LessonDraft[] = [
             'Membuka halaman lalu membandingkan hasilnya',
           ],
         ],
-        'Baris kelima layak diperhatikan, karena aturan khas project sering tidak punya perkakas siap pakai.',
+        'Baris kelima layak diperhatikan, karena aturan khas project sering tidak punya tool siap pakai.',
       ),
       p(
-        'Baris kelima adalah pola yang dipakai project kurikulum ini dan patut ditiru. Ketika sebuah aturan penting tidak punya perkakas yang memeriksanya, aturan itu akan dilanggar cepat atau lambat, dan pelanggarannya tidak akan terlihat. Menulis skrip pendek yang memeriksanya mengubah aturan dari niat menjadi gerbang.',
+        'Baris kelima adalah pola yang dipakai project kurikulum ini dan patut ditiru. Ketika sebuah aturan penting tidak punya tool yang memeriksanya, aturan itu akan dilanggar cepat atau lambat, dan pelanggarannya tidak akan terlihat. Menulis skrip pendek yang memeriksanya mengubah aturan dari niat menjadi gerbang.',
       ),
       p(
         'Baris keenam menyelesaikan masalah yang dulu terasa mustahil, yaitu memverifikasi tampilan. Agent yang bisa membuka halaman lalu mengambil tangkapan layar punya sinyal yang bisa ia baca sendiri, sehingga ia bisa membandingkan hasilnya dengan desain lalu memperbaiki selisihnya tanpa menunggumu.',
@@ -2917,7 +2917,7 @@ export const lessons: LessonDraft[] = [
         },
         {
           title: 'Sebagai pendapat kedua',
-          body: 'Jalankan peninjau di konteks bersih yang mencoba membantah hasilnya, sehingga yang mengerjakan bukan yang menilai. Dipakai bersama tiga tingkat di atas, bukan menggantikannya.',
+          body: 'Jalankan reviewer di konteks bersih yang mencoba membantah hasilnya, sehingga yang mengerjakan bukan yang menilai. Dipakai bersama tiga tingkat di atas, bukan menggantikannya.',
         },
       ),
       p(
@@ -3009,7 +3009,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Menambahkan langkah tinjauan'),
       p(
-        'Semakin lama agent bekerja tanpa pengawasan, semakin berharga sebuah pemeriksaan mandiri sebelum kamu menganggap pekerjaannya beres. Peninjau yang berjalan di konteks bersih hanya melihat hasilnya beserta kriteria yang kamu berikan.',
+        'Semakin lama agent bekerja tanpa pengawasan, semakin berharga sebuah pemeriksaan mandiri sebelum kamu menganggap pekerjaannya beres. Reviewer yang berjalan di konteks bersih hanya melihat hasilnya beserta kriteria yang kamu berikan.',
       ),
       code(
         'text',
@@ -3029,7 +3029,7 @@ export const lessons: LessonDraft[] = [
         },
       ),
       p(
-        'Pagarnya penting karena alasan yang sudah disebut di sub-bab 1.8. Peninjau yang diminta mencari kekurangan akan melaporkan sesuatu meski pekerjaannya sudah benar, karena itulah yang diminta darinya. Mengejar setiap temuan berujung pada lapisan abstraksi tambahan, kode penjagaan berlebihan, dan test untuk kasus yang tidak mungkin terjadi.',
+        'Pagarnya penting karena alasan yang sudah disebut di sub-bab 1.8. Reviewer yang diminta mencari kekurangan akan melaporkan sesuatu meski pekerjaannya sudah benar, karena itulah yang diminta darinya. Mengejar setiap temuan berujung pada lapisan abstraksi tambahan, kode penjagaan berlebihan, dan test untuk kasus yang tidak mungkin terjadi.',
       ),
 
       h2('Ketika pemeriksaannya belum ada'),
@@ -3050,7 +3050,7 @@ export const lessons: LessonDraft[] = [
       ul(
         'Agent berhenti ketika hasilnya terlihat selesai, sehingga pemeriksaan yang bisa ia jalankan mengubah arti selesai.',
         'Pemeriksaan tidak harus berupa test, yang penting ia menghasilkan lulus atau gagal.',
-        'Aturan khas project yang tidak punya perkakas pemeriksa akan dilanggar tanpa terlihat.',
+        'Aturan khas project yang tidak punya tool pemeriksa akan dilanggar tanpa terlihat.',
         'Tingkat pengikatan paling ringan sudah memberi sebagian besar manfaatnya, jadi jangan menundanya.',
         'Minta bukti berupa keluaran perintah, bukan klaim bahwa perintahnya lulus.',
         'Waspadai kelulusan yang dicapai dengan mengubah test, karena ia tidak akan pernah dilaporkan sebagai kegagalan.',

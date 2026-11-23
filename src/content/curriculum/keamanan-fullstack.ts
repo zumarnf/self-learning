@@ -219,7 +219,7 @@ const dataRahasiaJejak = defineChapter({
     'Memutus rantai SQL injection di tiga tempat yang berbeda',
     'Menerima unggahan file tanpa pernah memberi jalan eksekusi',
     'Memisahkan rahasia dari konfigurasi publik, dan merancang rotasi yang bisa dijalankan',
-    'Mencatat peristiwa keamanan sehingga sebuah insiden bisa dijawab',
+    'Mencatat event keamanan sehingga sebuah insiden bisa dijawab',
   ],
   prerequisites: [
     { category: 'backend-basic', chapter: 'database-sql-dasar' },

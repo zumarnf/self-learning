@@ -1458,10 +1458,10 @@ export const lessons: LessonDraft[] = [
         'Empat baris `addEventListener` di bawah adalah inti seluruh sub-bab ini. Baris pertama gagal karena `k.tambahRusak` hanya mengambil **fungsinya**, bukan hubungannya dengan `k`. Fungsi itu lalu dipanggil browser tanpa object pemilik, sehingga `this` menjadi `undefined` di dalam module yang berjalan mode strict. Tiga baris sesudahnya sama-sama berhasil, dan ketiganya menyelesaikan masalah yang sama dengan cara berbeda.',
       ),
       p(
-        'Bentuk `tambahAman = () => { ... }` adalah field kelas berisi arrow function, dan ia bekerja karena arrow function tidak punya `this` sendiri melainkan memakai `this` dari tempat ia ditulis, yaitu dari dalam constructor tiap instance. Bentuk pembungkus `() => k.tambahRusak()` bekerja karena yang diberikan ke browser adalah fungsi baru yang di dalamnya pemanggilan tetap memakai titik. Bentuk `.bind(k)` menghasilkan fungsi baru yang `this`-nya dikunci selamanya ke `k`.',
+        'Bentuk `tambahAman = () => { ... }` adalah field kelas berisi arrow function, dan ia bekerja karena arrow function tidak punya `this` sendiri melainkan memakai `this` dari tempat ia ditulis, yaitu dari dalam constructor tiap instance. Bentuk wrapper `() => k.tambahRusak()` bekerja karena yang diberikan ke browser adalah fungsi baru yang di dalamnya pemanggilan tetap memakai titik. Bentuk `.bind(k)` menghasilkan fungsi baru yang `this`-nya dikunci selamanya ke `k`.',
       ),
       p(
-        'Ketiganya benar, dan pilihannya punya konsekuensi. Field panah dibuat ulang untuk tiap instance sehingga ia tidak dibagi lewat prototype, dan untuk ribuan object itu berarti ribuan fungsi. Bentuk pembungkus paling fleksibel tapi menciptakan fungsi baru tiap kali dipasang, sehingga melepasnya dengan `removeEventListener` butuh menyimpan rujukannya. Bentuk `bind` juga menghasilkan fungsi baru, jadi berlaku catatan yang sama.',
+        'Ketiganya benar, dan pilihannya punya konsekuensi. Field panah dibuat ulang untuk tiap instance sehingga ia tidak dibagi lewat prototype, dan untuk ribuan object itu berarti ribuan fungsi. Bentuk wrapper paling fleksibel tapi menciptakan fungsi baru tiap kali dipasang, sehingga melepasnya dengan `removeEventListener` butuh menyimpan rujukannya. Bentuk `bind` juga menghasilkan fungsi baru, jadi berlaku catatan yang sama.',
       ),
       code(
         'js',
@@ -1552,7 +1552,7 @@ export const lessons: LessonDraft[] = [
           [
             'Handler bekerja saat diklik tapi gagal saat dijadwalkan',
             '`setTimeout` memanggil fungsinya tanpa pemilik',
-            'Berikan pembungkus, bukan rujukan methodnya',
+            'Berikan wrapper, bukan rujukan methodnya',
           ],
           [
             '`this` bernilai `undefined` di dalam `forEach`',
@@ -1873,7 +1873,7 @@ export const lessons: LessonDraft[] = [
         'Lima bagian kelas ini masing-masing menutup satu masalah nyata. Field `#sen` menyimpan satuan terkecil sebagai bilangan bulat, sehingga pecahan tidak pernah masuk. Pemeriksaan di constructor menolak nilai yang salah **di tempat nilainya dibuat**, bukan nanti di tempat hasilnya terlihat aneh. `tambah` dan `kali` mengembalikan `Uang` baru, sehingga tidak ada bagian aplikasi yang bisa mengubah nilai yang sudah dibuat. `toString` membuat seluruh aplikasi memformat dengan cara yang sama. `toJSON` mengatur bentuknya saat dikirim ke server.',
       ),
       p(
-        'Method `toString` bekerja otomatis di banyak tempat tanpa kamu memanggilnya. Ia dipakai saat object masuk ke template literal, saat digabung dengan teks, dan saat diberikan ke `textContent`. Ini contoh method dengan nama khusus yang sudah dikenali JavaScript, dan memanfaatkannya membuat pemakai kelasmu tidak perlu mengingat nama method pemformat.',
+        'Method `toString` bekerja otomatis di banyak tempat tanpa kamu memanggilnya. Ia dipakai saat object masuk ke template literal, saat digabung dengan teks, dan saat diberikan ke `textContent`. Ini contoh method dengan nama khusus yang sudah dikenali JavaScript, dan memanfaatkannya membuat pemakai kelasmu tidak perlu mengingat nama method formatter.',
       ),
       p(
         'Method `toJSON` sama pentingnya dan jauh lebih sering dilupakan. `JSON.stringify` memanggilnya kalau ada, dan hasilnyalah yang dikirim. Tanpa `toJSON`, kelas yang seluruh datanya berupa field privat akan menghasilkan `{}` kosong, sebab field privat memang bukan properti biasa. Bagian error di bawah menunjukkan bentuk kegagalannya.',
@@ -2324,7 +2324,7 @@ export const lessons: LessonDraft[] = [
         { caption: 'Object yang diberikan bukan instance kelas itu.' },
       ),
       p(
-        'Pesan ini muncul saat sintaksnya benar tapi objectnya salah, misalnya object biasa hasil `JSON.parse` diberikan ke method yang mengharapkan instance sungguhan. Ini justru cara paling andal memeriksa apakah sebuah object benar-benar dibuat oleh kelasmu, dan sebagian pustaka memakainya sengaja. Untuk pemeriksaan yang tidak melempar, bentuk `#saldoSen in obj` tersedia dan mengembalikan boolean.',
+        'Pesan ini muncul saat sintaksnya benar tapi objectnya salah, misalnya object biasa hasil `JSON.parse` diberikan ke method yang mengharapkan instance sungguhan. Ini justru cara paling andal memeriksa apakah sebuah object benar-benar dibuat oleh kelasmu, dan sebagian library memakainya sengaja. Untuk pemeriksaan yang tidak melempar, bentuk `#saldoSen in obj` tersedia dan mengembalikan boolean.',
       ),
       code(
         'text',
@@ -3516,7 +3516,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Cara membedakan method statis dari method biasa',
-        'Method statis milik kelasnya, bukan milik object hasil kelas itu, jadi ia dipanggil dengan `Uang.dariRupiah(...)` bukan `sebuahUang.dariRupiah(...)`. Aturan praktisnya, kalau method itu belum butuh sebuah instance untuk bekerja, ia layak statis. Pembuat, pengurai, dan pembanding biasanya masuk kategori itu.',
+        'Method statis milik kelasnya, bukan milik object hasil kelas itu, jadi ia dipanggil dengan `Uang.dariRupiah(...)` bukan `sebuahUang.dariRupiah(...)`. Aturan praktisnya, kalau method itu belum butuh sebuah instance untuk bekerja, ia layak statis. Pembuat, parser, dan pembanding biasanya masuk kategori itu.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -4049,9 +4049,9 @@ export const lessons: LessonDraft[] = [
             'Siapa pun bisa menukar bagian di tengah jalan, dan objectnya berhenti bisa diprediksi. Terima di constructor lalu simpan sebagai field privat',
           ],
           [
-            'Meneruskan setiap method bagian lewat method pembungkus',
+            'Meneruskan setiap method bagian lewat method wrapper',
             'Supaya pemakainya tidak perlu tahu bagiannya',
-            'Kalau seluruh method hanya meneruskan, kelas pembungkusnya tidak menambah apa pun. Sediakan bagiannya langsung, atau bungkus hanya yang memang menambah aturan',
+            'Kalau seluruh method hanya meneruskan, kelas wrapper-nya tidak menambah apa pun. Sediakan bagiannya langsung, atau bungkus hanya yang memang menambah aturan',
           ],
           [
             'Membuat bagian yang saling membutuhkan',

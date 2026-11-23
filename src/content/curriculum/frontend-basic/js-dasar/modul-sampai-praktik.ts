@@ -303,7 +303,7 @@ export const lessons: LessonDraft[] = [
         { filename: 'src/tab-laporan.js' },
       ),
       p(
-        'Perbedaan `import` di bagian atas file dan `import()` di dalam fungsi bukan sekadar gaya penulisan. Bentuk pertama adalah pernyataan yang diproses build tool sebelum kode dijalankan, sehingga isinya selalu ikut dalam file yang diunduh pembaca. Bentuk kedua adalah pemanggilan sungguhan yang mengembalikan janji, dan build tool memisahkan file itu menjadi potongan tersendiri yang baru diunduh saat dibutuhkan.',
+        'Perbedaan `import` di bagian atas file dan `import()` di dalam fungsi bukan sekadar gaya penulisan. Bentuk pertama adalah pernyataan yang diproses build tool sebelum kode dijalankan, sehingga isinya selalu ikut dalam file yang diunduh pembaca. Bentuk kedua adalah pemanggilan sungguhan yang mengembalikan Promise, dan build tool memisahkan file itu menjadi potongan tersendiri yang baru diunduh saat dibutuhkan.',
       ),
       p(
         'Perhatikan `tampilkanSkeleton()` dipanggil sebelum `await import(...)`, dan itu bukan hiasan. Mengunduh potongan baru butuh waktu, dan tanpa tanda apa pun pengguna akan mengira tab-nya rusak. Ini keadaan memuat yang menjadi salah satu dari empat keadaan wajib tiap tampilan, dan pembahasan penuhnya ada di kategori Frontend Intermediate.',
@@ -760,13 +760,13 @@ export const lessons: LessonDraft[] = [
         { caption: 'Untuk menangkap yang lolos — bukan pengganti penanganan di tempatnya.' },
       ),
       p(
-        'Dua pendengar ini menangkap dua jalur kegagalan yang berbeda, dan keduanya perlu dipasang karena tidak saling menggantikan. Peristiwa `error` menangkap error biasa yang tidak ada `try/catch`-nya di sepanjang jalur, dan errornya tersedia lewat `e.error`. Peristiwa `unhandledrejection` menangkap Promise yang gagal tanpa pernah diberi `.catch()` maupun dibungkus `try/catch`, dan perhatikan properti yang dipakai berbeda, yaitu `e.reason` dan bukan `e.error`. Perbedaan nama itu sering luput dan membuat salah satu pendengar diam-diam mengirim `undefined` ke layanan pemantauan. Keterangan pada keterangan gambar di atas layak digarisbawahi, sebab ini **jaring pengaman** dan bukan penanganan error. Ia berguna karena memberi tahu bahwa ada yang lolos, tetapi pada titik itu pengguna sudah terlanjur melihat aplikasi yang rusak, sehingga penanganan yang sebenarnya tetap harus berada di tempat kegagalannya terjadi.',
+        'Dua listener ini menangkap dua jalur kegagalan yang berbeda, dan keduanya perlu dipasang karena tidak saling menggantikan. Event `error` menangkap error biasa yang tidak ada `try/catch`-nya di sepanjang jalur, dan errornya tersedia lewat `e.error`. Event `unhandledrejection` menangkap Promise yang gagal tanpa pernah diberi `.catch()` maupun dibungkus `try/catch`, dan perhatikan properti yang dipakai berbeda, yaitu `e.reason` dan bukan `e.error`. Perbedaan nama itu sering luput dan membuat salah satu listener diam-diam mengirim `undefined` ke layanan pemantauan. Keterangan pada keterangan gambar di atas layak digarisbawahi, sebab ini **jaring pengaman** dan bukan penanganan error. Ia berguna karena memberi tahu bahwa ada yang lolos, tetapi pada titik itu pengguna sudah terlanjur melihat aplikasi yang rusak, sehingga penanganan yang sebenarnya tetap harus berada di tempat kegagalannya terjadi.',
       ),
 
       divider,
       h2('Studi kasus di project nyata'),
       p(
-        'Setiap aplikasi yang berbicara dengan server akhirnya punya satu fungsi pembungkus untuk memanggil API. Fungsi itu selalu tumbuh, dan yang membuatnya tumbuh bukan penambahan fitur melainkan penemuan bahwa gagal itu ada banyak macamnya. Kabel internet putus berbeda dari email yang formatnya salah, dan keduanya berbeda lagi dari server yang sedang rusak. Ketiganya butuh perlakuan yang berbeda di layar.',
+        'Setiap aplikasi yang berbicara dengan server akhirnya punya satu fungsi wrapper untuk memanggil API. Fungsi itu selalu tumbuh, dan yang membuatnya tumbuh bukan penambahan fitur melainkan penemuan bahwa gagal itu ada banyak macamnya. Kabel internet putus berbeda dari email yang formatnya salah, dan keduanya berbeda lagi dari server yang sedang rusak. Ketiganya butuh perlakuan yang berbeda di layar.',
       ),
       p(
         'Kalau ketiganya ditangani dengan satu `catch` yang menampilkan pesan yang sama, pengguna yang salah mengetik email akan melihat tulisan terjadi kesalahan pada server, dan ia tidak akan pernah tahu bahwa yang perlu ia perbaiki adalah ketikannya sendiri.',
@@ -880,10 +880,10 @@ export const lessons: LessonDraft[] = [
             at simpan (file:///home/kamu/toko/x.js:1:32)
             at file:///home/kamu/toko/x.js:2:1
         `,
-        { caption: 'Janji yang gagal tanpa ada yang menangkapnya.' },
+        { caption: 'Promise yang gagal tanpa ada yang menangkapnya.' },
       ),
       p(
-        'Perhatikan urutan keluarannya, sebab di situlah pelajarannya. Baris `baris ini tetap jalan` tercetak **lebih dulu** daripada errornya. Ini karena `simpan()` dipanggil tanpa `await`, sehingga program terus berjalan dan kegagalannya baru muncul belakangan. Di browser, bentuknya adalah `Uncaught (in promise) Error: ...`. Kalau kamu melihat error yang muncul terlambat dan seakan tidak berhubungan dengan baris mana pun, tersangka pertamanya selalu janji yang lupa di-`await` atau lupa diberi `catch`.',
+        'Perhatikan urutan keluarannya, sebab di situlah pelajarannya. Baris `baris ini tetap jalan` tercetak **lebih dulu** daripada errornya. Ini karena `simpan()` dipanggil tanpa `await`, sehingga program terus berjalan dan kegagalannya baru muncul belakangan. Di browser, bentuknya adalah `Uncaught (in promise) Error: ...`. Kalau kamu melihat error yang muncul terlambat dan seakan tidak berhubungan dengan baris mana pun, tersangka pertamanya selalu Promise yang lupa di-`await` atau lupa diberi `catch`.',
       ),
       code(
         'text',
@@ -929,7 +929,7 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Error muncul terlambat dan tidak terkait baris mana pun',
-            'Kegagalannya berasal dari janji yang berjalan sendiri',
+            'Kegagalannya berasal dari Promise yang berjalan sendiri',
             'Telusuri pemanggilan async yang hasilnya tidak dipakai',
           ],
           [
@@ -2018,7 +2018,7 @@ console.log(ringkasan(daftar));
           ],
           [
             'Menaruh `daftar` sebagai variabel di isi modul',
-            'Lebih pendek daripada membuat fungsi pembungkus',
+            'Lebih pendek daripada membuat fungsi wrapper',
             'Seluruh aplikasi berbagi satu daftar, dan test saling mempengaruhi. Bungkus dengan fungsi pembuat seperti `buatToko`',
           ],
           [

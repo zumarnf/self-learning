@@ -1918,7 +1918,7 @@ export const lessons: LessonDraft[] = [
           label: 'Session Management Cheat Sheet',
           href: 'https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html',
           source: 'OWASP',
-          note: 'Daftar peristiwa yang wajib mencabut token — termasuk ganti password.',
+          note: 'Daftar event yang wajib mencabut token — termasuk ganti password.',
         },
       ),
     ],
@@ -2189,7 +2189,7 @@ export const lessons: LessonDraft[] = [
         '`Gate::after` berjalan **setelah setiap** pemeriksaan otorisasi di seluruh aplikasi — Policy maupun Gate. Itulah kekuatannya: satu blok di service provider mencatat semua penolakan, tanpa perlu menambah `log()` di setiap method Policy dan tanpa ada yang bisa terlupa pada endpoint baru.',
       ),
       p(
-        'Perhatikan pemeriksaannya `$hasil === false`, bukan `!$hasil`. Bedanya menentukan: `$hasil` bertipe `?bool`, dan nilai `null` berarti **tidak ada aturan yang memutuskan** — bukan penolakan. Memakai `!$hasil` akan ikut mencatat setiap `null` sebagai penolakan, membanjiri log dengan peristiwa yang bukan apa-apa.',
+        'Perhatikan pemeriksaannya `$hasil === false`, bukan `!$hasil`. Bedanya menentukan: `$hasil` bertipe `?bool`, dan nilai `null` berarti **tidak ada aturan yang memutuskan** — bukan penolakan. Memakai `!$hasil` akan ikut mencatat setiap `null` sebagai penolakan, membanjiri log dengan event yang bukan apa-apa.',
       ),
       p(
         'Empat field yang dicatat memenuhi bentuk minimum catatan audit dari sub-bab 5.9, yaitu **siapa** (`penggunaId`), **apa** (`ability`), dan **objek mana** (`objek` beserta `objekId`), sementara waktu ditambahkan Laravel otomatis. Perhatikan `class_basename` dipakai alih-alih nama kelas lengkap agar log tetap ringkas, dan `?? null` di kedua tempat menangani Gate yang memang tidak punya objek. Dan seperti disebut di bawah, log tanpa alert bukan deteksi, sehingga lonjakan penolakan dari satu akun layak memicu peringatan.',
@@ -2642,8 +2642,8 @@ export const lessons: LessonDraft[] = [
       ),
       callout(
         'danger',
-        'Pekerja memuat kode SEKALI saat dijalankan',
-        'Setelah deploy, pekerja lama masih menjalankan kode lama sampai ia dimulai ulang. Ini menghasilkan bug yang sangat membingungkan: perbaikan sudah di-deploy tapi job tetap gagal dengan cara lama. Setiap deploy **wajib** menjalankan `php artisan queue:restart`.',
+        'Worker memuat kode SEKALI saat dijalankan',
+        'Setelah deploy, worker lama masih menjalankan kode lama sampai ia dimulai ulang. Ini menghasilkan bug yang sangat membingungkan: perbaikan sudah di-deploy tapi job tetap gagal dengan cara lama. Setiap deploy **wajib** menjalankan `php artisan queue:restart`.',
       ),
 
       h2('Antrean berprioritas'),
@@ -2653,7 +2653,7 @@ export const lessons: LessonDraft[] = [
         KirimEmailVerifikasi::dispatch($user->id)->onQueue('tinggi');
         BuatLaporanBulanan::dispatch()->onQueue('rendah');
 
-        // Pekerja mengosongkan 'tinggi' lebih dulu
+        // Worker mengosongkan 'tinggi' lebih dulu
         // php artisan queue:work --queue=tinggi,default,rendah
         `,
       ),
@@ -2935,7 +2935,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'warning',
         'Contoh Laravel dan Horizon di sub-bab ini tidak dijalankan',
-        'Laravel, Horizon, dan Redis tidak terpasang di project ini, dan aturan project melarang menambah dependency tanpa persetujuan lebih dulu (`core.md`, Dependency Version Gate). Potongan ber-API Laravel disusun mengikuti dokumentasi resminya. Yang **dijalankan sungguhan** adalah mekanisme di bawahnya yang sudah diukur di bab lain, yaitu pelanggaran `UNIQUE` sebagai penanda idempotensi (SQLSTATE 23505 pada PostgreSQL 16.15), perilaku transaksi dan rollback, serta pola kunci idempotensi di bawah lima permintaan bersamaan.',
+        'Laravel, Horizon, dan Redis tidak terpasang di project ini, dan aturan project melarang menambah dependency tanpa persetujuan lebih dulu (`core.md`, Dependency Version Gate). Potongan ber-API Laravel disusun mengikuti dokumentasi resminya. Yang **dijalankan sungguhan** adalah mekanisme di bawahnya yang sudah diukur di bab lain, yaitu pelanggaran `UNIQUE` sebagai penanda idempotensi (SQLSTATE 23505 pada PostgreSQL 16.15), perilaku transaksi dan rollback, serta pola idempotency key di bawah lima permintaan bersamaan.',
       ),
 
       h2('Kesalahan umum pemula'),
@@ -2961,7 +2961,7 @@ export const lessons: LessonDraft[] = [
             'Worker bisa mengambilnya sebelum commit. Pakai `afterCommit()`',
           ],
           [
-            'Memakai id job sebagai kunci idempotensi',
+            'Memakai id job sebagai idempotency key',
             'Id-nya kan unik',
             'Job yang dijadwalkan ulang punya id berbeda untuk niat yang sama. Pakai identitas niatnya',
           ],
@@ -3043,7 +3043,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'observer',
           meaning:
-            'Kelas yang bereaksi terhadap **peristiwa siklus hidup model** — `creating`, `updated`, `deleted`. Ia tempat yang tepat untuk hal yang **selalu** harus terjadi: membuat slug, membersihkan cache.',
+            'Kelas yang bereaksi terhadap **event siklus hidup model** — `creating`, `updated`, `deleted`. Ia tempat yang tepat untuk hal yang **selalu** harus terjadi: membuat slug, membersihkan cache.',
         },
         {
           term: 'creating vs created',
@@ -3139,13 +3139,13 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Observer memasang kode pada **peristiwa siklus hidup model**, yaitu `creating`, `created`, `updating`, `deleted`, dan seterusnya. Perhatikan beda bentuk berlangsung dan bentuk lampau. `creating` berjalan **sebelum** baris ditulis, jadi mengubah `$artikel->slug` di sana ikut tersimpan. `deleted` berjalan **sesudah**, jadi ia tepat untuk membersihkan cache karena pada titik itu penghapusannya sudah pasti terjadi.',
+        'Observer memasang kode pada **event siklus hidup model**, yaitu `creating`, `created`, `updating`, `deleted`, dan seterusnya. Perhatikan beda bentuk berlangsung dan bentuk lampau. `creating` berjalan **sebelum** baris ditulis, jadi mengubah `$artikel->slug` di sana ikut tersimpan. `deleted` berjalan **sesudah**, jadi ia tepat untuk membersihkan cache karena pada titik itu penghapusannya sudah pasti terjadi.',
       ),
       p(
         'Atribut `#[ObservedBy(...)]` di atas kelas model adalah cara Laravel 11 mendaftarkan observer, menggantikan pendaftaran manual di service provider. Perhatikan `??=` pada pengisian slug: ia hanya mengisi kalau nilainya belum ada, sehingga slug yang sengaja ditentukan pemanggil tidak ditimpa.',
       ),
       p(
-        'Peringatan di bawah menyebut batas yang paling sering menjadi bug, yaitu **observer tidak berjalan pada operasi massal**. `Artikel::where(...)->update([...])` dan `delete()` massal bekerja langsung di tingkat SQL tanpa memuat model satu per satu, jadi tidak ada peristiwa yang dipancarkan. Akibatnya slug tidak terisi, cache tidak dibersihkan, audit log tidak tercatat, dan **tidak ada error apa pun**. Kalau kamu butuh peristiwanya, ambil barisnya lalu ubah satu per satu, atau bersihkan cache secara eksplisit setelah operasi massal.',
+        'Peringatan di bawah menyebut batas yang paling sering menjadi bug, yaitu **observer tidak berjalan pada operasi massal**. `Artikel::where(...)->update([...])` dan `delete()` massal bekerja langsung di tingkat SQL tanpa memuat model satu per satu, jadi tidak ada event yang dipancarkan. Akibatnya slug tidak terisi, cache tidak dibersihkan, audit log tidak tercatat, dan **tidak ada error apa pun**. Kalau kamu butuh event-nya, ambil barisnya lalu ubah satu per satu, atau bersihkan cache secara eksplisit setelah operasi massal.',
       ),
       callout(
         'danger',
@@ -3251,7 +3251,7 @@ export const lessons: LessonDraft[] = [
         'Yang diuji di sini adalah **kontrak antara controller dan listener**, bukan efek akhirnya. Tes ini membuktikan endpoint memancarkan event yang benar; apakah notifikasinya terkirim adalah tanggung jawab tes listener secara terpisah. Pemisahan itu membuat keduanya cepat dan tidak saling menggagalkan.',
       ),
       p(
-        'Closure pada `assertDispatched` yang membuat assertion ini bermakna. Tanpanya, tes hanya membuktikan "ada event `ArtikelDiterbitkan` yang dipancarkan" — dan itu tetap hijau kalau kodenya keliru memancarkan event untuk artikel **yang salah**. `fn ($e) => $e->artikel->is($artikel)` memeriksa artikel di dalam event benar-benar yang dimaksud; perhatikan `->is(...)` dipakai alih-alih `==`, karena ia membandingkan kunci primer dan tabelnya, bukan seluruh atribut yang bisa berbeda setelah disimpan.',
+        'Closure pada `assertDispatched` yang membuat assertion ini bermakna. Tanpanya, tes hanya membuktikan "ada event `ArtikelDiterbitkan` yang dipancarkan" — dan itu tetap hijau kalau kodenya keliru memancarkan event untuk artikel **yang salah**. `fn ($e) => $e->artikel->is($artikel)` memeriksa artikel di dalam event benar-benar yang dimaksud; perhatikan `->is(...)` dipakai alih-alih `==`, karena ia membandingkan primary key dan tabelnya, bukan seluruh atribut yang bisa berbeda setelah disimpan.',
       ),
       callout(
         'warning',
@@ -3536,7 +3536,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'runInBackground',
           meaning:
-            'Menjalankan tugas tanpa menahan penjadwal. Diperlukan untuk tugas panjang — kalau tidak, tugas berikutnya di menit yang sama tertunda menunggu yang ini selesai.',
+            'Menjalankan tugas tanpa menahan scheduler. Diperlukan untuk tugas panjang — kalau tidak, tugas berikutnya di menit yang sama tertunda menunggu yang ini selesai.',
         },
         {
           term: 'zona waktu jadwal',
@@ -3586,7 +3586,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Tiga bentuk penjadwalan untuk tiga kebutuhan berbeda. `Schedule::command` menjalankan perintah artisan, dan ini bentuk yang paling sering dipakai karena perintahnya juga bisa dijalankan manual saat menyelidiki masalah. `Schedule::job` menaruh pekerjaannya ke **antrean**, sehingga penjadwal tidak menunggu selesai dan pekerjaan berat berjalan di worker. `Schedule::call` menjalankan closure langsung di proses penjadwal, praktis untuk hal ringan, tetapi pekerjaan berat di sana akan menahan `schedule:run` sampai menit berikutnya.',
+        'Tiga bentuk penjadwalan untuk tiga kebutuhan berbeda. `Schedule::command` menjalankan perintah artisan, dan ini bentuk yang paling sering dipakai karena perintahnya juga bisa dijalankan manual saat menyelidiki masalah. `Schedule::job` menaruh pekerjaannya ke **antrean**, sehingga scheduler tidak menunggu selesai dan pekerjaan berat berjalan di worker. `Schedule::call` menjalankan closure langsung di proses scheduler, praktis untuk hal ringan, tetapi pekerjaan berat di sana akan menahan `schedule:run` sampai menit berikutnya.',
       ),
       p(
         'Baris cron di blok kedua adalah bagian yang paling sering mengejutkan, sebab **hanya ada satu entri untuk seluruh jadwal** dan ia berjalan setiap menit. Server tidak tahu apa pun tentang isi jadwalmu, karena `schedule:run` yang memeriksa tugas mana yang jatuh tempo menit ini. Konsekuensinya bagus, sebab menambah, mengubah, atau menghapus jadwal cukup lewat commit dan server tidak perlu disentuh sama sekali.',
@@ -3644,17 +3644,17 @@ export const lessons: LessonDraft[] = [
         `
         php artisan schedule:list        # apa yang terdaftar dan kapan berjalan
         php artisan schedule:test        # jalankan satu tugas sekarang
-        php artisan schedule:work        # jalankan penjadwal di foreground
+        php artisan schedule:work        # jalankan scheduler di foreground
         `,
       ),
       p(
         '`schedule:list` adalah perintah yang paling menghemat waktu, dan ia menjawab pertanyaan yang tidak bisa dijawab dengan membaca `routes/console.php`: **apa yang benar-benar terdaftar, dan kapan berjalan berikutnya**. Jadwal bisa lahir dari paket pihak ketiga, dan ekspresi cron yang salah tulis tidak menimbulkan error — ia hanya tidak pernah jatuh tempo. Kolom waktu berikutnya yang menunjukkannya.',
       ),
       p(
-        '`schedule:test` menjalankan **satu** tugas seketika tanpa menunggu jadwalnya. Itu bedanya dengan menjalankan perintahnya langsung, sebab ia melewati seluruh pembungkus jadwal seperti `withoutOverlapping`, `onOneServer`, dan `onFailure`, sehingga kamu menguji tugasnya beserta penjagaannya alih-alih hanya isinya.',
+        '`schedule:test` menjalankan **satu** tugas seketika tanpa menunggu jadwalnya. Itu bedanya dengan menjalankan perintahnya langsung, sebab ia melewati seluruh wrapper jadwal seperti `withoutOverlapping`, `onOneServer`, dan `onFailure`, sehingga kamu menguji tugasnya beserta penjagaannya alih-alih hanya isinya.',
       ),
       p(
-        '`schedule:work` menjalankan penjadwal di foreground, memeriksa setiap menit seperti cron akan melakukannya. Ini yang kamu pakai di **lingkungan pengembangan** sebagai pengganti entri cron — jalankan di satu terminal, dan jadwalmu hidup selama kamu bekerja tanpa perlu menyentuh crontab laptop.',
+        '`schedule:work` menjalankan scheduler di foreground, memeriksa setiap menit seperti cron akan melakukannya. Ini yang kamu pakai di **lingkungan pengembangan** sebagai pengganti entri cron — jalankan di satu terminal, dan jadwalmu hidup selama kamu bekerja tanpa perlu menyentuh crontab laptop.',
       ),
 
       h2('Tugas berkala yang hampir selalu dibutuhkan'),
@@ -3980,7 +3980,7 @@ export const lessons: LessonDraft[] = [
             'Alternatif tag yang bekerja di driver mana pun: sertakan versi di kunci (`artikel:v2:...`) dan naikkan saat bentuk datanya berubah. **Jauh lebih andal** daripada berusaha menghapus entri satu per satu.',
         },
         {
-          term: 'jangan cache kueri milik pengguna tanpa id',
+          term: 'jangan cache query milik pengguna tanpa id',
           meaning:
             'Kunci cache **wajib** memuat identitas kalau hasilnya berbeda per pengguna. Kunci `dasbor` tanpa id menyajikan dasbor Ana kepada Budi — dan tidak ada error apa pun yang memberitahumu.',
         },
@@ -4348,11 +4348,11 @@ export const lessons: LessonDraft[] = [
         `,
         {
           caption:
-            'Perlu jujur: tanpa cache, basis datanya menerima beban penuh — siapkan batas lajunya.',
+            'Perlu jujur: tanpa cache, basis datanya menerima beban penuh — siapkan rate limit-nya.',
         },
       ),
       p(
-        'Catatan pada keterangan itu bukan formalitas. Aplikasi yang selama ini berjalan karena sembilan puluh persen permintaannya dilayani cache akan mengirim seluruh beban itu ke basis data pada detik cache-nya mati. Bertahan tanpa cache berarti menyiapkan batas laju dan menerima bahwa sebagian permintaan ditolak, bukan berpura-pura bebannya sama.',
+        'Catatan pada keterangan itu bukan formalitas. Aplikasi yang selama ini berjalan karena sembilan puluh persen permintaannya dilayani cache akan mengirim seluruh beban itu ke basis data pada detik cache-nya mati. Bertahan tanpa cache berarti menyiapkan rate limit dan menerima bahwa sebagian permintaan ditolak, bukan berpura-pura bebannya sama.',
       ),
       p(
         'Kegagalan terakhir menyangkut perintah optimasi yang sering dijalankan tanpa memahami akibatnya.',
@@ -4760,7 +4760,7 @@ export const lessons: LessonDraft[] = [
         SelamatDatang::dispatch($pengguna);
 
         // Dua akibatnya:
-        //   1. Muatan job disimpan di penyimpanan antrean, dan bila
+        //   1. Payload job disimpan di penyimpanan antrean, dan bila
         //      objeknya diserialisasi penuh, kolom sensitif ikut ke sana.
         //      Laravel menyimpan MODEL sebagai id saja — tapi objek biasa
         //      diserialisasi APA ADANYA.
@@ -4793,7 +4793,7 @@ export const lessons: LessonDraft[] = [
           - penyedia email-mu membatasi laju, dan sisanya dibuang diam-diam
 
         Yang mengubahnya jadi terlihat:
-          - webhook dari penyedia untuk peristiwa terkirim, dibuka, dan DIPANTULKAN
+          - webhook dari penyedia untuk event terkirim, dibuka, dan DIPANTULKAN
           - catat setiap pengiriman beserta id pesannya, supaya bisa dicocokkan
           - pantau tingkat pantulan; lonjakan berarti ada yang rusak
         `,

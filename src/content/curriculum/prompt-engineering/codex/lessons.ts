@@ -42,7 +42,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'Codex',
           meaning:
-            'Agent coding buatan OpenAI yang bisa membaca repositori, mengubah file, menjalankan perintah, dan menyerahkan hasilnya sebagai perubahan siap tinjau. Dijalankan lewat baris perintah, lewat ekstensi editor, lewat lingkungan cloud, dan lewat integrasi ke tempat kerja seperti pull request dan pelacak isu.',
+            'Agent coding buatan OpenAI yang bisa membaca repositori, mengubah file, menjalankan perintah, dan menyerahkan hasilnya sebagai perubahan siap tinjau. Dijalankan lewat baris perintah, lewat ekstensi editor, lewat lingkungan cloud, dan lewat integrasi ke tempat kerja seperti pull request dan issue tracker.',
         },
         {
           term: 'codex CLI',
@@ -83,7 +83,7 @@ export const lessons: LessonDraft[] = [
           [
             'Baris perintah',
             'Pekerjaan sehari-hari di project yang ada di mesinmu',
-            'Paling langsung, dan paling mudah digabung dengan perkakas lain',
+            'Paling langsung, dan paling mudah digabung dengan tool lain',
           ],
           [
             'Ekstensi editor',
@@ -1828,7 +1828,7 @@ export const lessons: LessonDraft[] = [
     'Standar terbuka yang membuat agent bisa menjangkau data dan alat di luar dirinya.',
     [
       p(
-        'Sampai sub-bab ini, alat yang dipakai agent selalu berupa hal yang ada di mesinmu, yaitu file dan perintah. Sub-bab ini membahas cara memperluasnya ke hal di luar itu, misalnya basis data, pelacak isu, atau file rancangan.',
+        'Sampai sub-bab ini, alat yang dipakai agent selalu berupa hal yang ada di mesinmu, yaitu file dan perintah. Sub-bab ini membahas cara memperluasnya ke hal di luar itu, misalnya basis data, issue tracker, atau file rancangan.',
       ),
       p(
         'Yang membuat topik ini layak dibahas di kategori prompt engineering adalah akibatnya pada prompt. Ketika agent punya jalan ke sumber data, sebagian besar pekerjaan menempelkan bahan hilang, dan bentuk prompt yang baik ikut berubah.',
@@ -1843,7 +1843,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'MCP server',
           meaning:
-            'Program yang menyediakan alat, data, atau prompt lewat protokol MCP. Contohnya server yang memberi akses ke basis data, ke pelacak isu, atau ke file rancangan. Bisa berjalan di mesinmu sendiri atau di alamat jarak jauh.',
+            'Program yang menyediakan alat, data, atau prompt lewat protokol MCP. Contohnya server yang memberi akses ke basis data, ke issue tracker, atau ke file rancangan. Bisa berjalan di mesinmu sendiri atau di alamat jarak jauh.',
         },
         {
           term: 'MCP client',
@@ -1913,8 +1913,8 @@ export const lessons: LessonDraft[] = [
         [
           [
             'Membaca isu dan membuat pull request',
-            'Perkakas baris perintah resmi layanannya',
-            'Kamu butuh hal yang tidak disediakan perkakas itu',
+            'Tool command line resmi layanannya',
+            'Kamu butuh hal yang tidak disediakan tool itu',
           ],
           [
             'Menjalankan query ke basis data',
@@ -1928,14 +1928,14 @@ export const lessons: LessonDraft[] = [
           ],
           [
             'Memantau kesalahan produksi',
-            'Perkakas baris perintah layanannya',
+            'Tool command line layanannya',
             'Kamu ingin agent menelusuri sendiri tanpa perintah manual',
           ],
         ],
         'Kolom tengah hampir selalu lebih hemat konteks dan lebih sedikit yang harus dipercaya.',
       ),
       p(
-        'Alasan kolom tengah lebih hemat konteks layak dijelaskan. Perkakas baris perintah mengeluarkan teks yang sudah diringkas untuk dibaca manusia, sedangkan sambungan yang mengembalikan data mentah bisa mengisi context window dengan bidang yang tidak kamu butuhkan. Ini pertimbangan yang sama dengan menyaring keluaran perintah dari sub-bab 3.2.',
+        'Alasan kolom tengah lebih hemat konteks layak dijelaskan. Tool command line mengeluarkan teks yang sudah diringkas untuk dibaca manusia, sedangkan sambungan yang mengembalikan data mentah bisa mengisi context window dengan bidang yang tidak kamu butuhkan. Ini pertimbangan yang sama dengan menyaring keluaran perintah dari sub-bab 3.2.',
       ),
 
       h2('Pertimbangan keamanan yang tidak boleh dilewati'),
@@ -2040,7 +2040,7 @@ export const lessons: LessonDraft[] = [
       ul(
         'MCP adalah standar terbuka yang membuat satu sambungan bisa dipakai banyak agent.',
         'Alasannya sama dengan alasan format instruksi lintas alat, yaitu menghindari pekerjaan yang diulang.',
-        'Coba dulu perkakas baris perintah, karena ia lebih hemat konteks dan lebih sedikit yang harus dipercaya.',
+        'Coba dulu tool command line, karena ia lebih hemat konteks dan lebih sedikit yang harus dipercaya.',
         'Risikonya bukan hal baru, melainkan aturan lama pada bentuk baru.',
         'Isi isu dan komentar adalah masukan dari luar, jadi nyatakan statusnya di dalam prompt.',
         'Sambungan mengubah bentuk prompt dari menempelkan bahan menjadi menunjuk sumbernya.',
@@ -2266,7 +2266,7 @@ export const lessons: LessonDraft[] = [
           label: 'Connect MCP servers',
           href: 'https://code.claude.com/docs/en/mcp',
           source: 'Anthropic',
-          note: 'Cara menambahkan server di Claude Code, dan anjuran memakai perkakas baris perintah lebih dulu.',
+          note: 'Cara menambahkan server di Claude Code, dan anjuran memakai tool command line lebih dulu.',
         },
       ),
     ],
@@ -2354,7 +2354,7 @@ export const lessons: LessonDraft[] = [
           [
             'Titik masuk dari tempat kerja',
             'Integrasi ke CI, tinjauan pull request, dan obrolan tim',
-            'Integrasi ke pull request, pelacak isu, dan obrolan tim',
+            'Integrasi ke pull request, issue tracker, dan obrolan tim',
           ],
         ],
         'Perbedaan yang paling terasa sehari-hari ada di baris pertama, keempat, dan keenam.',

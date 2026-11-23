@@ -65,7 +65,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'tree shaking',
           meaning:
-            'Pembuangan kode yang tidak pernah dipakai saat build. Hanya bekerja bila impornya statis dan pustakanya menyediakan bentuk modul yang bisa dianalisis, jadi mengimpor satu fungsi dari pustaka yang tidak mendukungnya tetap menyeret seluruh isinya.',
+            'Pembuangan kode yang tidak pernah dipakai saat build. Hanya bekerja bila impornya statis dan library-nya menyediakan bentuk modul yang bisa dianalisis, jadi mengimpor satu fungsi dari library yang tidak mendukungnya tetap menyeret seluruh isinya.',
         },
       ),
 
@@ -147,7 +147,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Analyzer dipasang sebagai **pembungkus** konfigurasi, bukan sebagai perintah terpisah: `withBundleAnalyzer({...})(konfigurasiAsli)`. Bentuk fungsi-mengembalikan-fungsi itu yang membuat konfigurasi Next.js aslimu (`reactStrictMode`, `poweredByHeader`) tetap utuh — analyzer hanya menyisipkan langkah tambahan ke dalam proses build.',
+        'Analyzer dipasang sebagai **wrapper** konfigurasi, bukan sebagai perintah terpisah: `withBundleAnalyzer({...})(konfigurasiAsli)`. Bentuk fungsi-mengembalikan-fungsi itu yang membuat konfigurasi Next.js aslimu (`reactStrictMode`, `poweredByHeader`) tetap utuh — analyzer hanya menyisipkan langkah tambahan ke dalam proses build.',
       ),
       p(
         "`enabled: process.env.ANALYZE === 'true'` adalah sakelarnya, dan itulah alasan perintahnya ditulis `ANALYZE=true npm run build`. Tanpa variabel itu, build berjalan normal tanpa beban tambahan; dengan variabel itu, Next.js membuka laporan HTML interaktif yang menampilkan tiap modul sebagai kotak seluas ukurannya. Kotak besar yang tidak kamu kenali adalah tempat mencari terlebih dahulu.",
@@ -308,8 +308,8 @@ export const lessons: LessonDraft[] = [
         `
         Yang perlu dicari di peta bundel, berurutan:
 
-          1. pustaka yang ikut UTUH padahal dipakai satu fungsinya
-          2. pustaka yang ada DUA versi berbeda sekaligus
+          1. library yang ikut UTUH padahal dipakai satu fungsinya
+          2. library yang ada DUA versi berbeda sekaligus
           3. data statis besar yang di-import langsung
           4. file lokal dan zona waktu yang ikut semuanya
           5. ikon yang di-import satu per satu dari paket besar
@@ -422,9 +422,9 @@ export const lessons: LessonDraft[] = [
             'Diukur, 487,8 KB menjadi 56,1 KB setelah kompresi. Yang menentukan adalah JavaScript',
           ],
           [
-            'Mengimpor pustaka secara utuh untuk satu fungsi',
+            'Mengimpor library secara utuh untuk satu fungsi',
             'Toh yang dipakai cuma satu',
-            'Seluruh pustakanya ikut bila tidak bisa di-tree-shake. Tidak ada peringatan apa pun',
+            'Seluruh library-nya ikut bila tidak bisa di-tree-shake. Tidak ada peringatan apa pun',
           ],
           [
             'Menganggap data yang dipakai merender ikut ke klien',
@@ -623,7 +623,7 @@ export const lessons: LessonDraft[] = [
 
       h2('Kapan Vercel bukan pilihan terbaik'),
       ul(
-        'Butuh proses yang hidup terus — WebSocket, pekerja antrean.',
+        'Butuh proses yang hidup terus — WebSocket, queue worker.',
         'Butuh file system yang bisa ditulis.',
         'Trafik sangat tinggi dengan anggaran terbatas.',
         'Ada kewajiban menyimpan data di wilayah tertentu.',
@@ -1992,7 +1992,7 @@ export const lessons: LessonDraft[] = [
           NET::ERR_CERT_COMMON_NAME_INVALID   nama tidak cocok
           NET::ERR_CERT_AUTHORITY_INVALID     CA tidak dipercaya
           DNS_PROBE_FINISHED_NXDOMAIN         namanya tidak ada
-          ERR_TOO_MANY_REDIRECTS              perulangan pengalihan
+          ERR_TOO_MANY_REDIRECTS              redirect loop
 
         Yang terakhir sering muncul saat memasang domain di belakang
         proxy: proxy mengalihkan http ke https, aplikasi mengira
@@ -2208,7 +2208,7 @@ export const lessons: LessonDraft[] = [
         'Tiga baris di potongan pertama adalah pengaturan **setingkat rute**, dan ketiganya saling meniadakan sehingga hanya satu yang boleh dipakai per file. `force-static` membangun halaman sekali saat build lalu tidak pernah lagi, `revalidate = 3600` membangunnya ulang di latar belakang paling cepat sejam sekali sebagai ISR, sedangkan `force-dynamic` melewati cache sepenuhnya dan merender di setiap permintaan.',
       ),
       p(
-        "Potongan kedua bekerja **setingkat pemanggilan**, yang lebih halus dan biasanya itulah yang kamu butuhkan. `next: { revalidate: 60 }` menetapkan umur cache untuk satu permintaan data saja, `next: { tags: ['artikel'] }` memberinya label sehingga bisa dibuang berdasarkan peristiwa alih-alih waktu, sedangkan `cache: 'no-store'` mematikan cache untuk data yang harus selalu segar, misalnya saldo atau notifikasi.",
+        "Potongan kedua bekerja **setingkat pemanggilan**, yang lebih halus dan biasanya itulah yang kamu butuhkan. `next: { revalidate: 60 }` menetapkan umur cache untuk satu permintaan data saja, `next: { tags: ['artikel'] }` memberinya label sehingga bisa dibuang berdasarkan event alih-alih waktu, sedangkan `cache: 'no-store'` mematikan cache untuk data yang harus selalu segar, misalnya saldo atau notifikasi.",
       ),
       p(
         'Perbedaan `revalidate` dan `tags` layak dipahami sejak awal karena keduanya menjawab pertanyaan berbeda. `revalidate` cocok untuk data yang berubah tak terduga tetapi boleh terlambat sedikit — kamu memilih seberapa basi yang bisa diterima. `tags` cocok saat kamu **tahu persis kapan** datanya berubah, karena kamu sendiri yang mengubahnya; pemakaiannya ada di potongan berikutnya.',
@@ -2421,7 +2421,7 @@ export const lessons: LessonDraft[] = [
         // Berbasis waktu: sederhana, dan selalu ada jendela basi.
         export const revalidate = 3600;      // detik
 
-        // Berbasis peristiwa: tepat sasaran, berlaku segera.
+        // Berbasis event: tepat sasaran, berlaku segera.
         import { revalidatePath, revalidateTag } from 'next/cache';
 
         export async function simpanArtikel(data: FormData) {
@@ -2551,7 +2551,7 @@ export const lessons: LessonDraft[] = [
           [
             'Memakai `revalidate` sangat kecil untuk semua halaman',
             'Biar selalu segar',
-            'Itu menghapus manfaat cache dan memindahkan bebannya ke server. Pakai pembatalan berbasis peristiwa',
+            'Itu menghapus manfaat cache dan memindahkan bebannya ke server. Pakai pembatalan berbasis event',
           ],
           [
             'Menganggap cache bekerja tanpa memeriksanya',

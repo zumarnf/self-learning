@@ -201,7 +201,7 @@ const blokPenyusun = defineChapter({
     ),
     q(
       'sd2-q4',
-      'Kelompok cache berisi tiga simpul memakai `hash(kunci) % 3`. Satu simpul ditambahkan sehingga menjadi empat. Berapa bagian kunci yang berpindah tempat?',
+      'Kelompok cache berisi tiga node memakai `hash(kunci) % 3`. Satu node ditambahkan sehingga menjadi empat. Berapa bagian kunci yang berpindah tempat?',
       [
         'Sekitar seperempat',
         'Sekitar sepertiga',
@@ -209,7 +209,7 @@ const blokPenyusun = defineChapter({
         'Tidak ada, karena hash-nya tetap sama',
       ],
       2,
-      'Pembagian modulo membuat hampir semua kunci berpindah begitu pembaginya berubah, yaitu sekitar N per N tambah satu bagian. Untuk kelompok cache itu berarti tiga perempat isinya menjadi miss sekaligus, sehingga menambah simpul saat sibuk justru menjatuhkan sistem. Consistent hashing menurunkannya menjadi sekitar seperempat.',
+      'Pembagian modulo membuat hampir semua kunci berpindah begitu pembaginya berubah, yaitu sekitar N per N tambah satu bagian. Untuk kelompok cache itu berarti tiga perempat isinya menjadi miss sekaligus, sehingga menambah node saat sibuk justru menjatuhkan sistem. Consistent hashing menurunkannya menjadi sekitar seperempat.',
     ),
   ],
   practice: {

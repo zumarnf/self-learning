@@ -1684,7 +1684,7 @@ export const lessons: LessonDraft[] = [
         'Alamat `/api/buku` jelas ada, karena `GET` ke alamat yang sama berhasil. Yang tidak didukung hanya metodenya. RFC 9110 punya kode khusus untuk itu, yaitu 405 Method Not Allowed, lengkap dengan kewajiban mengirim header `Allow` yang menyebut metode yang didukung. Kedai Buku membalas 404, seolah-olah alamatnya tidak ada. Penyimpangan kedua ada di balasan 401 untuk permintaan tanpa login. RFC 9110 mewajibkan balasan 401 membawa header `WWW-Authenticate`, dan header itu tidak ada di balasan Kedai Buku.',
       ),
       p(
-        'Keduanya tidak melanggar requirement Kedai Buku dan tidak merugikan pembeli, sehingga dicatat sebagai temuan berprioritas rendah. Menyebutkannya tetap berguna, karena alat dan pustaka lain kadang bergantung pada perilaku yang ditetapkan RFC.',
+        'Keduanya tidak melanggar requirement Kedai Buku dan tidak merugikan pembeli, sehingga dicatat sebagai temuan berprioritas rendah. Menyebutkannya tetap berguna, karena alat dan library lain kadang bergantung pada perilaku yang ditetapkan RFC.',
       ),
       table(
         ['Pesan', 'Penyebab sebenarnya', 'Perbaikannya'],
@@ -2220,7 +2220,7 @@ export const lessons: LessonDraft[] = [
         'Satu kotak masuk punya dua akun. Kata `AS` memberi nama baru pada kolom hasil supaya lebih mudah dibaca. `HAVING COUNT(*) > 1` membuang kelompok yang hanya berisi satu akun, sehingga yang tersisa hanya yang bermasalah.',
       ),
 
-      h2('Query pemeriksa kesehatan data'),
+      h2('Query health check data'),
       p(
         'Kumpulan query yang mencari data mustahil bisa disimpan lalu dijalankan setelah setiap sesi uji. Berikut daftar untuk Kedai Buku. Setiap baris yang dihasilkan query-query ini adalah petunjuk sebuah bug.',
       ),
@@ -2280,14 +2280,14 @@ export const lessons: LessonDraft[] = [
         'Balasan server bisa keliru atau menyembunyikan akibat sampingan. Database mencatat apa yang benar-benar terjadi.',
         '`SELECT`, `WHERE`, dan `ORDER BY` cukup untuk sebagian besar pemeriksaan tester.',
         '`JOIN` menyambungkan tabel, `GROUP BY` dengan `HAVING` menemukan data ganda.',
-        'Query pemeriksa kesehatan data mencari data yang mustahil, dan bisa dijalankan setelah setiap sesi uji.',
+        'Query health check data mencari data yang mustahil, dan bisa dijalankan setelah setiap sesi uji.',
         'SQL bisa menjadi test oracle dengan menghitung ulang aturan requirement langsung dari data.',
         'Tester membuka database dalam mode baca saja supaya tidak merusak data uji.',
       ),
 
       h2('Studi kasus di project nyata'),
       p(
-        'Setelah satu sesi uji panjang, Rina menjalankan kelima query pemeriksa kesehatan data ditambah query oracle ongkir. Seluruhnya selesai dalam kurang dari satu menit.',
+        'Setelah satu sesi uji panjang, Rina menjalankan kelima query health check data ditambah query oracle ongkir. Seluruhnya selesai dalam kurang dari satu menit.',
       ),
       table(
         ['Pemeriksaan', 'Hasil', 'Bug yang ditandai'],
@@ -2403,7 +2403,7 @@ export const lessons: LessonDraft[] = [
       callout(
         'tip',
         'Simpan query pemeriksa sebagai file',
-        'Tulis query pemeriksa kesehatan data di satu file teks dan jalankan semuanya setelah setiap sesi uji. Setiap kali menemukan bug baru yang meninggalkan bekas di database, tambahkan query untuk mendeteksinya. Lama-lama file itu menjadi jaring pengaman yang menangkap bug sebelum pembeli melihatnya.',
+        'Tulis query health check data di satu file teks dan jalankan semuanya setelah setiap sesi uji. Setiap kali menemukan bug baru yang meninggalkan bekas di database, tambahkan query untuk mendeteksinya. Lama-lama file itu menjadi jaring pengaman yang menangkap bug sebelum pembeli melihatnya.',
       ),
 
       references(
@@ -2924,7 +2924,7 @@ export const lessons: LessonDraft[] = [
         'Happy path diuji lebih dulu, dengan expected result dihitung sebelum menjalankan',
         'Setiap hasil penting diperiksa juga di database',
         'Batas aturan yang berisiko diuji langsung lewat API',
-        'Query pemeriksa kesehatan data dijalankan sebelum sesi ditutup',
+        'Query health check data dijalankan sebelum sesi ditutup',
         'Temuan, pertanyaan, dan bagian yang belum dijelajahi dicatat',
       ),
 
@@ -2934,7 +2934,7 @@ export const lessons: LessonDraft[] = [
         'Happy path diuji lebih dulu lewat halaman, sambil memperhatikan Console.',
         'Setiap hasil penting dibuktikan dua kali, di layar dan di database.',
         'Batas aturan yang berisiko lebih tajam diuji langsung lewat API.',
-        'Query pemeriksa kesehatan data menutup sesi dan menangkap bekas bug dari seluruh sesi.',
+        'Query health check data menutup sesi dan menangkap bekas bug dari seluruh sesi.',
         'Hasil sesi disampaikan dalam bahasa akibatnya bagi pengguna dan pemilik aplikasi.',
       ),
 

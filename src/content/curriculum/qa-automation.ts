@@ -173,7 +173,7 @@ const playwrightPertama = defineChapter({
         'Meminta developer menghapus salah satu formulir',
       ],
       1,
-      'Kedua kolom sah, hanya ada di dua formulir. Mempersempit ke wadah yang dilihat pengguna, misalnya `section` berjudul Daftar akun, membuat locator menunjuk tepat satu kolom karena alasan yang jelas. `.first()` hanya membungkam error dan membuat test bergantung pada urutan formulir.',
+      'Kedua kolom sah, hanya ada di dua formulir. Mempersempit ke container yang dilihat pengguna, misalnya `section` berjudul Daftar akun, membuat locator menunjuk tepat satu kolom karena alasan yang jelas. `.first()` hanya membungkam error dan membuat test bergantung pada urutan formulir.',
     ),
     q(
       'qaa2-q2',

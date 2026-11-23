@@ -975,7 +975,7 @@ export const lessons: LessonDraft[] = [
         'Kolom kanan menjawab tiga hal yang **tidak terlihat di diff**. Paragraf pertama menyebut **sebabnya**: apa yang rusak dan bagaimana ditemukan. Paragraf kedua menyebut **alasan pilihannya** — batas ditegakkan di skema, bukan di controller, supaya berlaku untuk semua endpoint. Itu keputusan yang enam bulan lagi akan dipertanyakan orang lain, dan pesan inilah yang menjawabnya.',
       ),
       p(
-        'Perhatikan struktur tiga bagiannya: baris pertama ringkas, baris kosong, lalu penjelasan. Baris kosong itu bukan kosmetik — git memperlakukan baris pertama sebagai **judul** dan sisanya sebagai body, dan banyak perkakas hanya menampilkan judulnya. Menulis paragraf panjang tanpa baris kosong membuat seluruhnya menjadi satu judul raksasa yang terpotong di mana-mana.',
+        'Perhatikan struktur tiga bagiannya: baris pertama ringkas, baris kosong, lalu penjelasan. Baris kosong itu bukan kosmetik — git memperlakukan baris pertama sebagai **judul** dan sisanya sebagai body, dan banyak tool hanya menampilkan judulnya. Menulis paragraf panjang tanpa baris kosong membuat seluruhnya menjadi satu judul raksasa yang terpotong di mana-mana.',
       ),
 
       h2('Conventional Commits'),
@@ -990,7 +990,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Conventional Commits menambahkan **awalan bertipe** pada judul, dan nilainya bukan kerapian melainkan bahwa ia **bisa dibaca mesin**. Dari awalan itu, perkakas bisa menghasilkan changelog otomatis dan menentukan kenaikan versi semver — `fix` menaikkan patch, `feat` menaikkan minor, dan catatan kaki `BREAKING CHANGE` menaikkan mayor. Itu yang dibahas di sub-bab terakhir bab ini.',
+        'Conventional Commits menambahkan **awalan bertipe** pada judul, dan nilainya bukan kerapian melainkan bahwa ia **bisa dibaca mesin**. Dari awalan itu, tool bisa menghasilkan changelog otomatis dan menentukan kenaikan versi semver — `fix` menaikkan patch, `feat` menaikkan minor, dan catatan kaki `BREAKING CHANGE` menaikkan mayor. Itu yang dibahas di sub-bab terakhir bab ini.',
       ),
       p(
         'Bagian `(<cakupan>)` bersifat opsional tetapi sangat menolong saat repo-mu punya beberapa area. `fix(api)` dan `fix(ui)` langsung memberi tahu pembaca bagian mana yang tersentuh, tanpa perlu membuka diff-nya. Dan `<isi>` diberi keterangan **kenapa, bukan apa** — mengulang kembali aturan dari bagian sebelumnya, di tempat yang paling mudah dilupakan.',
@@ -1004,7 +1004,7 @@ export const lessons: LessonDraft[] = [
           ['`perf`', 'Perbaikan performa'],
           ['`test`', 'Menambah atau memperbaiki tes'],
           ['`docs`', 'Dokumentasi'],
-          ['`chore`', 'Perkakas, dependency, konfigurasi'],
+          ['`chore`', 'Tool, dependency, konfigurasi'],
           ['`ci`', 'Pipeline'],
         ],
       ),
@@ -1744,7 +1744,7 @@ export const lessons: LessonDraft[] = [
           label: 'Workflow syntax for GitHub Actions',
           href: 'https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax',
           source: 'GitHub Docs',
-          note: 'Cara pemeriksaan otomatis dipicu oleh peristiwa pull request',
+          note: 'Cara pemeriksaan otomatis dipicu oleh event pull request',
         },
       ),
     ],
@@ -2157,7 +2157,7 @@ export const lessons: LessonDraft[] = [
         ],
       ),
       p(
-        'Nilai sesungguhnya dari seluruh disiplin ini baru terasa dari sisi sebaliknya. Ketika kamu yang menjadi pemakai sebuah pustaka dan harus memutuskan apakah aman menaikkan versinya, satu-satunya yang kamu punya adalah nomor versi dan changelog yang ditulis orang lain. Menulis keduanya dengan benar adalah hal yang kamu harap dilakukan setiap orang yang kodenya kamu pakai.',
+        'Nilai sesungguhnya dari seluruh disiplin ini baru terasa dari sisi sebaliknya. Ketika kamu yang menjadi pemakai sebuah library dan harus memutuskan apakah aman menaikkan versinya, satu-satunya yang kamu punya adalah nomor versi dan changelog yang ditulis orang lain. Menulis keduanya dengan benar adalah hal yang kamu harap dilakukan setiap orang yang kodenya kamu pakai.',
       ),
       references(
         {

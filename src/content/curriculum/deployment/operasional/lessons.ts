@@ -135,7 +135,7 @@ export const lessons: LessonDraft[] = [
       h2('Alert yang tidak melelahkan'),
       ol(
         'Beri ambang yang masuk akal — satu error `5xx` itu normal.',
-        'Kelompokkan peristiwa serupa, jangan satu alert per kejadian.',
+        'Kelompokkan event serupa, jangan satu alert per kejadian.',
         'Setiap alert harus punya tindakan yang jelas; kalau tidak ada, jangan buat alertnya.',
         'Bedakan mana yang membangunkan orang dan mana yang cukup dibaca besok pagi.',
         'Tinjau berkala dan matikan yang selalu palsu.',
@@ -234,7 +234,7 @@ export const lessons: LessonDraft[] = [
           [
             'Job antrean tertunda',
             'antrean tumbuh 30 menit berturut-turut',
-            'Pekerjanya mati atau terlalu lambat',
+            'Worker-nya mati atau terlalu lambat',
           ],
         ],
       ),
@@ -440,12 +440,12 @@ export const lessons: LessonDraft[] = [
         {
           term: 'window error event',
           meaning:
-            'Peristiwa di browser yang menyala saat ada error JavaScript yang tidak tertangkap, dipakai untuk melaporkan error sisi klien. Pasangannya untuk promise adalah peristiwa `unhandledrejection`.',
+            'Event di browser yang menyala saat ada error JavaScript yang tidak tertangkap, dipakai untuk melaporkan error sisi klien. Pasangannya untuk promise adalah event `unhandledrejection`.',
         },
         {
           term: 'breadcrumb',
           meaning:
-            'Jejak peristiwa kecil sebelum error terjadi, misalnya halaman yang dibuka dan tombol yang ditekan. Yang membuatnya berharga, ia menjawab pertanyaan "apa yang dilakukan pengguna sampai ini terjadi" yang tidak terjawab stack trace.',
+            'Jejak event kecil sebelum error terjadi, misalnya halaman yang dibuka dan tombol yang ditekan. Yang membuatnya berharga, ia menjawab pertanyaan "apa yang dilakukan pengguna sampai ini terjadi" yang tidak terjawab stack trace.',
         },
         {
           term: 'grouping atau fingerprinting',
@@ -657,7 +657,7 @@ export const lessons: LessonDraft[] = [
         });
 
         // Dan sertakan sebab aslinya. Tanpa cause, jejak yang
-        // sebenarnya hilang dan yang tersisa hanya pesan pembungkusnya.
+        // sebenarnya hilang dan yang tersisa hanya pesan wrapper-nya.
         `,
       ),
       p(
@@ -729,7 +729,7 @@ export const lessons: LessonDraft[] = [
 
            emitter.on('data', () => { throw new Error('x'); });
 
-           Lemparan di dalam penangan tidak tertangkap try/catch di
+           Lemparan di dalam handler tidak tertangkap try/catch di
            sekitarnya. Ia naik sebagai uncaughtException.
 
         3. Error di komponen klien
@@ -774,14 +774,14 @@ export const lessons: LessonDraft[] = [
         `
         DAN SATU LAGI yang khas pada aplikasi dengan banyak pengguna:
 
-          Peristiwa error dikirim tanpa pembatasan.
+          Event error dikirim tanpa pembatasan.
 
           Satu bug pada halaman yang ramai menghasilkan puluhan ribu
           laporan identik dalam hitungan menit, menghabiskan kuota
           langganan, dan menutupi error lain yang lebih penting.
 
           Yang menutupnya: pengambilan sampel untuk error bervolume
-          tinggi, dan pembatasan laju di sisi klien.
+          tinggi, dan rate limiting di sisi klien.
         `,
       ),
 
@@ -832,13 +832,13 @@ export const lessons: LessonDraft[] = [
           label: 'Window: error event',
           href: 'https://developer.mozilla.org/en-US/docs/Web/API/Window/error_event',
           source: 'MDN',
-          note: 'Peristiwa yang dipakai menangkap error tak tertangkap di browser',
+          note: 'Event yang dipakai menangkap error tak tertangkap di browser',
         },
         {
           label: 'Window: unhandledrejection event',
           href: 'https://developer.mozilla.org/en-US/docs/Web/API/Window/unhandledrejection_event',
           source: 'MDN',
-          note: 'Pasangannya untuk promise yang ditolak tanpa penangan',
+          note: 'Pasangannya untuk promise yang ditolak tanpa handler',
         },
         {
           label: 'process: uncaughtException',
@@ -901,7 +901,7 @@ export const lessons: LessonDraft[] = [
         {
           term: 'sampling',
           meaning:
-            'Menyimpan sebagian saja dari peristiwa yang sangat sering terjadi, untuk menekan biaya dan kebisingan. Perlu hati-hati pada error, sebab kejadian yang jarang justru yang paling ingin kamu lihat utuh.',
+            'Menyimpan sebagian saja dari event yang sangat sering terjadi, untuk menekan biaya dan kebisingan. Perlu hati-hati pada error, sebab kejadian yang jarang justru yang paling ingin kamu lihat utuh.',
         },
       ),
 
@@ -1081,13 +1081,13 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Lima kueri ini adalah alasan seluruh disiplin di sub-bab ini sepadan. Baris pertama memakai `reqId` dari bagian correlation ID — satu nilai, dan seluruh perjalanan permintaan itu muncul lintas layanan. Baris kedua memakai `level >= 50`, yang hanya mungkin karena level dicatat sebagai **angka**; dengan teks bebas, "error" dan "ERROR" sudah menjadi dua hal berbeda.',
+        'Lima query ini adalah alasan seluruh disiplin di sub-bab ini sepadan. Baris pertama memakai `reqId` dari bagian correlation ID — satu nilai, dan seluruh perjalanan permintaan itu muncul lintas layanan. Baris kedua memakai `level >= 50`, yang hanya mungkin karena level dicatat sebagai **angka**; dengan teks bebas, "error" dan "ERROR" sudah menjadi dua hal berbeda.',
       ),
       p(
         'Dua baris terakhir menunjukkan pemakaian yang berbeda sifatnya. `peristiwa = "otorisasi_ditolak"` mencari **pola serangan** — lonjakan penolakan otorisasi dari satu akun berarti seseorang sedang mencoba menyentuh data yang bukan miliknya, dan itu layak diberi alert, bukan sekadar dicari sesekali. `durasiMs > 5000` menemukan permintaan lambat tanpa menunggu ada yang mengeluh.',
       ),
       p(
-        'Perhatikan setiap kueri di atas menyaring berdasarkan **field**, bukan mencari teks. Itu yang membedakan log yang bisa dioperasikan dari arsip yang hanya bisa dibaca — dan itu ditentukan sejak baris `log.info` ditulis, bukan saat kamu membutuhkannya.',
+        'Perhatikan setiap query di atas menyaring berdasarkan **field**, bukan mencari teks. Itu yang membedakan log yang bisa dioperasikan dari arsip yang hanya bisa dibaca — dan itu ditentukan sejak baris `log.info` ditulis, bukan saat kamu membutuhkannya.',
       ),
       h2('Studi kasus di project nyata'),
       p(
@@ -1574,7 +1574,7 @@ export const lessons: LessonDraft[] = [
           [
             'INP',
             'Seberapa cepat halaman menanggapi interaksi',
-            'JavaScript yang memblokir utas utama',
+            'JavaScript yang memblokir main thread',
           ],
           [
             'CLS',
@@ -1656,7 +1656,7 @@ export const lessons: LessonDraft[] = [
         <img src={url} width={600} height={300} />     // baik
         <div style={{ aspectRatio: '16/9' }}>...</div> // baik
 
-        // MERUSAK INP: pekerjaan berat di utas utama saat interaksi.
+        // MERUSAK INP: pekerjaan berat di main thread saat interaksi.
         onChange={(e) => {
           const hasil = saring(daftar100Ribu, e.target.value);  // memblokir
           setHasil(hasil);
@@ -1689,7 +1689,7 @@ export const lessons: LessonDraft[] = [
         `
         Skrip analitik pihak ketiga:
           - menambah permintaan jaringan
-          - menjalankan JavaScript di utas utama
+          - menjalankan JavaScript di main thread
           - kadang memblokir render bila dimuat di bagian kepala
             tanpa atribut async atau defer
 
@@ -1938,7 +1938,7 @@ export const lessons: LessonDraft[] = [
         'Rantai pipa di baris kedua membalik persis urutan skrip cadangan tadi: `aws s3 cp … -` mengalirkan file ke keluaran standar (tanda `-` di ujung), lalu `gpg --decrypt | gunzip | psql` mendekripsi, membuka kompresi, dan memulihkannya. Karena semuanya lewat pipa, tidak ada salinan dump yang tertinggal di disk mesin tempat kamu mengujinya.',
       ),
       p(
-        'Dua kueri verifikasi menanyakan hal yang berbeda dan keduanya perlu. `count(*) FROM pengguna` menjawab "apakah datanya lengkap" — bandingkan dengan jumlah di produksi. `max(dibuat_pada) FROM artikel` menjawab "apakah datanya **baru**": nilai yang tertinggal tiga minggu berarti cadangan otomatismu sebenarnya sudah lama berhenti berjalan, kegagalan yang tidak terlihat dari jumlah baris saja.',
+        'Dua query verifikasi menanyakan hal yang berbeda dan keduanya perlu. `count(*) FROM pengguna` menjawab "apakah datanya lengkap" — bandingkan dengan jumlah di produksi. `max(dibuat_pada) FROM artikel` menjawab "apakah datanya **baru**": nilai yang tertinggal tiga minggu berarti cadangan otomatismu sebenarnya sudah lama berhenti berjalan, kegagalan yang tidak terlihat dari jumlah baris saja.',
       ),
       p(
         'Perhatikan seluruh pengujian dilakukan di database `uji_pulih` yang dibuat khusus lalu dihapus dengan `dropdb`. Memulihkan cadangan ke database yang sedang dipakai adalah cara mengubah latihan menjadi insiden — dan `dropdb` di akhir menjaga agar salinan data produksi tidak tertinggal di mesin pengujian.',
@@ -2377,7 +2377,7 @@ export const lessons: LessonDraft[] = [
         'Empat langkah ini menaik dari yang paling mudah ke yang paling sering dilewati. Langkah 1 membuktikan aplikasinya hidup, dan hanya itu — pipeline yang hijau tidak membuktikan apa pun tentang aplikasi yang berjalan. Langkah 2 yang sebenarnya menjawab "apakah deploy ini berhasil": **perilaku yang baru kamu ubah** harus dicoba, karena halaman depan yang terbuka normal juga terjadi pada deploy yang gagal separuh.',
       ),
       p(
-        'Langkah 3 menekankan kata **dibandingkan**. "Kelihatannya normal" tidak berarti apa-apa tanpa angka sebelum deploy sebagai pembanding: tingkat error 5xx yang naik dari 0,1% ke 0,8% masih terlihat kecil di layar, tetapi itu delapan kali lipat. Panjang antrean job masuk daftar karena ia satu-satunya yang menunjukkan pekerja antrean berhenti bekerja — gejalanya tidak muncul di metrik HTTP mana pun.',
+        'Langkah 3 menekankan kata **dibandingkan**. "Kelihatannya normal" tidak berarti apa-apa tanpa angka sebelum deploy sebagai pembanding: tingkat error 5xx yang naik dari 0,1% ke 0,8% masih terlihat kecil di layar, tetapi itu delapan kali lipat. Panjang antrean job masuk daftar karena ia satu-satunya yang menunjukkan queue worker berhenti bekerja — gejalanya tidak muncul di metrik HTTP mana pun.',
       ),
       p(
         'Langkah 4 mencari **jenis** error baru, bukan jumlahnya. Aplikasi yang sehat pun selalu punya error di lognya; yang menandakan masalah adalah pesan yang belum pernah ada sebelum deploy ini. Daftar berikut menerjemahkan keempat langkah tersebut menjadi enam pemeriksaan konkret.',
@@ -2386,13 +2386,13 @@ export const lessons: LessonDraft[] = [
         'Health check hijau, dari **luar** infrastruktur.',
         'Alur kritis diuji manual sekali — masuk, muat, simpan.',
         'Metrik dibandingkan dengan baseline sebelum deploy.',
-        'Pekerja antrean sudah dimulai ulang dan memproses job.',
+        'Queue worker sudah dimulai ulang dan memproses job.',
         'Tugas terjadwal masih berjalan.',
         'Tidak ada lonjakan di error tracker.',
       ),
       callout(
         'danger',
-        'Pekerja antrean yang lupa di-restart adalah kegagalan pasca-deploy paling umum',
+        'Queue worker yang lupa di-restart adalah kegagalan pasca-deploy paling umum',
         'Ia memuat kode **sekali** saat dijalankan. Setelah deploy, ia masih menjalankan kode lama — sehingga perbaikan yang sudah di-deploy tetap gagal dengan cara yang persis sama. Gejalanya sangat membingungkan karena kodenya jelas sudah benar.',
       ),
 
@@ -2438,7 +2438,7 @@ export const lessons: LessonDraft[] = [
         'Setelah deploy: health check hijau dari luar infrastruktur',
         'Setelah deploy: alur kritis diuji manual sekali',
         'Setelah deploy: metrik dibandingkan dengan baseline, bukan dilihat sekilas',
-        'Setelah deploy: pekerja antrean dimulai ulang dan memproses job',
+        'Setelah deploy: queue worker dimulai ulang dan memproses job',
         'Apa pun yang gagal atau dilewati dilaporkan eksplisit',
       ),
       h2('Studi kasus di project nyata'),
@@ -2495,7 +2495,7 @@ export const lessons: LessonDraft[] = [
         `,
       ),
       p(
-        'Ada satu detail pada hasil itu yang mengajarkan cara membacanya. Butir pembatasan laju menerima `404`, bukan `429`, dan itu **bukan** karena pembatasannya bekerja. Servernya memang tidak punya pembatasan sama sekali, dan `404` yang muncul justru kebocoran enumerasi dari butir lain yang menampakkan dirinya lagi. Kolom `dapat=` yang menjelaskan, bukan jumlah temuannya.',
+        'Ada satu detail pada hasil itu yang mengajarkan cara membacanya. Butir rate limiting menerima `404`, bukan `429`, dan itu **bukan** karena pembatasannya bekerja. Servernya memang tidak punya pembatasan sama sekali, dan `404` yang muncul justru kebocoran enumerasi dari butir lain yang menampakkan dirinya lagi. Kolom `dapat=` yang menjelaskan, bukan jumlah temuannya.',
       ),
 
       h2('Saat error-nya muncul'),
@@ -2554,7 +2554,7 @@ export const lessons: LessonDraft[] = [
            Bukan "terlihat wajar". Bandingkan dengan angka patokan.
 
         4. Job latar memakai kode baru
-           Pada Laravel: queue:restart. Tanpa itu, pekerja tetap
+           Pada Laravel: queue:restart. Tanpa itu, worker tetap
            menjalankan kode lama berjam-jam.
 
         5. Tidak ada KELAS error baru di log

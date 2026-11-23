@@ -18,6 +18,16 @@ import type { CodeLang } from '@/lib/content/types';
  * LibreOffice Calc 25.8.7 and 24.2.7 (kasus/buat-cs.py, keluaran/cs-*), and every shortcut and menu
  * row is copied from a lesson table that was already checked against the official documentation.
  *
+ * The four Data Science sheets follow plans/jalur-data-science/: every Python row was run in a real
+ * Jupyter kernel (kasus/cs-data.py, kasus/cs-analisis.py and kasus/cs-ml.py, outputs under keluaran/), and the venv,
+ * pip, and JupyterLab rows are copied from lessons that were checked against the commands and
+ * JupyterLab's own shortcut schema.
+ *
+ * The two Python sheets follow plans/jalur-python/: every row was run with Python 3.14.10 by
+ * kasus/cs-python.py (output in keluaran/cs-python.txt), statements inside a small program that
+ * shows what the note claims. The one Windows row, `py -V:3.14`, is copied from Python Dasar 1.2,
+ * which follows the official install manager documentation, because this machine cannot run it.
+ *
  * Kept as one file on purpose: architecture-design/fondasi cites `src/content/cheatsheets.ts` as
  * part of this repository's own dependency graph, and `glossary.ts` sets the same precedent.
  */
@@ -31,6 +41,8 @@ export const CHEATSHEET_GROUPS = [
   'Arsitektur & AI',
   'Testing & QA',
   'Spreadsheet',
+  'Data Science',
+  'Python',
 ] as const;
 
 export type CheatsheetGroup = (typeof CHEATSHEET_GROUPS)[number];
@@ -217,7 +229,7 @@ export const cheatsheets: Cheatsheet[] = [
     title: 'DOM & Event',
     group: 'Frontend',
     summary:
-      'Memilih, mengubah, dan mendengarkan elemen halaman tanpa framework. `el` berarti elemen, `e` objek event, dan `induk` elemen pembungkus.',
+      'Memilih, mengubah, dan mendengarkan elemen halaman tanpa framework. `el` berarti elemen, `e` objek event, dan `induk` elemen wrapper.',
     sections: [
       {
         title: 'Memilih elemen',
@@ -2924,6 +2936,1890 @@ export const cheatsheets: Cheatsheet[] = [
           },
           { code: 'File > Export As > Export as PDF', note: 'Ekspor ke PDF' },
           { code: 'Edit > Track Changes > Record', note: 'Rekam siapa mengubah apa' },
+        ],
+      },
+    ],
+  },
+  /* ================================================================ Data Science */
+  {
+    slug: 'python-lingkungan',
+    title: 'Python dan Lingkungan Kerja',
+    group: 'Data Science',
+    summary:
+      'Perintah venv dan JupyterLab, lalu sintaks Python yang paling sering dicari ulang di kategori Python untuk Data. Setiap baris Python dijalankan di Python 3.14.10, dan hasilnya ditulis apa adanya.',
+    sections: [
+      {
+        title: 'Virtual environment dan pip',
+        lang: 'bash',
+        rows: [
+          {
+            code: 'python3 -m venv .venv',
+            note: 'Buat venv di folder project. Di Windows `py -m venv .venv`',
+          },
+          {
+            code: 'source .venv/bin/activate',
+            note: 'Aktifkan di macOS dan Linux. Di Windows `.venv\\Scripts\\activate`',
+          },
+          {
+            code: 'pip install pandas==3.1.0 numpy==2.5.4 matplotlib==3.11.2 jupyterlab==4.6.5',
+            note: 'Pasang dengan versi terkunci, versi yang dipakai materi',
+          },
+          {
+            code: 'pip freeze > requirements.txt',
+            note: 'Simpan daftar versi untuk komputer lain',
+          },
+          {
+            code: 'pip install -r requirements.txt',
+            note: 'Pasang ulang dari daftar itu di venv baru',
+          },
+          { code: 'python -m pip --version', note: 'Menunjukkan folder tempat pip akan memasang' },
+          { code: 'deactivate', note: 'Matikan venv tanpa menutup terminal' },
+          {
+            code: 'jupyter lab',
+            note: 'Jalankan JupyterLab dari folder project. `Ctrl+C` mematikannya',
+          },
+        ],
+      },
+      {
+        title: 'JupyterLab',
+        lang: 'text',
+        rows: [
+          { code: 'Shift+Enter', note: 'Jalankan sel lalu pindah ke sel berikutnya' },
+          { code: 'Ctrl+Enter', note: 'Jalankan sel dan tetap di sel itu. Di Mac `Cmd+Enter`' },
+          { code: 'Alt+Enter', note: 'Jalankan sel lalu sisipkan sel baru di bawahnya' },
+          { code: 'Esc dan Enter', note: 'Keluar ke command mode, dan masuk lagi ke edit mode' },
+          { code: 'A dan B', note: 'Sisipkan sel di atas atau di bawah, di command mode' },
+          { code: 'M dan Y', note: 'Ubah sel menjadi Markdown atau kembali menjadi kode' },
+          { code: 'D D', note: 'Hapus sel. `Z` membatalkannya' },
+          { code: 'Tab dan Shift+Tab', note: 'Pelengkap nama, dan penjelasan singkat fungsi' },
+          {
+            code: 'Kernel, Restart Kernel and Run All Cells',
+            note: 'Jalankan ulang dari kosong sebelum hasil dipercaya atau dibagikan',
+          },
+          {
+            code: 'Kernel, Restart Kernel and Clear Outputs of All Cells',
+            note: 'Buang semua hasil sel sebelum notebook dibagikan',
+          },
+        ],
+      },
+      {
+        title: 'Angka dan teks',
+        lang: 'python',
+        rows: [
+          { code: '54000 // 7', note: 'Bagi lalu buang pecahannya, hasil 7714' },
+          { code: '54000 % 7', note: 'Sisa bagi, hasil 2' },
+          {
+            code: '0.1 + 0.2',
+            note: 'Hasil `0.30000000000000004`. Bandingkan float dengan `math.isclose`',
+          },
+          { code: 'round(2.5), round(3.5)', note: 'Pembulatan ke genap, hasil 2 dan 4' },
+          { code: 'int(19.98)', note: 'Memotong pecahan, hasil 19, bukan membulatkan' },
+          {
+            code: 'f"Rp{18000:,}".replace(",", ".")',
+            note: "Format rupiah bertitik ribuan, hasil `'Rp18.000'`",
+          },
+          { code: 'f"{2/3:.2f}"', note: "Dua angka di belakang titik, hasil `'0.67'`" },
+          {
+            code: '"  bogor ".strip().title()',
+            note: "Buang spasi tepi lalu kapital awal kata, hasil `'Bogor'`",
+          },
+          {
+            code: '"18.000".replace(".", "")',
+            note: "Buang titik ribuan sebelum `int()`, hasil `'18000'`",
+          },
+        ],
+      },
+      {
+        title: 'List, dict, kondisi, dan perulangan',
+        lang: 'python',
+        rows: [
+          {
+            code: 'sorted(harga, reverse=True)',
+            note: 'List baru terurut menurun. `harga.sort()` mengembalikan `None`',
+          },
+          {
+            code: 'salinan = a.copy()',
+            note: 'Salinan terpisah. `b = a` hanya memberi nama kedua untuk list yang sama',
+          },
+          {
+            code: 'harga_menu["Mocha"]',
+            note: '`KeyError` bila kunci tidak ada. Pakai untuk data wajib seperti harga',
+          },
+          {
+            code: 'harga_menu.get("Mocha", 0)',
+            note: 'Nilai cadangan bila kunci tidak ada. Hati-hati, data hilang jadi tidak terlihat',
+          },
+          { code: '[h for h in harga if h >= 18000]', note: 'List comprehension dengan saringan' },
+          {
+            code: 'for nomor, nama in enumerate(menu, start=1):',
+            note: 'Ulang dengan nomor urut mulai 1',
+          },
+          { code: 'for nama, h in zip(menu, harga):', note: 'Ulang dua list sejajar bersama-sama' },
+          {
+            code: 'hitung[m] = hitung.get(m, 0) + 1',
+            note: 'Pola menghitung kemunculan di dalam `for`',
+          },
+          {
+            code: 'cabang in ["Bogor", "Bandung"]',
+            note: 'Salah satu dari beberapa nilai. Jangan `x == "Bogor" or "Bandung"`',
+          },
+          {
+            code: 'assert diskon_member(50000) == 0.05',
+            note: 'Uji fungsi di batasnya, berhenti dengan error bila salah',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'numpy-pandas',
+    title: 'NumPy dan pandas',
+    group: 'Data Science',
+    summary:
+      'Bentuk yang paling sering dipakai untuk array dan tabel. Contoh pandas memakai `transaksi.csv` Kopi Pagi, dan setiap hasil dijalankan di NumPy 2.5.4 dan pandas 3.1.0.',
+    sections: [
+      {
+        title: 'NumPy',
+        lang: 'python',
+        rows: [
+          { code: 'arr = np.array([18000, 15000, 22000])', note: 'Array dari list, dtype `int64`' },
+          {
+            code: 'arr.shape, arr.dtype',
+            note: 'Bentuk dan jenis isi, misalnya `(7,)` dan `int64`',
+          },
+          { code: 'arr[arr > 16000]', note: 'Saring dengan boolean mask' },
+          {
+            code: 'arr[(arr >= 13000) & (arr <= 18000)]',
+            note: 'Gabungan syarat. Setiap syarat dalam kurung, jangan `and`',
+          },
+          {
+            code: 'np.where(arr > 16000, "premium", "reguler")',
+            note: 'Label untuk setiap elemen',
+          },
+          {
+            code: 'arr[0:3].copy()',
+            note: 'Salinan. Slicing tanpa `copy` adalah view yang ikut mengubah aslinya',
+          },
+          {
+            code: 'gelas * harga_cabang',
+            note: 'Broadcasting `(7, 3)` dengan `(3,)`, nilai per kolom',
+          },
+          {
+            code: 'faktor.reshape(7, 1)',
+            note: 'Nilai per baris untuk broadcasting. Sama dengan `faktor[:, np.newaxis]`',
+          },
+          {
+            code: 'omzet.sum(axis=0)',
+            note: 'Satu angka per kolom. `axis=1` memberi satu angka per baris',
+          },
+          {
+            code: 'omzet.sum(axis=1, keepdims=True)',
+            note: 'Hasil berbentuk `(7, 1)`, siap dibagikan ke setiap baris',
+          },
+          {
+            code: 'np.nansum(x), np.isnan(x).sum()',
+            note: 'Jumlah tanpa NaN, dan banyaknya NaN. Jangan cari NaN dengan `==`',
+          },
+          {
+            code: 'rng = np.random.default_rng(2026)',
+            note: 'Angka acak yang bisa diulang untuk build NumPy yang sama',
+          },
+        ],
+      },
+      {
+        title: 'pandas, membaca dan mengenali',
+        lang: 'python',
+        rows: [
+          {
+            code: 'df = pd.read_csv("transaksi.csv", parse_dates=["tanggal"])',
+            note: 'Baca CSV, kolom tanggal sebagai datetime',
+          },
+          { code: 'df.shape', note: 'Baris dan kolom, `(27108, 11)` untuk transaksi Kopi Pagi' },
+          { code: 'df.info()', note: 'dtype dan banyaknya nilai tidak kosong di setiap kolom' },
+          { code: 'df.describe()', note: 'Ringkasan kolom angka, termasuk kuartil' },
+          {
+            code: 'df["cabang"].value_counts()',
+            note: 'Hitungan per nilai. `normalize=True` memberi proporsi',
+          },
+          {
+            code: 'df["id_member"].isna().sum()',
+            note: 'Banyaknya nilai kosong, 21027 di transaksi',
+          },
+          { code: 'df["no_struk"].nunique()', note: 'Banyaknya nilai berbeda, 18121 struk' },
+          { code: 'df.sample(3, random_state=2026)', note: 'Tiga baris acak yang bisa diulang' },
+        ],
+      },
+      {
+        title: 'pandas, memilih dan menyaring',
+        lang: 'python',
+        rows: [
+          {
+            code: 'df[["menu", "harga"]]',
+            note: 'Beberapa kolom sebagai DataFrame. Satu kurung siku memberi Series',
+          },
+          {
+            code: 'df.loc[0:2, ["menu", "harga"]]',
+            note: 'Menurut label, label akhir ikut, hasil 3 baris',
+          },
+          {
+            code: 'df.iloc[0:2, [5, 8]]',
+            note: 'Menurut posisi, posisi akhir tidak ikut, hasil 2 baris',
+          },
+          {
+            code: 'df.loc[df["cabang"] == "Bogor", "jumlah"] = 0',
+            note: 'Ubah data asli dalam satu langkah, sesuai Copy-on-Write pandas 3',
+          },
+          {
+            code: 'df[(df["cabang"] == "Bandung") & (df["jam"] < "09:00")]',
+            note: 'Gabungan syarat, 1940 baris',
+          },
+          {
+            code: 'df[df["menu"].isin(["Teh tarik", "Teh lemon"])]',
+            note: 'Salah satu dari beberapa nilai, 6847 baris',
+          },
+          {
+            code: 'df[df["harga"].between(15000, 18000)]',
+            note: 'Di antara dua batas, keduanya ikut',
+          },
+          { code: 'df[df["id_member"].notna()]', note: 'Baris yang kolom itu tidak kosong' },
+          { code: 'df.reset_index(drop=True)', note: 'Index baru mulai 0 setelah menyaring' },
+        ],
+      },
+      {
+        title: 'pandas, kolom baru, urut, dan simpan',
+        lang: 'python',
+        rows: [
+          {
+            code: 'df["total"] = df["jumlah"] * df["harga"]',
+            note: 'Kolom baru dari kolom lain, tanpa `for`',
+          },
+          {
+            code: 'df["tanggal"].dt.day_name()',
+            note: 'Nama hari dalam bahasa Inggris. Butuh kolom datetime',
+          },
+          {
+            code: 'df["hari"].map(nama_hari)',
+            note: 'Ganti nilai lewat dict. Nilai yang tidak ada di dict menjadi NaN',
+          },
+          {
+            code: 'df.sort_values("total", ascending=False, kind="stable")',
+            note: 'Urut menurun, baris yang seri tetap dalam urutan asli',
+          },
+          {
+            code: 'df.nlargest(3, "total", keep="all")',
+            note: 'Terbesar beserta semua yang seri, 120 baris di transaksi',
+          },
+          {
+            code: 'df.to_csv("hasil.csv", index=False)',
+            note: 'Simpan tanpa kolom `Unnamed: 0`. File bernama sama ditimpa',
+          },
+          {
+            code: 'df.to_csv(sep=";", decimal=",", index=False)',
+            note: 'Tanpa nama file mengembalikan teks bergaya pengaturan Indonesia',
+          },
+          {
+            code: 'pd.read_csv("transaksi.csv", usecols=["tanggal", "cabang"])',
+            note: 'Baca sebagian kolom saja',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'pandas-olah-data',
+    title: 'Membersihkan dan Mengolah Data',
+    group: 'Data Science',
+    summary:
+      'Bentuk yang paling sering dicari ulang di kategori Analisis dan Visualisasi Data, dari ekspor kasir yang kotor sampai tabel ringkasan, gabungan, dan deret waktu. Setiap baris dijalankan di pandas 3.1.0 pada data Kopi Pagi.',
+    sections: [
+      {
+        title: 'Membersihkan data',
+        lang: 'python',
+        rows: [
+          {
+            code: 'df.duplicated().sum()',
+            note: 'Banyaknya baris ganda persis, 15 di ekspor kasir Depok',
+          },
+          {
+            code: 'df.duplicated(subset=["no_struk", "kode"]).sum()',
+            note: 'Baris ganda menurut kunci yang sesuai grain tabel',
+          },
+          {
+            code: 'bersih = df.drop_duplicates(ignore_index=True)',
+            note: 'Buang salinan dan rapikan index. Jangan `inplace`, deprecated di pandas 3.1.0',
+          },
+          {
+            code: 'df["metode_bayar"].value_counts(dropna=False)',
+            note: 'Hitungan termasuk nilai kosong. Tanpa `dropna=False` kosongnya tidak terlihat',
+          },
+          {
+            code: 'df["harga"].str.replace(r"\\D", "", regex=True)',
+            note: 'Buang semua yang bukan angka dari `Rp 17.000,-`. Tanpa `regex=True` polanya dicari harfiah',
+          },
+          {
+            code: 'pd.to_numeric(df["harga"], errors="coerce")',
+            note: 'Yang gagal menjadi NaN tanpa error, 85 harga di ekspor Depok. Hitung `isna()` sesudahnya',
+          },
+          {
+            code: 'df["cabang"].str.strip().str.title()',
+            note: 'Buang spasi tepi lalu kapital awal kata, `DEPOK` dan `depok` menjadi `Depok`',
+          },
+          {
+            code: 'df["menu"].replace({"Croisant": "Croissant"})',
+            note: 'Ganti nilai utuh lewat kamus. `str.replace` mengganti potongan teks',
+          },
+          {
+            code: 'pd.to_datetime(s, format="%d/%m/%Y", errors="coerce")',
+            note: 'Satu format eksplisit. Jangan `format="mixed"` dengan `dayfirst`, ISO bisa terbalik',
+          },
+          {
+            code: 'iso.fillna(indo)',
+            note: 'Gabungkan hasil dua format, NaT diisi dari hasil format kedua',
+          },
+          {
+            code: 'df["jumlah"].astype("Int64")',
+            note: 'Bilangan bulat yang boleh kosong, kosongnya `<NA>`',
+          },
+          {
+            code: 'jumlah.between(1, 5).fillna(False)',
+            note: 'Aturan rentang. Nilai kosong menghasilkan `<NA>`, jadi putuskan artinya sendiri',
+          },
+        ],
+      },
+      {
+        title: 'Mengelompokkan dan meringkas',
+        lang: 'python',
+        rows: [
+          {
+            code: 'df.groupby("cabang")["total"].sum()',
+            note: 'Omzet per cabang, Bandung 214.402.000',
+          },
+          {
+            code: 'df.groupby("cabang").agg(omzet=("total", "sum"), struk=("no_struk", "nunique"))',
+            note: 'Agregasi bernama, nama kolom hasil dipilih sendiri',
+          },
+          {
+            code: 'df.groupby("cabang").size()',
+            note: 'Banyaknya baris per kelompok. `count` per kolom melewati nilai kosong',
+          },
+          {
+            code: 'df.groupby("cabang")["total"].transform("sum")',
+            note: 'Hasil sepanjang tabel asli, 27108 nilai, untuk porsi per baris',
+          },
+          {
+            code: 'df.pivot_table(index="kategori", columns="cabang", values="total", aggfunc="sum")',
+            note: 'Tabel dua arah. Tanpa `aggfunc` isinya rata-rata, bukan total',
+          },
+          {
+            code: 'pd.crosstab(df["cabang"], df["metode_bayar"], normalize="index")',
+            note: 'Porsi per baris, setiap baris berjumlah 1',
+          },
+          {
+            code: 'df.groupby("cabang")["total"].sum().reset_index()',
+            note: 'Kunci kelompok kembali menjadi kolom biasa',
+          },
+        ],
+      },
+      {
+        title: 'Menggabung dan membentuk ulang',
+        lang: 'python',
+        rows: [
+          {
+            code: 'df.merge(pelanggan, on="id_member", how="left", validate="many_to_one", indicator=True)',
+            note: 'Left join yang diperiksa. Banyaknya baris harus tetap 27108',
+          },
+          {
+            code: 'gabung["_merge"].value_counts()',
+            note: 'Asal setiap baris, 6081 `both` dan 21027 `left_only`',
+          },
+          {
+            code: 'struk_harian.merge(cuaca, left_on=["tanggal", "cabang"], right_on=["tanggal", "kota"])',
+            note: 'Kunci yang namanya berbeda di kedua tabel',
+          },
+          {
+            code: 'pd.concat([jan, feb], ignore_index=True)',
+            note: 'Tumpuk tabel berkolom sama, index baru dari 0',
+          },
+          {
+            code: 'lebar.melt(id_vars="bulan", var_name="cabang", value_name="omzet")',
+            note: 'Tabel lebar menjadi panjang, 6 bulan kali 3 cabang menjadi 18 baris',
+          },
+          {
+            code: 'panjang.pivot(index="bulan", columns="cabang", values="omzet")',
+            note: 'Kembali ke tabel lebar tanpa meringkas',
+          },
+        ],
+      },
+      {
+        title: 'Waktu dan kelompok rentang',
+        lang: 'python',
+        rows: [
+          {
+            code: 'harian.resample("W").agg(["sum", "size"])',
+            note: 'Per minggu yang berakhir Minggu. `size` memperlihatkan minggu tidak penuh, 4 dan 2 hari',
+          },
+          {
+            code: 'harian.resample("ME").sum()',
+            note: 'Per akhir bulan. `"M"` ditolak di pandas 3',
+          },
+          {
+            code: 'harian.rolling(7).mean()',
+            note: 'Rata-rata tujuh hari terakhir. Enam nilai pertama kosong',
+          },
+          {
+            code: 'pd.cut(jam, bins=[7, 11, 15, 22], right=False)',
+            note: 'Batas kiri ikut. Bawaan `right=True` membuat 2244 transaksi pukul 7 menjadi NaN',
+          },
+          {
+            code: 'pd.qcut(belanja, 4)',
+            note: 'Empat kelompok berisi kira-kira sama banyak, 72, 72, 70, dan 71 member',
+          },
+          {
+            code: 'pd.Categorical(hari, categories=urutan, ordered=True)',
+            note: 'Urutan tetap Senin sampai Minggu, bukan abjad',
+          },
+          {
+            code: 'df.groupby("hari", observed=True)',
+            note: 'Hanya kategori yang benar-benar muncul di data',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'grafik-statistika',
+    title: 'Grafik dan Statistika',
+    group: 'Data Science',
+    summary:
+      'matplotlib untuk grafik yang jujur, ukuran statistik, ketidakpastian, dan uji hipotesis dengan SciPy. Setiap baris dijalankan di matplotlib 3.11.2, NumPy 2.5.4, pandas 3.1.0, dan SciPy 1.18.1.',
+    sections: [
+      {
+        title: 'Grafik dengan matplotlib',
+        lang: 'python',
+        rows: [
+          {
+            code: 'plt.style.use("petroff8")',
+            note: 'Warna yang aman untuk buta warna. Pasang sekali di awal notebook',
+          },
+          {
+            code: 'fig, ax = plt.subplots(figsize=(8, 4))',
+            note: 'Figure dan Axes bernama, lebar 8 dan tinggi 4 inci',
+          },
+          {
+            code: 'ax.plot(x, y, marker="o", label="Bandung")',
+            note: 'Garis bertitik. `ax.legend()` menampilkan labelnya',
+          },
+          {
+            code: 'ax.barh(menu, gelas)',
+            note: 'Batang mendatar untuk nama kategori yang panjang',
+          },
+          {
+            code: 'ax.hist(belanja, bins=range(0, 160, 5))',
+            note: 'Tepi terakhir harus melewati nilai terbesar, atau datanya hilang diam-diam',
+          },
+          {
+            code: 'ax.boxplot(data, tick_labels=["Bandung", "Bogor", "Depok"])',
+            note: 'Nama setiap kotak. `labels` ditolak dengan `TypeError` di matplotlib 3.11',
+          },
+          {
+            code: 'ax.scatter(x, y, s=16, alpha=0.5)',
+            note: 'Titik kecil setengah transparan untuk titik yang saling menutupi',
+          },
+          {
+            code: 'ax.set_ylim(bottom=0)',
+            note: 'Sumbu tegak dari nol, wajib untuk grafik batang',
+          },
+          {
+            code: 'fig, axs = plt.subplots(2, 4, sharey=True, layout="constrained")',
+            note: 'Small multiples berskala sama dengan tata letak yang rapi',
+          },
+          {
+            code: 'ax.axvline(pd.Timestamp("2026-04-01"), linestyle="--")',
+            note: 'Garis tegak di satu tanggal. Teks biasa memunculkan `ConversionError`',
+          },
+          {
+            code: 'fig.savefig("grafik.png")',
+            note: 'Simpan lewat nama Figure. `plt.savefig` di sel lain menyimpan kanvas kosong',
+          },
+          {
+            code: 'ax.set_ylabel("Omzet (juta rupiah)");',
+            note: 'Titik koma di akhir sel menyembunyikan `Text(...)` di atas grafik',
+          },
+        ],
+      },
+      {
+        title: 'Statistika deskriptif dan korelasi',
+        lang: 'python',
+        rows: [
+          {
+            code: 's.mean(), s.median(), s.mode()',
+            note: 'Pusat data. Belanja per struk 30,67 dan 25 ribu, modus 12 ribu',
+          },
+          {
+            code: 's.std()',
+            note: 'Bawaan `ddof=1`. `np.std` memakai `ddof=0`, bedanya terlihat di data yang sedikit',
+          },
+          {
+            code: 's.quantile([0.25, 0.75])',
+            note: 'Kuartil pertama dan ketiga. Pecahan 0 sampai 1, bukan persen',
+          },
+          {
+            code: 's.skew()',
+            note: 'Kemiringan. Belanja per struk 1,32, berekor ke kanan',
+          },
+          {
+            code: '(s - s.mean()) / s.std()',
+            note: 'Z-score. Di atas 3 menandai 211 struk, semuanya di sisi kanan',
+          },
+          {
+            code: 'df[["struk", "hujan_mm", "suhu_c"]].corr()',
+            note: 'Korelasi Pearson setiap pasangan kolom',
+          },
+          {
+            code: 'a.corr(b, method="spearman")',
+            note: 'Korelasi dari urutan, lebih tahan terhadap nilai ekstrem',
+          },
+          {
+            code: 'df.corr(numeric_only=True)',
+            note: 'Lewati kolom teks. Tanpanya `ValueError` sejak pandas 2.0',
+          },
+          {
+            code: 'a.diff().corr(b.diff())',
+            note: 'Korelasi perubahan. Dua cabang 0,732 menjadi -0,046 tanpa tren',
+          },
+        ],
+      },
+      {
+        title: 'Ketidakpastian dan uji hipotesis',
+        lang: 'python',
+        rows: [
+          {
+            code: 's.sem()',
+            note: 'Standard error rata-rata, standard deviation dibagi akar banyaknya data',
+          },
+          {
+            code: 'rng.choice(nilai, size=(5000, len(nilai))).mean(axis=1)',
+            note: '5000 rata-rata bootstrap sekaligus, dengan pengembalian',
+          },
+          {
+            code: 'np.percentile(hasil, [2.5, 97.5])',
+            note: 'Confidence interval 95 persen dari hasil bootstrap',
+          },
+          {
+            code: 's.sample(frac=1, replace=True)',
+            note: 'Satu pengambilan ulang. Tanpa `replace=True` hanya mengacak urutan',
+          },
+          {
+            code: 'rng.permutation(label)',
+            note: 'Salinan label yang diacak untuk permutation test, aslinya tetap',
+          },
+          {
+            code: 'from scipy import stats',
+            note: 'Butuh `pip install scipy==1.18.1` di venv yang sama',
+          },
+          {
+            code: 'stats.permutation_test((a, b), beda_rata, alternative="greater", rng=31)',
+            note: 'Permutation test. Beri fungsi statistiknya argumen `axis` supaya pengacakan dihitung sekaligus',
+          },
+          {
+            code: 'stats.ttest_ind(a, b, equal_var=False)',
+            note: 'Uji t Welch, dua arah secara bawaan',
+          },
+          {
+            code: 'stats.chi2_contingency(tabel)',
+            note: 'Tabel hitungan, bukan porsi. Tabel porsi memberi p-value 1.0 tanpa error',
+          },
+          {
+            code: 'stats.ttest_ind(a, b, nan_policy="omit")',
+            note: 'Lewati nilai kosong. Bawaannya hasil `nan`',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ml-scikit-learn',
+    title: 'Machine Learning dengan scikit-learn',
+    group: 'Data Science',
+    summary:
+      'Memisahkan data, preprocessing dan Pipeline, mengukur regresi, cross-validation, dan hyperparameter tuning. Setiap baris dijalankan di scikit-learn 1.9.1 dan pandas 3.1.0.',
+    sections: [
+      {
+        title: 'Data dan pemisahan',
+        lang: 'python',
+        rows: [
+          {
+            code: 'latih = data["tanggal"] < "2026-05-01"',
+            note: 'Pisah menurut tanggal untuk data bertren. Training set Januari sampai April',
+          },
+          {
+            code: 'X_latih, X_uji = data.loc[latih, fitur], data.loc[~latih, fitur]',
+            note: '`~` membalik pilihan, sisanya menjadi test set',
+          },
+          {
+            code: 'train_test_split(X, y, test_size=0.2, random_state=0)',
+            note: 'Pemisahan acak, 434 dan 109 dari 543 baris. Hanya untuk baris yang saling lepas',
+          },
+          {
+            code: 'DummyRegressor().fit(X_latih, y_latih)',
+            note: 'Baseline yang selalu menebak rata-rata training set, 30,91 struk',
+          },
+          {
+            code: 'pd.get_dummies(X, columns=["cabang"], drop_first=True, dtype=int)',
+            note: 'Kolom 0 dan 1. Bandung dibuang dan menjadi reference category',
+          },
+        ],
+      },
+      {
+        title: 'Preprocessing dan Pipeline',
+        lang: 'python',
+        rows: [
+          {
+            code: 'StandardScaler().fit(X_latih[["hujan_mm", "suhu_c"]])',
+            note: 'Fit hanya di training set, lalu `transform` di mana saja',
+          },
+          {
+            code: 'OneHotEncoder(sparse_output=False)',
+            note: 'Daftar kategori diingat sejak fit. Kategori baru memunculkan `ValueError`',
+          },
+          {
+            code: 'OneHotEncoder(handle_unknown="ignore")',
+            note: 'Kategori baru menjadi 0 di semua kolom, tanpa pesan',
+          },
+          {
+            code: 'ColumnTransformer([("angka", StandardScaler(), angka), ("kategori", OneHotEncoder(), kategori)], remainder="passthrough")',
+            note: 'Bawaan `remainder` adalah `"drop"`, yang membuang kolom lain tanpa pesan',
+          },
+          {
+            code: 'Pipeline([("siapkan", preprocessor), ("model", LinearRegression())])',
+            note: 'Satu `fit` dan satu `predict`, preprocessing selalu ikut',
+          },
+          {
+            code: 'make_pipeline(StandardScaler(), LogisticRegression())',
+            note: 'Nama langkah dibuat otomatis, `standardscaler` dan `logisticregression`',
+          },
+          {
+            code: 'pipe.set_params(model__fit_intercept=False)',
+            note: 'Parameter sebuah langkah ditulis nama langkah, dua garis bawah, lalu nama parameter',
+          },
+          {
+            code: 'pipe["siapkan"].get_feature_names_out()',
+            note: 'Nama 15 kolom setelah preprocessing, untuk membaca koefisien',
+          },
+        ],
+      },
+      {
+        title: 'Mengukur regresi',
+        lang: 'python',
+        rows: [
+          {
+            code: 'mean_absolute_error(y_uji, tebakan)',
+            note: 'Rata-rata selisih tanpa tanda. Hasilnya float Python, bulatkan dengan `round`',
+          },
+          {
+            code: 'root_mean_squared_error(y_uji, tebakan)',
+            note: 'Pengganti `mean_squared_error(squared=False)`, yang kini ditolak dengan `TypeError`',
+          },
+          {
+            code: 'r2_score(y_uji, tebakan)',
+            note: 'Bisa negatif. Baseline Januari sampai April mendapat -0,535 di Mei dan Juni',
+          },
+          {
+            code: 'pipe["model"].coef_',
+            note: 'Koefisien regresi linear, dibaca bersama nama kolom dari `get_feature_names_out`',
+          },
+        ],
+      },
+      {
+        title: 'Cross-validation dan tuning',
+        lang: 'python',
+        rows: [
+          {
+            code: 'cross_val_score(pipe, X_latih, y_latih, cv=TimeSeriesSplit(5), scoring="neg_mean_absolute_error")',
+            note: 'Skor bertanda negatif. Balik tandanya sebelum dibaca',
+          },
+          {
+            code: 'KFold(5, shuffle=True, random_state=0)',
+            note: 'Pembagian acak, untuk baris yang tidak berurutan waktu',
+          },
+          {
+            code: 'cross_val_score(pipe, X, y, cv=5)',
+            note: 'Untuk regresi sama dengan `KFold(5)` tanpa acak, untuk klasifikasi `StratifiedKFold`',
+          },
+          {
+            code: 'GridSearchCV(pipe, {"model__max_depth": [2, 3, 4]}, cv=TimeSeriesSplit(5))',
+            note: 'Mencoba setiap nilai. Sesudah fit, `grid.predict` memakai model terpilih',
+          },
+          {
+            code: 'pd.DataFrame(grid.cv_results_)',
+            note: 'Kata test di nama kolom seperti `split0_test_score` berarti validation set',
+          },
+          {
+            code: 'cross_validate(grid, X, y, cv=TimeSeriesSplit(5), return_estimator=True)',
+            note: 'Nested cross-validation. Model setiap fold tersimpan di kunci `estimator`',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ml-klasifikasi-lanjutan',
+    title: 'Klasifikasi, Model Lanjutan, dan Tanpa Label',
+    group: 'Data Science',
+    summary:
+      'Peluang dan threshold, ukuran klasifikasi, ensemble, feature importance, k-means, PCA, dan menyimpan model. Setiap baris dijalankan di scikit-learn 1.9.1 dan joblib 1.6.0.',
+    sections: [
+      {
+        title: 'Klasifikasi dan threshold',
+        lang: 'python',
+        rows: [
+          {
+            code: 'model.predict_proba(X)[:, 1]',
+            note: 'Peluang kelas 1. Urutan kolom mengikuti `model.classes_`',
+          },
+          {
+            code: '(peluang >= 0.3).astype(int)',
+            note: 'Threshold sendiri. `predict` memakai 0,5',
+          },
+          {
+            code: 'confusion_matrix(y, tebakan, labels=[0, 1])',
+            note: 'Baris adalah kelas sebenarnya, kolom adalah tebakan',
+          },
+          {
+            code: 'precision_score(y, tebakan, zero_division=0)',
+            note: 'Tanpa satu pun tebakan positif, hasilnya 0 tanpa peringatan',
+          },
+          {
+            code: 'balanced_accuracy_score(y, tebakan)',
+            note: 'Baseline kelas terbanyak mendapat 0,5',
+          },
+          {
+            code: 'roc_auc_score(y, peluang)',
+            note: 'Kirim peluang. Dengan tebakan kelas, AUC churn turun dari 0,868 ke 0,718',
+          },
+          {
+            code: 'DummyClassifier(strategy="most_frequent")',
+            note: 'Baseline yang tidak menemukan satu pun member berhenti',
+          },
+        ],
+      },
+      {
+        title: 'Model lanjutan dan importance',
+        lang: 'python',
+        rows: [
+          {
+            code: 'RandomForestRegressor(n_estimators=300, random_state=0)',
+            note: 'Tidak bisa extrapolation. Tebakan tertinggi 49, di bawah maksimum training set 56',
+          },
+          {
+            code: 'HistGradientBoostingRegressor(random_state=0)',
+            note: 'Gradient boosting dengan paling banyak 255 bin per fitur, cepat untuk data besar',
+          },
+          {
+            code: 'DecisionTreeClassifier(max_depth=2, random_state=0)',
+            note: 'Decision tree dangkal yang aturannya bisa dibaca',
+          },
+          {
+            code: 'export_text(pohon, feature_names=fitur)',
+            note: 'Tanpa `feature_names`, nama fitur menjadi `feature_2` dan seterusnya',
+          },
+          {
+            code: 'model.feature_importances_',
+            note: 'Impurity importance dari training set, jumlahnya 1. Condong ke kolom dengan banyak nilai',
+          },
+          {
+            code: 'permutation_importance(model, X_uji, y_uji, scoring="roc_auc", n_repeats=30, random_state=0)',
+            note: 'Hasilnya di `importances_mean` dan `importances_std`. Ukur di data yang tidak dipakai melatih',
+          },
+        ],
+      },
+      {
+        title: 'Tanpa label',
+        lang: 'python',
+        rows: [
+          {
+            code: 'KMeans(n_clusters=3, n_init=10, random_state=0).fit(Z)',
+            note: '`Z` hasil `StandardScaler`, karena k-means bekerja dengan jarak',
+          },
+          {
+            code: 'scaler.inverse_transform(km.cluster_centers_)',
+            note: 'Centroid kembali ke satuan asli, hari, kunjungan, dan rupiah',
+          },
+          {
+            code: 'silhouette_score(Z, km.labels_)',
+            note: 'Butuh minimal dua kelompok. Bandingkan dengan data acak seragam',
+          },
+          {
+            code: 'PCA().fit(Z).explained_variance_ratio_',
+            note: 'Bagian sebaran setiap komponen, jumlahnya 1',
+          },
+          {
+            code: 'pca.components_',
+            note: 'Loading, satu baris per komponen dan satu kolom per fitur',
+          },
+          {
+            code: 'PCA(n_components=2).fit_transform(Z)',
+            note: 'Dua angka per baris untuk digambar',
+          },
+        ],
+      },
+      {
+        title: 'Menyimpan model',
+        lang: 'python',
+        rows: [
+          {
+            code: 'joblib.dump(pipe, "model.joblib")',
+            note: 'Menyimpan seluruh pipeline. Simpan hanya sesudah `fit`',
+          },
+          {
+            code: 'joblib.load("model.joblib")',
+            note: 'Bisa menjalankan kode apa pun. Hanya untuk file yang dibuat sendiri',
+          },
+          { code: 'sklearn.__version__', note: 'Catat di metadata. Versi saat memuat harus sama' },
+          {
+            code: 'clone(pipe)',
+            note: 'Salinan baru yang belum dilatih, model lama tidak tertimpa',
+          },
+        ],
+      },
+    ],
+  },
+  /* ================================================================ Python */
+  {
+    slug: 'python-dasar',
+    title: 'Python Dasar',
+    group: 'Python',
+    summary:
+      'Sintaks Python Dasar yang paling sering dicari ulang, dari menjalankan script sampai list, dict, dan set. Setiap baris Python dijalankan di Python 3.14.10, dan hasilnya ditulis apa adanya.',
+    sections: [
+      {
+        title: 'Menjalankan Python',
+        lang: 'bash',
+        rows: [
+          {
+            code: 'python3 --version',
+            note: 'Versi yang terpanggil. Materi ini memakai Python 3.14.10',
+          },
+          {
+            code: 'which python3',
+            note: 'Alamat program yang terpanggil. Di Windows `where python`',
+          },
+          { code: 'python3 halo.py', note: 'Jalankan script dari folder tempat file itu disimpan' },
+          {
+            code: 'python3 -c "print(2 ** 10)"',
+            note: 'Jalankan satu baris tanpa membuat file, hasil 1024',
+          },
+          { code: 'python3', note: 'Buka REPL di prompt `>>>`. Ketik `exit` untuk menutupnya' },
+          {
+            code: 'py -V:3.14 struk.py',
+            note: 'Di Windows, jalankan dengan Python 3.14 lewat install manager',
+          },
+        ],
+      },
+      {
+        title: 'Angka dan teks',
+        lang: 'python',
+        rows: [
+          { code: '7 / 2', note: 'Pembagian biasa selalu menghasilkan float, hasil 3.5' },
+          { code: '86000 // 3, 86000 % 3', note: 'Bagi bulat dan sisanya, hasil `(28666, 2)`' },
+          { code: '2 ** 10', note: 'Pangkat, hasil 1024' },
+          { code: 'round(2.5), round(3.5)', note: 'Pembulatan ke genap, hasil `(2, 4)`' },
+          { code: 'int("18000") + 2000', note: 'Teks menjadi angka sebelum dihitung, hasil 20000' },
+          {
+            code: '" kp-01 ".strip().upper()',
+            note: "Rapikan ketikan sebelum dicocokkan, hasil `'KP-01'`",
+          },
+          {
+            code: '"Kopi susu"[:4], "Kopi susu"[-4:]',
+            note: "Potong dari depan dan dari belakang, hasil `('Kopi', 'susu')`",
+          },
+          { code: 'f"{54000:,}".replace(",", ".")', note: "Titik ribuan, hasil `'54.000'`" },
+          {
+            code: 'f"{\'Latte\':<10}{2:>3}"',
+            note: 'Rata kiri lebar 10 lalu rata kanan lebar 3, untuk kolom struk',
+          },
+          {
+            code: 'f"{total=}"',
+            note: "Cetak ekspresi beserta nilainya saat memeriksa, hasil `'total=56000'`",
+          },
+        ],
+      },
+      {
+        title: 'Kondisi dan perulangan',
+        lang: 'python',
+        rows: [
+          {
+            code: '"member" if member else "umum"',
+            note: 'Pilih satu dari dua nilai dalam satu baris',
+          },
+          {
+            code: '50000 <= total < 100000',
+            note: 'Chained comparison, sama dengan dua perbandingan yang digabung `and`',
+          },
+          {
+            code: 'teks.isdigit() and int(teks) > 0',
+            note: 'Short-circuit, `int` tidak dijalankan bila teksnya bukan angka',
+          },
+          {
+            code: 'for i in range(1, 4):',
+            note: 'Ulang untuk 1, 2, dan 3. Batas akhirnya tidak ikut',
+          },
+          {
+            code: 'for nomor, menu in enumerate(menus, start=1):',
+            note: 'Ulang dengan nomor urut mulai 1',
+          },
+          {
+            code: 'for menu, harga in zip(menus, hargas):',
+            note: 'Ulang dua list sejajar bersama-sama',
+          },
+          {
+            code: 'while True:',
+            note: 'Ulang terus sampai `break`, pola untuk menunggu kata selesai',
+          },
+          { code: 'case "KP-01" | "KP-02":', note: 'Dua pola dalam satu `case`' },
+          { code: 'case _:', note: 'Menangkap semua yang tidak cocok dengan pola di atasnya' },
+        ],
+      },
+      {
+        title: 'List, tuple, dict, dan set',
+        lang: 'python',
+        rows: [
+          { code: 'pesanan.append("Latte")', note: 'Tambah satu isi di akhir list' },
+          { code: 'terakhir = pesanan.pop()', note: 'Ambil sekaligus buang isi terakhir' },
+          {
+            code: 'sorted(hargas, reverse=True)',
+            note: 'List baru terurut menurun. `hargas.sort()` mengembalikan `None`',
+          },
+          {
+            code: 'kode, nama, harga = ("KP-01", "Kopi susu", 18000)',
+            note: 'Bongkar tuple ke tiga nama sekaligus',
+          },
+          {
+            code: 'pertama, *sisanya = ["KP-01", "KP-02", "TH-01"]',
+            note: "Nama berbintang menampung sisanya, hasil `['KP-02', 'TH-01']`",
+          },
+          {
+            code: 'MENU.get("XX-99", 0)',
+            note: 'Nilai cadangan bila kunci tidak ada, tanpa `KeyError`',
+          },
+          { code: 'for kode, harga in MENU.items():', note: 'Ulang kunci dan nilai sekaligus' },
+          {
+            code: 'sorted(set(pagi) & set(sore))',
+            note: 'Yang ada di keduanya. Tampilkan lewat `sorted` karena set tanpa urutan',
+          },
+          { code: '[h for h in hargas if h >= 18000]', note: 'List comprehension dengan saringan' },
+          {
+            code: 'b = a.copy()',
+            note: 'Shallow copy. `b = a` hanya memberi nama kedua untuk list yang sama',
+          },
+          {
+            code: '[[] for _ in range(3)]',
+            note: 'Tiga list kosong terpisah. `[[]] * 3` mengulang satu list yang sama',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'python-fungsi',
+    title: 'Fungsi Python',
+    group: 'Python',
+    summary:
+      'Fungsi dari Python Dasar Bab 5 dalam satu halaman, dari def dan parameter sampai lambda, rekursi, import, dan assert. Setiap baris dijalankan di Python 3.14.10.',
+    sections: [
+      {
+        title: 'Mendefinisikan dan memanggil',
+        lang: 'python',
+        rows: [
+          {
+            code: 'def subtotal(harga, jumlah):',
+            note: 'Definisi fungsi. Isinya baru berjalan saat dipanggil',
+          },
+          {
+            code: 'return harga * jumlah',
+            note: 'Kirim hasil ke pemanggil dan akhiri fungsi. Tanpa `return` hasilnya `None`',
+          },
+          {
+            code: 'subtotal(jumlah=3, harga=18000)',
+            note: 'Keyword argument, urutannya bebas, hasil 54000',
+          },
+          {
+            code: 'def total_bayar(total, persen=0):',
+            note: 'Parameter dengan nilai default boleh tidak diisi',
+          },
+          {
+            code: 'def tambah(menu, pesanan=None):',
+            note: 'Default `None` untuk wadah, lalu buat list baru di dalam fungsi',
+          },
+          {
+            code: 'def total_semua(*hargas):',
+            note: 'Tampung positional argument sisa sebagai tuple',
+          },
+          {
+            code: 'def catat(menu, **keterangan):',
+            note: 'Tampung keyword argument sisa sebagai dict',
+          },
+          {
+            code: 'def bayar(total, *, member=False):',
+            note: 'Parameter sesudah `*` hanya bisa diisi dengan nama',
+          },
+          { code: 'subtotal(*(18000, 3))', note: 'Bongkar tuple menjadi argumen, hasil 54000' },
+          { code: 'format_rupiah.__doc__', note: 'Baca docstring sebuah fungsi' },
+        ],
+      },
+      {
+        title: 'Scope',
+        lang: 'python',
+        rows: [
+          {
+            code: 'total = tambah(total, 18000)',
+            note: 'Masuk lewat parameter, keluar lewat `return`. Pilih bentuk ini lebih dulu',
+          },
+          {
+            code: 'global total',
+            note: 'Izinkan fungsi mengubah variabel tingkat file. Tulis di baris pertama isi fungsi',
+          },
+          {
+            code: 'nonlocal jumlah',
+            note: 'Izinkan fungsi dalam mengubah variabel milik fungsi yang melingkupi',
+          },
+        ],
+      },
+      {
+        title: 'Fungsi sebagai nilai',
+        lang: 'python',
+        rows: [
+          {
+            code: 'sorted(transaksi, key=lambda t: t[1])',
+            note: 'Urutkan menurut bagian kedua setiap tuple',
+          },
+          {
+            code: 'max(menus, key=len)',
+            note: 'Nama terpanjang. Kirim fungsinya tanpa kurung, bukan `len()`',
+          },
+          {
+            code: 'list(map(format_rupiah, hargas))',
+            note: 'Terapkan fungsi ke setiap isi. Tanpa `list`, yang tercetak objek map',
+          },
+          {
+            code: '[format_rupiah(h) for h in hargas]',
+            note: 'Hasil yang sama dengan comprehension, biasanya lebih mudah dibaca',
+          },
+          {
+            code: 'buat_diskon(10)(20000)',
+            note: 'Closure yang mengingat persen 10, hasil 18000',
+          },
+        ],
+      },
+      {
+        title: 'Rekursi, modul, dan uji',
+        lang: 'python',
+        rows: [
+          {
+            code: 'sys.getrecursionlimit()',
+            note: 'Batas kedalaman rekursi, 1000 di Python 3.14.10',
+          },
+          {
+            code: 'isinstance(bagian, list)',
+            note: 'Periksa jenis nilai, misalnya saat menelusuri data bersarang',
+          },
+          {
+            code: 'from kasir_fungsi import persen_diskon',
+            note: 'Ambil fungsi dari `kasir_fungsi.py` di folder yang sama',
+          },
+          {
+            code: 'if __name__ == "__main__":',
+            note: 'Kode di bawahnya hanya berjalan bila file dijalankan langsung',
+          },
+          {
+            code: 'assert persen_diskon(50000, True) == 5',
+            note: 'Uji tepat di batas aturan. `python3 -O` membuang semua `assert`',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'python-menengah',
+    title: 'Python Menengah',
+    group: 'Python',
+    summary:
+      'Modul, virtual environment, pip, exception, logging, file, CSV, JSON, dan tanggal dari Python Menengah Bab 1 sampai 3 dalam satu halaman. Setiap baris dijalankan di Python 3.14.10.',
+    sections: [
+      {
+        title: 'Modul dan lingkungan',
+        lang: 'bash',
+        rows: [
+          {
+            code: 'python3 -m venv .venv',
+            note: 'Buat venv di folder `.venv`, lengkap dengan `.gitignore` sendiri. Tidak mencetak apa pun',
+          },
+          {
+            code: 'source .venv/bin/activate',
+            note: '`python` dan `pip` kini menunjuk `.venv/bin`, dan prompt berubah menjadi `(.venv) $`',
+          },
+          {
+            code: 'python -m pip install pytest==9.2.0',
+            note: 'Pasang versi tepat. iniconfig, packaging, pluggy, dan pygments ikut terpasang',
+          },
+          {
+            code: 'python -m pip freeze > requirements.txt',
+            note: 'Catat setiap library dengan versi tepatnya, seperti `pytest==9.2.0`',
+          },
+          {
+            code: 'python -m pip install -r requirements.txt',
+            note: 'Pasang versi yang sama persis di venv lain',
+          },
+          {
+            code: 'deactivate',
+            note: 'Matikan venv. `python` kembali menunjuk Python di luar venv',
+          },
+          {
+            code: 'python3 -m kopi_pagi.cetak',
+            note: 'Jalankan modul di dalam package. Lewat path file, relative import-nya gagal',
+          },
+        ],
+      },
+      {
+        title: 'Exception',
+        lang: 'python',
+        rows: [
+          {
+            code: 'except ValueError as err:',
+            note: 'Tangkap satu jenis exception dan beri nama objeknya untuk dibaca',
+          },
+          {
+            code: 'except (ValueError, ZeroDivisionError) as err:',
+            note: 'Beberapa jenis sekaligus. Bersama `as`, kurungnya tetap wajib di Python 3.14',
+          },
+          { code: 'else:', note: 'Dijalankan hanya bila blok `try` selesai tanpa exception' },
+          {
+            code: 'finally:',
+            note: 'Selalu dijalankan, termasuk saat `try` keluar lewat `return`',
+          },
+          {
+            code: 'raise ValueError(f"uang kurang {total - uang}")',
+            note: 'Munculkan exception dengan sengaja. Sisa fungsi tidak dijalankan',
+          },
+          {
+            code: 'raise',
+            note: 'Tanpa argumen di dalam `except`, teruskan exception yang sedang ditangani ke pemanggil',
+          },
+          {
+            code: 'raise ValueError("kode menu tidak dikenal") from err',
+            note: 'Sambungkan ke penyebabnya. Traceback menyebut direct cause',
+          },
+          {
+            code: 'err.add_note("baris ke-3")',
+            note: 'Tempel keterangan yang tercetak di bawah pesan exception',
+          },
+          {
+            code: 'class StokHabisError(Exception):',
+            note: 'Exception buatan sendiri. Turunkan dari `Exception`, bukan `BaseException`',
+          },
+          {
+            code: 'except* KeyError as grup:',
+            note: 'Ambil sub-exception yang cocok dari `ExceptionGroup`, sisanya diteruskan',
+          },
+        ],
+      },
+      {
+        title: 'logging',
+        lang: 'python',
+        rows: [
+          {
+            code: 'logger = logging.getLogger(__name__)',
+            note: 'Satu logger per modul. Di script yang dijalankan langsung namanya `__main__`',
+          },
+          {
+            code: 'logging.basicConfig(level=logging.DEBUG, format="%(levelname)s %(message)s")',
+            note: 'Atur sekali di awal program. Tanpa ini hanya WARNING ke atas yang tampil',
+          },
+          {
+            code: 'logger.warning("Stok %s tinggal %d", "croissant", 2)',
+            note: 'Tercetak `WARNING Stok croissant tinggal 2` di stderr, bukan stdout',
+          },
+          {
+            code: 'logger.exception("Jumlah %r dilewati", teks)',
+            note: 'Di dalam `except`, catat level ERROR beserta traceback-nya',
+          },
+        ],
+      },
+      {
+        title: 'File, CSV, dan JSON',
+        lang: 'python',
+        rows: [
+          {
+            code: 'with open("setoran.txt", "a", encoding="utf-8") as f:',
+            note: 'Tambah di akhir. `"w"` mengosongkan, `"x"` menolak file yang sudah ada',
+          },
+          {
+            code: 'FOLDER = Path(__file__).parent',
+            note: 'Folder tempat script berada, apa pun folder kerja terminalnya',
+          },
+          {
+            code: 'FOLDER / "data" / "menu.json"',
+            note: 'Rangkai path dengan `/`. Hasilnya `PosixPath` di Linux dan macOS',
+          },
+          {
+            code: 'folder.mkdir(parents=True, exist_ok=True)',
+            note: 'Buat folder beserta induknya. Aman dijalankan dua kali',
+          },
+          {
+            code: 'path.read_text(encoding="utf-8")',
+            note: 'Baca seluruh isi file sebagai satu string',
+          },
+          {
+            code: 'sorted(data.glob("*/setoran.txt"))',
+            note: 'Cari file berpola di setiap subfolder, lalu urutkan',
+          },
+          {
+            code: 'open(path, newline="", encoding="utf-8")',
+            note: 'Cara membuka file CSV menurut dokumentasi `csv`',
+          },
+          {
+            code: 'csv.DictReader(f)',
+            note: 'Setiap baris menjadi dict. `"Roti bakar, keju"` tetap satu kolom',
+          },
+          {
+            code: 'encoding="utf-8-sig"',
+            note: 'Untuk CSV berawalan BOM. Tanpa ini kolom pertama terbaca `\\ufeffid`',
+          },
+          {
+            code: 'json.dumps(data, indent=2, ensure_ascii=False)',
+            note: 'Data menjadi teks JSON rapi. Tanpa `ensure_ascii=False`, é ditulis `\\u00e9`',
+          },
+          {
+            code: 'json.dump(data, f, indent=2, ensure_ascii=False)',
+            note: 'Tulis JSON langsung ke file object. Pasangannya `json.load(f)`',
+          },
+          {
+            code: 'json.loads(json.dumps({1: ("Kopi susu", 18000)}))',
+            note: "Hasilnya `{'1': ['Kopi susu', 18000]}`. Kunci menjadi string, tuple menjadi list",
+          },
+          {
+            code: 'except json.JSONDecodeError as err:',
+            note: 'Teks bukan JSON yang sah. Koma berlebih disebut `Illegal trailing comma`',
+          },
+        ],
+      },
+      {
+        title: 'Tanggal dan waktu',
+        lang: 'python',
+        rows: [
+          {
+            code: 'WIB = ZoneInfo("Asia/Jakarta")',
+            note: 'Zona dari database IANA. WITA `Asia/Makassar`, WIT `Asia/Jayapura`',
+          },
+          {
+            code: 'datetime.fromisoformat("2026-11-21T00:05:00+00:00").astimezone(WIB)',
+            note: 'Waktu UTC menjadi `2026-11-21 07:05:00+07:00`',
+          },
+          { code: 'date.fromisoformat("2026-11-21")', note: 'Teks ISO 8601 menjadi `date`' },
+          {
+            code: 'date(2026, 11, 21) + timedelta(days=30)',
+            note: 'Tanggal 30 hari kemudian, `2026-12-21`',
+          },
+          {
+            code: 'waktu.strftime("%d-%m-%Y %H.%M")',
+            note: 'Tanggal menjadi teks, seperti `21-11-2026 07.05`',
+          },
+          {
+            code: 'datetime.strptime("21-11-2026", "%d-%m-%Y")',
+            note: 'Teks berformat lain menjadi `datetime`',
+          },
+          {
+            code: 'datetime(2026, 11, 21, 7, 5) < pesanan',
+            note: "Naive dibanding aware ditolak dengan `can't compare offset-naive and offset-aware`",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'python-class-dan-alat',
+    title: 'Class dan Alat Python',
+    group: 'Python',
+    summary:
+      'Class, dataclass, enum, collections, regular expression, dan argparse dari Python Menengah Bab 4 dan 5 dalam satu halaman. Setiap baris dijalankan di Python 3.14.10.',
+    sections: [
+      {
+        title: 'Class',
+        lang: 'python',
+        rows: [
+          {
+            code: 'class Menu:',
+            note: 'Cetakan objek. Nama class memakai huruf besar di awal setiap kata',
+          },
+          {
+            code: 'def __init__(self, kode, nama, harga):',
+            note: 'Dijalankan saat instance dibuat. Atribut diisi lewat `self`',
+          },
+          {
+            code: '@property',
+            note: 'Getter. Dibaca seperti atribut biasa, `kopi.harga`, tetapi lewat method',
+          },
+          {
+            code: '@harga.setter',
+            note: 'Periksa nilai baru. Tanpa setter, penugasan ditolak dengan `AttributeError`',
+          },
+          {
+            code: '@classmethod',
+            note: 'Terima class sebagai `cls`, cocok untuk cara lain membuat instance seperti `Menu.dari_dict`',
+          },
+          {
+            code: '@staticmethod',
+            note: 'Fungsi biasa di dalam class, seperti `Menu.format_rupiah(1250000)`',
+          },
+          {
+            code: 'def __repr__(self):',
+            note: 'Tampilan untuk `repr()` dan REPL. `__str__` untuk `print()`',
+          },
+          {
+            code: 'def __eq__(self, other):',
+            note: 'Arti `==`. Kembalikan `NotImplemented` untuk objek jenis lain',
+          },
+          {
+            code: 'def __hash__(self):',
+            note: 'Wajib bila menulis `__eq__` dan objeknya mau masuk set',
+          },
+          {
+            code: 'def __lt__(self, other):',
+            note: 'Arti `<`, dipakai `sorted` untuk mengurutkan',
+          },
+          {
+            code: 'class Minuman(Menu):',
+            note: 'Turunan yang mewarisi semua atribut dan method `Menu`',
+          },
+          {
+            code: 'super().__init__(kode, nama, harga)',
+            note: 'Jalankan `__init__` milik induk dari dalam turunan',
+          },
+          {
+            code: 'Minuman.__mro__',
+            note: 'Urutan pencarian method, `Minuman`, `Menu`, lalu `object`',
+          },
+        ],
+      },
+      {
+        title: 'dataclass dan Enum',
+        lang: 'python',
+        rows: [
+          {
+            code: '@dataclass(frozen=True)',
+            note: '`__init__`, `__repr__`, `__eq__`, dan `__hash__` dibuat otomatis, field tidak bisa diubah',
+          },
+          {
+            code: 'item: list = field(default_factory=list)',
+            note: 'List baru untuk setiap instance, bukan satu list bersama',
+          },
+          {
+            code: 'def __post_init__(self):',
+            note: 'Tempat validasi. Anotasi tipe sendiri tidak pernah diperiksa',
+          },
+          { code: 'asdict(kopi)', note: 'Dataclass menjadi dict, siap ditulis ke JSON' },
+          {
+            code: 'class StatusPesanan(Enum):',
+            note: 'Pilihan tetap. `StatusPesanan.BARU == 1` bernilai False, bandingkan `.value`',
+          },
+          {
+            code: 'StatusPesanan(2)',
+            note: 'Ambil member dari nilainya. Nilai asing memunculkan `ValueError`',
+          },
+          {
+            code: 'class Ukuran(StrEnum):',
+            note: 'Member sekaligus string. Dengan `auto()`, `Ukuran.SEDANG == "sedang"`',
+          },
+        ],
+      },
+      {
+        title: 'collections',
+        lang: 'python',
+        rows: [
+          {
+            code: 'terjual = Counter(pesanan)',
+            note: "Hitung setiap isi, seperti `Counter({'KP-01': 3, 'MK-05': 2, 'KP-03': 1})`",
+          },
+          {
+            code: 'terjual.most_common(2)',
+            note: 'Dua teratas. Hitungan sama diurutkan menurut urutan pertama muncul',
+          },
+          {
+            code: 'terjual["KP-09"]',
+            note: 'Kunci yang tidak ada bernilai 0, tanpa `KeyError` dan tanpa ikut tersimpan',
+          },
+          { code: 'terjual.total()', note: 'Jumlah semua hitungan, 6 untuk enam pesanan' },
+          { code: 'pagi + siang', note: 'Jumlahkan dua Counter per kunci' },
+          {
+            code: 'per_meja = defaultdict(list)',
+            note: 'List kosong dibuat otomatis untuk kunci baru',
+          },
+          {
+            code: 'terakhir = deque(maxlen=3)',
+            note: 'Simpan tiga isi terakhir. Isi terlama dibuang otomatis',
+          },
+          {
+            code: 'antrean.popleft()',
+            note: 'Ambil dari depan antrean. Cepat di kedua ujung, tidak seperti `pop(0)` pada list',
+          },
+        ],
+      },
+      {
+        title: 'Regular expression',
+        lang: 'python',
+        rows: [
+          {
+            code: 're.fullmatch(r"[A-Z]{2}-\\d{2}", kode)',
+            note: 'Seluruh teks harus cocok. `KP-012` dan `kp-01` memberi None',
+          },
+          {
+            code: 're.match(r"[A-Z]{2}-\\d{2}", "KP-012")',
+            note: 'Hanya memeriksa awal teks, sehingga tetap cocok sebagai `KP-01`',
+          },
+          {
+            code: 're.search(r"Meja (?P<meja>\\d+)", catatan)',
+            note: 'Cari di mana saja. `cocok["meja"]` mengambil named group',
+          },
+          {
+            code: 're.findall(r"(\\d+)x ([A-Z]{2}-\\d{2})", catatan)',
+            note: 'Semua kecocokan, satu tuple per kecocokan bila pola punya group',
+          },
+          {
+            code: 're.sub(r"\\D", "", nomor)',
+            note: 'Hapus semua yang bukan angka dari nomor telepon',
+          },
+          {
+            code: 'POLA_KODE = re.compile(r"[A-Z]{2}-\\d{2}")',
+            note: 'Simpan pola untuk dipakai berulang',
+          },
+          { code: 'flags=re.IGNORECASE', note: 'Abaikan beda huruf besar dan kecil' },
+          { code: 'r"\\d+"', note: 'Raw string. Tanpa `r`, `"\\d+"` memunculkan `SyntaxWarning`' },
+        ],
+      },
+      {
+        title: 'argparse',
+        lang: 'python',
+        rows: [
+          {
+            code: 'parser = argparse.ArgumentParser(description="Laporan harian Kopi Pagi.", suggest_on_error=True)',
+            note: 'Pesan help dibuat otomatis. `suggest_on_error` baru di Python 3.14',
+          },
+          {
+            code: 'parser.add_argument("tanggal", type=date.fromisoformat)',
+            note: 'Positional argument yang langsung menjadi `date`',
+          },
+          {
+            code: 'parser.add_argument("--top", type=int, default=3, metavar="N")',
+            note: 'Optional argument dengan default. `metavar` memendekkan baris usage',
+          },
+          {
+            code: 'parser.add_argument("-v", "--verbose", action="store_true")',
+            note: 'Flag tanpa nilai, False bila tidak ditulis',
+          },
+          {
+            code: 'choices=["teks", "json", "semua"]',
+            note: "Batasi pilihan. Ketikan `jsn` dijawab `maybe you meant 'json'?`",
+          },
+          {
+            code: 'args = parser.parse_args()',
+            note: 'Hasilnya `Namespace`. `--batas-stok` dibaca sebagai `args.batas_stok`',
+          },
+          {
+            code: 'sys.exit(main())',
+            note: 'Teruskan angka dari `main` sebagai status keluar. Salah pakai argparse keluar 2',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'python-mahir',
+    title: 'Python Mahir',
+    group: 'Python',
+    summary:
+      'Iterator, generator, itertools, decorator, functools, context manager, type hints, dan mypy dari Python Mahir Bab 1 sampai 3 dalam satu halaman. Setiap baris dijalankan di Python 3.14.10.',
+    sections: [
+      {
+        title: 'Iterator dan generator',
+        lang: 'python',
+        rows: [
+          {
+            code: 'it = iter([18000, 15000])',
+            note: 'Ubah iterable menjadi iterator, lalu `next(it)` memberi 18000',
+          },
+          {
+            code: 'next(it, None)',
+            note: 'Nilai pengganti saat iterator habis, tanpa `StopIteration`',
+          },
+          {
+            code: 'yield baris.strip()',
+            note: 'Fungsi berisi `yield` menjadi generator, isinya baru berjalan saat diminta',
+          },
+          {
+            code: 'yield from daftar',
+            note: 'Berikan semua isi `daftar` satu per satu',
+          },
+          {
+            code: '(h * 90 // 100 for h in harga)',
+            note: 'Generator expression, lazy dan habis sekali jalan',
+          },
+          {
+            code: 'islice(gen, 3)',
+            note: 'Tiga isi pertama dari iterator apa pun, termasuk generator tanpa akhir',
+          },
+          {
+            code: 'groupby(sorted(data, key=kunci), key=kunci)',
+            note: 'Kelompokkan isi yang berurutan. Urutkan dulu dengan kunci yang sama',
+          },
+          {
+            code: 'batched(ids, 3, strict=True)',
+            note: 'Potongan tiga, dan potongan terakhir yang kurang memunculkan `ValueError`',
+          },
+          {
+            code: 'accumulate([18000, 15000, 22000])',
+            note: 'Total berjalan 18000, 33000, lalu 55000',
+          },
+        ],
+      },
+      {
+        title: 'Decorator dan functools',
+        lang: 'python',
+        rows: [
+          {
+            code: '@wraps(fungsi)',
+            note: 'Salin nama dan docstring fungsi asli ke wrapper',
+          },
+          {
+            code: 'def wrapper(*args, **kwargs):',
+            note: 'Terima argumen apa pun lalu teruskan ke `fungsi(*args, **kwargs)`',
+          },
+          {
+            code: '@coba_lagi(3)',
+            note: 'Decorator factory selalu dengan kurung. Tanpa kurung hasilnya fungsi wrapper',
+          },
+          {
+            code: '@cache',
+            note: "Simpan hasil per argumen. Argumen list ditolak dengan `unhashable type: 'list'`",
+          },
+          {
+            code: '@lru_cache(maxsize=128)',
+            note: 'Cache berbatas, isi yang paling lama tidak dipakai dibuang lebih dulu',
+          },
+          {
+            code: 'harga.cache_info()',
+            note: 'Jumlah hits, misses, dan isi cache saat ini',
+          },
+          {
+            code: 'partial(diskon, persen=10)',
+            note: 'Fungsi baru dengan sebagian argumen dibekukan',
+          },
+        ],
+      },
+      {
+        title: 'Context manager',
+        lang: 'python',
+        rows: [
+          {
+            code: 'def __enter__(self):',
+            note: 'Dijalankan saat masuk `with`. Nilai kembaliannya diberikan ke nama sesudah `as`',
+          },
+          {
+            code: 'def __exit__(self, jenis, nilai, tb):',
+            note: 'Selalu dijalankan. Nilai benar yang dikembalikan meredam exception',
+          },
+          {
+            code: '@contextmanager',
+            note: 'Context manager dari generator, kode sesudah `yield` menjadi penutupnya',
+          },
+          {
+            code: 'yield laci',
+            note: 'Taruh di dalam `try` dengan `finally`, supaya penutup tetap berjalan saat ada exception',
+          },
+          {
+            code: 'with suppress(FileNotFoundError):',
+            note: 'Redam satu jenis exception dengan sengaja',
+          },
+          {
+            code: 'with redirect_stdout(buffer):',
+            note: 'Belokkan `print` sementara ke `io.StringIO`',
+          },
+          {
+            code: 'with chdir(folder):',
+            note: 'Pindah folder aktif selama blok, lalu kembali. Tidak aman untuk thread',
+          },
+          {
+            code: 'with ExitStack() as tumpukan:',
+            note: 'Gabungkan context manager yang jumlahnya baru diketahui saat berjalan',
+          },
+        ],
+      },
+      {
+        title: 'Type hints',
+        lang: 'python',
+        rows: [
+          {
+            code: 'def subtotal(harga: int, jumlah: int) -> int:',
+            note: 'Anotasi parameter dan nilai kembali. Python tidak memeriksanya saat berjalan',
+          },
+          {
+            code: 'harga: int | None = None',
+            note: 'Boleh kosong. Tangani `is None` sebelum dipakai',
+          },
+          {
+            code: 'def total(isi: Iterable[int]) -> int:',
+            note: 'Terima list, tuple, maupun generator, diambil dari `collections.abc`',
+          },
+          {
+            code: 'type AturanDiskon = Callable[[int], int]',
+            note: 'Alias tipe dengan pernyataan `type`, sejak Python 3.12',
+          },
+          {
+            code: 'Literal["teks", "json", "semua"]',
+            note: 'Hanya menerima nilai yang ditulis langsung',
+          },
+          {
+            code: 'def pertama[T](isi: Sequence[T]) -> T:',
+            note: 'Generic dengan tipe parameter, sejak Python 3.12',
+          },
+          {
+            code: 'class BisaMasukStruk(Protocol):',
+            note: 'Static duck typing, class lain cukup punya method yang didaftar',
+          },
+          {
+            code: 'class Ringkasan(TypedDict):',
+            note: 'Dict dengan kunci tertentu. Saat berjalan tetap dict biasa',
+          },
+          {
+            code: 'reveal_type(total)',
+            note: 'mypy mencetak tipe tebakannya, Python mencetak tipe saat berjalan',
+          },
+        ],
+      },
+      {
+        title: 'mypy',
+        lang: 'bash',
+        rows: [
+          {
+            code: 'mypy laporan.py',
+            note: 'Periksa tipe tanpa menjalankan. Fungsi tanpa anotasi dilewati',
+          },
+          {
+            code: 'mypy --check-untyped-defs label_total.py',
+            note: 'Ikut periksa isi fungsi yang belum beranotasi',
+          },
+          {
+            code: 'mypy --strict src tests',
+            note: 'Mode ketat, fungsi tanpa anotasi ditolak dengan `[no-untyped-def]`',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'python-uji-package-concurrency',
+    title: 'Uji, Package, dan Concurrency Python',
+    group: 'Python',
+    summary:
+      'pytest, packaging dengan pyproject.toml, pengukuran performa, thread, proses, dan asyncio dari Python Mahir Bab 4 sampai 6 dalam satu halaman. Setiap baris dijalankan di Python 3.14.10.',
+    sections: [
+      {
+        title: 'pytest',
+        lang: 'python',
+        rows: [
+          {
+            code: 'def test_subtotal():',
+            note: 'Fungsi uji di file `test_*.py`. Tanpa `assert`, uji selalu lulus',
+          },
+          {
+            code: '@pytest.fixture',
+            note: 'Persiapan yang diminta lewat nama parameter. Setiap uji mendapat hasil baru',
+          },
+          {
+            code: 'def test_stok(tmp_path):',
+            note: 'Folder sementara yang unik untuk setiap uji',
+          },
+          {
+            code: '@pytest.mark.parametrize("total, diskon", [(49_999, 0), (50_000, 5000)])',
+            note: 'Satu uji untuk setiap kumpulan data',
+          },
+          {
+            code: 'with pytest.raises(ValueError, match="XX-00"):',
+            note: 'Gagal dengan `DID NOT RAISE` bila exception tidak muncul',
+          },
+          {
+            code: 'assert rata == pytest.approx(18333.33, abs=0.01)',
+            note: 'Bandingkan float dengan toleransi',
+          },
+          {
+            code: 'monkeypatch.setattr(kasir, "harga_dari_server", palsu)',
+            note: 'Ganti di modul yang memakainya, dikembalikan setelah uji',
+          },
+          {
+            code: 'capsys.readouterr().out',
+            note: 'Keluaran `print` sejauh ini. Pembacaan kedua kosong',
+          },
+          {
+            code: '@pytest.mark.xfail(raises=KeyError, strict=True)',
+            note: 'Bug yang ditunda. Setelah diperbaiki, uji gagal dengan `XPASS(strict)`',
+          },
+          {
+            code: 'with pytest.RaisesGroup(ConnectionError):',
+            note: 'Periksa `ExceptionGroup`, misalnya dari `TaskGroup`',
+          },
+        ],
+      },
+      {
+        title: 'Package',
+        lang: 'bash',
+        rows: [
+          {
+            code: 'python -m pip install build==1.6.1',
+            note: 'Pasang build frontend di venv project',
+          },
+          {
+            code: 'python -m build',
+            note: 'Buat sdist `.tar.gz` dan wheel `.whl` di folder `dist`',
+          },
+          {
+            code: 'python -m zipfile -l dist/kopi_laporan-0.1.0-py3-none-any.whl',
+            note: 'Periksa isi wheel sebelum dikirim',
+          },
+          {
+            code: 'python -m pip install -e .',
+            note: 'Editable install. Pasang ulang setelah versi atau script berubah',
+          },
+          {
+            code: 'python -m pip install --group dev',
+            note: 'Pasang dependency group dari `pyproject.toml` di folder aktif',
+          },
+          {
+            code: 'python -m pip show -f kopi-laporan',
+            note: 'Daftar semua file yang dipasang, termasuk script di `bin`',
+          },
+          {
+            code: "python3 -c \"import tomllib; tomllib.load(open('pyproject.toml', 'rb'))\"",
+            note: 'Periksa TOML. Tidak ada keluaran berarti file-nya sah',
+          },
+        ],
+      },
+      {
+        title: 'pyproject.toml',
+        lang: 'toml',
+        rows: [
+          {
+            code: 'requires = ["hatchling==1.33.0"]',
+            note: 'Build backend di `[build-system]`, dipasang otomatis oleh frontend',
+          },
+          {
+            code: 'version = "0.1.0"',
+            note: 'Selalu bertanda kutip. Tanpa kutip, 0.10 dibaca sebagai 0.1',
+          },
+          {
+            code: 'requires-python = ">=3.14"',
+            note: 'pip menolak memasang di Python yang lebih lama',
+          },
+          {
+            code: 'laporan-kopi = "kopi_laporan.cli:main"',
+            note: 'Di `[project.scripts]`. Fungsinya dipanggil tanpa argumen',
+          },
+          {
+            code: 'dependencies = ["tzdata; sys_platform == \'win32\'"]',
+            note: 'Dependency yang hanya dipasang di Windows',
+          },
+          {
+            code: 'dev = [{ include-group = "test" }, "mypy==2.4.1"]',
+            note: 'Dependency group, tidak ikut metadata package',
+          },
+        ],
+      },
+      {
+        title: 'Mengukur',
+        lang: 'python',
+        rows: [
+          {
+            code: 'min(timeit.repeat(fungsi, number=3, repeat=3))',
+            note: 'Waktu terbaik dari beberapa pengukuran',
+          },
+          {
+            code: 'with cProfile.Profile() as profil:',
+            note: 'Catat setiap fungsi yang dipanggil di dalam blok',
+          },
+          {
+            code: 'pstats.Stats(profil).sort_stats("cumulative").print_stats(2)',
+            note: 'Dua fungsi dengan `cumtime` terbesar',
+          },
+        ],
+      },
+      {
+        title: 'Thread dan proses',
+        lang: 'python',
+        rows: [
+          {
+            code: 'with ThreadPoolExecutor(max_workers=4) as pelaksana:',
+            note: 'Untuk pekerjaan menunggu. Keluar blok berarti semua selesai',
+          },
+          {
+            code: 'pelaksana.map(kirim_laporan, CABANG)',
+            note: 'Hasil sesuai urutan masukan. Exception muncul saat hasilnya diambil',
+          },
+          {
+            code: 'future = pelaksana.submit(kirim_laporan, "Medan")',
+            note: 'Satu pekerjaan, hasil atau exception lewat `future.result()`',
+          },
+          {
+            code: 'with kunci:',
+            note: '`threading.Lock` sebagai context manager untuk data bersama',
+          },
+          {
+            code: 'ProcessPoolExecutor(max_workers=4)',
+            note: 'Hitungan murni di proses lain, dengan `if __name__ == "__main__":`',
+          },
+          {
+            code: 'InterpreterPoolExecutor(max_workers=4)',
+            note: 'Baru di Python 3.14, interpreter dengan GIL sendiri di satu proses',
+          },
+          {
+            code: 'sys._is_gil_enabled()',
+            note: '`True` di build bawaan CPython',
+          },
+        ],
+      },
+      {
+        title: 'asyncio',
+        lang: 'python',
+        rows: [
+          {
+            code: 'async def kirim_laporan(cabang):',
+            note: 'Coroutine. Memanggilnya hanya membuat objek coroutine',
+          },
+          {
+            code: 'asyncio.run(main())',
+            note: 'Jalankan coroutine utama dengan event loop baru',
+          },
+          {
+            code: 'await asyncio.gather(*tugas)',
+            note: 'Jalankan bersamaan, hasil sesuai urutan masukan',
+          },
+          {
+            code: 'await asyncio.sleep(0.3)',
+            note: 'Tunggu tanpa menahan event loop. `time.sleep` menahannya',
+          },
+          {
+            code: 'await asyncio.to_thread(kirim_lama, cabang)',
+            note: 'Jalankan fungsi biasa yang memblokir di thread lain',
+          },
+          {
+            code: 'async with asyncio.timeout(1.0):',
+            note: 'Batas waktu, lewat dari itu `TimeoutError`',
+          },
+          {
+            code: 'async with asyncio.TaskGroup() as grup:',
+            note: 'Satu task gagal, sisanya dibatalkan, lalu `ExceptionGroup`',
+          },
+          {
+            code: 'except* ConnectionError as kelompok:',
+            note: 'Tangkap exception di dalam `ExceptionGroup`',
+          },
         ],
       },
     ],
