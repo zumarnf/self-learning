@@ -36,14 +36,42 @@ function collectBlocks(): { block: Block; where: string }[] {
 }
 
 describe('bentuk kurikulum', () => {
-  it('punya lima jalur yang berisi, Fullstack Developer, QA Engineer, Spreadsheet, Data Science, lalu Python', () => {
+  it('punya enam jalur yang berisi, Fullstack Developer, QA Engineer, Spreadsheet, Data Science, Python, lalu Ekonomi', () => {
     expect(getTracks().map((track) => track.slug)).toEqual([
       'fullstack',
       'qa-engineer',
       'spreadsheet',
       'data-science',
       'python',
+      'ekonomi',
     ]);
+  });
+
+  it('jalur Ekonomi dimulai dari Pengantar Ekonomi, tidak menyambung dari Python', () => {
+    const firstEkonomi = allLessons.find((l) => l.category.track === 'ekonomi');
+    const lastPython = allLessons.filter((l) => l.category.track === 'python').at(-1);
+    expect(firstEkonomi?.category.slug).toBe('pengantar-ekonomi');
+    expect(getNeighbours(firstEkonomi?.key ?? '').previous).toBeUndefined();
+    expect(getNeighbours(lastPython?.key ?? '').next).toBeUndefined();
+  });
+
+  it('jalur Ekonomi berurutan Pengantar, Mikroekonomi, Makroekonomi, lalu Teori, masing-masing menyambung dari yang sebelumnya', () => {
+    const kategori = curriculum.filter((c) => c.track === 'ekonomi').map((c) => c.slug);
+    expect(kategori).toEqual([
+      'pengantar-ekonomi',
+      'mikroekonomi',
+      'makroekonomi',
+      'teori-ekonomi',
+    ]);
+    const lastPengantar = allLessons.filter((l) => l.category.slug === 'pengantar-ekonomi').at(-1);
+    const firstMikro = allLessons.find((l) => l.category.slug === 'mikroekonomi');
+    expect(getNeighbours(firstMikro?.key ?? '').previous?.key).toBe(lastPengantar?.key);
+    const lastMikro = allLessons.filter((l) => l.category.slug === 'mikroekonomi').at(-1);
+    const firstMakro = allLessons.find((l) => l.category.slug === 'makroekonomi');
+    expect(getNeighbours(firstMakro?.key ?? '').previous?.key).toBe(lastMikro?.key);
+    const lastMakro = allLessons.filter((l) => l.category.slug === 'makroekonomi').at(-1);
+    const firstTeori = allLessons.find((l) => l.category.slug === 'teori-ekonomi');
+    expect(getNeighbours(firstTeori?.key ?? '').previous?.key).toBe(lastMakro?.key);
   });
 
   it('jalur Data Science dimulai dari Python untuk Data, tidak menyambung dari Spreadsheet', () => {
@@ -460,8 +488,35 @@ describe('aturan konten', () => {
     }
     // 2026-11-04: 33 grafik di Bab 3 Visualisasi, lalu 5 di Bab 4, lalu 4 di Machine Learning Bab 1 dan 3 di Bab 2.
     // 2026-11-05: 2 grafik di Machine Learning Bab 3, lalu 4 di Bab 4.
+    // 2026-11-25: 3 diagram di Pengantar Ekonomi Bab 2, digambar alat/grafik.py (ADR-0012).
+    // 2026-11-25: 7 diagram di Pengantar Ekonomi Bab 3.
+    // 2026-11-25: 5 diagram di Pengantar Ekonomi Bab 4, satu di antaranya dari tabel BPS.
+    // 2026-11-25: 5 diagram surplus, harga maksimum dan minimum, pajak, dan subsidi di Bab 5.
+    // 2026-11-25: 3 diagram utilitas dan permintaan di Mikroekonomi Bab 1.
+    // 2026-11-25: 3 diagram produk, biaya jangka pendek, dan biaya jangka panjang di Mikroekonomi Bab 2.
+    // 2026-11-26: 3 diagram laba kios, penawaran satu kios, dan pasar jangka panjang di Mikroekonomi Bab 3.
+    // 2026-11-26: 3 diagram laba monopoli, deadweight loss, dan monopoli alamiah di Mikroekonomi Bab 4.
+    // 2026-11-26: 4 diagram kedai jangka pendek dan panjang, hasil oligopoli, dan kurva reaksi di Mikroekonomi Bab 5.
+    // 2026-11-26: 4 diagram permintaan barista, jam kerja Dimas, pasar barista, dan monopsoni di Mikroekonomi Bab 6.
+    // 2026-11-27: 3 diagram eksternalitas negatif, eksternalitas positif, dan pajak Pigou di Mikroekonomi Bab 7.
+    // 2026-11-27: 2 diagram kesenjangan kemiskinan dan kurva Lorenz di Mikroekonomi Bab 8.
+    // 2026-11-27: 3 diagram struktur PDB pengeluaran, PDB nominal dan riil, dan pertumbuhan triwulanan di Makroekonomi Bab 1.
+    // 2026-11-27: 4 diagram pertumbuhan majemuk, produktivitas sektor, hasil mesin, dan kelompok pendapatan di Makroekonomi Bab 2.
+    // 2026-11-27: 4 diagram penduduk usia kerja, TPT Agustus, pengangguran stabil, dan komposisi pekerja di Makroekonomi Bab 3.
+    // 2026-11-27: 4 diagram inflasi tahunan, andil kelompok pengeluaran, daya beli, dan harga pangan 1953 sampai 1965 di Makroekonomi Bab 4.
+    // 2026-11-27: 5 diagram keseimbangan AD AS, SRAS bergeser, AD bergeser, pengganda, dan inflasi dengan TPT Indonesia di Makroekonomi Bab 5.
+    // 2026-11-27: 3 diagram komponen M2, neraca bank, dan penciptaan simpanan di Makroekonomi Bab 6.
+    // 2026-11-28: 4 diagram BI-Rate 2026, jalur transmisi, suku bunga dana federal, dan selisih inflasi dari sasaran di Makroekonomi Bab 7.
+    // 2026-11-28: 5 diagram postur APBN 2026, defisit 2018 sampai 2026, rasio utang sekawasan, crowding out, dan realisasi APBN s.d. Oktober 2026 di Makroekonomi Bab 8.
+    // 2026-11-28: 5 diagram tarif impor, transaksi berjalan per triwulan, pasar valuta asing, rasio tingkat harga, dan kurs rupiah 1985 sampai 2025 di Makroekonomi Bab 9.
+    // 2026-11-28: 4 diagram pertumbuhan PDB Indonesia 1990 sampai 2025 dan pertumbuhan 1998, 2009, dan 2020 di beberapa negara di Makroekonomi Bab 10.
+    // 2026-11-28: 1 diagram tiga kelas masyarakat menurut fisiokrat di Teori Bab 1.
+    // 2026-11-28: 2 diagram sewa tanah Ricardo dan ramalan Malthus dibanding data Indonesia 1961 sampai 2024 di Teori Bab 2.
+    // 2026-11-29: 1 diagram PDB per kapita riil Tiongkok dan Vietnam sejak reformasi di Teori Bab 3.
+    // 2026-11-29: 2 diagram porsi belanja bukan makanan perkotaan 2025 dan dua pasar kopi dan teh di Teori Bab 4.
+    // 2026-12-01: 2 diagram porsi konsumsi rumah tangga serta tabungan dan rasio ketergantungan Indonesia di Teori Bab 5.
     // Turun berarti grafik hilang.
-    expect(banyak).toBeGreaterThanOrEqual(51);
+    expect(banyak).toBeGreaterThanOrEqual(151);
   });
 
   /** A chart's alt text must say what the chart shows, not merely that it is a chart. */
@@ -736,6 +791,38 @@ describe('istilah & rujukan resmi (ADR-0006)', () => {
       'python-mahir/testing-pytest',
       'python-mahir/membuat-package',
       'python-mahir/concurrency-dan-performa',
+      'pengantar-ekonomi/berpikir-seperti-ekonom',
+      'pengantar-ekonomi/pilihan-produksi-pertukaran',
+      'pengantar-ekonomi/permintaan-dan-penawaran',
+      'pengantar-ekonomi/elastisitas',
+      'pengantar-ekonomi/campur-tangan-pemerintah',
+      'mikroekonomi/pilihan-konsumen',
+      'mikroekonomi/produksi-dan-biaya',
+      'mikroekonomi/persaingan-sempurna',
+      'mikroekonomi/monopoli',
+      'mikroekonomi/oligopoli-dan-game-theory',
+      'mikroekonomi/pasar-tenaga-kerja',
+      'mikroekonomi/kegagalan-pasar',
+      'mikroekonomi/kemiskinan-dan-ketimpangan',
+      'makroekonomi/mengukur-perekonomian',
+      'makroekonomi/pertumbuhan-ekonomi',
+      'makroekonomi/pengangguran',
+      'makroekonomi/inflasi',
+      'makroekonomi/permintaan-penawaran-agregat',
+      'makroekonomi/uang-dan-perbankan',
+      'makroekonomi/kebijakan-moneter',
+      'makroekonomi/kebijakan-fiskal',
+      'makroekonomi/ekonomi-internasional',
+      'makroekonomi/krisis-ekonomi',
+      'teori-ekonomi/akar-pemikiran-ekonomi',
+      'teori-ekonomi/ekonomi-klasik',
+      'teori-ekonomi/marx',
+      'teori-ekonomi/ekonomi-neoklasik',
+      'teori-ekonomi/keynes',
+      'teori-ekonomi/monetarisme-austria',
+      'teori-ekonomi/klasik-baru-keynesian-baru',
+      'teori-ekonomi/perilaku-institusional',
+      'teori-ekonomi/pemikiran-ekonomi-indonesia',
     ];
 
     const denganTerms = lessonsWithBlock('terms');
@@ -824,7 +911,20 @@ describe('istilah & rujukan resmi (ADR-0006)', () => {
     // 2026-11-21: Python Mahir Bab 4 Testing dengan pytest — 5 sub-bab. Kumulatif 743.
     // 2026-11-21: Python Mahir Bab 5 Membuat Package — 5 sub-bab. Kumulatif 748.
     // 2026-11-21: Python Mahir Bab 6 Concurrency dan Performa — 5 sub-bab. Kumulatif 753.
-    expect(lessonsWithBlock('references').size).toBeGreaterThanOrEqual(753);
+    // 2026-11-25: jalur Ekonomi, Pengantar Ekonomi Bab 1 Berpikir Seperti Ekonom — 6 sub-bab. Kumulatif 759.
+    // 2026-11-25: Pengantar Ekonomi Bab 2 Pilihan, Produksi, dan Pertukaran — 6 sub-bab. Kumulatif 765.
+    // 2026-11-25: Pengantar Ekonomi Bab 3 Permintaan dan Penawaran — 7 sub-bab. Kumulatif 772.
+    // 2026-11-25: Pengantar Ekonomi Bab 4 Elastisitas — 5 sub-bab. Kumulatif 777.
+    // 2026-11-25: Pengantar Ekonomi Bab 5 Pasar dan Campur Tangan Pemerintah — 5 sub-bab. Kumulatif 782.
+    // 2026-11-25: Mikroekonomi Bab 1 Pilihan Konsumen — 5 sub-bab. Kumulatif 787.
+    // 2026-11-25: Mikroekonomi Bab 2 Produksi dan Biaya — 5 sub-bab. Kumulatif 792.
+    // 2026-11-26: Mikroekonomi Bab 3 Persaingan Sempurna — 5 sub-bab. Kumulatif 797.
+    // 2026-11-26: Mikroekonomi Bab 4 Monopoli dan Persaingan Usaha — 5 sub-bab. Kumulatif 802.
+    // 2026-11-26: Mikroekonomi Bab 5 Oligopoli dan Game Theory — 5 sub-bab. Kumulatif 807.
+    // 2026-11-26: Mikroekonomi Bab 6 Pasar Tenaga Kerja — 4 sub-bab. Kumulatif 811.
+    // 2026-11-27: Mikroekonomi Bab 7 Kegagalan Pasar — 5 sub-bab. Kumulatif 816.
+    // 2026-11-27: Mikroekonomi Bab 8 Kemiskinan dan Ketimpangan — 4 sub-bab. Kumulatif 820.
+    expect(lessonsWithBlock('references').size).toBeGreaterThanOrEqual(894);
   });
 
   /**
@@ -856,6 +956,10 @@ describe('istilah & rujukan resmi (ADR-0006)', () => {
     { slug: 'python-dasar', jumlah: 29 },
     { slug: 'python-menengah', jumlah: 26 },
     { slug: 'python-mahir', jumlah: 29 },
+    { slug: 'pengantar-ekonomi', jumlah: 29 },
+    { slug: 'mikroekonomi', jumlah: 38 },
+    { slug: 'makroekonomi', jumlah: 46 },
+    { slug: 'teori-ekonomi', jumlah: 28 },
   ] as const;
 
   for (const { slug, jumlah } of kategoriTuntas) {
@@ -1165,10 +1269,10 @@ describe('istilah praktisi data science (K27, plans/jalur-data-science)', () => 
 });
 
 describe('ukuran kurikulum yang dijanjikan dokumen', () => {
-  it('96 bab dan 753 sub-bab', () => {
+  it('128 bab dan 894 sub-bab', () => {
     const chapters = curriculum.reduce((total, category) => total + category.chapters.length, 0);
-    expect(chapters).toBe(96);
-    expect(allLessons.length).toBe(753);
+    expect(chapters).toBe(128);
+    expect(allLessons.length).toBe(894);
   });
 
   /**
@@ -1274,8 +1378,21 @@ describe('ukuran kurikulum yang dijanjikan dokumen', () => {
     // 2026-11-21: Python Mahir Bab 4 Testing dengan pytest, 4.1 sampai 4.5. Total 743.
     // 2026-11-21: Python Mahir Bab 5 Membuat Package, 5.1 sampai 5.5. Total 748.
     // 2026-11-21: Python Mahir Bab 6 Concurrency dan Performa, 6.1 sampai 6.5. Python Mahir tuntas. Total 753.
+    // 2026-11-25: jalur Ekonomi, Pengantar Ekonomi Bab 1 Berpikir Seperti Ekonom, 1.1 sampai 1.6. Total 759.
+    // 2026-11-25: Pengantar Ekonomi Bab 2 Pilihan, Produksi, dan Pertukaran, 2.1 sampai 2.6. Total 765.
+    // 2026-11-25: Pengantar Ekonomi Bab 3 Permintaan dan Penawaran, 3.1 sampai 3.7. Total 772.
+    // 2026-11-25: Pengantar Ekonomi Bab 4 Elastisitas, 4.1 sampai 4.5. Total 777.
+    // 2026-11-25: Pengantar Ekonomi Bab 5 Pasar dan Campur Tangan Pemerintah, 5.1 sampai 5.5. Total 782.
+    // 2026-11-25: Mikroekonomi Bab 1 Pilihan Konsumen, 1.1 sampai 1.5. Total 787.
+    // 2026-11-25: Mikroekonomi Bab 2 Produksi dan Biaya, 2.1 sampai 2.5. Total 792.
+    // 2026-11-26: Mikroekonomi Bab 3 Persaingan Sempurna, 3.1 sampai 3.5. Total 797.
+    // 2026-11-26: Mikroekonomi Bab 4 Monopoli dan Persaingan Usaha, 4.1 sampai 4.5. Total 802.
+    // 2026-11-26: Mikroekonomi Bab 5 Oligopoli dan Game Theory, 5.1 sampai 5.5. Total 807.
+    // 2026-11-26: Mikroekonomi Bab 6 Pasar Tenaga Kerja, 6.1 sampai 6.4. Total 811.
+    // 2026-11-27: Mikroekonomi Bab 7 Kegagalan Pasar, 7.1 sampai 7.5. Total 816.
+    // 2026-11-27: Mikroekonomi Bab 8 Kemiskinan dan Ketimpangan, 8.1 sampai 8.4. Total 820.
     // Angka ini tidak boleh turun — penurunan berarti materi hilang.
-    expect(written).toBe(753);
+    expect(written).toBe(894);
   });
 });
 

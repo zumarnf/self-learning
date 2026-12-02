@@ -100,10 +100,14 @@ describe('cheatsheet — cakupan (ratchet)', () => {
   // 2026-11-20: dua lembar Python, 59 baris, dijalankan di plans/jalur-python/kasus/cs-python.py.
   // 2026-11-21: dua lembar Python Menengah, 84 baris, dijalankan di kasus/cs-python-menengah.py.
   // 2026-11-21: dua lembar Python Mahir, 77 baris, dijalankan di kasus/cs-python-mahir.py.
-  it('memuat minimal 36 lembar dan 1268 baris', () => {
+  // 2026-11-25: dua lembar Pengantar Ekonomi, 43 baris, angkanya dicek plans/jalur-ekonomi/hitung/ringkasan.py.
+  // 2026-11-27: dua lembar Mikroekonomi, 50 baris, angkanya dicek hitung/mikro-ringkasan.py.
+  // 2026-11-28: dua lembar Makroekonomi, 48 baris, angkanya dicek hitung/makro-ringkasan.py.
+  // 2026-12-02: dua lembar Teori dan Aliran Pemikiran Ekonomi, 53 baris, angkanya dicek hitung/teori-ringkasan.py.
+  it('memuat minimal 44 lembar dan 1462 baris', () => {
     const baris = cheatsheets.flatMap((s) => s.sections.flatMap((x) => x.rows));
-    expect(cheatsheets.length).toBeGreaterThanOrEqual(36);
-    expect(baris.length).toBeGreaterThanOrEqual(1268);
+    expect(cheatsheets.length).toBeGreaterThanOrEqual(44);
+    expect(baris.length).toBeGreaterThanOrEqual(1462);
   });
 
   it('setiap kelompok punya minimal satu lembar', () => {

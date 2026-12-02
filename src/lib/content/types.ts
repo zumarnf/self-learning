@@ -221,6 +221,114 @@ export const OFFICIAL_DOC_HOSTS = [
   'build.pypa.io',
   'hatch.pypa.io',
   'pip.pypa.io',
+  // Economics track (plans/jalur-ekonomi/planning.md, K3 and K16), added with the first lesson that
+  // cites each. Economics has no single "official documentation", so the user chose three kinds of
+  // primary source, and each host below is the publisher of the thing a lesson states:
+  //   - openstax.org publishes Principles of Economics 3e (Rice University, CC BY 4.0), the open
+  //     textbook whose definitions and chapter order the track follows. Its pages are a JavaScript
+  //     application, so links are verified by rendering them in headless Chromium, not with curl.
+  //   - www.bps.go.id is Statistics Indonesia, the only publisher of the official labour, price,
+  //     and output figures the lessons quote with their release date.
+  //   - www.bi.go.id is Bank Indonesia, the only primary source for its own monetary objectives.
+  //     It answers curl only over IPv4 with a browser user agent.
+  //   - peraturan.bpk.go.id is the Audit Board's legal database (JDIH BPK), which serves the
+  //     official PDF of every law and ministerial regulation the lessons cite, from UUD 1945 to the
+  //     excise tariffs.
+  //   - www.nobelprize.org is the Nobel Foundation's own account of the laureates' work, the
+  //     primary source for theories that became prize-winning research.
+  // News sites, Wikipedia, and Investopedia were rejected for the same reason personal sites were
+  // rejected above.
+  'openstax.org',
+  'www.bps.go.id',
+  'www.bi.go.id',
+  'peraturan.bpk.go.id',
+  'www.nobelprize.org',
+  // Pengantar Ekonomi Bab 2. www.mkri.id is the Constitutional Court's own site, the only primary
+  // source for its rulings, including the 2004 electricity ruling that interprets "dikuasai oleh
+  // negara" in Pasal 33. www.worldbank.org is the World Bank's own country overview, cited for
+  // China's reform since 1978 as the Bank states it.
+  'www.mkri.id',
+  'www.worldbank.org',
+  // Pengantar Ekonomi Bab 4. documents1.worldbank.org is where the World Bank serves the PDF of
+  // its own policy notes, here the April 2019 note on tobacco taxation that reports cigarette price
+  // elasticities for Indonesia. The publication page links to this host for the document itself.
+  'documents1.worldbank.org',
+  // Pengantar Ekonomi Bab 5. peraturan.go.id is the Ministry of Law's national regulation database,
+  // which serves the official PDF of each Peraturan Badan Pangan Nasional, including the rice ceiling
+  // price table. jdih.badanpangan.go.id is the food agency's own legal database, the only official
+  // copy found of its decisions such as the farm-gate paddy purchase price. www.esdm.go.id and
+  // migas.esdm.go.id are the Ministry of Energy's press releases and the decree setting the
+  // subsidised fuel price in September 2022.
+  'peraturan.go.id',
+  'jdih.badanpangan.go.id',
+  'www.esdm.go.id',
+  'migas.esdm.go.id',
+  // Mikroekonomi Bab 3. www.eia.gov is the U.S. Energy Information Administration, the federal
+  // statistics agency for energy, cited for its own production figures and its account of wells
+  // shut in when prices fell in 2020. www.dallasfed.org is the Federal Reserve Bank of Dallas, whose
+  // quarterly energy survey asks producers the oil price they need to cover operating costs and to
+  // drill a new well, the shutdown and break-even prices of a real industry.
+  'www.eia.gov',
+  'www.dallasfed.org',
+  // Mikroekonomi Bab 4. putusan.kppu.go.id is the competition commission's own database of rulings,
+  // which serves the official copy of each decision; the commission's main site refuses automated
+  // reads, so its rulings are cited from here. www.fda.gov is the U.S. Food and Drug Administration,
+  // cited for its own study of generic drug prices by number of competitors.
+  'putusan.kppu.go.id',
+  'www.fda.gov',
+  // Makroekonomi Bab 1. datahelpdesk.worldbank.org serves the World Bank's own page "World Bank
+  // Country and Lending Groups", the official statement of the GNI per capita thresholds and of the
+  // income group each economy belongs to for the current fiscal year.
+  'datahelpdesk.worldbank.org',
+  // Makroekonomi Bab 4. www.bundesbank.de is the Deutsche Bundesbank, Germany's central bank, cited for
+  // its own page on the history of inflation in Germany: war finance through the Reichsbank, the 1923
+  // hyperinflation, and the war debt of 154 billion Mark that was worth 15.4 Pfennig on the day the
+  // Rentenmark was introduced.
+  'www.bundesbank.de',
+  // Makroekonomi Bab 6. lps.go.id is Lembaga Penjamin Simpanan, Indonesia's deposit insurer, the only primary source
+  // for its own guarantee limit, the conditions a claim must meet, and the guarantee rate it sets each period.
+  // www.bankofengland.co.uk is the UK central bank, cited for its 2014 Quarterly Bulletin article on how commercial
+  // banks create money by lending, the central bank's own account of the process.
+  'lps.go.id',
+  'www.bankofengland.co.uk',
+  // Makroekonomi Bab 7. www.federalreserve.gov is the Board of Governors of the Federal Reserve System, the
+  // primary source for the FOMC's own composition, its dual mandate and 2 percent goal, the history of its target
+  // range, and the text of each FOMC statement.
+  'www.federalreserve.gov',
+  // Makroekonomi Bab 8. media.kemenkeu.go.id is where the Ministry of Finance serves its own PDFs: the monthly APBN
+  // KiTa presentations with the budget outturn, and the financial notes (Nota Keuangan) with deficit, financing, and
+  // debt tables. mediakeuangan.kemenkeu.go.id is the ministry's own magazine, cited for its definition of the primary
+  // balance. economy-finance.ec.europa.eu is the European Commission's own economic governance site, cited for the 3 and
+  // 60 percent of GDP thresholds that open an excessive deficit procedure. EUR-Lex is not used: it answers automated
+  // requests with an AWS WAF challenge.
+  'media.kemenkeu.go.id',
+  'mediakeuangan.kemenkeu.go.id',
+  'economy-finance.ec.europa.eu',
+  // Makroekonomi Bab 9. www.wto.org for the principles of the trading system and safeguards, history.state.gov (the
+  // U.S. State Department's Office of the Historian) for the Smoot-Hawley tariff, www.hkma.gov.hk for Hong Kong's
+  // Linked Exchange Rate System, and api.worldbank.org for the official exchange rate and PPP conversion factor
+  // series. data.worldbank.org, the usual front end for those series, answers automated requests with 403.
+  'www.wto.org',
+  'history.state.gov',
+  'www.hkma.gov.hk',
+  'api.worldbank.org',
+  // Teori dan Aliran Pemikiran Ekonomi. gutenberg.pglaf.org is the official mirror run by the Project Gutenberg Literary
+  // Archive Foundation, cited for public domain works such as The Wealth of Nations while gutenberg.org was down for
+  // maintenance (planning.md, K19). www.unesco.org for the Memory of the World record of Ibn Khaldun's Kitab al-Ibar.
+  'gutenberg.pglaf.org',
+  'www.unesco.org',
+  // Teori Bab 4. Marshall's Principles is not on the PGLAF mirror, so his place in Cambridge and one quotation come from
+  // the University of Cambridge itself: the Faculty of Economics history page, the Marshall Library, and the Cambridge
+  // Digital Library collection of the library's papers.
+  'www.econ.cam.ac.uk',
+  'www.marshall.econ.cam.ac.uk',
+  'cudl.lib.cam.ac.uk',
+  // Teori Bab 8. ojk.go.id is the Financial Services Authority, which publishes the national financial literacy and
+  // inclusion survey (SNLIK) jointly with BPS and LPS; the joint press release with the method notes is only on its site.
+  'ojk.go.id',
+  // Teori Bab 9. jdih.kemenkeu.go.id is the Ministry of Finance's legal database; it holds a clean text of the original
+  // Elucidation of the 1945 Constitution, compared in the lesson with the copy on www.mkri.id.
+  'jdih.kemenkeu.go.id',
   // Security & specifications
   'owasp.org',
   'cheatsheetseries.owasp.org',

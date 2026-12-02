@@ -16,7 +16,8 @@ import type { Block, QuizQuestion } from '@/lib/content/types';
  * finish nine unrelated categories first. Prerequisites may still point across paths — they are
  * advice, not a gate.
  */
-export type TrackSlug = 'fullstack' | 'qa-engineer' | 'spreadsheet' | 'data-science' | 'python';
+export type TrackSlug =
+  'fullstack' | 'qa-engineer' | 'spreadsheet' | 'data-science' | 'python' | 'ekonomi';
 
 export type Track = {
   slug: TrackSlug;
@@ -44,7 +45,11 @@ export type CategorySlug =
   | 'machine-learning'
   | 'python-dasar'
   | 'python-menengah'
-  | 'python-mahir';
+  | 'python-mahir'
+  | 'pengantar-ekonomi'
+  | 'mikroekonomi'
+  | 'makroekonomi'
+  | 'teori-ekonomi';
 
 export type ChapterRef = {
   category: CategorySlug;

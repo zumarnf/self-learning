@@ -9,6 +9,9 @@ import { frontendBasic } from './frontend-basic';
 import { frontendIntermediate } from './frontend-intermediate';
 import { keamananFullstack } from './keamanan-fullstack';
 import { machineLearning } from './machine-learning';
+import { mikroekonomi } from './mikroekonomi';
+import { makroekonomi } from './makroekonomi';
+import { pengantarEkonomi } from './pengantar-ekonomi';
 import { promptEngineering } from './prompt-engineering';
 import { pythonDasar } from './python-dasar';
 import { pythonMahir } from './python-mahir';
@@ -18,6 +21,7 @@ import { qaBasic } from './qa-basic';
 import { spreadsheetDasar } from './spreadsheet-dasar';
 import { spreadsheetMahir } from './spreadsheet-mahir';
 import { systemDesign } from './system-design';
+import { teoriEkonomi } from './teori-ekonomi';
 
 /**
  * The paths a reader can follow, in display order.
@@ -61,10 +65,17 @@ export const tracks: Track[] = [
     description:
       'Belajar bahasa Python dari nol sampai mahir, mengikuti dokumentasi resminya. Dimulai dari memasang Python dan menulis script pertama, lalu nilai, alur program, struktur data, dan fungsi, berlanjut ke modul, file, exception, dan class, sampai generator, decorator, type hints, testing dengan pytest, membuat package, dan concurrency. Semua contoh dijalankan sungguhan dengan Python 3.14. Kamu tidak perlu bisa memprogram untuk memulainya.',
   },
+  {
+    slug: 'ekonomi',
+    title: 'Ekonomi',
+    tagline: 'Dari kelangkaan sampai teori-teori besar ekonomi',
+    description:
+      'Memahami cara kerja ekonomi di Indonesia dan di dunia. Dimulai dari cara orang memilih saat sumber daya terbatas, lalu permintaan dan penawaran, struktur pasar, pertumbuhan, inflasi, kebijakan Bank Indonesia dan APBN, sampai aliran pemikiran ekonomi dari Adam Smith hingga behavioral economics. Materinya mengikuti buku teks terbuka OpenStax, data resmi BPS dan Bank Indonesia, serta peraturan yang berlaku. Kamu tidak perlu latar belakang ekonomi, dan hitungannya cukup dengan aljabar sederhana.',
+  },
 ];
 
 /**
- * The curriculum: 19 categories in 5 tracks, 96 chapters, 753 lessons (753 written).
+ * The curriculum: 23 categories in 6 tracks, 128 chapters, 894 lessons (894 written).
  *
  * Within a track, the array order IS the learning order — "previous/next" and the roadmap both
  * read it directly, so reordering here reorders that path. Categories of one track stay
@@ -92,4 +103,8 @@ export const curriculum: Curriculum = [
   pythonDasar,
   pythonMenengah,
   pythonMahir,
+  pengantarEkonomi,
+  mikroekonomi,
+  makroekonomi,
+  teoriEkonomi,
 ];

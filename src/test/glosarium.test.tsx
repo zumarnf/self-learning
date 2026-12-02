@@ -54,6 +54,44 @@ describe('halaman glosarium', () => {
     }
   });
 
+  it('saringan Mikroekonomi menampilkan seluruh istilah kategori yang sudah tuntas', async () => {
+    // K15 of plans/jalur-ekonomi: a finished category ships with its glossary. 2026-11-27: 50 entries,
+    // their numbers checked against the lessons by plans/jalur-ekonomi/hitung/ringkasan.py.
+    const user = userEvent.setup();
+    render(<GlosariumPage />);
+    const saringan = screen.getByRole('group', { name: 'Saring per kategori' });
+
+    await user.click(within(saringan).getByRole('button', { name: 'Mikroekonomi' }));
+    expect(istilahTampil()).toEqual(istilahKategori('mikroekonomi'));
+    expect(istilahTampil().length).toBeGreaterThanOrEqual(50);
+  });
+
+  it('saringan Makroekonomi menampilkan seluruh istilah kategori yang sudah tuntas', async () => {
+    // K15 of plans/jalur-ekonomi. 2026-11-28: 65 entries for the ten Makroekonomi chapters, their numbers
+    // checked against the lessons by plans/jalur-ekonomi/hitung/makro-ringkasan.py.
+    const user = userEvent.setup();
+    render(<GlosariumPage />);
+    const saringan = screen.getByRole('group', { name: 'Saring per kategori' });
+
+    await user.click(within(saringan).getByRole('button', { name: 'Makroekonomi' }));
+    expect(istilahTampil()).toEqual(istilahKategori('makroekonomi'));
+    expect(istilahTampil().length).toBeGreaterThanOrEqual(65);
+  });
+
+  it('saringan Teori dan Aliran Pemikiran Ekonomi menampilkan seluruh istilah kategori yang sudah tuntas', async () => {
+    // K15 of plans/jalur-ekonomi. 2026-12-02: 50 entries for the nine Teori chapters, their numbers
+    // checked against the lessons by plans/jalur-ekonomi/hitung/teori-ringkasan.py.
+    const user = userEvent.setup();
+    render(<GlosariumPage />);
+    const saringan = screen.getByRole('group', { name: 'Saring per kategori' });
+
+    await user.click(
+      within(saringan).getByRole('button', { name: 'Teori dan Aliran Pemikiran Ekonomi' }),
+    );
+    expect(istilahTampil()).toEqual(istilahKategori('teori-ekonomi'));
+    expect(istilahTampil().length).toBeGreaterThanOrEqual(50);
+  });
+
   it('saringan Semua menampilkan setiap entri tepat sekali', async () => {
     const user = userEvent.setup();
     render(<GlosariumPage />);

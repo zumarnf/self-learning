@@ -4041,4 +4041,1812 @@ export const glossary: GlossaryEntry[] = [
       'Async context manager yang menunggu semua task-nya selesai. Saat satu task gagal, task lain dibatalkan dan kegagalannya dimunculkan sebagai `ExceptionGroup: unhandled errors in a TaskGroup`, yang ditangkap dengan `except*`. `pytest.raises(ConnectionError)` tidak menangkap grup itu, sehingga ujinya memakai `pytest.RaisesGroup`.',
     lesson: 'python-mahir/concurrency-dan-performa/asyncio-taskgroup',
   },
+
+  /* Pengantar Ekonomi (plans/jalur-ekonomi/). Every number in these definitions appears in the
+     lesson the entry points to, checked by hitung/ringkasan.py, and the Kopi Pagi figures stay
+     illustrations exactly as the lessons label them. Official figures carry their source and period
+     here as in the lessons, because a glossary line read alone must not look like a current fact. */
+  {
+    term: 'Kelangkaan',
+    category: 'pengantar-ekonomi',
+    aliases: ['Scarcity', 'Ilmu ekonomi'],
+    definition:
+      'Keadaan ketika keinginan manusia akan barang, jasa, dan sumber daya lebih besar daripada yang tersedia. Dalam ilmu ekonomi kelangkaan tidak berarti barangnya hilang dari pasar. Rak minimarket yang penuh tetap berarti kelangkaan, karena uang, waktu, dan tenaga untuk membeli semuanya terbatas. Ilmu ekonomi adalah ilmu tentang cara manusia mengambil keputusan saat menghadapi kelangkaan.',
+    lesson: 'pengantar-ekonomi/berpikir-seperti-ekonom/kelangkaan',
+  },
+  {
+    term: 'Faktor produksi',
+    category: 'pengantar-ekonomi',
+    aliases: ['Sumber daya', 'Modal', 'Factors of production'],
+    definition:
+      'Sumber daya yang dipakai untuk menghasilkan barang dan jasa, yang di jalur ini dikelompokkan menjadi tenaga kerja, tanah dan sumber daya alam, modal, dan bahan baku. Modal dalam ilmu ekonomi berarti barang buatan manusia yang dipakai untuk menghasilkan barang lain, seperti mesin espresso dan gerinda kopi, bukan uang di rekening.',
+    lesson: 'pengantar-ekonomi/berpikir-seperti-ekonom/kelangkaan',
+  },
+  {
+    term: 'Biaya peluang',
+    category: 'pengantar-ekonomi',
+    aliases: ['Opportunity cost', 'Trade-off'],
+    definition:
+      'Nilai pilihan terbaik berikutnya yang dilepas saat memilih sesuatu, dan tidak selalu berupa uang. Dengan anggaran Rp90.000, kopi Rp18.000, dan tiket Rp4.500, satu gelas kopi bagi Dimas berarti melepas 4 tiket, dan satu tiket berarti melepas 0,25 gelas kopi. Biaya peluang sebuah barang adalah harganya dibagi harga barang lain.',
+    lesson: 'pengantar-ekonomi/berpikir-seperti-ekonom/biaya-peluang',
+  },
+  {
+    term: 'Garis anggaran',
+    category: 'pengantar-ekonomi',
+    aliases: ['Budget constraint', 'Kemiringan'],
+    definition:
+      'Gambaran semua kombinasi dua barang yang bisa dibeli dengan uang tertentu pada harga tertentu. Untuk Dimas persamaannya `90.000 = 18.000 × K + 4.500 × T`. Kemiringannya, yaitu harga barang di sumbu datar dibagi harga barang di sumbu tegak, sama dengan biaya peluang barang di sumbu datar. Saat harga tiket naik ke Rp6.000, garisnya berputar dan biaya peluang satu kopi turun menjadi 3 tiket.',
+    lesson: 'pengantar-ekonomi/berpikir-seperti-ekonom/biaya-peluang',
+  },
+  {
+    term: 'Analisis marginal',
+    category: 'pengantar-ekonomi',
+    aliases: ['Marginal', 'Manfaat marginal', 'Biaya marginal', 'Marginal analysis'],
+    definition:
+      'Cara memutuskan dengan membandingkan manfaat dan biaya dari satu langkah tambahan, bukan dari semua atau tidak sama sekali. Marginal di sini berarti tambahan satu unit, bukan pinggiran. Jam buka tambahan pertama Kopi Pagi memberi pendapatan tambahan Rp200.000 dengan biaya tambahan Rp185.000, jadi jam itu layak dibuka.',
+    lesson: 'pengantar-ekonomi/berpikir-seperti-ekonom/berpikir-di-margin',
+  },
+  {
+    term: 'Sunk cost',
+    category: 'pengantar-ekonomi',
+    aliases: ['Biaya tertanam'],
+    definition:
+      'Biaya yang sudah dikeluarkan dan tidak bisa diambil kembali, apa pun keputusan berikutnya, sehingga tidak boleh ikut menentukan keputusan. Bu Rina sudah menghabiskan Rp8.000.000 untuk menu Kopi Pandan. Yang menentukan apakah menu itu diteruskan adalah pendapatan Rp1.500.000 sebulan lawan biaya Rp2.100.000 sebulan, bukan uang yang sudah terlanjur keluar.',
+    lesson: 'pengantar-ekonomi/berpikir-seperti-ekonom/berpikir-di-margin',
+  },
+  {
+    term: 'Utilitas marginal yang menurun',
+    category: 'pengantar-ekonomi',
+    aliases: ['Law of diminishing marginal utility', 'Utilitas', 'Utility'],
+    definition:
+      'Pola bahwa semakin banyak seseorang memakai satu barang, semakin kecil tambahan kepuasan dari setiap unit berikutnya. Kepuasan Dimas dari gelas kopi pertama pagi hari jauh lebih besar daripada dari gelas ketiganya. Utilitas, yaitu kepuasan dari memakai barang, bersifat subjektif tetapi tetap nyata.',
+    lesson: 'pengantar-ekonomi/berpikir-seperti-ekonom/berpikir-di-margin',
+  },
+  {
+    term: 'Tarif marginal',
+    category: 'pengantar-ekonomi',
+    aliases: ['Tarif rata-rata', 'Penghasilan Kena Pajak', 'PKP'],
+    definition:
+      'Tarif yang dikenakan pada rupiah tambahan dari penghasilan, berbeda dari tarif rata-rata, yaitu seluruh pajak dibagi seluruh penghasilan kena pajak. Penghasilan kena pajak Rp70.000.000 setahun punya tarif marginal 15 persen, tetapi tarif rata-ratanya hanya 6,43 persen, karena lapisan pertamanya dikenai tarif yang lebih rendah. Lapisan dan tarifnya diatur Pasal 17 UU Pajak Penghasilan sebagaimana diubah UU Nomor 7 Tahun 2021.',
+    lesson: 'pengantar-ekonomi/berpikir-seperti-ekonom/berpikir-di-margin',
+  },
+  {
+    term: 'Insentif',
+    category: 'pengantar-ekonomi',
+    aliases: ['Disinsentif', 'Incentive'],
+    definition:
+      'Imbalan atau beban yang membuat sebuah pilihan lebih menarik atau kurang menarik, sehingga orang cenderung mengubah perilakunya. Bonus hanya salah satu bentuknya. Disinsentif adalah insentif yang membuat pilihan kurang menarik, seperti denda, pajak tambahan, atau antrean panjang. Insentif juga bisa membelokkan perilaku ke arah yang tidak dibayangkan pembuat aturannya.',
+    lesson: 'pengantar-ekonomi/berpikir-seperti-ekonom/insentif',
+  },
+  {
+    term: 'Cukai',
+    category: 'pengantar-ekonomi',
+    aliases: ['Harga jual eceran', 'HJE', 'Barang kena cukai'],
+    definition:
+      'Pungutan negara atas barang yang menurut Pasal 2 UU Nomor 39 Tahun 2007 antara lain konsumsinya perlu dikendalikan atau pemakaiannya dapat menimbulkan dampak negatif. Tarifnya ditulis per batang, misalnya Rp1.231 untuk sigaret kretek mesin golongan I pada 2024 dan 2025. Harga jual eceran di pita cukai adalah dasar penghitungan cukai, bukan harga di warung.',
+    lesson: 'pengantar-ekonomi/berpikir-seperti-ekonom/insentif',
+  },
+  {
+    term: 'Moral hazard',
+    category: 'pengantar-ekonomi',
+    definition:
+      'Kecenderungan menjadi kurang berhati-hati setelah risikonya ditanggung pihak lain. Kata moral di sini tidak menuduh orangnya jahat. Penjelasan Hadiah Nobel Ekonomi 2016 memakai contoh asuransi kendaraan, dan itulah alasan polis biasanya tidak mengganti seluruh kerugian.',
+    lesson: 'pengantar-ekonomi/berpikir-seperti-ekonom/insentif',
+  },
+  {
+    term: 'Ceteris paribus',
+    category: 'pengantar-ekonomi',
+    aliases: ['Hal lain tetap sama', 'Asumsi'],
+    definition:
+      'Frasa Latin yang berarti hal lain tetap sama, dibaca keteris paribus. Setiap kurva permintaan dan penawaran dibangun di atas asumsi ini, sehingga ramalan bahwa harga yang naik menurunkan jumlah yang dibeli hanya berlaku bila faktor lain tidak ikut berubah. Ekonom memakainya apa adanya, termasuk dalam buku berbahasa Indonesia.',
+    lesson: 'pengantar-ekonomi/berpikir-seperti-ekonom/model-dan-ceteris-paribus',
+  },
+  {
+    term: 'Diagram aliran melingkar',
+    category: 'pengantar-ekonomi',
+    aliases: ['Circular flow diagram', 'Rumah tangga', 'Perusahaan'],
+    definition:
+      'Model perekonomian berisi rumah tangga dan perusahaan yang bertemu di pasar barang dan jasa serta di pasar faktor produksi. Barang dan tenaga kerja mengalir ke satu arah, uang mengalir ke arah sebaliknya. Satu orang bisa berperan sebagai keduanya, misalnya Bu Rina yang menjadi rumah tangga saat berbelanja dan menjadi perusahaan saat menjalankan kedainya.',
+    lesson: 'pengantar-ekonomi/berpikir-seperti-ekonom/model-dan-ceteris-paribus',
+  },
+  {
+    term: 'Korelasi dan kausalitas',
+    category: 'pengantar-ekonomi',
+    aliases: ['Correlation', 'Causation'],
+    definition:
+      'Korelasi berarti dua hal cenderung bergerak bersama, kausalitas berarti satu hal benar-benar menyebabkan yang lain. Penjualan es kopi dan penjualan kipas angin sama-sama naik di musim panas, padahal es kopi tidak menyebabkan orang membeli kipas angin. Keduanya digerakkan hal ketiga, yaitu cuaca.',
+    lesson: 'pengantar-ekonomi/berpikir-seperti-ekonom/model-dan-ceteris-paribus',
+  },
+  {
+    term: 'Pernyataan positif dan normatif',
+    category: 'pengantar-ekonomi',
+    aliases: ['Positive statement', 'Normative statement'],
+    definition:
+      'Pernyataan positif menggambarkan dunia apa adanya dan bisa diuji benar atau salahnya, sedangkan pernyataan normatif menyatakan bagaimana dunia seharusnya, berdasarkan nilai. Kata positif tidak berarti benar. Pernyataan bahwa TPT Agustus 2026 sebesar 6 persen tetap pernyataan positif walaupun salah, karena rilis BPS menyebut 4,75 persen dan pernyataan itu bisa diperiksa.',
+    lesson: 'pengantar-ekonomi/berpikir-seperti-ekonom/positif-normatif-mikro-makro',
+  },
+  {
+    term: 'Mikroekonomi dan makroekonomi',
+    category: 'pengantar-ekonomi',
+    aliases: ['Mikroekonomi', 'Makroekonomi', 'Kebijakan moneter', 'Kebijakan fiskal'],
+    definition:
+      'Mikroekonomi memusatkan perhatian pada pelaku satu per satu, seperti rumah tangga, pekerja, dan perusahaan. Makroekonomi melihat perekonomian secara keseluruhan, seperti pertumbuhan produksi, pengangguran, kenaikan harga umum, anggaran negara, serta ekspor dan impor. Yang kecil dan besar adalah sudut pandangnya, bukan pentingnya.',
+    lesson: 'pengantar-ekonomi/berpikir-seperti-ekonom/positif-normatif-mikro-makro',
+  },
+  {
+    term: 'Poin persentase',
+    category: 'pengantar-ekonomi',
+    aliases: ['Persen poin', 'Basis poin', 'bps', 'Percentage point'],
+    definition:
+      'Satuan untuk selisih dua angka yang sama-sama berbentuk persen. Suku bunga dari 6 persen ke 6,5 persen naik 0,5 poin persentase, padahal sebagai persen perubahan kenaikannya 8,33 persen. Basis poin adalah seperseratus poin persentase, sehingga naik 25 bps berarti naik 0,25 poin persentase.',
+    lesson: 'pengantar-ekonomi/berpikir-seperti-ekonom/positif-normatif-mikro-makro',
+  },
+  {
+    term: 'Kurva kemungkinan produksi',
+    category: 'pengantar-ekonomi',
+    aliases: ['PPF', 'Production possibilities frontier', 'Batas kemungkinan produksi'],
+    definition:
+      'Gambar semua kombinasi terbanyak dua barang yang bisa dihasilkan dengan sumber daya dan teknologi yang ada. Untuk Kopi Pagi dalam satu jam, kombinasinya bergerak dari 100 gelas tanpa roti sampai 60 porsi roti tanpa gelas. Titik di dalam kurva bisa dibuat tetapi boros, sedangkan titik di luar kurva tidak bisa dibuat dengan sumber daya yang ada.',
+    lesson: 'pengantar-ekonomi/pilihan-produksi-pertukaran/kurva-kemungkinan-produksi',
+  },
+  {
+    term: 'Hukum biaya peluang yang meningkat',
+    category: 'pengantar-ekonomi',
+    aliases: ['Law of increasing opportunity cost'],
+    definition:
+      'Pola bahwa semakin banyak sebuah barang diproduksi, semakin besar biaya peluang untuk menambah satu unit lagi, karena sumber daya tidak sama cocoknya untuk semua pekerjaan. Di Kopi Pagi, biaya peluang satu porsi roti naik dari 0,25 gelas pada langkah pertama sampai 8,75 gelas pada langkah terakhir. Itulah sebabnya kurvanya melengkung keluar.',
+    lesson: 'pengantar-ekonomi/pilihan-produksi-pertukaran/kurva-kemungkinan-produksi',
+  },
+  {
+    term: 'Efisiensi produktif dan alokatif',
+    category: 'pengantar-ekonomi',
+    aliases: [
+      'Efisiensi produktif',
+      'Efisiensi alokatif',
+      'Productive efficiency',
+      'Allocative efficiency',
+    ],
+    definition:
+      'Efisiensi produktif berarti tidak mungkin menambah satu barang tanpa mengurangi barang lain, yaitu semua titik di atas kurva kemungkinan produksi. Efisiensi alokatif berarti dari titik-titik itu dipilih kombinasi yang paling diinginkan masyarakat. Titik C Kopi Pagi, 36 roti dan 85 gelas, efisien secara produktif, sedangkan titik R dengan 36 roti dan 65 gelas tidak, karena 20 gelas bisa ditambah tanpa mengurangi roti.',
+    lesson: 'pengantar-ekonomi/pilihan-produksi-pertukaran/kurva-kemungkinan-produksi',
+  },
+  {
+    term: 'Spesialisasi',
+    category: 'pengantar-ekonomi',
+    aliases: ['Pembagian kerja', 'Division of labor', 'Skala ekonomi', 'Economies of scale'],
+    definition:
+      'Memusatkan diri pada satu jenis pekerjaan atau barang, berlaku untuk orang, usaha, sampai negara. Pembagian kerja memecah pekerjaan menjadi tugas yang dikerjakan orang berbeda, seperti kasir, barista, dan pengantar di Kopi Pagi. Skala ekonomi adalah biaya rata-rata per unit yang turun saat jumlah produksi naik.',
+    lesson: 'pengantar-ekonomi/pilihan-produksi-pertukaran/spesialisasi',
+  },
+  {
+    term: 'Keunggulan absolut',
+    category: 'pengantar-ekonomi',
+    aliases: ['Absolute advantage'],
+    definition:
+      'Kemampuan menghasilkan lebih banyak barang dengan sumber daya yang sama. Dalam satu jam Bu Rina bisa membuat 30 gelas atau 60 catatan, sedangkan Dimas 20 gelas atau 20 catatan, sehingga Bu Rina unggul secara absolut dalam keduanya. Keunggulan absolut tidak menentukan siapa sebaiknya mengerjakan apa. Yang menentukan adalah keunggulan komparatif.',
+    lesson: 'pengantar-ekonomi/pilihan-produksi-pertukaran/keunggulan-absolut-dan-komparatif',
+  },
+  {
+    term: 'Keunggulan komparatif',
+    category: 'pengantar-ekonomi',
+    aliases: ['Comparative advantage', 'David Ricardo'],
+    definition:
+      'Kemampuan menghasilkan sebuah barang dengan biaya peluang lebih rendah daripada pihak lain. Satu gelas racikan Dimas hanya mengorbankan satu catatan, sedangkan satu gelas racikan Bu Rina mengorbankan dua catatan, sehingga Dimas sebaiknya meracik walaupun Bu Rina lebih cepat dalam keduanya. David Ricardo menulis gagasan ini pada 1817.',
+    lesson: 'pengantar-ekonomi/pilihan-produksi-pertukaran/keunggulan-absolut-dan-komparatif',
+  },
+  {
+    term: 'Keuntungan dari perdagangan',
+    category: 'pengantar-ekonomi',
+    aliases: ['Gains from trade', 'Harga tukar', 'Terms of trade'],
+    definition:
+      'Tambahan barang yang dinikmati dua pihak karena masing-masing berspesialisasi lalu berdagang, dibanding membuat semuanya sendiri. Kopi Pagi mendapat 5 gelas dan 10 catatan lebih banyak setelah pekerjaan dibagi menurut keunggulan komparatif. Perdagangan menguntungkan kedua pihak hanya bila harga tukarnya berada di antara biaya peluang keduanya.',
+    lesson: 'pengantar-ekonomi/pilihan-produksi-pertukaran/perdagangan-saling-menguntungkan',
+  },
+  {
+    term: 'Neraca perdagangan',
+    category: 'pengantar-ekonomi',
+    aliases: ['Ekspor', 'Impor', 'Migas dan nonmigas', 'Surplus perdagangan'],
+    definition:
+      'Selisih nilai ekspor dan impor barang dalam satu periode, disebut surplus bila ekspor lebih besar dan defisit bila impor lebih besar. Menurut BPS, neraca perdagangan Indonesia Januari sampai September 2026 surplus 10,61 miliar dolar AS, dengan sektor nonmigas surplus 34,21 miliar dolar AS dan sektor migas defisit 23,60 miliar dolar AS.',
+    lesson: 'pengantar-ekonomi/pilihan-produksi-pertukaran/perdagangan-saling-menguntungkan',
+  },
+  {
+    term: 'Sistem ekonomi',
+    category: 'pengantar-ekonomi',
+    aliases: ['Ekonomi pasar', 'Ekonomi komando', 'Ekonomi campuran', 'Market economy'],
+    definition:
+      'Cara sebuah masyarakat mengatur keputusan tentang barang apa yang dibuat, berapa banyak, dengan cara apa, dan siapa yang mengerjakannya. Ekonomi pasar menyerahkan keputusan itu kepada banyak pembeli dan penjual, ekonomi komando kepada pemerintah. Kebanyakan perekonomian nyata adalah ekonomi campuran yang hanya berbeda seberapa jauh posisinya ke arah pasar atau ke arah komando.',
+    lesson: 'pengantar-ekonomi/pilihan-produksi-pertukaran/sistem-ekonomi-dunia',
+  },
+  {
+    term: 'Pasal 33 UUD 1945',
+    category: 'pengantar-ekonomi',
+    aliases: [
+      'Demokrasi ekonomi',
+      'Dikuasai oleh negara',
+      'Asas kekeluargaan',
+      'Hajat hidup orang banyak',
+    ],
+    definition:
+      'Pasal dasar susunan perekonomian Indonesia. Ayat (1) menyusun perekonomian sebagai usaha bersama berdasar atas asas kekeluargaan. Ayat (2) dan (3) menyebut cabang produksi penting serta bumi, air, dan kekayaan alam dikuasai oleh negara, yang ditafsirkan Mahkamah Konstitusi sebagai penguasaan dalam arti luas. Ayat (4) tentang demokrasi ekonomi dan ayat (5) ditambahkan Perubahan Keempat pada 10 Agustus 2002.',
+    lesson: 'pengantar-ekonomi/pilihan-produksi-pertukaran/sistem-ekonomi-indonesia',
+  },
+  {
+    term: 'Permintaan',
+    category: 'pengantar-ekonomi',
+    aliases: ['Demand', 'Jumlah yang diminta', 'Hukum permintaan', 'Kurva permintaan'],
+    definition:
+      'Hubungan antara harga dan jumlah yang mau dan mampu dibeli pada setiap harga, bukan satu angka. Jumlah yang diminta adalah satu titik di hubungan itu. Di pasar ilustrasi kopi susu, `Qd = 1.120 - 40P` memberi 400 gelas pada Rp18.000. Hukum permintaan menyatakan bahwa harga yang naik hampir selalu menurunkan jumlah yang diminta, ceteris paribus.',
+    lesson: 'pengantar-ekonomi/permintaan-dan-penawaran/permintaan',
+  },
+  {
+    term: 'Pergeseran permintaan',
+    category: 'pengantar-ekonomi',
+    aliases: ['Shift in demand', 'Barang substitusi', 'Barang komplemen', 'Harapan'],
+    definition:
+      'Perubahan jumlah yang diminta pada setiap harga karena faktor selain harga barang itu berubah, terlihat sebagai kurva yang berpindah. Pada awal semester permintaan kopi susu naik dari `Qd = 1.120 - 40P` menjadi `Qd = 1.200 - 40P`, sehingga pada Rp18.000 jumlahnya naik dari 400 menjadi 480 gelas. Penggesernya antara lain pendapatan, harga substitusi dan komplemen, selera, penduduk, dan harapan.',
+    lesson: 'pengantar-ekonomi/permintaan-dan-penawaran/penggeser-permintaan',
+  },
+  {
+    term: 'Penawaran',
+    category: 'pengantar-ekonomi',
+    aliases: ['Supply', 'Jumlah yang ditawarkan', 'Hukum penawaran', 'Kurva penawaran'],
+    definition:
+      'Hubungan antara harga dan jumlah yang mau dijual pada setiap harga. Di pasar ilustrasi kopi susu, `Qs = 40P - 320` memberi 400 gelas pada Rp18.000, dan tidak ada yang mau menjual pada Rp8.000. Hukum penawaran menyatakan bahwa harga yang naik hampir selalu menaikkan jumlah yang ditawarkan, ceteris paribus.',
+    lesson: 'pengantar-ekonomi/permintaan-dan-penawaran/penawaran',
+  },
+  {
+    term: 'Pergeseran penawaran',
+    category: 'pengantar-ekonomi',
+    aliases: ['Shift in supply', 'Input'],
+    definition:
+      'Perubahan jumlah yang ditawarkan pada setiap harga, misalnya karena harga input, teknologi, atau cuaca berubah. Setelah harga susu naik, penawaran kopi susu berubah dari `Qs = 40P - 320` menjadi `Qs = 40P - 400`, sehingga pada Rp18.000 jumlah yang ditawarkan turun dari 400 menjadi 320 gelas.',
+    lesson: 'pengantar-ekonomi/permintaan-dan-penawaran/penggeser-penawaran',
+  },
+  {
+    term: 'Keseimbangan',
+    category: 'pengantar-ekonomi',
+    aliases: ['Equilibrium', 'Kekurangan', 'Shortage', 'Excess supply'],
+    definition:
+      'Titik ketika jumlah yang diminta sama dengan jumlah yang ditawarkan. Pasar kopi susu seimbang pada Rp18.000 dan 400 gelas. Di atas harga itu terjadi surplus, misalnya 240 gelas pada Rp21.000, dan di bawahnya terjadi kekurangan, misalnya 240 gelas pada Rp15.000. Surplus pasar ini berbeda dari surplus konsumen dan surplus produsen di Bab 5.',
+    lesson: 'pengantar-ekonomi/permintaan-dan-penawaran/keseimbangan',
+  },
+  {
+    term: 'Proses empat langkah',
+    category: 'pengantar-ekonomi',
+    aliases: ['Four-step process', 'Pergeseran ganda', 'Keseimbangan baru'],
+    definition:
+      'Cara menganalisis akibat sebuah kejadian. Gambar keadaan awal, tentukan kurva yang terkena, tentukan arah pergeserannya, lalu bandingkan keseimbangan lama dan baru. Saat permintaan dan penawaran bergeser bersamaan, arah salah satu dari harga atau jumlah selalu pasti, sedangkan yang lain bergantung pada pergeseran mana yang lebih besar.',
+    lesson: 'pengantar-ekonomi/permintaan-dan-penawaran/perubahan-keseimbangan',
+  },
+  {
+    term: 'Elastisitas harga permintaan',
+    category: 'pengantar-ekonomi',
+    aliases: [
+      'Price elasticity of demand',
+      'Metode titik tengah',
+      'Midpoint method',
+      'Nilai mutlak',
+    ],
+    definition:
+      'Persen perubahan jumlah yang diminta dibagi persen perubahan harga, dihitung dengan metode titik tengah supaya hasilnya sama untuk kenaikan maupun penurunan harga. Kopi susu dari Rp18.000 ke Rp20.000 memberi 22,22 persen dibagi 10,53 persen, yaitu 2,11. Hasilnya selalu negatif dan ditulis sebagai nilai mutlak.',
+    lesson: 'pengantar-ekonomi/elastisitas/elastisitas-harga-permintaan',
+  },
+  {
+    term: 'Elastis dan inelastis',
+    category: 'pengantar-ekonomi',
+    aliases: ['Elastis', 'Inelastis', 'Uniter', 'Elastic', 'Inelastic', 'Unitary elasticity'],
+    definition:
+      'Permintaan elastis bila elastisitasnya lebih dari 1, inelastis bila kurang dari 1, dan uniter bila tepat 1. Pada garis permintaan lurus kemiringannya tetap tetapi elastisitasnya berubah, dari 2,11 di bagian atas sampai 0,47 di bagian bawah. Inelastis tidak berarti tidak berubah. Rokok kretek dengan elastisitas sekitar 0,52 tetap turun sekitar 5,2 persen saat harganya naik 10 persen.',
+    lesson: 'pengantar-ekonomi/elastisitas/elastisitas-harga-permintaan',
+  },
+  {
+    term: 'Pendapatan total',
+    category: 'pengantar-ekonomi',
+    aliases: ['Total revenue', 'Efek harga', 'Efek jumlah'],
+    definition:
+      'Harga dikali jumlah yang terjual. Saat permintaan elastis, harga yang naik menurunkan pendapatan total, dan saat inelastis menaikkannya. Di pasar kopi susu pendapatan total memuncak Rp7.840.000 pada Rp14.000, titik dengan elastisitas tepat 1. Panen raya menurunkan pendapatan petani sebagai kelompok hanya bila permintaan berasnya inelastis.',
+    lesson: 'pengantar-ekonomi/elastisitas/elastisitas-dan-pendapatan-total',
+  },
+  {
+    term: 'Elastisitas penawaran',
+    category: 'pengantar-ekonomi',
+    aliases: ['Price elasticity of supply', 'Jangka pendek', 'Jangka panjang'],
+    definition:
+      'Persen perubahan jumlah yang ditawarkan dibagi persen perubahan harga, dan waktu adalah penentu terpentingnya. Penawaran kopi susu dari Rp18.000 ke Rp20.000 berelastisitas 1,73 bila penjual punya waktu, tetapi hanya 0,46 dalam sehari. Produksi padi April 2025 sebanyak 9.089.488 ton GKG, lebih dari empat kali Januari, karena mengikuti kalender tanam, bukan harga.',
+    lesson: 'pengantar-ekonomi/elastisitas/elastisitas-penawaran',
+  },
+  {
+    term: 'Elastisitas pendapatan',
+    category: 'pengantar-ekonomi',
+    aliases: ['Income elasticity of demand', 'Barang kebutuhan', 'Barang mewah', 'Hukum Engel'],
+    definition:
+      'Persen perubahan jumlah yang diminta dibagi persen perubahan pendapatan, dengan harga tetap. Negatif berarti barang inferior, antara 0 dan 1 barang kebutuhan, lebih dari 1 barang mewah. Hukum Engel terlihat di tabel BPS perkotaan 2025, porsi belanja makanan turun dari 66,83 persen di golongan pengeluaran terbawah yang terisi ke 40,57 persen di golongan teratas.',
+    lesson: 'pengantar-ekonomi/elastisitas/elastisitas-pendapatan-dan-silang',
+  },
+  {
+    term: 'Elastisitas silang',
+    category: 'pengantar-ekonomi',
+    aliases: ['Cross-price elasticity of demand', 'Barang pengganti', 'Barang pelengkap'],
+    definition:
+      'Persen perubahan jumlah yang diminta sebuah barang dibagi persen perubahan harga barang lain. Hasilnya positif untuk barang pengganti, seperti teh manis dan kopi susu dengan 0,33, dan negatif untuk barang pelengkap, seperti kopi susu dan roti bakar dengan minus 0,79. Tandanya tidak dibuang, karena tanda itulah informasinya.',
+    lesson: 'pengantar-ekonomi/elastisitas/elastisitas-pendapatan-dan-silang',
+  },
+  {
+    term: 'Beban pajak',
+    category: 'pengantar-ekonomi',
+    aliases: ['Tax incidence', 'Statutory incidence', 'Pajak per unit'],
+    definition:
+      'Pembagian beban pajak yang sebenarnya antara pembeli dan penjual, dilihat dari perubahan harga yang dibayar pembeli dan harga yang diterima penjual. Pihak yang kurang elastis menanggung bagian lebih besar. Dengan pajak Rp2.000 per gelas, pembeli menanggung 80 persen bila permintaannya kurang peka dan 25 persen bila peka. Siapa yang menyetor ke negara tidak menentukan siapa yang menanggung.',
+    lesson: 'pengantar-ekonomi/elastisitas/siapa-yang-menanggung-pajak',
+  },
+  {
+    term: 'Surplus konsumen',
+    category: 'pengantar-ekonomi',
+    aliases: ['Consumer surplus', 'Kesediaan membayar', 'Willingness to pay'],
+    definition:
+      'Selisih antara kesediaan membayar dan harga yang benar-benar dibayar, dijumlahkan untuk semua pembeli dan digambar sebagai segitiga di bawah permintaan dan di atas harga. Dimas rela membayar Rp22.000 dan membayar Rp18.000, sehingga surplusnya Rp4.000. Seluruh pembeli kopi susu mendapat Rp2.000.000 sehari.',
+    lesson: 'pengantar-ekonomi/campur-tangan-pemerintah/surplus-konsumen-dan-produsen',
+  },
+  {
+    term: 'Surplus produsen',
+    category: 'pengantar-ekonomi',
+    aliases: ['Producer surplus', 'Surplus total', 'Efisien'],
+    definition:
+      'Selisih antara harga yang diterima penjual dan harga terendah yang masih mau mereka terima, digambar sebagai segitiga di atas penawaran dan di bawah harga. Di pasar kopi susu besarnya Rp2.000.000 sehari, sehingga surplus totalnya Rp4.000.000. Keseimbangan memberi surplus total terbesar, dan keadaan itu disebut efisien.',
+    lesson: 'pengantar-ekonomi/campur-tangan-pemerintah/surplus-konsumen-dan-produsen',
+  },
+  {
+    term: 'Deadweight loss',
+    category: 'pengantar-ekonomi',
+    aliases: ['Beban berlebih', 'Excess burden'],
+    definition:
+      'Surplus total yang hilang karena jumlah yang terjual menjauh dari keseimbangan dan tidak menjadi milik siapa pun. Pajak Rp2.000 per gelas membuat pembeli dan penjual kehilangan Rp760.000, sedangkan pemerintah menerima Rp720.000, sehingga deadweight loss-nya Rp40.000. Pajak dua kali lipat membuatnya empat kali lipat, yaitu Rp160.000.',
+    lesson: 'pengantar-ekonomi/campur-tangan-pemerintah/pajak-dan-deadweight-loss',
+  },
+  {
+    term: 'Harga maksimum',
+    category: 'pengantar-ekonomi',
+    aliases: ['Price ceiling', 'Harga eceran tertinggi', 'HET'],
+    definition:
+      'Batas harga tertinggi yang ditetapkan pemerintah, yang mengikat hanya bila letaknya di bawah keseimbangan, dan saat mengikat menimbulkan kekurangan. Batas Rp16.000 di pasar kopi susu menimbulkan kekurangan 160 gelas dan deadweight loss Rp160.000. HET beras adalah harga maksimum di tingkat konsumen, misalnya Rp12.500 per kg untuk beras medium di Jawa, Lampung, dan Sumatera Selatan dalam Peraturan Badan Pangan Nasional Nomor 5 Tahun 2024.',
+    lesson: 'pengantar-ekonomi/campur-tangan-pemerintah/harga-maksimum',
+  },
+  {
+    term: 'Harga minimum',
+    category: 'pengantar-ekonomi',
+    aliases: ['Price floor', 'Harga pembelian pemerintah', 'HPP', 'Upah minimum'],
+    definition:
+      'Batas harga terendah yang mengikat hanya bila letaknya di atas keseimbangan, dan saat mengikat menimbulkan kelebihan penawaran. Untuk hasil pertanian biasanya dijaga dengan pembelian pemerintah, seperti HPP gabah kering panen Rp6.500 per kg di tingkat petani menurut Keputusan Kepala Badan Pangan Nasional Nomor 14 Tahun 2025. Upah minimum adalah harga minimum di pasar tenaga kerja.',
+    lesson: 'pengantar-ekonomi/campur-tangan-pemerintah/harga-minimum',
+  },
+  {
+    term: 'Subsidi per unit',
+    category: 'pengantar-ekonomi',
+    aliases: ['Subsidi harga', 'Bantuan langsung', 'Per-unit subsidy'],
+    definition:
+      'Pembayaran pemerintah dengan jumlah tetap untuk setiap unit yang terjual, yang menggeser penawaran ke bawah. Biayanya selalu lebih besar daripada tambahan surplus, misalnya Rp880.000 untuk tambahan surplus Rp840.000 di pasar kopi susu. Subsidi harga paling banyak dinikmati yang membeli paling banyak. Pada 3 September 2022 harga Pertalite disesuaikan dari Rp7.650 ke Rp10.000 per liter.',
+    lesson: 'pengantar-ekonomi/campur-tangan-pemerintah/subsidi-bbm',
+  },
+  /* Mikroekonomi (plans/jalur-ekonomi/). Same rules as Pengantar Ekonomi above: every number in a
+     definition appears in the lesson the entry points to, checked by hitung/ringkasan.py, and terms
+     already defined for Pengantar Ekonomi (Deadweight loss, Moral hazard, Surplus konsumen) are not
+     repeated here. */
+  {
+    term: 'Utilitas marginal per rupiah',
+    category: 'mikroekonomi',
+    aliases: ['Pilihan optimal', 'Consumer equilibrium', 'Marginal utility per rupiah'],
+    definition:
+      'Utilitas marginal dibagi harga, yaitu tambahan kepuasan dari setiap rupiah yang dibelanjakan untuk unit berikutnya. Gelas pertama kopi susu memberi 180 util seharga Rp18.000, yaitu 10 util per ribu rupiah. Pada pilihan optimal, utilitas marginal per rupiah dari unit terakhir setiap barang sama besar, misalnya gelas ketiga dan tiket kedelapan Dimas sama-sama 4 util per ribu rupiah. Untuk barang yang dibeli per satuan utuh, aturan ini menjadi pemandu, dan pilihan terbaiknya dicek dengan membandingkan kombinasi.',
+    lesson: 'mikroekonomi/pilihan-konsumen/memilih-dengan-anggaran',
+  },
+  {
+    term: 'Efek substitusi dan efek pendapatan',
+    category: 'mikroekonomi',
+    aliases: ['Substitution effect', 'Income effect', 'Harga relatif', 'Daya beli'],
+    definition:
+      'Dua perubahan yang terjadi sekaligus saat harga sebuah barang naik. Efek substitusi muncul karena harga relatif berubah, misalnya kopi susu Rp22.500 setara 5 tiket bus, bukan 4 tiket seperti pada Rp18.000, sehingga pembeli beralih ke barang yang relatif lebih murah. Efek pendapatan muncul karena daya beli turun walaupun uang yang dipegang tetap. Untuk barang normal kedua efek searah, sehingga kurva permintaannya menurun.',
+    lesson: 'mikroekonomi/pilihan-konsumen/efek-substitusi-dan-pendapatan',
+  },
+  {
+    term: 'Barang Giffen',
+    category: 'mikroekonomi',
+    aliases: ['Giffen good'],
+    definition:
+      'Barang inferior yang efek pendapatannya begitu kuat sampai jumlah yang dibeli naik ketika harganya naik. Contohnya bahan makanan paling murah yang menghabiskan sebagian besar anggaran keluarga yang sangat miskin, sehingga kenaikan harganya memaksa keluarga itu melepas makanan lain yang lebih mahal. Buku teks membahasnya sebagai kemungkinan teoretis yang jarang, bukan pola yang biasa.',
+    lesson: 'mikroekonomi/pilihan-konsumen/efek-substitusi-dan-pendapatan',
+  },
+  {
+    term: 'Penjumlahan mendatar',
+    category: 'mikroekonomi',
+    aliases: ['Permintaan pasar', 'Permintaan individu', 'Horizontal summation'],
+    definition:
+      'Cara membuat kurva permintaan pasar, yaitu menjumlahkan jumlah yang dibeli semua orang pada harga yang sama. Disebut mendatar karena yang dijumlahkan adalah angka di sumbu datar, bukan harga di sumbu tegak. Permintaan satu orang untuk barang yang dibeli per satuan utuh berbentuk tangga, tetapi dengan ribuan pembeli yang tangganya tersebar di banyak harga, permintaan pasar menjadi hampir mulus, sehingga garis lurus menjadi penyederhanaan yang wajar.',
+    lesson: 'mikroekonomi/pilihan-konsumen/dari-pilihan-ke-permintaan',
+  },
+  {
+    term: 'Ekonomi perilaku',
+    category: 'mikroekonomi',
+    aliases: ['Behavioral economics', 'Rasionalitas terbatas', 'Richard Thaler'],
+    definition:
+      'Cabang ilmu ekonomi yang memasukkan temuan psikologi tentang cara manusia sungguhan mengambil keputusan. Richard Thaler, penerima Nobel Ekonomi 2017, menunjukkan tiga penyimpangan yang sistematis dari model tradisional, yaitu rasionalitas terbatas, rasa keadilan, dan kurangnya kendali diri. Ekonomi perilaku tidak membatalkan model pilihan konsumen, tetapi menunjukkan kapan model itu meleset dari perilaku sungguhan.',
+    lesson: 'mikroekonomi/pilihan-konsumen/ekonomi-perilaku',
+  },
+  {
+    term: 'Mental accounting',
+    category: 'mikroekonomi',
+    aliases: ['Titik acuan', 'Reference point'],
+    definition:
+      'Teori Thaler bahwa orang mengatur keuangannya dalam akun-akun terpisah di kepala, lalu memutuskan menurut akibatnya pada setiap akun, bukan pada seluruh hartanya, seperti amplop kopi dan amplop bus Dimas. Titik acuan termasuk di dalamnya. Pembeli dalam contoh Komite Nobel mau pindah toko untuk hemat 100 krona pada jam seharga 1.000 krona, tetapi tidak pada jam seharga 10.000 krona, karena yang ia nilai persen penghematannya.',
+    lesson: 'mikroekonomi/pilihan-konsumen/ekonomi-perilaku',
+  },
+  {
+    term: 'Endowment effect',
+    category: 'mikroekonomi',
+    aliases: ['Loss aversion'],
+    definition:
+      'Kecenderungan meminta harga lebih tinggi untuk menjual barang yang sudah dimiliki daripada harga yang rela dibayar untuk membeli barang yang sama. Thaler menjelaskannya dengan loss aversion, yaitu rasa rugi yang terasa lebih kuat daripada rasa untung yang sama besar. Contoh terkenalnya percobaan mug tahun 1990.',
+    lesson: 'mikroekonomi/pilihan-konsumen/ekonomi-perilaku',
+  },
+  {
+    term: 'Nudge',
+    category: 'mikroekonomi',
+    aliases: ['Pilihan bawaan', 'Default option', 'Save More Tomorrow'],
+    definition:
+      'Dorongan halus yang mengarahkan pilihan tanpa melarang apa pun. Alat paling sederhananya pilihan bawaan, yaitu hasil yang terjadi bila orang tidak aktif memilih, seperti program menabung Save More Tomorrow yang berjalan otomatis kecuali pesertanya memilih keluar. Kebebasan memilih tetap terjaga karena peserta bebas keluar kapan saja.',
+    lesson: 'mikroekonomi/pilihan-konsumen/ekonomi-perilaku',
+  },
+  {
+    term: 'Laba ekonomi',
+    category: 'mikroekonomi',
+    aliases: ['Laba akuntansi', 'Laba normal', 'Economic profit', 'Accounting profit'],
+    definition:
+      'Pendapatan dikurangi biaya eksplisit dan biaya implisit, sedangkan laba akuntansi hanya mengurangkan biaya eksplisit. Gerai Bu Rina berpendapatan Rp108.000.000 dengan biaya eksplisit Rp88.500.000, sehingga laba akuntansinya Rp19.500.000, dan setelah dikurangi biaya implisit Rp10.500.000 laba ekonominya Rp9.000.000. Laba ekonomi nol disebut laba normal, artinya usaha itu sama baiknya dengan pilihan terbaik lain pemiliknya.',
+    lesson: 'mikroekonomi/produksi-dan-biaya/biaya-dan-laba-ekonomi',
+  },
+  {
+    term: 'Biaya implisit',
+    category: 'mikroekonomi',
+    aliases: ['Biaya eksplisit', 'Implicit cost', 'Explicit cost'],
+    definition:
+      'Biaya peluang dari sumber daya milik pemilik sendiri yang dipakai usaha, tanpa ada uang yang berpindah tangan. Contohnya gaji Rp10.000.000 sebulan yang dilepas Bu Rina karena mengurus gerai, dan bunga deposito yang hilang karena modalnya dibelikan peralatan. Biaya ini tidak tercatat di laporan keuangan, sehingga laba akuntansi lebih besar daripada laba ekonomi selama ada biaya implisit.',
+    lesson: 'mikroekonomi/produksi-dan-biaya/biaya-dan-laba-ekonomi',
+  },
+  {
+    term: 'Hukum hasil yang semakin berkurang',
+    category: 'mikroekonomi',
+    aliases: ['Produk marginal', 'Law of diminishing marginal returns', 'Marginal product'],
+    definition:
+      'Pola bahwa bila satu input terus ditambah sementara input lain tetap, suatu saat produk marginal input itu menurun. Produk marginal adalah tambahan output dari satu tambahan input, misalnya barista ketiga menaikkan produksi dari 100 ke 150 gelas, jadi produk marginalnya 50 gelas. Karena semua barista berbagi satu mesin, produk marginalnya turun dari 60 ke 50, 30, lalu 20 gelas. Hukum ini berlaku dalam jangka pendek, ketika ada input yang tetap.',
+    lesson: 'mikroekonomi/produksi-dan-biaya/produksi-jangka-pendek',
+  },
+  {
+    term: 'Biaya marginal',
+    category: 'mikroekonomi',
+    aliases: ['Marginal cost', 'MC'],
+    definition:
+      'Tambahan biaya total untuk menghasilkan satu unit tambahan. Barista ketiga menambah biaya Rp580.000 dan menambah 50 gelas, jadi biaya marginalnya Rp11.600 per gelas. Biaya marginal naik ketika produk marginal turun, karena setiap tambahan upah menghasilkan lebih sedikit gelas, dan kurva biaya marginal memotong kurva biaya total rata-rata di titik terendahnya.',
+    lesson: 'mikroekonomi/produksi-dan-biaya/biaya-jangka-pendek',
+  },
+  {
+    term: 'Biaya total rata-rata',
+    category: 'mikroekonomi',
+    aliases: ['ATC', 'AFC', 'AVC', 'Biaya per unit', 'Average total cost'],
+    definition:
+      'Biaya total dibagi jumlah produksi, sama dengan biaya tetap rata-rata ditambah biaya variabel rata-rata, dan sehari-hari disebut biaya per unit. Contohnya Rp2.190.000 dibagi 150 gelas, yaitu Rp14.600 per gelas. Biaya tetap rata-rata selalu turun saat produksi naik karena biaya tetap dibagi ke lebih banyak gelas, sedangkan biaya variabel rata-rata akhirnya naik karena hasil yang semakin berkurang, sehingga kurvanya berbentuk huruf U.',
+    lesson: 'mikroekonomi/produksi-dan-biaya/biaya-jangka-pendek',
+  },
+  {
+    term: 'Skala ekonomi',
+    category: 'mikroekonomi',
+    aliases: ['Disekonomi skala', 'Economies of scale', 'Biaya rata-rata jangka panjang'],
+    definition:
+      'Keadaan ketika biaya rata-rata jangka panjang turun saat ukuran usaha membesar. Dalam ilustrasi tiga ukuran gerai, biaya per gelas terendah turun dari Rp14.500 di kios satu mesin ke Rp13.100 di kedai dua mesin. Kebalikannya disekonomi skala, ketika ukuran yang lebih besar justru lebih mahal per unit, seperti kedai empat mesin yang butuh manajer dengan biaya terendah Rp14.000 per gelas.',
+    lesson: 'mikroekonomi/produksi-dan-biaya/biaya-jangka-panjang',
+  },
+  {
+    term: 'Skala efisien minimum',
+    category: 'mikroekonomi',
+    aliases: ['Minimum efficient scale'],
+    definition:
+      'Jumlah produksi terkecil saat biaya rata-rata jangka panjang mencapai titik terendahnya, sekitar 360 gelas sehari dalam ilustrasi tiga ukuran gerai. Ukuran ini menentukan berapa banyak penjual yang bisa bertahan di sebuah pasar. Bila kecil dibandingkan permintaan, banyak penjual bisa hidup berdampingan, dan bila hampir sebesar seluruh permintaan, pasarnya cenderung dilayani sedikit penjual.',
+    lesson: 'mikroekonomi/produksi-dan-biaya/biaya-jangka-panjang',
+  },
+  {
+    term: 'Margin kontribusi',
+    category: 'mikroekonomi',
+    aliases: ['Contribution margin'],
+    definition:
+      'Harga jual dikurangi biaya variabel rata-rata, yaitu bagian harga setiap unit yang tersisa untuk menutup biaya tetap. Harga Rp18.000 dikurangi biaya variabel rata-rata Rp12.000 pada 180 gelas memberi Rp6.000 per gelas. Selama margin kontribusi positif, setiap gelas tambahan ikut menutup biaya tetap, walaupun usaha secara keseluruhan masih rugi.',
+    lesson: 'mikroekonomi/produksi-dan-biaya/praktik-biaya-kopi-pagi',
+  },
+  {
+    term: 'Penerima harga',
+    category: 'mikroekonomi',
+    aliases: ['Persaingan sempurna', 'Price taker', 'Perfect competition', 'Pendapatan marginal'],
+    definition:
+      'Penjual yang harus menerima harga pasar karena terlalu kecil untuk memengaruhinya, ciri utama persaingan sempurna dengan banyak penjual barang yang sama dan bebas masuk keluar. Pak Hendra kehilangan semua pembeli saat menaikkan harga ke Rp19.000, karena kios lain menjual kopi yang sama pada harga pasar. Bagi penerima harga, pendapatan marginal sama dengan harga, yaitu Rp18.000 untuk setiap gelas tambahan.',
+    lesson: 'mikroekonomi/persaingan-sempurna/ciri-persaingan-sempurna',
+  },
+  {
+    term: 'Aturan harga sama dengan biaya marginal',
+    category: 'mikroekonomi',
+    aliases: ['Maksimisasi laba', 'Profit maximization'],
+    definition:
+      'Penerima harga menambah produksi selama biaya marginal unit tambahan tidak melebihi harga, dan berhenti sebelum unit yang biaya marginalnya di atas harga. Pada harga Rp18.000, Pak Hendra mempekerjakan barista kelima yang biaya marginalnya Rp17.000, tetapi tidak barista keenam yang Rp26.000. Dalam kurva yang mulus, produksi berhenti tepat ketika harga sama dengan biaya marginal.',
+    lesson: 'mikroekonomi/persaingan-sempurna/laba-maksimum',
+  },
+  {
+    term: 'Titik impas',
+    category: 'mikroekonomi',
+    aliases: ['Break-even point'],
+    definition:
+      'Harga ketika laba ekonomi tepat nol, yaitu ketika harga sama dengan biaya total rata-rata terendah. Titik impas kios Pak Hendra Rp16.000 dengan 180 gelas. Di atas harga ini kios mendapat laba ekonomi dan di bawahnya rugi, tetapi rugi belum tentu berarti harus berhenti berjualan.',
+    lesson: 'mikroekonomi/persaingan-sempurna/titik-impas-dan-titik-tutup',
+  },
+  {
+    term: 'Titik tutup usaha',
+    category: 'mikroekonomi',
+    aliases: ['Shutdown point', 'Berhenti sementara', 'Keluar pasar'],
+    definition:
+      'Harga terendah ketika tetap berproduksi masih tidak lebih buruk daripada berhenti sementara, yaitu biaya variabel rata-rata terendah, Rp11.600 untuk kios Pak Hendra. Di antara titik tutup dan titik impas, kios tetap buka walaupun rugi, karena pendapatannya masih menutup biaya variabel dan sebagian biaya tetap. Berhenti sementara berbeda dari keluar pasar, yang terjadi dalam jangka panjang ketika biaya tetap pun bisa dihindari.',
+    lesson: 'mikroekonomi/persaingan-sempurna/titik-impas-dan-titik-tutup',
+  },
+  {
+    term: 'Keseimbangan jangka panjang',
+    category: 'mikroekonomi',
+    aliases: ['Long-run equilibrium', 'Masuk pasar', 'Industri berbiaya tetap'],
+    definition:
+      'Keadaan ketika tidak ada lagi penjual yang ingin masuk atau keluar, karena laba ekonomi setiap penjual nol dan harga sama dengan biaya total rata-rata terendah. Di pujasera ilustrasi, laba ekonomi menarik kios baru masuk sampai tercapai 40 kios dengan harga Rp16.000. Dalam industri berbiaya tetap, harga input tidak berubah saat jumlah penjual bertambah, sehingga penawaran jangka panjangnya mendatar.',
+    lesson: 'mikroekonomi/persaingan-sempurna/masuk-dan-keluar-pasar',
+  },
+  {
+    term: 'Hambatan masuk',
+    category: 'mikroekonomi',
+    aliases: ['Monopoli', 'Penentu harga', 'Barrier to entry', 'Efek jaringan', 'Network effect'],
+    definition:
+      'Apa pun yang mencegah penjual baru masuk ke pasar walaupun penjual yang ada mendapat laba ekonomi, dan karena itulah sebuah monopoli bisa bertahan. Bentuknya antara lain hak eksklusif, seperti hak Kopi Tunggal menjual kopi di stasiun, paten, dan efek jaringan, yaitu nilai produk yang naik karena pemakainya bertambah banyak seperti aplikasi pesan. Tanpa hambatan masuk, laba monopoli akan menarik pesaing seperti di pujasera persaingan sempurna.',
+    lesson: 'mikroekonomi/monopoli/sumber-kekuatan-monopoli',
+  },
+  {
+    term: 'Aturan pendapatan marginal sama dengan biaya marginal',
+    category: 'mikroekonomi',
+    aliases: ['Pendapatan marginal monopolis', 'Markup'],
+    definition:
+      'Aturan bahwa perusahaan menambah produksi selama pendapatan marginal lebih besar daripada biaya marginal, dan berhenti ketika keduanya sama. Bagi monopolis, pendapatan marginal lebih kecil daripada harga, karena menjual satu unit lagi berarti menurunkan harga semua unit. Pada permintaan stasiun, pendapatan marginal turun dua kali lebih cepat daripada harga, sehingga Kopi Tunggal menjual 3.600 gelas pada Rp22.000, dengan markup Rp6.000 di atas biaya marginal Rp16.000.',
+    lesson: 'mikroekonomi/monopoli/laba-maksimum-monopoli',
+  },
+  {
+    term: 'Perburuan rente',
+    category: 'mikroekonomi',
+    aliases: ['Rent seeking'],
+    definition:
+      'Pengeluaran sumber daya untuk memperoleh atau mempertahankan hak istimewa yang memberi laba monopoli, bukan untuk membuat barang yang lebih banyak atau lebih baik. Contohnya perusahaan yang menghabiskan uang dan waktu untuk memenangkan lelang hak eksklusif menjual kopi. Pengeluaran ini menambah kerugian masyarakat di luar deadweight loss dari gelas yang tidak pernah dibuat.',
+    lesson: 'mikroekonomi/monopoli/deadweight-loss-monopoli',
+  },
+  {
+    term: 'Monopoli alamiah',
+    category: 'mikroekonomi',
+    aliases: ['Natural monopoly', 'Average cost pricing'],
+    definition:
+      'Pasar yang dapat dilayani satu perusahaan dengan biaya total lebih rendah daripada dua perusahaan atau lebih, biasanya karena biaya tetapnya sangat besar dibandingkan biaya marginalnya, seperti jaringan pipa air minum sebuah kota. Memecahnya menjadi beberapa perusahaan justru menaikkan biaya. Karena itu tarifnya biasanya diatur, misalnya harga sama dengan biaya rata-rata, sehingga perusahaan tidak rugi dan tidak mendapat laba ekonomi.',
+    lesson: 'mikroekonomi/monopoli/monopoli-alamiah',
+  },
+  {
+    term: 'Posisi dominan',
+    category: 'mikroekonomi',
+    aliases: ['Dominant position', 'Pangsa pasar', 'KPPU'],
+    definition:
+      'Keadaan ketika pelaku usaha tidak punya pesaing berarti atau paling kuat di pasar bersangkutan. Undang-Undang Nomor 5 Tahun 1999 memakai batas pangsa pasar 50 persen untuk satu pelaku usaha dan 75 persen untuk dua atau tiga pelaku usaha. Pengawas undang-undang ini adalah Komisi Pengawas Persaingan Usaha, disingkat KPPU.',
+    lesson: 'mikroekonomi/monopoli/kppu-dan-uu-persaingan-usaha',
+  },
+  {
+    term: 'Jual rugi',
+    category: 'mikroekonomi',
+    aliases: ['Predatory pricing', 'Pemulihan kerugian', 'Recoupment'],
+    definition:
+      'Menurut pedoman KPPU yang dikutip dalam putusannya, harga jual yang ditetapkan pelaku usaha di bawah biaya produksinya. Undang-undang melarangnya bila dilakukan dengan maksud menyingkirkan atau mematikan pesaing. Strategi ini baru menguntungkan pelakunya bila diikuti pemulihan kerugian, misalnya menjual kopi susu Rp10.000 sampai semua kios lain tutup, lalu menaikkannya ke Rp22.000.',
+    lesson: 'mikroekonomi/monopoli/kppu-dan-uu-persaingan-usaha',
+  },
+  {
+    term: 'Persaingan monopolistik',
+    category: 'mikroekonomi',
+    aliases: ['Monopolistic competition', 'Diferensiasi produk', 'Kapasitas berlebih'],
+    definition:
+      'Bentuk pasar dengan banyak penjual barang sejenis yang sedikit berbeda satu sama lain, dan siapa pun bebas masuk atau keluar, seperti kedai kopi di sekitar kampus yang berbeda rasa, suasana, dan letaknya. Dalam jangka panjang laba ekonominya nol karena pendatang baru terus masuk, tetapi harganya tetap di atas biaya marginal. Akibatnya ada kapasitas berlebih, misalnya kedai yang sanggup membuat 600 gelas tetapi hanya menjual 300 gelas sehari.',
+    lesson: 'mikroekonomi/oligopoli-dan-game-theory/persaingan-monopolistik',
+  },
+  {
+    term: 'Oligopoli',
+    category: 'mikroekonomi',
+    aliases: ['Oligopoly', 'Duopoli', 'Saling ketergantungan'],
+    definition:
+      'Bentuk pasar dengan sedikit penjual yang masing-masing cukup besar, sehingga keputusan satu penjual mengubah keadaan penjual lain. Contohnya dua operator kopi di stasiun, Kopi Tunggal dan Kopi Peron, atau beberapa kelompok maskapai yang menguasai penerbangan dalam negeri. Karena saling bergantung, setiap penjual harus menebak reaksi pesaingnya, dan di situlah game theory dipakai.',
+    lesson: 'mikroekonomi/oligopoli-dan-game-theory/oligopoli-dan-kartel',
+  },
+  {
+    term: 'Kartel',
+    category: 'mikroekonomi',
+    aliases: ['Cartel', 'Kolusi', 'Collusion'],
+    definition:
+      'Kelompok penjual yang bersepakat mengatur harga, jumlah produksi, atau pembagian pasar supaya bersama-sama bertindak seperti satu monopolis. Dua operator kopi yang masing-masing menjual 1.800 gelas sehari mencapai harga monopoli Rp22.000 dan laba Rp10.800.000 masing-masing. Kartel rapuh karena setiap anggota tergoda menjual lebih banyak, dan di Indonesia perjanjian seperti ini dilarang undang-undang.',
+    lesson: 'mikroekonomi/oligopoli-dan-game-theory/oligopoli-dan-kartel',
+  },
+  {
+    term: 'Dilema tahanan',
+    category: 'mikroekonomi',
+    aliases: ['Strategi dominan', 'Dominant strategy', 'Matriks payoff'],
+    definition:
+      'Permainan ketika setiap pemain punya strategi dominan yang, bila dipilih semua pemain, memberi hasil lebih buruk bagi semuanya daripada bila mereka bekerja sama. Bagi setiap operator kopi, menjual 2.400 gelas lebih baik apa pun pilihan lawannya, misalnya Rp12.000.000 bila lawannya tetap 1.800 gelas. Akhirnya keduanya menjual 2.400 gelas dan masing-masing mendapat Rp9.600.000, padahal kartel memberi Rp10.800.000.',
+    lesson: 'mikroekonomi/oligopoli-dan-game-theory/dilema-tahanan',
+  },
+  {
+    term: 'Permainan berulang',
+    category: 'mikroekonomi',
+    aliases: ['Repeated game'],
+    definition:
+      'Permainan yang sama dimainkan berkali-kali oleh pemain yang sama, sehingga pilihan hari ini bisa dibalas esok hari, seperti dua operator kopi yang setiap pagi memutuskan berapa gelas yang disiapkan. Ancaman balasan membuat kerja sama lebih mudah bertahan daripada dalam permainan yang hanya dimainkan sekali. Analisis konflik dan kerja sama lewat game theory semacam ini mendapat Nobel Ekonomi 2005.',
+    lesson: 'mikroekonomi/oligopoli-dan-game-theory/dilema-tahanan',
+  },
+  {
+    term: 'Keseimbangan Nash',
+    category: 'mikroekonomi',
+    aliases: ['Nash equilibrium', 'Respons terbaik', 'Best response', 'Kurva reaksi'],
+    definition:
+      'Keadaan ketika setiap pemain sudah memilih respons terbaik terhadap pilihan pemain lain, sehingga tidak ada yang bisa menaikkan payoff dengan mengubah pilihannya sendiri. Respons terbaik Kopi Tunggal bila Kopi Peron menjual 1.800 gelas adalah 2.700 gelas, dan keseimbangannya tercapai saat keduanya menjual 2.400 gelas. Konsep ini dari John Nash, penerima Nobel Ekonomi 1994.',
+    lesson: 'mikroekonomi/oligopoli-dan-game-theory/keseimbangan-nash',
+  },
+  {
+    term: 'Titik fokus',
+    category: 'mikroekonomi',
+    aliases: ['Focal point', 'Thomas Schelling'],
+    definition:
+      'Pilihan yang menonjol bagi semua pihak sehingga mereka bisa mencocokkan pilihan tanpa berunding, gagasan dari Thomas Schelling yang dimuat penjelasan populer Nobel 2005. Contohnya dua teman yang lupa menyebut tempat janjian lalu sama-sama menunggu di pintu utama stasiun. Titik fokus menjelaskan bagaimana pemain bisa sampai di keseimbangan yang sama tanpa saling bicara.',
+    lesson: 'mikroekonomi/oligopoli-dan-game-theory/keseimbangan-nash',
+  },
+  {
+    term: 'Plus factors',
+    category: 'mikroekonomi',
+    aliases: ['Tindakan bersama', 'Concerted action', 'Penetapan harga'],
+    definition:
+      'Bukti tambahan di luar keseragaman perilaku, yang membuat keseragaman itu lebih masuk akal dijelaskan dengan kesepakatan daripada dengan persaingan biasa. Contohnya pasar yang hanya berisi beberapa kelompok besar dan harga pesaing yang dipantau setiap saat. Keseragaman harga saja belum membuktikan kartel, karena di oligopoli harga yang seragam juga bisa lahir dari persaingan.',
+    lesson: 'mikroekonomi/oligopoli-dan-game-theory/kartel-di-dunia-nyata',
+  },
+  {
+    term: 'Nilai produk marginal',
+    category: 'mikroekonomi',
+    aliases: ['Value of marginal product', 'Permintaan turunan', 'Derived demand'],
+    definition:
+      'Tambahan nilai yang dihasilkan satu pekerja tambahan, yaitu produk marginalnya dikali nilai bersih setiap unit. Barista keempat menambah 30 gelas dengan nilai bersih Rp10.000 per gelas, yaitu Rp300.000 sehari. Pemberi kerja menambah pekerja selama nilai produk marginal tidak kurang dari upah, sehingga kurva ini menjadi permintaan tenaga kerja. Permintaan itu disebut permintaan turunan, karena barista dibutuhkan hanya sebab orang membeli kopi.',
+    lesson: 'mikroekonomi/pasar-tenaga-kerja/permintaan-tenaga-kerja',
+  },
+  {
+    term: 'Penawaran tenaga kerja yang membelok ke belakang',
+    category: 'mikroekonomi',
+    aliases: ['Backward-bending labor supply', 'Waktu luang', 'Penawaran tenaga kerja'],
+    definition:
+      'Bagian kurva penawaran tenaga kerja ketika upah yang makin tinggi justru membuat seseorang bekerja lebih sedikit jam, karena efek pendapatan lebih kuat daripada efek substitusi. Upah yang naik membuat waktu luang lebih mahal sehingga orang terdorong bekerja lebih lama, tetapi juga membuatnya lebih kaya sehingga ia mampu menikmati lebih banyak waktu luang. Contohnya orang yang hanya mengincar penghasilan tertentu lalu mengurangi jam kerjanya saat upahnya naik.',
+    lesson: 'mikroekonomi/pasar-tenaga-kerja/penawaran-tenaga-kerja',
+  },
+  {
+    term: 'Tingkat partisipasi angkatan kerja',
+    category: 'mikroekonomi',
+    aliases: ['TPAK', 'Angkatan kerja', 'Labor force participation rate'],
+    definition:
+      'Menurut BPS, persentase angkatan kerja terhadap penduduk usia kerja, yaitu semua orang berumur 15 tahun ke atas. Angkatan kerja adalah penduduk usia kerja yang bekerja atau sedang mencari pekerjaan, sehingga yang bersekolah atau mengurus rumah tangga tanpa mencari kerja tidak termasuk. TPAK Indonesia 70,33 persen pada Agustus 2026.',
+    lesson: 'mikroekonomi/pasar-tenaga-kerja/penawaran-tenaga-kerja',
+  },
+  {
+    term: 'Modal manusia',
+    category: 'mikroekonomi',
+    aliases: ['Human capital'],
+    definition:
+      'Pengetahuan, keterampilan, dan pengalaman yang membuat seseorang lebih produktif, yang dibangun lewat sekolah, pelatihan, dan bekerja, seperti kursus barista yang membuat seseorang meracik minuman lebih cepat dan lebih rapi. Perbedaan modal manusia menjelaskan sebagian perbedaan upah menurut pendidikan. Sisanya bisa datang dari perbedaan upah kompensasi, diskriminasi, atau hal lain yang tidak tercatat.',
+    lesson: 'mikroekonomi/pasar-tenaga-kerja/upah-dan-perbedaannya',
+  },
+  {
+    term: 'Perbedaan upah kompensasi',
+    category: 'mikroekonomi',
+    aliases: ['Compensating wage differential'],
+    definition:
+      'Tambahan upah untuk pekerjaan yang kurang menyenangkan, berbahaya, berat, atau jauh dari keluarga, yang dibutuhkan supaya ada orang yang mau mengerjakannya, misalnya upah lebih tinggi untuk giliran kerja malam. Perbedaan upah seperti ini bukan tanda pasar yang tidak adil, melainkan cara pasar menyamakan daya tarik pekerjaan yang berbeda.',
+    lesson: 'mikroekonomi/pasar-tenaga-kerja/upah-dan-perbedaannya',
+  },
+  {
+    term: 'Monopsoni',
+    category: 'mikroekonomi',
+    aliases: ['Monopsony', 'Biaya marginal tenaga kerja', 'Marginal cost of labor'],
+    definition:
+      'Pasar dengan satu pembeli. Di pasar tenaga kerja, satu pemberi kerja yang menghadapi seluruh penawaran pekerja di sebuah wilayah harus menaikkan upah untuk mendapat pekerja tambahan, dan upah itu juga dibayarkan kepada semua pekerja lama. Karena itu biaya marginal tenaga kerjanya di atas upah, sekitar Rp130.000 untuk pekerja ke-401 yang upahnya Rp90.100. Perkebunan di kecamatan Rani mempekerjakan 400 orang dengan upah Rp90.000, lebih sedikit dan lebih murah daripada 600 orang dengan Rp110.000 bila pasarnya bersaing.',
+    lesson: 'mikroekonomi/pasar-tenaga-kerja/monopsoni-dan-upah-minimum',
+  },
+  {
+    term: 'Upah minimum',
+    category: 'mikroekonomi',
+    aliases: ['Minimum wage', 'Indeks tertentu', 'Alfa'],
+    definition:
+      'Menurut Undang-Undang Nomor 27 Tahun 2026, upah bulanan terendah berupa upah tanpa tunjangan atau upah pokok dan tunjangan tetap, bagi pekerja dengan masa kerja kurang dari satu tahun. Pada monopsoni, upah minimum yang tepat justru menambah lapangan kerja, misalnya Rp110.000 yang menaikkan pekerja perkebunan dari 400 ke 600 orang. Formula penyesuaiannya memakai indeks tertentu alfa, yang menurut PP 49 Tahun 2025 bernilai 0,50 sampai 0,90.',
+    lesson: 'mikroekonomi/pasar-tenaga-kerja/monopsoni-dan-upah-minimum',
+  },
+  {
+    term: 'Eksternalitas negatif',
+    category: 'mikroekonomi',
+    aliases: ['Negative externality', 'Biaya sosial', 'Biaya luar', 'Social cost'],
+    definition:
+      'Biaya yang ditanggung pihak lain yang tidak ikut bertransaksi, seperti sampah gelas plastik atau asap pemanggang kopi. Biaya sosial adalah biaya pribadi ditambah biaya luar, misalnya Rp16.000 ditambah Rp2.000, yaitu Rp18.000 per gelas. Karena pasar hanya melihat biaya pribadi, terjual 7.200 gelas padahal jumlah terbaik bagi masyarakat 6.000 gelas, dengan deadweight loss Rp1.200.000 sehari.',
+    lesson: 'mikroekonomi/kegagalan-pasar/eksternalitas-negatif',
+  },
+  {
+    term: 'Eksternalitas positif',
+    category: 'mikroekonomi',
+    aliases: ['Positive externality', 'Subsidi Pigou', 'Limpahan pengetahuan'],
+    definition:
+      'Manfaat bagi pihak lain yang tidak ikut bertransaksi dan tidak membayar, seperti teman sekamar yang lebih kecil kemungkinannya tertular flu karena seseorang divaksin. Pasar menyediakan terlalu sedikit barang seperti ini. Dengan manfaat luar Rp50.000 per orang, hanya 3.000 mahasiswa divaksin padahal jumlah terbaiknya 4.000, dan subsidi Pigou sebesar Rp50.000 menutup selisih itu.',
+    lesson: 'mikroekonomi/kegagalan-pasar/eksternalitas-positif',
+  },
+  {
+    term: 'Pajak Pigou',
+    category: 'mikroekonomi',
+    aliases: ['Pigouvian tax', 'Pajak karbon', 'Menginternalisasi eksternalitas'],
+    definition:
+      'Pajak per unit sebesar biaya luar yang ditimbulkan unit itu, supaya pihak yang bertransaksi ikut menanggung biaya yang tadinya ditanggung orang lain. Namanya dari ekonom Inggris Arthur Pigou. Pungutan Rp2.000 per gelas plastik mengembalikan penjualan ke jumlah terbaik dan menghapus deadweight loss. Pajak karbon dalam Pasal 13 Undang-Undang Harmonisasi Peraturan Perpajakan memakai gagasan yang sama untuk emisi.',
+    lesson: 'mikroekonomi/kegagalan-pasar/pajak-pigou-dan-pajak-karbon',
+  },
+  {
+    term: 'Perundingan Coase',
+    category: 'mikroekonomi',
+    aliases: ['Hak kepemilikan', 'Biaya transaksi', 'Ronald Coase', 'Property rights'],
+    definition:
+      'Gagasan Ronald Coase, penerima Nobel Ekonomi 1991, bahwa bila hak kepemilikan jelas dan biaya transaksi kecil, pihak-pihak yang terlibat bisa berunding sendiri sampai mencapai jumlah terbaik tanpa pajak dari pemerintah. Siapa yang memegang hak menentukan siapa membayar kepada siapa. Bila pihaknya ribuan, seperti pembeli kopi dan warga di dekat tempat pembuangan sampah, biaya transaksinya terlalu besar dan perundingan sulit terjadi.',
+    lesson: 'mikroekonomi/kegagalan-pasar/pajak-pigou-dan-pajak-karbon',
+  },
+  {
+    term: 'Barang publik',
+    category: 'mikroekonomi',
+    aliases: ['Public good', 'Free rider', 'Rival', 'Bisa dikecualikan'],
+    definition:
+      'Barang yang tidak rival dan tidak bisa dikecualikan, sehingga satu orang yang memakainya tidak mengurangi bagian orang lain dan tidak ada yang bisa dicegah ikut menikmatinya, seperti lampu lorong pujasera dan pertahanan negara. Nilainya adalah jumlah nilai bagi semua pemakai, misalnya 40 kios yang masing-masing menilai Rp15.000, yaitu Rp600.000, di atas biayanya Rp400.000. Tetapi iuran sukarela cenderung kurang terkumpul karena free rider, yaitu yang menikmati tanpa membayar.',
+    lesson: 'mikroekonomi/kegagalan-pasar/barang-publik-dan-free-rider',
+  },
+  {
+    term: 'Tragedi sumber daya bersama',
+    category: 'mikroekonomi',
+    aliases: ['Tragedy of the commons', 'Sumber daya bersama', 'Elinor Ostrom'],
+    definition:
+      'Kecenderungan sumber daya yang rival tetapi tidak bisa dikecualikan dipakai berlebihan sampai rusak, karena setiap pemakai hanya menimbang manfaatnya sendiri, seperti ikan di danau yang habis karena setiap nelayan menangkap sebanyak mungkin. Elinor Ostrom, penerima Nobel Ekonomi 2009, menunjukkan bahwa pemakainya sendiri sering mampu membuat dan menegakkan aturan yang mencegahnya.',
+    lesson: 'mikroekonomi/kegagalan-pasar/barang-publik-dan-free-rider',
+  },
+  {
+    term: 'Seleksi merugikan',
+    category: 'mikroekonomi',
+    aliases: ['Adverse selection', 'Informasi asimetris', 'Lemon'],
+    definition:
+      'Keadaan ketika informasi asimetris membuat pihak dengan barang atau risiko yang buruk lebih banyak tersisa di pasar, sedangkan pihak yang baik mundur. Bila separuh motor bekas bagus bernilai Rp12.000.000 dan separuh jelek bernilai Rp6.000.000, pembeli yang tidak bisa membedakan hanya mau membayar Rp9.000.000, di bawah Rp10.000.000 yang diminta pemilik motor bagus. George Akerlof menggambarkannya dalam makalah The Market for Lemons, salah satu dasar Nobel Ekonomi 2001.',
+    lesson: 'mikroekonomi/kegagalan-pasar/informasi-asimetris',
+  },
+  {
+    term: 'Sinyal dan penyaringan',
+    category: 'mikroekonomi',
+    aliases: ['Signaling', 'Screening'],
+    definition:
+      'Dua cara mengatasi informasi asimetris. Sinyal adalah tindakan pihak yang tahu lebih banyak untuk meyakinkan pihak lain tentang mutunya, seperti dealer yang berani memberi garansi mesin enam bulan, dan hanya dipercaya bila terlalu mahal ditiru pihak yang bermutu rendah. Penyaringan adalah tindakan pihak yang tahu lebih sedikit untuk memancing pihak lain mengungkapkan informasinya, seperti asuransi yang menawarkan premi murah dengan risiko sendiri besar atau premi mahal dengan risiko sendiri kecil.',
+    lesson: 'mikroekonomi/kegagalan-pasar/informasi-asimetris',
+  },
+  {
+    term: 'Garis kemiskinan',
+    category: 'mikroekonomi',
+    aliases: ['Poverty line', 'Persentase penduduk miskin', 'P0', 'Headcount index'],
+    definition:
+      'Batas pengeluaran per kapita per bulan untuk memenuhi kebutuhan dasar makanan dan bukan makanan menurut pendekatan kebutuhan dasar BPS, Rp669.235 untuk Indonesia pada Maret 2026. Penduduk dengan pengeluaran per kapita di bawah garis ini disebut miskin, dan bagian mereka dari seluruh penduduk adalah persentase penduduk miskin, 8,07 persen pada Maret 2026. Garis kemiskinan makanan disetarakan dengan 2.100 kilokalori per kapita per hari.',
+    lesson: 'mikroekonomi/kemiskinan-dan-ketimpangan/garis-kemiskinan',
+  },
+  {
+    term: 'Indeks kedalaman dan keparahan kemiskinan',
+    category: 'mikroekonomi',
+    aliases: ['Poverty gap index', 'Poverty severity index', 'P1', 'P2'],
+    definition:
+      'Indeks kedalaman mengukur rata-rata jarak pengeluaran penduduk miskin ke garis kemiskinan, sebagai bagian dari garis dan dirata-ratakan atas seluruh penduduk. Indeks keparahan mengkuadratkan jarak itu, sehingga yang paling miskin paling menentukan. Di dusun ilustrasi nilainya 8,500 dan 2,475, dan untuk Indonesia Maret 2026 menurut BPS 1,268 dan 0,291. Indeks kedalaman dikali jumlah penduduk dan garis kemiskinan memberi dana paling kecil untuk menutup seluruh kesenjangan.',
+    lesson: 'mikroekonomi/kemiskinan-dan-ketimpangan/garis-kemiskinan',
+  },
+  {
+    term: 'Rasio Gini',
+    category: 'mikroekonomi',
+    aliases: ['Gini ratio', 'Kurva Lorenz', 'Lorenz curve', 'Ketimpangan'],
+    definition:
+      'Ukuran ketimpangan dari 0 sampai 1, yaitu luas daerah di antara garis pemerataan sempurna dan kurva Lorenz dibagi seluruh luas di bawah garis pemerataan. Kurva Lorenz menunjukkan berapa persen seluruh pengeluaran dipegang sekian persen penduduk termiskin. Gini pengeluaran Indonesia Maret 2026 menurut BPS 0,368, sedangkan dusun ilustrasi 0,315. Gini bukan persentase penduduk, dan Gini yang dihitung dari data berkelompok terlalu rendah.',
+    lesson: 'mikroekonomi/kemiskinan-dan-ketimpangan/rasio-gini-dan-kurva-lorenz',
+  },
+  {
+    term: 'Ukuran 40 persen terbawah',
+    category: 'mikroekonomi',
+    aliases: ['Ukuran ketimpangan Bank Dunia', 'Distribusi pengeluaran'],
+    definition:
+      'Persentase pengeluaran yang dipegang 40 persen penduduk termiskin, yang oleh BPS disebut ukuran ketimpangan Bank Dunia. Pada Maret 2026 angkanya 19,22 persen untuk Indonesia, 18,31 persen di perkotaan, dan 22,24 persen di perdesaan, sedangkan 20 persen teratas memegang 45,34 persen. Di dusun ilustrasi, empat warga termiskin memegang 21 persen pengeluaran.',
+    lesson: 'mikroekonomi/kemiskinan-dan-ketimpangan/rasio-gini-dan-kurva-lorenz',
+  },
+  {
+    term: 'Kesalahan inklusi dan eksklusi',
+    category: 'mikroekonomi',
+    aliases: ['Inclusion error', 'Exclusion error', 'Penargetan', 'Targeting'],
+    definition:
+      'Dua kesalahan penargetan bantuan sosial. Kesalahan inklusi terjadi ketika bantuan diterima orang yang tidak berhak, dan kesalahan eksklusi ketika orang yang berhak tidak menerimanya. Di dusun ilustrasi, data yang keliru membuat Rp127.500 dari Rp510.000, atau 25 persen, jatuh ke warga yang tidak miskin, sementara satu warga miskin terlewat. Menekan satu kesalahan biasanya menaikkan kesalahan lainnya.',
+    lesson: 'mikroekonomi/kemiskinan-dan-ketimpangan/redistribusi-dan-bantuan-sosial',
+  },
+  {
+    term: 'Welfare cliff',
+    category: 'mikroekonomi',
+    aliases: ['Pengurangan bertahap', 'Phase-out'],
+    definition:
+      'Batas kelayakan yang membuat penerima kehilangan seluruh bantuan begitu penghasilannya naik sedikit melewati batas, sehingga tambahan penghasilan justru membuatnya lebih miskin. Warga dengan pengeluaran Rp570.000 yang mendapat tambahan Rp40.000 kehilangan bantuan Rp127.500 dan rugi Rp87.500. Pengurangan bertahap Rp50 untuk setiap Rp100 di atas batas menghapus tebing itu, tetapi dananya naik menjadi Rp685.000 dari anggaran Rp510.000.',
+    lesson: 'mikroekonomi/kemiskinan-dan-ketimpangan/redistribusi-dan-bantuan-sosial',
+  },
+  {
+    term: 'Eksperimen lapangan',
+    category: 'mikroekonomi',
+    aliases: ['Field experiment', 'Banerjee, Duflo, dan Kremer'],
+    definition:
+      'Uji coba kebijakan di kehidupan nyata dengan membagi peserta secara acak menjadi kelompok yang menerima program dan kelompok yang tidak, lalu membandingkan hasilnya. Peraih Nobel Ekonomi 2019 memakainya untuk menguji program pengentasan kemiskinan, misalnya obat cacing yang diberikan 75 persen orang tua saat gratis tetapi hanya 18 persen saat harganya kurang dari satu dolar Amerika. Cara ini menunjukkan bahwa rincian rancangan program perlu diuji, bukan diduga.',
+    lesson: 'mikroekonomi/kemiskinan-dan-ketimpangan/redistribusi-dan-bantuan-sosial',
+  },
+  {
+    term: 'Garis kemiskinan per rumah tangga miskin',
+    category: 'mikroekonomi',
+    aliases: ['Garis kemiskinan rumah tangga'],
+    definition:
+      'Garis kemiskinan per kapita dikalikan rata-rata banyaknya anggota rumah tangga miskin, Rp669.235 dikali 4,62, yaitu Rp3.091.866 sebulan pada Maret 2026. Garis ini hanya naik 1,26 persen dari September 2025, padahal garis per kapita naik 4,33 persen, karena rata-rata anggota rumah tangga miskin turun dari 4,76 ke 4,62. Untuk menilai satu keluarga, bagi pengeluarannya dengan banyaknya anggota lalu bandingkan dengan garis per kapita.',
+    lesson: 'mikroekonomi/kemiskinan-dan-ketimpangan/praktik-membaca-data-kemiskinan',
+  },
+  {
+    term: 'Susenas',
+    category: 'mikroekonomi',
+    aliases: ['Survei Sosial Ekonomi Nasional', 'Berita Resmi Statistik'],
+    definition:
+      'Survei Sosial Ekonomi Nasional, survei rumah tangga BPS yang mencatat konsumsi dan pengeluaran dan menjadi sumber utama angka kemiskinan serta rasio Gini. Hasilnya diumumkan lewat Berita Resmi Statistik. Susenas Maret 2026 didata pada Februari 2026, karena Maret 2026 bertepatan dengan bulan Ramadhan dan Hari Raya Idul Fitri yang dapat memengaruhi pola konsumsi rumah tangga.',
+    lesson: 'mikroekonomi/kemiskinan-dan-ketimpangan/praktik-membaca-data-kemiskinan',
+  },
+  /* Makroekonomi (plans/jalur-ekonomi/). Same rules as Mikroekonomi above: every number in a definition
+     appears in the lesson the entry points to, checked by hitung/makro-ringkasan.py, and terms already
+     defined for Pengantar Ekonomi and Mikroekonomi (Neraca perdagangan, Moral hazard, Tingkat partisipasi
+     angkatan kerja) are not repeated here. */
+  {
+    term: 'Produk domestik bruto',
+    category: 'makroekonomi',
+    aliases: ['PDB', 'Gross domestic product', 'GDP'],
+    definition:
+      'Nilai pasar seluruh barang dan jasa akhir yang diproduksi di wilayah suatu negara dalam satu periode. Yang dihitung hanya barang akhir, supaya nilai barang antara tidak terhitung dua kali. PDB Indonesia tahun 2025 atas dasar harga berlaku Rp23.821,1 triliun. Karena dihitung menurut wilayah, produksi pabrik milik asing di Indonesia ikut dihitung, sedangkan PNB menghitung produksi milik penduduk di mana pun ia berada.',
+    lesson: 'makroekonomi/mengukur-perekonomian/apa-itu-pdb',
+  },
+  {
+    term: 'Nilai tambah',
+    category: 'makroekonomi',
+    aliases: ['Value added'],
+    definition:
+      'Nilai produksi sebuah usaha dikurangi nilai barang antara yang dipakainya. Penyangrai yang menjual kopi sangrai Rp1.400.000 dari biji seharga Rp600.000 menambah nilai Rp800.000. Menjumlahkan nilai tambah semua usaha memberi PDB tanpa menghitung dua kali barang yang berpindah tangan di sepanjang rantai produksi.',
+    lesson: 'makroekonomi/mengukur-perekonomian/apa-itu-pdb',
+  },
+  {
+    term: 'Tiga pendekatan PDB',
+    category: 'makroekonomi',
+    aliases: [
+      'Pendekatan produksi',
+      'Pendekatan pengeluaran',
+      'Pendekatan pendapatan',
+      'Expenditure approach',
+    ],
+    definition:
+      'Tiga cara menghitung PDB. Pendekatan produksi menjumlahkan nilai tambah semua lapangan usaha, pendekatan pengeluaran menjumlahkan belanja atas barang dan jasa akhir, dan pendekatan pendapatan menjumlahkan upah, sewa, bunga, dan laba yang diterima pemilik faktor produksi. BPS merilis PDB dari sisi produksi dan sisi pengeluaran, dan sisi pengeluaran memuat konsumsi rumah tangga, pembentukan modal tetap bruto, serta ekspor neto.',
+    lesson: 'makroekonomi/mengukur-perekonomian/pdb-menurut-pengeluaran',
+  },
+  {
+    term: 'PDB nominal dan riil',
+    category: 'makroekonomi',
+    aliases: [
+      'PDB atas dasar harga berlaku',
+      'PDB atas dasar harga konstan',
+      'Nominal GDP',
+      'Real GDP',
+    ],
+    definition:
+      'PDB atas dasar harga berlaku dihitung dengan harga tahun berjalan, sedangkan PDB atas dasar harga konstan memakai harga satu tahun dasar yang tetap, yaitu tahun 2010 untuk BPS. Hanya PDB riil yang perubahannya mencerminkan perubahan jumlah produksi, karena pengaruh perubahan harga sudah dikeluarkan. PDB riil Indonesia tahun 2025 Rp13.580,5 triliun, dan pertumbuhan ekonomi selalu dihitung dari angka ini.',
+    lesson: 'makroekonomi/mengukur-perekonomian/pdb-nominal-dan-riil',
+  },
+  {
+    term: 'Deflator PDB',
+    category: 'makroekonomi',
+    aliases: ['GDP deflator'],
+    definition:
+      'PDB atas dasar harga berlaku dibagi PDB atas dasar harga konstan, dikali 100. Angka ini mengukur tingkat harga seluruh barang dan jasa akhir dibanding tahun dasar 2010, dan untuk Indonesia tahun 2025 nilainya 175,41. Berbeda dari IHK yang hanya memuat keranjang belanja rumah tangga, deflator mencakup semua barang dan jasa akhir dalam PDB.',
+    lesson: 'makroekonomi/mengukur-perekonomian/pdb-nominal-dan-riil',
+  },
+  {
+    term: 'Pertumbuhan y-on-y, q-to-q, dan c-to-c',
+    category: 'makroekonomi',
+    aliases: ['Year on year', 'Quarter to quarter', 'Cumulative to cumulative'],
+    definition:
+      'Tiga cara BPS membandingkan pertumbuhan PDB. Year on year membandingkan dengan triwulan yang sama tahun sebelumnya, quarter to quarter dengan triwulan tepat sebelumnya, dan cumulative to cumulative membandingkan jumlah sejak awal tahun dengan periode yang sama tahun sebelumnya. Triwulan III 2026 tumbuh 5,47 persen y-on-y dan 1,59 persen q-to-q. Angka q-to-q dipengaruhi pola musiman, jadi untuk menilai arah ekonomi biasanya dipakai y-on-y.',
+    lesson: 'makroekonomi/mengukur-perekonomian/pdb-nominal-dan-riil',
+  },
+  {
+    term: 'Paritas daya beli',
+    category: 'makroekonomi',
+    aliases: ['PPP', 'Purchasing power parity', 'Kurs paritas'],
+    definition:
+      'Kurs yang menyamakan harga sekeranjang barang dan jasa yang sama di dua negara, sehingga perbandingan pendapatan mencerminkan banyaknya barang yang bisa dibeli, bukan sekadar nilai tukar mata uang. Bila kopi susu Rp18.000 di Indonesia dan 5 dolar di negara lain, kurs paritas untuk kopi Rp3.600 per dolar, jauh di bawah kurs pasar. Perbedaannya biasanya besar untuk jasa yang tidak bisa diperdagangkan antarnegara.',
+    lesson: 'makroekonomi/mengukur-perekonomian/pdb-per-kapita-dan-antarnegara',
+  },
+  {
+    term: 'Indeks Pembangunan Manusia',
+    category: 'makroekonomi',
+    aliases: ['IPM', 'Human Development Index', 'HDI'],
+    definition:
+      'Ukuran BPS yang menggabungkan umur harapan hidup, harapan lama sekolah, rata-rata lama sekolah, dan pengeluaran riil per kapita yang disesuaikan. IPM Indonesia tahun 2026 sebesar 76,59. Ukuran ini dipakai karena PDB hanya mengukur nilai produksi, tidak mengukur kesehatan dan pendidikan penduduknya.',
+    lesson: 'makroekonomi/mengukur-perekonomian/keterbatasan-pdb',
+  },
+  {
+    term: 'Aturan 70',
+    category: 'makroekonomi',
+    aliases: ['Rule of 70', 'Waktu berlipat dua'],
+    definition:
+      'Cara cepat menaksir berapa tahun yang dibutuhkan sebuah nilai untuk berlipat dua, yaitu 70 dibagi laju pertumbuhan dalam persen. Pertumbuhan 5 persen setahun membuat PDB berlipat dua dalam sekitar 14 tahun. Aturan ini lahir dari pertumbuhan majemuk, ketika pertumbuhan tahun ini dihitung dari nilai yang sudah tumbuh tahun lalu.',
+    lesson: 'makroekonomi/pertumbuhan-ekonomi/pertumbuhan-majemuk-dan-aturan-70',
+  },
+  {
+    term: 'Produktivitas tenaga kerja',
+    category: 'makroekonomi',
+    aliases: ['Labor productivity', 'Output per pekerja'],
+    definition:
+      'PDB riil dibagi jumlah pekerja atau jumlah jam kerja, yaitu banyaknya produksi per pekerja. PDB harga konstan 2025 Rp13.580,5 triliun dibagi 146,54 juta pekerja memberi sekitar Rp92,67 juta per pekerja dalam harga tahun 2010. Produktivitas inilah yang menentukan seberapa banyak barang dan jasa yang bisa dihasilkan rata-rata setiap pekerja.',
+    lesson: 'makroekonomi/pertumbuhan-ekonomi/produktivitas-tenaga-kerja',
+  },
+  {
+    term: 'Produktivitas faktor total',
+    category: 'makroekonomi',
+    aliases: ['TFP', 'Total factor productivity'],
+    definition:
+      'Bagian pertumbuhan produksi yang tidak bisa dijelaskan oleh tambahan pekerja dan tambahan modal, biasanya dianggap mencerminkan teknologi dan cara kerja yang lebih baik. Ukuran ini tidak diamati langsung, tetapi dihitung sebagai sisa. Lampiran RPJPN menempatkan Indonesia di posisi terendah dibanding negara pembandingnya untuk ukuran ini.',
+    lesson: 'makroekonomi/pertumbuhan-ekonomi/produktivitas-tenaga-kerja',
+  },
+  {
+    term: 'Konvergensi',
+    category: 'makroekonomi',
+    aliases: ['Convergence', 'Keuntungan pendatang belakangan'],
+    definition:
+      'Kecenderungan negara yang lebih miskin tumbuh lebih cepat daripada negara yang lebih kaya, sehingga jarak pendapatan per kapita keduanya menyempit, misalnya negara berpendapatan rendah yang tumbuh 5 persen sementara negara kaya tumbuh 2 persen. Konvergensi tidak terjadi dengan sendirinya. Institusi yang inklusif atau ekstraktif ikut menentukan apakah negara yang tertinggal bisa mengejar.',
+    lesson: 'makroekonomi/pertumbuhan-ekonomi/konvergensi',
+  },
+  {
+    term: 'Jebakan negara berpendapatan menengah',
+    category: 'makroekonomi',
+    aliases: ['Middle income trap', 'MIT'],
+    definition:
+      'Keadaan ketika sebuah negara sudah keluar dari kelompok berpendapatan rendah, tetapi tertahan lama di kelompok menengah dan tidak naik ke kelompok berpendapatan tinggi. Lampiran RPJPN menyingkatnya MIT dan menyatakan Indonesia telah terjebak sebagai negara berpendapatan menengah selama 30 tahun.',
+    lesson: 'makroekonomi/pertumbuhan-ekonomi/pertumbuhan-indonesia-jangka-panjang',
+  },
+  {
+    term: 'Angkatan kerja',
+    category: 'makroekonomi',
+    aliases: ['Labor force', 'Bukan angkatan kerja'],
+    definition:
+      'Penduduk usia kerja yang bekerja ditambah yang menganggur. Pada Agustus 2026, 147,99 juta orang bekerja dan 7,38 juta menganggur, sehingga angkatan kerja 155,37 juta orang. Penduduk usia kerja yang bersekolah, mengurus rumah tangga, atau sudah pensiun termasuk bukan angkatan kerja, sebanyak 65,54 juta orang pada bulan yang sama.',
+    lesson: 'makroekonomi/pengangguran/mengukur-pengangguran',
+  },
+  {
+    term: 'Tingkat pengangguran terbuka',
+    category: 'makroekonomi',
+    aliases: ['TPT', 'Open unemployment rate'],
+    definition:
+      'Jumlah penganggur dibagi angkatan kerja, dikali 100. Pada Agustus 2026, 7,38 juta penganggur dari 155,37 juta angkatan kerja memberi TPT 4,75 persen, sekitar lima penganggur dari setiap 100 orang angkatan kerja. Pembaginya angkatan kerja, bukan seluruh penduduk usia kerja.',
+    lesson: 'makroekonomi/pengangguran/mengukur-pengangguran',
+  },
+  {
+    term: 'Pengangguran friksional, struktural, dan siklikal',
+    category: 'makroekonomi',
+    aliases: ['Frictional unemployment', 'Structural unemployment', 'Cyclical unemployment'],
+    definition:
+      'Tiga jenis pengangguran menurut sebabnya. Friksional muncul karena orang butuh waktu mencari pekerjaan yang cocok, struktural karena keterampilan atau lokasi pekerja tidak sesuai dengan lowongan yang ada, dan siklikal karena permintaan barang dan jasa di seluruh perekonomian turun. Pelayan restoran yang dirumahkan saat pandemi 2020 adalah contoh pengangguran siklikal.',
+    lesson: 'makroekonomi/pengangguran/jenis-pengangguran',
+  },
+  {
+    term: 'Tingkat pengangguran alamiah',
+    category: 'makroekonomi',
+    aliases: ['Natural rate of unemployment', 'Pengangguran keseimbangan'],
+    definition:
+      'Tingkat pengangguran ketika tidak ada pengangguran siklikal, yaitu pengangguran friksional ditambah struktural yang tetap ada walaupun perekonomian berjalan normal. Angkanya tidak bisa diamati langsung dan butuh model, sehingga rilis Sakernas BPS tidak memuat perkiraannya.',
+    lesson: 'makroekonomi/pengangguran/pengangguran-alamiah',
+  },
+  {
+    term: 'Kurva Beveridge',
+    category: 'makroekonomi',
+    aliases: ['Beveridge curve', 'Pencarian dan pencocokan'],
+    definition:
+      'Pola bahwa pasar kerja bergerak di antara keadaan pengangguran tinggi dengan lowongan sedikit dan keadaan pengangguran rendah dengan lowongan banyak. Namanya dari ekonom Inggris William Beveridge. Model pencarian dan pencocokan peraih Nobel 2010 menjelaskan kenapa penganggur dan lowongan bisa ada bersamaan.',
+    lesson: 'makroekonomi/pengangguran/pengangguran-alamiah',
+  },
+  {
+    term: 'Setengah penganggur',
+    category: 'makroekonomi',
+    aliases: ['Underemployed', 'Pekerja tidak penuh'],
+    definition:
+      'Menurut BPS, penduduk bekerja dengan jam kerja di bawah jam kerja normal, kurang dari 35 jam per minggu, yang masih mencari pekerjaan atau bersedia menerima pekerjaan lain. Petani yang bekerja 20 jam dan ingin bekerja lebih lama termasuk setengah penganggur. Orang yang memang memilih bekerja paruh waktu tidak termasuk.',
+    lesson: 'makroekonomi/pengangguran/setengah-pengangguran-dan-pekerja-informal',
+  },
+  {
+    term: 'Pekerja informal',
+    category: 'makroekonomi',
+    aliases: ['Kegiatan informal', 'Informal employment', 'Kegiatan formal'],
+    definition:
+      'Menurut BPS, penduduk bekerja yang berusaha sendiri, berusaha dibantu buruh tidak tetap atau pekerja keluarga, pekerja bebas, dan pekerja keluarga atau tidak dibayar. Kegiatan formal mencakup berusaha dibantu buruh tetap dan dibayar serta buruh, karyawan, atau pegawai. Pedagang kaki lima yang berusaha sendiri termasuk informal, sedangkan karyawan pabrik termasuk formal.',
+    lesson: 'makroekonomi/pengangguran/setengah-pengangguran-dan-pekerja-informal',
+  },
+  {
+    term: 'Indeks Harga Konsumen',
+    category: 'makroekonomi',
+    aliases: ['IHK', 'Consumer price index', 'CPI', 'Keranjang belanja'],
+    definition:
+      'Biaya keranjang belanja suatu periode dibagi biaya keranjang yang sama pada tahun dasar, dikali 100. IHK Oktober 2026 sebesar 112,56. Inflasi dihitung dari perubahan IHK, bukan dari harga satu barang, karena yang diukur adalah biaya hidup rata-rata rumah tangga.',
+    lesson: 'makroekonomi/inflasi/ihk-dan-cara-menghitung-inflasi',
+  },
+  {
+    term: 'Inflasi month-to-month, year-to-date, dan year-on-year',
+    category: 'makroekonomi',
+    aliases: ['Inflasi tahunan', 'Inflasi bulanan', 'Inflasi tahun kalender'],
+    definition:
+      'Tiga cara membandingkan IHK. Month-to-month membandingkan dengan bulan sebelumnya, year-to-date dengan Desember tahun sebelumnya, dan year-on-year dengan bulan yang sama tahun sebelumnya. Inflasi year-on-year Oktober 2026 sebesar 3,23 persen, dan angka inilah yang biasa disebut inflasi tahunan.',
+    lesson: 'makroekonomi/inflasi/ihk-dan-cara-menghitung-inflasi',
+  },
+  {
+    term: 'Inflasi inti',
+    category: 'makroekonomi',
+    aliases: ['Core inflation'],
+    definition:
+      'Menurut Bank Indonesia, komponen inflasi yang cenderung menetap dan dipengaruhi faktor fundamental, yaitu interaksi permintaan dan penawaran, nilai tukar, harga komoditas dunia, dan ekspektasi inflasi. Inflasi inti Oktober 2026 sebesar 2,56 persen. Karena tidak memuat harga yang diatur pemerintah dan harga pangan yang bergejolak, inflasi inti menunjukkan tekanan harga yang mendasar.',
+    lesson: 'makroekonomi/inflasi/komponen-inflasi-indonesia',
+  },
+  {
+    term: 'Harga yang diatur pemerintah dan bergejolak',
+    category: 'makroekonomi',
+    aliases: ['Administered prices', 'Volatile food', 'Komponen bergejolak'],
+    definition:
+      'Dua komponen inflasi selain inti menurut Bank Indonesia. Harga yang diatur pemerintah terutama dipengaruhi kebijakan harga pemerintah, seperti harga BBM bersubsidi, tarif listrik, dan tarif angkutan, dengan inflasi 3,24 persen pada Oktober 2026. Komponen bergejolak terutama berisi bahan pangan yang harganya mudah naik turun karena pasokan.',
+    lesson: 'makroekonomi/inflasi/komponen-inflasi-indonesia',
+  },
+  {
+    term: 'Suku bunga riil',
+    category: 'makroekonomi',
+    aliases: ['Real interest rate', 'Persamaan Fisher', 'Fisher equation'],
+    definition:
+      'Bunga nominal setelah memperhitungkan inflasi, yaitu kenaikan daya beli yang benar-benar diberikan bunga. Menurut perkiraan cepat persamaan Fisher, bunga riil kira-kira sama dengan bunga nominal dikurangi inflasi. Bunga 3 persen saat inflasi 3,23 persen memberi bunga riil kira-kira minus 0,23 persen, sehingga daya beli tabungan justru turun.',
+    lesson: 'makroekonomi/inflasi/suku-bunga-nominal-dan-riil',
+  },
+  {
+    term: 'Hiperinflasi',
+    category: 'makroekonomi',
+    aliases: ['Hyperinflation', 'Pemotongan nilai uang'],
+    definition:
+      'Inflasi yang sangat tinggi dan tidak terkendali. Buku Seri Kebanksentralan No. 23 Bank Indonesia memakai batas inflasi lebih dari 100 persen. Inflasi Indonesia 1966 mencapai 635,3 persen, setelah defisit anggaran awal 1960an menambah uang beredar.',
+    lesson: 'makroekonomi/inflasi/hiperinflasi-dan-deflasi',
+  },
+  {
+    term: 'Deflasi',
+    category: 'makroekonomi',
+    aliases: ['Deflation'],
+    definition:
+      'Penurunan harga barang dan jasa secara umum, yaitu inflasi yang negatif. Pada Februari 2025, IHK 0,09 persen lebih rendah daripada Februari 2024. Deflasi Indonesia pada 2024 dan awal 2025 terjadi ketika inflasi inti tetap positif, jadi tidak sama dengan deflasi yang meluas ke seluruh barang dan jasa.',
+    lesson: 'makroekonomi/inflasi/hiperinflasi-dan-deflasi',
+  },
+  {
+    term: 'Permintaan agregat',
+    category: 'makroekonomi',
+    aliases: ['AD', 'Aggregate demand'],
+    definition:
+      'Jumlah seluruh belanja barang dan jasa akhir dalam perekonomian pada setiap tingkat harga, yaitu konsumsi rumah tangga, investasi, belanja pemerintah, dan ekspor neto, sama dengan komponen PDB menurut pengeluaran. Kurva AD menurun lewat jalur kekayaan, suku bunga, dan ekspor neto, bukan karena pembeli beralih ke barang lain.',
+    lesson: 'makroekonomi/permintaan-penawaran-agregat/model-ad-as',
+  },
+  {
+    term: 'Penawaran agregat jangka pendek dan jangka panjang',
+    category: 'makroekonomi',
+    aliases: ['SRAS', 'LRAS', 'Aggregate supply', 'PDB potensial'],
+    definition:
+      'SRAS adalah jumlah barang dan jasa yang mau diproduksi perusahaan pada setiap tingkat harga selama upah dan harga input belum menyesuaikan, sehingga kurvanya menanjak. LRAS tegak di PDB potensial, yaitu produksi ketika tenaga kerja dan modal dipakai secara normal, karena dalam jangka panjang produksi tidak ditentukan tingkat harga.',
+    lesson: 'makroekonomi/permintaan-penawaran-agregat/model-ad-as',
+  },
+  {
+    term: 'Kesenjangan resesi dan kesenjangan inflasi',
+    category: 'makroekonomi',
+    aliases: ['Recessionary gap', 'Inflationary gap', 'Output gap'],
+    definition:
+      'Selisih PDB riil keseimbangan dengan PDB potensial. Bila PDB riil 95 sedangkan potensialnya 100, perekonomian berada dalam kesenjangan resesi dan pengangguran siklikal naik. Bila PDB riil 105, perekonomian berada dalam kesenjangan inflasi dan harga terdorong naik.',
+    lesson: 'makroekonomi/permintaan-penawaran-agregat/model-ad-as',
+  },
+  {
+    term: 'Stagflasi',
+    category: 'makroekonomi',
+    aliases: ['Stagflation', 'Kejutan penawaran'],
+    definition:
+      'Menurut penjelasan Nobel 2004, pengangguran dan inflasi yang terjadi bersamaan, seperti di negara-negara Barat pada 1970an. Dalam model AD AS, stagflasi muncul ketika kejutan penawaran negatif menggeser SRAS ke kiri, sehingga produksi turun sementara tingkat harga naik.',
+    lesson: 'makroekonomi/permintaan-penawaran-agregat/pergeseran-penawaran-agregat',
+  },
+  {
+    term: 'Efek basis',
+    category: 'makroekonomi',
+    aliases: ['Base effect'],
+    definition:
+      'Pertumbuhan yang tampak sangat besar atau sangat kecil karena periode pembandingnya luar biasa rendah atau tinggi. Ekonomi Indonesia triwulan II 2021 tumbuh 7,07 persen y-on-y, karena pembandingnya triwulan II 2020 yang turun 5,32 persen. Pertumbuhan yang tinggi setelah penurunan tajam belum tentu berarti perekonomian sudah melampaui tingkat sebelum krisis.',
+    lesson: 'makroekonomi/permintaan-penawaran-agregat/pergeseran-permintaan-agregat',
+  },
+  {
+    term: 'Pengganda',
+    category: 'makroekonomi',
+    aliases: ['Multiplier', 'MPC', 'Marginal propensity to consume'],
+    definition:
+      'Angka yang menunjukkan berapa kali tambahan belanja awal berlipat menjadi tambahan belanja total, karena belanja satu orang menjadi pendapatan orang lain. Tanpa kebocoran, pengganda sama dengan 1 dibagi 1 dikurangi MPC, sehingga 5 bila MPC 0,8. Tabungan, pajak, dan impor adalah kebocoran yang membuat pengganda lebih kecil.',
+    lesson: 'makroekonomi/permintaan-penawaran-agregat/pandangan-keynesian-dan-pengganda',
+  },
+  {
+    term: 'Kurva Phillips',
+    category: 'makroekonomi',
+    aliases: ['Phillips curve', 'Ekspektasi rasional'],
+    definition:
+      'Hubungan negatif antara inflasi dan pengangguran. Pandangan 1960an menganggap pengangguran yang lebih rendah harus dibayar dengan inflasi yang lebih tinggi. Kurva Phillips dengan ekspektasi menunjukkan bahwa pertukaran itu tidak bertahan dalam jangka panjang, karena ekspektasi inflasi ikut menyesuaikan.',
+    lesson: 'makroekonomi/permintaan-penawaran-agregat/pandangan-neoklasik-dan-kurva-phillips',
+  },
+  {
+    term: 'Fungsi uang',
+    category: 'makroekonomi',
+    aliases: ['Alat tukar', 'Penyimpan nilai', 'Satuan hitung', 'Medium of exchange'],
+    definition:
+      'Empat peran uang, yaitu alat tukar, penyimpan nilai, satuan hitung, dan ukuran pembayaran tertunda. Fungsi alat tukar menghapus kebutuhan akan kebetulan ganda dalam barter, misalnya membayar Rp18.000 untuk segelas kopi susu tanpa perlu menawarkan barang yang diinginkan penjualnya.',
+    lesson: 'makroekonomi/uang-dan-perbankan/fungsi-uang',
+  },
+  {
+    term: 'Uang beredar luas',
+    category: 'makroekonomi',
+    aliases: ['M2', 'Broad money', 'Likuiditas perekonomian', 'M1'],
+    definition:
+      'M1 ditambah uang kuasi dan surat berharga selain saham, yang oleh Bank Indonesia juga disebut likuiditas perekonomian. M2 Oktober 2026 sebesar Rp10.698,0 triliun. M1 adalah ukuran yang lebih sempit, berisi uang yang paling mudah dipakai untuk membayar.',
+    lesson: 'makroekonomi/uang-dan-perbankan/ukuran-uang-beredar',
+  },
+  {
+    term: 'Giro wajib minimum',
+    category: 'makroekonomi',
+    aliases: ['GWM', 'Reserve requirement'],
+    definition:
+      'Saldo minimum yang wajib dipelihara bank di rekening giro di Bank Indonesia, sebesar persentase dari simpanan nasabahnya. GWM rupiah bank umum konvensional diturunkan dari 9 persen menjadi 7 persen pada akhir 2026, sehingga bank punya lebih banyak dana yang bisa disalurkan sebagai kredit.',
+    lesson: 'makroekonomi/uang-dan-perbankan/bank-dan-neracanya',
+  },
+  {
+    term: 'Pengganda uang',
+    category: 'makroekonomi',
+    aliases: ['Money multiplier', 'Rasio cadangan'],
+    definition:
+      'Dalam cerita buku teks, berapa kali simpanan bisa berlipat dari cadangan baru, yaitu 1 dibagi rasio cadangan, misalnya 10 bila rasio cadangannya 10 persen. Bank of England menjelaskan bahwa sebagian besar uang diciptakan bank umum saat memberi pinjaman, karena kredit sekaligus menciptakan simpanan, jadi pengganda ini menyederhanakan proses yang sebenarnya.',
+    lesson: 'makroekonomi/uang-dan-perbankan/penciptaan-uang',
+  },
+  {
+    term: 'Pelonggaran kuantitatif',
+    category: 'makroekonomi',
+    aliases: ['Quantitative easing', 'QE'],
+    definition:
+      'Menurut Bank of England, serangkaian pembelian aset oleh bank sentral untuk menambah uang dalam perekonomian secara langsung, dipakai ketika suku bunga sudah di batas bawah efektifnya. Bank sentral membeli obligasi, misalnya dari perusahaan asuransi, dan simpanan di perekonomian bertambah.',
+    lesson: 'makroekonomi/uang-dan-perbankan/penciptaan-uang',
+  },
+  {
+    term: 'Tingkat bunga penjaminan',
+    category: 'makroekonomi',
+    aliases: ['TBP', 'Lembaga Penjamin Simpanan', 'LPS'],
+    definition:
+      'Bunga simpanan tertinggi yang masih dijamin Lembaga Penjamin Simpanan. Untuk simpanan rupiah di bank umum, TBP 3,75 persen pada periode 1 Oktober 2026 sampai 31 Januari 2027. Penjaminan berlaku sampai Rp2 miliar per nasabah per bank, dan penabung yang memilih bunga di atas TBP menanggung risikonya sendiri.',
+    lesson: 'makroekonomi/uang-dan-perbankan/pengawasan-bank-dan-penjaminan-simpanan',
+  },
+  {
+    term: 'Independensi bank sentral',
+    category: 'makroekonomi',
+    aliases: ['Central bank independence'],
+    definition:
+      'Kebebasan bank sentral menjalankan tugasnya tanpa campur tangan pemerintah atau pihak lain. Pasal 4 Undang-Undang Bank Indonesia menyebut Bank Indonesia lembaga negara yang independen, bebas dari campur tangan Pemerintah atau pihak lain, kecuali untuk hal yang secara tegas diatur undang-undang itu. Independensi membuat keputusan suku bunga tidak mudah ditarik oleh kepentingan jangka pendek.',
+    lesson: 'makroekonomi/kebijakan-moneter/bank-sentral-dan-mandat-bi',
+  },
+  {
+    term: 'BI-Rate',
+    category: 'makroekonomi',
+    aliases: ['BI 7-Day Reverse Repo Rate', 'BI7DRR', 'Suku bunga kebijakan'],
+    definition:
+      'Suku bunga kebijakan Bank Indonesia, dengan operasi berupa reverse repo bertenor tujuh hari. Namanya BI 7-Day Reverse Repo Rate sampai diganti menjadi BI-Rate pada 21 Desember 2023. Pada RDG 17 dan 18 November 2026, BI-Rate dinaikkan 25 basis poin menjadi 6,00 persen.',
+    lesson: 'makroekonomi/kebijakan-moneter/bi-rate-dan-operasi-moneter',
+  },
+  {
+    term: 'Koridor suku bunga',
+    category: 'makroekonomi',
+    aliases: ['Deposit Facility', 'Lending Facility', 'Interest rate corridor'],
+    definition:
+      'Rentang antara suku bunga Deposit Facility di bawah dan Lending Facility di atas, tempat suku bunga pasar uang antarbank dijaga bergerak. Sejak RDG 17 dan 18 November 2026, Deposit Facility 5,25 persen dan Lending Facility 6,75 persen, dengan BI-Rate 6,00 persen di antaranya.',
+    lesson: 'makroekonomi/kebijakan-moneter/bi-rate-dan-operasi-moneter',
+  },
+  {
+    term: 'Mekanisme transmisi',
+    category: 'makroekonomi',
+    aliases: ['Transmission mechanism', 'Efek tunda'],
+    definition:
+      'Jalur yang dilalui perubahan BI-Rate sampai memengaruhi inflasi, yaitu jalur suku bunga, nilai tukar, harga aset, dan ekspektasi. Setiap jalur punya efek tunda, dan Bank of England menyebut kebijakan moneter butuh 18 sampai 24 bulan untuk berdampak penuh.',
+    lesson: 'makroekonomi/kebijakan-moneter/mekanisme-transmisi',
+  },
+  {
+    term: 'Mandat ganda',
+    category: 'makroekonomi',
+    aliases: ['Dual mandate', 'Federal Reserve', 'FOMC'],
+    definition:
+      'Dua tujuan Federal Reserve menurut undang-undang Amerika Serikat, yaitu lapangan kerja maksimum dan harga yang stabil. FOMC menerjemahkan harga yang stabil sebagai sasaran inflasi 2 persen yang diukur dengan indeks harga PCE. Bank Indonesia berbeda, karena tujuannya stabilitas nilai rupiah.',
+    lesson: 'makroekonomi/kebijakan-moneter/federal-reserve',
+  },
+  {
+    term: 'Kerangka target inflasi',
+    category: 'makroekonomi',
+    aliases: ['Inflation targeting framework', 'ITF', 'Sasaran inflasi'],
+    definition:
+      'Kerangka kebijakan moneter yang mengumumkan sasaran inflasi kepada publik lalu mengarahkan suku bunga untuk mencapainya. Bank Indonesia menerapkannya sejak 1 Juli 2005, dan sasarannya kini 2,5 persen dengan rentang 1 persen ke atas dan ke bawah. Sasaran yang diumumkan membantu menjangkar ekspektasi inflasi.',
+    lesson: 'makroekonomi/kebijakan-moneter/kerangka-target-inflasi',
+  },
+  {
+    term: 'APBN',
+    category: 'makroekonomi',
+    aliases: ['Anggaran Pendapatan dan Belanja Negara', 'State budget'],
+    definition:
+      'Rencana keuangan tahunan pemerintahan negara yang disetujui DPR dan ditetapkan dengan undang-undang, terdiri atas anggaran pendapatan, anggaran belanja, dan pembiayaan. APBN 2026 menurut Undang-Undang Nomor 17 Tahun 2025 merencanakan pendapatan Rp3.153,6 triliun, belanja Rp3.842,7 triliun, dan defisit Rp689,1 triliun.',
+    lesson: 'makroekonomi/kebijakan-fiskal/apbn-dan-strukturnya',
+  },
+  {
+    term: 'Keseimbangan primer',
+    category: 'makroekonomi',
+    aliases: ['Primary balance'],
+    definition:
+      'Pendapatan negara dikurangi belanja negara tanpa menghitung pembayaran bunga utang. Dalam APBN 2026 keseimbangan primer minus Rp89,7 triliun dan defisit Rp689,1 triliun, jadi bunga utang yang direncanakan Rp599,4 triliun. Keseimbangan primer yang negatif berarti belanja di luar bunga pun belum seluruhnya tertutup pendapatan.',
+    lesson: 'makroekonomi/kebijakan-fiskal/defisit-dan-utang-pemerintah',
+  },
+  {
+    term: 'Rasio utang terhadap PDB',
+    category: 'makroekonomi',
+    aliases: ['Debt to GDP ratio', 'Batas 60 persen'],
+    definition:
+      'Utang pemerintah dibagi PDB, dalam persen. Penjelasan Undang-Undang Keuangan Negara membatasi utang 60 persen PDB dan defisit 3 persen PDB. Rasio utang Indonesia naik dari 24,7 persen pada 2014 menjadi 39,8 persen pada 2024.',
+    lesson: 'makroekonomi/kebijakan-fiskal/defisit-dan-utang-pemerintah',
+  },
+  {
+    term: 'Stabilisator otomatis',
+    category: 'makroekonomi',
+    aliases: ['Automatic stabilizer', 'Tarif progresif'],
+    definition:
+      'Bagian APBN yang menahan gejolak ekonomi dengan sendirinya tanpa keputusan baru, misalnya pajak penghasilan bertarif progresif dan jaminan kehilangan pekerjaan. Dalam ilustrasi pajak penghasilan, penghasilan kena pajak yang turun 33,33 persen membuat pajaknya turun 45,45 persen, sehingga penghasilan setelah pajak turun lebih sedikit. Lawannya kebijakan diskresioner yang harus diputuskan lebih dulu.',
+    lesson: 'makroekonomi/kebijakan-fiskal/diskresioner-dan-stabilisator-otomatis',
+  },
+  {
+    term: 'Crowding out',
+    category: 'makroekonomi',
+    aliases: ['Crowding out effect', 'Pasar dana pinjaman'],
+    definition:
+      'Berkurangnya investasi atau belanja swasta karena pinjaman atau belanja pemerintah bertambah. Dalam ilustrasi pasar dana pinjaman, pinjaman pemerintah 100 triliun rupiah menaikkan suku bunga dari 6 menjadi 7 persen dan mendesak investasi swasta 50 triliun rupiah. Menurut Mundell, dengan kurs mengambang dan modal yang bebas berpindah, desakan juga terjadi lewat kurs yang menguat dan ekspor neto yang turun.',
+    lesson: 'makroekonomi/kebijakan-fiskal/crowding-out',
+  },
+  {
+    term: 'Kelebihan pembiayaan',
+    category: 'makroekonomi',
+    aliases: ['Excess financing', 'SiLPA'],
+    definition:
+      'Keadaan ketika pembiayaan yang ditarik lebih besar daripada defisit yang terjadi. Sampai Oktober 2026 pembiayaan Rp595,2 triliun sedangkan defisit Rp379,3 triliun, selisihnya Rp215,9 triliun. Di akhir tahun, kelebihan pembiayaan tercatat Rp96,7 triliun pada 2021 dan Rp45,7 triliun pada 2024.',
+    lesson: 'makroekonomi/kebijakan-fiskal/membaca-apbn',
+  },
+  {
+    term: 'Bea masuk tindakan pengamanan',
+    category: 'makroekonomi',
+    aliases: ['BMTP', 'Safeguard', 'Tindakan pengamanan perdagangan'],
+    definition:
+      'Bea masuk tambahan untuk mengatasi lonjakan impor yang menimbulkan kerugian serius atau ancaman kerugian serius pada industri dalam negeri, menurut Pasal 69 Undang-Undang Perdagangan. Peraturan Menteri Keuangan Nomor 37 Tahun 2026 mengenakannya atas benang dari serat stapel sintetik dan artifisial, Rp324 per kilogram pada tahun pertama dan Rp308 pada tahun kedua.',
+    lesson: 'makroekonomi/ekonomi-internasional/perdagangan-dan-proteksi',
+  },
+  {
+    term: 'Neraca pembayaran',
+    category: 'makroekonomi',
+    aliases: ['Balance of payments', 'NPI'],
+    definition:
+      'Catatan seluruh transaksi antara penduduk dan bukan penduduk, terdiri atas transaksi berjalan, transaksi modal dan finansial, dan selisih perhitungan. Pada triwulan III 2026 transaksi berjalan defisit 2.022 juta dolar AS, tetapi neraca keseluruhan surplus 80 juta dolar AS karena dana yang masuk lewat transaksi modal dan finansial lebih besar.',
+    lesson: 'makroekonomi/ekonomi-internasional/neraca-pembayaran',
+  },
+  {
+    term: 'Transaksi berjalan',
+    category: 'makroekonomi',
+    aliases: ['Current account', 'Pendapatan primer', 'Pendapatan sekunder'],
+    definition:
+      'Bagian neraca pembayaran yang mencatat perdagangan barang dan jasa, pendapatan primer, dan pendapatan sekunder. Di sebelas triwulan sejak awal 2024, barang Indonesia selalu surplus, sedangkan jasa dan pendapatan primer selalu defisit. Transaksi berjalan sama dengan tabungan nasional dikurangi investasi dalam negeri.',
+    lesson: 'makroekonomi/ekonomi-internasional/neraca-pembayaran',
+  },
+  {
+    term: 'JISDOR',
+    category: 'makroekonomi',
+    aliases: ['Jakarta Interbank Spot Dollar Rate', 'Kurs acuan'],
+    definition:
+      'Kurs acuan dolar AS terhadap rupiah yang disusun Bank Indonesia dari transaksi spot antarbank di pasar valuta asing Indonesia, dengan data transaksi pukul 09.00 sampai 15.00 WIB dan dipublikasikan pukul 15.15 WIB. JISDOR naik dari Rp18.250 pada 16 November 2026 menjadi Rp18.375 pada 27 November 2026, artinya rupiah melemah.',
+    lesson: 'makroekonomi/ekonomi-internasional/kurs-dan-pasar-valas',
+  },
+  {
+    term: 'Apresiasi dan depresiasi',
+    category: 'makroekonomi',
+    aliases: ['Appreciation', 'Depreciation', 'Devaluasi', 'Revaluasi'],
+    definition:
+      'Penguatan dan pelemahan nilai mata uang yang digerakkan pasar, sedangkan devaluasi dan revaluasi adalah perubahan sejenis lewat kebijakan. Persennya bisa dihitung dari dua sisi dengan hasil berbeda. Dari rata-rata Rp2.909 per dolar AS pada 1997 ke Rp10.014 pada 1998, harga dolar naik sekitar 244 persen, sedangkan nilai rupiah turun sekitar 71 persen.',
+    lesson: 'makroekonomi/ekonomi-internasional/kurs-dan-pasar-valas',
+  },
+  {
+    term: 'Kurs riil',
+    category: 'makroekonomi',
+    aliases: ['Real exchange rate', 'Rasio tingkat harga'],
+    definition:
+      'Kurs nominal dikali tingkat harga luar negeri, dibagi tingkat harga dalam negeri, yaitu ukuran daya saing harga barang sebuah negara. Menurut data Bank Dunia, tingkat harga barang dan jasa dalam PDB Indonesia tahun 2025 sekitar 28,7 persen tingkat harga Amerika Serikat bila dikonversi dengan kurs pasar.',
+    lesson: 'makroekonomi/ekonomi-internasional/kurs-dan-pasar-valas',
+  },
+  {
+    term: 'Sistem nilai tukar',
+    category: 'makroekonomi',
+    aliases: ['Exchange rate system', 'Kurs tetap', 'Kurs mengambang', 'Mengambang terkendali'],
+    definition:
+      'Menurut Undang-Undang Nomor 24 Tahun 1999, sistem untuk pembentukan harga rupiah terhadap mata uang asing, yang diajukan Bank Indonesia dan ditetapkan Pemerintah. Pilihannya tetap, mengambang, atau mengambang terkendali. Indonesia memakai kurs tetap sampai Maret 1983, mengambang terkendali sampai Agustus 1997, dan mengambang sejak 14 Agustus 1997.',
+    lesson: 'makroekonomi/ekonomi-internasional/sistem-kurs-dan-aliran-modal',
+  },
+  {
+    term: 'Trilema',
+    category: 'makroekonomi',
+    aliases: ['Impossible trinity', 'Incompatible trinity', 'Mundell'],
+    definition:
+      'Hasil Robert Mundell bahwa dengan modal yang bebas berpindah, kebijakan moneter hanya bisa diarahkan ke kurs atau ke tingkat harga, tidak keduanya sekaligus. Siaran pers Nobel 1999 menyebutnya the incompatible trinity. Indonesia membiarkan rupiah mengambang sejak 14 Agustus 1997 dan mengarahkan kebijakan moneternya ke sasaran inflasi.',
+    lesson: 'makroekonomi/ekonomi-internasional/sistem-kurs-dan-aliran-modal',
+  },
+  {
+    term: 'Krisis sistem keuangan',
+    category: 'makroekonomi',
+    aliases: ['Financial system crisis', 'Bank sistemik'],
+    definition:
+      'Menurut Pasal 1 Undang-Undang Nomor 9 Tahun 2016, kondisi sistem keuangan yang gagal menjalankan fungsi dan perannya secara efektif dan efisien, yang ditunjukkan dengan memburuknya berbagai indikator ekonomi dan keuangan. Pada 1998 krisis mata uang dan krisis perbankan terjadi bersamaan, dan PDB riil Indonesia menyusut 13,13 persen.',
+    lesson: 'makroekonomi/krisis-ekonomi/krisis-1997-1998',
+  },
+  {
+    term: 'Penjaminan menyeluruh',
+    category: 'makroekonomi',
+    aliases: ['Blanket guarantee'],
+    definition:
+      'Jaminan pemerintah atas seluruh kewajiban pembayaran bank, termasuk simpanan masyarakat, seperti menurut Keputusan Presiden Nomor 26 Tahun 1998 untuk bank umum dan Nomor 193 Tahun 1998 untuk bank perkreditan rakyat. Menurut LPS, jaminan itu memulihkan kepercayaan tetapi menimbulkan moral hazard, lalu diganti penjaminan terbatas oleh LPS yang beroperasi sejak 22 September 2005.',
+    lesson: 'makroekonomi/krisis-ekonomi/krisis-1997-1998',
+  },
+  {
+    term: 'Bank run',
+    category: 'makroekonomi',
+    aliases: ['Penarikan serentak', 'Fire sale', 'Transformasi jatuh tempo'],
+    definition:
+      'Penarikan simpanan secara serentak karena khawatir bank akan bangkrut. Menurut bahan Nobel Ekonomi 2022, kabar buruk bisa memicu bank run benar atau tidak kabarnya, dan bank yang terpaksa menjual aset terburu-buru bisa benar-benar runtuh. Pada awal 1930-an jumlah bank di Amerika Serikat berkurang separuh dalam tiga tahun, banyak di antaranya karena bank run.',
+    lesson: 'makroekonomi/krisis-ekonomi/krisis-keuangan-global-2008',
+  },
+  {
+    term: 'KSSK',
+    category: 'makroekonomi',
+    aliases: ['Komite Stabilitas Sistem Keuangan', 'Jaring pengaman sistem keuangan'],
+    definition:
+      'Komite Stabilitas Sistem Keuangan yang dibentuk Undang-Undang Nomor 9 Tahun 2016 untuk mencegah dan menangani krisis sistem keuangan. Anggotanya Menteri Keuangan sebagai koordinator, Gubernur Bank Indonesia, dan Ketua Dewan Komisioner OJK dengan hak suara, serta Ketua Dewan Komisioner LPS tanpa hak suara. KSSK dapat merekomendasikan kepada Presiden perubahan status dari kondisi normal menjadi kondisi krisis.',
+    lesson: 'makroekonomi/krisis-ekonomi/krisis-keuangan-global-2008',
+  },
+  {
+    term: 'Burden sharing',
+    category: 'makroekonomi',
+    aliases: ['Pembagian beban', 'Public goods dan non-public goods'],
+    definition:
+      'Pembagian beban pembiayaan APBN antara pemerintah dan Bank Indonesia saat pandemi. Sepanjang 2020 Bank Indonesia membeli SBN berjangka panjang di pasar perdana Rp473,42 triliun. Untuk public goods seluruh bebannya ditanggung Bank Indonesia, sedangkan untuk non-public goods Bank Indonesia menanggung bunga sebesar BI7DRR tiga bulan hasil lelang terakhir ditambah 1 persen.',
+    lesson: 'makroekonomi/krisis-ekonomi/pandemi-2020',
+  },
+  {
+    term: 'Al-Muqaddimah',
+    category: 'teori-ekonomi',
+    aliases: ['Muqaddimah', 'Ibnu Khaldun'],
+    definition:
+      'Karya Ibnu Khaldun yang menurut buku Ekonomi Mikro Islam terbitan Bank Indonesia memuat pemikirannya tentang pasar. Contohnya pembahasan harga barang pokok dan barang mewah di kota yang berkembang.',
+    lesson: 'teori-ekonomi/akar-pemikiran-ekonomi/ibnu-khaldun',
+  },
+  {
+    term: 'Merkantilisme',
+    category: 'teori-ekonomi',
+    aliases: ['Mercantilism'],
+    definition:
+      'Aliran pemikiran dan kebijakan yang memandang kekayaan negara sebagai emas dan perak, dan karena itu mengejar surplus perdagangan. Smith menyebutnya sistem perdagangan atau sistem merkantil. Contohnya larangan mengekspor emas dan perak di Prancis dan Inggris yang dibahas Smith.',
+    lesson: 'teori-ekonomi/akar-pemikiran-ekonomi/merkantilisme',
+  },
+  {
+    term: 'Fisiokrat',
+    category: 'teori-ekonomi',
+    aliases: ['Physiocrats'],
+    definition:
+      'Kelompok pemikir Prancis abad ke-18 yang menganggap hasil tanah satu-satunya sumber pendapatan dan kekayaan negara. Smith mencatat mereka dikenal di kalangan cendekiawan Prancis dengan nama the Economists. Contohnya Quesnay, penyusun Economical Table.',
+    lesson: 'teori-ekonomi/akar-pemikiran-ekonomi/fisiokrat',
+  },
+  {
+    term: 'Neat produce',
+    category: 'teori-ekonomi',
+    definition:
+      'Hasil tanah yang tersisa sesudah seluruh biaya yang diperlukan untuk menghasilkannya terbayar penuh. Menurut ringkasan Smith, inilah sewa yang menjadi hak pemilik tanah. Contohnya sisa 300 dari hasil panen 1.000 dalam ilustrasi Coba sendiri.',
+    lesson: 'teori-ekonomi/akar-pemikiran-ekonomi/fisiokrat',
+  },
+  {
+    term: 'Kelas produktif dan kelas mandul',
+    category: 'teori-ekonomi',
+    aliases: ['Productive class', 'Barren class', 'Kelas mandul'],
+    definition:
+      'Menurut fisiokrat, petani adalah kelas produktif karena menghasilkan neat produce, sedangkan pedagang, perajin, dan pabrikan disebut kelas mandul karena hanya mengganti nilai yang mereka pakai. Contohnya penggilingan beras yang dianggap tidak menambah nilai.',
+    lesson: 'teori-ekonomi/akar-pemikiran-ekonomi/fisiokrat',
+  },
+  {
+    term: 'Pembagian kerja',
+    category: 'teori-ekonomi',
+    aliases: ['Division of labour'],
+    definition:
+      'Pemecahan sebuah pekerjaan menjadi banyak tugas kecil yang masing-masing dikerjakan orang yang berbeda. Contohnya pembuatan peniti yang menurut Smith terbagi menjadi sekitar delapan belas tugas.',
+    lesson: 'teori-ekonomi/ekonomi-klasik/adam-smith',
+  },
+  {
+    term: 'Tangan tak terlihat',
+    category: 'teori-ekonomi',
+    aliases: ['Invisible hand'],
+    definition:
+      'Ungkapan Smith untuk keadaan ketika orang yang hanya mengejar keuntungannya sendiri ikut memajukan kepentingan masyarakat tanpa bermaksud demikian. Contohnya pemilik modal yang menanam modalnya di usaha paling bernilai dan karena itu ikut memperbesar pendapatan tahunan masyarakat.',
+    lesson: 'teori-ekonomi/ekonomi-klasik/adam-smith',
+  },
+  {
+    term: 'Empat asas pajak',
+    category: 'teori-ekonomi',
+    aliases: ['Four maxims of taxation'],
+    definition:
+      'Empat syarat pajak yang baik menurut Smith, yaitu sebanding dengan kemampuan, pasti, mudah dibayar, dan hemat. Contohnya pajak yang waktu, cara, dan jumlah pembayarannya jelas bagi pembayar.',
+    lesson: 'teori-ekonomi/ekonomi-klasik/adam-smith',
+  },
+  {
+    term: 'Sewa diferensial',
+    category: 'teori-ekonomi',
+    aliases: ['Differential rent'],
+    definition:
+      'Sewa yang besarnya sama dengan selisih hasil sebuah tanah dengan hasil tanah terburuk yang masih digarap. Contohnya sewa tanah No. 2 sebesar 90 dikurangi 80, yaitu 10 quarter.',
+    lesson: 'teori-ekonomi/ekonomi-klasik/david-ricardo',
+  },
+  {
+    term: 'Hambatan preventif',
+    category: 'teori-ekonomi',
+    aliases: ['Preventive check'],
+    definition:
+      'Menurut Malthus, pertimbangan tentang sulitnya membesarkan keluarga yang membuat orang menunda atau tidak menikah. Contohnya orang yang menunda menikah karena memikirkan biaya hidup berkeluarga.',
+    lesson: 'teori-ekonomi/ekonomi-klasik/malthus',
+  },
+  {
+    term: 'Hambatan positif',
+    category: 'teori-ekonomi',
+    aliases: ['Positive check'],
+    definition:
+      'Menurut Malthus, hambatan yang menekan pertambahan penduduk yang sudah terjadi, terutama kematian anak di keluarga yang tidak mampu memberi makan dan perawatan yang layak. Contohnya angka kematian anak yang menurut Malthus lebih tinggi di keluarga miskin kota.',
+    lesson: 'teori-ekonomi/ekonomi-klasik/malthus',
+  },
+  {
+    term: 'Hukum Say',
+    category: 'teori-ekonomi',
+    aliases: ["Say's law", 'Hukum pasar'],
+    definition:
+      'Ajaran bahwa permintaan dan penawaran secara keseluruhan selalu sama, karena setiap orang yang menjual juga membeli. Laughlin menyebutnya sumbangan terpenting Say. Contohnya kalimat Ricardo bahwa hasil produksi selalu dibeli dengan hasil produksi.',
+    lesson: 'teori-ekonomi/ekonomi-klasik/mill-dan-hukum-say',
+  },
+  {
+    term: 'Keadaan stasioner',
+    category: 'teori-ekonomi',
+    aliases: ['Stationary state'],
+    definition:
+      'Keadaan ketika modal dan penduduk berhenti bertambah. Para ekonom sebelum Mill memandangnya buruk, Mill justru menyambutnya. Contohnya masyarakat yang menurut Mill tetap bisa terus maju dalam ilmu dan seni walaupun kekayaannya tidak bertambah.',
+    lesson: 'teori-ekonomi/ekonomi-klasik/mill-dan-hukum-say',
+  },
+  {
+    term: 'Tenaga kerja',
+    category: 'teori-ekonomi',
+    aliases: ['Labor-power'],
+    definition:
+      'Kemampuan seseorang untuk bekerja, yang dijual pekerja kepada pemilik modal. Menurut Engels, pemilik modal membeli tenaga kerja itu sebagai barang dagangan. Contohnya buruh pabrik yang menjual kemampuannya bekerja delapan jam sehari.',
+    lesson: 'teori-ekonomi/marx/nilai-kerja-dan-nilai-lebih',
+  },
+  {
+    term: 'Nilai lebih',
+    category: 'teori-ekonomi',
+    aliases: ['Surplus-value'],
+    definition:
+      'Menurut Engels, nilai yang diambil pemilik modal dari tenaga kerja melebihi yang ia bayar untuknya. Engels menyebutnya rahasia produksi kapitalis yang diungkap Marx. Contohnya nilai yang dihasilkan pekerja dalam jam-jam yang tidak dibayar dalam ilustrasi Coba sendiri.',
+    lesson: 'teori-ekonomi/marx/nilai-kerja-dan-nilai-lebih',
+  },
+  {
+    term: 'Krisis produksi berlebih',
+    category: 'teori-ekonomi',
+    aliases: ['Crisis of over-production'],
+    definition:
+      'Menurut Manifesto, krisis ketika masyarakat tiba-tiba tampak kekurangan karena terlalu banyak barang, terlalu banyak industri, dan terlalu banyak perdagangan. Contohnya gudang penuh barang tidak laku sementara pekerja kekurangan makanan.',
+    lesson: 'teori-ekonomi/marx/krisis-dan-warisan-marx',
+  },
+  {
+    term: 'Harga bayangan',
+    category: 'teori-ekonomi',
+    aliases: ['Shadow price'],
+    definition:
+      'Harga hitungan yang menunjukkan berharganya sebuah sumber daya ketika tidak ada pasar. Siaran pers Nobel 1975 menyebutnya sistem harga hitungan. Contohnya nilai satu jam mesin tambahan dalam rencana sebuah pabrik.',
+    lesson: 'teori-ekonomi/marx/sosialisme-dalam-praktik',
+  },
+  {
+    term: 'Perhitungan sosialis',
+    category: 'teori-ekonomi',
+    aliases: ['Socialist calculation'],
+    definition:
+      'Persoalan apakah perencana pusat bisa menghitung pembagian sumber daya yang efisien tanpa harga pasar. Siaran pers Nobel 1974 menyebut Hayek mengajukan gagasan baru tentang kesulitan dasarnya. Contohnya pertanyaan berapa kain yang harus dibuat bila tidak ada harga kain.',
+    lesson: 'teori-ekonomi/marx/sosialisme-dalam-praktik',
+  },
+  {
+    term: 'Nilai subjektif',
+    category: 'teori-ekonomi',
+    aliases: ['Subjective value'],
+    definition:
+      'Menurut mazhab Austria, pentingnya sebuah barang bagi kesejahteraan seseorang. Nilai tidak melekat pada barang, tetapi lahir dari hubungan barang dengan kebutuhan orang. Contohnya lukisan yang dinilai berbeda oleh orang, kelas, atau bangsa yang berbeda.',
+    lesson: 'teori-ekonomi/ekonomi-neoklasik/utilitas-marginal',
+  },
+  {
+    term: 'Paradoks nilai',
+    category: 'teori-ekonomi',
+    aliases: ['Paradox of value'],
+    definition:
+      'Teka-teki mengapa barang yang sangat berguna seperti air murah, sedangkan barang yang kurang berguna seperti berlian mahal. Smart menyebutnya old Paradox of Value. Contohnya air dan berlian dalam kalimat Adam Smith.',
+    lesson: 'teori-ekonomi/ekonomi-neoklasik/utilitas-marginal',
+  },
+  {
+    term: 'Keseimbangan umum',
+    category: 'teori-ekonomi',
+    aliases: ['General equilibrium'],
+    definition:
+      'Keadaan ketika semua pasar seimbang pada saat yang sama, dengan harga yang saling memengaruhi. Menurut siaran pers Nobel 1983, Walras merumuskannya sebagai sistem persamaan untuk permintaan, penawaran, dan kesamaan keduanya di setiap pasar. Contohnya harga kopi susu dan teh manis yang dicari bersama.',
+    lesson: 'teori-ekonomi/ekonomi-neoklasik/keseimbangan-umum',
+  },
+  {
+    term: 'Efisiensi Pareto',
+    category: 'teori-ekonomi',
+    aliases: ['Pareto efficiency'],
+    definition:
+      'Keadaan ketika setiap usaha membuat seseorang lebih baik pasti mengambil sesuatu dari orang lain, sehingga tidak ada pemborosan sama sekali. Istilah ini memakai nama Vilfredo Pareto, ekonom Italia dari aliran matematis menurut Gide dan Rist. Contohnya pembagian dua kue di antara dua anak yang tidak bisa diubah lagi tanpa membuat salah satunya rugi.',
+    lesson: 'teori-ekonomi/ekonomi-neoklasik/keseimbangan-umum',
+  },
+  {
+    term: 'Ekonomi neoklasik',
+    category: 'teori-ekonomi',
+    aliases: ['Neoclassical economics'],
+    definition:
+      'Aliran yang memakai utilitas marginal dan keseimbangan untuk melanjutkan karya ekonom klasik. Gide dan Rist menyebut aliran baru itu pada dasarnya neoklasik, dan halaman Fakultas Ekonomi Cambridge menyebut Marshall salah satu pendirinya. Contohnya penjelasan harga kopi lewat permintaan dan penawaran sekaligus.',
+    lesson: 'teori-ekonomi/ekonomi-neoklasik/alfred-marshall',
+  },
+  {
+    term: 'Teori kuantitas uang',
+    category: 'teori-ekonomi',
+    aliases: ['Quantity theory of money'],
+    definition:
+      'Teori bahwa tingkat harga naik turun sebanding dengan jumlah uang, selama kebiasaan orang menyimpan uang tidak berubah. Keynes menulisnya sebagai n sama dengan p dikali k. Contohnya jumlah uang kartal yang berlipat dua sehingga harga ikut berlipat dua.',
+    lesson: 'teori-ekonomi/keynes/keynes-dan-depresi-besar',
+  },
+  {
+    term: 'Permintaan efektif',
+    category: 'teori-ekonomi',
+    aliases: ['Effective demand'],
+    definition:
+      'Belanja yang benar-benar dilakukan dan didukung daya beli, bukan sekadar keinginan. Dalam pandangan Keynesian, saat banyak pekerja dan mesin menganggur, besarnya belanja inilah yang menentukan berapa banyak yang diproduksi. Contohnya pabrik yang menambah giliran kerja hanya bila pesanan bertambah.',
+    lesson: 'teori-ekonomi/keynes/permintaan-efektif',
+  },
+  {
+    term: 'Hukum psikologis konsumsi',
+    category: 'teori-ekonomi',
+    aliases: ['Psychological law of consumption'],
+    definition:
+      'Rumusan Keynes, menurut siaran pers Nobel 1985, bahwa rumah tangga menambah konsumsi ketika pendapatannya naik, tetapi tidak sebanyak kenaikan pendapatannya. Contohnya keluarga yang pendapatannya naik Rp1.000.000 dan konsumsinya naik Rp600.000.',
+    lesson: 'teori-ekonomi/keynes/permintaan-efektif',
+  },
+  {
+    term: 'Pendapatan permanen',
+    category: 'teori-ekonomi',
+    aliases: ['Permanent income'],
+    definition:
+      'Bagian pendapatan yang dianggap seseorang akan terus diterima, berbeda dari bagian sementara. Menurut siaran pers Nobel 1985, Friedman pada 1957 berpendapat bagian permanen inilah yang menentukan konsumsi dan tabungan. Contohnya gaji bulanan, berbeda dari bonus sekali bayar.',
+    lesson: 'teori-ekonomi/keynes/permintaan-efektif',
+  },
+  {
+    term: 'Sintesis neoklasik',
+    category: 'teori-ekonomi',
+    aliases: ['Neoclassical synthesis'],
+    definition:
+      'Sebutan dalam bab ini untuk gabungan analisis jangka pendek Keynesian dan analisis jangka panjang klasik dan neoklasik yang berkembang sesudah Perang Dunia II. Siaran pers Nobel 1999 menyebut pendekatan keduanya sebagai rapprochement. Contohnya kurva penawaran agregat jangka pendek dan jangka panjang yang diajarkan berdampingan di Makroekonomi Bab 5.',
+    lesson: 'teori-ekonomi/keynes/sintesis-neoklasik',
+  },
+  {
+    term: 'Hipotesis siklus hidup',
+    category: 'teori-ekonomi',
+    aliases: ['Life-cycle hypothesis'],
+    definition:
+      'Gagasan Modigliani dan Brumberg bahwa orang meratakan konsumsinya sepanjang hidup, menabung selama masa kerja, dan memakai tabungan itu di hari tua. Contohnya pekerja yang menyisihkan sebagian gajinya selama empat puluh tahun untuk dua puluh tahun masa pensiun.',
+    lesson: 'teori-ekonomi/keynes/sintesis-neoklasik',
+  },
+  {
+    term: 'Monetarisme',
+    category: 'teori-ekonomi',
+    aliases: ['Monetarism'],
+    definition:
+      'Aliran yang menekankan peran jumlah uang dalam menjelaskan inflasi dan naik turunnya perekonomian. Menurut halaman fakta Nobel, Friedman dianggap pendirinya. Contohnya pandangan bahwa inflasi tinggi yang berlangsung lama selalu disertai pertumbuhan uang yang tinggi.',
+    lesson: 'teori-ekonomi/monetarisme-austria/friedman-dan-teori-kuantitas',
+  },
+  {
+    term: 'Persamaan pertukaran',
+    category: 'teori-ekonomi',
+    aliases: ['Equation of exchange', 'MV sama dengan PT'],
+    definition:
+      'Rumus yang menyatakan jumlah uang dikali perputarannya sama dengan tingkat harga dikali volume barang. Bank Indonesia menuliskannya MV sama dengan PT. Contohnya uang Rp100 yang berpindah tangan lima kali setahun membiayai belanja Rp500.',
+    lesson: 'teori-ekonomi/monetarisme-austria/friedman-dan-teori-kuantitas',
+  },
+  {
+    term: 'Perputaran uang',
+    category: 'teori-ekonomi',
+    aliases: ['Velocity of circulation'],
+    definition:
+      'Berapa kali rata-rata satu rupiah dipakai membayar dalam setahun. Bila orang memegang uang lebih lama, perputarannya turun. Contohnya rumah tangga yang mulai menyimpan gaji di tabungan alih-alih langsung membelanjakannya.',
+    lesson: 'teori-ekonomi/monetarisme-austria/friedman-dan-teori-kuantitas',
+  },
+  {
+    term: 'Saintisme',
+    category: 'teori-ekonomi',
+    aliases: ['Scientism'],
+    definition:
+      'Sikap meniru cara kerja ilmu alam secara mekanis untuk bidang yang berbeda. Hayek dalam kuliah Nobelnya mengutip definisinya sendiri dari sekitar tiga puluh tahun sebelumnya bahwa sikap ini justru tidak ilmiah dalam arti yang sebenarnya. Contohnya hanya mau mengakui penyebab yang ada datanya.',
+    lesson: 'teori-ekonomi/monetarisme-austria/hayek-dan-batas-pengetahuan',
+  },
+  {
+    term: 'Rancangan mekanisme',
+    category: 'teori-ekonomi',
+    aliases: ['Mechanism design'],
+    definition:
+      'Cabang teori ekonomi yang menanyakan aturan main seperti apa yang memberi hasil terbaik ketika setiap orang menyimpan informasi sendiri. Menurut penjelasan Nobel 2007, teori ini dimulai oleh Leonid Hurwicz pada 1960. Contohnya merancang aturan lelang supaya penawar mau menyebut nilai yang sebenarnya.',
+    lesson: 'teori-ekonomi/monetarisme-austria/harga-sebagai-informasi',
+  },
+  {
+    term: 'Keselarasan insentif',
+    category: 'teori-ekonomi',
+    aliases: ['Incentive compatibility'],
+    definition:
+      'Syarat bahwa setiap peserta paling diuntungkan bila bertindak jujur sesuai informasi pribadinya. Menurut penjelasan Nobel 2007, Hurwicz memperkenalkannya pada 1972. Contohnya aturan yang membuat orang tidak untung berpura-pura kurang membutuhkan sebuah fasilitas umum.',
+    lesson: 'teori-ekonomi/monetarisme-austria/harga-sebagai-informasi',
+  },
+  {
+    term: 'Ekspektasi rasional',
+    category: 'teori-ekonomi',
+    aliases: ['Rational expectations'],
+    definition:
+      'Menurut siaran pers Nobel 1995, perkiraan yang memanfaatkan informasi yang tersedia tanpa kesalahan sistematis seperti dalam teori sebelumnya, dan terus diperbarui saat informasi baru datang. Contohnya pedagang yang menaikkan harga begitu mendengar uang akan dicetak besar-besaran, bukan menunggu inflasi bulan depan.',
+    lesson: 'teori-ekonomi/klasik-baru-keynesian-baru/ekspektasi-rasional-dan-kritik-lucas',
+  },
+  {
+    term: 'Kritik Lucas',
+    category: 'teori-ekonomi',
+    aliases: ['Lucas critique'],
+    definition:
+      'Peringatan Lucas pada 1976 bahwa hubungan statistik dalam model ekonometrik makro ikut dibentuk oleh kebijakan yang berlaku saat datanya dikumpulkan, sehingga bisa berubah begitu kebijakannya berubah. Contohnya kurva Phillips yang bergeser ketika pemerintah mencoba memanfaatkannya.',
+    lesson: 'teori-ekonomi/klasik-baru-keynesian-baru/ekspektasi-rasional-dan-kritik-lucas',
+  },
+  {
+    term: 'Siklus bisnis riil',
+    category: 'teori-ekonomi',
+    aliases: ['Real business cycle'],
+    definition:
+      'Pandangan bahwa naik turunnya perekonomian bisa berasal dari guncangan pada sisi penawaran, terutama teknologi, bukan hanya dari permintaan atau uang. Contohnya produksi yang turun karena panen gagal walaupun daya beli tidak berubah.',
+    lesson: 'teori-ekonomi/klasik-baru-keynesian-baru/siklus-bisnis-riil',
+  },
+  {
+    term: 'Kalibrasi',
+    category: 'teori-ekonomi',
+    aliases: ['Calibration'],
+    definition:
+      'Cara memberi nilai pada parameter model dari pengetahuan di luar data siklus yang ingin dijelaskan, misalnya dari kajian pemakaian waktu atau perhitungan pertumbuhan, lalu membandingkan hasil simulasi model dengan data. Penjelasan Nobel 2004 menyebutnya bentuk penaksiran yang sederhana tetapi informatif.',
+    lesson: 'teori-ekonomi/klasik-baru-keynesian-baru/siklus-bisnis-riil',
+  },
+  {
+    term: 'Keynesian baru',
+    category: 'teori-ekonomi',
+    aliases: ['New Keynesian'],
+    definition:
+      'Menurut penjelasan Nobel 2004, analisis siklus bisnis yang memadukan cara Kydland dan Prescott dengan pendekatan yang lebih Keynesian, yaitu harga dan upah yang kaku. Contohnya model bank sentral yang memuat ekspektasi rasional sekaligus harga yang tidak bisa berubah setiap hari.',
+    lesson: 'teori-ekonomi/klasik-baru-keynesian-baru/harga-kaku-dan-keynesian-baru',
+  },
+  {
+    term: 'Persistensi inflasi',
+    category: 'teori-ekonomi',
+    aliases: ['Inflation persistence'],
+    definition:
+      'Menurut kertas kerja Bank Indonesia, seberapa lambat inflasi kembali ke tingkat jangka panjangnya sesudah terkena kejutan. Persistensi yang tinggi berarti persentase kenaikan harga sulit berubah. Contohnya derajat persistensi 0,8 sampai 0,9 yang dihitung untuk Indonesia.',
+    lesson: 'teori-ekonomi/klasik-baru-keynesian-baru/harga-kaku-dan-keynesian-baru',
+  },
+  {
+    term: 'Institusi',
+    category: 'teori-ekonomi',
+    aliases: ['Institution'],
+    definition:
+      'Menurut Veblen, pada dasarnya kebiasaan berpikir yang berlaku umum tentang hubungan dan peran tertentu dalam masyarakat. Contohnya anggapan bahwa keluarga terpandang wajib menjamu tamu secara besar-besaran.',
+    lesson: 'teori-ekonomi/perilaku-institusional/veblen-dan-institusionalisme-lama',
+  },
+  {
+    term: 'Konsumsi mencolok',
+    category: 'teori-ekonomi',
+    aliases: ['Conspicuous consumption'],
+    definition:
+      'Belanja yang tujuannya memperlihatkan kemampuan dan kedudukan, bukan hanya memenuhi kebutuhan. Veblen membahasnya dalam Bab Empat The Theory of the Leisure Class. Contohnya pesta dan hadiah mahal yang menurut Veblen menjadi sarana mendapat nama baik.',
+    lesson: 'teori-ekonomi/perilaku-institusional/veblen-dan-institusionalisme-lama',
+  },
+  {
+    term: 'Biaya transaksi',
+    category: 'teori-ekonomi',
+    aliases: ['Transaction costs'],
+    definition:
+      'Menurut siaran pers Nobel 1991, biaya membuat dan menjalankan kontrak serta mengelola organisasi, di luar biaya produksi dan pengangkutan. Contohnya waktu dan ongkos mencari penjual, menawar harga, dan memeriksa apakah barang yang dikirim sesuai pesanan.',
+    lesson: 'teori-ekonomi/perilaku-institusional/biaya-transaksi-dan-institusi',
+  },
+  {
+    term: 'Kekhususan aset',
+    category: 'teori-ekonomi',
+    aliases: ['Asset specificity'],
+    definition:
+      'Sejauh mana sebuah aset hanya bernilai dalam hubungan dengan mitra tertentu. Siaran pers Nobel 2009 menyebutnya ciri aset yang khusus untuk sebuah hubungan. Contohnya pabrik gula yang tidak berguna tanpa tebu dari lahan di sekitarnya.',
+    lesson: 'teori-ekonomi/perilaku-institusional/biaya-transaksi-dan-institusi',
+  },
+  {
+    term: 'Rasionalitas terbatas',
+    category: 'teori-ekonomi',
+    aliases: ['Bounded rationality'],
+    definition:
+      'Kemampuan bertindak rasional yang dibatasi kurangnya pengetahuan tentang semua akibat keputusan dan oleh ikatan pribadi dan sosial, menurut siaran pers Nobel 1978 tentang Herbert Simon. Contohnya pemilik toko yang memilih pemasok pertama yang cukup baik tanpa membandingkan semua pemasok.',
+    lesson: 'teori-ekonomi/perilaku-institusional/rasionalitas-terbatas-dan-ekonomi-perilaku',
+  },
+  {
+    term: 'Teori prospek',
+    category: 'teori-ekonomi',
+    aliases: ['Prospect theory'],
+    definition:
+      'Teori keputusan dalam ketidakpastian dari Kahneman dan Tversky, yang menekankan bahwa orang lebih peka terhadap selisih dari titik acuan daripada terhadap hasil mutlaknya. Contohnya rasa rugi kehilangan Rp100.000 yang lebih kuat daripada rasa senang menemukan Rp100.000.',
+    lesson: 'teori-ekonomi/perilaku-institusional/rasionalitas-terbatas-dan-ekonomi-perilaku',
+  },
+  {
+    term: 'Asas kekeluargaan',
+    category: 'teori-ekonomi',
+    aliases: ['Kekeluargaan'],
+    definition:
+      'Dasar susunan perekonomian dalam Pasal 33 ayat (1) UUD 1945. Menurut kutipan Hatta dalam putusan Mahkamah Konstitusi 2014, istilah ini berasal dari Taman Siswa, untuk menunjukkan guru dan murid yang hidup bersama seperti satu keluarga. Contohnya anggota koperasi yang saling membantu seperti saudara.',
+    lesson: 'teori-ekonomi/pemikiran-ekonomi-indonesia/hatta-dan-koperasi',
+  },
+  {
+    term: 'Demokrasi ekonomi',
+    category: 'teori-ekonomi',
+    definition:
+      'Menurut Penjelasan Pasal 33, produksi dikerjakan oleh semua, untuk semua, di bawah pimpinan atau penilikan anggota masyarakat, dengan kemakmuran masyarakat yang diutamakan. Sejak 2002 istilah ini masuk ke batang tubuh lewat Pasal 33 ayat (4). Contohnya usaha yang dimiliki dan diawasi banyak orang, bukan satu pemilik.',
+    lesson: 'teori-ekonomi/pemikiran-ekonomi-indonesia/hatta-dan-koperasi',
+  },
+  {
+    term: 'Sertifikat modal koperasi',
+    category: 'teori-ekonomi',
+    definition:
+      'Menurut Undang-Undang Nomor 17 Tahun 2012, bagian modal koperasi yang wajib dibeli anggota di samping setoran pokok. Mahkamah menilai kewajiban ini menggeser koperasi ke arah kumpulan modal. Contohnya anggota yang wajib menambah sertifikat modal ketika koperasi merugi.',
+    lesson: 'teori-ekonomi/pemikiran-ekonomi-indonesia/koperasi-di-mahkamah-konstitusi',
+  },
+  {
+    term: 'Ekonomi Pancasila',
+    category: 'teori-ekonomi',
+    definition:
+      'Menurut Naskah Komprehensif, konsep sistem ekonomi dari Prof. Dr. Mubyarto, yang dalam bagian penutup buku itu dihadapkan dengan sistem ekonomi pasar. Contohnya pandangan bahwa baik buruknya perekonomian nasional ikut menentukan tinggi rendahnya kesejahteraan sosial.',
+    lesson: 'teori-ekonomi/pemikiran-ekonomi-indonesia/perdebatan-pasal-33-dan-ekonomi-pancasila',
+  },
+  {
+    term: 'Efisiensi berkeadilan',
+    category: 'teori-ekonomi',
+    definition:
+      'Salah satu prinsip penyelenggaraan perekonomian dalam Pasal 33 ayat (4) hasil perubahan. Menurut penutup Naskah Komprehensif, prinsip kebersamaan dan efisiensi berkeadilan menunjukkan keberpihakan pada kesejahteraan sosial, bukan kesejahteraan orang seorang saja. Contohnya kebijakan yang mencari biaya terendah tanpa mengorbankan kelompok lemah.',
+    lesson: 'teori-ekonomi/pemikiran-ekonomi-indonesia/perdebatan-pasal-33-dan-ekonomi-pancasila',
+  },
 ];

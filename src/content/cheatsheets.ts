@@ -28,6 +28,10 @@ import type { CodeLang } from '@/lib/content/types';
  * shows what the note claims. The one Windows row, `py -V:3.14`, is copied from Python Dasar 1.2,
  * which follows the official install manager documentation, because this machine cannot run it.
  *
+ * The two Economics sheets follow plans/jalur-ekonomi/: every number in a note appears in the
+ * Pengantar Ekonomi lessons and every formula result is recomputed by hitung/ringkasan.py, with the
+ * same kopi susu market the lessons use. Kopi Pagi figures are illustrations, as in the lessons.
+ *
  * Kept as one file on purpose: architecture-design/fondasi cites `src/content/cheatsheets.ts` as
  * part of this repository's own dependency graph, and `glossary.ts` sets the same precedent.
  */
@@ -43,6 +47,7 @@ export const CHEATSHEET_GROUPS = [
   'Spreadsheet',
   'Data Science',
   'Python',
+  'Ekonomi',
 ] as const;
 
 export type CheatsheetGroup = (typeof CHEATSHEET_GROUPS)[number];
@@ -4819,6 +4824,1047 @@ export const cheatsheets: Cheatsheet[] = [
           {
             code: 'except* ConnectionError as kelompok:',
             note: 'Tangkap exception di dalam `ExceptionGroup`',
+          },
+        ],
+      },
+    ],
+  },
+  /* ================================================================ Ekonomi */
+  {
+    slug: 'ekonomi-dasar',
+    title: 'Pengantar Ekonomi',
+    group: 'Ekonomi',
+    summary:
+      'Biaya peluang, keputusan di margin, tarif pajak, persen, kurva kemungkinan produksi, dan keunggulan komparatif dari Pengantar Ekonomi Bab 1 dan 2. Setiap angka dihitung ulang script.',
+    sections: [
+      {
+        title: 'Biaya peluang dan garis anggaran',
+        lang: 'text',
+        rows: [
+          {
+            code: 'Anggaran = Px × X + Py × Y',
+            note: 'Garis anggaran. Dimas punya Rp90.000, kopi Rp18.000, dan tiket Rp4.500',
+          },
+          {
+            code: 'biaya peluang X = Px / Py',
+            note: 'Satu kopi mengorbankan `18.000 / 4.500`, yaitu 4 tiket',
+          },
+          {
+            code: 'biaya peluang Y = Py / Px',
+            note: 'Satu tiket mengorbankan 0,25 kopi, kebalikan baris sebelumnya',
+          },
+          {
+            code: 'jumlah terbanyak = anggaran / harga',
+            note: 'Tiket Rp6.000 berarti paling banyak `90.000 / 6.000`, yaitu 15 tiket',
+          },
+        ],
+      },
+      {
+        title: 'Keputusan di margin',
+        lang: 'text',
+        rows: [
+          {
+            code: 'tambah selama MB > MC',
+            note: 'Lanjutkan satu langkah lagi selama manfaat marginal melebihi biaya marginal',
+          },
+          {
+            code: 'MB 200.000 dan MC 185.000',
+            note: 'Jam buka tambahan pertama Kopi Pagi layak dibuka',
+          },
+          {
+            code: 'sunk cost diabaikan',
+            note: 'Rp8.000.000 untuk menu Kopi Pandan tidak kembali, apa pun keputusannya',
+          },
+          {
+            code: 'tarif rata-rata = pajak / PKP',
+            note: 'PKP Rp70.000.000 bertarif marginal 15 persen tetapi rata-rata 6,43 persen',
+          },
+        ],
+      },
+      {
+        title: 'Persen, poin, dan satuan',
+        lang: 'text',
+        rows: [
+          {
+            code: '(baru - lama) / lama × 100',
+            note: 'Persen perubahan. Tarif cukai Rp985 ke Rp1.101 naik 11,78 persen',
+          },
+          {
+            code: 'baru - lama, dalam poin persentase',
+            note: 'Bunga 6 ke 6,5 persen naik 0,5 poin persentase, sebagai persen 8,33 persen',
+          },
+          {
+            code: '1 bps = 0,01 poin persentase',
+            note: 'Naik 25 bps berarti naik 0,25 poin persentase',
+          },
+          {
+            code: 'TPT = penganggur / angkatan kerja × 100',
+            note: 'Tingkat Pengangguran Terbuka Agustus 2026 sebesar 4,75 persen menurut BPS',
+          },
+        ],
+      },
+      {
+        title: 'Cara berpikir',
+        lang: 'text',
+        rows: [
+          {
+            code: 'ceteris paribus',
+            note: 'Faktor lain dianggap tetap saat satu faktor diubah',
+          },
+          {
+            code: 'korelasi bukan kausalitas',
+            note: 'Es kopi dan kipas angin laku bersama karena cuaca, bukan saling menyebabkan',
+          },
+          {
+            code: 'pernyataan positif',
+            note: 'Bisa diperiksa benar atau salahnya, walaupun isinya keliru',
+          },
+          {
+            code: 'pernyataan normatif',
+            note: 'Tentang apa yang seharusnya, berdasarkan nilai, tidak bisa dibuktikan',
+          },
+        ],
+      },
+      {
+        title: 'Produksi dan perdagangan',
+        lang: 'text',
+        rows: [
+          {
+            code: 'gelas dilepas / roti didapat',
+            note: 'Biaya peluang satu roti. Dari C ke D, `20 / 12` memberi 1,67 gelas',
+          },
+          {
+            code: 'titik di dalam kurva',
+            note: 'Bisa dibuat tetapi boros. 36 roti dan 70 gelas membuang 15 gelas',
+          },
+          {
+            code: 'biaya peluang terkecil',
+            note: 'Keunggulan komparatif. Dimas 1 catatan per gelas, Bu Rina 2, jadi Dimas meracik',
+          },
+          {
+            code: 'biaya peluang A < harga tukar < biaya peluang B',
+            note: 'Hanya harga tukar di rentang itu yang menguntungkan kedua pihak',
+          },
+          {
+            code: 'neraca perdagangan = ekspor - impor',
+            note: 'Januari sampai September 2026 surplus 10,61 miliar dolar AS menurut BPS',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ekonomi-pasar',
+    title: 'Pasar, Elastisitas, dan Campur Tangan',
+    group: 'Ekonomi',
+    summary:
+      'Permintaan, penawaran, keseimbangan, elastisitas, surplus, pajak, dan subsidi dari Pengantar Ekonomi Bab 3 sampai 5, dengan pasar ilustrasi kopi susu `Qd = 1.120 - 40P` dan `Qs = 40P - 320`.',
+    sections: [
+      {
+        title: 'Permintaan, penawaran, dan keseimbangan',
+        lang: 'text',
+        rows: [
+          {
+            code: 'Qd = 1.120 - 40P',
+            note: 'Permintaan ilustrasi, P dalam ribu rupiah. `P = 18` memberi 400 gelas',
+          },
+          {
+            code: 'Qs = 40P - 320',
+            note: 'Penawaran ilustrasi. Naik 40 gelas untuk setiap kenaikan Rp1.000',
+          },
+          {
+            code: '1.120 - 40P = 40P - 320',
+            note: 'Keseimbangan dengan menyamakan keduanya, Rp18.000 dan 400 gelas',
+          },
+          {
+            code: 'Qd > Qs',
+            note: 'Kekurangan di bawah harga keseimbangan, 240 gelas pada Rp15.000',
+          },
+          {
+            code: 'Qs > Qd',
+            note: 'Surplus pasar di atas harga keseimbangan, 240 gelas pada Rp21.000',
+          },
+          {
+            code: 'Qd = 1.200 - 40P',
+            note: 'Permintaan bergeser ke kanan, 80 gelas lebih banyak pada setiap harga',
+          },
+        ],
+      },
+      {
+        title: 'Elastisitas',
+        lang: 'text',
+        rows: [
+          {
+            code: '%ΔQ = (Q2 - Q1) / ((Q2 + Q1) / 2) × 100',
+            note: 'Persen perubahan metode titik tengah, sama untuk naik dan turun',
+          },
+          {
+            code: 'Ed = |%ΔQd / %ΔP|',
+            note: 'Rp18.000 ke Rp20.000 memberi `22,22 / 10,53`, yaitu 2,11, elastis',
+          },
+          {
+            code: 'Ed > 1, Ed = 1, Ed < 1',
+            note: 'Elastis, uniter, dan inelastis. Pada garis lurus berubah di sepanjang kurva',
+          },
+          {
+            code: 'TR = P × Q',
+            note: 'Pendapatan total memuncak Rp7.840.000 pada Rp14.000, saat elastisitas 1',
+          },
+          {
+            code: 'Es = %ΔQs / %ΔP',
+            note: 'Penawaran kopi susu 1,73 bila penjual punya waktu, 0,46 dalam sehari',
+          },
+          {
+            code: 'Ei = %ΔQ / %ΔI',
+            note: 'Negatif berarti inferior, 0 sampai 1 kebutuhan, lebih dari 1 mewah',
+          },
+          {
+            code: 'Exy = %ΔQx / %ΔPy',
+            note: 'Positif berarti pengganti, negatif pelengkap. Teh dan kopi susu 0,33',
+          },
+          {
+            code: 'bagian pembeli = bS / (bS + bD)',
+            note: 'Kemiringan dalam gelas per Rp1.000. `40 / (40 + 10)` memberi 80 persen',
+          },
+        ],
+      },
+      {
+        title: 'Surplus dan campur tangan',
+        lang: 'text',
+        rows: [
+          {
+            code: 'CS = 1/2 × Q × (Pmaks - P)',
+            note: 'Surplus konsumen. `1/2 × 400 × (28 - 18)` memberi Rp2.000.000 sehari',
+          },
+          {
+            code: 'PS = 1/2 × Q × (P - Pmin)',
+            note: 'Surplus produsen. `1/2 × 400 × (18 - 8)` juga memberi Rp2.000.000',
+          },
+          {
+            code: 'harga maksimum di bawah keseimbangan',
+            note: 'Mengikat. Batas Rp16.000 menimbulkan kekurangan 160 gelas',
+          },
+          {
+            code: 'harga minimum di atas keseimbangan',
+            note: 'Mengikat. Batas Rp20.000 menimbulkan kelebihan penawaran 160 gelas',
+          },
+          {
+            code: 'penerimaan pajak = t × Q setelah pajak',
+            note: 'Rp2.000 kali 360 gelas, yaitu Rp720.000 sehari',
+          },
+          {
+            code: 'DWL = 1/2 × ΔQ × t',
+            note: '`1/2 × 40 × 2` memberi Rp40.000. Pajak dua kali lipat, DWL empat kali lipat',
+          },
+          {
+            code: 'biaya subsidi = s × Q setelah subsidi',
+            note: 'Rp2.000 kali 440 gelas, yaitu Rp880.000, di atas tambahan surplus Rp840.000',
+          },
+          {
+            code: 'HPP gabah Rp6.500 per kg',
+            note: 'Harga dasar gabah kering panen di tingkat petani, Kepbadan 14 Tahun 2025',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ekonomi-mikro-pasar',
+    title: 'Konsumen, Biaya, dan Bentuk Pasar',
+    group: 'Ekonomi',
+    summary:
+      'Pilihan konsumen, laba ekonomi, biaya produksi, persaingan sempurna, dan monopoli dari Mikroekonomi Bab 1 sampai 4. Semua angka adalah ilustrasi Kopi Pagi kecuali yang menyebut undang-undang, dan setiap angka dihitung ulang script.',
+    sections: [
+      {
+        title: 'Pilihan konsumen',
+        lang: 'text',
+        rows: [
+          {
+            code: 'MU = ΔTU / ΔQ',
+            note: 'Utilitas marginal, tambahan kepuasan dari satu unit tambahan',
+          },
+          {
+            code: 'MU / P',
+            note: 'Utilitas marginal per rupiah. Gelas pertama `180 / 18`, yaitu 10 util per ribu rupiah',
+          },
+          {
+            code: 'MUx / Px = MUy / Py',
+            note: 'Pilihan optimal. Gelas ketiga dan tiket kedelapan sama-sama 4 util per ribu rupiah',
+          },
+          {
+            code: 'harga relatif = Px / Py',
+            note: 'Kopi Rp22.500 setara 5 tiket bus, naik dari 4 tiket pada Rp18.000',
+          },
+          {
+            code: 'Qpasar = Q1 + Q2 + ... pada harga yang sama',
+            note: 'Penjumlahan mendatar permintaan semua pembeli',
+          },
+        ],
+      },
+      {
+        title: 'Laba dan biaya',
+        lang: 'text',
+        rows: [
+          {
+            code: 'laba akuntansi = TR - biaya eksplisit',
+            note: '`108.000.000 - 88.500.000` memberi Rp19.500.000 untuk gerai Bu Rina',
+          },
+          {
+            code: 'laba ekonomi = laba akuntansi - biaya implisit',
+            note: 'Dikurangi biaya implisit Rp10.500.000 menjadi Rp9.000.000',
+          },
+          {
+            code: 'MP = ΔQ / ΔL',
+            note: 'Barista ketiga menaikkan produksi dari 100 ke 150 gelas, produk marginalnya 50',
+          },
+          {
+            code: 'TC = FC + VC',
+            note: 'Pada 150 gelas, Rp450.000 ditambah Rp1.740.000, yaitu Rp2.190.000 sehari',
+          },
+          {
+            code: 'ATC = TC / Q = AFC + AVC',
+            note: '`2.190.000 / 150` memberi Rp14.600 per gelas',
+          },
+          {
+            code: 'MC = ΔTC / ΔQ',
+            note: '`580.000 / 50` memberi Rp11.600 per gelas untuk barista ketiga',
+          },
+          {
+            code: 'MC memotong ATC di titik terendahnya',
+            note: 'ATC kios satu mesin paling rendah Rp14.500 pada 180 gelas',
+          },
+          {
+            code: 'margin kontribusi = P - AVC',
+            note: 'Rp18.000 dikurangi Rp12.000 memberi Rp6.000 per gelas pada 180 gelas',
+          },
+          {
+            code: 'LRAC turun, lalu naik',
+            note: 'Skala ekonomi lalu disekonomi skala. Rp14.500, Rp13.100, lalu Rp14.000 per gelas',
+          },
+        ],
+      },
+      {
+        title: 'Persaingan sempurna',
+        lang: 'text',
+        rows: [
+          {
+            code: 'MR = P',
+            note: 'Penerima harga. Setiap gelas tambahan menambah pendapatan Rp18.000',
+          },
+          {
+            code: 'tambah produksi selama MC ≤ P',
+            note: 'Barista kelima berbiaya marginal Rp17.000 dipakai, barista keenam Rp26.000 tidak',
+          },
+          {
+            code: 'impas: P = ATC terendah',
+            note: 'Laba ekonomi nol. Kios Pak Hendra Rp16.000 dengan 180 gelas',
+          },
+          {
+            code: 'tutup: P < AVC terendah',
+            note: 'Di bawah Rp11.600 lebih baik berhenti sementara',
+          },
+          {
+            code: 'jangka panjang: P = ATC terendah',
+            note: 'Kios masuk sampai laba ekonomi nol, yaitu 40 kios pada Rp16.000',
+          },
+        ],
+      },
+      {
+        title: 'Monopoli',
+        lang: 'text',
+        rows: [
+          {
+            code: 'P = 28 - Q/600',
+            note: 'Permintaan stasiun dalam ribu rupiah, sama dengan `Qd = 16.800 - 600P`',
+          },
+          {
+            code: 'MR = 28 - Q/300',
+            note: 'Turun dua kali lebih cepat, karena menjual lebih banyak menurunkan harga semua gelas',
+          },
+          {
+            code: 'MR = MC, lalu P dari permintaan',
+            note: '`28 - Q/300 = 16` memberi 3.600 gelas dan Rp22.000',
+          },
+          {
+            code: 'markup = P - MC',
+            note: 'Rp6.000 untuk Kopi Tunggal, nol di pujasera persaingan sempurna',
+          },
+          {
+            code: 'pangsa > 50 persen, atau > 75 persen untuk 2 atau 3 pelaku',
+            note: 'Posisi dominan menurut Undang-Undang Nomor 5 Tahun 1999',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ekonomi-mikro-kebijakan',
+    title: 'Strategi, Tenaga Kerja, dan Kegagalan Pasar',
+    group: 'Ekonomi',
+    summary:
+      'Oligopoli dan game theory, pasar tenaga kerja, eksternalitas, barang publik, informasi asimetris, serta ukuran kemiskinan dan ketimpangan dari Mikroekonomi Bab 5 sampai 8. Angka BPS menyebut periodenya, sisanya ilustrasi.',
+    sections: [
+      {
+        title: 'Oligopoli dan game theory',
+        lang: 'text',
+        rows: [
+          {
+            code: 'kartel: Q1 + Q2 = Q monopoli',
+            note: 'Masing-masing 1.800 gelas, harga Rp22.000, laba Rp10.800.000',
+          },
+          {
+            code: 'curang: 2.400 lawan 1.800',
+            note: 'Yang curang mendapat Rp12.000.000, sehingga kartel rapuh',
+          },
+          {
+            code: 'strategi dominan: 2.400 gelas',
+            note: 'Dilema tahanan. Keduanya curang dan masing-masing hanya mendapat Rp9.600.000',
+          },
+          {
+            code: 'q1 = (7.200 - q2) ÷ 2',
+            note: 'Respons terbaik. Bila lawan menjual 1.800 gelas, jawabannya 2.700',
+          },
+          {
+            code: 'q1 = q2 = 2.400',
+            note: 'Keseimbangan Nash, harga Rp20.000',
+          },
+        ],
+      },
+      {
+        title: 'Pasar tenaga kerja',
+        lang: 'text',
+        rows: [
+          {
+            code: 'VMP = MP × nilai bersih per unit',
+            note: '`30 × 10.000` memberi Rp300.000 sehari untuk barista keempat',
+          },
+          {
+            code: 'tambah pekerja selama VMP ≥ upah',
+            note: 'Kurva nilai produk marginal adalah permintaan tenaga kerja',
+          },
+          {
+            code: '860 - 2w = 3w - 40',
+            note: 'Pasar barista, upah dalam ribu rupiah. Rp180.000 sehari dan 500 barista',
+          },
+          {
+            code: 'TPAK = angkatan kerja / usia kerja × 100',
+            note: 'Usia kerja 15 tahun ke atas. 70,33 persen pada Agustus 2026',
+          },
+          {
+            code: 'upah = 50 + L ÷ 10',
+            note: 'Penawaran perkebunan monopsoni dalam ribu rupiah. 400 pekerja pada Rp90.000',
+          },
+          {
+            code: 'monopsoni: MCL > upah',
+            note: 'Pekerja ke-401 berbiaya marginal sekitar Rp130.000, padahal upahnya Rp90.100',
+          },
+          {
+            code: 'upah minimum = upah bersaing',
+            note: 'Rp110.000 menaikkan pekerja perkebunan dari 400 ke 600 orang',
+          },
+        ],
+      },
+      {
+        title: 'Kegagalan pasar',
+        lang: 'text',
+        rows: [
+          {
+            code: 'biaya sosial = biaya pribadi + biaya luar',
+            note: 'Rp16.000 ditambah Rp2.000, yaitu Rp18.000 per gelas plastik',
+          },
+          {
+            code: 'DWL = 1/2 × kelebihan × biaya luar',
+            note: '`1/2 × 1.200 × 2.000` memberi Rp1.200.000 sehari',
+          },
+          {
+            code: 'pajak Pigou = biaya luar per unit',
+            note: 'Rp2.000 per gelas mengembalikan penjualan ke 6.000 gelas',
+          },
+          {
+            code: 'subsidi Pigou = manfaat luar per unit',
+            note: 'Rp50.000 menaikkan vaksinasi dari 3.000 ke 4.000 mahasiswa',
+          },
+          {
+            code: 'nilai barang publik = jumlah nilai semua pemakai',
+            note: '`40 × 15.000` memberi Rp600.000, di atas biaya lampu Rp400.000',
+          },
+          {
+            code: 'nilai rata-rata = p × bagus + (1 - p) × jelek',
+            note: 'Separuh motor bagus memberi Rp9.000.000, di bawah Rp10.000.000 yang diminta',
+          },
+          {
+            code: 'p = 2/3',
+            note: 'Bagian motor bagus yang membuat pemiliknya mau menjual, 66,67 persen',
+          },
+        ],
+      },
+      {
+        title: 'Kemiskinan dan ketimpangan',
+        lang: 'text',
+        rows: [
+          {
+            code: 'P0 = miskin / N × 100',
+            note: 'Hanya yang di bawah garis. 4 dari 10 warga dusun, yaitu 40 persen',
+          },
+          {
+            code: 'P1 = Σ((z - y) / z) / N × 100',
+            note: 'Indeks kedalaman dusun 8,500, Indonesia Maret 2026 menurut BPS 1,268',
+          },
+          {
+            code: 'P2 = Σ((z - y) / z)² / N × 100',
+            note: 'Indeks keparahan dusun 2,475, Indonesia Maret 2026 menurut BPS 0,291',
+          },
+          {
+            code: 'kesenjangan = P1 / 100 × N × z',
+            note: 'Rp510.000 sebulan untuk dusun, perkiraan kasar Rp2,41 triliun untuk Indonesia',
+          },
+          {
+            code: 'Gini = 1 - Σ(Δx × (Li + Li-1))',
+            note: 'Dusun 0,315. Gini resmi Indonesia Maret 2026 menurut BPS 0,368',
+          },
+          {
+            code: 'baru - lama, dalam persen poin',
+            note: '8,25 ke 8,07 turun 0,18 persen poin, sebagai perubahan relatif 2,18 persen',
+          },
+          {
+            code: 'garis rumah tangga = garis per kapita × anggota',
+            note: '`669.235 × 4,62` memberi Rp3.091.866 sebulan pada Maret 2026',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ekonomi-makro-ukuran',
+    title: 'PDB, Pengangguran, Inflasi, dan Uang',
+    group: 'Ekonomi',
+    summary:
+      'Mengukur perekonomian, pertumbuhan, pengangguran, inflasi, permintaan dan penawaran agregat, serta uang dan bank dari Makroekonomi Bab 1 sampai 6. Angka resmi menyebut periodenya, sisanya ilustrasi, dan setiap angka dihitung ulang script.',
+    sections: [
+      {
+        title: 'PDB dan pertumbuhan',
+        lang: 'text',
+        rows: [
+          {
+            code: 'PDB = C + I + G + (X - M)',
+            note: 'Pendekatan pengeluaran. I mencakup PMTB dan perubahan inventori',
+          },
+          {
+            code: 'nilai tambah = nilai produksi - barang antara',
+            note: '`1.400.000 - 600.000` memberi Rp800.000 untuk penyangrai',
+          },
+          {
+            code: 'deflator = PDB nominal / PDB riil × 100',
+            note: 'Indonesia 2025 `23.821,1 / 13.580,5 × 100` memberi 175,41',
+          },
+          {
+            code: 'pertumbuhan = (PDBt / PDBt-1 - 1) × 100',
+            note: 'Selalu dari PDB riil. Triwulan III 2026 tumbuh 5,47 persen y-on-y',
+          },
+          {
+            code: 'tahun berlipat dua ≈ 70 / g',
+            note: 'Aturan 70. Pertumbuhan 5 persen berlipat dua dalam sekitar 14 tahun',
+          },
+          {
+            code: 'produktivitas = PDB riil / pekerja',
+            note: '`13.580,5 triliun / 146,54 juta` sekitar Rp92,67 juta per pekerja pada 2025',
+          },
+          {
+            code: 'PDB per kapita = PDB / penduduk',
+            note: 'Dibandingkan antarnegara dengan kurs pasar atau paritas daya beli',
+          },
+          {
+            code: 'kurs PPP = harga di sini / harga di sana',
+            note: 'Kopi susu `18.000 / 5` memberi Rp3.600 per dolar',
+          },
+        ],
+      },
+      {
+        title: 'Pengangguran dan inflasi',
+        lang: 'text',
+        rows: [
+          {
+            code: 'angkatan kerja = bekerja + penganggur',
+            note: '147,99 juta ditambah 7,38 juta, yaitu 155,37 juta pada Agustus 2026',
+          },
+          {
+            code: 'TPT = penganggur / angkatan kerja × 100',
+            note: '`7,38 / 155,37 × 100` memberi 4,75 persen pada Agustus 2026',
+          },
+          {
+            code: 'TPAK = angkatan kerja / penduduk usia kerja × 100',
+            note: 'Pembaginya penduduk usia kerja, 70,33 persen pada Agustus 2026',
+          },
+          {
+            code: 'inflasi = (IHKt / IHKt-12 - 1) × 100',
+            note: 'Inflasi tahunan Oktober 2026 3,23 persen, dengan IHK 112,56',
+          },
+          {
+            code: 'bunga riil ≈ bunga nominal - inflasi',
+            note: 'Persamaan Fisher. `3 - 3,23` kira-kira minus 0,23 persen',
+          },
+          {
+            code: 'nilai riil = nilai nominal / IHK × 100',
+            note: 'Mengubah rupiah tahun berjalan menjadi daya beli tahun dasar',
+          },
+          {
+            code: 'hiperinflasi = inflasi > 100 persen',
+            note: 'Batas Seri Kebanksentralan No. 23. Inflasi 1966 mencapai 635,3 persen',
+          },
+          {
+            code: 'inti + diatur pemerintah + bergejolak',
+            note: 'Tiga komponen inflasi. Inflasi inti Oktober 2026 2,56 persen',
+          },
+        ],
+      },
+      {
+        title: 'Permintaan agregat, penawaran agregat, dan uang',
+        lang: 'text',
+        rows: [
+          {
+            code: 'AD = C + I + G + (X - M)',
+            note: 'Bergeser bila salah satu belanja berubah pada tingkat harga yang sama',
+          },
+          {
+            code: 'kesenjangan = PDB riil - PDB potensial',
+            note: 'Negatif berarti kesenjangan resesi, misalnya 95 dibanding 100',
+          },
+          {
+            code: 'pengganda = 1 / (1 - MPC)',
+            note: 'MPC 0,8 tanpa kebocoran memberi pengganda 5',
+          },
+          {
+            code: 'efek basis',
+            note: 'Triwulan II 2021 tumbuh 7,07 persen setelah triwulan II 2020 turun 5,32 persen',
+          },
+          {
+            code: 'M2 = M1 + uang kuasi + surat berharga selain saham',
+            note: 'Likuiditas perekonomian, Rp10.698,0 triliun pada Oktober 2026',
+          },
+          {
+            code: 'pengganda uang = 1 / rasio cadangan',
+            note: 'Cerita buku teks, 10 bila rasio cadangannya 10 persen',
+          },
+          {
+            code: 'aset = kewajiban + modal',
+            note: 'Neraca bank. Simpanan nasabah adalah kewajiban, kredit adalah aset',
+          },
+          {
+            code: 'GWM = persen dari simpanan',
+            note: 'GWM rupiah bank umum konvensional turun dari 9 menjadi 7 persen pada akhir 2026',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ekonomi-makro-kebijakan',
+    title: 'Kebijakan, Ekonomi Internasional, dan Krisis',
+    group: 'Ekonomi',
+    summary:
+      'BI-Rate dan kebijakan moneter, APBN dan kebijakan fiskal, perdagangan, neraca pembayaran, kurs, dan tiga krisis dari Makroekonomi Bab 7 sampai 10. Angka resmi menyebut periodenya, sisanya ilustrasi.',
+    sections: [
+      {
+        title: 'Kebijakan moneter',
+        lang: 'text',
+        rows: [
+          {
+            code: 'BI-Rate = 6,00 persen',
+            note: 'Naik 25 basis poin pada RDG 17 dan 18 November 2026',
+          },
+          {
+            code: 'Deposit Facility ≤ pasar uang ≤ Lending Facility',
+            note: 'Koridor 5,25 sampai 6,75 persen sejak November 2026',
+          },
+          {
+            code: 'sasaran inflasi = 2,5 ± 1 persen',
+            note: 'Kerangka target inflasi Bank Indonesia sejak 1 Juli 2005',
+          },
+          {
+            code: 'BI-Rate → bunga, kurs, aset, ekspektasi → inflasi',
+            note: 'Empat jalur transmisi, berdampak penuh 18 sampai 24 bulan menurut Bank of England',
+          },
+          {
+            code: 'mandat ganda Federal Reserve',
+            note: 'Lapangan kerja maksimum dan harga stabil, sasaran inflasi 2 persen indeks PCE',
+          },
+        ],
+      },
+      {
+        title: 'APBN',
+        lang: 'text',
+        rows: [
+          {
+            code: 'defisit = pendapatan - belanja',
+            note: '`3.153,6 - 3.842,7` memberi minus Rp689,1 triliun untuk APBN 2026',
+          },
+          {
+            code: 'bunga utang = keseimbangan primer - defisit',
+            note: '`-89,7 - (-689,1)` memberi Rp599,4 triliun',
+          },
+          {
+            code: 'defisit ≤ 3 persen PDB, utang ≤ 60 persen PDB',
+            note: 'Batas dalam penjelasan Undang-Undang Keuangan Negara',
+          },
+          {
+            code: 'tarif PPh naik per lapisan penghasilan',
+            note: 'Penghasilan kena pajak turun 33,33 persen, pajaknya turun 45,45 persen',
+          },
+          {
+            code: 'tabungan = investasi swasta + pinjaman pemerintah',
+            note: 'Ilustrasi crowding out, suku bunga naik dari 6 menjadi 7 persen',
+          },
+          {
+            code: 'persen realisasi dibanding bulan berjalan / 12',
+            note: 'Sampai Oktober pembandingnya 10 dari 12 bulan, yaitu 83,33 persen',
+          },
+          {
+            code: 'kelebihan pembiayaan = pembiayaan - defisit',
+            note: '`595,2 - 379,3` memberi Rp215,9 triliun sampai Oktober 2026',
+          },
+        ],
+      },
+      {
+        title: 'Perdagangan, neraca pembayaran, dan kurs',
+        lang: 'text',
+        rows: [
+          {
+            code: 'harga dalam negeri = harga dunia + bea masuk',
+            note: 'Ilustrasi negara kecil, harga dunia 50 dan bea masuk 5 menjadi 55',
+          },
+          {
+            code: 'deadweight loss bea masuk = dua segitiga',
+            note: 'Ilustrasi, 125 di sisi produksi dan 125 di sisi konsumsi',
+          },
+          {
+            code: 'TB + TMF + selisih = neraca keseluruhan',
+            note: 'Triwulan III 2026 `-2.022 + 2.079 + 23` memberi surplus 80 juta dolar AS',
+          },
+          {
+            code: 'transaksi berjalan = tabungan nasional - investasi',
+            note: 'Defisit berarti investasi dalam negeri lebih besar daripada tabungan nasional',
+          },
+          {
+            code: 'harga dolar naik = E1 / E0 - 1',
+            note: 'Rp2.909 ke Rp10.014 memberi sekitar 244 persen',
+          },
+          {
+            code: 'nilai rupiah turun = 1 - E0 / E1',
+            note: 'Dari kurs yang sama sekitar 71 persen, bukan 244 persen',
+          },
+          {
+            code: 'kurs riil = E × P* / P',
+            note: 'Kaos `18.000 × 15 / 150.000` memberi 1,8',
+          },
+        ],
+      },
+      {
+        title: 'Krisis',
+        lang: 'text',
+        rows: [
+          {
+            code: 'indeks = indeks tahun lalu × (1 + g)',
+            note: 'PDB riil 1997 sama dengan 100 turun ke 86,87 pada 1998, baru 104,25 pada 2003',
+          },
+          {
+            code: 'modal bebas, kurs tetap, moneter mandiri',
+            note: 'Trilema Mundell, hanya dua yang bisa dipilih sekaligus menurut Nobel 1999',
+          },
+          {
+            code: 'kredit dijual = kekurangan kas / harga jual',
+            note: 'Ilustrasi bank run `15 / 0,6` memberi kredit 25 yang harus dijual',
+          },
+          {
+            code: 'KSSK = Menkeu, BI, OJK, LPS',
+            note: 'Menteri Keuangan koordinator, LPS tanpa hak suara, Undang-Undang Nomor 9 Tahun 2016',
+          },
+          {
+            code: 'beban BI = BI7DRR 3 bulan + 1 persen',
+            note: 'SBN non-public goods 2020. Pada 3,75 persen beban Bank Indonesia 4,75 persen',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ekonomi-teori-klasik',
+    title: 'Pemikiran Ekonomi dari Ibnu Khaldun sampai Keynes',
+    group: 'Ekonomi',
+    summary:
+      'Gagasan pokok dan hitungan Teori dan Aliran Pemikiran Ekonomi Bab 1 sampai 5, dari Ibnu Khaldun, merkantilisme, dan fisiokrat sampai Keynes dan sintesis neoklasik. Angka resmi menyebut sumbernya, sisanya ilustrasi.',
+    sections: [
+      {
+        title: 'Sebelum Adam Smith',
+        lang: 'text',
+        rows: [
+          {
+            code: 'penerimaan pajak = tarif × basis',
+            note: 'Ibnu Khaldun, dalam ilustrasi tarif 40 persen menghasilkan 80, sama dengan tarif 10 persen',
+          },
+          {
+            code: 'kekayaan negara = emas dan perak',
+            note: 'Keyakinan merkantilisme yang dikritik Smith di Buku IV The Wealth of Nations',
+          },
+          {
+            code: 'neat produce = 1.000 - 700 = 300',
+            note: 'Sisa hasil tanah sesudah seluruh biaya, menurut fisiokrat hanya petani yang menghasilkannya',
+          },
+          {
+            code: 'kelas produktif dan kelas mandul',
+            note: 'Petani produktif, sedangkan pedagang, perajin, dan pabrikan dianggap mandul oleh fisiokrat',
+          },
+        ],
+      },
+      {
+        title: 'Ekonomi klasik',
+        lang: 'text',
+        rows: [
+          {
+            code: 'pembagian kerja',
+            note: 'Pembuatan peniti terbagi menjadi sekitar delapan belas tugas menurut Smith',
+          },
+          {
+            code: 'tangan tak terlihat',
+            note: 'Kepentingan diri yang ikut memajukan masyarakat, hanya muncul satu kali di The Wealth of Nations',
+          },
+          {
+            code: 'empat asas pajak',
+            note: 'Sebanding dengan kemampuan, pasti, mudah dibayar, dan hemat',
+          },
+          {
+            code: 'sewa tanah No. 2 = 90 - 80 = 10 quarter',
+            note: 'Sewa diferensial Ricardo, selisih hasil dengan tanah terburuk yang masih digarap',
+          },
+          {
+            code: 'penduduk 512 banding pangan 10',
+            note: 'Deret ukur dan deret hitung Malthus dalam dua abad seperempat, 4.096 banding 13 dalam tiga abad',
+          },
+          {
+            code: 'hambatan preventif dan positif',
+            note: 'Menunda menikah dan kematian anak, dua penahan pertambahan penduduk menurut Malthus',
+          },
+          {
+            code: 'hasil produksi dibeli dengan hasil produksi',
+            note: 'Hukum Say dalam kalimat Ricardo, permintaan dan penawaran keseluruhan selalu sama',
+          },
+          {
+            code: 'keadaan stasioner',
+            note: 'Modal dan penduduk berhenti bertambah, keadaan yang justru disambut Mill',
+          },
+        ],
+      },
+      {
+        title: 'Marx',
+        lang: 'text',
+        rows: [
+          {
+            code: 'nilai lebih',
+            note: 'Nilai dari tenaga kerja yang melebihi upahnya, menurut Engels rahasia produksi kapitalis',
+          },
+          {
+            code: 'jarak krisis = 52 ÷ 5 = 10,4 tahun',
+            note: 'Enam krisis punya lima jarak di antaranya, bukan enam',
+          },
+          {
+            code: '35,72 pangkat (1 ÷ 47) = 1,0790',
+            note: 'PDB per kapita riil Tiongkok tumbuh rata-rata 7,90 persen setahun, bukan 35,72 dibagi 47',
+          },
+          {
+            code: 'Vietnam 7,09 kali dalam dolar konstan 2015',
+            note: 'Dalam dolar berlaku 11,61 kali karena ikut naik bersama inflasi',
+          },
+          {
+            code: 'perhitungan sosialis',
+            note: 'Bisakah perencana pusat membagi sumber daya secara efisien tanpa harga pasar',
+          },
+        ],
+      },
+      {
+        title: 'Neoklasik',
+        lang: 'text',
+        rows: [
+          {
+            code: 'nilai = utilitas marginal',
+            note: 'Nilai lahir dari hubungan barang dengan kebutuhan, jawaban paradoks air dan berlian',
+          },
+          {
+            code: 'Pk = 16 dan Pt = 9',
+            note: 'Keseimbangan umum sesudah penawaran kopi bergeser, analisis parsial memberi 16,25',
+          },
+          {
+            code: 'surplus konsumen 5 + 4 + 3 + 2 = 14 shilling',
+            note: 'Contoh Marshall pada harga 20 shilling, turun ke 19 shilling menambah 4 shilling',
+          },
+          {
+            code: '1,08 ÷ 1,17 = 92,31 persen',
+            note: 'Andil kelompok transportasi saat harga BBM naik, contoh pasar yang saling memengaruhi',
+          },
+          {
+            code: 'efisiensi Pareto',
+            note: 'Tidak ada yang bisa dibuat lebih baik tanpa mengambil sesuatu dari orang lain',
+          },
+        ],
+      },
+      {
+        title: 'Keynes',
+        lang: 'text',
+        rows: [
+          {
+            code: 'n = p × k',
+            note: 'Teori kuantitas versi Keynes 1923, uang dan harga naik turun bersama selama k tetap',
+          },
+          {
+            code: '1.214,8 ÷ 23.821,1 × 100 = 5,10 persen',
+            note: 'Uang kartal Desember 2025 dibagi PDB 2025, jauh di bawah batas Keynes 1923',
+          },
+          {
+            code: '3.600.000 ÷ 4.000.000 = 0,90',
+            note: 'Bagian pendapatan yang dibelanjakan Dimas, turun ke 0,84 sesudah naik jabatan',
+          },
+          {
+            code: '6.000.000 × 12 × 40 = 2.880.000.000',
+            note: 'Hipotesis siklus hidup, dibagi 720 bulan memberi konsumsi rata Rp4.000.000 sebulan',
+          },
+          {
+            code: 'pendapatan permanen',
+            note: 'Friedman 1957, konsumsi mengikuti pendapatan yang dianggap akan terus diterima',
+          },
+          {
+            code: 'sintesis neoklasik',
+            note: 'Keynesian untuk jangka pendek, klasik dan neoklasik untuk jangka panjang',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ekonomi-teori-modern',
+    title: 'Dari Monetarisme sampai Pemikiran Ekonomi Indonesia',
+    group: 'Ekonomi',
+    summary:
+      'Gagasan pokok dan hitungan Teori dan Aliran Pemikiran Ekonomi Bab 6 sampai 9, yaitu monetarisme, mazhab Austria, klasik baru, Keynesian baru, institusi, ekonomi perilaku, dan Pasal 33. Angka resmi menyebut sumbernya, sisanya ilustrasi.',
+    sections: [
+      {
+        title: 'Monetarisme dan mazhab Austria',
+        lang: 'text',
+        rows: [
+          {
+            code: 'MV = PT',
+            note: 'Persamaan pertukaran, uang Rp100 yang berpindah tangan lima kali setahun membiayai Rp500',
+          },
+          {
+            code: 'inflasi ≈ pertumbuhan uang - pertumbuhan PDB riil',
+            note: 'Perkiraan cepat yang berlaku bila perputaran uang tetap',
+          },
+          {
+            code: '1,10 ÷ 1,05 = 1,0476',
+            note: 'Uang tumbuh 10 persen dan PDB riil 5 persen memberi inflasi 4,76 persen',
+          },
+          {
+            code: '55 ÷ 50 × 1,15 = 1,265',
+            note: 'Rasio kredit naik dari 50 ke 55 dan PDB nominal 1,15 kali berarti kredit tumbuh 26,50 persen',
+          },
+          {
+            code: 'saintisme',
+            note: 'Meniru cara kerja ilmu alam secara mekanis, dikritik Hayek dalam kuliah Nobel 1974',
+          },
+          {
+            code: 'rancangan mekanisme',
+            note: 'Dimulai Hurwicz pada 1960, keselarasan insentif menyusul pada 1972',
+          },
+        ],
+      },
+      {
+        title: 'Klasik baru dan Keynesian baru',
+        lang: 'text',
+        rows: [
+          {
+            code: 'ekspektasi rasional',
+            note: 'Perkiraan tanpa kesalahan sistematis yang terus diperbarui saat informasi baru datang',
+          },
+          {
+            code: 'kritik Lucas 1976',
+            note: 'Hubungan statistik dalam model bisa berubah begitu kebijakannya berubah',
+          },
+          {
+            code: '10/7 ÷ 8/7 = 1,25',
+            note: 'Angka Hume, daya beli uang naik 25 persen, bukan 28,57 persen',
+          },
+          {
+            code: 'siklus bisnis riil',
+            note: 'Guncangan teknologi di sisi penawaran, model Kydland dan Prescott 1982 dengan kalibrasi',
+          },
+          {
+            code: 'ρ ÷ (1 − ρ)',
+            note: 'Jeda rata-rata persistensi inflasi, 0,8 memberi 4 bulan dan 0,9 memberi 9 bulan',
+          },
+          {
+            code: 'harga kaku',
+            note: 'Keynesian baru, ekspektasi rasional dipadukan dengan harga dan upah yang tidak berubah setiap hari',
+          },
+        ],
+      },
+      {
+        title: 'Institusi dan ekonomi perilaku',
+        lang: 'text',
+        rows: [
+          {
+            code: 'institusi = kebiasaan berpikir',
+            note: 'Definisi Veblen, kebiasaan berpikir yang berlaku umum tentang hubungan dalam masyarakat',
+          },
+          {
+            code: 'konsumsi mencolok',
+            note: 'Belanja untuk memperlihatkan kedudukan, Bab Empat The Theory of the Leisure Class',
+          },
+          {
+            code: '(500.000 + 80.000) × 1.000 = 580.000.000',
+            note: 'Beli di pasar, sedangkan buat sendiri Rp560.000.000, jadi perusahaan memilih membuat',
+          },
+          {
+            code: 'kekhususan aset',
+            note: 'Aset yang hanya bernilai bersama mitra tertentu, seperti pabrik gula dan tebu di sekitarnya',
+          },
+          {
+            code: 'rasionalitas terbatas',
+            note: 'Herbert Simon, Nobel 1978, memilih pilihan pertama yang cukup baik',
+          },
+          {
+            code: 'teori prospek',
+            note: 'Rugi Rp100.000 terasa lebih kuat daripada senang menemukan Rp100.000',
+          },
+          {
+            code: '6 ÷ 32 = 18,75 persen',
+            note: 'Peluang lebih dari 60 persen angka dalam 5 lemparan, hanya 1,76 persen pada 100 lemparan',
+          },
+        ],
+      },
+      {
+        title: 'Pemikiran ekonomi Indonesia',
+        lang: 'text',
+        rows: [
+          {
+            code: 'Pasal 33 ayat (1)',
+            note: 'Perekonomian disusun sebagai usaha bersama berdasar atas asas kekeluargaan',
+          },
+          {
+            code: 'Pasal 33 ayat (4)',
+            note: 'Demokrasi ekonomi dengan prinsip efisiensi berkeadilan, masuk lewat perubahan keempat 2002',
+          },
+          {
+            code: '5,0 ÷ 1,1 × 1,08 pangkat 20 = 21,1862',
+            note: 'Volume koperasi dari 1,07 ke 5,0 persen PDB, tumbuh sekitar 16,49 persen setahun',
+          },
+          {
+            code: '90,10 persen modal, 1,00 persen suara',
+            note: 'Satu anggota satu suara, koperasi kumpulan orang dan bukan kumpulan modal',
+          },
+          {
+            code: 'Putusan MK 28/PUU-XI/2013',
+            note: 'Diucapkan 28 Mei 2014, membatalkan seluruh Undang-Undang Nomor 17 Tahun 2012',
+          },
+          {
+            code: 'ekonomi Pancasila',
+            note: 'Konsep Mubyarto yang dihadapkan dengan sistem ekonomi pasar dalam Naskah Komprehensif',
           },
         ],
       },
