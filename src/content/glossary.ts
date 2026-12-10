@@ -5849,4 +5849,1788 @@ export const glossary: GlossaryEntry[] = [
       'Salah satu prinsip penyelenggaraan perekonomian dalam Pasal 33 ayat (4) hasil perubahan. Menurut penutup Naskah Komprehensif, prinsip kebersamaan dan efisiensi berkeadilan menunjukkan keberpihakan pada kesejahteraan sosial, bukan kesejahteraan orang seorang saja. Contohnya kebijakan yang mencari biaya terendah tanpa mengorbankan kelompok lemah.',
     lesson: 'teori-ekonomi/pemikiran-ekonomi-indonesia/perdebatan-pasal-33-dan-ekonomi-pancasila',
   },
+  /* Rust Dasar (plans/jalur-rust/). Every message and number below is copied from a lesson transcript
+     or from kasus/cs-rust-dasar.sh, both run with Rust 1.100.1. */
+  {
+    term: 'Compiler',
+    category: 'rust-dasar',
+    aliases: ['rustc'],
+    definition:
+      'Program yang membaca seluruh source code, memeriksanya, lalu mengubahnya menjadi executable yang bisa dijalankan komputer. Compiler Rust bernama `rustc`, dan materi ini memakai `rustc 1.100.1`. Kalau source code melanggar aturan bahasa, compiler menolak membuat executable dan menjelaskan alasannya lewat pesan error.',
+    lesson: 'rust-dasar/memulai-rust/apa-itu-rust',
+  },
+  {
+    term: 'rustup',
+    category: 'rust-dasar',
+    aliases: ['rustup update', 'rustup show'],
+    definition:
+      'Program kecil yang memasang, memperbarui, dan mengatur versi Rust di komputer. `rustup update` memperbarui ke versi stable terbaru, yang dirilis setiap enam minggu, dan `rustup show` menampilkan toolchain yang sedang aktif.',
+    lesson: 'rust-dasar/memulai-rust/memasang-rust',
+  },
+  {
+    term: 'Toolchain',
+    category: 'rust-dasar',
+    aliases: ['host tuple', 'stable'],
+    definition:
+      'Satu paket lengkap alat untuk membuat program Rust, yaitu `rustc`, Cargo, dan standard library, dalam satu versi untuk satu jenis komputer. Nama bawaannya di Linux adalah `stable-x86_64-unknown-linux-gnu`. Bagian depannya channel, dan sisanya host tuple, yaitu jenis prosesor, sistem operasi, dan library sistem.',
+    lesson: 'rust-dasar/memulai-rust/memasang-rust',
+  },
+  {
+    term: 'Macro',
+    category: 'rust-dasar',
+    aliases: ['println!', 'print!', 'format!'],
+    definition:
+      'Kode yang menghasilkan kode lain sebelum di-compile. Cirinya tanda seru di ujung nama, misalnya `println!`. Tanda seru itu berarti yang dipanggil macro, bukan fungsi biasa, sehingga aturannya tidak selalu sama dengan fungsi.',
+    lesson: 'rust-dasar/memulai-rust/program-pertama',
+  },
+  {
+    term: 'rustfmt',
+    category: 'rust-dasar',
+    aliases: ['cargo fmt'],
+    definition:
+      'Alat resmi yang merapikan tata letak kode Rust secara otomatis dan ikut terpasang bersama Rust. Perintah `rustfmt src/main.rs` langsung mengubah isi file itu, mengatur spasi, baris baru, dan indentasi empat spasi sesuai Rust Style Guide.',
+    lesson: 'rust-dasar/memulai-rust/program-pertama',
+  },
+  {
+    term: 'Cargo',
+    category: 'rust-dasar',
+    aliases: ['cargo new', 'cargo run', 'cargo check', 'cargo build'],
+    definition:
+      'Build system sekaligus package manager resmi Rust. `cargo new kasir` membuat project, `cargo check` memeriksa kode tanpa membuat executable, `cargo build` meng-compile ke `target/debug`, dan `cargo run` membangun bila ada perubahan lalu menjalankan hasilnya.',
+    lesson: 'rust-dasar/memulai-rust/cargo',
+  },
+  {
+    term: 'Crate',
+    category: 'rust-dasar',
+    aliases: ['package'],
+    definition:
+      'Satuan kode yang di-compile Rust sekaligus. Program kasir adalah satu crate, dan kode buatan orang lain yang nanti dipakai sebagai dependency juga berupa crate. Hubungan package dan crate dibahas rinci di Rust Menengah.',
+    lesson: 'rust-dasar/memulai-rust/cargo',
+  },
+  {
+    term: 'Cargo.toml dan Cargo.lock',
+    category: 'rust-dasar',
+    aliases: ['Cargo.toml', 'Cargo.lock', 'manifest'],
+    definition:
+      '`Cargo.toml` adalah file pengaturan project yang ditulis sendiri, berisi nama, versi, edition, dan daftar dependency. `Cargo.lock` dibuat otomatis oleh Cargo saat build pertama dan mencatat versi persis setiap dependency, sehingga tidak perlu disunting dengan tangan.',
+    lesson: 'rust-dasar/memulai-rust/cargo',
+  },
+  {
+    term: 'Profile dev dan release',
+    category: 'rust-dasar',
+    aliases: ['--release', 'target/release'],
+    definition:
+      'Dua kumpulan pengaturan compile. Profile `dev` dipakai `cargo build` dan `cargo run`, cepat di-compile tetapi belum dioptimalkan. Profile `release` dipakai `cargo build --release`, lebih lama di-compile tetapi programnya lebih cepat. Bedanya terasa juga pada overflow, yang panic di dev dan berputar diam-diam di release.',
+    lesson: 'rust-dasar/memulai-rust/cargo',
+  },
+  {
+    term: 'Diagnostic',
+    category: 'rust-dasar',
+    aliases: ['error', 'warning'],
+    definition:
+      'Sebutan untuk setiap pesan compiler tentang kodemu. Error menghentikan compile sehingga executable tidak dibuat. Warning hanya memperingatkan sesuatu yang mencurigakan, misalnya `unused variable`, dan program tetap berjalan. Bila error-nya banyak, bereskan dari yang teratas lebih dulu.',
+    lesson: 'rust-dasar/memulai-rust/membaca-error-compiler',
+  },
+  {
+    term: 'Error code',
+    category: 'rust-dasar',
+    aliases: ['rustc --explain', 'E0308'],
+    definition:
+      'Kode berbentuk huruf E dan empat angka di dalam kurung siku, misalnya `E0308`. Penjelasan lengkapnya, beserta contoh kode yang salah dan perbaikannya, dibaca dengan `rustc --explain E0308`. Tidak semua error punya kode, misalnya titik koma yang hilang.',
+    lesson: 'rust-dasar/memulai-rust/membaca-error-compiler',
+  },
+  {
+    term: 'Variabel dan let',
+    category: 'rust-dasar',
+    aliases: ['let', 'binding'],
+    definition:
+      'Variabel dibuat dengan kata kunci `let`, misalnya `let stok_cup = 120;`. Nama variabel ditulis snake_case, huruf kecil dengan garis bawah di antara kata. Variabel hanya berlaku di dalam blok kurung kurawal tempat ia dibuat, yang disebut scope.',
+    lesson: 'rust-dasar/nilai-dan-tipe/variabel-dan-mut',
+  },
+  {
+    term: 'Immutable dan mut',
+    category: 'rust-dasar',
+    aliases: ['mut', 'E0384'],
+    definition:
+      'Variabel Rust immutable secara bawaan, artinya nilainya tidak bisa diubah sesudah dibuat. Assignment kedua ke variabel tanpa `mut` ditolak dengan E0384, `cannot assign twice to immutable variable`. Tulis `let mut stok = 20;` bila nilainya memang akan berubah.',
+    lesson: 'rust-dasar/nilai-dan-tipe/variabel-dan-mut',
+  },
+  {
+    term: 'Shadowing',
+    category: 'rust-dasar',
+    definition:
+      'Membuat variabel baru dengan nama yang sama lewat `let` lagi, misalnya `let harga = harga * 2;`. Variabel lama tidak diubah, hanya tertutup oleh yang baru. Berbeda dengan `mut`, shadowing boleh mengganti tipe, misalnya teks ketikan menjadi angka dengan nama yang sama.',
+    lesson: 'rust-dasar/nilai-dan-tipe/variabel-dan-mut',
+  },
+  {
+    term: 'Type inference dan type annotation',
+    category: 'rust-dasar',
+    aliases: ['type annotation', 'statically typed'],
+    definition:
+      'Rust statically typed, setiap nilai punya tipe yang pasti sejak compile. Type inference adalah kemampuan compiler menyimpulkan tipe itu sendiri, misalnya `let jumlah = 3;` menjadi integer. Type annotation menulis tipenya secara langsung, misalnya `let total: u32 = 54_000;`, dan wajib bila compiler tidak bisa menyimpulkannya.',
+    lesson: 'rust-dasar/nilai-dan-tipe/integer-dan-float',
+  },
+  {
+    term: 'Integer dan float',
+    category: 'rust-dasar',
+    aliases: ['u32', 'i32', 'u8', 'usize', 'f64'],
+    definition:
+      'Integer adalah angka bulat. Huruf `u` berarti unsigned, tanpa nilai negatif, huruf `i` berarti signed, dan angkanya jumlah bit, sehingga `u8` mencakup 0 sampai 255. `usize` dipakai untuk panjang dan index. Float seperti `f64` adalah angka berkoma. Pembagian integer membuang pecahan, `7 / 2` hasilnya 3, sedangkan `7.0 / 2.0` hasilnya 3.5.',
+    lesson: 'rust-dasar/nilai-dan-tipe/integer-dan-float',
+  },
+  {
+    term: 'Overflow',
+    category: 'rust-dasar',
+    aliases: ['attempt to add with overflow'],
+    definition:
+      'Keadaan saat hasil hitungan melewati batas tipe. Untuk `u8`, 250 ditambah 10 membuat program debug berhenti dengan panic `attempt to add with overflow`, sedangkan program release mencetak 4 karena angkanya berputar ke awal tanpa peringatan.',
+    lesson: 'rust-dasar/nilai-dan-tipe/integer-dan-float',
+  },
+  {
+    term: 'Panic',
+    category: 'rust-dasar',
+    aliases: ['panicked at'],
+    definition:
+      'Program berhenti di tengah jalan karena menemukan keadaan yang tidak boleh terjadi, lalu mencetak baris `panicked at` beserta lokasi dan pesannya. Contohnya overflow, index di luar array, dan `unwrap` pada `None`. Berbeda dengan error compiler yang mencegah program dibuat, panic terjadi saat program sudah berjalan.',
+    lesson: 'rust-dasar/nilai-dan-tipe/integer-dan-float',
+  },
+  {
+    term: 'char dan UTF-8',
+    category: 'rust-dasar',
+    aliases: ['char', 'Unicode', 'len'],
+    definition:
+      '`char` menyimpan satu karakter Unicode dan ditulis dengan tanda petik satu, misalnya `\'A\'`. Teks Rust disimpan sebagai UTF-8, satu sampai empat byte per karakter. Karena itu `"★★★★".len()` hasilnya 12, jumlah byte, sedangkan `.chars().count()` hasilnya 4, jumlah karakter.',
+    lesson: 'rust-dasar/nilai-dan-tipe/bool-dan-char',
+  },
+  {
+    term: 'Tuple',
+    category: 'rust-dasar',
+    aliases: ['destructuring'],
+    definition:
+      'Kumpulan beberapa nilai yang tipenya boleh berbeda, ditulis di antara kurung biasa, misalnya `("Latte", 22_000)`. Panjangnya tetap. Isinya dibaca dengan titik dan nomor seperti `.0`, atau dibongkar sekaligus lewat destructuring, `let (nama, harga) = ("Latte", 22_000);`.',
+    lesson: 'rust-dasar/nilai-dan-tipe/tuple-dan-array',
+  },
+  {
+    term: 'Array',
+    category: 'rust-dasar',
+    aliases: ['index out of bounds'],
+    definition:
+      'Deretan nilai bertipe sama dengan panjang tetap, misalnya `let harga_menu: [u32; 3] = [18_000, 15_000, 22_000];`. Index dimulai dari 0. Index 3 pada array tiga elemen membuat panic `index out of bounds: the len is 3 but the index is 3`. Untuk daftar yang bisa bertambah panjang dipakai vector, `Vec`.',
+    lesson: 'rust-dasar/nilai-dan-tipe/tuple-dan-array',
+  },
+  {
+    term: 'Unit',
+    category: 'rust-dasar',
+    aliases: ['()'],
+    definition:
+      'Tuple tanpa isi, ditulis sepasang kurung kosong. Statement, blok yang berakhir dengan titik koma, dan fungsi tanpa tipe hasil menghasilkan unit. Di pesan compiler, `found ()` hampir selalu berarti ada nilai yang hilang karena titik koma atau tipe hasil yang terlupa.',
+    lesson: 'rust-dasar/nilai-dan-tipe/tuple-dan-array',
+  },
+  {
+    term: 'Konstanta',
+    category: 'rust-dasar',
+    aliases: ['const', 'SCREAMING_SNAKE_CASE'],
+    definition:
+      'Nilai bernama yang tidak pernah berubah, dibuat dengan `const`, misalnya `const MAKS_GELAS: u32 = 10;`. Berbeda dengan variabel, konstanta tidak bisa diberi `mut`, tipenya wajib ditulis, nilainya harus bisa dihitung saat compile, dan namanya ditulis huruf besar semua dengan garis bawah.',
+    lesson: 'rust-dasar/nilai-dan-tipe/konstanta-dan-format',
+  },
+  {
+    term: 'Format string',
+    category: 'rust-dasar',
+    aliases: ['placeholder', 'width', 'precision'],
+    definition:
+      'Teks pertama di dalam `println!` atau `format!` yang berisi tulisan biasa dan placeholder kurung kurawal. `{harga}` mencetak variabel langsung, `{:>8}` rata kanan lebar 8, `{:03}` mengisi nol di depan, dan `{:.2}` memberi dua angka di belakang koma dengan pembulatan ke genap terdekat, sehingga `{:.0}` untuk 2.5 menghasilkan 2.',
+    lesson: 'rust-dasar/nilai-dan-tipe/konstanta-dan-format',
+  },
+  {
+    term: 'Result',
+    category: 'rust-dasar',
+    aliases: ['Ok', 'Err', 'expect'],
+    definition:
+      'Tipe hasil untuk pekerjaan yang bisa gagal, berisi `Ok` dengan hasilnya atau `Err` dengan keterangan kegagalannya. `read_line` dan `parse` sama-sama mengembalikan `Result`. Method `expect` mengeluarkan isi `Ok`, atau menghentikan program dengan panic berisi pesan yang ditulis bila hasilnya `Err`.',
+    lesson: 'rust-dasar/nilai-dan-tipe/input-dan-parse',
+  },
+  {
+    term: 'parse dan trim',
+    category: 'rust-dasar',
+    aliases: ['parse', 'trim', 'read_line'],
+    definition:
+      '`read_line` menyimpan ketikan beserta baris barunya, sehingga ketikan 42 tersimpan sebagai `"42\\n"`. `trim` membuang spasi dan baris baru di awal dan akhir teks, lalu `parse` mengubah teks menjadi tipe tujuan yang ditulis lewat annotation. Tanpa `trim`, parse ke angka gagal.',
+    lesson: 'rust-dasar/nilai-dan-tipe/input-dan-parse',
+  },
+  {
+    term: 'Signature',
+    category: 'rust-dasar',
+    aliases: ['fn', 'parameter', 'return value'],
+    definition:
+      'Baris pembuka definisi fungsi, yaitu nama, parameter beserta tipenya, dan tipe hasilnya, misalnya `fn subtotal(harga: u32, jumlah: u32) -> u32`. Setiap parameter wajib bertipe. Compiler memeriksa setiap pemanggilan terhadap signature, sehingga argumen yang salah tipe ditolak sebelum program berjalan.',
+    lesson: 'rust-dasar/fungsi-dan-alur/fungsi-dan-parameter',
+  },
+  {
+    term: 'Statement',
+    category: 'rust-dasar',
+    definition:
+      'Instruksi yang mengerjakan sesuatu tetapi tidak menghasilkan nilai, misalnya `let y = 6;` dan definisi fungsi. Karena tidak bernilai, statement tidak bisa ditaruh di sisi kanan `let` lain. Menambah titik koma di ujung sebuah expression mengubahnya menjadi statement yang hasilnya unit.',
+    lesson: 'rust-dasar/fungsi-dan-alur/statement-dan-expression',
+  },
+  {
+    term: 'Expression',
+    category: 'rust-dasar',
+    aliases: ['block expression', 'nilai kembalian'],
+    definition:
+      'Bagian kode yang dihitung menjadi sebuah nilai, misalnya `harga * jumlah` atau pemanggilan fungsi. Blok kurung kurawal juga expression yang bernilai expression terakhirnya. Itu sebabnya expression terakhir tanpa titik koma di badan fungsi menjadi nilai kembalian, dan menambah titik koma di sana membuat E0308.',
+    lesson: 'rust-dasar/fungsi-dan-alur/statement-dan-expression',
+  },
+  {
+    term: 'if sebagai expression',
+    category: 'rust-dasar',
+    aliases: ['if', 'else if', 'early return'],
+    definition:
+      'Di Rust, `if` menghasilkan nilai, sehingga bisa ditulis `let ongkir = if jarak > 5 { 10_000 } else { 0 };`. Syaratnya wajib bertipe `bool`, dan setiap cabang harus menghasilkan tipe yang sama. Cabang yang berbeda tipe ditolak dengan E0308, dan pesannya menyebut tipe `if` dan `else` tidak cocok.',
+    lesson: 'rust-dasar/fungsi-dan-alur/if-sebagai-expression',
+  },
+  {
+    term: 'Range',
+    category: 'rust-dasar',
+    aliases: ['..', '..='],
+    definition:
+      'Deretan angka berurutan. `1..3` berarti 1 dan 2, berhenti sebelum 3, sedangkan `1..=3` berarti 1, 2, dan 3. Range sering dipakai bersama `for` untuk mengulang sejumlah kali, dan di dalam kurung siku untuk membuat slice, misalnya `&teks[0..4]`.',
+    lesson: 'rust-dasar/fungsi-dan-alur/perulangan',
+  },
+  {
+    term: 'Perulangan',
+    category: 'rust-dasar',
+    aliases: ['for', 'while', 'loop', 'break', 'continue'],
+    definition:
+      '`for` mengulang setiap elemen array atau range dan tidak mungkin keluar batas. `while` mengulang selama syarat masih benar. `loop` mengulang terus sampai `break`, dan `break` di dalam `loop` boleh membawa nilai yang menjadi hasil seluruh `loop`. `continue` melompat ke putaran berikutnya.',
+    lesson: 'rust-dasar/fungsi-dan-alur/perulangan',
+  },
+  {
+    term: 'Ownership',
+    category: 'rust-dasar',
+    aliases: ['owner', 'drop'],
+    definition:
+      'Aturan tentang siapa pemilik setiap nilai dan kapan nilai itu dilepas dari memori. Setiap nilai punya tepat satu pemilik, dan saat pemiliknya keluar dari scope, nilainya dilepas otomatis. Compiler memeriksa aturan ini saat compile, sehingga tidak memperlambat program saat berjalan.',
+    lesson: 'rust-dasar/ownership/ownership-dan-move',
+  },
+  {
+    term: 'Stack dan heap',
+    category: 'rust-dasar',
+    aliases: ['stack', 'heap'],
+    definition:
+      'Dua bagian memori. Stack menyimpan nilai berukuran tetap yang diketahui saat compile, misalnya `u32` yang selalu empat byte, dan bekerja seperti tumpukan piring. Heap menyimpan data yang ukurannya bisa berubah, misalnya isi `String`, dengan meminta ruang kosong lalu menyimpan alamatnya.',
+    lesson: 'rust-dasar/ownership/ownership-dan-move',
+  },
+  {
+    term: 'String',
+    category: 'rust-dasar',
+    aliases: ['String::from', 'to_string', '&str'],
+    definition:
+      'Tipe teks dari standard library yang isinya disimpan di heap sehingga bisa bertambah panjang. Dibuat dengan `String::from("Latte")`, `"Latte".to_string()`, atau `String::new()`. Berbeda dengan string literal bertipe `&str`, yang ditulis langsung di kode dan tidak bisa diubah.',
+    lesson: 'rust-dasar/ownership/ownership-dan-move',
+  },
+  {
+    term: 'Move',
+    category: 'rust-dasar',
+    aliases: ['E0382', 'borrow of moved value'],
+    definition:
+      'Perpindahan kepemilikan nilai ke variabel lain atau ke parameter fungsi. Sesudah `let b = a;` untuk `String`, variabel `a` tidak berlaku lagi, dan memakainya ditolak dengan E0382, `borrow of moved value`. Aturan ini mencegah double free, memori yang sama dilepas dua kali.',
+    lesson: 'rust-dasar/ownership/ownership-dan-move',
+  },
+  {
+    term: 'Clone',
+    category: 'rust-dasar',
+    aliases: ['clone', 'deep copy'],
+    definition:
+      'Method yang membuat salinan penuh sebuah nilai, termasuk data di heap. Sesudah `let b = a.clone();`, `a` dan `b` sama-sama bisa dipakai karena masing-masing punya data sendiri. Clone memakan waktu dan memori, jadi dipakai bila memang butuh dua salinan, bukan sekadar untuk membungkam error.',
+    lesson: 'rust-dasar/ownership/clone-dan-copy',
+  },
+  {
+    term: 'Copy',
+    category: 'rust-dasar',
+    aliases: ['trait'],
+    definition:
+      'Kemampuan disalin otomatis yang dimiliki tipe yang seluruh datanya di stack, misalnya integer, `bool`, `char`, dan float. Sesudah `let y = x;` untuk integer, `x` tetap bisa dipakai. `String`, struct, dan enum buatan sendiri tidak `Copy`, sehingga ikut aturan move. Kemampuan seperti ini disebut trait.',
+    lesson: 'rust-dasar/ownership/clone-dan-copy',
+  },
+  {
+    term: 'Reference dan borrowing',
+    category: 'rust-dasar',
+    aliases: ['&', 'reference', 'borrowing'],
+    definition:
+      'Reference menunjuk ke nilai lain tanpa memilikinya, ditulis dengan `&`, misalnya `&catatan`. Membuat reference disebut borrowing, meminjam. Pemiliknya tetap pemilik, dan saat reference berhenti dipakai, nilainya tidak ikut dilepas. Reference dijamin selalu menunjuk ke nilai yang sah.',
+    lesson: 'rust-dasar/ownership/reference-dan-borrowing',
+  },
+  {
+    term: 'Dangling reference',
+    category: 'rust-dasar',
+    aliases: ['E0106', 'missing lifetime specifier'],
+    definition:
+      'Reference yang menunjuk ke memori yang sudah dilepas. Rust mencegahnya saat compile. Fungsi `fn nama() -> &String` yang mengembalikan pinjaman ke variabel di dalamnya ditolak dengan E0106, `missing lifetime specifier`. Perbaikannya mengembalikan `String` itu sendiri.',
+    lesson: 'rust-dasar/ownership/reference-dan-borrowing',
+  },
+  {
+    term: 'Lifetime',
+    category: 'rust-dasar',
+    aliases: ['lifetime annotation'],
+    definition:
+      'Rentang waktu sebuah reference sah, dari dibuat sampai terakhir dipakai. Compiler memeriksa bahwa nilai yang dipinjam hidup minimal selama pinjamannya. Lifetime biasanya tidak perlu ditulis, dan cara menulisnya sendiri dibahas di Rust Menengah.',
+    lesson: 'rust-dasar/ownership/reference-dan-borrowing',
+  },
+  {
+    term: 'Mutable reference',
+    category: 'rust-dasar',
+    aliases: ['&mut', 'E0499'],
+    definition:
+      'Pinjaman yang boleh mengubah nilai, ditulis `&mut`, misalnya `tambah(&mut stok);`. Variabel asalnya harus `let mut`. Untuk satu nilai, boleh ada banyak reference biasa atau tepat satu `&mut` pada saat yang sama. Dua `&mut` yang aktif bersamaan ditolak dengan E0499.',
+    lesson: 'rust-dasar/ownership/mutable-reference',
+  },
+  {
+    term: 'Dereference',
+    category: 'rust-dasar',
+    aliases: ['*'],
+    definition:
+      'Mengikuti reference ke nilai yang ditunjuknya, ditulis tanda bintang di depan nama reference, misalnya `*stok += 1;`. Untuk memanggil method, Rust mengikuti reference secara otomatis, tetapi untuk operasi hitung seperti `+=` pada angka, tanda bintang wajib ditulis.',
+    lesson: 'rust-dasar/ownership/mutable-reference',
+  },
+  {
+    term: 'Borrow checker',
+    category: 'rust-dasar',
+    aliases: ['data race'],
+    definition:
+      'Bagian compiler yang memeriksa aturan pinjam dan memastikan setiap reference sah. Dengan menolak dua `&mut` sekaligus, borrow checker mencegah data race, yaitu dua akses ke data yang sama pada waktu yang sama dengan minimal satu yang menulis.',
+    lesson: 'rust-dasar/ownership/mutable-reference',
+  },
+  {
+    term: 'Slice',
+    category: 'rust-dasar',
+    aliases: ['&str', 'string slice', '&[u32]'],
+    definition:
+      'Pinjaman ke sebagian isi teks atau array yang berurutan, tanpa menyalinnya. `&teks[0..4]` untuk teks Kopi susu menghasilkan `"Kopi"`, dan `&teks[5..]` menghasilkan `"susu"`. Slice teks bertipe `&str`, dan string literal juga `&str`, pinjaman ke teks di dalam executable.',
+    lesson: 'rust-dasar/ownership/slice-dan-str',
+  },
+  {
+    term: 'Char boundary',
+    category: 'rust-dasar',
+    aliases: ['not a char boundary'],
+    definition:
+      'Batas antara dua karakter di dalam teks UTF-8. Posisi awal dan akhir slice teks harus jatuh di batas ini. `&teks[0..1]` pada teks yang diawali ☕, yang memakai tiga byte, membuat panic `byte index 1 is not a char boundary`.',
+    lesson: 'rust-dasar/ownership/slice-dan-str',
+  },
+  {
+    term: 'Deref coercion',
+    category: 'rust-dasar',
+    aliases: ['owned', 'borrowed'],
+    definition:
+      'Pengubahan otomatis saat `&String` dikirim ke parameter `&str`, sehingga satu fungsi `fn panjang(teks: &str)` menerima `&String` maupun string literal. Itu sebabnya parameter teks yang hanya dibaca sebaiknya `&str`. `String` disebut owned karena dimiliki, `&str` disebut borrowed karena dipinjam.',
+    lesson: 'rust-dasar/ownership/string-dan-str-dalam-fungsi',
+  },
+  {
+    term: 'Struct',
+    category: 'rust-dasar',
+    aliases: ['field', 'instance'],
+    definition:
+      'Tipe buatan sendiri yang mengelompokkan beberapa nilai bernama, misalnya `struct Menu { nama: String, harga: u32 }`. Setiap nilai bernama disebut field, dan satu nilai bertipe struct disebut instance. Nama struct ditulis dengan huruf besar di awal setiap kata.',
+    lesson: 'rust-dasar/struct-dan-enum/struct',
+  },
+  {
+    term: '#[derive(Debug)]',
+    category: 'rust-dasar',
+    aliases: ['Debug', '{:?}', '{:#?}'],
+    definition:
+      'Attribute yang ditulis tepat di atas definisi struct atau enum supaya bisa dicetak dengan `{:?}`, atau `{:#?}` yang bersusun satu field per baris. Tanpa baris ini, Rust tidak tahu bagaimana tipe buatan sendiri seharusnya ditampilkan.',
+    lesson: 'rust-dasar/struct-dan-enum/struct',
+  },
+  {
+    term: 'Struct update syntax',
+    category: 'rust-dasar',
+    aliases: ['field init shorthand', '..'],
+    definition:
+      'Bentuk `Menu { harga: 20_000, ..kopi }`, yang mengambil field lain dari `kopi`. Bentuk ini memindahkan data seperti `let`, sehingga field `String` ikut move dan `kopi.nama` ditolak dengan E0382. Bentuk singkat lainnya, field init shorthand, menulis `Menu { nama, harga }` bila nama variabel sama dengan nama field.',
+    lesson: 'rust-dasar/struct-dan-enum/struct',
+  },
+  {
+    term: 'Tuple struct',
+    category: 'rust-dasar',
+    aliases: ['.0'],
+    definition:
+      'Struct yang field-nya tidak bernama, misalnya `struct Rupiah(u32);`, dan isinya dibaca dengan `.0`. Setiap tuple struct adalah tipe tersendiri, sehingga `Rupiah` dan `Gram` tidak bisa tertukar walaupun sama-sama berisi satu `u32`.',
+    lesson: 'rust-dasar/struct-dan-enum/struct',
+  },
+  {
+    term: 'Method dan impl',
+    category: 'rust-dasar',
+    aliases: ['impl', 'self', '&self', '&mut self'],
+    definition:
+      'Method adalah fungsi milik sebuah tipe yang ditulis di dalam blok `impl`, dengan parameter pertama `self`. `&self` meminjam instance untuk dibaca, `&mut self` meminjamnya untuk diubah, dan `self` mengambil kepemilikannya. Dipanggil dengan titik, misalnya `latte.total(2)`.',
+    lesson: 'rust-dasar/struct-dan-enum/method-dan-impl',
+  },
+  {
+    term: 'Associated function',
+    category: 'rust-dasar',
+    aliases: ['Self', 'new', '::'],
+    definition:
+      'Fungsi di dalam blok `impl` tanpa parameter `self`, sehingga dipanggil lewat nama tipe dan dua titik dua, misalnya `Menu::new("Latte", 22_000)`, sama seperti `String::from`. Sering dipakai sebagai pembuat instance dan dinamai `new`. Di dalam `impl`, `Self` berarti tipe itu sendiri.',
+    lesson: 'rust-dasar/struct-dan-enum/method-dan-impl',
+  },
+  {
+    term: 'Enum',
+    category: 'rust-dasar',
+    aliases: ['varian', 'variant'],
+    definition:
+      'Tipe buatan sendiri yang nilainya selalu tepat satu dari daftar varian, misalnya `enum Ukuran { Kecil, Besar }`. Varian ditulis dengan nama tipe dan dua titik dua, `Ukuran::Besar`. Varian juga bisa membawa data, misalnya varian berbentuk struct `Tunai { diterima: u32, kembalian: u32 }`.',
+    lesson: 'rust-dasar/struct-dan-enum/enum-dan-match',
+  },
+  {
+    term: 'match',
+    category: 'rust-dasar',
+    aliases: ['arm', 'exhaustive', 'E0004', '_'],
+    definition:
+      'Expression yang mencocokkan nilai dengan beberapa pola dan menjalankan arm pertama yang cocok. `match` wajib exhaustive, mencakup setiap kemungkinan. Varian yang tidak punya arm ditolak dengan E0004, `non-exhaustive patterns`. Pola penampung `_` menangani semua sisa, pola range seperti `1..=5` mencakup deretan angka, dan `|` menggabung dua pola.',
+    lesson: 'rust-dasar/struct-dan-enum/enum-dan-match',
+  },
+  {
+    term: 'Option',
+    category: 'rust-dasar',
+    aliases: ['Some', 'None', 'unwrap', 'unwrap_or'],
+    definition:
+      'Enum dari standard library untuk nilai yang mungkin ada, `Some` berisi nilainya, dan mungkin tidak ada, `None`. Rust tidak punya null. `daftar.get(5)` pada daftar pendek menghasilkan `None`, bukan panic. `unwrap_or(0)` memberi nilai cadangan, sedangkan `unwrap` pada `None` membuat panic.',
+    lesson: 'rust-dasar/struct-dan-enum/option',
+  },
+  {
+    term: 'if let dan let else',
+    category: 'rust-dasar',
+    aliases: ['if let', 'let else', 'diverge'],
+    definition:
+      '`if let Some(menu) = daftar.get(0)` menjalankan blok hanya bila polanya cocok, bentuk singkat `match` dengan satu pola. `let Some(menu) = daftar.get(i) else { return; };` mengambil isinya atau keluar. Blok `else` itu wajib diverge, keluar lewat `return`, `continue`, `break`, atau panic.',
+    lesson: 'rust-dasar/struct-dan-enum/if-let-dan-let-else',
+  },
+  {
+    term: 'checked_sub',
+    category: 'rust-dasar',
+    aliases: ['checked_add'],
+    definition:
+      'Pengurangan aman yang mengembalikan `Option`. Untuk stok 3, `stok.checked_sub(5)` hasilnya `None` karena di bawah nol, dan `stok.checked_sub(2)` hasilnya `Some(1)`. Program kasir sub-bab 5.6 memakainya untuk menolak uang tunai yang kurang dari total bayar.',
+    lesson: 'rust-dasar/struct-dan-enum/option',
+  },
+  /* Rust Menengah (plans/jalur-rust/). Every claim below is taken from a lesson terms block or a
+     transcript that ran with Rust 1.100.1. */
+  {
+    term: 'Vector',
+    category: 'rust-menengah',
+    aliases: ['Vec', 'Vec<T>', 'vec!'],
+    definition:
+      'Koleksi yang menyimpan nilai bertipe sama, berurutan dan bersebelahan di memori, dan boleh bertambah atau berkurang saat program berjalan karena isinya di heap. `Vec<u32>` berarti vector berisi `u32`. Macro `vec![22_000, 18_000]` membuat vector sekaligus mengisinya, dan `push` serta `pop` menambah dan mengambil elemen di ujung belakang, sehingga variabelnya harus `mut`.',
+    lesson: 'rust-menengah/koleksi/vec',
+  },
+  {
+    term: 'Index dan get',
+    category: 'rust-menengah',
+    aliases: ['get', 'index out of bounds'],
+    definition:
+      'Dua cara membaca elemen vector berdasarkan posisinya, yang dihitung dari 0. Kurung siku seperti `antrean[1]` langsung memberi elemennya dan membuat program panic bila posisinya di luar batas, dengan pesan `index out of bounds`. `antrean.get(1)` mengembalikan `Option`, sehingga posisi yang tidak ada menjadi `None`. Pakai `get` untuk posisi yang datang dari ketikan pemakai.',
+    lesson: 'rust-menengah/koleksi/vec',
+  },
+  {
+    term: 'Panjang dan kapasitas',
+    category: 'rust-menengah',
+    aliases: ['len', 'capacity'],
+    definition:
+      'Panjang, yang dibaca dengan `len`, adalah jumlah elemen yang sedang ada. Kapasitas adalah jumlah elemen yang muat di ruang heap yang sudah dipesan. Saat panjang akan melewati kapasitas, vector memesan ruang baru yang lebih besar lalu memindahkan seluruh isinya, sehingga reference ke elemen lama tidak boleh dipegang sambil menambah elemen.',
+    lesson: 'rust-menengah/koleksi/vec',
+  },
+  {
+    term: 'Mengulang vector',
+    category: 'rust-menengah',
+    aliases: ['for x in &v', 'for x in &mut v', 'for x in v'],
+    definition:
+      'Tiga cara `for` mengunjungi isi vector. `for x in &v` meminjam untuk dibaca dan vector tetap utuh. `for x in &mut v` meminjam untuk diubah, dan elemennya diganti lewat tanda bintang. `for x in v` mengambil alih vector, setiap `x` adalah elemen itu sendiri, dan vector tidak bisa dipakai lagi sesudahnya.',
+    lesson: 'rust-menengah/koleksi/mengulang-vec',
+  },
+  {
+    term: 'Slice dari vector',
+    category: 'rust-menengah',
+    aliases: ['&[T]'],
+    definition:
+      'Pinjaman atas deretan elemen bersebelahan, bentuk yang sama dengan `&str` untuk teks. Fungsi yang hanya membaca daftar sebaiknya menerima `&[Pesanan]`, bukan `&Vec<Pesanan>`, karena slice bisa dibuat dari vector, array, atau sebagian keduanya.',
+    lesson: 'rust-menengah/koleksi/mengulang-vec',
+  },
+  {
+    term: 'String dan UTF-8',
+    category: 'rust-menengah',
+    aliases: ['push_str', 'format!', 'Unicode scalar value', 'grapheme cluster'],
+    definition:
+      '`String` menyimpan teks sebagai byte UTF-8. Huruf Latin tanpa tanda memakai satu byte, huruf seperti é dua byte, dan simbol lain lebih banyak, karena itu `String` tidak bisa diberi index angka. Satu `char` adalah satu Unicode scalar value, sedangkan satu huruf menurut manusia, grapheme cluster, bisa terdiri atas beberapa `char`. `push_str` menambah teks dan `format!` menyusun teks baru tanpa mengambil alih argumennya.',
+    lesson: 'rust-menengah/koleksi/string-utf8',
+  },
+  {
+    term: 'HashMap',
+    category: 'rust-menengah',
+    aliases: ['HashMap<K, V>', 'hashing function', 'SipHash'],
+    definition:
+      'Koleksi pasangan kunci dan nilai yang dicari berdasarkan kunci, bukan posisi, misalnya kode menu LT dengan harga 22.000. Satu kunci hanya punya satu nilai, dan memasukkan kunci yang sama menggantikan nilai lama. `HashMap` harus dibawa dengan `use std::collections::HashMap;`. Urutan isinya sembarang, jadi jangan mencetaknya dengan mengulang isinya bila urutan penting.',
+    lesson: 'rust-menengah/koleksi/hashmap',
+  },
+  {
+    term: 'Entry API',
+    category: 'rust-menengah',
+    aliases: ['entry', 'or_insert'],
+    definition:
+      'Method `entry(kunci)` yang mengembalikan pintu masuk ke tempat sebuah kunci di map, ada atau belum. Disambung `or_insert(0)`, hasilnya mutable reference ke nilai kunci itu, yang diisi lebih dulu bila kuncinya belum ada. Pola `*rekap.entry(kode).or_insert(0) += gelas` menjumlahkan per kunci dalam satu baris.',
+    lesson: 'rust-menengah/koleksi/hashmap',
+  },
+  {
+    term: 'BTreeMap',
+    category: 'rust-menengah',
+    aliases: ['BTreeMap<K, V>'],
+    definition:
+      'Saudara `HashMap` di `std::collections` dengan cara pakai yang hampir sama, tetapi isinya selalu urut berdasarkan kunci. Cocok saat isi map dicetak atau dilaporkan, misalnya rekap penjualan per kode menu yang harus selalu tampil dalam urutan yang sama.',
+    lesson: 'rust-menengah/koleksi/hashmap',
+  },
+  {
+    term: 'Normalisasi',
+    category: 'rust-menengah',
+    aliases: ['validasi'],
+    definition:
+      'Menyamakan bentuk data yang maksudnya sama, misalnya lt, Lt, dan LT menjadi LT, di satu tempat saat data masuk. Validasi memeriksa data memenuhi syarat sebelum dipakai, misalnya kode menu harus ada dan jumlah gelas harus angka lebih dari 0, sehingga bagian program sesudahnya boleh mempercayainya.',
+    lesson: 'rust-menengah/koleksi/praktik-rekap',
+  },
+  {
+    term: 'Backtrace',
+    category: 'rust-menengah',
+    aliases: ['RUST_BACKTRACE', 'panic!'],
+    definition:
+      'Daftar fungsi yang sedang berjalan saat panic terjadi, dari yang paling dalam sampai `main`. Lokasi panic hanya menyebut baris tempat program berhenti, sedangkan backtrace menyebut siapa yang memanggilnya. Jalankan program dengan `RUST_BACKTRACE=1` di depan perintah untuk mencetaknya. Macro `panic!` menghentikan program dengan sengaja beserta pesannya.',
+    lesson: 'rust-menengah/error-handling/panic',
+  },
+  {
+    term: 'Unwinding',
+    category: 'rust-menengah',
+    aliases: ['exception'],
+    definition:
+      'Yang dilakukan Rust secara bawaan saat panic, berjalan mundur menelusuri setiap fungsi yang sedang berjalan dan membersihkan data miliknya sebelum program keluar. Rust Book menegaskan bahwa Rust tidak punya exception, sehingga setiap error yang bisa terjadi terlihat di tipe fungsinya atau berupa panic.',
+    lesson: 'rust-menengah/error-handling/panic',
+  },
+  {
+    term: 'Result dan match',
+    category: 'rust-menengah',
+    aliases: ['Ok', 'Err', 'Result<T, E>'],
+    definition:
+      'Enum `Result<T, E>` punya dua varian, `Ok(T)` untuk hasil yang berhasil dan `Err(E)` untuk keterangan kegagalan. `fs::read_to_string` mengembalikan `Result<String, io::Error>`, dan `match` membuka keduanya sehingga compiler memastikan kegagalan tidak terlupa. Rust Dasar memperkenalkan `Result` lewat `parse`, Rust Menengah memakainya untuk setiap pekerjaan yang bisa gagal.',
+    lesson: 'rust-menengah/error-handling/result',
+  },
+  {
+    term: 'io::Error dan ErrorKind',
+    category: 'rust-menengah',
+    aliases: ['NotFound', 'PermissionDenied', 'kind'],
+    definition:
+      'Tipe error untuk pekerjaan masukan dan keluaran seperti membaca file. Method `kind` mengembalikan `ErrorKind`, enum yang menggolongkan penyebabnya, misalnya `NotFound` untuk file yang tidak ada dan `PermissionDenied` untuk file yang tidak boleh dibaca, sehingga program bisa menanggapi setiap penyebab secara berbeda.',
+    lesson: 'rust-menengah/error-handling/result',
+  },
+  {
+    term: 'Folder kerja',
+    category: 'rust-menengah',
+    aliases: ['working directory'],
+    definition:
+      'Folder tempat program dijalankan, yang menjadi titik awal setiap nama file yang tidak diawali garis miring. `cargo run` menjalankan program dengan folder kerja di tempat perintah itu diketik, biasanya folder project, jadi `menu.txt` dicari di samping `Cargo.toml`, bukan di dalam `src`.',
+    lesson: 'rust-menengah/error-handling/result',
+  },
+  {
+    term: 'Propagating error',
+    category: 'rust-menengah',
+    aliases: ['meneruskan error'],
+    definition:
+      'Meneruskan error ke fungsi pemanggil alih-alih menanganinya di tempat. Rust Book menjelaskan alasannya, pemanggil sering lebih tahu apa yang harus dilakukan dengan error itu. Fungsi yang meneruskan error mengembalikan `Result`, dan bentuk paling ringkasnya adalah operator tanda tanya.',
+    lesson: 'rust-menengah/error-handling/tanda-tanya',
+  },
+  {
+    term: 'Operator tanda tanya',
+    category: 'rust-menengah',
+    aliases: ['?'],
+    definition:
+      'Tanda tanya sesudah ekspresi `Result` atau `Option`. Bila isinya `Ok` atau `Some`, nilainya dikeluarkan dan program lanjut. Bila isinya `Err` atau `None`, fungsi langsung keluar dan mengembalikannya ke pemanggil. Ia hanya boleh dipakai di fungsi yang tipe hasilnya cocok, dan sebelum mengembalikan error ia memanggil `From` untuk mengubah tipenya.',
+    lesson: 'rust-menengah/error-handling/tanda-tanya',
+  },
+  {
+    term: 'From',
+    category: 'rust-menengah',
+    aliases: ['impl From<A> for B', 'konversi error'],
+    definition:
+      'Trait dari standard library untuk mengubah satu tipe menjadi tipe lain. `impl From<ParseIntError> for ErrorPesanan` menyatakan cara mengubah error parse menjadi error buatanmu, dan operator tanda tanya memakainya otomatis, sehingga satu tanda tanya sudah cukup di fungsi yang mengembalikan `ErrorPesanan`.',
+    lesson: 'rust-menengah/error-handling/tanda-tanya',
+  },
+  {
+    term: 'Box<dyn Error>',
+    category: 'rust-menengah',
+    aliases: ['dyn Error'],
+    definition:
+      'Tipe error yang bisa menampung error jenis apa pun, dipakai saat sebuah fungsi menghadapi beberapa jenis error, misalnya membaca file dan mengubah teks menjadi angka. Rust Book menyarankan membacanya sebagai error jenis apa saja untuk sekarang. Membutuhkan `use std::error::Error;`, dan bentuknya dijelaskan di Rust Mahir bersama trait object.',
+    lesson: 'rust-menengah/error-handling/tanda-tanya',
+  },
+  {
+    term: 'ok_or',
+    category: 'rust-menengah',
+    aliases: ['Option ke Result'],
+    definition:
+      'Method `Option` yang mengubahnya menjadi `Result`. `Some(x)` menjadi `Ok(x)`, dan `None` menjadi `Err` berisi nilai yang diberikan, misalnya `cari_harga(kode).ok_or(format!("kode {kode} tidak ada di menu"))`. Dipakai saat `Option` perlu diteruskan dari fungsi yang mengembalikan `Result`.',
+    lesson: 'rust-menengah/error-handling/tanda-tanya',
+  },
+  {
+    term: 'Tipe error sendiri',
+    category: 'rust-menengah',
+    aliases: ['enum error'],
+    definition:
+      'Tipe buatanmu yang dipakai sebagai E di `Result<T, E>`, biasanya enum dengan satu varian untuk setiap jenis kegagalan. Pemanggil bisa memeriksa jenisnya dengan `match`, compiler memastikan tidak ada yang terlupa, dan dengan `impl fmt::Display` setiap varian bisa dicetak sebagai kalimat untuk manusia.',
+    lesson: 'rust-menengah/error-handling/error-sendiri',
+  },
+  {
+    term: 'write!',
+    category: 'rust-menengah',
+    aliases: ['fmt::Result'],
+    definition:
+      'Macro yang bekerja seperti `format!`, tetapi menulis hasilnya ke tujuan yang diberikan sebagai argumen pertama, misalnya `f` di dalam method `fmt` milik `Display`. Hasilnya `fmt::Result`, yang menyatakan apakah penulisan berhasil, sehingga ia cukup menjadi baris terakhir method `fmt`.',
+    lesson: 'rust-menengah/error-handling/error-sendiri',
+  },
+  {
+    term: 'Kontrak fungsi',
+    category: 'rust-menengah',
+    aliases: ['keadaan buruk', 'bad state'],
+    definition:
+      'Syarat yang harus dipenuhi pemanggil agar fungsi bekerja benar, misalnya index harus lebih kecil dari panjang slice. Rust Book menjelaskan bahwa melanggar kontrak adalah bug di pihak pemanggil, dan keadaan buruk seperti itu tepat ditanggapi dengan panic. Kesalahan yang memang bisa terjadi, seperti ketikan salah, dilaporkan dengan `Result`.',
+    lesson: 'rust-menengah/error-handling/praktik-error',
+  },
+  {
+    term: 'Tipe validasi',
+    category: 'rust-menengah',
+    aliases: ['Guess'],
+    definition:
+      'Tipe buatan sendiri yang hanya bisa dibuat lewat fungsi pemeriksa, sehingga setiap nilai bertipe itu pasti sudah lolos pemeriksaan. Rust Book mencontohkannya dengan `Guess` untuk tebakan 1 sampai 100. Field-nya privat, jadi kode di luar module tidak bisa membuat nilai yang melanggar aturan.',
+    lesson: 'rust-menengah/error-handling/praktik-error',
+  },
+  {
+    term: 'Binary crate dan library crate',
+    category: 'rust-menengah',
+    aliases: ['src/lib.rs', 'src/main.rs'],
+    definition:
+      'Binary crate di-compile menjadi program dan wajib punya `main`. Library crate tidak punya `main` dan isinya dipakai crate lain. `cargo new --lib harga` membuat library dengan `src/lib.rs`, dan `cargo run` di sana ditolak dengan pesan a bin target must be available. Satu package boleh berisi keduanya, dan `main.rs` memanggil library lewat nama crate.',
+    lesson: 'rust-menengah/module/package-dan-crate',
+  },
+  {
+    term: 'Package',
+    category: 'rust-menengah',
+    aliases: ['--bin', 'src/bin', 'default-run'],
+    definition:
+      'Satu atau beberapa crate yang dibangun bersama dan dijelaskan satu `Cargo.toml`. Package boleh berisi banyak binary crate tetapi paling banyak satu library crate. Setiap file di `src/bin/` menjadi program tambahan, dipilih dengan `cargo run --bin laporan`, atau ditetapkan sebagai bawaan lewat kunci `default-run`. Tanda hubung di nama package menjadi garis bawah di kode, `kopi-pagi` menjadi `kopi_pagi`.',
+    lesson: 'rust-menengah/module/package-dan-crate',
+  },
+  {
+    term: 'Crate root',
+    category: 'rust-menengah',
+    definition:
+      'File tempat compiler mulai membaca sebuah crate. Cargo mengikuti kesepakatan, `src/main.rs` adalah crate root binary crate dan `src/lib.rs` adalah crate root library crate. Akar pohon module bernama `crate`, sehingga path absolut seperti `crate::menu::harga` selalu dimulai dari file itu.',
+    lesson: 'rust-menengah/module/package-dan-crate',
+  },
+  {
+    term: 'Module',
+    category: 'rust-menengah',
+    aliases: ['mod', 'module tree'],
+    definition:
+      'Kelompok bernama di dalam crate berisi fungsi, struct, enum, konstanta, atau module lain, dibuat dengan `mod nama { }`. Module membentuk pohon dengan akar `crate`, seperti folder di sistem file. Gunanya dua, mengelompokkan kode supaya mudah ditemukan, dan mengatur mana yang boleh dipakai dari luar.',
+    lesson: 'rust-menengah/module/module-dan-path',
+  },
+  {
+    term: 'Path',
+    category: 'rust-menengah',
+    aliases: ['crate::', 'path absolut', 'path relatif'],
+    definition:
+      'Alamat sebuah item di pohon module, ditulis dengan dua titik dua di antara bagiannya, seperti `menu::harga`. Path absolut diawali `crate` dan menunjuk tempat yang sama dari mana pun. Path relatif dimulai dari module saat ini dan ikut berubah arti saat kode dipindah, sehingga Rust Book secara umum lebih menyukai path absolut.',
+    lesson: 'rust-menengah/module/module-dan-path',
+  },
+  {
+    term: 'super',
+    category: 'rust-menengah',
+    definition:
+      'Awal path yang berarti module induk, satu tingkat di atas module saat ini, seperti dua titik untuk folder induk di terminal. Module `tests` memakai `use super::*;` untuk membawa semua isi module induknya, yaitu kode yang diuji.',
+    lesson: 'rust-menengah/module/module-dan-path',
+  },
+  {
+    term: 'Privasi bawaan',
+    category: 'rust-menengah',
+    aliases: ['pub', 'E0603'],
+    definition:
+      'Setiap item privat secara bawaan. Module induk tidak bisa memakai isi module anaknya, sedangkan module anak boleh memakai item leluhurnya. `pub` membuka satu item, dan untuk dipakai dari crate lain setiap tingkat path harus `pub`. Item privat yang dipanggil dari luar ditolak dengan `E0603`, dan kata kedua pesannya menyebut apa yang privat.',
+    lesson: 'rust-menengah/module/module-dan-path',
+  },
+  {
+    term: 'Field privat dan invariant',
+    category: 'rust-menengah',
+    aliases: ['E0451'],
+    definition:
+      '`pub struct` membuat struct-nya publik, tetapi setiap field tetap privat sampai diberi `pub`. Invariant adalah syarat yang harus selalu benar, misalnya jumlah gelas tidak pernah 0. Dengan field privat dan fungsi `baru` yang memeriksa, satu-satunya cara membuat nilainya adalah lewat pemeriksaan itu, dan mengisi field dari luar ditolak dengan `E0451`.',
+    lesson: 'rust-menengah/module/pub-dan-use',
+  },
+  {
+    term: 'use dan as',
+    category: 'rust-menengah',
+    aliases: ['use', 'as'],
+    definition:
+      '`use` membuat jalan pintas ke sebuah path di scope tempat ia ditulis, misalnya `use kasir::menu;` lalu `menu::harga`. Kebiasaan yang disarankan Rust Book, untuk fungsi bawa module induknya, untuk struct dan enum bawa namanya langsung. `as` memberi nama lain saat dua item bernama sama, seperti `use std::io::Result as IoResult;`.',
+    lesson: 'rust-menengah/module/pub-dan-use',
+  },
+  {
+    term: 'pub use',
+    category: 'rust-menengah',
+    aliases: ['re-export'],
+    definition:
+      'Membawa item ke scope sekaligus membukanya bagi pemakai library, sehingga item yang tinggal di module dalam bisa dipanggil dari path yang lebih pendek, misalnya `kasir::Jumlah` alih-alih `kasir::pesanan::Jumlah`. Rust Book menyebutnya re-exporting.',
+    lesson: 'rust-menengah/module/pub-dan-use',
+  },
+  {
+    term: 'Glob import',
+    category: 'rust-menengah',
+    aliases: ['use kasir::*'],
+    definition:
+      '`use` dengan tanda bintang yang membawa semua item publik sekaligus. Rust Book mengingatkan bahwa bentuk ini menyulitkan mengetahui nama mana yang ada di scope dan dari mana asalnya. Nama lokal menutupi nama dari glob tanpa error, dengan satu-satunya petunjuk berupa warning unused import.',
+    lesson: 'rust-menengah/module/pub-dan-use',
+  },
+  {
+    term: 'File module',
+    category: 'rust-menengah',
+    aliases: ['mod nama;', 'mod.rs', 'E0583'],
+    definition:
+      'Isi module yang dipindah ke file sendiri. `mod menu;` dengan titik koma meminta compiler memuat isinya dari `src/menu.rs`, dan module anak `minuman` di dalamnya dimuat dari `src/menu/minuman.rs`. File yang tidak ditemukan ditolak dengan `E0583`. Setiap file punya scope sendiri, sehingga `use` ditulis ulang di setiap file yang membutuhkannya. Gaya lama `src/menu/mod.rs` masih diterima.',
+    lesson: 'rust-menengah/module/module-di-file',
+  },
+  {
+    term: 'crates.io dan dependency',
+    category: 'rust-menengah',
+    aliases: ['crates.io', 'cargo add', '[dependencies]', 'transitive dependency'],
+    definition:
+      'crates.io adalah registry resmi tempat developer Rust membagikan crate. Dependency adalah crate lain yang dibutuhkan package-mu, ditulis di `[dependencies]` pada `Cargo.toml`, misalnya lewat `cargo add rand@0.10.4`. Dependency milik dependency ikut terunduh sebagai transitive dependency, dan semuanya terlihat lewat `cargo tree`.',
+    lesson: 'rust-menengah/module/crate-dari-cratesio',
+  },
+  {
+    term: 'Semantic versioning',
+    category: 'rust-menengah',
+    aliases: ['SemVer', 'cargo update'],
+    definition:
+      'Aturan penomoran versi yang diikuti crate Rust. Untuk versi berawalan 0, angka kedua menandai perubahan yang tidak kompatibel, sehingga `rand = "0.10.4"` berarti versi mana pun dari 0.10.4 sampai sebelum 0.11.0. Versi persis yang dipakai dikunci di `Cargo.lock` dan baru berubah saat `cargo update` dijalankan.',
+    lesson: 'rust-menengah/module/crate-dari-cratesio',
+  },
+  {
+    term: 'Seed',
+    category: 'rust-menengah',
+    aliases: ['StdRng', 'seed_from_u64', 'rand::rng'],
+    definition:
+      'Angka awal untuk pembuat angka acak. Generator yang diberi seed yang sama, misalnya `StdRng::seed_from_u64(7)`, selalu menghasilkan urutan yang sama, sehingga undian bisa diulang dan diperiksa orang lain. `rand::rng()` diisi seed oleh sistem operasi, jadi hasilnya berbeda setiap kali program dijalankan.',
+    lesson: 'rust-menengah/module/crate-dari-cratesio',
+  },
+  {
+    term: 'Generic',
+    category: 'rust-menengah',
+    aliases: ['type parameter', 'T', 'tipe konkret'],
+    definition:
+      'Kode yang ditulis sekali untuk banyak tipe. Type parameter seperti `T` diumumkan di antara kurung sudut, `fn terbesar<T: PartialOrd>(daftar: &[T]) -> &T`, lalu dipakai di tempat tipe konkret seperti `u32` atau `f64`. Compiler memeriksa fungsi generic untuk semua tipe yang mungkin, jadi operasi seperti membandingkan harus dijanjikan lewat trait bound.',
+    lesson: 'rust-menengah/generic-trait/generic',
+  },
+  {
+    term: 'Monomorphization',
+    category: 'rust-menengah',
+    definition:
+      'Proses saat compile ketika Rust membuat salinan kode generic untuk setiap tipe konkret yang benar-benar dipakai. Fungsi `terbesar` yang dipanggil dengan angka bulat, `f64`, dan teks seolah menjadi tiga fungsi. Karena itu, kata Rust Book, generic tidak membuat program lebih lambat dari kode dengan tipe konkret.',
+    lesson: 'rust-menengah/generic-trait/generic',
+  },
+  {
+    term: 'Struct generic',
+    category: 'rust-menengah',
+    aliases: ['Rentang<T>', 'impl<T>'],
+    definition:
+      'Struct dengan type parameter, seperti `struct Rentang<T> { bawah: T, atas: T }`. Field yang memakai `T` yang sama harus bertipe sama, sehingga `bawah: 90.5` dan `atas: 93` ditolak `E0308`. `impl<T> Rentang<T>` menulis method untuk semua `T`, sedangkan `impl Rentang<f64>` menulis method yang hanya dimiliki rentang `f64`.',
+    lesson: 'rust-menengah/generic-trait/generic',
+  },
+  {
+    term: 'Trait',
+    category: 'rust-menengah',
+    aliases: ['impl Trait for Tipe', 'E0046'],
+    definition:
+      'Kumpulan signature method yang menyatakan sebuah kemampuan, misalnya bisa diringkas untuk struk. `trait Ringkas { fn ringkas(&self) -> String; }` adalah janjinya, dan `impl Ringkas for Kue` menepatinya untuk satu tipe. Implementasi yang tidak lengkap ditolak `E0046`, dan method trait hanya bisa dipanggil bila trait-nya ada di scope, kalau tidak ditolak `E0599`.',
+    lesson: 'rust-menengah/generic-trait/trait',
+  },
+  {
+    term: 'Default implementation',
+    category: 'rust-menengah',
+    definition:
+      'Isi method yang ditulis langsung di definisi trait. Setiap tipe mendapatkannya tanpa menulis apa pun dan boleh menimpanya. Default implementation boleh memanggil method lain di trait yang sama, dan menambah method dengan default ke trait yang sudah dipakai tidak merusak implementasi lama, berbeda dengan menambah method tanpa isi.',
+    lesson: 'rust-menengah/generic-trait/trait',
+  },
+  {
+    term: 'Orphan rule',
+    category: 'rust-menengah',
+    aliases: ['E0117', 'coherence'],
+    definition:
+      'Aturan bahwa sebuah trait hanya boleh diimplementasikan untuk sebuah tipe bila trait-nya, tipenya, atau keduanya milik crate-mu. `impl Ringkas for u32` boleh karena `Ringkas` buatanmu, sedangkan `impl fmt::Display for Vec<u32>` ditolak `E0117`. Jalan keluarnya membungkus tipe luar dalam tuple struct milikmu.',
+    lesson: 'rust-menengah/generic-trait/trait',
+  },
+  {
+    term: 'Trait bound',
+    category: 'rust-menengah',
+    aliases: ['T: Ringkas', 'impl Trait', 'where'],
+    definition:
+      'Syarat pada type parameter bahwa tipenya harus mengimplementasikan trait tertentu, ditulis `T: Ringkas`. Bentuk singkatnya `item: &impl Ringkas`. Dengan dua parameter, `impl Ringkas` membolehkan tipe berbeda, sedangkan satu `T` mewajibkan tipe yang sama. Beberapa syarat digabung dengan tanda tambah dan boleh dipindah ke klausa `where`.',
+    lesson: 'rust-menengah/generic-trait/trait-bound',
+  },
+  {
+    term: 'Mengembalikan impl Trait',
+    category: 'rust-menengah',
+    aliases: ['-> impl Trait'],
+    definition:
+      'Tipe hasil `-> impl Ringkas` menyembunyikan nama tipe dari pemanggil, tetapi fungsi tetap harus mengembalikan satu tipe konkret. Cabang `if` yang mengembalikan `Minuman` dan `else` yang mengembalikan `Kue` ditolak `E0308`, dengan saran `Box<dyn Ringkas>`, trait object yang dibahas di Rust Mahir.',
+    lesson: 'rust-menengah/generic-trait/trait-bound',
+  },
+  {
+    term: 'Blanket implementation',
+    category: 'rust-menengah',
+    aliases: ['ToString', 'to_string'],
+    definition:
+      'Implementasi trait untuk setiap tipe yang memenuhi sebuah trait bound. Standard library punya `impl<T: Display> ToString for T`, sehingga setiap tipe yang mengimplementasikan `Display` otomatis punya `to_string`, termasuk `Rupiah` buatanmu.',
+    lesson: 'rust-menengah/generic-trait/trait-bound',
+  },
+  {
+    term: 'derive',
+    category: 'rust-menengah',
+    aliases: ['#[derive(Debug, Clone, PartialEq)]'],
+    definition:
+      'Atribut yang meminta compiler menulis implementasi trait otomatis, seperti `#[derive(Debug, Clone, PartialEq)]`. Implementasi hasil derive memanggil trait yang sama pada setiap field, jadi setiap field harus punya trait itu juga. Field yang belum punya ditolak `E0277`, dan pesannya menunjuk field tersebut.',
+    lesson: 'rust-menengah/generic-trait/trait-standar',
+  },
+  {
+    term: 'PartialEq',
+    category: 'rust-menengah',
+    aliases: ['E0369', '=='],
+    definition:
+      'Trait untuk membandingkan sama atau tidak dengan dua tanda sama dengan. Struct tanpa `PartialEq` yang dibandingkan ditolak `E0369`, dengan saran derive. Hasil derive menganggap dua nilai sama bila semua field-nya sama. `assert_eq!` di test juga membutuhkannya, bersama `Debug`.',
+    lesson: 'rust-menengah/generic-trait/trait-standar',
+  },
+  {
+    term: 'PartialOrd dan Ord',
+    category: 'rust-menengah',
+    aliases: ['sort', 'NaN'],
+    definition:
+      '`PartialOrd` untuk membandingkan lebih kecil dan lebih besar, `Ord` menjamin setiap pasangan selalu punya urutan dan dibutuhkan `sort`. Hasil derive pada struct membandingkan field sesuai urutan di definisi, sehingga menu dengan field nama di depan diurutkan menurut abjad, bukan harga. `f64` hanya punya `PartialOrd` karena NaN, jadi `Vec<f64>` diurutkan dengan `sort_by` dan `total_cmp`.',
+    lesson: 'rust-menengah/generic-trait/trait-standar',
+  },
+  {
+    term: 'Default',
+    category: 'rust-menengah',
+    aliases: ['Default::default', '..Default::default()'],
+    definition:
+      'Trait untuk nilai bawaan sebuah tipe. Hasil derive mengisi setiap field dengan nilai bawaannya, 0 untuk angka, `false` untuk `bool`, dan teks kosong untuk `String`. Bersama struct update syntax, `..Default::default()` mengisi semua field yang tidak ditulis.',
+    lesson: 'rust-menengah/generic-trait/trait-standar',
+  },
+  {
+    term: 'Display',
+    category: 'rust-menengah',
+    aliases: ['fmt::Display', 'Formatter', 'f.pad'],
+    definition:
+      'Trait untuk mencetak dengan kurung kurawal biasa, ditujukan untuk pemakai, sehingga tidak bisa di-derive dan harus ditulis sendiri dengan method `fmt`. Mengimplementasikannya memberi `to_string` gratis. `write!` di dalam `fmt` mengabaikan lebar kolom seperti `{:>12}` tanpa warning, dan `f.pad` menghormatinya.',
+    lesson: 'rust-menengah/generic-trait/trait-standar',
+  },
+  {
+    term: 'Lifetime annotation',
+    category: 'rust-menengah',
+    aliases: ["'a", 'E0106', 'E0621'],
+    definition:
+      "Nama untuk lifetime, seperti `'a`, yang menyatakan hubungan lifetime beberapa reference tanpa mengubah umur siapa pun. Pada `fn lebih_panjang<'a>(a: &'a str, b: &'a str) -> &'a str`, hasilnya sah selama masukan yang lebih pendek umurnya masih hidup. Tanpa annotation, fungsi yang mengembalikan pinjaman dari dua masukan ditolak `E0106`.",
+    lesson: 'rust-menengah/generic-trait/lifetime',
+  },
+  {
+    term: 'Lifetime elision',
+    category: 'rust-menengah',
+    aliases: ['input lifetime', 'output lifetime'],
+    definition:
+      'Tiga aturan yang diprogram ke compiler sehingga lifetime jarang ditulis. Setiap parameter reference mendapat lifetime sendiri. Bila hanya ada satu input lifetime, hasil memakainya. Bila salah satu input adalah `&self`, hasil memakai lifetime `self`. Bila sesudah ketiganya masih ada yang belum jelas, compiler meminta annotation.',
+    lesson: 'rust-menengah/generic-trait/lifetime',
+  },
+  {
+    term: 'Struct dengan reference',
+    category: 'rust-menengah',
+    aliases: ["Baris<'a>", "'_", 'mismatched_lifetime_syntaxes'],
+    definition:
+      "Struct yang menyimpan pinjaman butuh lifetime parameter, seperti `struct Baris<'a> { kode: &'a str }`, dan instance-nya tidak boleh hidup lebih lama dari data yang dipinjamnya. Rust 1.100 memberi warning `mismatched_lifetime_syntaxes` untuk `fn urai(teks: &str) -> Baris`, dan menyarankan `Baris<'_>`. Data yang disimpan lama lebih aman memakai `String`.",
+    lesson: 'rust-menengah/generic-trait/lifetime',
+  },
+  {
+    term: "'static",
+    category: 'rust-menengah',
+    aliases: ["&'static str"],
+    definition:
+      "Lifetime yang berarti reference boleh hidup selama program berjalan. Semua string literal punya lifetime ini, karena teksnya disimpan di dalam program. Rust Book mengingatkan bahwa saran `'static` di pesan error hampir selalu berarti dangling reference atau lifetime yang tidak cocok, yang harus diperbaiki di asalnya.",
+    lesson: 'rust-menengah/generic-trait/lifetime',
+  },
+  {
+    term: 'Test',
+    category: 'rust-menengah',
+    aliases: ['#[test]', 'cargo test'],
+    definition:
+      'Fungsi bertanda `#[test]` yang memeriksa kode lain secara otomatis, dijalankan semua sekaligus dengan `cargo test`. Isinya biasanya menyiapkan data, menjalankan kode yang diuji, lalu memastikan hasilnya. Fungsi tanpa `#[test]` tidak dijalankan, dan laporan tetap berkata ok dengan `running 0 tests`.',
+    lesson: 'rust-menengah/testing/cargo-test-dan-assert',
+  },
+  {
+    term: '#[cfg(test)]',
+    category: 'rust-menengah',
+    aliases: ['mod tests', 'use super::*'],
+    definition:
+      'Atribut yang membuat module `tests` hanya di-compile saat `cargo test`, tidak saat `cargo build`, sehingga program tidak membawa kode test. Module itu membawa isi module induk dengan `use super::*;`, dan tanpanya fungsi yang diuji ditolak `E0425`.',
+    lesson: 'rust-menengah/testing/cargo-test-dan-assert',
+  },
+  {
+    term: 'Assertion',
+    category: 'rust-menengah',
+    aliases: ['assert!', 'assert_eq!', 'assert_ne!', 'left', 'right'],
+    definition:
+      'Pernyataan di dalam test tentang apa yang seharusnya benar. `assert!` memeriksa kondisi, `assert_eq!` dan `assert_ne!` membandingkan dua nilai yang harus punya `PartialEq` dan `Debug`. Saat gagal, `assert_eq!` mencetak left untuk argumen pertama dan right untuk argumen kedua, dan setiap macro menerima pesan sendiri sesudah argumen wajibnya.',
+    lesson: 'rust-menengah/testing/cargo-test-dan-assert',
+  },
+  {
+    term: 'should_panic',
+    category: 'rust-menengah',
+    aliases: ['#[should_panic]', 'expected'],
+    definition:
+      'Atribut yang membuat test lolos hanya bila kodenya panic. Test yang tidak panic gagal dengan test did not panic as expected. Tanpa parameter `expected`, panic karena alasan apa pun ikut meloloskan test, jadi tulis `#[should_panic(expected = "maksimal 20")]` supaya pesan panic-nya juga diperiksa.',
+    lesson: 'rust-menengah/testing/menguji-error-dan-panic',
+  },
+  {
+    term: 'Test yang mengembalikan Result',
+    category: 'rust-menengah',
+    aliases: ['Result<(), String>', 'is_err'],
+    definition:
+      'Test dengan tipe hasil `Result<(), String>` boleh memakai operator tanda tanya, dan saat bertemu `Err` laporannya mencetak `Error:` diikuti isinya. Untuk memastikan sebuah operasi menghasilkan `Err`, jangan pakai tanda tanya, tetapi `assert!(hasil.is_err())`. Test seperti ini tidak boleh diberi `#[should_panic]`.',
+    lesson: 'rust-menengah/testing/menguji-error-dan-panic',
+  },
+  {
+    term: 'Unit test dan integration test',
+    category: 'rust-menengah',
+    aliases: ['folder tests', 'tests/'],
+    definition:
+      'Unit test tinggal di module `#[cfg(test)]` di file yang sama dengan kodenya dan boleh menguji fungsi privat. Integration test tinggal di folder `tests`, setiap file-nya crate tersendiri yang memakai library lewat namanya dan hanya melihat yang publik. File pembantu di folder `tests` ditaruh di subfolder dengan `mod.rs` supaya tidak dianggap file test.',
+    lesson: 'rust-menengah/testing/unit-dan-integration-test',
+  },
+  {
+    term: 'Memilih test yang dijalankan',
+    category: 'rust-menengah',
+    aliases: ['#[ignore]', '--show-output', '--test-threads'],
+    definition:
+      '`cargo test ribuan` hanya menjalankan test yang namanya memuat ribuan, `--lib` dan `--test struk` memilih program test, dan `#[ignore]` melewatkan test sampai diminta dengan `-- --ignored`. Opsi untuk program test ditulis sesudah dua tanda minus, misalnya `-- --show-output` untuk melihat `println!` dari test yang lolos.',
+    lesson: 'rust-menengah/testing/unit-dan-integration-test',
+  },
+  {
+    term: 'Test-first',
+    category: 'rust-menengah',
+    aliases: ['TDD', 'test-driven development', 'merah hijau refactor'],
+    definition:
+      'Cara kerja yang menulis test sebelum kodenya. Rust Book menyebut langkahnya, tulis test yang gagal dan pastikan gagal karena alasan yang diduga, tulis kode secukupnya agar lolos, rapikan sambil menjaga test tetap hijau, lalu ulangi. Rust Book menyebutnya salah satu dari banyak cara menulis program.',
+    lesson: 'rust-menengah/testing/test-first',
+  },
+  {
+    term: 'Regression test',
+    category: 'rust-menengah',
+    aliases: ['refactor'],
+    definition:
+      'Test yang ditulis untuk bug yang pernah terjadi lalu disimpan, supaya bug yang sama tidak kembali diam-diam. Laporan bug dimulai dari test yang mereproduksinya sampai merah, lalu diperbaiki sampai hijau. Refactor, mengubah susunan kode tanpa mengubah perilakunya, aman selama test seperti ini tetap hijau.',
+    lesson: 'rust-menengah/testing/test-first',
+  },
+  {
+    term: 'Closure',
+    category: 'rust-menengah',
+    aliases: ['|x|', 'E0434'],
+    definition:
+      'Fungsi tanpa nama yang ditulis dengan parameter di antara dua garis tegak, seperti `|harga: u32| harga - harga * diskon_persen / 100`. Berbeda dari `fn`, closure bisa memakai variabel dari scope tempat ia dibuat, sedangkan `fn` yang mencobanya ditolak `E0434`. Tipe parameternya boleh tidak ditulis, tetapi dikunci pada pemanggilan pertama.',
+    lesson: 'rust-menengah/closure-iterator/closure',
+  },
+  {
+    term: 'Menangkap nilai',
+    category: 'rust-menengah',
+    aliases: ['capture', 'move'],
+    definition:
+      'Cara closure memakai variabel dari luar. Closure meminjam immutable bila hanya membaca, meminjam mutable bila mengubah, dan mengambil ownership bila memindahkan, sesuai isinya. Kata kunci `move` memaksa cara ketiga, sehingga nilai yang dipakai sesudahnya di luar ditolak `E0382`.',
+    lesson: 'rust-menengah/closure-iterator/closure',
+  },
+  {
+    term: 'FnOnce, FnMut, dan Fn',
+    category: 'rust-menengah',
+    aliases: ['FnOnce', 'FnMut', 'Fn', 'E0507'],
+    definition:
+      'Tiga trait yang dimiliki closure otomatis sesuai apa yang dilakukannya pada nilai tangkapan. `FnOnce` untuk yang mungkin hanya bisa dipanggil sekali, `FnMut` untuk yang mengubah tangkapannya, `Fn` untuk yang hanya membaca. `unwrap_or_else` meminta `FnOnce` dan `sort_by_key` meminta `FnMut`, sehingga closure yang memindahkan nilai ke `sort_by_key` ditolak `E0507`.',
+    lesson: 'rust-menengah/closure-iterator/closure',
+  },
+  {
+    term: 'Iterator',
+    category: 'rust-menengah',
+    aliases: ['next', 'Iterator'],
+    definition:
+      'Nilai yang menghasilkan elemen sebuah urutan satu per satu lewat method `next`, yang mengembalikan `Some` lalu `None` saat habis. Variabel iterator harus `mut` karena `next` mengubah posisinya. `iter` meminjam, `iter_mut` meminjam mutable, dan `into_iter` mengambil ownership koleksinya.',
+    lesson: 'rust-menengah/closure-iterator/iterator',
+  },
+  {
+    term: 'Iterator adapter dan consuming adapter',
+    category: 'rust-menengah',
+    aliases: ['map', 'filter', 'sum', 'collect', 'lazy'],
+    definition:
+      'Iterator adapter seperti `map` dan `filter` menghasilkan iterator baru dan malas, tidak melakukan apa pun sampai dihabiskan, dengan warning iterators are lazy bila dibiarkan. Consuming adapter seperti `sum`, `count`, dan `collect` memanggil `next` sampai habis. `sum` dan `collect` biasanya butuh tipe tujuan yang disebut, kalau tidak ditolak `E0283`.',
+    lesson: 'rust-menengah/closure-iterator/iterator',
+  },
+  {
+    term: 'env::args',
+    category: 'rust-menengah',
+    aliases: ['args', 'args_os', 'argumen command line'],
+    definition:
+      'Fungsi yang menghasilkan iterator atas argumen program, dengan nama program di elemen pertama. `env::args().collect()` mengumpulkannya ke `Vec<String>`, dan `Config::build` yang menerima iteratornya langsung bisa membuang nama program dengan satu `next`. Rust Book mencatat fungsi ini panic bila ada argumen yang bukan Unicode sah, dan menyebut `args_os` untuk keadaan itu.',
+    lesson: 'rust-menengah/closure-iterator/proyek-cli-argumen-dan-file',
+  },
+  {
+    term: 'Exit code',
+    category: 'rust-menengah',
+    aliases: ['process::exit'],
+    definition:
+      'Angka yang dikembalikan program ke terminal saat selesai, 0 untuk berhasil dan bukan nol untuk gagal. `std::process::exit(1)` menghentikan program dengan exit code 1, sehingga program lain yang memanggilnya tahu ia gagal. Program `cari` memakainya sesudah mencetak pesan untuk argumen yang kurang atau file yang tidak bisa dibaca.',
+    lesson: 'rust-menengah/closure-iterator/proyek-cli-argumen-dan-file',
+  },
+  {
+    term: 'Environment variable',
+    category: 'rust-menengah',
+    aliases: ['IGNORE_CASE', 'env::var'],
+    definition:
+      'Pasangan nama dan nilai yang diwariskan terminal ke program. Menulis `IGNORE_CASE=1` di depan perintah memberinya hanya untuk perintah itu. Program membacanya dengan `env::var`, yang mengembalikan `Result`, dan `is_ok` cukup untuk memeriksa ada atau tidaknya, sehingga nilai apa pun menyalakannya.',
+    lesson: 'rust-menengah/closure-iterator/proyek-cli-library-dan-test',
+  },
+  {
+    term: 'stdout dan stderr',
+    category: 'rust-menengah',
+    aliases: ['eprintln!', 'standard output', 'standard error', '>'],
+    definition:
+      'Dua aliran keluaran program. `println!` menulis ke standard output untuk hasil, `eprintln!` menulis ke standard error untuk pesan error. Saat stdout dialihkan ke file dengan `>`, stderr tetap tampil di layar, sehingga pesan error tidak ikut masuk ke file hasil. Cargo sendiri menulis baris Compiling, Finished, dan Running ke stderr.',
+    lesson: 'rust-menengah/closure-iterator/proyek-cli-library-dan-test',
+  },
+  {
+    term: 'Zero-cost abstraction',
+    category: 'rust-menengah',
+    aliases: ['iterator vs for'],
+    definition:
+      'Istilah Rust Book untuk fitur tingkat tinggi yang tidak menambah biaya saat program berjalan, karena di-compile menjadi kode yang kurang lebih sama dengan versi tingkat rendah. Rust Book menyebut iterator salah satunya, dan pengukurannya mendapati pencarian versi `for` dan versi iterator punya kecepatan yang mirip.',
+    lesson: 'rust-menengah/closure-iterator/menulis-ulang-dengan-iterator',
+  },
+  /* Rust Mahir (plans/jalur-rust/, K10). Every claim below is taken from a lesson terms block or a
+     transcript that ran with Rust 1.100.1, and tokio 1.54.1 for the async entries. */
+  {
+    term: 'Smart pointer',
+    category: 'rust-mahir',
+    aliases: ['pointer'],
+    definition:
+      'Struktur data yang bertindak seperti pointer, yaitu nilai berisi alamat memori, tetapi membawa kemampuan tambahan, misalnya memiliki datanya dan membersihkannya sendiri. Reference dengan tanda dan hanya meminjam, sedangkan smart pointer seperti `Box`, `Rc`, dan `RefCell` memiliki datanya. Rust Book menyebut smart pointer biasanya dibuat sebagai struct yang mengimplementasikan trait `Deref` dan `Drop`.',
+    lesson: 'rust-mahir/smart-pointer/box',
+  },
+  {
+    term: 'Box',
+    category: 'rust-mahir',
+    aliases: ['Box<T>', 'Box::new'],
+    definition:
+      'Smart pointer paling sederhana. `Box::new(nilai)` memindahkan nilai ke heap, dan yang tinggal di stack hanya pointer ke sana. Saat Box keluar dari scope, nilai di heap ikut dilepas. Rust Book menyebut Box tidak punya biaya tambahan selain menyimpan datanya di heap, dan dipakai untuk tipe rekursif serta trait object.',
+    lesson: 'rust-mahir/smart-pointer/box',
+  },
+  {
+    term: 'Tipe rekursif',
+    category: 'rust-mahir',
+    aliases: ['indirection', 'E0072'],
+    definition:
+      'Tipe yang salah satu bagiannya bertipe dirinya sendiri, seperti antrean yang berisi satu pelanggan dan antrean sisanya. Compiler tidak bisa menghitung ukurannya dan menolaknya dengan `E0072`, recursive type has infinite size. Sarannya memakai indirection, menyimpan pointer seperti `Box` alih-alih nilainya langsung, karena ukuran pointer selalu sama.',
+    lesson: 'rust-mahir/smart-pointer/box',
+  },
+  {
+    term: 'Deref',
+    category: 'rust-mahir',
+    aliases: ['dereference', 'E0614'],
+    definition:
+      'Trait yang menentukan apa yang terjadi saat tanda bintang dipakai pada sebuah tipe. Ia mewajibkan method `deref` yang mengembalikan reference ke isinya, sehingga smart pointer bisa dipakai seperti reference biasa. Struct buatan sendiri tanpa `Deref` ditolak dengan `E0614`, type cannot be dereferenced.',
+    lesson: 'rust-mahir/smart-pointer/deref-dan-drop',
+  },
+  {
+    term: 'Deref coercion pada smart pointer',
+    category: 'rust-mahir',
+    definition:
+      'Konversi otomatis dari Rust Dasar yang ternyata bekerja untuk setiap tipe yang mengimplementasikan `Deref`, bukan hanya `String`. Reference ke smart pointer diubah menjadi reference ke isinya, khusus pada argumen fungsi dan method. Berkat konversi ini, `&Box<dyn Status>` di state pattern bisa langsung memanggil method milik status di dalamnya.',
+    lesson: 'rust-mahir/smart-pointer/deref-dan-drop',
+  },
+  {
+    term: 'Drop',
+    category: 'rust-mahir',
+    aliases: ['drop', 'E0040'],
+    definition:
+      'Trait dengan method `drop` yang dijalankan otomatis tepat sebelum sebuah nilai dilepas, saat ia keluar dari scope. Dipakai untuk membersihkan sesuatu, seperti menutup koneksi atau menunggu thread di thread pool. Rust tidak mengizinkan method itu dipanggil langsung dan menolaknya dengan `E0040`, explicit use of destructor method.',
+    lesson: 'rust-mahir/smart-pointer/deref-dan-drop',
+  },
+  {
+    term: 'std::mem::drop',
+    category: 'rust-mahir',
+    definition:
+      'Fungsi di prelude yang melepas sebuah nilai sebelum scope-nya berakhir. Ia mengambil alih nilainya, sehingga nilai itu tidak bisa dipakai lagi sesudahnya. Thread pool di praktik akhir memakainya untuk melepas pengirim channel, `drop(self.sender.take())`.',
+    lesson: 'rust-mahir/smart-pointer/deref-dan-drop',
+  },
+  {
+    term: 'Rc',
+    category: 'rust-mahir',
+    aliases: ['Rc<T>', 'Rc::clone', 'reference counting', 'E0594'],
+    definition:
+      'Singkatan dari reference counting, smart pointer yang membiarkan satu nilai di heap dimiliki banyak bagian program. `Rc::clone` menambah satu pemilik tanpa menyalin isinya, dan nilainya baru dilepas saat hitungan pemilik menjadi nol. Isinya tidak bisa diubah, mengubahnya ditolak `E0594`, dan Rust Book menegaskan `Rc` hanya untuk program satu thread.',
+    lesson: 'rust-mahir/smart-pointer/rc',
+  },
+  {
+    term: 'Strong count dan weak count',
+    category: 'rust-mahir',
+    aliases: ['Rc::strong_count', 'Rc::weak_count'],
+    definition:
+      '`Rc::strong_count` menghitung pemilik sebuah `Rc`, dan hitungan inilah yang menentukan kapan nilainya dilepas. `Rc::weak_count` menghitung rujukan `Weak`, yang tidak menahan nilai tetap hidup.',
+    lesson: 'rust-mahir/smart-pointer/reference-cycle-dan-weak',
+  },
+  {
+    term: 'Interior mutability',
+    category: 'rust-mahir',
+    definition:
+      'Pola yang membiarkan isi sebuah nilai diubah walaupun yang dipegang hanya reference immutable. Rust Book menjelaskan bahwa di baliknya ada kode `unsafe` yang disembunyikan di balik API yang aman, sehingga dari luar nilainya tetap terlihat immutable. `RefCell` dan `Mutex` adalah contohnya.',
+    lesson: 'rust-mahir/smart-pointer/refcell',
+  },
+  {
+    term: 'RefCell',
+    category: 'rust-mahir',
+    aliases: ['RefCell<T>', 'borrow', 'borrow_mut'],
+    definition:
+      'Smart pointer yang memeriksa aturan pinjam saat program berjalan, bukan saat compile. `borrow` memberi pinjaman baca dan `borrow_mut` memberi pinjaman ubah. Aturannya sama dengan reference, tetapi pelanggaran berakhir sebagai panic `RefCell already borrowed`, bukan error compile. Seperti `Rc`, ia hanya untuk satu thread.',
+    lesson: 'rust-mahir/smart-pointer/refcell',
+  },
+  {
+    term: 'Mock object',
+    category: 'rust-mahir',
+    aliases: ['E0596'],
+    definition:
+      'Pengganti palsu yang dipakai di test untuk mencatat apa yang terjadi, lalu diperiksa assertion. Rust Book menyebut Rust tidak punya fitur mock object bawaan, tetapi struct biasa bisa melakukannya. Mencatat lewat `&self` ditolak `E0596`, jadi catatannya disimpan di `RefCell` dan diubah dengan `borrow_mut`.',
+    lesson: 'rust-mahir/smart-pointer/refcell',
+  },
+  {
+    term: 'Rc<RefCell<T>>',
+    category: 'rust-mahir',
+    definition:
+      'Gabungan yang sering dipakai. `Rc` membiarkan banyak pemilik dan `RefCell` membiarkan isinya diubah, sehingga hasilnya nilai yang dimiliki bersama dan bisa diubah oleh setiap pemiliknya. Untuk banyak thread, padanannya `Arc<Mutex<T>>`.',
+    lesson: 'rust-mahir/smart-pointer/refcell',
+  },
+  {
+    term: 'Reference cycle',
+    category: 'rust-mahir',
+    definition:
+      'Keadaan saat dua nilai atau lebih saling memiliki lewat `Rc`, membentuk lingkaran. Setiap nilai menahan hitungan pemilik nilai lain, sehingga tidak ada hitungan yang pernah menjadi nol dan memorinya tidak pernah dilepas. Pemutusnya adalah `Weak`.',
+    lesson: 'rust-mahir/smart-pointer/reference-cycle-dan-weak',
+  },
+  {
+    term: 'Memory leak',
+    category: 'rust-mahir',
+    definition:
+      'Memori yang tidak pernah dilepas sampai program selesai. Rust Book menegaskan bahwa mencegah memory leak sepenuhnya bukan salah satu jaminan Rust, sehingga memory leak di Rust tergolong memory safe. Ia tidak merusak data, tetapi memori terus terpakai, misalnya karena reference cycle.',
+    lesson: 'rust-mahir/smart-pointer/reference-cycle-dan-weak',
+  },
+  {
+    term: 'Weak',
+    category: 'rust-mahir',
+    aliases: ['Weak<T>', 'Rc::downgrade', 'upgrade'],
+    definition:
+      'Rujukan ke nilai di dalam `Rc` yang tidak ikut memiliki. Dibuat dengan `Rc::downgrade`, ia menambah hitungan weak, bukan strong. Untuk memakai nilainya, `upgrade` mengembalikan `Option<Rc<T>>`, berisi `None` bila nilainya sudah dilepas, sehingga kedua kemungkinan wajib ditangani.',
+    lesson: 'rust-mahir/smart-pointer/reference-cycle-dan-weak',
+  },
+  {
+    term: 'Thread',
+    category: 'rust-mahir',
+    definition:
+      'Jalur eksekusi di dalam sebuah program. Setiap program punya satu thread utama yang menjalankan `main`, dan bisa membuat thread lain yang berjalan bersamaan dengannya. Sistem operasi yang menentukan kapan setiap thread mendapat giliran, sehingga urutan keluaran dari beberapa thread bisa berbeda setiap kali dijalankan.',
+    lesson: 'rust-mahir/concurrency/thread-dan-join',
+  },
+  {
+    term: 'Concurrency',
+    category: 'rust-mahir',
+    aliases: ['concurrent', 'parallel'],
+    definition:
+      'Bagian-bagian program yang berjalan berdampingan dan bisa saling tumpang tindih waktunya. Rust Book memakai kata concurrent untuk banyak masalah yang juga mencakup parallel, yaitu benar-benar berjalan pada saat yang sama di inti prosesor yang berbeda.',
+    lesson: 'rust-mahir/concurrency/thread-dan-join',
+  },
+  {
+    term: 'thread::spawn',
+    category: 'rust-mahir',
+    aliases: ['thread::sleep'],
+    definition:
+      'Fungsi standard library yang membuat thread baru dan menjalankan closure yang diberikan di thread itu, lalu mengembalikan `JoinHandle`. Thread yang dibuat ikut dihentikan saat `main` selesai, walaupun pekerjaannya belum tuntas. `thread::sleep` menghentikan thread saat ini sejenak, dan dipakai di contoh supaya thread lain mendapat giliran.',
+    lesson: 'rust-mahir/concurrency/thread-dan-join',
+  },
+  {
+    term: 'JoinHandle dan join',
+    category: 'rust-mahir',
+    aliases: ['JoinHandle', 'join'],
+    definition:
+      'Pegangan yang dikembalikan `thread::spawn`. Method `join` membuat thread pemanggil menunggu sampai thread itu selesai, dan mengembalikan `Result` berisi nilai hasil closure, atau `Err` bila thread itu panic. `join` mengambil kepemilikan pegangannya, sehingga pegangan harus dipindah keluar dulu, misalnya dengan `drain(..)` di thread pool.',
+    lesson: 'rust-mahir/concurrency/thread-dan-join',
+  },
+  {
+    term: 'Closure move',
+    category: 'rust-mahir',
+    aliases: ['move', 'E0373'],
+    definition:
+      'Closure dengan kata kunci `move` di depannya, yang mengambil ownership setiap nilai dari luar yang dipakainya. Rust Book menyebutnya paling sering dipakai saat closure dikirim ke thread baru. Tanpa `move`, closure yang meminjam nilai lokal lalu dikirim ke thread ditolak `E0373`, closure may outlive the current function.',
+    lesson: 'rust-mahir/concurrency/move-ke-thread',
+  },
+  {
+    term: 'thread::scope',
+    category: 'rust-mahir',
+    definition:
+      'Fungsi standard library yang membuat scope untuk thread. Semua thread yang dibuat di dalamnya otomatis di-join sebelum fungsi itu selesai, sehingga thread di dalamnya boleh meminjam data milik fungsi pemanggil tanpa `move`.',
+    lesson: 'rust-mahir/concurrency/move-ke-thread',
+  },
+  {
+    term: 'Channel',
+    category: 'rust-mahir',
+    aliases: ['mpsc::channel', 'send', 'recv'],
+    definition:
+      'Saluran untuk mengirim nilai dari satu thread ke thread lain, yang oleh Rust Book diibaratkan aliran air dari hulu ke hilir. Channel punya dua ujung. `tx.send(nilai)` mengirim, dan `rx.recv()` menunggu sampai ada nilai lalu menerimanya. Nilai yang dikirim berpindah kepemilikan ke penerima.',
+    lesson: 'rust-mahir/concurrency/channel',
+  },
+  {
+    term: 'mpsc',
+    category: 'rust-mahir',
+    aliases: ['tx dan rx', 'multiple producer, single consumer'],
+    definition:
+      'Singkatan dari multiple producer, single consumer, nama module `std::sync::mpsc`. Satu channel boleh punya banyak pengirim, dibuat dengan `tx.clone()`, tetapi hanya satu penerima. Karena itu thread pool membagi satu penerima ke banyak worker lewat `Arc<Mutex<...>>`. Nama `tx` dan `rx` lazim dipakai untuk transmitter dan receiver.',
+    lesson: 'rust-mahir/concurrency/channel',
+  },
+  {
+    term: 'Channel tertutup',
+    category: 'rust-mahir',
+    definition:
+      'Channel tertutup bila salah satu ujungnya dilepas. Saat semua pengirim dilepas, `recv` mengembalikan `Err` dan perulangan `for` atas penerima berhenti. Thread pool memakai sifat ini untuk memberi tahu worker supaya berhenti.',
+    lesson: 'rust-mahir/concurrency/channel',
+  },
+  {
+    term: 'Mutex',
+    category: 'rust-mahir',
+    aliases: ['Mutex<T>', 'lock', 'mutual exclusion'],
+    definition:
+      'Singkatan dari mutual exclusion. Rust Book menjelaskan bahwa mutex hanya membiarkan satu thread mengakses datanya pada satu waktu. `lock` menunggu sampai kunci tersedia, lalu mengembalikan `MutexGuard` di dalam `Result`, dan thread lain menunggu sampai kunci itu dilepas.',
+    lesson: 'rust-mahir/concurrency/mutex-dan-arc',
+  },
+  {
+    term: 'MutexGuard',
+    category: 'rust-mahir',
+    definition:
+      'Nilai yang dikembalikan `lock`, yang bertindak seperti mutable reference ke data di dalam `Mutex`. Kunci dilepas otomatis saat guard keluar dari scope, karena `Mutex` tidak punya method unlock. Di `while let`, guard sementara baru dilepas di akhir blok, sehingga kunci tertahan lebih lama dari yang dimaksud.',
+    lesson: 'rust-mahir/concurrency/mutex-dan-arc',
+  },
+  {
+    term: 'Arc',
+    category: 'rust-mahir',
+    aliases: ['Arc<T>', 'Arc::clone', 'atomically reference counted'],
+    definition:
+      'Atomically reference counted, `Rc` yang aman dipakai di banyak thread karena hitungannya diperbarui dengan operasi atomic. Rust Book menjelaskan bahwa tidak semua tipe memakai `Arc` karena keamanan thread punya biaya kecepatan. `Arc<Mutex<T>>` adalah cara lazim berbagi data yang bisa diubah antar thread.',
+    lesson: 'rust-mahir/concurrency/mutex-dan-arc',
+  },
+  {
+    term: 'Poisoned mutex',
+    category: 'rust-mahir',
+    aliases: ['PoisonError', 'poisoned'],
+    definition:
+      'Keadaan `Mutex` sesudah sebuah thread panic selagi memegang kuncinya. Data di dalamnya mungkin setengah diubah, sehingga `lock` berikutnya mengembalikan `Err` berisi `PoisonError`. Itulah sebabnya `lock` selalu diikuti `unwrap` atau penanganan error.',
+    lesson: 'rust-mahir/concurrency/mutex-dan-arc',
+  },
+  {
+    term: 'Marker trait',
+    category: 'rust-mahir',
+    definition:
+      'Trait tanpa method yang hanya menandai sebuah sifat tipe. Compiler membaca tanda itu untuk menentukan apa yang boleh dilakukan dengan tipe tersebut. `Send`, `Sync`, dan `Sized` adalah marker trait.',
+    lesson: 'rust-mahir/concurrency/send-sync-dan-praktik',
+  },
+  {
+    term: 'Send',
+    category: 'rust-mahir',
+    definition:
+      'Marker trait yang menandai bahwa ownership nilai bertipe itu boleh dipindahkan antar thread. Hampir semua tipe `Send`, dengan pengecualian seperti `Rc`, yang hitungannya bisa rusak bila dua thread mengubahnya bersamaan. Mengirim `Rc` ke thread lain ditolak `E0277`, cannot be sent between threads safely.',
+    lesson: 'rust-mahir/concurrency/send-sync-dan-praktik',
+  },
+  {
+    term: 'Sync',
+    category: 'rust-mahir',
+    definition:
+      'Marker trait yang menandai bahwa tipe itu aman dirujuk dari banyak thread. Rust Book merumuskannya, `T` adalah `Sync` bila `&T` adalah `Send`. `RefCell` tidak `Sync`, dan membaginya antar thread ditolak `E0277`, cannot be shared between threads safely. Tipe yang seluruh bagiannya `Send` atau `Sync` otomatis ikut begitu.',
+    lesson: 'rust-mahir/concurrency/send-sync-dan-praktik',
+  },
+  {
+    term: 'Future',
+    category: 'rust-mahir',
+    definition:
+      'Nilai yang mewakili hasil yang mungkin belum siap, misalnya minuman yang sedang dibuat. Di Rust, future adalah tipe yang mengimplementasikan trait `Future`. Rust Book menegaskan bahwa future di Rust malas, tidak melakukan apa pun sampai diminta dengan `await`, dan compiler memberi warning bila future dibuat tetapi tidak pernah di-await.',
+    lesson: 'rust-mahir/async/future-dan-async',
+  },
+  {
+    term: 'async fn',
+    category: 'rust-mahir',
+    aliases: ['async', 'E0752'],
+    definition:
+      'Fungsi yang ditandai `async`. Memanggilnya tidak langsung menjalankan isinya, melainkan mengembalikan future yang menjalankan isi itu saat di-await. `main` tidak boleh `async` tanpa runtime dan ditolak `E0752`, sehingga dipakai atribut seperti `#[tokio::main]`.',
+    lesson: 'rust-mahir/async/future-dan-async',
+  },
+  {
+    term: 'await',
+    category: 'rust-mahir',
+    definition:
+      'Ditulis sesudah sebuah future, seperti `buat_kopi().await`, untuk menunggu hasilnya. Rust Book menjelaskan bahwa setiap `await` adalah titik tempat kendali diserahkan kembali ke runtime, sehingga runtime bisa mengerjakan hal lain selagi menunggu.',
+    lesson: 'rust-mahir/async/future-dan-async',
+  },
+  {
+    term: 'Runtime async',
+    category: 'rust-mahir',
+    aliases: ['runtime', 'tokio', '#[tokio::main]'],
+    definition:
+      'Crate yang mengatur kapan setiap future dijalankan. Standard library mendefinisikan trait `Future` tetapi tidak menyediakan runtime, jadi dibutuhkan crate seperti tokio, yang menurut Rust Book paling banyak dipakai saat ini. Jalur ini memakai tokio 1.54.1 dengan fitur `rt`, `macros`, `time`, dan `sync`.',
+    lesson: 'rust-mahir/async/future-dan-async',
+  },
+  {
+    term: 'current_thread',
+    category: 'rust-mahir',
+    aliases: ['flavor = "current_thread"', 'rt-multi-thread'],
+    definition:
+      'Jenis runtime tokio yang menjalankan semua future di satu thread, thread `main`, sehingga urutan kerjanya bisa ditebak. `#[tokio::main]` tanpa pilihan memakai runtime banyak thread, yang ditolak bila fitur `rt-multi-thread` tidak dipasang, jadi jalur ini menulis `#[tokio::main(flavor = "current_thread")]`.',
+    lesson: 'rust-mahir/async/future-dan-async',
+  },
+  {
+    term: 'Task',
+    category: 'rust-mahir',
+    aliases: ['tokio::spawn'],
+    definition:
+      'Future yang diserahkan ke runtime dengan `tokio::spawn` untuk dijalankan sendiri di latar belakang. Berbeda dari future biasa yang malas, task mulai berjalan tanpa harus di-await. `tokio::spawn` mengembalikan `JoinHandle` yang juga sebuah future, sehingga ditunggu dengan `await`, dan task ikut dihentikan saat `main` selesai.',
+    lesson: 'rust-mahir/async/task-dan-sleep',
+  },
+  {
+    term: 'tokio::time::sleep',
+    category: 'rust-mahir',
+    definition:
+      'Future yang selesai sesudah waktu tertentu. Selama menunggu, task yang memanggilnya menyerahkan giliran, sehingga task lain bisa berjalan di thread yang sama. Di kode async, menunggu selalu ditulis `tokio::time::sleep(...).await`, bukan `std::thread::sleep`.',
+    lesson: 'rust-mahir/async/task-dan-sleep',
+  },
+  {
+    term: 'Blocking',
+    category: 'rust-mahir',
+    definition:
+      'Kode yang membuat thread berhenti tanpa menyerahkan giliran, seperti `std::thread::sleep` atau perhitungan panjang. Di runtime satu thread, kode blocking menghentikan semua task, bukan hanya task yang menjalankannya, dan compiler tidak bisa menangkapnya.',
+    lesson: 'rust-mahir/async/task-dan-sleep',
+  },
+  {
+    term: 'tokio::join!',
+    category: 'rust-mahir',
+    aliases: ['join!'],
+    definition:
+      'Macro yang menjalankan beberapa future bersamaan di task yang sama, menunggu sampai semuanya selesai, lalu mengembalikan hasilnya sebagai tuple sesuai urutan ditulis. Latte 100 milidetik dan americano 50 milidetik selesai dalam sekitar 100 milidetik, bukan 150 seperti dua `await` berurutan.',
+    lesson: 'rust-mahir/async/banyak-future',
+  },
+  {
+    term: 'tokio::select!',
+    category: 'rust-mahir',
+    aliases: ['select!'],
+    definition:
+      'Macro yang menjalankan beberapa future bersamaan dan berhenti begitu salah satunya selesai, lalu menjalankan cabang milik future itu. Future yang kalah dibatalkan, dan Rust Book menyebut pola ini perlombaan.',
+    lesson: 'rust-mahir/async/banyak-future',
+  },
+  {
+    term: 'tokio::time::timeout',
+    category: 'rust-mahir',
+    aliases: ['timeout', 'Elapsed'],
+    definition:
+      'Fungsi yang memberi batas waktu pada sebuah future. Hasilnya `Ok` berisi hasil future bila selesai tepat waktu, atau `Err(Elapsed(()))` bila waktunya habis lebih dulu, dan future itu tidak ditunggu lagi.',
+    lesson: 'rust-mahir/async/banyak-future',
+  },
+  {
+    term: 'Pembatalan',
+    category: 'rust-mahir',
+    aliases: ['cancellation'],
+    definition:
+      'Future yang tidak di-await lagi berhenti di titik `await` terakhirnya dan dilepas, tanpa menjalankan sisa kodenya. Inilah yang terjadi pada future yang kalah di `select!` dan yang kehabisan waktu di `timeout`.',
+    lesson: 'rust-mahir/async/banyak-future',
+  },
+  {
+    term: 'Channel async',
+    category: 'rust-mahir',
+    aliases: ['tokio::sync::mpsc'],
+    definition:
+      'Channel milik tokio dengan banyak pengirim dan satu penerima, seperti versi standard library, tetapi `send` dan `recv` di-await. `mpsc::channel(10)` membuat channel berkapasitas 10 pesan, dan `while let Some(pesan) = rx.recv().await` berhenti saat semua pengirim dilepas dan `recv` memberi `None`.',
+    lesson: 'rust-mahir/async/channel-async',
+  },
+  {
+    term: 'Backpressure',
+    category: 'rust-mahir',
+    aliases: ['bounded channel', 'kapasitas channel'],
+    definition:
+      'Istilah dokumentasi tokio untuk tekanan balik dari penerima ke pengirim. Saat antrean channel berkapasitas sudah penuh, `send` menunggu sampai penerima mengambil pesan, sehingga pengirim terpaksa melambat dan antrean tidak tumbuh tanpa batas.',
+    lesson: 'rust-mahir/async/channel-async',
+  },
+  {
+    term: 'Stream',
+    category: 'rust-mahir',
+    definition:
+      'Rust Book menyebut stream sebagai future yang berurutan, dan membandingkan penerima channel async dengan iterator yang asynchronous. Trait `Stream` ada di crate tambahan seperti tokio-stream, yang tidak dipasang di jalur ini, jadi penerima channel async dipakai sebagai gantinya.',
+    lesson: 'rust-mahir/async/channel-async',
+  },
+  {
+    term: 'I/O-bound dan CPU-bound',
+    category: 'rust-mahir',
+    aliases: ['I/O-bound', 'CPU-bound'],
+    definition:
+      'Pekerjaan I/O-bound sebagian besar waktunya menunggu, misalnya jaringan, file, atau pesan dari banyak sumber, dan Rust Book menyebut async pilihan yang lebih baik untuknya. Pekerjaan CPU-bound sebagian besar waktunya menghitung, dan untuknya thread pilihan yang lebih baik.',
+    lesson: 'rust-mahir/async/async-atau-thread',
+  },
+  {
+    term: 'spawn_blocking',
+    category: 'rust-mahir',
+    definition:
+      'Fungsi tokio yang menjalankan closure biasa di thread khusus untuk pekerjaan yang memblokir. Perhitungan panjang di dalam future tanpa menyerahkan giliran menghalangi runtime menjalankan future lain, seperti detak layar kasir yang membeku. Hasilnya `JoinHandle` yang di-await.',
+    lesson: 'rust-mahir/async/async-atau-thread',
+  },
+  {
+    term: 'Executor',
+    category: 'rust-mahir',
+    definition:
+      'Bagian runtime yang menjalankan future dan memindahkan giliran di antara mereka. Kode yang tidak pernah menyerahkan giliran membuat executor tidak bisa menjalankan apa pun selain kode itu.',
+    lesson: 'rust-mahir/async/async-atau-thread',
+  },
+  {
+    term: 'Trait object',
+    category: 'rust-mahir',
+    aliases: ['dyn', 'Box<dyn Trait>', '&dyn Trait', 'E0782'],
+    definition:
+      'Nilai yang hanya diketahui sebagai sesuatu yang mengimplementasikan sebuah trait, ditulis dengan pointer lalu `dyn`, seperti `Box<dyn Ringkas>` atau `&dyn Ringkas`. `Vec<Box<dyn Ringkas>>` bisa berisi minuman, kue, dan voucher sekaligus. Di edition 2024, nama trait di posisi tipe tanpa `dyn` ditolak `E0782`, expected a type, found a trait.',
+    lesson: 'rust-mahir/trait-object-pattern/trait-object',
+  },
+  {
+    term: 'Static dispatch dan dynamic dispatch',
+    category: 'rust-mahir',
+    aliases: ['static dispatch', 'dynamic dispatch', 'vtable'],
+    definition:
+      'Static dispatch memastikan method yang dipanggil saat compile, seperti pada generic. Dynamic dispatch baru memastikannya saat berjalan, dengan mencari method di tabel milik trait object. Rust Book menyebut dynamic dispatch punya biaya kecil saat berjalan, dan menyarankan generic bila koleksi selalu berisi satu tipe.',
+    lesson: 'rust-mahir/trait-object-pattern/trait-object',
+  },
+  {
+    term: 'Dyn compatible',
+    category: 'rust-mahir',
+    aliases: ['E0038', 'where Self: Sized'],
+    definition:
+      'Sifat trait yang boleh dipakai sebagai trait object, dengan aturan lengkap di Rust Reference. Trait dengan method yang mengembalikan `Self` ditolak `E0038`, the trait is not dyn compatible, karena ukuran `Self` tidak diketahui lewat trait object. Menambahkan `where Self: Sized` pada method itu membuatnya tidak bisa dipanggil lewat trait object, dan trait kembali dyn compatible.',
+    lesson: 'rust-mahir/trait-object-pattern/trait-object',
+  },
+  {
+    term: 'State pattern',
+    category: 'rust-mahir',
+    aliases: ['state object', 'self: Box<Self>'],
+    definition:
+      'Cara menyusun kode di mana sebuah nilai menyimpan status di dalamnya, dan setiap status mengatur perilaku serta perpindahannya sendiri. Di Rust, status disimpan sebagai `Option<Box<dyn Status>>`, dan method status memakai `self: Box<Self>` supaya status lama habis dipakai. Rust Book juga menulisnya ulang dengan setiap status sebagai tipe sendiri, sehingga kesalahan alur ditolak `E0599` saat compile.',
+    lesson: 'rust-mahir/trait-object-pattern/state-pattern',
+  },
+  {
+    term: 'Option::take dan as_ref',
+    category: 'rust-mahir',
+    aliases: ['take', 'as_ref', 'E0507'],
+    definition:
+      '`take` mengambil isi `Some` keluar dari sebuah `Option` dan meninggalkan `None`, dipakai saat isi field perlu dipindah keluar dari struct yang hanya dipinjam. Tanpa itu, memindahkannya ditolak `E0507`, cannot move out of a mutable reference. `as_ref` mengubah `&Option<T>` menjadi `Option<&T>` untuk meminjam isinya.',
+    lesson: 'rust-mahir/trait-object-pattern/state-pattern',
+  },
+  {
+    term: 'Pattern',
+    category: 'rust-mahir',
+    aliases: ['destructuring'],
+    definition:
+      'Bentuk yang dicocokkan dengan nilai, seperti `Some(harga)` atau `(nama, harga)`, dan bagian yang cocok diberi nama. Pattern muncul di arm `match`, `let`, `if let`, `while let`, `for`, serta parameter fungsi dan closure. Membongkar tuple atau struct dengan pattern disebut destructuring, dan jumlah elemen yang tidak cocok ditolak `E0308`.',
+    lesson: 'rust-mahir/trait-object-pattern/pattern-di-semua-tempat',
+  },
+  {
+    term: 'Let chain',
+    category: 'rust-mahir',
+    definition:
+      'Beberapa kondisi dalam satu `if` yang dirangkai dengan `&&`, dan satu atau lebih berupa `let` dengan pattern, seperti `if let Ok(poin) = poin && poin > 300`. Rust Book menulis bahwa keduanya tidak bisa digabung, tetapi Rust Reference mencatat let chain didukung mulai edition 2024, dan compiler jalur ini menerimanya.',
+    lesson: 'rust-mahir/trait-object-pattern/pattern-di-semua-tempat',
+  },
+  {
+    term: 'Refutable dan irrefutable',
+    category: 'rust-mahir',
+    aliases: ['refutable', 'irrefutable', 'E0005'],
+    definition:
+      'Pattern irrefutable selalu cocok, seperti sebuah nama. Pattern refutable bisa gagal, seperti `Some(x)`. `let`, `for`, dan parameter fungsi hanya menerima irrefutable, kalau tidak ditolak `E0005` yang menyebut pattern `None` tidak tercakup. `if let`, `while let`, dan `let else` dengan pattern irrefutable hanya diberi warning.',
+    lesson: 'rust-mahir/trait-object-pattern/refutability',
+  },
+  {
+    term: 'Match guard',
+    category: 'rust-mahir',
+    definition:
+      'Syarat `if` tambahan sesudah pattern di arm `match`, seperti `Some(jumlah) if jumlah >= poin_tukar`. Syaratnya berlaku untuk seluruh pilihan garis tegak, `4 | 5 | 6 if member`. Compiler tidak menghitung arm ber-guard untuk kelengkapan, jadi `match` tanpa arm sisa ditolak `E0004`.',
+    lesson: 'rust-mahir/trait-object-pattern/sintaks-pattern-lanjutan',
+  },
+  {
+    term: 'Pengikatan @',
+    category: 'rust-mahir',
+    aliases: ['@ binding', 'at'],
+    definition:
+      'Operator at yang menguji nilai dengan pattern sekaligus menyimpannya, ditulis `nama @ pattern`. `jumlah @ 1..=3` menguji apakah nilainya antara 1 dan 3, dan bila ya menyimpannya di `jumlah` supaya bisa dipakai di arm itu.',
+    lesson: 'rust-mahir/trait-object-pattern/sintaks-pattern-lanjutan',
+  },
+  {
+    term: 'Mengabaikan nilai di pattern',
+    category: 'rust-mahir',
+    aliases: ['_', '..', '_nama'],
+    definition:
+      '`_` mengabaikan satu posisi tanpa mengikat, `..` mengabaikan semua sisanya dan hanya boleh sekali dalam satu pattern tuple. Nama berawalan garis bawah seperti `_isi` tetap mengikat dan memindahkan nilai, hanya warning unused variable yang dibungkam, sehingga `Some(_isi)` atas `String` bisa memicu `E0382`.',
+    lesson: 'rust-mahir/trait-object-pattern/sintaks-pattern-lanjutan',
+  },
+  {
+    term: 'Shadowing di pattern',
+    category: 'rust-mahir',
+    definition:
+      'Nama di dalam pattern selalu membuat variabel baru, tidak pernah membandingkan dengan variabel di luar. `Some(meja_vip)` cocok dengan meja berapa pun dan menutupi `meja_vip` di luar, dan warning unreachable pattern serta unused variable menunjuk bug itu. Perbandingan ditulis dengan match guard, `Some(nomor) if nomor == meja_vip`.',
+    lesson: 'rust-mahir/trait-object-pattern/sintaks-pattern-lanjutan',
+  },
+  {
+    term: 'Unsafe Rust',
+    category: 'rust-mahir',
+    aliases: ['unsafe', 'E0133', 'unsafe fn'],
+    definition:
+      'Bagian Rust yang membuka lima kemampuan yang tidak diperiksa compiler, ditulis di blok `unsafe`. Membaca raw pointer, memanggil fungsi unsafe, mengubah `static mut`, mengimplementasikan trait unsafe, dan mengakses field union. Rust Book menegaskan unsafe tidak mematikan borrow checker. Kemampuan itu di luar blok `unsafe` ditolak `E0133`.',
+    lesson: 'rust-mahir/fitur-lanjutan/unsafe-rust',
+  },
+  {
+    term: 'Raw pointer',
+    category: 'rust-mahir',
+    aliases: ['*const T', '*mut T', '&raw const', '&raw mut'],
+    definition:
+      'Pointer mentah bertipe `*const T` atau `*mut T`, dibuat dengan `&raw const` dan `&raw mut`. Berbeda dari reference, raw pointer boleh melanggar aturan pinjam, tidak dijamin valid, dan boleh null. Membuatnya aman di kode biasa, tetapi membaca isinya hanya boleh di blok `unsafe`.',
+    lesson: 'rust-mahir/fitur-lanjutan/unsafe-rust',
+  },
+  {
+    term: 'Undefined behavior',
+    category: 'rust-mahir',
+    aliases: ['Miri'],
+    definition:
+      'Keadaan saat program melanggar aturan bahasa sehingga hasilnya tidak bisa ditebak, bisa tampak benar, bisa berhenti mendadak. Di Rust yang aman hal ini tidak bisa terjadi. Rust Book memperkenalkan Miri untuk mendeteksinya, tetapi Miri butuh toolchain nightly dan tidak dijalankan di jalur ini.',
+    lesson: 'rust-mahir/fitur-lanjutan/unsafe-rust',
+  },
+  {
+    term: 'Abstraksi aman',
+    category: 'rust-mahir',
+    aliases: ['split_at_mut', 'SAFETY'],
+    definition:
+      'Fungsi biasa yang memakai kode unsafe dengan benar di dalamnya, sehingga pemanggilnya tidak perlu menulis `unsafe`. `bagi_dua` yang meniru `split_at_mut` dijaga `assert!` dan diberi komentar berawalan SAFETY yang menjelaskan kenapa aturannya terpenuhi. Rust Book menyebut sebagian standard library dibangun dengan cara ini.',
+    lesson: 'rust-mahir/fitur-lanjutan/unsafe-rust',
+  },
+  {
+    term: 'FFI',
+    category: 'rust-mahir',
+    aliases: ['extern "C"', 'Foreign Function Interface', 'ABI'],
+    definition:
+      'Foreign Function Interface, cara memanggil fungsi dari bahasa lain. Fungsi C dideklarasikan di blok `unsafe extern "C"`, dan memanggilnya butuh `unsafe` kecuali ditandai `safe`. Rust Book menegaskan `safe` hanyalah janji programmer, bukan jaminan.',
+    lesson: 'rust-mahir/fitur-lanjutan/unsafe-rust',
+  },
+  {
+    term: 'static dan static mut',
+    category: 'rust-mahir',
+    aliases: ['static', 'static mut', 'static_mut_refs'],
+    definition:
+      'Variabel global yang hidup sepanjang program dengan satu alamat tetap. Membaca `static` aman, sedangkan mengakses `static mut` butuh `unsafe`. Membuat reference ke `static mut`, termasuk diam-diam lewat `println!`, ditolak lint `static_mut_refs` di edition 2024, sehingga nilainya dibaca lewat `*(&raw const NAMA)`.',
+    lesson: 'rust-mahir/fitur-lanjutan/unsafe-rust',
+  },
+  {
+    term: 'Associated type',
+    category: 'rust-mahir',
+    aliases: ['type Item', 'Self::Item'],
+    definition:
+      'Tipe pengganti yang dideklarasikan di trait dengan `type Nama;` lalu ditentukan setiap implementasi, seperti `type Item = String;` saat mengimplementasikan `Iterator`. Rust Book menjelaskan bedanya dengan generic, trait hanya bisa diimplementasikan sekali per tipe, jadi tipenya tidak perlu disebut di setiap pemanggilan.',
+    lesson: 'rust-mahir/fitur-lanjutan/trait-lanjutan',
+  },
+  {
+    term: 'Operator overloading',
+    category: 'rust-mahir',
+    aliases: ['Add', 'std::ops', 'Rhs', 'E0369'],
+    definition:
+      'Memberi arti operator untuk tipe sendiri dengan mengimplementasikan trait dari `std::ops`. Tanda tambah pada `Rupiah` tanpa `Add` ditolak `E0369`, cannot add. Definisi `trait Add<Rhs = Self>` memakai parameter generic bawaan, sehingga `impl Add<Persen> for Rupiah` bisa menambahkan pajak.',
+    lesson: 'rust-mahir/fitur-lanjutan/trait-lanjutan',
+  },
+  {
+    term: 'Fully qualified syntax',
+    category: 'rust-mahir',
+    aliases: ['E0790', '<Tipe as Trait>::fungsi'],
+    definition:
+      'Cara memanggil yang menyebut tipe dan trait sekaligus, `<Pesanan as Struk>::nama_format()`. Dibutuhkan untuk fungsi tanpa `self` yang namanya ada di beberapa trait, karena memanggilnya lewat nama trait saja ditolak `E0790`.',
+    lesson: 'rust-mahir/fitur-lanjutan/trait-lanjutan',
+  },
+  {
+    term: 'Supertrait',
+    category: 'rust-mahir',
+    definition:
+      'Trait yang wajib dimiliki sebuah tipe sebelum tipe itu boleh mengimplementasikan trait lain, ditulis `trait CetakBingkai: Display`. Method trait itu boleh memakai kemampuan supertrait-nya, seperti `to_string`. Tipe tanpa supertrait-nya ditolak `E0277`.',
+    lesson: 'rust-mahir/fitur-lanjutan/trait-lanjutan',
+  },
+  {
+    term: 'Newtype',
+    category: 'rust-mahir',
+    aliases: ['newtype pattern', 'E0117', 'orphan rule'],
+    definition:
+      'Tuple struct dengan satu field yang menjadikan tipe lain tipe baru, seperti `struct DaftarPesanan(Vec<String>)`. Dipakai untuk melewati orphan rule, karena `Display` untuk `Vec<String>` ditolak `E0117`, dan untuk mencegah nilai tertukar, seperti `Gram` dan `Mililiter`. Rust Book menyebut tidak ada biaya saat berjalan.',
+    lesson: 'rust-mahir/fitur-lanjutan/trait-lanjutan',
+  },
+  {
+    term: 'Type alias',
+    category: 'rust-mahir',
+    aliases: ['type'],
+    definition:
+      "Nama lain untuk tipe yang sudah ada, ditulis `type Tugas = Box<dyn Fn() -> String + Send + 'static>;`. Kegunaan utamanya mengurangi pengulangan, termasuk alias generic seperti `Hasil<T>`. Alias bukan tipe baru, jadi `type Gram = u32;` tidak mencegah gram tertukar dengan mililiter.",
+    lesson: 'rust-mahir/fitur-lanjutan/tipe-lanjutan',
+  },
+  {
+    term: 'Tipe never',
+    category: 'rust-mahir',
+    aliases: ['!', 'diverging function'],
+    definition:
+      'Tipe khusus bernama `!` yang tidak punya nilai, tipe hasil fungsi yang tidak pernah kembali, yang disebut diverging function. `continue`, `panic!`, dan `loop` tanpa `break` bertipe `!`, dan karena ekspresi bertipe `!` bisa dianggap bertipe apa pun, arm `Err(_) => continue` diterima di samping arm yang menghasilkan angka.',
+    lesson: 'rust-mahir/fitur-lanjutan/tipe-lanjutan',
+  },
+  {
+    term: 'Dynamically sized type',
+    category: 'rust-mahir',
+    aliases: ['DST', 'Sized', '?Sized', 'str'],
+    definition:
+      'Tipe yang ukurannya baru diketahui saat berjalan, seperti `str` dan `dyn Trait`, sehingga harus selalu di balik pointer. `&str` berisi alamat dan panjang, 16 byte di mesin 64-bit. Parameter generic diam-diam dibatasi `Sized`, dan `?Sized` melonggarkannya dengan nilai diterima sebagai `&T`.',
+    lesson: 'rust-mahir/fitur-lanjutan/tipe-lanjutan',
+  },
+  {
+    term: 'Pointer fungsi',
+    category: 'rust-mahir',
+    aliases: ['fn', 'fn(u32) -> u32'],
+    definition:
+      'Nilai bertipe `fn` dengan huruf kecil yang menunjuk ke sebuah fungsi, sehingga fungsi bernama bisa dikirim sebagai argumen. `fn` adalah tipe, sedangkan `Fn` adalah trait milik closure, dan pointer fungsi mengimplementasikan `Fn`, `FnMut`, dan `FnOnce`. Closure yang menangkap variabel tidak bisa menjadi `fn` dan ditolak `E0308`.',
+    lesson: 'rust-mahir/fitur-lanjutan/fungsi-dan-closure-lanjutan',
+  },
+  {
+    term: 'Opaque type',
+    category: 'rust-mahir',
+    aliases: ['impl Fn', 'Box<dyn Fn>'],
+    definition:
+      'Tipe yang dibuat compiler di balik `impl Trait`, yang isinya tidak bisa dilihat atau ditulis. Setiap `impl Trait` menghasilkan opaque type yang unik, sehingga dua fungsi yang sama-sama mengembalikan `impl Fn(u32) -> u32` tidak bisa disatukan di satu `Vec` dan ditolak `E0308`. Jalan keluarnya `Box<dyn Fn(u32) -> u32>`.',
+    lesson: 'rust-mahir/fitur-lanjutan/fungsi-dan-closure-lanjutan',
+  },
+  {
+    term: 'Macro deklaratif',
+    category: 'rust-mahir',
+    aliases: ['macro_rules!', 'ekspansi', 'macro by example'],
+    definition:
+      'Macro yang ditulis dengan `macro_rules!`, berisi arm seperti `match`, pola di kiri dan kode pengganti di kanan, dengan variabel bertanda dolar seperti `$nama:expr`. Macro diekspansi menjadi kode biasa saat compile, harus didefinisikan sebelum dipakai, dan butuh `#[macro_export]` untuk dipakai crate lain.',
+    lesson: 'rust-mahir/fitur-lanjutan/macro-deklaratif',
+  },
+  {
+    term: 'Pengulangan di macro',
+    category: 'rust-mahir',
+    aliases: ['$(...),*', '$(,)?'],
+    definition:
+      '`$( ... ),*` di pola menangkap kelompok yang berulang dengan pemisah koma, dan `$( ... )*` di kode pengganti mengulang hasilnya. Koma di akhir daftar ditolak unexpected end of macro invocation sampai pola diberi `$(,)?`, dan pemisah lain seperti titik koma ditolak no rules expected.',
+    lesson: 'rust-mahir/fitur-lanjutan/macro-deklaratif',
+  },
+  {
+    term: 'Procedural macro',
+    category: 'rust-mahir',
+    aliases: ['derive', 'attribute macro'],
+    definition:
+      'Macro yang bekerja seperti fungsi, menerima potongan kode dan menghasilkan kode baru. Jenisnya tiga, `#[derive]` buatan sendiri, macro berbentuk atribut seperti `#[tokio::main]`, dan macro berbentuk pemanggilan fungsi. Rust Book menyebut definisinya harus di crate tersendiri, dan jalur ini hanya menggambarkannya.',
+    lesson: 'rust-mahir/fitur-lanjutan/macro-deklaratif',
+  },
+  {
+    term: 'Profile',
+    category: 'rust-mahir',
+    aliases: ['opt-level', 'profile.dev', 'profile.release'],
+    definition:
+      'Kumpulan pengaturan compile milik Cargo. `cargo build` memakai profile `dev`, `cargo build --release` memakai `release`. `opt-level` mengatur optimisasi dari 0 sampai 3, bawaannya 0 untuk dev dan 3 untuk release. Menulis `opt-level = 1` di `[profile.dev]` mengubah keterangan baris Finished menjadi optimized, dan profile test ikut mewarisinya.',
+    lesson: 'rust-mahir/cargo-praktik/profile-dan-dokumentasi',
+  },
+  {
+    term: 'Documentation comment',
+    category: 'rust-mahir',
+    aliases: ['///', '//!', 'cargo doc'],
+    definition:
+      'Komentar `///` yang menjelaskan item di bawahnya, atau `//!` yang menjelaskan item tempat komentar itu berada, biasanya seluruh crate. Isinya Markdown dengan bagian seperti Examples, Panics, Errors, dan Safety, dan `cargo doc` mengubahnya menjadi HTML di `target/doc`.',
+    lesson: 'rust-mahir/cargo-praktik/profile-dan-dokumentasi',
+  },
+  {
+    term: 'Doc test',
+    category: 'rust-mahir',
+    aliases: ['cargo test --doc', 'Doc-tests'],
+    definition:
+      'Contoh kode di documentation comment yang dijalankan sebagai test oleh `cargo test`, satu test untuk setiap blok kode, bernama seperti `src/lib.rs - kembalian (line 9)`. Contoh yang tertinggal dari perubahan fungsinya gagal dengan assertion yang menyebut nilai kiri dan kanan. Doc test ditulis dari sudut pandang pemakai, jadi memanggil fungsi lengkap dengan nama crate.',
+    lesson: 'rust-mahir/cargo-praktik/profile-dan-dokumentasi',
+  },
+  {
+    term: 'cargo publish',
+    category: 'rust-mahir',
+    aliases: ['crates.io', 'cargo yank', 'cargo login'],
+    definition:
+      'Perintah untuk menerbitkan crate ke crates.io, sesudah akun dibuat dan API token disimpan dengan `cargo login`. Rust Book menegaskan penerbitan permanen, versi yang terbit tidak bisa ditimpa dan hanya bisa ditandai `cargo yank`. Token adalah rahasia yang tidak boleh ikut di-commit. Jalur ini tidak menjalankannya.',
+    lesson: 'rust-mahir/cargo-praktik/profile-dan-dokumentasi',
+  },
+  {
+    term: 'Workspace',
+    category: 'rust-mahir',
+    aliases: ['members', '[workspace]', 'cargo run -p'],
+    definition:
+      'Sekumpulan package yang berbagi satu `Cargo.lock` dan satu folder `target`. `Cargo.toml` puncaknya berisi bagian `[workspace]` tanpa `[package]`, dan `cargo new` di dalamnya otomatis menambah `members`. Pilihan `-p` memilih package, seperti `cargo run -p kasir`.',
+    lesson: 'rust-mahir/cargo-praktik/workspace',
+  },
+  {
+    term: 'Path dependency',
+    category: 'rust-mahir',
+    aliases: ['E0432'],
+    definition:
+      'Dependency yang menunjuk ke package di folder lokal, ditulis `hitung = { path = "../hitung" }`. Anggota workspace tidak otomatis saling bergantung, jadi package yang memakai package lain tanpa path dependency ditolak `E0432`, use of unresolved module or unlinked crate.',
+    lesson: 'rust-mahir/cargo-praktik/workspace',
+  },
+  {
+    term: 'HTTP',
+    category: 'rust-mahir',
+    aliases: ['TCP', 'request line', 'status line', 'Content-Length'],
+    definition:
+      'Protokol permintaan dan balasan web yang berjalan di atas TCP. Baris pertama permintaan, request line, berisi method, alamat, dan versi seperti `GET / HTTP/1.1`. Balasan berisi baris status seperti `HTTP/1.1 200 OK`, header `Content-Length` dalam byte, baris kosong, lalu isi, dan setiap barisnya diakhiri `\\r\\n`.',
+    lesson: 'rust-mahir/cargo-praktik/praktik-server-satu-thread',
+  },
+  {
+    term: 'TcpListener',
+    category: 'rust-mahir',
+    aliases: ['bind', 'incoming', 'local_addr'],
+    definition:
+      'Tipe standard library yang mendengarkan koneksi TCP di sebuah alamat, seperti `TcpListener::bind("127.0.0.1:7878")`. `incoming` menghasilkan setiap percobaan koneksi sebagai `Result`, dan alamat `127.0.0.1:0` meminta port kosong yang bisa dibaca dengan `local_addr`. Port yang sudah dipakai membuat `bind` gagal dengan Address already in use.',
+    lesson: 'rust-mahir/cargo-praktik/praktik-server-satu-thread',
+  },
+  {
+    term: 'Contoh Cargo',
+    category: 'rust-mahir',
+    aliases: ['examples', 'cargo run --example'],
+    definition:
+      'Program di folder `examples/` yang memakai library package itu, dijalankan dengan `cargo run --example nama`. Praktik akhir memakainya untuk menyalakan kode server di sebuah thread lalu mengirim permintaan HTTP sungguhan, karena lingkungan jalur ini tidak bisa membiarkan server menyala dan tidak punya browser.',
+    lesson: 'rust-mahir/cargo-praktik/praktik-server-satu-thread',
+  },
+  {
+    term: 'Thread pool',
+    category: 'rust-mahir',
+    aliases: ['worker', 'job', 'ThreadPool'],
+    definition:
+      "Sekelompok worker, yaitu thread yang sudah dibuat dan siap menerima job. Pool memegang pengirim channel, para worker berbagi penerima di dalam `Arc<Mutex<...>>`, dan job adalah closure dalam `Box<dyn FnOnce() + Send + 'static>`. Rust Book memakainya alih-alih satu thread per permintaan, yang membuka celah DoS.",
+    lesson: 'rust-mahir/cargo-praktik/praktik-thread-pool',
+  },
+  {
+    term: 'Graceful shutdown',
+    category: 'rust-mahir',
+    aliases: ['Vec::drain', 'drain'],
+    definition:
+      'Cara menghentikan program dengan rapi, menyelesaikan pekerjaan yang sedang berjalan lalu membersihkan sumber dayanya. `Drop` milik thread pool melepas pengirim dengan `drop(self.sender.take())` supaya `recv` di setiap worker menghasilkan `Err`, lalu mengeluarkan worker dengan `self.workers.drain(..)` dan menunggu thread-nya dengan `join`.',
+    lesson: 'rust-mahir/cargo-praktik/praktik-shutdown-rapi',
+  },
 ];

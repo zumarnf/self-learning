@@ -92,6 +92,42 @@ describe('halaman glosarium', () => {
     expect(istilahTampil().length).toBeGreaterThanOrEqual(50);
   });
 
+  it('saringan Rust Dasar menampilkan seluruh istilah kategori yang sudah tuntas', async () => {
+    // K10 of plans/jalur-rust. 2026-12-03: 58 entries for the five Rust Dasar chapters, every message
+    // and number copied from a lesson transcript that ran with Rust 1.100.1.
+    const user = userEvent.setup();
+    render(<GlosariumPage />);
+    const saringan = screen.getByRole('group', { name: 'Saring per kategori' });
+
+    await user.click(within(saringan).getByRole('button', { name: 'Rust Dasar' }));
+    expect(istilahTampil()).toEqual(istilahKategori('rust-dasar'));
+    expect(istilahTampil().length).toBeGreaterThanOrEqual(58);
+  });
+
+  it('saringan Rust Menengah menampilkan seluruh istilah kategori yang sudah tuntas', async () => {
+    // K10 of plans/jalur-rust. 2026-12-06: entries for the six Rust Menengah chapters, every claim
+    // taken from a lesson terms block or transcript that ran with Rust 1.100.1.
+    const user = userEvent.setup();
+    render(<GlosariumPage />);
+    const saringan = screen.getByRole('group', { name: 'Saring per kategori' });
+
+    await user.click(within(saringan).getByRole('button', { name: 'Rust Menengah' }));
+    expect(istilahTampil()).toEqual(istilahKategori('rust-menengah'));
+    expect(istilahTampil().length).toBeGreaterThanOrEqual(70);
+  });
+
+  it('saringan Rust Mahir menampilkan seluruh istilah kategori yang sudah tuntas', async () => {
+    // K10 of plans/jalur-rust. 2026-12-10: entries for the six Rust Mahir chapters, every claim
+    // taken from a lesson terms block or transcript that ran with Rust 1.100.1 and tokio 1.54.1.
+    const user = userEvent.setup();
+    render(<GlosariumPage />);
+    const saringan = screen.getByRole('group', { name: 'Saring per kategori' });
+
+    await user.click(within(saringan).getByRole('button', { name: 'Rust Mahir' }));
+    expect(istilahTampil()).toEqual(istilahKategori('rust-mahir'));
+    expect(istilahTampil().length).toBeGreaterThanOrEqual(80);
+  });
+
   it('saringan Semua menampilkan setiap entri tepat sekali', async () => {
     const user = userEvent.setup();
     render(<GlosariumPage />);

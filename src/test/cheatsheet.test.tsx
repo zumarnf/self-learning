@@ -104,10 +104,17 @@ describe('cheatsheet — cakupan (ratchet)', () => {
   // 2026-11-27: dua lembar Mikroekonomi, 50 baris, angkanya dicek hitung/mikro-ringkasan.py.
   // 2026-11-28: dua lembar Makroekonomi, 48 baris, angkanya dicek hitung/makro-ringkasan.py.
   // 2026-12-02: dua lembar Teori dan Aliran Pemikiran Ekonomi, 53 baris, angkanya dicek hitung/teori-ringkasan.py.
-  it('memuat minimal 44 lembar dan 1462 baris', () => {
+  // 2026-12-03: dua lembar Rust Dasar, 75 baris, dijalankan di plans/jalur-rust/kasus/cs-rust-dasar.sh.
+  // 2026-12-06: dua lembar Rust Menengah, 64 baris, dijalankan di plans/jalur-rust/kasus/cs-rust-menengah.sh.
+  // 2026-12-10: dua lembar Rust Mahir, 63 baris, dijalankan di plans/jalur-rust/kasus/cs-rust-mahir.sh.
+  it('memuat minimal 50 lembar dan 1664 baris', () => {
     const baris = cheatsheets.flatMap((s) => s.sections.flatMap((x) => x.rows));
-    expect(cheatsheets.length).toBeGreaterThanOrEqual(44);
-    expect(baris.length).toBeGreaterThanOrEqual(1462);
+    expect(cheatsheets.length).toBeGreaterThanOrEqual(50);
+    expect(baris.length).toBeGreaterThanOrEqual(1664);
+  });
+
+  it('kelompok Rust ada di navigasi', () => {
+    expect(CHEATSHEET_GROUPS).toContain('Rust');
   });
 
   it('setiap kelompok punya minimal satu lembar', () => {

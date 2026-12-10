@@ -32,6 +32,14 @@ import type { CodeLang } from '@/lib/content/types';
  * Pengantar Ekonomi lessons and every formula result is recomputed by hitung/ringkasan.py, with the
  * same kopi susu market the lessons use. Kopi Pagi figures are illustrations, as in the lessons.
  *
+ * The two Rust sheets follow plans/jalur-rust/: every row was run with Rust 1.100.1 by
+ * kasus/cs-rust-dasar.sh (output in keluaran/cs-rust-dasar.txt), and every error code or panic a
+ * note names was produced there. The one row it cannot run, `rustup update`, needs the network, so it
+ * is copied from Rust Dasar 1.2, which follows the rustup documentation. The two Rust Menengah sheets
+ * are run the same way by kasus/cs-rust-menengah.sh (output in keluaran/cs-rust-menengah.txt), and the
+ * two Rust Mahir sheets by kasus/cs-rust-mahir.sh (output in keluaran/cs-rust-mahir.txt), whose async
+ * rows build tokio 1.54.1 from the registry cache recorded in Rust Mahir 3.1.
+ *
  * Kept as one file on purpose: architecture-design/fondasi cites `src/content/cheatsheets.ts` as
  * part of this repository's own dependency graph, and `glossary.ts` sets the same precedent.
  */
@@ -48,6 +56,7 @@ export const CHEATSHEET_GROUPS = [
   'Data Science',
   'Python',
   'Ekonomi',
+  'Rust',
 ] as const;
 
 export type CheatsheetGroup = (typeof CHEATSHEET_GROUPS)[number];
@@ -5865,6 +5874,938 @@ export const cheatsheets: Cheatsheet[] = [
           {
             code: 'ekonomi Pancasila',
             note: 'Konsep Mubyarto yang dihadapkan dengan sistem ekonomi pasar dalam Naskah Komprehensif',
+          },
+        ],
+      },
+    ],
+  },
+  /* ================================================================ Rust */
+  {
+    slug: 'rust-dasar',
+    title: 'Rust Dasar',
+    group: 'Rust',
+    summary:
+      'Perintah Cargo dan sintaks Rust Dasar yang paling sering dicari ulang, dari membuat project sampai fungsi dan perulangan. Setiap baris dijalankan dengan Rust 1.100.1, dan hasilnya ditulis apa adanya.',
+    sections: [
+      {
+        title: 'rustup dan Cargo',
+        lang: 'bash',
+        rows: [
+          { code: 'rustc --version', note: 'Versi compiler. Materi ini memakai rustc 1.100.1' },
+          {
+            code: 'cargo --version',
+            note: 'Versi Cargo, ikut terpasang bersama rustc lewat rustup',
+          },
+          { code: 'rustup show', note: 'Toolchain yang sedang aktif dan host tuple komputermu' },
+          {
+            code: 'rustup update',
+            note: 'Perbarui ke stable terbaru. Butuh internet, dan Rust merilis versi baru setiap enam minggu',
+          },
+          {
+            code: 'cargo new kasir',
+            note: 'Buat project berisi `Cargo.toml` dan `src/main.rs` yang mencetak `Hello, world!`',
+          },
+          {
+            code: 'cargo check',
+            note: 'Periksa kode tanpa membuat executable. Paling cepat saat sedang menulis',
+          },
+          {
+            code: 'cargo run',
+            note: 'Build bila ada perubahan, lalu jalankan executable di `target/debug`',
+          },
+          {
+            code: 'cargo build --release',
+            note: 'Build dengan optimasi untuk dipakai sungguhan, hasilnya di `target/release`',
+          },
+          { code: 'rustfmt src/main.rs', note: 'Rapikan susunan kode sesuai gaya resmi Rust' },
+          {
+            code: 'rustc --explain E0384',
+            note: 'Penjelasan lengkap satu error code, lengkap dengan contoh kode yang salah',
+          },
+        ],
+      },
+      {
+        title: 'Variabel, tipe, dan konstanta',
+        lang: 'rust',
+        rows: [
+          {
+            code: 'let mut stok = 20;',
+            note: 'Boleh diubah. Tanpa `mut`, assignment kedua ditolak dengan E0384',
+          },
+          {
+            code: 'let harga = harga * 2;',
+            note: 'Shadowing. Variabel baru bernama sama menutup yang lama, 22000 menjadi 44000',
+          },
+          {
+            code: 'let total: u32 = 54_000;',
+            note: 'Type annotation. Garis bawah hanya pemisah ribuan supaya mudah dibaca',
+          },
+          { code: '7 / 2', note: 'Pembagian integer membuang pecahan, hasil 3' },
+          { code: '7.0 / 2.0', note: 'Pembagian float, hasil 3.5' },
+          {
+            code: 'u8::MAX',
+            note: 'Batas atas `u8`, hasil 255. Setiap tipe integer punya batasnya sendiri',
+          },
+          {
+            code: 'stok + tambah',
+            note: 'Untuk `u8` 250 ditambah 10, debug panic `attempt to add with overflow`, release jadi 4',
+          },
+          {
+            code: '"★★★★".len()',
+            note: 'Panjang dalam byte, hasil 12. `.chars().count()` menghitung char, hasil 4',
+          },
+          {
+            code: 'let (nama, harga) = ("Latte", 22_000);',
+            note: 'Destructuring, bongkar tuple ke dua variabel sekaligus',
+          },
+          { code: '[0; 5]', note: 'Array lima elemen bernilai 0, hasil `[0, 0, 0, 0, 0]`' },
+          {
+            code: 'harga_menu[i]',
+            note: 'Index 3 pada array tiga elemen membuat panic `index out of bounds`',
+          },
+          {
+            code: 'const MAKS_GELAS: u32 = 10;',
+            note: 'Konstanta wajib bertipe dan ditulis SCREAMING_SNAKE_CASE. Tanpa tipe, compiler menolaknya',
+          },
+        ],
+      },
+      {
+        title: 'Format dan input',
+        lang: 'rust',
+        rows: [
+          {
+            code: 'println!("{harga}");',
+            note: 'Nama variabel langsung di dalam placeholder, hasil 18000',
+          },
+          {
+            code: 'println!("{:>8}", 18_000);',
+            note: 'Rata kanan lebar 8, spasi ditambahkan di depan angka',
+          },
+          {
+            code: 'println!("{:<8}", "Latte");',
+            note: 'Rata kiri lebar 8, spasi ditambahkan di belakang teks',
+          },
+          {
+            code: 'println!("{:-^15}", " KOPI ");',
+            note: 'Rata tengah lebar 15 dengan tanda minus sebagai fill, hasil `---- KOPI -----`',
+          },
+          { code: 'println!("{:03}", 7);', note: 'Lebar 3 dengan nol di depan, hasil 007' },
+          { code: 'println!("{:.2}", 3.14159);', note: 'Dua angka di belakang koma, hasil 3.14' },
+          {
+            code: 'println!("{:.0} dan {:.0}", 2.5, 3.5);',
+            note: 'Pembulatan ke genap terdekat, hasil `2 dan 4`',
+          },
+          {
+            code: 'println!("{:?}", ("Latte", 2));',
+            note: 'Format debug untuk tuple dan array, hasil `("Latte", 2)`',
+          },
+          {
+            code: 'format!("{} gelas", 3)',
+            note: 'Seperti `println!` tetapi menghasilkan `String`, tidak mencetak apa pun',
+          },
+          {
+            code: 'io::stdin().read_line(&mut input).expect("Gagal membaca");',
+            note: 'Baca satu baris ketikan ke `String`. Ketik 42 menghasilkan `"42\\n"`',
+          },
+          {
+            code: 'let n: u32 = input.trim().parse().expect("Bukan angka");',
+            note: 'Buang baris baru dengan `trim`, lalu ubah teks menjadi angka. Tanpa `trim`, parse gagal',
+          },
+        ],
+      },
+      {
+        title: 'Fungsi dan alur',
+        lang: 'rust',
+        rows: [
+          {
+            code: 'fn subtotal(harga: u32, jumlah: u32) -> u32 {',
+            note: 'Setiap parameter wajib bertipe, dan tipe kembalian ditulis sesudah `->`',
+          },
+          {
+            code: 'harga * jumlah',
+            note: 'Expression terakhir tanpa titik koma menjadi nilai kembalian. Dengan titik koma, E0308',
+          },
+          {
+            code: 'let ongkir = if jarak > 5 { 10_000 } else { 0 };',
+            note: '`if` sebagai expression. Cabang yang berbeda tipe ditolak dengan E0308',
+          },
+          { code: 'for i in 1..=3 {', note: 'Ulang 1, 2, dan 3. `1..3` berhenti sebelum 3' },
+          {
+            code: 'for harga in harga_menu {',
+            note: 'Ulang setiap elemen array tanpa index, sehingga tidak mungkin keluar batas',
+          },
+          {
+            code: 'while stok > 18 {',
+            note: 'Ulang selama syarat masih benar, diperiksa sebelum setiap putaran',
+          },
+          {
+            code: 'break hari;',
+            note: 'Di dalam `loop`, `break` boleh membawa nilai yang menjadi hasil seluruh `loop`',
+          },
+          {
+            code: 'Ok(angka) => angka,',
+            note: 'Arm `match` untuk `parse` yang berhasil, `angka` berisi nilainya',
+          },
+          {
+            code: 'Err(_) => continue,',
+            note: 'Arm untuk `parse` yang gagal, lanjut ke putaran berikutnya tanpa menghentikan program',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'rust-ownership-struct-enum',
+    title: 'Ownership, Struct, dan Enum',
+    group: 'Rust',
+    summary:
+      'Ownership dan borrowing, slice, struct dengan method, serta enum, match, dan Option dari Rust Dasar. Setiap baris dijalankan dengan Rust 1.100.1, termasuk error code dan pesan panic yang disebut catatannya.',
+    sections: [
+      {
+        title: 'Ownership dan borrowing',
+        lang: 'rust',
+        rows: [
+          {
+            code: 'let b = a;',
+            note: 'Untuk `String` ini move. Memakai `a` sesudahnya ditolak dengan E0382',
+          },
+          {
+            code: 'let b = a.clone();',
+            note: 'Deep copy, `a` dan `b` sama-sama tetap bisa dipakai',
+          },
+          {
+            code: 'let y = x;',
+            note: 'Integer, `bool`, dan `char` bertipe `Copy`, jadi `x` tetap bisa dipakai',
+          },
+          {
+            code: 'fn panjang(teks: &str) -> usize {',
+            note: 'Parameter `&str` menerima `&String` maupun string literal',
+          },
+          {
+            code: 'tambah(&mut stok);',
+            note: 'Pinjamkan dengan izin mengubah. Variabelnya sendiri harus `let mut`',
+          },
+          {
+            code: '*stok += 1;',
+            note: 'Dereference, ubah nilai yang ditunjuk reference. Stok 20 menjadi 21',
+          },
+          {
+            code: 'let r2 = &mut stok;',
+            note: 'Dua `&mut` untuk variabel yang sama yang aktif bersamaan ditolak dengan E0499',
+          },
+          {
+            code: '&teks[0..4]',
+            note: 'String slice dari byte 0 sampai sebelum byte 4, hasil `"Kopi"`',
+          },
+          { code: '&teks[5..]', note: 'Dari byte 5 sampai akhir, hasil `"susu"`' },
+          {
+            code: '&teks[0..1]',
+            note: 'Bila byte 1 jatuh di tengah char seperti ☕, panic `not a char boundary`',
+          },
+          {
+            code: 'String::from("Latte")',
+            note: 'Buat `String` milik sendiri dari string literal, sama dengan `"Latte".to_string()`',
+          },
+          { code: 'nama.as_str()', note: 'Pinjam isi `String` sebagai `&str`' },
+          {
+            code: 'fn nama() -> &String {',
+            note: 'Ditolak dengan E0106. Kembalikan `String` bila nilainya dibuat di dalam fungsi',
+          },
+        ],
+      },
+      {
+        title: 'Struct dan method',
+        lang: 'rust',
+        rows: [
+          {
+            code: '#[derive(Debug)]',
+            note: 'Tulis di atas struct supaya bisa dicetak dengan `{:?}` dan `{:#?}`',
+          },
+          {
+            code: 'struct Menu { nama: String, harga: u32 }',
+            note: 'Struct dengan dua field bernama, masing-masing bertipe',
+          },
+          {
+            code: 'Menu { nama, harga }',
+            note: 'Field init shorthand, untuk variabel yang namanya sama dengan field',
+          },
+          {
+            code: 'Menu { harga: 20_000, ..kopi }',
+            note: 'Field lain diambil dari `kopi`. `nama` ikut move, jadi `kopi.nama` tidak bisa dipakai lagi',
+          },
+          { code: 'struct Rupiah(u32);', note: 'Tuple struct, isinya dibaca dengan `.0`' },
+          { code: 'impl Menu {', note: 'Blok tempat method dan associated function milik `Menu`' },
+          {
+            code: 'fn total(&self, jumlah: u32) -> u32 {',
+            note: 'Method yang membaca field tanpa mengambil ownership, dipanggil `latte.total(2)`',
+          },
+          {
+            code: 'fn new(nama: &str, harga: u32) -> Self {',
+            note: 'Associated function tanpa `self`, dipanggil `Menu::new("Latte", 22_000)`',
+          },
+          {
+            code: 'println!("{:#?}", latte);',
+            note: 'Format debug bersusun, satu field per baris',
+          },
+        ],
+      },
+      {
+        title: 'Enum, match, dan Option',
+        lang: 'rust',
+        rows: [
+          {
+            code: 'enum Ukuran { Kecil, Besar }',
+            note: 'Tipe yang nilainya selalu tepat satu dari variannya',
+          },
+          {
+            code: 'Ukuran::Besar => 5_000,',
+            note: 'Satu arm `match`. Varian yang tidak ditangani ditolak dengan E0004',
+          },
+          { code: '1..=5 => "sedikit",', note: 'Pola range, cocok untuk 1 sampai 5 termasuk 5' },
+          { code: '"KP" | "LT" => "kopi",', note: 'Dua pola dalam satu arm' },
+          {
+            code: '_ => "lainnya",',
+            note: 'Pola penampung untuk semua yang tidak cocok dengan arm di atasnya',
+          },
+          {
+            code: 'daftar.get(5)',
+            note: 'Index di luar jangkauan menghasilkan `None`, bukan panic',
+          },
+          { code: '.unwrap_or(0)', note: 'Ambil isi `Some`, atau 0 bila hasilnya `None`' },
+          {
+            code: '.unwrap()',
+            note: 'Pada `None` program berhenti dengan panic. Pakai hanya bila `None` memang mustahil',
+          },
+          {
+            code: 'if let Some(menu) = daftar.get(0) {',
+            note: 'Jalankan blok hanya bila hasilnya `Some`',
+          },
+          {
+            code: 'let Some(menu) = daftar.get(i) else { return; };',
+            note: 'Ambil isi `Some`, atau keluar dari fungsi bila hasilnya `None`',
+          },
+          {
+            code: 'stok.checked_sub(5)',
+            note: 'Pengurangan aman. Untuk stok 3 hasilnya `None`, sedangkan `checked_sub(2)` hasilnya `Some(1)`',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'rust-menengah',
+    title: 'Rust Menengah',
+    group: 'Rust',
+    summary:
+      'Koleksi, error handling, Cargo, dan module dari Rust Menengah yang paling sering dicari ulang. Setiap baris dijalankan dengan Rust 1.100.1, dan hasilnya ditulis apa adanya.',
+    sections: [
+      {
+        title: 'Koleksi',
+        lang: 'rust',
+        rows: [
+          {
+            code: 'let mut antrean = vec![22_000, 18_000];',
+            note: 'Buat vector sekaligus isinya. `push` menambah di belakang, `pop` mengambil yang terakhir',
+          },
+          {
+            code: 'antrean.get(5)',
+            note: 'Hasil `None` bila posisinya tidak ada. `antrean[5]` justru panic index out of bounds',
+          },
+          {
+            code: 'for harga in &antrean',
+            note: 'Pinjam untuk dibaca, vector tetap bisa dipakai sesudah perulangan',
+          },
+          {
+            code: 'for harga in &mut antrean { *harga += 1_000; }',
+            note: 'Pinjam untuk diubah. Elemen diganti lewat tanda bintang',
+          },
+          {
+            code: 'teks.push_str(" panas");',
+            note: 'Tambah teks ke `String` yang `mut`, argumennya tidak diambil alih',
+          },
+          {
+            code: 'format!("{} {} gelas", menu, jumlah)',
+            note: 'Susun `String` baru tanpa mengambil alih satu pun argumen',
+          },
+          {
+            code: '"Kopi  susu ".split_whitespace()',
+            note: 'Potong di setiap rangkaian spasi, hasilnya Kopi lalu susu tanpa potongan kosong',
+          },
+          {
+            code: 'harga.insert(String::from("LT"), 22_000);',
+            note: 'Simpan pasangan kunci dan nilai. Kunci yang sama menggantikan nilai lama',
+          },
+          {
+            code: '*rekap.entry(kode).or_insert(0) += gelas;',
+            note: 'Jumlahkan per kunci. Kunci yang belum ada diisi 0 lebih dulu',
+          },
+          {
+            code: 'let mut rekap = BTreeMap::new();',
+            note: 'Seperti `HashMap`, tetapi isinya selalu urut menurut kunci saat dicetak',
+          },
+        ],
+      },
+      {
+        title: 'Error handling',
+        lang: 'rust',
+        rows: [
+          {
+            code: 'panic!("Stok {menu} habis")',
+            note: 'Hentikan program dengan pesan. `RUST_BACKTRACE=1` di depan perintah menampilkan backtrace',
+          },
+          {
+            code: 'fs::read_to_string("menu.txt")',
+            note: 'Hasilnya `Result<String, io::Error>`, dengan `kind()` bernilai `NotFound` bila file tidak ada',
+          },
+          {
+            code: 'match hasil { Ok(isi) => isi, Err(e) => return Err(e) }',
+            note: 'Buka `Result`. Compiler memastikan kegagalan tidak terlupa',
+          },
+          {
+            code: 'let isi = fs::read_to_string(nama)?;',
+            note: 'Keluarkan isi `Ok`, atau kembalikan `Err` ke pemanggil saat itu juga',
+          },
+          {
+            code: 'cari_harga(kode).ok_or("kode tidak dikenal")?',
+            note: 'Ubah `Option` menjadi `Result` supaya bisa diteruskan dengan tanda tanya',
+          },
+          {
+            code: 'fn main() -> Result<(), Box<dyn Error>>',
+            note: 'Main yang boleh memakai tanda tanya untuk error jenis apa pun',
+          },
+          {
+            code: 'impl From<ParseIntError> for ErrorPesanan',
+            note: 'Tanda tanya mengubah error parse menjadi error buatanmu secara otomatis',
+          },
+          {
+            code: '.expect("menu.txt harus ada")',
+            note: 'Panic dengan pesan sendiri. Pantas hanya untuk keadaan yang seharusnya mustahil',
+          },
+        ],
+      },
+      {
+        title: 'Package dan Cargo',
+        lang: 'bash',
+        rows: [
+          {
+            code: 'cargo new --lib harga',
+            note: 'Buat library crate berisi `src/lib.rs`. `cargo run` di sana ditolak karena tidak ada program',
+          },
+          {
+            code: 'cargo run --bin laporan',
+            note: 'Jalankan `src/bin/laporan.rs` saat package berisi beberapa program',
+          },
+          {
+            code: 'cargo add rand@0.10.4',
+            note: 'Tambah dependency ke `Cargo.toml`. Versi persisnya dikunci di `Cargo.lock`',
+          },
+          { code: 'cargo tree', note: 'Tampilkan dependency beserta transitive dependency-nya' },
+        ],
+      },
+      {
+        title: 'Module',
+        lang: 'rust',
+        rows: [
+          {
+            code: 'pub mod menu { pub fn harga() {} }',
+            note: 'Setiap tingkat path harus `pub` agar bisa dipakai dari crate lain. Yang privat ditolak E0603',
+          },
+          {
+            code: 'crate::menu::harga(kode)',
+            note: 'Path absolut dari akar crate, tetap benar saat kode dipindah ke module lain',
+          },
+          {
+            code: 'super::harga(kode)',
+            note: 'Path dari module induk, satu tingkat di atas module saat ini',
+          },
+          {
+            code: 'use kasir::menu;',
+            note: 'Untuk fungsi, bawa module induknya lalu panggil `menu::harga`',
+          },
+          {
+            code: 'use std::io::Result as IoResult;',
+            note: 'Beri nama lain saat dua item bernama sama',
+          },
+          {
+            code: 'pub use pesanan::Jumlah;',
+            note: 'Buka ulang item dari akar library, sehingga cukup ditulis `kasir::Jumlah`',
+          },
+          {
+            code: 'mod menu;',
+            note: 'Muat isi module dari `src/menu.rs`. File yang tidak ada ditolak E0583',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'rust-generic-test-iterator',
+    title: 'Rust Generic, Test, dan Iterator',
+    group: 'Rust',
+    summary:
+      'Generic, trait, lifetime, cargo test, closure, dan iterator dari Rust Menengah. Setiap baris dijalankan dengan Rust 1.100.1, termasuk setiap error code yang disebut catatannya.',
+    sections: [
+      {
+        title: 'Generic, trait, dan lifetime',
+        lang: 'rust',
+        rows: [
+          {
+            code: 'fn terbesar<T: PartialOrd>(daftar: &[T]) -> &T',
+            note: 'Satu fungsi untuk banyak tipe. Tanpa `PartialOrd`, perbandingan di dalamnya ditolak E0369',
+          },
+          {
+            code: 'struct Rentang<T> { bawah: T, atas: T }',
+            note: 'Kedua field harus bertipe sama. `impl Rentang<f64>` menulis method khusus f64',
+          },
+          {
+            code: 'trait Ringkas { fn ringkas(&self) -> String; }',
+            note: 'Janji sebuah kemampuan. Method yang tidak ditulis di blok `impl` ditolak E0046',
+          },
+          {
+            code: 'impl fmt::Display for Vec<u32>',
+            note: 'Trait luar untuk tipe luar ditolak E0117, orphan rule. Bungkus dulu dalam tuple struct',
+          },
+          {
+            code: 'fn cetak(item: &impl Ringkas)',
+            note: 'Terima tipe apa saja yang `Ringkas`. Dua parameter `impl Ringkas` boleh berbeda tipe',
+          },
+          {
+            code: 'where T: Ringkas + Debug,',
+            note: 'Pindahkan syarat ke bawah signature supaya nama fungsi tetap mudah dibaca',
+          },
+          {
+            code: '#[derive(Debug, Clone, PartialEq, Default)]',
+            note: 'Implementasi otomatis. Field yang belum punya trait itu ditolak E0277',
+          },
+          {
+            code: 'f.pad(&rupiah(self.0))',
+            note: 'Di dalam `Display`, hormati lebar kolom seperti `{:>12}`. `write!` mengabaikannya',
+          },
+          {
+            code: "fn lebih_panjang<'a>(a: &'a str, b: &'a str) -> &'a str",
+            note: 'Hasil sah selama masukan yang lebih pendek umurnya masih hidup. Tanpa annotation E0106',
+          },
+          {
+            code: "struct Baris<'a> { kode: &'a str }",
+            note: 'Struct yang meminjam tidak boleh hidup lebih lama dari data yang dipinjamnya',
+          },
+        ],
+      },
+      {
+        title: 'cargo test',
+        lang: 'bash',
+        rows: [
+          {
+            code: 'cargo test',
+            note: 'Jalankan semua test bersamaan. Urutan baris test bisa berbeda tiap kali',
+          },
+          {
+            code: 'cargo test ribuan',
+            note: 'Hanya test yang namanya memuat ribuan, sisanya dihitung filtered out',
+          },
+          { code: 'cargo test --lib', note: 'Hanya unit test di library' },
+          { code: 'cargo test --test struk', note: 'Hanya integration test di `tests/struk.rs`' },
+          { code: 'cargo test -- --ignored', note: 'Hanya test yang diberi `#[ignore]`' },
+          {
+            code: 'cargo test -- --show-output',
+            note: 'Tampilkan juga `println!` dari test yang lolos',
+          },
+          {
+            code: 'cargo test -- --test-threads=1',
+            note: 'Jalankan satu test pada satu waktu, tidak bersamaan',
+          },
+        ],
+      },
+      {
+        title: 'Menulis test',
+        lang: 'rust',
+        rows: [
+          {
+            code: '#[cfg(test)] mod tests { use super::*; }',
+            note: 'Module test yang hanya di-compile saat `cargo test`. Tanpa `use super::*` fungsi tidak ditemukan',
+          },
+          {
+            code: 'assert_eq!(rupiah(22_000), "Rp22.000");',
+            note: 'Saat gagal mencetak left dan right. Nilainya harus punya `PartialEq` dan `Debug`',
+          },
+          {
+            code: 'assert!(hasil.is_err(), "didapat {hasil:?}");',
+            note: 'Periksa kondisi, dengan pesan sendiri yang tampil saat gagal',
+          },
+          {
+            code: '#[should_panic(expected = "maksimal 20")]',
+            note: 'Lolos hanya bila panic dengan pesan yang memuat teks itu',
+          },
+          {
+            code: 'fn spasi_dibuang() -> Result<(), String>',
+            note: 'Test yang boleh memakai tanda tanya. `Err` membuatnya gagal dengan baris `Error:`',
+          },
+          {
+            code: '#[ignore]',
+            note: 'Lewati test sampai diminta dengan `cargo test -- --ignored`',
+          },
+        ],
+      },
+      {
+        title: 'Closure, iterator, dan program CLI',
+        lang: 'rust',
+        rows: [
+          {
+            code: 'let potong = |harga: u32| harga * 85 / 100;',
+            note: 'Closure yang bisa memakai variabel dari sekitarnya. `fn` yang mencobanya ditolak E0434',
+          },
+          {
+            code: 'let cetak = move || println!("{pesanan:?}");',
+            note: 'Ambil ownership. Memakai `pesanan` sesudahnya ditolak E0382',
+          },
+          {
+            code: 'pilihan.unwrap_or_else(|| menu_termurah(&daftar))',
+            note: 'Closure hanya dijalankan bila isinya `None`',
+          },
+          {
+            code: 'daftar.sort_by_key(|menu| menu.harga)',
+            note: 'Urutkan dengan kunci yang dihitung closure untuk setiap elemen',
+          },
+          {
+            code: 'suhu.sort_by(|a, b| a.total_cmp(b))',
+            note: 'Urutkan `Vec<f64>`. Bila tipenya masih `{float}`, `total_cmp` ditolak E0599',
+          },
+          {
+            code: 'harga.iter().map(|h| h + 1_000).collect::<Vec<u32>>()',
+            note: 'Adaptor malas, baru berjalan saat dihabiskan `collect`',
+          },
+          {
+            code: 'daftar.iter().filter(|j| j.menu == cari).count()',
+            note: 'Hitung elemen yang lolos saring',
+          },
+          {
+            code: 'harga.iter().sum::<u32>()',
+            note: 'Jumlahkan elemen. Tanpa tipe tujuan ditolak E0283',
+          },
+          {
+            code: 'let args: Vec<String> = env::args().collect();',
+            note: 'Argumen program, dengan nama program di index 0',
+          },
+          {
+            code: 'env::var("IGNORE_CASE").is_ok()',
+            note: 'Periksa ada tidaknya environment variable, apa pun nilainya',
+          },
+          {
+            code: 'eprintln!("Aplikasi error: {e}");',
+            note: 'Tulis ke stderr, tetap tampil saat stdout dialihkan ke file',
+          },
+          {
+            code: 'process::exit(1)',
+            note: 'Hentikan program dengan exit code 1 sebagai tanda gagal',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'rust-mahir',
+    title: 'Rust Mahir',
+    group: 'Rust',
+    summary:
+      'Smart pointer, concurrency, dan async dari Rust Mahir yang paling sering dicari ulang. Setiap baris dijalankan dengan Rust 1.100.1, baris async dengan tokio 1.54.1, termasuk setiap error code dan panic yang disebut catatannya.',
+    sections: [
+      {
+        title: 'Smart pointer',
+        lang: 'rust',
+        rows: [
+          {
+            code: 'let harga = Box::new(22_000);',
+            note: 'Simpan nilai di heap. `*harga` membaca isinya, 22000',
+          },
+          {
+            code: 'enum Antrean { Orang(String, Box<Antrean>), Kosong }',
+            note: 'Tipe rekursif butuh Box. Tanpa Box ditolak `E0072` recursive type has infinite size',
+          },
+          {
+            code: 'impl<T> Deref for Kantong<T> { type Target = T; fn deref(&self) -> &T { &self.0 } }',
+            note: 'Membuat `*kantong` bekerja. Tanpa `Deref` ditolak `E0614` cannot be dereferenced',
+          },
+          {
+            code: 'impl Drop for Struk { fn drop(&mut self) { println!("drop"); } }',
+            note: 'Dijalankan otomatis saat nilai keluar dari scope, sesudah baris terakhir `main`',
+          },
+          {
+            code: 'drop(pertama);',
+            note: 'Lepas lebih awal. Memanggil `pertama.drop()` langsung ditolak `E0040`',
+          },
+          {
+            code: 'let salinan = Rc::clone(&menu);',
+            note: 'Pemilik kedua tanpa menyalin isi. `Rc::strong_count(&menu)` menjadi 2',
+          },
+          {
+            code: 'let lemah = Rc::downgrade(&menu);',
+            note: 'Rujukan `Weak`. `lemah.upgrade()` memberi `None` sesudah semua `Rc` dilepas',
+          },
+          {
+            code: 'catatan.borrow_mut().push("Latte");',
+            note: 'Ubah isi `RefCell` lewat reference immutable',
+          },
+          {
+            code: 'let _a = c.borrow_mut(); let _b = c.borrow_mut();',
+            note: 'Dua pinjaman ubah sekaligus, panic RefCell already borrowed saat berjalan',
+          },
+          {
+            code: '*kasir.borrow_mut() -= 1;',
+            note: '`Rc<RefCell<T>>`, setiap pemilik bisa mengubah isinya. Stok 12 menjadi 11',
+          },
+        ],
+      },
+      {
+        title: 'Concurrency',
+        lang: 'rust',
+        rows: [
+          {
+            code: 'thread::spawn(|| 2 + 2).join().unwrap()',
+            note: '`join` menunggu thread selesai dan mengembalikan hasilnya, 4',
+          },
+          {
+            code: 'thread::spawn(move || println!("{pesanan:?}"))',
+            note: '`move` memindahkan nilai ke thread. Tanpa `move` ditolak `E0373`',
+          },
+          {
+            code: 'thread::scope(|s| { s.spawn(|| println!("{stok:?}")); });',
+            note: 'Thread boleh meminjam data, semuanya di-join sebelum scope selesai',
+          },
+          {
+            code: 'let (tx, rx) = mpsc::channel();',
+            note: 'Channel antar thread. `tx.send(v)` mengirim, `rx.recv()` menunggu satu nilai',
+          },
+          {
+            code: 'let tx2 = tx.clone();',
+            note: 'Pengirim kedua. mpsc berarti banyak pengirim, satu penerima',
+          },
+          {
+            code: 'for pesan in rx',
+            note: 'Berhenti sendiri saat semua pengirim dilepas',
+          },
+          {
+            code: 'let total = Arc::new(Mutex::new(0));',
+            note: 'Data bersama yang bisa diubah banyak thread, `Arc::clone` untuk setiap thread',
+          },
+          {
+            code: '*total.lock().unwrap() += 1;',
+            note: 'Kunci dilepas saat `MutexGuard` keluar dari scope. Empat thread menghasilkan 4',
+          },
+          {
+            code: 'thread::spawn(move || println!("{menu}")) // menu: Rc<i32>',
+            note: '`Rc` tidak `Send`, ditolak `E0277` cannot be sent between threads safely',
+          },
+          {
+            code: 'Arc::new(RefCell::new(1)) // dibagi ke thread lain',
+            note: '`RefCell` tidak `Sync`, ditolak `E0277` cannot be shared between threads safely',
+          },
+        ],
+      },
+      {
+        title: 'Async dengan tokio',
+        lang: 'rust',
+        rows: [
+          {
+            code: '#[tokio::main(flavor = "current_thread")]',
+            note: '`main` async dengan runtime satu thread. Tanpa pilihan, butuh fitur `rt-multi-thread`',
+          },
+          {
+            code: 'let malas = buat_kopi("latte", 10);',
+            note: 'Future malas. Isinya baru berjalan saat `malas.await`',
+          },
+          {
+            code: 'tokio::spawn(async { 6 * 7 }).await.unwrap()',
+            note: 'Task langsung berjalan, `JoinHandle` di-await, hasilnya 42',
+          },
+          {
+            code: 'tokio::time::sleep(Duration::from_millis(50)).await;',
+            note: 'Menunggu sambil menyerahkan giliran ke task lain, beda dari `std::thread::sleep`',
+          },
+          {
+            code: 'let (a, b) = tokio::join!(latte(), americano());',
+            note: 'Bersamaan. 100 dan 50 milidetik selesai sekitar 100 milidetik',
+          },
+          {
+            code: 'tokio::select! { k = latte() => k, k = americano() => k }',
+            note: 'Ambil yang paling cepat, americano. Future yang kalah dibatalkan',
+          },
+          {
+            code: 'timeout(Duration::from_millis(20), tubruk()).await',
+            note: 'Hasil `Err(Elapsed(()))` bila waktunya habis lebih dulu',
+          },
+          {
+            code: 'let (tx, mut rx) = mpsc::channel(2);',
+            note: 'Channel tokio berkapasitas 2. `send(...).await` menunggu bila antrean penuh',
+          },
+          {
+            code: 'while let Some(n) = rx.recv().await',
+            note: 'Terima sampai semua pengirim dilepas dan `recv` memberi `None`',
+          },
+          {
+            code: 'tokio::task::spawn_blocking(|| hitung()).await.unwrap()',
+            note: 'Perhitungan berat di thread khusus supaya task lain tetap jalan',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'rust-trait-object-cargo',
+    title: 'Rust Trait Object, Fitur Lanjutan, dan Cargo',
+    group: 'Rust',
+    summary:
+      'Trait object, pattern, unsafe, trait dan tipe lanjutan, macro, Cargo, dan server dari Rust Mahir. Setiap baris dijalankan dengan Rust 1.100.1, termasuk setiap error code yang disebut catatannya.',
+    sections: [
+      {
+        title: 'Trait object dan pattern',
+        lang: 'rust',
+        rows: [
+          {
+            code: 'let daftar: Vec<Box<dyn Ringkas>> = vec![...];',
+            note: 'Satu Vec untuk banyak tipe. Tanpa `dyn` ditolak `E0782` expected a type, found a trait',
+          },
+          {
+            code: 'fn cetak(item: &dyn Ringkas)',
+            note: 'Pinjam trait object, pemanggil tetap memiliki nilainya',
+          },
+          {
+            code: 'fn gandakan(&self) -> Self where Self: Sized;',
+            note: 'Tanpa `where Self: Sized`, trait tidak dyn compatible, `E0038`',
+          },
+          {
+            code: 'if let Some(s) = self.status.take()',
+            note: 'Pindahkan isi field keluar dan tinggalkan `None`',
+          },
+          {
+            code: 'let (nama, harga, stok) = ("Latte", 22_000, 12);',
+            note: 'Destructuring tuple. Jumlah nama yang berbeda ditolak `E0308`',
+          },
+          {
+            code: 'let Some(harga) = cari_harga(nama) else { return None; };',
+            note: 'Pattern refutable di `let` biasa ditolak `E0005`',
+          },
+          {
+            code: 'if let Ok(poin) = poin && poin > 300',
+            note: 'Let chain, diterima di edition 2024',
+          },
+          {
+            code: 'Some(n) if n == meja_vip => ...',
+            note: 'Match guard. `Some(meja_vip)` justru membuat variabel baru yang cocok dengan semua meja',
+          },
+          {
+            code: 'jumlah @ 1..=3 => ...',
+            note: 'Uji range sekaligus simpan nilainya',
+          },
+          {
+            code: 'let Struk { total, tunai, .. } = struk;',
+            note: 'Ambil dua field dan abaikan sisanya',
+          },
+        ],
+      },
+      {
+        title: 'Fitur lanjutan',
+        lang: 'rust',
+        rows: [
+          {
+            code: 'let p = &raw mut stok; unsafe { *p -= 1; }',
+            note: 'Membaca atau mengubah lewat raw pointer di luar `unsafe` ditolak `E0133`',
+          },
+          {
+            code: 'unsafe extern "C" { safe fn abs(input: i32) -> i32; }',
+            note: 'Fungsi C tanpa blok `unsafe` di pemanggil. `abs(-2_500)` menjadi 2500',
+          },
+          {
+            code: 'impl Iterator for NomorAntrean { type Item = String; ... }',
+            note: 'Cukup `next`, semua method iterator ikut tersedia. Hasilnya A-001 sampai A-003',
+          },
+          {
+            code: 'impl Add for Rupiah { type Output = Rupiah; ... }',
+            note: 'Tanda tambah untuk tipe sendiri. Tanpa `Add` ditolak `E0369` cannot add',
+          },
+          {
+            code: '<Pesanan as Struk>::nama_format()',
+            note: 'Fungsi tanpa `self` yang namanya bentrok. `Struk::nama_format()` ditolak `E0790`',
+          },
+          {
+            code: 'struct DaftarPesanan(Vec<String>);',
+            note: 'Newtype untuk `Display`. Langsung pada `Vec<String>` ditolak `E0117` orphan rule',
+          },
+          {
+            code: 'type Hasil<T> = Result<T, String>;',
+            note: 'Alias menyingkat tipe panjang, tetapi bukan tipe baru',
+          },
+          {
+            code: 'fn tutup_kasir(alasan: &str) -> ! { panic!(...) }',
+            note: 'Tipe never, fungsi yang tidak pernah kembali ke pemanggilnya',
+          },
+          {
+            code: 'fn cetak<T: Display + ?Sized>(isi: &T)',
+            note: 'Menerima `str` juga. Tanpa `?Sized` ditolak `E0277` size cannot be known',
+          },
+          {
+            code: 'fn buat_diskon(p: u32) -> Box<dyn Fn(u32) -> u32>',
+            note: 'Closure berbeda dalam satu Vec. Dua `impl Fn` di satu Vec ditolak `E0308`',
+          },
+          {
+            code: 'macro_rules! menu { ( $( $n:expr => $h:expr ),* $(,)? ) => {{ ... }}; }',
+            note: 'Pengulangan dengan pemisah koma, dan koma di akhir daftar boleh',
+          },
+        ],
+      },
+      {
+        title: 'Cargo dan server',
+        lang: 'bash',
+        rows: [
+          {
+            code: 'opt-level = 1  # di [profile.dev]',
+            note: 'Baris Finished build dev menjadi optimized, bukan unoptimized',
+          },
+          {
+            code: 'cargo build --release',
+            note: 'Profile release, keterangan Finished optimized, hasil di `target/release`',
+          },
+          { code: 'cargo doc', note: 'Dokumentasi HTML dari `///` dan `//!` di `target/doc`' },
+          {
+            code: 'cargo test --doc',
+            note: 'Jalankan hanya doc test, satu test untuk setiap blok contoh',
+          },
+          {
+            code: 'hitung = { path = "../hitung" }',
+            note: 'Path dependency di workspace. Tanpanya `use hitung` ditolak `E0432`',
+          },
+          {
+            code: 'cargo run -p kasir_ws',
+            note: 'Pilih package di workspace. `cargo new` di dalamnya menambah `members` otomatis',
+          },
+          {
+            code: 'cargo run --example pelanggan',
+            note: 'Jalankan program di `examples/` yang memakai library package itu',
+          },
+        ],
+      },
+      {
+        title: 'Server dan thread pool',
+        lang: 'rust',
+        rows: [
+          {
+            code: 'TcpListener::bind("127.0.0.1:0")',
+            note: 'Port kosong pilihan sistem operasi, baca dengan `local_addr`',
+          },
+          {
+            code: 'let Some(Ok(baris)) = BufReader::new(&stream).lines().next() else { return; };',
+            note: 'Permintaan berisi byte bukan teks diabaikan, server tidak panic',
+          },
+          {
+            code: 'pool.execute(|| layani(stream));',
+            note: 'Serahkan koneksi ke thread pool sebagai job',
+          },
+          {
+            code: 'let job = receiver.lock().unwrap().recv();',
+            note: 'Ambil job dengan `let` supaya kunci dilepas sebelum job berjalan. `while let` menahannya',
+          },
+          {
+            code: 'for worker in self.workers.drain(..)',
+            note: 'Di `Drop` thread pool, sesudah `drop(self.sender.take())`, lalu `join` setiap worker',
           },
         ],
       },

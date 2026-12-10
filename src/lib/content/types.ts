@@ -34,6 +34,9 @@ export const CODE_LANGUAGES = [
   // Added for Python Mahir 5, whose package is configured in pyproject.toml (K20 in
   // plans/jalur-python/planning.md). Shiki ships this grammar too, server side only.
   'toml',
+  // Added for the Rust track, whose every program is Rust (K6 in plans/jalur-rust/planning.md).
+  // Shiki ships this grammar too, server side only.
+  'rust',
   'text',
 ] as const;
 
@@ -347,6 +350,16 @@ export const OFFICIAL_DOC_HOSTS = [
   'www.gnu.org',
   'hub.docker.com',
   'xdebug.org',
+  // Rust track (plans/jalur-rust/planning.md, K11). doc.rust-lang.org serves the Rust Book, the
+  // standard library, the Cargo book, rustc's own book, and the compiler error index.
+  // rust-lang.org is the project's install page. rust-lang.github.io hosts many unrelated
+  // project sites, so the integrity test limits it to the rustup book.
+  'doc.rust-lang.org',
+  'rust-lang.org',
+  'rust-lang.github.io',
+  // docs.rs builds the documentation of every crate published on crates.io from its own source.
+  // Rust Menengah Bab 3 cites rand there, and the integrity test limits it to the installed release.
+  'docs.rs',
 ] as const;
 
 export type OfficialDocHost = (typeof OFFICIAL_DOC_HOSTS)[number];

@@ -36,7 +36,7 @@ function collectBlocks(): { block: Block; where: string }[] {
 }
 
 describe('bentuk kurikulum', () => {
-  it('punya enam jalur yang berisi, Fullstack Developer, QA Engineer, Spreadsheet, Data Science, Python, lalu Ekonomi', () => {
+  it('punya tujuh jalur yang berisi, Fullstack Developer, QA Engineer, Spreadsheet, Data Science, Python, Ekonomi, lalu Rust', () => {
     expect(getTracks().map((track) => track.slug)).toEqual([
       'fullstack',
       'qa-engineer',
@@ -44,7 +44,18 @@ describe('bentuk kurikulum', () => {
       'data-science',
       'python',
       'ekonomi',
+      'rust',
     ]);
+  });
+
+  it('jalur Rust dimulai dari Rust Dasar, tidak menyambung dari Ekonomi', () => {
+    const kategori = curriculum.filter((c) => c.track === 'rust').map((c) => c.slug);
+    expect(kategori).toEqual(['rust-dasar', 'rust-menengah', 'rust-mahir']);
+    const firstRust = allLessons.find((l) => l.category.track === 'rust');
+    const lastEkonomi = allLessons.filter((l) => l.category.track === 'ekonomi').at(-1);
+    expect(firstRust?.category.slug).toBe('rust-dasar');
+    expect(getNeighbours(firstRust?.key ?? '').previous).toBeUndefined();
+    expect(getNeighbours(lastEkonomi?.key ?? '').next).toBeUndefined();
   });
 
   it('jalur Ekonomi dimulai dari Pengantar Ekonomi, tidak menyambung dari Python', () => {
@@ -96,6 +107,20 @@ describe('bentuk kurikulum', () => {
     expect(getNeighbours(firstMenengah?.key ?? '').previous?.key).toBe(lastDasar?.key);
     const lastMenengah = allLessons.filter((l) => l.category.slug === 'python-menengah').at(-1);
     const firstMahir = allLessons.find((l) => l.category.slug === 'python-mahir');
+    expect(getNeighbours(firstMahir?.key ?? '').previous?.key).toBe(lastMenengah?.key);
+  });
+
+  it('Rust Menengah menyambung dari sub-bab terakhir Rust Dasar', () => {
+    const lastDasar = allLessons.filter((l) => l.category.slug === 'rust-dasar').at(-1);
+    const firstMenengah = allLessons.find((l) => l.category.slug === 'rust-menengah');
+    expect(firstMenengah?.key).toBe('rust-menengah/koleksi/vec');
+    expect(getNeighbours(firstMenengah?.key ?? '').previous?.key).toBe(lastDasar?.key);
+  });
+
+  it('Rust Mahir menyambung dari sub-bab terakhir Rust Menengah', () => {
+    const lastMenengah = allLessons.filter((l) => l.category.slug === 'rust-menengah').at(-1);
+    const firstMahir = allLessons.find((l) => l.category.slug === 'rust-mahir');
+    expect(firstMahir?.key).toBe('rust-mahir/smart-pointer/box');
     expect(getNeighbours(firstMahir?.key ?? '').previous?.key).toBe(lastMenengah?.key);
   });
 
@@ -646,6 +671,13 @@ describe('istilah & rujukan resmi (ADR-0006)', () => {
         'https://pypi.org/project/mypy/2.4.1/',
       ],
       'research.google.com': ['https://research.google.com/colaboratory/faq.html'],
+      // rust-lang.github.io hosts many unrelated project sites. Rust Dasar cites only the
+      // rustup book there (plans/jalur-rust/planning.md K11).
+      'rust-lang.github.io': ['https://rust-lang.github.io/rustup/'],
+      // docs.rs hosts the documentation of every crate on crates.io. Rust Menengah 3.5 installs
+      // exactly rand 0.10.4 (planning.md, Rust Menengah Bab 3), so only that release may be cited.
+      // Rust Mahir Bab 3 installs exactly tokio 1.54.1 (planning.md K16).
+      'docs.rs': ['https://docs.rs/rand/0.10.4/', 'https://docs.rs/tokio/1.54.1/'],
     };
 
     for (const { block, where } of collectBlocks()) {
@@ -823,6 +855,23 @@ describe('istilah & rujukan resmi (ADR-0006)', () => {
       'teori-ekonomi/klasik-baru-keynesian-baru',
       'teori-ekonomi/perilaku-institusional',
       'teori-ekonomi/pemikiran-ekonomi-indonesia',
+      'rust-dasar/memulai-rust',
+      'rust-dasar/nilai-dan-tipe',
+      'rust-dasar/fungsi-dan-alur',
+      'rust-dasar/ownership',
+      'rust-dasar/struct-dan-enum',
+      'rust-menengah/koleksi',
+      'rust-menengah/error-handling',
+      'rust-menengah/module',
+      'rust-menengah/generic-trait',
+      'rust-menengah/testing',
+      'rust-menengah/closure-iterator',
+      'rust-mahir/smart-pointer',
+      'rust-mahir/concurrency',
+      'rust-mahir/async',
+      'rust-mahir/trait-object-pattern',
+      'rust-mahir/fitur-lanjutan',
+      'rust-mahir/cargo-praktik',
     ];
 
     const denganTerms = lessonsWithBlock('terms');
@@ -924,7 +973,7 @@ describe('istilah & rujukan resmi (ADR-0006)', () => {
     // 2026-11-26: Mikroekonomi Bab 6 Pasar Tenaga Kerja — 4 sub-bab. Kumulatif 811.
     // 2026-11-27: Mikroekonomi Bab 7 Kegagalan Pasar — 5 sub-bab. Kumulatif 816.
     // 2026-11-27: Mikroekonomi Bab 8 Kemiskinan dan Ketimpangan — 4 sub-bab. Kumulatif 820.
-    expect(lessonsWithBlock('references').size).toBeGreaterThanOrEqual(894);
+    expect(lessonsWithBlock('references').size).toBeGreaterThanOrEqual(981);
   });
 
   /**
@@ -960,6 +1009,9 @@ describe('istilah & rujukan resmi (ADR-0006)', () => {
     { slug: 'mikroekonomi', jumlah: 38 },
     { slug: 'makroekonomi', jumlah: 46 },
     { slug: 'teori-ekonomi', jumlah: 28 },
+    { slug: 'rust-dasar', jumlah: 28 },
+    { slug: 'rust-menengah', jumlah: 29 },
+    { slug: 'rust-mahir', jumlah: 30 },
   ] as const;
 
   for (const { slug, jumlah } of kategoriTuntas) {
@@ -1269,10 +1321,10 @@ describe('istilah praktisi data science (K27, plans/jalur-data-science)', () => 
 });
 
 describe('ukuran kurikulum yang dijanjikan dokumen', () => {
-  it('128 bab dan 894 sub-bab', () => {
+  it('145 bab dan 981 sub-bab', () => {
     const chapters = curriculum.reduce((total, category) => total + category.chapters.length, 0);
-    expect(chapters).toBe(128);
-    expect(allLessons.length).toBe(894);
+    expect(chapters).toBe(145);
+    expect(allLessons.length).toBe(981);
   });
 
   /**
@@ -1392,7 +1444,7 @@ describe('ukuran kurikulum yang dijanjikan dokumen', () => {
     // 2026-11-27: Mikroekonomi Bab 7 Kegagalan Pasar, 7.1 sampai 7.5. Total 816.
     // 2026-11-27: Mikroekonomi Bab 8 Kemiskinan dan Ketimpangan, 8.1 sampai 8.4. Total 820.
     // Angka ini tidak boleh turun — penurunan berarti materi hilang.
-    expect(written).toBe(894);
+    expect(written).toBe(981);
   });
 });
 

@@ -18,6 +18,9 @@ import { pythonMahir } from './python-mahir';
 import { pythonMenengah } from './python-menengah';
 import { qaAutomation } from './qa-automation';
 import { qaBasic } from './qa-basic';
+import { rustDasar } from './rust-dasar';
+import { rustMahir } from './rust-mahir';
+import { rustMenengah } from './rust-menengah';
 import { spreadsheetDasar } from './spreadsheet-dasar';
 import { spreadsheetMahir } from './spreadsheet-mahir';
 import { systemDesign } from './system-design';
@@ -72,10 +75,17 @@ export const tracks: Track[] = [
     description:
       'Memahami cara kerja ekonomi di Indonesia dan di dunia. Dimulai dari cara orang memilih saat sumber daya terbatas, lalu permintaan dan penawaran, struktur pasar, pertumbuhan, inflasi, kebijakan Bank Indonesia dan APBN, sampai aliran pemikiran ekonomi dari Adam Smith hingga behavioral economics. Materinya mengikuti buku teks terbuka OpenStax, data resmi BPS dan Bank Indonesia, serta peraturan yang berlaku. Kamu tidak perlu latar belakang ekonomi, dan hitungannya cukup dengan aljabar sederhana.',
   },
+  {
+    slug: 'rust',
+    title: 'Rust',
+    tagline: 'Dari program pertama sampai kode yang aman dan cepat',
+    description:
+      'Belajar bahasa Rust dari nol, mengikuti Rust Book dan dokumentasi resminya. Dimulai dari memasang Rust, menulis program pertama, memakai Cargo, dan membaca pesan error compiler yang terkenal teliti, lalu tipe data, fungsi, ownership dan borrowing yang menjadi ciri khas Rust, sampai struct dan enum. Semua contoh dijalankan sungguhan dengan Rust 1.100.1 pada kasir Kopi Pagi. Kamu tidak perlu pernah memakai Rust sebelumnya.',
+  },
 ];
 
 /**
- * The curriculum: 23 categories in 6 tracks, 128 chapters, 894 lessons (894 written).
+ * The curriculum: 24 categories in 7 tracks, 133 chapters, 922 lessons (922 written).
  *
  * Within a track, the array order IS the learning order — "previous/next" and the roadmap both
  * read it directly, so reordering here reorders that path. Categories of one track stay
@@ -107,4 +117,7 @@ export const curriculum: Curriculum = [
   mikroekonomi,
   makroekonomi,
   teoriEkonomi,
+  rustDasar,
+  rustMenengah,
+  rustMahir,
 ];

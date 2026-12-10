@@ -17,7 +17,7 @@ import type { Block, QuizQuestion } from '@/lib/content/types';
  * advice, not a gate.
  */
 export type TrackSlug =
-  'fullstack' | 'qa-engineer' | 'spreadsheet' | 'data-science' | 'python' | 'ekonomi';
+  'fullstack' | 'qa-engineer' | 'spreadsheet' | 'data-science' | 'python' | 'ekonomi' | 'rust';
 
 export type Track = {
   slug: TrackSlug;
@@ -49,7 +49,10 @@ export type CategorySlug =
   | 'pengantar-ekonomi'
   | 'mikroekonomi'
   | 'makroekonomi'
-  | 'teori-ekonomi';
+  | 'teori-ekonomi'
+  | 'rust-dasar'
+  | 'rust-menengah'
+  | 'rust-mahir';
 
 export type ChapterRef = {
   category: CategorySlug;

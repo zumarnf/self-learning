@@ -1,7 +1,7 @@
 # Ruang Belajar
 
-Website belajar mandiri dengan enam jalur, Fullstack Developer, QA Engineer, Spreadsheet, Data
-Science, Python, dan Ekonomi — 23 kategori, 128 bab, 894 sub-bab (894 sudah bermateri).
+Website belajar mandiri dengan tujuh jalur, Fullstack Developer, QA Engineer, Spreadsheet, Data
+Science, Python, Ekonomi, dan Rust — 26 kategori, 145 bab, 981 sub-bab (981 sudah bermateri).
 Dipakai satu pengguna di perangkatnya sendiri: tanpa database, tanpa backend, tanpa autentikasi.
 Progres belajar disimpan di `localStorage`.
 
